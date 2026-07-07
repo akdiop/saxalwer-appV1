@@ -10,6 +10,7 @@ import {
     Image,
     Keyboard,
     KeyboardAvoidingView,
+    Linking,
     Platform,
     Pressable,
     SafeAreaView,
@@ -30,6 +31,7 @@ import {
     type UserProfile,
 } from '../context/appcontext';
 import { ARTICLES, type Article } from '../data/articles';
+import { GLOSSARY } from '../data/glossary';
 import {
     requestChatAssistantReply,
     type ChatAssistantReply,
@@ -68,6 +70,7 @@ type Message = {
   followUpOptions?: { fr: string; wo: string }[];
   imageUri?: string;
   referToProfessional?: boolean;
+  sources?: { title: string; url: string }[];
 };
 
 type SymptomFlow = {
@@ -548,6 +551,19 @@ function detectLocationTags(text: string): string[] | null {
 function hasUrgentSignal(text: string) {
   const lower = text.toLowerCase();
   return URGENT_KEYWORDS.some((keyword) => lower.includes(keyword));
+}
+
+function buildGlossaryCandidates(text: string) {
+  const lower = text.toLowerCase();
+  const matches: { term: string; definition: string; definitionWo: string }[] = [];
+  for (const term of Object.keys(GLOSSARY)) {
+    if (lower.includes(term.toLowerCase())) {
+      const entry = GLOSSARY[term];
+      matches.push({ term, definition: entry.fr, definitionWo: entry.wo });
+      if (matches.length >= 5) break;
+    }
+  }
+  return matches;
 }
 
 function scoreArticleRelevance(text: string) {
@@ -1870,6 +1886,7 @@ export default function ChatScreen() {
         locationTags,
         referToProfessional: reply.referToProfessional || reply.severity === 'urgent',
         followUpOptions,
+        sources: reply.sources && reply.sources.length > 0 ? reply.sources : undefined,
       };
     },
     [discreteMode, lifeStage, personalization, sensitiveOrientation, userProfile, wo]
@@ -1909,6 +1926,7 @@ export default function ChatScreen() {
           discreteMode,
           recentMessages: buildRecentMessagesForAssistant(userText, imageUri),
           articleCandidates: fallbackArticles,
+          glossaryCandidates: buildGlossaryCandidates(userText),
           personalization,
           userProfile,
           sensitiveOrientation,
@@ -2277,6 +2295,24 @@ export default function ChatScreen() {
                             </Text>
                           </View>
                           <Ionicons name="chevron-forward" size={14} color={C.copper} />
+                        </Pressable>
+                      ))}
+                    </View>
+                  ) : null}
+
+                  {message.sources?.length ? (
+                    <View style={styles.sourcesWrap}>
+                      <Text style={styles.sourcesLabel}>{wo ? 'Fu ko jële' : 'Sources'}</Text>
+                      {message.sources.map((source, index) => (
+                        <Pressable
+                          key={`${message.id}-src-${index}`}
+                          onPress={() => Linking.openURL(source.url).catch(() => {})}
+                          style={styles.sourceRow}
+                        >
+                          <Ionicons name="link-outline" size={13} color={C.copper} />
+                          <Text style={styles.sourceText} numberOfLines={1}>
+                            {source.title}
+                          </Text>
                         </Pressable>
                       ))}
                     </View>
@@ -2734,6 +2770,30 @@ const styles = StyleSheet.create({
   locationWrap: {
     width: '82%',
     marginTop: 8,
+  },
+  sourcesWrap: {
+    width: '88%',
+    marginTop: 8,
+    gap: 4,
+  },
+  sourcesLabel: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: C.terracotta,
+    letterSpacing: 0.5,
+    textTransform: 'uppercase',
+  },
+  sourceRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingVertical: 3,
+  },
+  sourceText: {
+    flex: 1,
+    fontSize: 12,
+    color: C.copper,
+    textDecorationLine: 'underline',
   },
   followUpsWrap: {
     width: '88%',

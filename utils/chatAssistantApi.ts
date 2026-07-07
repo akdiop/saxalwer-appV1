@@ -25,6 +25,7 @@ export type ChatAssistantReply = {
   locationTags: string[];
   referToProfessional: boolean;
   followUpOptions: { fr: string; wo: string }[];
+  sources: { title: string; url: string }[];
 };
 
 type ChatAssistantRequest = {
@@ -43,6 +44,13 @@ type ChatAssistantRequest = {
     categoryWo: string;
     tags: string[];
     tagsWo: string[];
+    content: string;
+    contentWo: string;
+  }>;
+  glossaryCandidates: Array<{
+    term: string;
+    definition: string;
+    definitionWo: string;
   }>;
   personalization: Pick<
     PersonalizationContext,
@@ -87,7 +95,7 @@ const buildFunctionUrl = () => {
 };
 
 const sanitizeArticleCandidates = (articles: Article[]) =>
-  articles.slice(0, 3).map((article) => ({
+  articles.slice(0, 4).map((article) => ({
     id: article.id,
     title: article.title,
     titleWo: article.titleWo,
@@ -97,6 +105,18 @@ const sanitizeArticleCandidates = (articles: Article[]) =>
     categoryWo: article.categoryWo,
     tags: article.tags.slice(0, 6),
     tagsWo: article.tagsWo.slice(0, 6),
+    content: article.content
+      .map((section) => section.fr)
+      .join(' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 1600),
+    contentWo: article.content
+      .map((section) => section.wo)
+      .join(' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 1600),
   }));
 
 const sanitizeRecentMessages = (
@@ -151,6 +171,18 @@ const normalizeReply = (raw: unknown): ChatAssistantReply | null => {
     return null;
   }
 
+  const sources = Array.isArray(candidate.sources)
+    ? candidate.sources
+        .map((value) => {
+          const item = (value ?? {}) as Record<string, unknown>;
+          const url = typeof item.url === 'string' ? item.url.trim() : '';
+          const title = typeof item.title === 'string' && item.title.trim() ? item.title.trim() : url;
+          return url.startsWith('http') ? { title, url } : null;
+        })
+        .filter((source): source is { title: string; url: string } => Boolean(source))
+        .slice(0, 4)
+    : [];
+
   return {
     answer,
     topic,
@@ -159,6 +191,7 @@ const normalizeReply = (raw: unknown): ChatAssistantReply | null => {
     locationTags,
     referToProfessional: Boolean(candidate.referToProfessional),
     followUpOptions,
+    sources,
   };
 };
 
@@ -169,6 +202,7 @@ export async function requestChatAssistantReply(input: {
   discreteMode: boolean;
   recentMessages: { role: 'user' | 'assistant'; text: string }[];
   articleCandidates: Article[];
+  glossaryCandidates?: { term: string; definition: string; definitionWo: string }[];
   personalization: PersonalizationContext;
   userProfile: UserProfile;
   sensitiveOrientation: SensitiveOrientationSession;
@@ -190,6 +224,7 @@ export async function requestChatAssistantReply(input: {
     discreteMode: input.discreteMode,
     recentMessages: sanitizeRecentMessages(input.recentMessages),
     articleCandidates: sanitizeArticleCandidates(input.articleCandidates),
+    glossaryCandidates: (input.glossaryCandidates ?? []).slice(0, 5),
     personalization: {
       ageRange: input.personalization.ageRange,
       privacyLevel: input.personalization.privacyLevel,
