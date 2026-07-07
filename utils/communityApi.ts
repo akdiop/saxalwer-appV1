@@ -39,7 +39,7 @@ type QueuedMessage = SendMessageInput & {
 };
 
 const buildApiUrl = (path: string) => {
-  return `${functionsBaseUrl}/make-server-1aeea177${path}`;
+  return `${functionsBaseUrl}/community${path}`;
 };
 
 const makeId = () => `${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
@@ -197,6 +197,7 @@ const sendRemoteMessage = async (input: SendMessageInput) => {
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${publicAnonKey}`,
+      ...(publicAnonKey ? { apikey: publicAnonKey } : {}),
     },
     body: JSON.stringify({
       userId: input.userId,
@@ -286,7 +287,10 @@ export const loadRoomMessages = async (
 
   try {
     const response = await fetch(buildApiUrl(`/rooms/${roomId}/messages`), {
-      headers: { Authorization: `Bearer ${publicAnonKey}` },
+      headers: {
+        Authorization: `Bearer ${publicAnonKey}`,
+        ...(publicAnonKey ? { apikey: publicAnonKey } : {}),
+      },
     });
 
     if (response.ok) {
@@ -323,6 +327,7 @@ export const joinCommunityRoom = async (
       headers: {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${publicAnonKey}`,
+        ...(publicAnonKey ? { apikey: publicAnonKey } : {}),
       },
       body: JSON.stringify({ roomId, userId, userName }),
     });
@@ -415,6 +420,7 @@ export const reportMessage = async (
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${publicAnonKey}`,
+          ...(publicAnonKey ? { apikey: publicAnonKey } : {}),
         },
         body: JSON.stringify({
           userId,
