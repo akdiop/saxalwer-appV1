@@ -594,6 +594,68 @@ export const GLOSSARY_CATEGORIES: Record<string, { fr: string; wo: string }> = {
 	depistage: { fr: 'Dépistage & Examens', wo: 'Dépistage ak Examens' },
 	pathologie: { fr: 'Pathologies', wo: 'Feebar yi' },
 	general: { fr: 'Droits & Éducation', wo: 'Droits ak Jàng' },
+
+
+	vaginisme: {
+		fr: "Contraction involontaire des muscles autour de l'entrée du vagin, qui rend la pénétration douloureuse ou impossible. Ce n'est pas volontaire et cela se soigne très bien.",
+		wo: 'Jaŋ gu yaram bu ñu koy jariñ boppam ci wër bunt vagin bi, bu tax dugg-dugg di metti walla mënatul a am. Du coobareedi te mën nañu ko faj bu baax.',
+		category: 'pathologie',
+	},
+	dyspareunie: {
+		fr: 'Terme médical désignant des douleurs pendant les rapports sexuels. Les causes sont nombreuses et il existe presque toujours une solution.',
+		wo: 'Baatu fajkat ngir metit ci jamonoy séy. Li ko waral bare na te ci ëpp am na saafara.',
+		category: 'pathologie',
+	},
+	'ovaires polykystiques': {
+		fr: "Déséquilibre hormonal fréquent (SOPK) pouvant donner des règles irrégulières, de l'acné, une pilosité marquée ou des difficultés à concevoir. Se gère bien avec un suivi.",
+		wo: 'Jubadi bu hormones bu bare (SOPK) bu mën a joxe weer yu jubadi, acné, karaw bu ëpp walla jafe-jafe ci ëmb. Mën nañu ko yóbbu bu baax ak topptoo.',
+		category: 'pathologie',
+	},
+	papillomavirus: {
+		fr: "Nom complet du HPV : virus très courant qui, dans de rares cas persistants, peut favoriser un cancer du col. La vaccination et le dépistage réduisent fortement ce risque.",
+		wo: 'Turu HPV bu mat : doomu-jàngoro bu bare bu, ci ay jataay yu sax yu néew, mën a indi cancer bu baŋ. Ñaq ak seetu dañuy wàññi bayyi bu bare.',
+		category: 'ist',
+	},
+	lochies: {
+		fr: "Saignements normaux qui suivent l'accouchement et diminuent progressivement sur plusieurs semaines.",
+		wo: 'Deret bu jub bu jóge ci gannaaw wàll bu di wàññiku ndànk ci ay ayubés.',
+		category: 'grossesse',
+	},
+	cystite: {
+		fr: "Infection urinaire fréquente donnant une brûlure en urinant et une envie pressante et fréquente d'uriner. Elle se traite, et quelques gestes simples la préviennent.",
+		wo: 'Feebaru saw bu bare bu joxe lakk ci saw ak bëgg saw bu bare te bu gaaw. Mën nañu ko faj, te ay jëf yu yomb dañu koy fañ.',
+		category: 'pathologie',
+	},
+	'infection urinaire': {
+		fr: "Infection des voies urinaires (souvent une cystite) : brûlure en urinant, envies fréquentes. En cas de fièvre ou de douleur au dos, il faut consulter vite.",
+		wo: 'Feebaru yoonu saw (ci ëpp cystite) : lakk ci saw, bëgg saw bu bare. Bu am tàngoor walla metit ci gannaaw, war ngaa seetu gaaw.',
+		category: 'pathologie',
+	},
+	thyroïde: {
+		fr: "Petite glande à la base du cou qui règle l'énergie du corps. Un dérèglement peut agir sur le cycle, la fertilité, l'humeur et le désir ; un simple bilan permet de la vérifier.",
+		wo: 'Glande bu tuuti ci suufu baat bi bu di ycombal dooleu yaram. Su jubadee mën na laal weer, xàjjeeti, xel ak bëgg-bëg ; benn bilan dafay tax ñu ko seet.',
+		category: 'general',
+	},
+	'sécheresse vaginale': {
+		fr: "Manque de lubrification pouvant causer une gêne ou des douleurs pendant les rapports. Fréquente à tout âge (pas seulement à la ménopause) et souvent facile à soulager.",
+		wo: 'Ñàkk lubrification bu mën a indi coono walla metit ci séy. Dafa bare ci at yu nekk (du ménopause rekk) te ci ëpp yomb a dalal.',
+		category: 'general',
+	},
+	'baby blues': {
+		fr: "Baisse de moral passagère, très fréquente dans les premiers jours après l'accouchement. Différente de la dépression post-partum, qui est plus profonde et durable.",
+		wo: 'Wàññiku xel bu jàll, bu bare ci bés yu njëkk yi ci gannaaw wàll. Wuute na ak dépression post-partum, bu gën a xóot te yàgg.',
+		category: 'grossesse',
+	},
+	'dépression post-partum': {
+		fr: "Tristesse profonde et durable après l'accouchement, qui gêne le quotidien et les soins au bébé. Ce n'est pas une faiblesse et cela se soigne : en parler est essentiel.",
+		wo: 'Naqar bu xóot te bu yàgg ci gannaaw wàll, bu di sonal dund ak topptoo xale bi. Du néew-doole te mën nañu ko faj : wax ko am na solo.',
+		category: 'grossesse',
+	},
+	lubrifiant: {
+		fr: "Produit (idéalement à base d'eau) qui facilite les rapports et réduit l'inconfort lié à la sécheresse. Un geste de confort simple, sans gêne à en parler.",
+		wo: 'Produit (bu gën ci ndox) bu di yombal séy te di wàññi coono bu noyy. Jëf ju yomb ngir yomb, te amul kersa ci wax ko.',
+		category: 'general',
+	},
 };
 
 // Termes triés par longueur décroissante pour matcher les plus longs d'abord
