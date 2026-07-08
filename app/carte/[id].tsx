@@ -15,6 +15,7 @@ import {
 } from 'react-native';
 
 import NoticeCard from '../../components/NoticeCard';
+import { Fonts } from '../../constants/theme';
 import { useSpeak } from '../../hooks/usespeak';
 import { useApp } from '../../context/appcontext';
 import { type Center, type CenterService, CENTERS_DATA } from '../../data/centers';
@@ -725,6 +726,7 @@ const styles = StyleSheet.create({
     fontSize: 31,
     lineHeight: 37,
     fontWeight: '700',
+    fontFamily: Fonts.serif,
     color: BASE.deepGreen,
     marginBottom: 8,
   },

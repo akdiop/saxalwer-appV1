@@ -4,6 +4,7 @@ import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { Fonts } from '../../constants/theme';
 import { useApp, type SensitiveOrientationLevel } from '../../context/appcontext';
 
 type Step = 1 | 2 | 3 | 4;
@@ -602,7 +603,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: COLORS.border,
   },
-  title: { fontSize: 27, fontWeight: '700', color: COLORS.deepGreen },
+  title: { fontSize: 27, fontWeight: '700', color: COLORS.deepGreen, fontFamily: Fonts.serif },
   subtitle: { fontSize: 12, color: 'rgba(74,47,39,0.55)', marginTop: 2 },
   progressWrap: { flexDirection: 'row', gap: 6, marginBottom: 4 },
   progressBar: { flex: 1, height: 6, borderRadius: 99, backgroundColor: '#E4ECE8' },

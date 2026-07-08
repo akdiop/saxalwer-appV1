@@ -3,6 +3,7 @@ import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
 import {
   GLOSSARY,
@@ -345,7 +346,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS.softBorder,
   },
   backBtnText: { color: COLORS.deepGreen, fontSize: 13, fontWeight: '700' },
-  title: { fontSize: 30, fontWeight: '700', color: COLORS.deepGreen, marginBottom: 6 },
+  title: { fontSize: 30, fontWeight: '700', color: COLORS.deepGreen, marginBottom: 6, fontFamily: Fonts.serif },
   subtitle: { fontSize: 14, lineHeight: 22, color: 'rgba(74,47,39,0.72)' },
   heroCard: {
     borderRadius: 26,
@@ -367,6 +368,7 @@ const styles = StyleSheet.create({
     fontSize: 28,
     lineHeight: 35,
     fontWeight: '700',
+    fontFamily: Fonts.serif,
     color: COLORS.deepGreen,
     marginBottom: 10,
   },

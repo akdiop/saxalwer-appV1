@@ -14,6 +14,7 @@ import {
     TextInput,
     View,
 } from 'react-native';
+import { Fonts } from '../../constants/theme';
 import { useApp } from '../../context/appcontext';
 
 const BASE = {
@@ -290,6 +291,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 24,
     fontWeight: '800',
+    fontFamily: Fonts.serif,
     color: BASE.deepGreen,
     marginBottom: 2,
   },
@@ -501,7 +503,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginBottom: 16,
   },
-  overlayTitle: { fontSize: 30, fontWeight: '800', color: 'white', marginBottom: 6, textAlign: 'center' },
+  overlayTitle: { fontSize: 30, fontWeight: '800', fontFamily: Fonts.serif, color: 'white', marginBottom: 6, textAlign: 'center' },
   overlayDesc: {
     color: 'rgba(255,255,255,0.88)',
     textAlign: 'center',

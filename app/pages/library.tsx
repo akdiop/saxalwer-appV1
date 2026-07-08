@@ -10,6 +10,7 @@ import {
     View,
 } from 'react-native';
 
+import { Fonts } from '../../constants/theme';
 import { useApp } from '../../context/appcontext';
 import { ARTICLES, type Article } from '../../data/articles';
 import { getDiscreetTitle } from '../../utils/discreetTitles';
@@ -350,7 +351,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   headerText: { flex: 1 },
-  headerTitle: { fontSize: 30, fontWeight: '700', color: BASE.deepGreen, marginBottom: 6 },
+  headerTitle: { fontSize: 30, fontWeight: '700', color: BASE.deepGreen, marginBottom: 6, fontFamily: Fonts.serif },
   headerSub: { fontSize: 14, lineHeight: 22, color: 'rgba(74,47,39,0.72)' },
   summaryCard: {
     borderRadius: 24,
@@ -491,6 +492,7 @@ const styles = StyleSheet.create({
     fontSize: 28,
     lineHeight: 35,
     fontWeight: '700',
+    fontFamily: Fonts.serif,
     color: BASE.deepGreen,
     marginBottom: 10,
   },
