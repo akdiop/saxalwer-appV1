@@ -1,7 +1,6 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import React from 'react';
 import {
-    Alert,
     StyleSheet,
     Text,
     TouchableOpacity,
@@ -10,6 +9,7 @@ import {
 import { colors } from '../constants/colors';
 import type { Orientation, TrackedAction } from '../context/ActionTrackingContext';
 import { useActionTracking } from '../context/ActionTrackingContext';
+import { confirmAction } from '../utils/confirm';
 import UrgencyBadge from './UrgencyBadge';
 
 interface NextStepProps {
@@ -43,19 +43,18 @@ export default function NextStep({ onPress }: NextStepProps) {
     ? `Suite à: ${orientation?.subject}`
     : new Date(action?.timestamp || 0).toLocaleDateString('fr-FR');
 
-  const handlePress = () => {
+  const handlePress = async () => {
     if (isOrientation) {
-      Alert.alert(
-        'Vous avez consulté?',
-        'Marquer cette orientation comme complétée?',
-        [
-          { text: 'Plus tard' },
-          {
-            text: 'Oui, j\'ai consulté',
-            onPress: () => completeOrientation(nextStep.id),
-          },
-        ]
-      );
+      const confirmed = await confirmAction({
+        title: 'Vous avez consulté ?',
+        message: 'Marquer cette orientation comme complétée ?',
+        confirmLabel: "Oui, j'ai consulté",
+        cancelLabel: 'Plus tard',
+      });
+
+      if (confirmed) {
+        completeOrientation(nextStep.id);
+      }
     } else {
       onPress?.();
     }

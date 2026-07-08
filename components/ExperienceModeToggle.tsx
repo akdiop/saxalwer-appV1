@@ -14,8 +14,8 @@ const COLORS = {
 };
 
 /**
- * Bascule Mode Guidé / Mode Complet.
- * - Guidé : interface simplifiée, gros boutons, audio mis en avant.
+ * Bascule Mode Simplifié / Mode Complet.
+ * - Simplifié : interface simplifiée, gros boutons, audio mis en avant.
  * - Complet : accès à toutes les rubriques, filtres et détails.
  * Lit/écrit `experienceMode` dans le contexte (persisté en local).
  */
@@ -23,7 +23,7 @@ export default function ExperienceModeToggle() {
   const { experienceMode, setExperienceMode } = useApp();
 
   const options: { value: 'guide' | 'complet'; label: string; icon: 'compass' | 'grid'; hint: string }[] = [
-    { value: 'guide', label: 'Mode Guidé', icon: 'compass', hint: 'Pas à pas, gros boutons, audio' },
+    { value: 'guide', label: 'Mode Simplifié', icon: 'compass', hint: 'Pas à pas, gros boutons, audio' },
     { value: 'complet', label: 'Mode Complet', icon: 'grid', hint: 'Toutes les rubriques et filtres' },
   ];
 

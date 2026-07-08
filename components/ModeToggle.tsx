@@ -28,7 +28,7 @@ export default function ModeToggle() {
         onLongPress={() => setShowInfo(true)}
         accessibilityRole="switch"
         accessibilityState={{ checked: guidedMode }}
-        accessibilityLabel="Activer ou désactiver le mode guidé"
+        accessibilityLabel="Activer ou désactiver le mode simplifié"
       >
         <View style={[styles.switchTrack, guidedMode && styles.switchTrackOn]}>
           <View style={[styles.switchThumb, guidedMode && styles.switchThumbOn]} />
@@ -41,7 +41,7 @@ export default function ModeToggle() {
         />
 
         <View style={styles.textBlock}>
-          <Text style={styles.label}>{guidedMode ? 'Mode Guidé ON' : 'Mode Complet'}</Text>
+          <Text style={styles.label}>{guidedMode ? 'Mode Simplifié ON' : 'Mode Complet'}</Text>
           <Text style={styles.hint}>
             {guidedMode ? 'Parcours simplifié, audio prioritaire' : 'Toutes les rubriques disponibles'}
           </Text>
@@ -70,9 +70,9 @@ export default function ModeToggle() {
                   color={colors.terracotta}
                 />
                 <View style={styles.modeInfo}>
-                  <Text style={styles.modeName}>Mode Guidé</Text>
+                  <Text style={styles.modeName}>Mode Simplifié</Text>
                   <Text style={styles.modeDescription}>
-                    Interface simplifiée{`\n`}Audio prioritaire{`\n`}Contenu essentiel
+                    Interface simplifiée{`\n`}Audio prioritaire{`\n`}Sans suivi de cycle, journal ni communauté
                   </Text>
                 </View>
               </View>

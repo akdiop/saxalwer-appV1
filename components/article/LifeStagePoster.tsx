@@ -8,10 +8,12 @@ type LifeStagePosterProps = {
   height?: number;
 };
 
+// Tons chauds et moyens plutôt que des aplats sombres, pour rester dans
+// l'identité SaxalWér sans être visuellement agressif.
 const STAGE_COLORS: Record<ArticleStage, { bg: string; accent: string }> = {
-  young: { bg: '#1A3C34', accent: '#D4AF37' },
-  pregnant: { bg: '#A65D40', accent: '#F2C66D' },
-  mature: { bg: '#4A2F27', accent: '#D4AF37' },
+  young: { bg: '#2F6350', accent: '#E8C574' },
+  pregnant: { bg: '#C17A4F', accent: '#F6DFAE' },
+  mature: { bg: '#7A5138', accent: '#E8C574' },
 };
 
 const STAGE_LABEL: Record<ArticleStage, string> = {
