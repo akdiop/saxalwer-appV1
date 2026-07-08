@@ -3,7 +3,6 @@ import { useRouter } from 'expo-router';
 import * as Speech from 'expo-speech';
 import React from 'react';
 import {
-	Alert,
 	Animated,
 	Easing,
 	Pressable,
@@ -19,6 +18,7 @@ import {
 
 import BackButton from '../components/BackButton';
 import { useApp, type Language } from '../context/appcontext';
+import { confirmAction } from '../utils/confirm';
 
 const BASE = {
 	beige: '#F5F1E6',
@@ -429,11 +429,18 @@ export default function MonContexteScreen() {
 		}
 	};
 
-	const handleClearSensitive = () => {
-		Alert.alert(copy.labels.resetConfirmTitle, copy.labels.resetConfirmBody, [
-			{ text: copy.labels.cancel, style: 'cancel' },
-			{ text: copy.labels.confirm, style: 'destructive', onPress: clearSensitiveOrientation },
-		]);
+	const handleClearSensitive = async () => {
+		const confirmed = await confirmAction({
+			title: copy.labels.resetConfirmTitle,
+			message: copy.labels.resetConfirmBody,
+			confirmLabel: copy.labels.confirm,
+			cancelLabel: copy.labels.cancel,
+			destructive: true,
+		});
+
+		if (confirmed) {
+			clearSensitiveOrientation();
+		}
 	};
 
 	const cardStyle = [styles.valueCard, isWide ? styles.valueCardWide : null];

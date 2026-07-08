@@ -99,7 +99,7 @@ export function computeDigitalAutonomy(
       ? "Tu navigues à l'aise : le mode complet te donne accès à toutes les rubriques, filtres et détails."
       : level === 'intermediaire'
         ? "Un parcours guidé, avec des étapes claires et l'audio disponible, peut rendre l'expérience plus confortable."
-        : "Le mode guidé met en avant de gros boutons, peu de texte et l'audio, pour avancer pas à pas et sans pression.";
+        : "Le mode simplifié met en avant de gros boutons, peu de texte et l'audio, pour avancer pas à pas et sans pression.";
 
   return { score, level, recommendedMode, suggestAudio, explanation };
 }

@@ -2,7 +2,6 @@ import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Alert,
   Animated,
   LayoutAnimation,
   Platform,
@@ -26,6 +25,7 @@ import { colors } from '../constants/colors';
 import { useProfileMock } from '../context/ProfileMockContext';
 import { useApp } from '../context/appcontext';
 import { ARTICLES } from '../data/mockArticles';
+import { confirmAction } from '../utils/confirm';
 import { resetSplashShown } from '../utils/splashUtils';
 
 if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
@@ -124,24 +124,22 @@ function ProfilContent() {
     setter(!current);
   };
 
-  const handleEraseData = () => {
-    Alert.alert(
-      'Effacer toutes les données ?',
-      'Cela supprimera ton profil, ton parcours, tes favoris et tes préférences enregistrées sur cet appareil.',
-      [
-        { text: 'Annuler', style: 'cancel' },
-        {
-          text: 'Effacer et quitter',
-          style: 'destructive',
-          onPress: async () => {
-            resetProfileMockState();
-            await resetAppState();
-            resetSplashShown();
-            router.replace('/welcome' as never);
-          },
-        },
-      ]
-    );
+  const handleEraseData = async () => {
+    const confirmed = await confirmAction({
+      title: 'Effacer toutes les données ?',
+      message: 'Cela supprimera ton profil, ton parcours, tes favoris et tes préférences enregistrées sur cet appareil.',
+      confirmLabel: 'Effacer et quitter',
+      destructive: true,
+    });
+
+    if (!confirmed) {
+      return;
+    }
+
+    resetProfileMockState();
+    await resetAppState();
+    resetSplashShown();
+    router.replace('/welcome' as never);
   };
 
   const closeMenuAndNavigate = (path: string) => {
@@ -602,6 +600,29 @@ function ProfilContent() {
                 icon="chatbubble-ellipses-outline"
                 title="Suggestions & Feedback"
                 onPress={() => router.push('/feedback' as never)}
+              />
+            </View>
+          </View>
+
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>Légal</Text>
+            <View style={styles.groupCard}>
+              <ProfileRowItem
+                icon="document-text-outline"
+                title="Conditions générales d'utilisation"
+                onPress={() => router.push('/cgu' as never)}
+              />
+              <View style={styles.rowDivider} />
+              <ProfileRowItem
+                icon="shield-checkmark-outline"
+                title="Confidentialité"
+                onPress={() => router.push('/confidentialite' as never)}
+              />
+              <View style={styles.rowDivider} />
+              <ProfileRowItem
+                icon="business-outline"
+                title="Mentions légales"
+                onPress={() => router.push('/mentions-legales' as never)}
               />
             </View>
           </View>
