@@ -1,4 +1,4 @@
-import { Feather, Ionicons } from '@expo/vector-icons';
+import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { colors } from '../../constants/colors';
@@ -9,8 +9,6 @@ type ProfileStatCardProps = {
   value: string;
   subtitle?: string;
   onPress?: () => void;
-  showEdit?: boolean;
-  onEditPress?: () => void;
 };
 
 export default function ProfileStatCard({
@@ -19,24 +17,11 @@ export default function ProfileStatCard({
   value,
   subtitle,
   onPress,
-  showEdit,
-  onEditPress,
 }: ProfileStatCardProps) {
   return (
     <Pressable style={styles.card} onPress={onPress}>
-      <View style={styles.row}>
-        <View style={styles.iconWrap}>
-          <Ionicons name={icon} size={18} color={colors.deepGreen} />
-        </View>
-        {showEdit && (
-          <Pressable
-            onPress={onEditPress}
-            style={({ pressed }) => [styles.editBtn, pressed && { opacity: 0.7 }]}
-            hitSlop={8}
-          >
-            <Feather name="edit-3" size={16} color={colors.deepGreen} />
-          </Pressable>
-        )}
+      <View style={styles.iconWrap}>
+        <Ionicons name={icon} size={18} color={colors.deepGreen} />
       </View>
       <Text style={styles.title}>{title}</Text>
       <Text style={styles.value}>{value}</Text>
@@ -60,12 +45,6 @@ const styles = StyleSheet.create({
     elevation: 2,
     minHeight: 126,
   },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    marginBottom: 10,
-  },
   iconWrap: {
     width: 30,
     height: 30,
@@ -73,26 +52,20 @@ const styles = StyleSheet.create({
     backgroundColor: '#EEF3F1',
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  editBtn: {
-    width: 28,
-    height: 28,
-    borderRadius: 8,
-    backgroundColor: '#F5F1E6',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginLeft: 8,
+    marginBottom: 10,
   },
   title: {
-    fontSize: 13,
+    fontSize: 12,
     color: colors.cocoa,
     opacity: 0.8,
     marginBottom: 4,
-    fontWeight: '600',
+    fontWeight: '700',
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
   },
   value: {
     fontSize: 18,
-    color: colors.cocoa,
+    color: colors.terracotta,
     fontWeight: '800',
     marginBottom: 6,
   },
