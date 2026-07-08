@@ -10,7 +10,16 @@ type HamburgerMenuProps = {
   onToggleDiscrete?: () => void;
   oralMode?: boolean;
   onToggleOral?: () => void;
+  /** Mode Guidé masque les fonctionnalités avancées (feuille 11_Experience_Utilisatrice). */
+  experienceMode?: 'guide' | 'complet';
 };
+
+// Routes réservées au Mode Complet, d'après la matrice mode_guide=Non de
+// 11_Experience_Utilisatrice : Tracker cycle, Journal intime, Communauté.
+// (Calendrier santé et Statistiques santé n'ont pas d'entrée dédiée dans ce
+// menu ; Paramètres avancés reste visible car c'est aussi le seul endroit
+// pour revenir en Mode Complet.)
+const COMPLET_ONLY_ROUTES = new Set(['/suivi', '/journal', '/communaute']);
 
 const C = {
   deepGreen: '#0F3D2E',
@@ -34,6 +43,7 @@ const menuSections = [
       { icon: <Feather name="bell" size={22} color={C.terracotta} />, label: 'Notifications', subtitle: 'Centre de notifications', route: '/notifications' },
       { icon: <Feather name="book-open" size={22} color={C.copper} />, label: 'Tutoriel', subtitle: 'Découvre comment utiliser l\'app', route: '/tutoriel' },
       { icon: <Feather name="headphones" size={22} color={C.copper} />, label: 'Écouter (audio)', subtitle: 'Contenus audio éducatifs', route: '/audio' },
+      { icon: <Feather name="help-circle" size={22} color={C.gold} />, label: 'Mythe ou réalité', subtitle: 'Teste tes connaissances', route: '/mythe-ou-realite' },
     ],
   },
   {
@@ -90,8 +100,27 @@ const menuSections = [
   },
 ];
 
-export default function HamburgerMenu({ isOpen = true, onClose, onNavigate, discreteMode, onToggleDiscrete, oralMode, onToggleOral }: HamburgerMenuProps) {
+export default function HamburgerMenu({
+  isOpen = true,
+  onClose,
+  onNavigate,
+  discreteMode,
+  onToggleDiscrete,
+  oralMode,
+  onToggleOral,
+  experienceMode = 'complet',
+}: HamburgerMenuProps) {
   if (!isOpen) return null;
+
+  const visibleSections =
+    experienceMode === 'guide'
+      ? menuSections
+          .map((section) => ({
+            ...section,
+            items: section.items.filter((item) => !COMPLET_ONLY_ROUTES.has(item.route)),
+          }))
+          .filter((section) => section.items.length > 0)
+      : menuSections;
 
   return (
     <View style={styles.overlay} pointerEvents="box-none">
@@ -121,7 +150,7 @@ export default function HamburgerMenu({ isOpen = true, onClose, onNavigate, disc
         </View>
 
         <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: 32 }} showsVerticalScrollIndicator={false}>
-          {menuSections.map((section) => (
+          {visibleSections.map((section) => (
             <View key={section.title} style={styles.menuSection}>
               <Text style={styles.menuSectionTitle}>{section.title}</Text>
               <View style={styles.menuCard}>

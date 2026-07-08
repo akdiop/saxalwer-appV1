@@ -22,6 +22,8 @@ import {
 } from 'react-native';
 
 import { LocationFinder } from '../components/article/LocationFinder';
+import UrgencyBadge from '../components/UrgencyBadge';
+import type { UrgencyLevel } from '../constants/urgency';
 import {
     useApp,
     type GoalId,
@@ -32,6 +34,7 @@ import {
 } from '../context/appcontext';
 import { ARTICLES, type Article } from '../data/articles';
 import { GLOSSARY } from '../data/glossary';
+import { PATHOLOGY_TRIGGERS } from '../data/pathologyTriggers';
 import {
     requestChatAssistantReply,
     type ChatAssistantReply,
@@ -71,6 +74,7 @@ type Message = {
   imageUri?: string;
   referToProfessional?: boolean;
   sources?: { title: string; url: string }[];
+  urgencyLevel?: UrgencyLevel;
 };
 
 type SymptomFlow = {
@@ -80,6 +84,10 @@ type SymptomFlow = {
   severityKeywords: string[];
   articleIds: number[];
   locationTags: string[];
+  /** Pathologie de référence (data/pathologyTriggers.ts) utilisée pour graduer la sévérité en 5 paliers. */
+  pathologyId: number;
+  /** Pathologie plus grave à utiliser quand severityKeywords matche (même rubrique). */
+  severePathologyId: number;
 };
 
 type Definition = {
@@ -99,7 +107,7 @@ type ChipCategory = {
 type AdaptiveResponseOptions = {
   text: string;
   topic?: 'symptom' | 'orientation' | 'definition' | 'fallback' | 'welcome';
-  severity?: 'normal' | 'urgent';
+  severity?: UrgencyLevel;
 };
 
 type FollowUpOption = { fr: string; wo: string };
@@ -279,6 +287,8 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     severityKeywords: ['intense', 'insupportable', 'très', 'fort', 'forte', 'saigne', 'sang', '4', '5', 'urgence', 'epp', 'bu metti'],
     articleIds: [5, 6],
     locationTags: ['Gynecologie', 'Urgences'],
+    pathologyId: 1,
+    severePathologyId: 6,
   },
   {
     trigger: /\b(saignement|sang|hémorragie|perte|tache|bleeding)\b/i,
@@ -295,6 +305,8 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     severityKeywords: ['abondant', 'beaucoup', 'caillot', 'rouge vif', "ne s'arrête", '3 jours', 'semaine', 'epp'],
     articleIds: [5, 11],
     locationTags: ['Gynecologie', 'Urgences'],
+    pathologyId: 3,
+    severePathologyId: 36,
   },
   {
     trigger: /\b(démangeaison|brûlure|pertes|odeur|gratte|irritation|mycose)\b/i,
@@ -311,6 +323,8 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     severityKeywords: ['fièvre', 'douleur', 'pus', 'verdâtre', 'fort', 'insupportable'],
     articleIds: [4],
     locationTags: ['IST', 'Gynecologie', 'Depistage'],
+    pathologyId: 11,
+    severePathologyId: 19,
   },
   {
     trigger: /\b(retard|règles.*pas|ñàkk.*règles|pas.*règles|absence|aménorrhée)\b/i,
@@ -327,6 +341,8 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     severityKeywords: ['3 mois', 'plusieurs mois', 'test positif', 'enceinte'],
     articleIds: [2, 3, 6],
     locationTags: ['Gynecologie', 'Maternite'],
+    pathologyId: 2,
+    severePathologyId: 25,
   },
   {
     trigger: /\b(bouffée|chaleur|sueur|insomnie|sécheresse|ménopause|50|45)\b/i,
@@ -343,6 +359,8 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     severityKeywords: ['beaucoup', 'ne dort plus', 'dépression', 'anxiété', 'tous les jours', 'epp'],
     articleIds: [8],
     locationTags: ['Gynecologie'],
+    pathologyId: 34,
+    severePathologyId: 35,
   },
 ];
 
@@ -734,7 +752,7 @@ function buildAdaptiveText(
   sensitiveOrientation: SensitiveOrientationSession,
   wo: boolean
 ): string {
-  const { text, topic = 'fallback', severity = 'normal' } = options;
+  const { text, topic = 'fallback', severity = 'information' } = options;
   const tone = personalization.preferredTone ?? 'friendly';
   const needsSupport = personalization.needsSupport;
   const lines: string[] = [];
@@ -770,7 +788,7 @@ function buildAdaptiveText(
 
   if (needsSupport && topic !== 'definition') {
     lines.push(
-      severity === 'urgent'
+      severity === 'urgence' || severity === 'prioritaire'
         ? wo
           ? 'Li ngay yëgël am na solo, te doo ci nekk doomu-ream rekk.'
           : "Ce que tu decris merite de l'attention, et tu n'as pas a porter cela seule."
@@ -1339,6 +1357,16 @@ export default function ChatScreen() {
     return flow.severityKeywords.some((keyword) => combined.includes(keyword));
   }, []);
 
+  // Graduation en 5 paliers (data/pathologyTriggers.ts) plutôt qu'un simple
+  // normal/urgent : on prend la pathologie de référence de la rubrique
+  // (ou sa version plus grave si les réponses matchent severityKeywords)
+  // et on lit son niveau de base.
+  const resolveFlowUrgency = useCallback((flow: SymptomFlow, severe: boolean): UrgencyLevel => {
+    const pathologyId = severe ? flow.severePathologyId : flow.pathologyId;
+    const pathology = PATHOLOGY_TRIGGERS.find((item) => item.id === pathologyId);
+    return pathology?.baseUrgency ?? 'information';
+  }, []);
+
   const stopTTS = useCallback(() => {
     Speech.stop();
     setPlayingMsgId(null);
@@ -1401,9 +1429,10 @@ export default function ChatScreen() {
             wo
               ? 'Li ngay wax dafay wone ne dafa wara jëfandikoo jàppale bu gaaw. Manuma def diagnostic, waaye li gëna am solo mooy nga seet professionnel de sante wala service d’urgence bu gaaw.'
               : "Ce que tu décris peut demander une aide médicale rapide. Je ne peux pas poser de diagnostic, mais le plus important est de consulter rapidement un professionnel de santé ou un service d'urgence.",
-            { topic: 'orientation', severity: 'urgent' }
+            { topic: 'orientation', severity: 'urgence' }
           ),
           referToProfessional: true,
+          urgencyLevel: 'urgence',
           showLocation: true,
           locationTags: resolvedLocationTags(
             detectLocationTags(userText) ?? ['Urgences', 'Gynecologie']
@@ -1550,9 +1579,10 @@ export default function ChatScreen() {
 
         symptomFlowRef.current = null;
         const severe = isSevere(nextAnswers, flow);
+        const urgencyLevel = resolveFlowUrgency(flow, severe);
         const articles = ARTICLES.filter((article) => flow.articleIds.includes(article.id)).slice(0, 2);
 
-        if (severe) {
+        if (urgencyLevel === 'urgence' || urgencyLevel === 'prioritaire') {
           return {
             id: `bot-${Date.now()}`,
             role: 'bot',
@@ -1560,12 +1590,31 @@ export default function ChatScreen() {
               wo
                 ? 'Ci li ngay wax, dafay am solo nga dem tabax bu gaaw. Soo amee symptomes yu mel nii, professionnel de sante moo men la dimbali bu baax.\n\nMen naa la wone ker wu jamm wu jege ci yow :'
                 : "D'après ce que tu me décris, je te recommande de consulter un professionnel de santé rapidement. Ces symptômes méritent une attention médicale.\n\nJe peux te localiser un centre de santé près de toi :",
-              { topic: 'orientation', severity: 'urgent' }
+              { topic: 'orientation', severity: urgencyLevel }
             ),
             showLocation: true,
             locationTags: resolvedLocationTags(flow.locationTags),
             articles,
             referToProfessional: true,
+            urgencyLevel,
+          };
+        }
+
+        if (urgencyLevel === 'consultation') {
+          return {
+            id: `bot-${Date.now()}`,
+            role: 'bot',
+            text: adaptText(
+              wo
+                ? 'Ci li ngay wax, bu baax nga wax ak professionnel de sante ngir am xam-xam bu leer ci sa waxtu.\n\nMen naa la wone ker wu jamm wu jege ci yow :'
+                : "D'après ce que tu me décris, il serait rassurant d'échanger avec une professionnelle de santé pour un avis adapté à ta situation.\n\nJe peux te localiser un centre de santé près de toi :",
+              { topic: 'orientation' }
+            ),
+            showLocation: true,
+            locationTags: resolvedLocationTags(flow.locationTags),
+            articles,
+            referToProfessional: true,
+            urgencyLevel,
           };
         }
 
@@ -1580,6 +1629,7 @@ export default function ChatScreen() {
             { topic: 'symptom' }
           ),
           articles,
+          urgencyLevel,
           followUpOptions: getAdaptiveFollowUpOptions(
             'symptom',
             personalization,
@@ -1785,6 +1835,7 @@ export default function ChatScreen() {
       discreteMode,
       findRelevantArticles,
       isSevere,
+      resolveFlowUrgency,
       lifeStage,
       personalization,
       sensitiveOrientation,
@@ -1884,7 +1935,12 @@ export default function ChatScreen() {
         articles: articles.length > 0 ? articles : undefined,
         showLocation: Boolean(locationTags?.length),
         locationTags,
-        referToProfessional: reply.referToProfessional || reply.severity === 'urgent',
+        referToProfessional:
+          reply.referToProfessional ||
+          reply.severity === 'urgence' ||
+          reply.severity === 'prioritaire' ||
+          reply.severity === 'consultation',
+        urgencyLevel: reply.severity,
         followUpOptions,
         sources: reply.sources && reply.sources.length > 0 ? reply.sources : undefined,
       };
@@ -2267,6 +2323,10 @@ export default function ChatScreen() {
                       </Pressable>
                     ) : null}
                   </View>
+
+                  {message.urgencyLevel ? (
+                    <UrgencyBadge urgencyLevel={message.urgencyLevel} size="small" style={{ marginBottom: 6 }} />
+                  ) : null}
 
                   {message.referToProfessional ? (
                     <View style={styles.referralCard}>

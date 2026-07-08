@@ -37,21 +37,28 @@ type ChatAssistantRequest = {
   sensitiveOrientation?: Record<string, unknown>;
 };
 
+// 5 paliers de sévérité (cf. constants/urgency.ts côté app et
+// data/pathologyTriggers.ts, qui transcrit 02_Pathologies/04_Triggers_Chatbot
+// de l'architecture de contenu). Remplace l'ancien normal/urgent binaire.
+type Severity = 'information' | 'prevention' | 'consultation' | 'prioritaire' | 'urgence';
+
 type ChatAssistantReply = {
   answer: string;
   topic: 'symptom' | 'orientation' | 'definition' | 'fallback';
-  severity: 'normal' | 'urgent';
+  severity: Severity;
   articleIds: number[];
   locationTags: string[];
   referToProfessional: boolean;
   followUpOptions: { fr: string; wo: string }[];
 };
 
+const VALID_SEVERITIES: Severity[] = ['information', 'prevention', 'consultation', 'prioritaire', 'urgence'];
+
 const DEFAULT_REPLY: ChatAssistantReply = {
   answer:
     "Je suis là pour t'aider avec des informations générales. Si tu veux, décris-moi ce qui t'inquiète, ou demande-moi une explication simple.",
   topic: 'fallback',
-  severity: 'normal',
+  severity: 'information',
   articleIds: [],
   locationTags: [],
   referToProfessional: false,
@@ -106,12 +113,20 @@ Grounding — VERY IMPORTANT:
 - If the provided articles do NOT cover the question, say so kindly and gently suggest
   talking to a health professional. NEVER invent medical facts, numbers, or treatments.
 
-Care & safety:
+Care & safety — severity (5 non-diagnostic levels, use the lowest that fits):
+- "information": frequent, usually benign topic → simple explanation is enough.
+- "prevention": not urgent, worth monitoring → practical advice, no referral needed.
+- "consultation": a professional opinion would be reassuring/useful (e.g. persistent
+  unusual discharge, recurring pelvic pain, missed period with no red flags, mild
+  contraception side effects) → set referToProfessional to true.
+- "prioritaire": a faster consultation is advisable (e.g. very heavy bleeding without
+  fainting, suspected pelvic infection with fever, bartholin abscess, post-menopausal
+  bleeding) → set referToProfessional to true, encourage acting soon.
+- "urgence": possible emergency (severe/brutal one-sided pain, fainting, heavy bleeding
+  soaking a pad in under an hour, high fever with pelvic pain, suspected ectopic
+  pregnancy, assault/violence, trouble breathing) → set referToProfessional to true,
+  clearly and calmly encourage seeking care now.
 - Educational information only — never a diagnosis, never certainty about a condition.
-- If the situation sounds urgent or dangerous (heavy bleeding, severe pain, fever with
-  concerning signs, fainting, assault/violence, trouble breathing, or worsening
-  symptoms), set severity to "urgent", set referToProfessional to true, and gently but
-  clearly encourage seeking care now.
 - If the user asks about an image, remind her kindly that an image alone is not enough
   to assess a situation.
 
@@ -139,10 +154,9 @@ const normalizeReply = (
     candidate.topic === 'fallback'
       ? candidate.topic
       : DEFAULT_REPLY.topic;
-  const severity =
-    candidate.severity === 'urgent' || candidate.severity === 'normal'
-      ? candidate.severity
-      : DEFAULT_REPLY.severity;
+  const severity = VALID_SEVERITIES.includes(candidate.severity as Severity)
+    ? (candidate.severity as Severity)
+    : DEFAULT_REPLY.severity;
   const answer = typeof candidate.answer === 'string' ? candidate.answer.trim() : '';
   const articleIds = Array.isArray(candidate.articleIds)
     ? candidate.articleIds
@@ -183,7 +197,11 @@ const normalizeReply = (
     severity,
     articleIds,
     locationTags,
-    referToProfessional: Boolean(candidate.referToProfessional) || severity === 'urgent',
+    referToProfessional:
+      Boolean(candidate.referToProfessional) ||
+      severity === 'consultation' ||
+      severity === 'prioritaire' ||
+      severity === 'urgence',
     followUpOptions:
       followUpOptions.length > 0 ? followUpOptions : DEFAULT_REPLY.followUpOptions,
   };
@@ -299,7 +317,7 @@ Deno.serve(async (request) => {
                 },
                 severity: {
                   type: 'string',
-                  enum: ['normal', 'urgent'],
+                  enum: ['information', 'prevention', 'consultation', 'prioritaire', 'urgence'],
                 },
                 articleIds: {
                   type: 'array',
