@@ -8,27 +8,44 @@ const fallbackSupabaseKey = 'placeholder-publishable-key';
 
 const projectId = process.env.EXPO_PUBLIC_SUPABASE_PROJECT_ID?.trim();
 
-const resolveSupabaseUrl = () => {
-  const explicitUrl = process.env.EXPO_PUBLIC_SUPABASE_URL?.trim();
+// A misconfigured env var (empty string, missing "https://", stray quotes
+// from a copy-paste) must never crash the whole app at startup - fall back
+// to the unconfigured state instead, same as if the var were absent.
+const isValidHttpUrl = (value: string): boolean => {
+  try {
+    const parsed = new URL(value);
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+  } catch {
+    return false;
+  }
+};
 
-  if (explicitUrl) {
+const stripWrappingQuotes = (value: string) => value.replace(/^['"]+|['"]+$/g, '');
+
+const resolveSupabaseUrl = () => {
+  const explicitUrl = stripWrappingQuotes(process.env.EXPO_PUBLIC_SUPABASE_URL?.trim() ?? '');
+
+  if (explicitUrl && isValidHttpUrl(explicitUrl)) {
     return explicitUrl;
   }
 
   if (projectId) {
-    return `https://${projectId}.supabase.co`;
+    const derivedUrl = `https://${projectId}.supabase.co`;
+    return isValidHttpUrl(derivedUrl) ? derivedUrl : null;
   }
 
   return null;
 };
 
 const resolveSupabasePublicKey = () => {
-  return (
+  const explicitKey =
     process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.trim() ||
     process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY?.trim() ||
     process.env.EXPO_PUBLIC_SUPABASE_PUBLIC_ANON_KEY?.trim() ||
-    null
-  );
+    '';
+
+  const cleaned = stripWrappingQuotes(explicitKey);
+  return cleaned || null;
 };
 
 const url = resolveSupabaseUrl();
