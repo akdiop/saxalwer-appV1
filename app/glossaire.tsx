@@ -1,3 +1,4 @@
+import { Feather } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
@@ -137,6 +138,7 @@ export default function GlossaireScreen() {
   const wo = language === 'wo';
   const [query, setQuery] = React.useState('');
   const [activeTheme, setActiveTheme] = React.useState<ThemeKey>('all');
+  const [expandedTerm, setExpandedTerm] = React.useState<string | null>(null);
 
   const themeOptions = React.useMemo(
     () => [
@@ -306,25 +308,38 @@ export default function GlossaireScreen() {
               </Text>
             </View>
           ) : (
-            glossaryItems.map(({ term, entry }) => (
-              <Pressable
-                key={term}
-                onPress={() => trackGlossaryView(term)}
-                style={styles.card}
-              >
-                <View style={styles.cardTop}>
-                  <Text style={styles.cardTerm}>{capitalizeGlossaryTerm(term)}</Text>
-                  <View style={styles.badge}>
-                    <Text style={styles.badgeText}>
-                      {wo
-                        ? GLOSSARY_CATEGORIES[entry.category].wo
-                        : GLOSSARY_CATEGORIES[entry.category].fr}
-                    </Text>
+            glossaryItems.map(({ term, entry }) => {
+              const isExpanded = expandedTerm === term;
+              return (
+                <Pressable
+                  key={term}
+                  onPress={() => {
+                    trackGlossaryView(term);
+                    setExpandedTerm(isExpanded ? null : term);
+                  }}
+                  style={styles.card}
+                >
+                  <View style={[styles.cardTop, isExpanded && styles.cardTopExpanded]}>
+                    <Text style={styles.cardTerm}>{capitalizeGlossaryTerm(term)}</Text>
+                    <View style={styles.badge}>
+                      <Text style={styles.badgeText}>
+                        {wo
+                          ? GLOSSARY_CATEGORIES[entry.category].wo
+                          : GLOSSARY_CATEGORIES[entry.category].fr}
+                      </Text>
+                    </View>
+                    <Feather
+                      name={isExpanded ? 'chevron-up' : 'chevron-down'}
+                      size={18}
+                      color={`${COLORS.cocoa}88`}
+                    />
                   </View>
-                </View>
-                <Text style={styles.cardDefinition}>{wo ? entry.wo : entry.fr}</Text>
-              </Pressable>
-            ))
+                  {isExpanded ? (
+                    <Text style={styles.cardDefinition}>{wo ? entry.wo : entry.fr}</Text>
+                  ) : null}
+                </Pressable>
+              );
+            })
           )}
         </View>
       </ScrollView>
@@ -444,9 +459,11 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
     justifyContent: 'space-between',
     gap: 10,
+  },
+  cardTopExpanded: {
     marginBottom: 10,
   },
-  cardTerm: { flex: 1, fontSize: 22, lineHeight: 28, fontWeight: '700', color: COLORS.deepGreen },
+  cardTerm: { flex: 1, fontSize: 20, lineHeight: 26, fontWeight: '700', color: COLORS.deepGreen, fontFamily: Fonts.serif },
   badge: {
     paddingHorizontal: 10,
     paddingVertical: 5,
