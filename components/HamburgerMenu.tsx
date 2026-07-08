@@ -10,7 +10,7 @@ type HamburgerMenuProps = {
   onToggleDiscrete?: () => void;
   oralMode?: boolean;
   onToggleOral?: () => void;
-  /** Mode Guidé masque les fonctionnalités avancées (feuille 11_Experience_Utilisatrice). */
+  /** Mode Simplifié masque les fonctionnalités avancées (feuille 11_Experience_Utilisatrice). */
   experienceMode?: 'guide' | 'complet';
 };
 
@@ -44,6 +44,7 @@ const menuSections = [
       { icon: <Feather name="book-open" size={22} color={C.copper} />, label: 'Tutoriel', subtitle: 'Découvre comment utiliser l\'app', route: '/tutoriel' },
       { icon: <Feather name="headphones" size={22} color={C.copper} />, label: 'Écouter (audio)', subtitle: 'Contenus audio éducatifs', route: '/audio' },
       { icon: <Feather name="help-circle" size={22} color={C.gold} />, label: 'Mythe ou réalité', subtitle: 'Teste tes connaissances', route: '/mythe-ou-realite' },
+      { icon: <Feather name="file-text" size={22} color={C.deepGreen} />, label: 'Fiches éducatives', subtitle: "L'essentiel en un coup d'œil", route: '/fiches-educatives' },
     ],
   },
   {
@@ -88,13 +89,13 @@ const menuSections = [
   {
     title: 'MON ESPACE',
     items: [
-      { icon: <Feather name="heart" size={22} color={C.copper} />, label: 'Mon Espace', subtitle: 'SamaWér — suivi & préférences', route: '/samawer' },
+      { icon: <Feather name="heart" size={22} color={C.copper} />, label: 'SamaWér', subtitle: 'Mon espace — suivi & préférences', route: '/samawer' },
       { icon: <Feather name="user" size={22} color={C.deepGreen} />, label: 'Mon Parcours', subtitle: 'Profil, favoris & paramètres', route: '/profil' },
       { icon: <Feather name="edit-3" size={22} color={C.cocoa} />, label: 'Journal intime', subtitle: 'Exprime-toi en toute sécurité', route: '/journal' },
       { icon: <Feather name="settings" size={22} color={C.cocoa} />, label: 'Modifier mon profil', subtitle: '', route: '/edit-profile' },
       { icon: <Feather name="heart" size={22} color={C.terracotta} />, label: 'Donner un avis', subtitle: '', route: '/feedback' },
       { icon: <Feather name="info" size={22} color={C.deepGreen} />, label: 'À propos', subtitle: '', route: '/about' },
-      { icon: <Feather name="sliders" size={22} color={C.cocoa} />, label: 'Préférences', subtitle: 'Mode guidé/complet, discret', route: '/preferences' },
+      { icon: <Feather name="sliders" size={22} color={C.cocoa} />, label: 'Préférences', subtitle: 'Mode simplifié/complet, discret', route: '/preferences' },
       { icon: <Feather name="bar-chart-2" size={22} color={C.terracotta} />, label: 'Profil numérique', subtitle: 'Autonomie & contexte', route: '/profil-numerique' },
     ],
   },

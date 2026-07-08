@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { colors } from '../constants/colors';
 import { useActionTracking, type SavedQuestion } from '../context/ActionTrackingContext';
+import { confirmAction } from '../utils/confirm';
 
 interface SavedQuestionsProps {
   topicId?: number;
@@ -43,15 +44,17 @@ export default function SavedQuestions({
     Alert.alert('Succès', 'Question enregistrée');
   };
 
-  const handleDeleteQuestion = (id: string) => {
-    Alert.alert('Supprimer', 'Êtes-vous sûr?', [
-      { text: 'Annuler' },
-      {
-        text: 'Supprimer',
-        onPress: () => removeQuestion(id),
-        style: 'destructive',
-      },
-    ]);
+  const handleDeleteQuestion = async (id: string) => {
+    const confirmed = await confirmAction({
+      title: 'Supprimer',
+      message: 'Êtes-vous sûr ?',
+      confirmLabel: 'Supprimer',
+      destructive: true,
+    });
+
+    if (confirmed) {
+      removeQuestion(id);
+    }
   };
 
   const renderQuestion = ({ item }: { item: SavedQuestion }) => (

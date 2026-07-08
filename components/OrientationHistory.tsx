@@ -1,7 +1,6 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import React from 'react';
 import {
-    Alert,
     FlatList,
     StyleSheet,
     Text,
@@ -11,6 +10,7 @@ import {
 import { colors } from '../constants/colors';
 import type { Orientation } from '../context/ActionTrackingContext';
 import { useActionTracking } from '../context/ActionTrackingContext';
+import { confirmAction } from '../utils/confirm';
 import UrgencyBadge from './UrgencyBadge';
 
 interface OrientationHistoryProps {
@@ -24,18 +24,16 @@ export default function OrientationHistory({ maxItems }: OrientationHistoryProps
     ? orientations.slice(0, maxItems)
     : orientations;
 
-  const handleMarkComplete = (id: string) => {
-    Alert.alert(
-      'Consultation effectuée?',
-      'Marquer cette orientation comme complétée?',
-      [
-        { text: 'Annuler' },
-        {
-          text: 'Oui',
-          onPress: () => completeOrientation(id),
-        },
-      ]
-    );
+  const handleMarkComplete = async (id: string) => {
+    const confirmed = await confirmAction({
+      title: 'Consultation effectuée ?',
+      message: 'Marquer cette orientation comme complétée ?',
+      confirmLabel: 'Oui',
+    });
+
+    if (confirmed) {
+      completeOrientation(id);
+    }
   };
 
   const renderOrientation = ({ item }: { item: Orientation }) => (
