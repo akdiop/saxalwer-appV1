@@ -214,6 +214,8 @@ interface AppState {
 }
 
 export interface AppContextType extends AppState {
+	/** true once persisted state has finished loading from AsyncStorage. */
+	isLoaded: boolean;
 	networkStatus: NetworkStatus;
 	isOffline: boolean;
 	isOnline: boolean;
@@ -273,9 +275,9 @@ const defaultState: AppState = {
 	discreteMode: false,
 	oralMode: false,
 	experienceMode: 'complet',
-	isOnboarded: typeof window !== 'undefined' ? true : false,
-	hasConsented: typeof window !== 'undefined' ? true : false,
-	hasCompletedTutorial: typeof window !== 'undefined' ? true : false,
+	isOnboarded: false,
+	hasConsented: false,
+	hasCompletedTutorial: false,
 	language: 'fr',
 	favorites: [],
 	privacyConcern: false,
@@ -301,7 +303,7 @@ const defaultState: AppState = {
 		pregnancyWeeks: '',
 		pregnancyDueDate: '',
 	},
-	hasSeenWelcome: typeof window !== 'undefined' ? true : false,
+	hasSeenWelcome: false,
 	feedbackEntries: [],
 	orientationSession: {
 		answers: {},
@@ -1021,6 +1023,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 	const value = React.useMemo<AppContextType>(
 		() => ({
 			...state,
+			isLoaded,
 			networkStatus,
 			isOffline: networkStatus === 'offline',
 			isOnline: networkStatus === 'online',

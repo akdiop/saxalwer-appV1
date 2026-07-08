@@ -99,14 +99,14 @@ export default function ProfilNumeriqueScreen() {
             >
               <Feather name="check-circle" size={14} color={COLORS.white} />
               <Text style={styles.applyText}>
-                Activer le mode {autonomy.recommendedMode === 'guide' ? 'guidé' : 'complet'} conseillé
+                Activer le mode {autonomy.recommendedMode === 'guide' ? 'simplifié' : 'complet'} conseillé
               </Text>
             </Pressable>
           ) : (
             <View style={styles.okRow}>
               <Feather name="check" size={13} color={COLORS.deepGreen} />
               <Text style={styles.okText}>
-                Mode {experienceMode === 'guide' ? 'guidé' : 'complet'} actif (cohérent)
+                Mode {experienceMode === 'guide' ? 'simplifié' : 'complet'} actif (cohérent)
               </Text>
             </View>
           )}

@@ -1359,13 +1359,43 @@ export default function ChatScreen() {
 
   // Graduation en 5 paliers (data/pathologyTriggers.ts) plutôt qu'un simple
   // normal/urgent : on prend la pathologie de référence de la rubrique
-  // (ou sa version plus grave si les réponses matchent severityKeywords)
-  // et on lit son niveau de base.
-  const resolveFlowUrgency = useCallback((flow: SymptomFlow, severe: boolean): UrgencyLevel => {
+  // (ou sa version plus grave si les réponses matchent severityKeywords).
+  const getMatchedPathology = useCallback((flow: SymptomFlow, severe: boolean) => {
     const pathologyId = severe ? flow.severePathologyId : flow.pathologyId;
-    const pathology = PATHOLOGY_TRIGGERS.find((item) => item.id === pathologyId);
-    return pathology?.baseUrgency ?? 'information';
+    return PATHOLOGY_TRIGGERS.find((item) => item.id === pathologyId) ?? null;
   }, []);
+
+  // Toujours expliquer avant d'orienter : nommer ce que ça peut être, les
+  // symptômes fréquents et les signaux à surveiller, avant d'inviter à
+  // consulter - jamais juste "va voir un professionnel" sans contexte.
+  const buildExplanationText = useCallback(
+    (pathology: ReturnType<typeof getMatchedPathology>, tier: UrgencyLevel, isWo: boolean) => {
+      if (!pathology) {
+        return isWo
+          ? 'Ci li ngay wax, bu baax nga wax ak professionnel de sante.'
+          : "D'après ce que tu me décris, il serait utile d'en parler à une professionnelle de santé.";
+      }
+
+      const urgent = tier === 'urgence' || tier === 'prioritaire';
+
+      const closing = isWo
+        ? urgent
+          ? 'Bu mel nii, baax na nga dem tabax bu gaaw.'
+          : tier === 'consultation'
+            ? 'Baax na nga wax ak professionnel de sante ngir am xalaat bu leer ci sa waxtu.'
+            : 'Su symptomes yi di yees walla di gën a metti, waxal tabax.'
+        : urgent
+          ? 'Vu ce que tu décris, mieux vaut consulter rapidement une professionnelle de santé.'
+          : tier === 'consultation'
+            ? "Il serait rassurant d'en parler à une professionnelle de santé pour un avis adapté à ta situation."
+            : "Si les symptômes persistent ou s'aggravent, n'hésite pas à consulter une professionnelle.";
+
+      return isWo
+        ? `Ci li ngay wax, mel na ni ${pathology.name}.\n\nSymptômes yu bare : ${pathology.mainSymptoms}.\n\n${closing}\n\nSeetlu bu baax : ${pathology.alertSignals}.\n\nXam-xam rekk lii, du diagnostic.`
+        : `Ce que tu décris ressemble à ${pathology.name.toLowerCase()}.\n\nSymptômes fréquents : ${pathology.mainSymptoms}.\n\n${closing}\n\nCe qu'il faut surveiller : ${pathology.alertSignals}.\n\nInformation éducative, ne remplace pas un diagnostic médical.`;
+    },
+    []
+  );
 
   const stopTTS = useCallback(() => {
     Speech.stop();
@@ -1579,7 +1609,9 @@ export default function ChatScreen() {
 
         symptomFlowRef.current = null;
         const severe = isSevere(nextAnswers, flow);
-        const urgencyLevel = resolveFlowUrgency(flow, severe);
+        const matchedPathology = getMatchedPathology(flow, severe);
+        const urgencyLevel = matchedPathology?.baseUrgency ?? 'information';
+        const explanation = buildExplanationText(matchedPathology, urgencyLevel, wo);
         const articles = ARTICLES.filter((article) => flow.articleIds.includes(article.id)).slice(0, 2);
 
         if (urgencyLevel === 'urgence' || urgencyLevel === 'prioritaire') {
@@ -1587,9 +1619,9 @@ export default function ChatScreen() {
             id: `bot-${Date.now()}`,
             role: 'bot',
             text: adaptText(
-              wo
-                ? 'Ci li ngay wax, dafay am solo nga dem tabax bu gaaw. Soo amee symptomes yu mel nii, professionnel de sante moo men la dimbali bu baax.\n\nMen naa la wone ker wu jamm wu jege ci yow :'
-                : "D'après ce que tu me décris, je te recommande de consulter un professionnel de santé rapidement. Ces symptômes méritent une attention médicale.\n\nJe peux te localiser un centre de santé près de toi :",
+              `${explanation}\n\n${
+                wo ? 'Men naa la wone ker wu jamm wu jege ci yow :' : 'Je peux te localiser un centre de santé près de toi :'
+              }`,
               { topic: 'orientation', severity: urgencyLevel }
             ),
             showLocation: true,
@@ -1605,9 +1637,9 @@ export default function ChatScreen() {
             id: `bot-${Date.now()}`,
             role: 'bot',
             text: adaptText(
-              wo
-                ? 'Ci li ngay wax, bu baax nga wax ak professionnel de sante ngir am xam-xam bu leer ci sa waxtu.\n\nMen naa la wone ker wu jamm wu jege ci yow :'
-                : "D'après ce que tu me décris, il serait rassurant d'échanger avec une professionnelle de santé pour un avis adapté à ta situation.\n\nJe peux te localiser un centre de santé près de toi :",
+              `${explanation}\n\n${
+                wo ? 'Men naa la wone ker wu jamm wu jege ci yow :' : 'Je peux te localiser un centre de santé près de toi :'
+              }`,
               { topic: 'orientation' }
             ),
             showLocation: true,
@@ -1618,16 +1650,10 @@ export default function ChatScreen() {
           };
         }
 
-        const brief = BRIEF_RESPONSES[flow.articleIds[0]];
         return {
           id: `bot-${Date.now()}`,
           role: 'bot',
-          text: adaptText(
-            wo
-              ? `Ci li ngay wax, mangi la jox xam-xam :\n\n${brief?.wo ?? ''}\n\nBu symptomes yi di yees wala epp, waxal tabax.`
-              : `D'après ce que tu me décris :\n\n${brief?.fr ?? ''}\n\nSi les symptômes persistent ou s'aggravent, n'hésite pas à consulter un professionnel.`,
-            { topic: 'symptom' }
-          ),
+          text: adaptText(explanation, { topic: 'symptom' }),
           articles,
           urgencyLevel,
           followUpOptions: getAdaptiveFollowUpOptions(
@@ -1835,7 +1861,8 @@ export default function ChatScreen() {
       discreteMode,
       findRelevantArticles,
       isSevere,
-      resolveFlowUrgency,
+      getMatchedPathology,
+      buildExplanationText,
       lifeStage,
       personalization,
       sensitiveOrientation,
@@ -2511,6 +2538,22 @@ export default function ChatScreen() {
               value={input}
               onChangeText={setInput}
               onFocus={() => setShowChips(true)}
+              onKeyPress={(event) => {
+                if (Platform.OS !== 'web') {
+                  return;
+                }
+
+                const webEvent = event.nativeEvent as unknown as {
+                  key?: string;
+                  shiftKey?: boolean;
+                  preventDefault?: () => void;
+                };
+
+                if (webEvent.key === 'Enter' && !webEvent.shiftKey) {
+                  webEvent.preventDefault?.();
+                  handleSend();
+                }
+              }}
               placeholder={wo ? 'Waxal sa symptomes fii...' : 'Décris tes symptômes ici...'}
               placeholderTextColor="rgba(74,47,39,0.42)"
               style={styles.input}
