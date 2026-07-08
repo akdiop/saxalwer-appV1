@@ -1,10 +1,11 @@
 // @ts-nocheck
 
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
-};
+import { corsHeaders } from '../_shared/cors.ts';
+import { getCallerUserId } from '../_shared/auth.ts';
+import { checkRateLimit, getClientIp } from '../_shared/rateLimit.ts';
+
+const CHAT_RATE_LIMIT = 20;
+const CHAT_RATE_WINDOW_MS = 10 * 60 * 1000;
 
 type ChatAssistantRequest = {
   message?: string;
@@ -221,6 +222,22 @@ Deno.serve(async (request) => {
   }
 
   try {
+    const callerUserId = await getCallerUserId(request);
+    const bucketKey = callerUserId
+      ? `chat-assistant:user:${callerUserId}`
+      : `chat-assistant:ip:${getClientIp(request)}`;
+    const withinLimit = await checkRateLimit(bucketKey, CHAT_RATE_LIMIT, CHAT_RATE_WINDOW_MS);
+
+    if (!withinLimit) {
+      return new Response(JSON.stringify({ error: 'Too many requests, please try again later' }), {
+        status: 429,
+        headers: {
+          ...corsHeaders,
+          'Content-Type': 'application/json',
+        },
+      });
+    }
+
     const payload = (await request.json()) as ChatAssistantRequest;
     const message = payload.message?.trim();
     const openAiApiKey = Deno.env.get('OPENAI_API_KEY');

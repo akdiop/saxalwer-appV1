@@ -5,11 +5,12 @@ declare const Deno: {
   };
 };
 
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
-};
+import { corsHeaders } from '../_shared/cors.ts';
+import { getCallerUserId } from '../_shared/auth.ts';
+import { checkRateLimit, getClientIp } from '../_shared/rateLimit.ts';
+
+const EMAIL_RATE_LIMIT = 5;
+const EMAIL_RATE_WINDOW_MS = 60 * 60 * 1000;
 
 type EmailNotificationRequest = {
   subject?: string;
@@ -53,6 +54,19 @@ Deno.serve(async (request: Request) => {
   }
 
   try {
+    const callerUserId = await getCallerUserId(request);
+    const bucketKey = callerUserId
+      ? `send-email-notification:user:${callerUserId}`
+      : `send-email-notification:ip:${getClientIp(request)}`;
+    const withinLimit = await checkRateLimit(bucketKey, EMAIL_RATE_LIMIT, EMAIL_RATE_WINDOW_MS);
+
+    if (!withinLimit) {
+      return new Response(JSON.stringify({ error: 'Too many requests, please try again later' }), {
+        status: 429,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
     const resendApiKey = Deno.env.get('RESEND_API_KEY');
     const to = Deno.env.get('SAXALWER_NOTIFICATION_TO');
     const from = Deno.env.get('SAXALWER_NOTIFICATION_FROM');

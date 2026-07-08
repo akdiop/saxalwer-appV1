@@ -1,6 +1,5 @@
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import '../utils/storageKeyMigration';
 import { ActionTrackingProvider } from '../context/ActionTrackingContext';
 import { AppProvider } from '../context/appcontext';
 import { OnboardingProvider } from '../context/OnboardingContext';
