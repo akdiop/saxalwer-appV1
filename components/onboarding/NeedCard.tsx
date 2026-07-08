@@ -8,6 +8,7 @@ type NeedCardProps = {
   icon: React.ComponentProps<typeof Feather>['name'];
   tint: 'sage' | 'sand';
   selected?: boolean;
+  badge?: 'principal' | 'secondaire';
   onPress: () => void;
 };
 
@@ -34,15 +35,22 @@ const TONES = {
   },
 } as const;
 
+const BADGES = {
+  principal: { label: 'Principal', background: '#1A3C34', color: '#FFFFFF' },
+  secondaire: { label: 'Secondaire', background: '#D39B83', color: '#FFFFFF' },
+} as const;
+
 export default function NeedCard({
   label,
   subtitle,
   icon,
   tint,
   selected = false,
+  badge,
   onPress,
 }: NeedCardProps) {
   const tone = TONES[tint];
+  const badgeStyle = badge ? BADGES[badge] : null;
 
   return (
     <Pressable
@@ -58,9 +66,15 @@ export default function NeedCard({
       ]}
     >
       <View style={styles.topRow}>
-        <View style={[styles.iconWrap, { backgroundColor: tone.iconBg }]}>
-          <Feather name={icon} size={24} color={tone.icon} />
-        </View>
+        {badgeStyle ? (
+          <View style={[styles.badge, { backgroundColor: badgeStyle.background }]}>
+            <Text style={[styles.badgeText, { color: badgeStyle.color }]}>{badgeStyle.label}</Text>
+          </View>
+        ) : (
+          <View style={[styles.iconWrap, { backgroundColor: tone.iconBg }]}>
+            <Feather name={icon} size={20} color={tone.icon} />
+          </View>
+        )}
 
         <View
           style={[
@@ -69,9 +83,15 @@ export default function NeedCard({
             selected && { backgroundColor: tone.selected },
           ]}
         >
-          {selected ? <View style={styles.checkInner} /> : null}
+          {selected ? <Feather name="check" size={13} color="#FFFFFF" /> : null}
         </View>
       </View>
+
+      {badgeStyle ? (
+        <View style={[styles.iconWrap, styles.iconWrapAfterBadge, { backgroundColor: tone.iconBg }]}>
+          <Feather name={icon} size={20} color={tone.icon} />
+        </View>
+      ) : null}
 
       <View style={styles.textWrap}>
         <Text style={[styles.label, { color: tone.title }]}>{label}</Text>
@@ -86,6 +106,12 @@ export default function NeedCard({
 
 const styles = StyleSheet.create({
   card: {
+    minHeight: 152,
+    borderRadius: 22,
+    borderWidth: 1.5,
+    paddingHorizontal: 16,
+    paddingTop: 16,
+    paddingBottom: 16,
     minHeight: 146,
     borderRadius: 26,
     borderWidth: 2,
@@ -110,14 +136,30 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
     justifyContent: 'space-between',
   },
+  badge: {
+    borderRadius: 999,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+  },
+  badgeText: {
+    fontSize: 11,
+    fontWeight: '700',
+  },
   iconWrap: {
-    width: 62,
-    height: 62,
-    borderRadius: 31,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     alignItems: 'center',
     justifyContent: 'center',
   },
+  iconWrapAfterBadge: {
+    marginTop: 10,
+  },
   checkCircle: {
+    width: 26,
+    height: 26,
+    borderRadius: 13,
+    borderWidth: 1.5,
     width: 30,
     height: 30,
     borderRadius: 15,
@@ -126,25 +168,18 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: 'rgba(255,255,255,0.65)',
   },
-  checkInner: {
-    width: 12,
-    height: 12,
-    borderRadius: 6,
-    backgroundColor: '#FFFFFF',
-  },
   textWrap: {
-    marginTop: 18,
-    paddingRight: 42,
-    gap: 6,
+    marginTop: 12,
+    gap: 4,
   },
   label: {
-    fontSize: 22,
-    lineHeight: 28,
+    fontSize: 16,
+    lineHeight: 21,
     fontWeight: '700',
   },
   subtitle: {
-    fontSize: 13,
-    lineHeight: 18,
+    fontSize: 12,
+    lineHeight: 16,
     fontWeight: '600',
   },
   ringLarge: {

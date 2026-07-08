@@ -34,6 +34,13 @@ const C = {
   sage: '#7A8C5A',
 };
 
+const HUB_RESSOURCES_ITEM = {
+  icon: <Feather name="star" size={22} color={C.gold} />,
+  label: 'Hub Ressources',
+  subtitle: 'Tout au même endroit',
+  route: '/ressources',
+};
+
 const menuSections = [
   {
     title: 'PRINCIPAL',
@@ -151,6 +158,25 @@ export default function HamburgerMenu({
         </View>
 
         <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: 32 }} showsVerticalScrollIndicator={false}>
+          <View style={styles.menuSection}>
+            <View style={styles.menuCard}>
+              <Pressable
+                style={styles.menuItem}
+                onPress={() => {
+                  onClose?.();
+                  onNavigate?.(HUB_RESSOURCES_ITEM.route);
+                }}
+              >
+                <View style={styles.menuIconWrap}>{HUB_RESSOURCES_ITEM.icon}</View>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.menuItemLabel}>{HUB_RESSOURCES_ITEM.label}</Text>
+                  <Text style={styles.menuItemSubtitle}>{HUB_RESSOURCES_ITEM.subtitle}</Text>
+                </View>
+                <Feather name="chevron-right" size={18} color={C.muted} />
+              </Pressable>
+            </View>
+          </View>
+
           {visibleSections.map((section) => (
             <View key={section.title} style={styles.menuSection}>
               <Text style={styles.menuSectionTitle}>{section.title}</Text>

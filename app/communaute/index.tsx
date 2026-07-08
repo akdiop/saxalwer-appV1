@@ -32,7 +32,7 @@ import { useSpeak } from '../../hooks/usespeak';
 const TEXT = {
   fr: {
     title: 'Espace de discussion',
-    subtitle: 'Échange avec des femmes qui te comprennent',
+    subtitle: 'Connecte-toi avec des femmes qui te comprennent',
     secureTitle: 'Espace sécurisé et confidentiel',
     secureDesc:
       "Tes échanges sont privés. Tu peux choisir d'être anonyme. Signale tout message inapproprié.",
@@ -316,6 +316,38 @@ export default function CommunityRoomsScreen() {
             />
           ) : null}
 
+          <Text style={styles.thematicTitle}>{copy.thematic}</Text>
+
+          <View style={styles.roomsWrap}>
+            {THEMATIC_ROOMS.map((room) => (
+              <Pressable
+                key={room.id}
+                onPress={() => {
+                  router.push(`/communaute/${room.id}` as never);
+                  if (oralMode) {
+                    speak(language === 'fr' ? room.titleFr : room.titleWo);
+                  }
+                }}
+                style={({ pressed }) => [
+                  styles.roomCard,
+                  { borderColor: `${room.color}40` },
+                  pressed && styles.roomCardPressed,
+                ]}
+              >
+                <View style={[styles.roomIconWrap, { backgroundColor: `${room.color}22` }]}>
+                  <Ionicons name={room.iconName} size={24} color={room.color} />
+                </View>
+
+                <View style={styles.roomTextWrap}>
+                  <Text style={styles.roomTitle}>{language === 'fr' ? room.titleFr : room.titleWo}</Text>
+                  <Text style={styles.roomDesc}>{language === 'fr' ? room.descFr : room.descWo}</Text>
+                </View>
+
+                <Ionicons name="chatbubble-ellipses-outline" size={20} color={room.color} />
+              </Pressable>
+            ))}
+          </View>
+
           <View style={styles.featurePanel}>
             <View style={styles.featurePanelHeader}>
               <View style={[styles.featureIconWrap, { backgroundColor: 'rgba(26,60,52,0.10)' }]}>
@@ -393,38 +425,6 @@ export default function CommunityRoomsScreen() {
                 </View>
               ))}
             </View>
-          </View>
-
-          <Text style={styles.thematicTitle}>{copy.thematic}</Text>
-
-          <View style={styles.roomsWrap}>
-            {THEMATIC_ROOMS.map((room) => (
-              <Pressable
-                key={room.id}
-                onPress={() => {
-                  router.push(`/communaute/${room.id}` as never);
-                  if (oralMode) {
-                    speak(language === 'fr' ? room.titleFr : room.titleWo);
-                  }
-                }}
-                style={({ pressed }) => [
-                  styles.roomCard,
-                  { borderColor: `${room.color}40` },
-                  pressed && styles.roomCardPressed,
-                ]}
-              >
-                <View style={[styles.roomIconWrap, { backgroundColor: `${room.color}22` }]}>
-                  <Ionicons name={room.iconName} size={24} color={room.color} />
-                </View>
-
-                <View style={styles.roomTextWrap}>
-                  <Text style={styles.roomTitle}>{language === 'fr' ? room.titleFr : room.titleWo}</Text>
-                  <Text style={styles.roomDesc}>{language === 'fr' ? room.descFr : room.descWo}</Text>
-                </View>
-
-                <Ionicons name="chatbubble-ellipses-outline" size={20} color={room.color} />
-              </Pressable>
-            ))}
           </View>
         </ScrollView>
 
