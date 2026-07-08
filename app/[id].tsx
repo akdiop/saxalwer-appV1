@@ -17,6 +17,7 @@ import ConsultationPrep from '../components/ConsultationPrep';
 import FicheEducative from '../components/FicheEducative';
 import SavedQuestions from '../components/SavedQuestions';
 import UrgencyBadge from '../components/UrgencyBadge';
+import { Fonts } from '../constants/theme';
 import type { PersonalizationContext } from '../context/appcontext';
 import { useApp } from '../context/appcontext';
 import { ARTICLES } from '../data/articles';
@@ -455,6 +456,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     textAlign: 'center',
     marginBottom: 8,
+    fontFamily: Fonts.serif,
   },
   notFoundCopy: {
     fontSize: 14,
@@ -592,6 +594,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: BASE.deepGreen,
     marginBottom: 12,
+    fontFamily: Fonts.serif,
   },
   titleRow: {
     flexDirection: 'row',
@@ -687,6 +690,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: BASE.deepGreen,
     marginBottom: 12,
+    fontFamily: Fonts.serif,
   },
   headingSpaced: {
     marginTop: 18,
