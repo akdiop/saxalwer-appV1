@@ -23,6 +23,7 @@ type GlossaryInlineProps = {
   text: string;
   language?: 'fr' | 'wo';
   style?: StyleProp<TextStyle>;
+  allowedTerms?: ReadonlySet<string>;
 };
 
 type GlossaryTextProps = GlossaryCardProps | GlossaryInlineProps;
@@ -43,7 +44,7 @@ function capitalizeGlossaryTerm(term: string) {
   return term.charAt(0).toUpperCase() + term.slice(1);
 }
 
-function buildParts(text: string): MatchPart[] {
+function findMatches(text: string) {
   const matches: { start: number; end: number; raw: string; key: string }[] = [];
 
   SORTED_TERMS.forEach((term) => {
@@ -62,6 +63,35 @@ function buildParts(text: string): MatchPart[] {
   });
 
   matches.sort((a, b) => a.start - b.start);
+  return matches;
+}
+
+export function findGlossaryTermKeys(text: string): string[] {
+  const keys: string[] = [];
+
+  findMatches(text).forEach((match) => {
+    if (!keys.includes(match.key)) {
+      keys.push(match.key);
+    }
+  });
+
+  return keys;
+}
+
+function buildParts(text: string, allowedTerms?: ReadonlySet<string>): MatchPart[] {
+  let matches = findMatches(text);
+
+  if (allowedTerms) {
+    const linked = new Set<string>();
+    matches = matches.filter((match) => {
+      if (!allowedTerms.has(match.key) || linked.has(match.key)) {
+        return false;
+      }
+
+      linked.add(match.key);
+      return true;
+    });
+  }
 
   if (matches.length === 0) {
     return [{ type: 'text', value: text }];
@@ -94,7 +124,7 @@ function buildParts(text: string): MatchPart[] {
 export function GlossaryText(props: GlossaryTextProps) {
   const [activeTerm, setActiveTerm] = useState<string | null>(null);
   const parts = useMemo(
-    () => ('text' in props ? buildParts(props.text) : []),
+    () => ('text' in props ? buildParts(props.text, props.allowedTerms) : []),
     [props]
   );
 
@@ -111,16 +141,15 @@ export function GlossaryText(props: GlossaryTextProps) {
             }
 
             return (
-              <React.Fragment key={`term-${part.lookupKey}-${index}`}>
-                <Text>{part.value}</Text>
-                <Text
-                  accessibilityRole="button"
-                  onPress={() => setActiveTerm(part.lookupKey)}
-                  style={styles.inlineQuestion}
-                >
-                  {' '}?{' '}
-                </Text>
-              </React.Fragment>
+              <Text
+                key={`term-${part.lookupKey}-${index}`}
+                accessibilityRole="button"
+                accessibilityHint="Voir la définition"
+                onPress={() => setActiveTerm(part.lookupKey)}
+                style={styles.termLink}
+              >
+                {part.value}
+              </Text>
             );
           })}
         </Text>
@@ -176,17 +205,10 @@ const styles = StyleSheet.create({
   },
   term: { fontSize: 16, fontWeight: '700', color: C.deepGreen, marginBottom: 6 },
   definition: { fontSize: 15, color: C.cocoa, lineHeight: 22 },
-  inlineQuestion: {
-    color: C.deepGreen,
-    backgroundColor: 'rgba(26,60,52,0.06)',
-    borderColor: C.border,
-    borderWidth: 1,
-    fontSize: 11,
-    fontWeight: '700',
-    borderRadius: 999,
-    overflow: 'hidden',
-    paddingHorizontal: 6,
-    paddingVertical: 1,
+  termLink: {
+    textDecorationLine: 'underline',
+    textDecorationStyle: 'dotted',
+    textDecorationColor: C.copper,
   },
   overlay: {
     flex: 1,
