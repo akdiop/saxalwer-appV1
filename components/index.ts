@@ -31,9 +31,5 @@ export { default as GlossaryText } from "./article/GlossaryText";
 export { default as LifeStagePoster } from "./article/LifeStagePoster";
 export { default as LocationFinder } from "./article/LocationFinder";
 
-// UI components
-export { default as LanguageSelection } from "./ui/LanguageSelection";
-export { default as LifeSituationSelection } from "./ui/LifeSituationSelection";
-
 // Add more exports for onboarding, profile, tutorial, etc. as needed
 

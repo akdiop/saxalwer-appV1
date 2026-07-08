@@ -581,21 +581,6 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 		wo: 'Jàng bu xam ci yaram bi, sexualité, contraception ak relations bu wér. Droit la ci bépp jigéen bu ndaw.',
 		category: 'general',
 	},
-};
-
-// Catégories avec libellés bilingues
-export const GLOSSARY_CATEGORIES: Record<string, { fr: string; wo: string }> = {
-	anatomie: { fr: 'Anatomie & Corps', wo: 'Yaram gi' },
-	menstruation: { fr: 'Menstruation & Cycles', wo: 'Weer gi' },
-	contraception: { fr: 'Contraception', wo: 'Contraception' },
-	grossesse: { fr: 'Grossesse & Accouchement', wo: 'Gàtt ak Fànnaan' },
-	fertilite: { fr: 'Fertilité', wo: 'Fertilité' },
-	ist: { fr: 'IST & Infections', wo: 'IST ak Feebar' },
-	depistage: { fr: 'Dépistage & Examens', wo: 'Dépistage ak Examens' },
-	pathologie: { fr: 'Pathologies', wo: 'Feebar yi' },
-	general: { fr: 'Droits & Éducation', wo: 'Droits ak Jàng' },
-
-
 	vaginisme: {
 		fr: "Contraction involontaire des muscles autour de l'entrée du vagin, qui rend la pénétration douloureuse ou impossible. Ce n'est pas volontaire et cela se soigne très bien.",
 		wo: 'Jaŋ gu yaram bu ñu koy jariñ boppam ci wër bunt vagin bi, bu tax dugg-dugg di metti walla mënatul a am. Du coobareedi te mën nañu ko faj bu baax.',
@@ -656,6 +641,19 @@ export const GLOSSARY_CATEGORIES: Record<string, { fr: string; wo: string }> = {
 		wo: 'Produit (bu gën ci ndox) bu di yombal séy te di wàññi coono bu noyy. Jëf ju yomb ngir yomb, te amul kersa ci wax ko.',
 		category: 'general',
 	},
+};
+
+// Catégories avec libellés bilingues
+export const GLOSSARY_CATEGORIES: Record<string, { fr: string; wo: string }> = {
+	anatomie: { fr: 'Anatomie & Corps', wo: 'Yaram gi' },
+	menstruation: { fr: 'Menstruation & Cycles', wo: 'Weer gi' },
+	contraception: { fr: 'Contraception', wo: 'Contraception' },
+	grossesse: { fr: 'Grossesse & Accouchement', wo: 'Gàtt ak Fànnaan' },
+	fertilite: { fr: 'Fertilité', wo: 'Fertilité' },
+	ist: { fr: 'IST & Infections', wo: 'IST ak Feebar' },
+	depistage: { fr: 'Dépistage & Examens', wo: 'Dépistage ak Examens' },
+	pathologie: { fr: 'Pathologies', wo: 'Feebar yi' },
+	general: { fr: 'Droits & Éducation', wo: 'Droits ak Jàng' },
 };
 
 // Termes triés par longueur décroissante pour matcher les plus longs d'abord

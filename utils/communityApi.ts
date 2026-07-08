@@ -4,7 +4,7 @@ import {
   DEFAULT_COMMUNITY_PROFILE,
   THEMATIC_ROOMS,
 } from '../data/community';
-import { supabaseConfig } from '../lib/supabase';
+import { supabase, supabaseConfig } from '../lib/supabase';
 import { secureStorage } from './secureStorage';
 
 const COMMUNITY_PROFILE_KEY = 'saxalwer_community_profile';
@@ -41,6 +41,24 @@ type QueuedMessage = SendMessageInput & {
 const buildApiUrl = (path: string) => {
   return `${functionsBaseUrl}/community${path}`;
 };
+
+// Community access now requires a real Supabase session: the anon key alone
+// no longer authorizes reads or writes (see the 20260708090000 migration).
+// Without a session we behave like the offline/local-only path.
+const getAccessToken = async (): Promise<string | null> => {
+  try {
+    const { data } = await supabase.auth.getSession();
+    return data.session?.access_token ?? null;
+  } catch {
+    return null;
+  }
+};
+
+const buildAuthHeaders = (token: string) => ({
+  'Content-Type': 'application/json',
+  Authorization: `Bearer ${token}`,
+  ...(publicAnonKey ? { apikey: publicAnonKey } : {}),
+});
 
 const makeId = () => `${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
 const normalizePseudonym = (value: string) => value.trim().replace(/\s+/g, ' ').slice(0, 32);
@@ -192,15 +210,16 @@ const replaceQueuedMessage = async (
 };
 
 const sendRemoteMessage = async (input: SendMessageInput) => {
+  const token = await getAccessToken();
+
+  if (!token) {
+    throw new Error('Not authenticated');
+  }
+
   const response = await fetch(buildApiUrl(`/rooms/${input.roomId}/messages`), {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${publicAnonKey}`,
-      ...(publicAnonKey ? { apikey: publicAnonKey } : {}),
-    },
+    headers: buildAuthHeaders(token),
     body: JSON.stringify({
-      userId: input.userId,
       userName: input.userName,
       text: input.text,
       isAnonymous: input.isAnonymous,
@@ -264,6 +283,28 @@ export const ensureCommunityProfile = async (): Promise<CommunityProfile> => {
 };
 
 export const getCommunityUserId = async (fallbackName: string) => {
+  if (communityHasRemoteApi) {
+    const token = await getAccessToken();
+
+    if (token) {
+      try {
+        const response = await fetch(buildApiUrl('/profile'), {
+          headers: buildAuthHeaders(token),
+        });
+
+        if (response.ok) {
+          const data = (await response.json()) as { participantKey?: string };
+          if (data.participantKey) {
+            await secureStorage.setItem(COMMUNITY_USER_ID_KEY, data.participantKey);
+            return data.participantKey;
+          }
+        }
+      } catch {
+        // Fall back to the local identifier below.
+      }
+    }
+  }
+
   const raw = await secureStorage.getItem(COMMUNITY_USER_ID_KEY);
   if (raw) {
     return raw;
@@ -285,12 +326,15 @@ export const loadRoomMessages = async (
     return localMessages;
   }
 
+  const token = await getAccessToken();
+
+  if (!token) {
+    return localMessages;
+  }
+
   try {
     const response = await fetch(buildApiUrl(`/rooms/${roomId}/messages`), {
-      headers: {
-        Authorization: `Bearer ${publicAnonKey}`,
-        ...(publicAnonKey ? { apikey: publicAnonKey } : {}),
-      },
+      headers: buildAuthHeaders(token),
     });
 
     if (response.ok) {
@@ -313,7 +357,7 @@ export const loadRoomMessages = async (
 
 export const joinCommunityRoom = async (
   roomId: string,
-  userId: string,
+  _userId: string,
   userName: string,
   options: CommunityApiOptions = {}
 ) => {
@@ -321,15 +365,17 @@ export const joinCommunityRoom = async (
     return;
   }
 
+  const token = await getAccessToken();
+
+  if (!token) {
+    return;
+  }
+
   try {
     await fetch(buildApiUrl('/rooms/join'), {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${publicAnonKey}`,
-        ...(publicAnonKey ? { apikey: publicAnonKey } : {}),
-      },
-      body: JSON.stringify({ roomId, userId, userName }),
+      headers: buildAuthHeaders(token),
+      body: JSON.stringify({ roomId, userName }),
     });
   } catch {
     // Silent fail to preserve chat usability in local mode.
@@ -414,22 +460,19 @@ export const reportMessage = async (
   options: CommunityApiOptions = {}
 ) => {
   if (communityHasRemoteApi && !options.offline) {
-    try {
-      await fetch(buildApiUrl(`/messages/${messageId}/report`), {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${publicAnonKey}`,
-          ...(publicAnonKey ? { apikey: publicAnonKey } : {}),
-        },
-        body: JSON.stringify({
-          userId,
-          reason: 'inappropriate',
-        }),
-      });
-      return;
-    } catch {
-      // Keep local fallback path below.
+    const token = await getAccessToken();
+
+    if (token) {
+      try {
+        await fetch(buildApiUrl(`/messages/${messageId}/report`), {
+          method: 'POST',
+          headers: buildAuthHeaders(token),
+          body: JSON.stringify({ reason: 'inappropriate' }),
+        });
+        return;
+      } catch {
+        // Keep local fallback path below.
+      }
     }
   }
 
