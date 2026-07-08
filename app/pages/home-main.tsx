@@ -555,7 +555,7 @@ export default function HomeMainScreen() {
 
         <Text style={styles.sectionTitle}>Parcours & ressources</Text>
         <HorizontalScroll itemMinWidth={292} gap={14}>
-          <Pressable onPress={() => router.push('/profil' as never)}>
+          <Pressable onPress={() => router.push(`/etape/${lifeStage}` as never)}>
             <LifeStagePoster
               title="Découvrir mon rythme"
               stage={lifeStage}

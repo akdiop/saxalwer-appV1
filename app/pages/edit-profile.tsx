@@ -303,7 +303,7 @@ function EditProfileContent() {
           </Pressable>
 
           <View style={styles.headerTitleWrap}>
-            <Text style={styles.headerTitle}>{wo ? 'Soppi sa profil' : 'Modifier mon profil'}</Text>
+            <Text style={styles.headerTitle}>{wo ? 'Soppi sa profil' : 'Modifier Mon Profil'}</Text>
             <Text style={styles.headerSubtitle}>
               {wo ? 'Sa xibaarkat' : 'Tes informations personnelles'}
             </Text>
