@@ -18,7 +18,7 @@ export function useSpeak() {
 			speakingRef.current = true;
 
 			Speech.speak(text, {
-				language: language === 'wo' ? 'fr-FR' : 'fr-FR',
+				language: language === 'wo' ? 'fr-SN' : 'fr-FR',
 				rate: 0.85,
 				pitch: 1.0,
 				onDone: () => {

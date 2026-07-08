@@ -16,6 +16,7 @@ import {
   View,
 } from 'react-native';
 
+import OrientationHistory from '../components/OrientationHistory';
 import NotificationCategoryCard, {
   NotificationFrequency,
 } from '../components/profile/NotificationCategoryCard';
@@ -575,6 +576,11 @@ function ProfilContent() {
               </View>
               <Ionicons name="chevron-forward" size={18} color={colors.deepGreen} />
             </Pressable>
+          </View>
+
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>Historique d&apos;orientation</Text>
+            <OrientationHistory maxItems={5} />
           </View>
 
           <View style={styles.section}>

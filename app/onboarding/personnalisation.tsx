@@ -17,6 +17,7 @@ import BackButton from '../../components/onboarding/BackButton';
 import StepIndicator from '../../components/onboarding/StepIndicator';
 import { useApp, type GoalId, type PersonalizationContext } from '../../context/appcontext';
 import { useOnboarding } from '../../context/OnboardingContext';
+import { computeDigitalAutonomy } from '../../lib/scoring/digitalAutonomy';
 
 const COLORS = {
   bg: '#F7F0E4',
@@ -216,6 +217,8 @@ export default function PersonnalisationScreen() {
     setLifeSituation,
     saveOrientation,
     completeOnboarding,
+    hasCompletedTutorial,
+    setExperienceMode,
   } = useApp();
 
   const screenWidth = Dimensions.get('window').width;
@@ -311,6 +314,17 @@ export default function PersonnalisationScreen() {
           nextPersonalization.privacyLevel === 'very-high'
       );
       setLifeSituation(resolvedSituation);
+
+      // Score d'autonomie numérique (06_Contexte_Normes_Silence, items 19-23) :
+      // calculé dès la fin de l'onboarding pour proposer le bon mode par
+      // défaut, au lieu d'attendre une visite manuelle du profil numérique.
+      const autonomy = computeDigitalAutonomy({
+        educationLevel: nextPersonalization.educationLevel,
+        audioPreference: nextPersonalization.audioPreference,
+        privacyLevel: nextPersonalization.privacyLevel,
+        completedTutorial: hasCompletedTutorial,
+      });
+      setExperienceMode(autonomy.recommendedMode);
       saveOrientation({
         answers: {
           ageRange: nextPersonalization.ageRange,

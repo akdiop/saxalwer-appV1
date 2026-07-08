@@ -7,7 +7,12 @@ import type { Article } from '../data/articles';
 import { supabaseConfig } from '../lib/supabase';
 
 export type ChatAssistantTopic = 'symptom' | 'orientation' | 'definition' | 'fallback';
-export type ChatAssistantSeverity = 'normal' | 'urgent';
+export type ChatAssistantSeverity =
+  | 'information'
+  | 'prevention'
+  | 'consultation'
+  | 'prioritaire'
+  | 'urgence';
 export type ChatAssistantLanguage = 'fr' | 'wo';
 export type ChatAssistantLifeStage =
   | 'adolescent'
@@ -80,7 +85,13 @@ type ChatAssistantRequest = {
 
 const CHAT_ASSISTANT_FUNCTION_NAME = 'chat-assistant';
 const VALID_TOPICS: ChatAssistantTopic[] = ['symptom', 'orientation', 'definition', 'fallback'];
-const VALID_SEVERITIES: ChatAssistantSeverity[] = ['normal', 'urgent'];
+const VALID_SEVERITIES: ChatAssistantSeverity[] = [
+  'information',
+  'prevention',
+  'consultation',
+  'prioritaire',
+  'urgence',
+];
 
 export const chatAssistantHasRemoteApi = Boolean(
   supabaseConfig.functionsBaseUrl && supabaseConfig.publicKey
@@ -151,7 +162,7 @@ const normalizeReply = (raw: unknown): ChatAssistantReply | null => {
     : 'fallback';
   const severity = VALID_SEVERITIES.includes(candidate.severity as ChatAssistantSeverity)
     ? (candidate.severity as ChatAssistantSeverity)
-    : 'normal';
+    : 'information';
   const articleIds = Array.isArray(candidate.articleIds)
     ? candidate.articleIds
         .filter((value): value is number => typeof value === 'number' && Number.isFinite(value))
