@@ -22,6 +22,7 @@ import NotificationCategoryCard, {
 import ProfileRowItem from '../components/profile/ProfileRowItem';
 import ProfileStatCard from '../components/profile/ProfileStatCard';
 import { colors } from '../constants/colors';
+import { Fonts } from '../constants/theme';
 import { useProfileMock } from '../context/ProfileMockContext';
 import { useApp } from '../context/appcontext';
 import { ARTICLES } from '../data/mockArticles';
@@ -943,6 +944,7 @@ const styles = StyleSheet.create({
     fontSize: 28,
     fontWeight: '800',
     letterSpacing: 0.3,
+    fontFamily: Fonts.serif,
   },
   headerSubtitle: {
     marginTop: 4,
