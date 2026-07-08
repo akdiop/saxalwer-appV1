@@ -54,6 +54,12 @@ function normalizeSearchValue(value: string) {
     .toLowerCase();
 }
 
+const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+
+function getFirstLetter(term: string) {
+  return normalizeSearchValue(term).charAt(0).toUpperCase();
+}
+
 function getSearchScore(item: GlossaryItem, query: string) {
   if (!query) {
     return 0;
@@ -132,6 +138,35 @@ function getToneLabel(
   return 'Ton clair et simple';
 }
 
+function GlossaryCard({
+  term,
+  entry,
+  wo,
+  isExpanded,
+  onPress,
+}: {
+  term: string;
+  entry: GlossaryEntry;
+  wo: boolean;
+  isExpanded: boolean;
+  onPress: () => void;
+}) {
+  return (
+    <Pressable onPress={onPress} style={styles.card}>
+      <View style={[styles.cardTop, isExpanded && styles.cardTopExpanded]}>
+        <Text style={styles.cardTerm}>{capitalizeGlossaryTerm(term)}</Text>
+        <View style={styles.badge}>
+          <Text style={styles.badgeText}>
+            {wo ? GLOSSARY_CATEGORIES[entry.category].wo : GLOSSARY_CATEGORIES[entry.category].fr}
+          </Text>
+        </View>
+        <Feather name={isExpanded ? 'chevron-up' : 'chevron-down'} size={18} color={`${COLORS.cocoa}88`} />
+      </View>
+      {isExpanded ? <Text style={styles.cardDefinition}>{wo ? entry.wo : entry.fr}</Text> : null}
+    </Pressable>
+  );
+}
+
 export default function GlossaireScreen() {
   const router = useRouter();
   const { language, trackGlossaryView, personalization } = useApp();
@@ -139,6 +174,9 @@ export default function GlossaireScreen() {
   const [query, setQuery] = React.useState('');
   const [activeTheme, setActiveTheme] = React.useState<ThemeKey>('all');
   const [expandedTerm, setExpandedTerm] = React.useState<string | null>(null);
+  const [activeLetter, setActiveLetter] = React.useState<string | null>(null);
+  const scrollViewRef = React.useRef<ScrollView>(null);
+  const letterOffsets = React.useRef<Record<string, number>>({});
 
   const themeOptions = React.useMemo(
     () => [
@@ -181,6 +219,40 @@ export default function GlossaireScreen() {
     [glossaryItems, query]
   );
 
+  const isBrowsing = !query;
+
+  const letterSections = React.useMemo(() => {
+    if (!isBrowsing) {
+      return [];
+    }
+
+    const sections: { letter: string; items: RankedGlossaryItem[] }[] = [];
+    for (const item of glossaryItems) {
+      const letter = getFirstLetter(item.term);
+      const lastSection = sections[sections.length - 1];
+      if (lastSection && lastSection.letter === letter) {
+        lastSection.items.push(item);
+      } else {
+        sections.push({ letter, items: [item] });
+      }
+    }
+    return sections;
+  }, [glossaryItems, isBrowsing]);
+
+  const availableLetters = React.useMemo(
+    () => new Set(letterSections.map((section) => section.letter)),
+    [letterSections]
+  );
+
+  const scrollToLetter = (letter: string) => {
+    const y = letterOffsets.current[letter];
+    if (y === undefined || !scrollViewRef.current) {
+      return;
+    }
+    setActiveLetter(letter);
+    scrollViewRef.current.scrollTo({ y: Math.max(0, y - 12), animated: true });
+  };
+
   const highlightedThemeLabel =
     activeTheme === 'all'
       ? wo
@@ -194,7 +266,26 @@ export default function GlossaireScreen() {
 
   return (
     <SafeAreaView style={styles.safe}>
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        ref={scrollViewRef}
+        contentContainerStyle={styles.content}
+        showsVerticalScrollIndicator={false}
+        scrollEventThrottle={32}
+        onScroll={(event) => {
+          if (!isBrowsing) {
+            return;
+          }
+          const y = event.nativeEvent.contentOffset.y;
+          let current: string | null = null;
+          for (const section of letterSections) {
+            const offset = letterOffsets.current[section.letter];
+            if (offset !== undefined && offset - 60 <= y) {
+              current = section.letter;
+            }
+          }
+          setActiveLetter(current);
+        }}
+      >
         <View style={styles.header}>
           <Pressable onPress={() => router.back()} style={styles.backBtn}>
             <Text style={styles.backBtnText}>{wo ? 'Retour' : 'Retour'}</Text>
@@ -307,42 +398,79 @@ export default function GlossaireScreen() {
                   : 'Essaie un autre mot-clé ou élargis le thème choisi.'}
               </Text>
             </View>
-          ) : (
-            glossaryItems.map(({ term, entry }) => {
-              const isExpanded = expandedTerm === term;
-              return (
-                <Pressable
-                  key={term}
-                  onPress={() => {
-                    trackGlossaryView(term);
-                    setExpandedTerm(isExpanded ? null : term);
+          ) : isBrowsing ? (
+            letterSections.map((section) => (
+              <View key={section.letter}>
+                <View
+                  style={styles.letterHeaderRow}
+                  onLayout={(event) => {
+                    letterOffsets.current[section.letter] = event.nativeEvent.layout.y;
                   }}
-                  style={styles.card}
                 >
-                  <View style={[styles.cardTop, isExpanded && styles.cardTopExpanded]}>
-                    <Text style={styles.cardTerm}>{capitalizeGlossaryTerm(term)}</Text>
-                    <View style={styles.badge}>
-                      <Text style={styles.badgeText}>
-                        {wo
-                          ? GLOSSARY_CATEGORIES[entry.category].wo
-                          : GLOSSARY_CATEGORIES[entry.category].fr}
-                      </Text>
-                    </View>
-                    <Feather
-                      name={isExpanded ? 'chevron-up' : 'chevron-down'}
-                      size={18}
-                      color={`${COLORS.cocoa}88`}
-                    />
+                  <View style={styles.letterBadge}>
+                    <Text style={styles.letterBadgeText}>{section.letter}</Text>
                   </View>
-                  {isExpanded ? (
-                    <Text style={styles.cardDefinition}>{wo ? entry.wo : entry.fr}</Text>
-                  ) : null}
-                </Pressable>
-              );
-            })
+                </View>
+                {section.items.map(({ term, entry }) => (
+                  <GlossaryCard
+                    key={term}
+                    term={term}
+                    entry={entry}
+                    wo={wo}
+                    isExpanded={expandedTerm === term}
+                    onPress={() => {
+                      trackGlossaryView(term);
+                      setExpandedTerm(expandedTerm === term ? null : term);
+                    }}
+                  />
+                ))}
+              </View>
+            ))
+          ) : (
+            glossaryItems.map(({ term, entry }) => (
+              <GlossaryCard
+                key={term}
+                term={term}
+                entry={entry}
+                wo={wo}
+                isExpanded={expandedTerm === term}
+                onPress={() => {
+                  trackGlossaryView(term);
+                  setExpandedTerm(expandedTerm === term ? null : term);
+                }}
+              />
+            ))
           )}
         </View>
       </ScrollView>
+
+      {isBrowsing ? (
+        <View style={styles.alphabetIndex} pointerEvents="box-none">
+          {ALPHABET.map((letter) => {
+            const available = availableLetters.has(letter);
+            const isActive = activeLetter === letter;
+            return (
+              <Pressable
+                key={letter}
+                disabled={!available}
+                onPress={() => scrollToLetter(letter)}
+                hitSlop={2}
+                style={styles.alphabetIndexItem}
+              >
+                <Text
+                  style={[
+                    styles.alphabetIndexText,
+                    !available && styles.alphabetIndexTextDisabled,
+                    isActive && styles.alphabetIndexTextActive,
+                  ]}
+                >
+                  {letter}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </View>
+      ) : null}
     </SafeAreaView>
   );
 }
@@ -446,7 +574,49 @@ const styles = StyleSheet.create({
   },
   themeChipText: { fontSize: 12, color: COLORS.cocoa, fontWeight: '600' },
   themeChipTextActive: { color: COLORS.copper },
-  list: { gap: 10 },
+  list: { gap: 10, paddingRight: 22 },
+  letterHeaderRow: {
+    marginTop: 8,
+    marginBottom: 4,
+  },
+  letterBadge: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: 'rgba(181,98,42,0.10)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  letterBadgeText: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: COLORS.copper,
+    fontFamily: Fonts.serif,
+  },
+  alphabetIndex: {
+    position: 'absolute',
+    right: 2,
+    top: '18%',
+    bottom: '10%',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  alphabetIndexItem: {
+    paddingHorizontal: 4,
+    paddingVertical: 1,
+  },
+  alphabetIndexText: {
+    fontSize: 10,
+    fontWeight: '700',
+    color: COLORS.copper,
+  },
+  alphabetIndexTextDisabled: {
+    color: 'rgba(74,47,39,0.25)',
+  },
+  alphabetIndexTextActive: {
+    color: COLORS.deepGreen,
+    fontSize: 12,
+  },
   card: {
     backgroundColor: COLORS.white,
     borderRadius: 22,

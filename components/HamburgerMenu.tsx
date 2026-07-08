@@ -41,10 +41,6 @@ const menuSections = [
       { icon: <Feather name="home" size={22} color={C.deepGreen} />, label: 'Accueil', subtitle: 'Tableau de bord', route: '/' },
       { icon: <Feather name="message-square" size={22} color={C.deepGreen} />, label: 'Assistant IA', subtitle: 'Pose tes questions', route: '/chat' },
       { icon: <Feather name="bell" size={22} color={C.terracotta} />, label: 'Notifications', subtitle: 'Centre de notifications', route: '/notifications' },
-      { icon: <Feather name="book-open" size={22} color={C.copper} />, label: 'Tutoriel', subtitle: 'Découvre comment utiliser l\'app', route: '/tutoriel' },
-      { icon: <Feather name="headphones" size={22} color={C.copper} />, label: 'Écouter (audio)', subtitle: 'Contenus audio éducatifs', route: '/audio' },
-      { icon: <Feather name="help-circle" size={22} color={C.gold} />, label: 'Mythe ou réalité', subtitle: 'Teste tes connaissances', route: '/mythe-ou-realite' },
-      { icon: <Feather name="file-text" size={22} color={C.deepGreen} />, label: 'Fiches éducatives', subtitle: "L'essentiel en un coup d'œil", route: '/fiches-educatives' },
     ],
   },
   {
@@ -63,6 +59,10 @@ const menuSections = [
       { icon: <Feather name="file-text" size={22} color={C.cocoa} />, label: 'Glossaire médical', subtitle: '~60 termes expliqués', route: '/glossaire' },
       { icon: <Feather name="help-circle" size={22} color={C.terracotta} />, label: 'Questions fréquentes', subtitle: 'Réponses aux questions courantes', route: '/faq' },
       { icon: <Feather name="star" size={22} color={C.gold} />, label: 'Hub Ressources', subtitle: 'Tout au même endroit', route: '/ressources' },
+      { icon: <Feather name="book-open" size={22} color={C.copper} />, label: 'Tutoriel', subtitle: "Découvre comment utiliser l'app", route: '/tutoriel' },
+      { icon: <Feather name="headphones" size={22} color={C.copper} />, label: 'Écouter (audio)', subtitle: 'Contenus audio éducatifs', route: '/audio' },
+      { icon: <Feather name="help-circle" size={22} color={C.gold} />, label: 'Mythe ou réalité', subtitle: 'Teste tes connaissances', route: '/mythe-ou-realite' },
+      { icon: <Feather name="file-text" size={22} color={C.deepGreen} />, label: 'Fiches éducatives', subtitle: "L'essentiel en un coup d'œil", route: '/fiches-educatives' },
     ],
   },
   {
