@@ -170,6 +170,7 @@ export default function HomeMainScreen() {
     discreteMode,
     toggleOralMode,
     toggleDiscreteMode,
+    experienceMode,
   } = useApp();
 
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -589,6 +590,7 @@ export default function HomeMainScreen() {
           onToggleDiscrete={toggleDiscreteMode}
           oralMode={oralMode}
           onToggleOral={toggleOralMode}
+          experienceMode={experienceMode}
         />
       </Modal>
     </SafeAreaView>

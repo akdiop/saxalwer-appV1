@@ -14,11 +14,13 @@ import ActionPicker from '../components/ActionPicker';
 import { GlossaryText } from '../components/article/GlossaryText';
 import { LocationFinder } from '../components/article/LocationFinder';
 import ConsultationPrep from '../components/ConsultationPrep';
+import FicheEducative from '../components/FicheEducative';
 import SavedQuestions from '../components/SavedQuestions';
 import UrgencyBadge from '../components/UrgencyBadge';
 import type { PersonalizationContext } from '../context/appcontext';
 import { useApp } from '../context/appcontext';
 import { ARTICLES } from '../data/articles';
+import { getFicheHighlight } from '../data/ficheHighlights';
 
 const BASE = {
   beige: '#F5F1E6',
@@ -169,6 +171,7 @@ export default function ArticleDetailScreen() {
     );
   }
 
+  const ficheHighlight = !wo ? getFicheHighlight(article.id) : undefined;
   const isBookmarked = isFavorite(article.id);
   const displayTitle = language === 'wo' ? article.titleWo : article.title;
   const displayDescription = adaptArticleText(
@@ -296,6 +299,8 @@ export default function ArticleDetailScreen() {
             </View>
           </Pressable>
         )}
+
+        {ficheHighlight && <FicheEducative fiche={ficheHighlight} />}
 
         <View style={styles.articleCard}>
           {article.content.map((section, index) => {

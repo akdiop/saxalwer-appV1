@@ -43,16 +43,32 @@ export function SupabaseAuthProvider({ children }: { children: ReactNode }) {
 
     let isMounted = true;
 
-    supabase.auth.getSession().then(({ data, error }) => {
-      if (!isMounted) {
-        return;
-      }
-
+    // No account creation in this app: every install gets a silent, unique
+    // anonymous Supabase identity (no screen, no input) so RLS-protected
+    // features (community, personal data sync) have a stable auth.uid()
+    // without ever asking for an email/password/phone number.
+    supabase.auth.getSession().then(async ({ data, error }) => {
       if (error) {
         console.warn('Unable to restore Supabase session', error.message);
       }
 
-      setSession(data.session ?? null);
+      let nextSession = data.session ?? null;
+
+      if (!nextSession) {
+        const { data: anonData, error: anonError } = await supabase.auth.signInAnonymously();
+
+        if (anonError) {
+          console.warn('Unable to create anonymous session', anonError.message);
+        } else {
+          nextSession = anonData.session ?? null;
+        }
+      }
+
+      if (!isMounted) {
+        return;
+      }
+
+      setSession(nextSession);
       setInitialized(true);
     });
 
