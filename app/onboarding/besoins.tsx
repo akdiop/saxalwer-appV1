@@ -131,7 +131,9 @@ export default function BesoinsScreen() {
   };
 
   const isDisabled = needs.length === 0;
-  const buttonLabel = isDisabled ? 'Choisis au moins un besoin' : 'Continuer';
+  const buttonLabel = isDisabled
+    ? 'Choisis au moins un besoin'
+    : `Continuer (${needs.length} besoin${needs.length > 1 ? 's' : ''})`;
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -158,22 +160,26 @@ export default function BesoinsScreen() {
               Sélectionne tous les besoins qui te concernent. Le premier deviendra ton objectif principal.
             </Text>
 
-            <View style={styles.list}>
+            <View style={styles.grid}>
               {visibleNeeds.map((item) => {
                 const resolvedLabel = age === '50+' && item.age50Label ? item.age50Label : item.label;
                 const resolvedSubtitle =
                   age === '50+' && item.age50Subtitle ? item.age50Subtitle : item.subtitle;
+                const needIndex = needs.indexOf(resolvedLabel);
+                const badge = needIndex === 0 ? 'principal' : needIndex === 1 ? 'secondaire' : undefined;
 
                 return (
-                  <NeedCard
-                    key={resolvedLabel}
-                    label={resolvedLabel}
-                    subtitle={resolvedSubtitle}
-                    icon={item.icon}
-                    tint={item.tint}
-                    selected={needs.includes(resolvedLabel)}
-                    onPress={() => toggleNeed(resolvedLabel)}
-                  />
+                  <View key={resolvedLabel} style={styles.gridItem}>
+                    <NeedCard
+                      label={resolvedLabel}
+                      subtitle={resolvedSubtitle}
+                      icon={item.icon}
+                      tint={item.tint}
+                      selected={needIndex >= 0}
+                      badge={badge}
+                      onPress={() => toggleNeed(resolvedLabel)}
+                    />
+                  </View>
                 );
               })}
             </View>
@@ -186,9 +192,14 @@ export default function BesoinsScreen() {
             disabled={isDisabled}
             style={[styles.primaryButton, isDisabled && styles.primaryButtonDisabled]}
           >
-            <Text style={[styles.primaryButtonText, isDisabled && styles.primaryButtonTextDisabled]}>
-              {buttonLabel}
-            </Text>
+            <View style={styles.primaryButtonInner}>
+              <Text style={[styles.primaryButtonText, isDisabled && styles.primaryButtonTextDisabled]}>
+                {buttonLabel}
+              </Text>
+              {isDisabled ? null : (
+                <Feather name="arrow-right" size={20} color="#FFF9EF" />
+              )}
+            </View>
           </Pressable>
         </View>
       </Animated.View>
@@ -288,8 +299,13 @@ const styles = StyleSheet.create({
     lineHeight: 24,
     maxWidth: 720,
   },
-  list: {
+  grid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: 14,
+  },
+  gridItem: {
+    width: '47%',
   },
   footer: {
     paddingHorizontal: 24,
@@ -316,6 +332,11 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(93,67,55,0.14)',
     shadowOpacity: 0,
     elevation: 0,
+  },
+  primaryButtonInner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
   },
   primaryButtonText: {
     color: '#FFF9EF',
