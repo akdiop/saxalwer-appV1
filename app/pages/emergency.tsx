@@ -3,6 +3,7 @@ import * as Linking from 'expo-linking';
 import { useRouter } from 'expo-router';
 import { Pressable, SafeAreaView, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { Fonts } from '../../constants/theme';
 import { useApp } from '../../context/appcontext';
 
 const COLORS = {
@@ -77,7 +78,7 @@ const styles = StyleSheet.create({
   content: { paddingHorizontal: 22, paddingTop: 18, paddingBottom: 44, gap: 16 },
   backButton: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: COLORS.white, borderWidth: 1, borderColor: COLORS.border, marginBottom: 8 },
   eyebrow: { fontSize: 12, fontWeight: '800', letterSpacing: 1.2, textTransform: 'uppercase', color: COLORS.terracotta },
-  title: { fontSize: 32, lineHeight: 38, fontWeight: '800', color: COLORS.deepGreen },
+  title: { fontSize: 32, lineHeight: 38, fontWeight: '800', color: COLORS.deepGreen, fontFamily: Fonts.serif },
   subtitle: { fontSize: 15, lineHeight: 23, color: COLORS.cocoa },
   notice: { flexDirection: 'row', gap: 12, borderRadius: 20, padding: 16, backgroundColor: '#FFF1E7', borderWidth: 1, borderColor: 'rgba(184,50,39,0.18)' },
   noticeText: { flex: 1, fontSize: 13.5, lineHeight: 20, color: COLORS.cocoa },

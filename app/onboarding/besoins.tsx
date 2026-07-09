@@ -316,7 +316,7 @@ const styles = StyleSheet.create({
   primaryButton: {
     height: 76,
     borderRadius: 24,
-    backgroundColor: COLORS.sage,
+    backgroundColor: COLORS.deepGreen,
     borderWidth: 1,
     borderColor: 'rgba(93,67,55,0.16)',
     alignItems: 'center',
@@ -328,7 +328,7 @@ const styles = StyleSheet.create({
     elevation: 6,
   },
   primaryButtonDisabled: {
-    backgroundColor: '#CDD8D0',
+    backgroundColor: COLORS.sage,
     borderColor: 'rgba(93,67,55,0.14)',
     shadowOpacity: 0,
     elevation: 0,

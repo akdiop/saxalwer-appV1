@@ -4,6 +4,7 @@ import { SafeAreaView, ScrollView, StyleSheet, Text } from 'react-native';
 import BackButton from '../../components/BackButton';
 import MythOrReality from '../../components/MythOrReality';
 import { colors } from '../../constants/colors';
+import { Fonts } from '../../constants/theme';
 import { MYTHS_REALITIES } from '../../data/mythsRealities';
 
 export default function MytheOuRealiteScreen() {
@@ -44,6 +45,7 @@ const styles = StyleSheet.create({
 		fontWeight: '800',
 		color: colors.deepGreen,
 		marginTop: 8,
+		fontFamily: Fonts.serif,
 	},
 	subtitle: {
 		fontSize: 14,

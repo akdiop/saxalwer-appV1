@@ -8,7 +8,6 @@ import { useRouter } from 'expo-router';
 import React from 'react';
 import {
   ActivityIndicator,
-  Alert,
   Linking,
   Pressable,
   SafeAreaView,
@@ -19,7 +18,9 @@ import {
   View,
 } from 'react-native';
 import NoticeCard from '../../components/NoticeCard';
+import { Fonts } from '../../constants/theme';
 import { useApp } from '../../context/appcontext';
+import { notify } from '../../utils/confirm';
 import {
   HEALTH_CENTERS,
   type HealthCenter,
@@ -68,7 +69,7 @@ async function openPhoneDialer(phone: string, wo: boolean) {
   const supported = await Linking.canOpenURL(telUrl);
 
   if (!supported) {
-    Alert.alert(
+    notify(
       'SaxalWer',
       wo ? 'Manul ubbi woote bi ci appareil bii.' : "Impossible de lancer l'appel sur cet appareil."
     );
@@ -80,7 +81,7 @@ async function openPhoneDialer(phone: string, wo: boolean) {
 
 async function openNavigationRoute(url: string, wo: boolean, isOffline: boolean) {
   if (isOffline) {
-    Alert.alert(
+    notify(
       'SaxalWer',
       wo
         ? 'Connexion internet la soxla ngir ubbi itineraire bi.'
@@ -91,7 +92,7 @@ async function openNavigationRoute(url: string, wo: boolean, isOffline: boolean)
 
   const supported = await Linking.canOpenURL(url);
   if (!supported) {
-    Alert.alert(
+    notify(
       'SaxalWer',
       wo ? 'Manul ubbi Maps ci appareil bii.' : "Impossible d'ouvrir Maps sur cet appareil."
     );
@@ -309,6 +310,7 @@ export default function MapScreen() {
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: 100 }}
+        keyboardShouldPersistTaps="handled"
       >
         {/* Header */}
         <View style={styles.header}>
@@ -561,7 +563,7 @@ const styles = StyleSheet.create({
     alignItems: 'center', justifyContent: 'center',
     borderWidth: 1, borderColor: 'rgba(0,0,0,0.05)',
   },
-  headerTitle: { fontSize: 26, fontWeight: '600', color: BASE.deepGreen },
+  headerTitle: { fontSize: 26, fontWeight: '600', color: BASE.deepGreen, fontFamily: Fonts.serif },
   geoRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 3 },
   geoDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: '#22C55E' },
   geoText: { fontSize: 11, color: `${BASE.cocoa}70` },

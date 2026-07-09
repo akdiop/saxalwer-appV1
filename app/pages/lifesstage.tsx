@@ -16,6 +16,7 @@ import {
     View,
 } from 'react-native';
 import { LifeStagePoster } from '../../components/article/LifeStagePoster';
+import { Fonts } from '../../constants/theme';
 import { useApp } from '../../context/appcontext';
 import { ARTICLES, type Article } from '../../data/articles';
 import { useSpeak } from '../../hooks/usespeak';
@@ -414,7 +415,7 @@ const styles = StyleSheet.create({
   heroLabel: {
     position: 'absolute', bottom: 20, left: 24, right: 24,
   },
-  heroLabelText: { fontSize: 28, fontWeight: '700', color: 'white' },
+  heroLabelText: { fontSize: 28, fontWeight: '700', color: 'white', fontFamily: Fonts.serif },
   heroSub: { fontSize: 13, color: 'rgba(255,255,255,0.7)', marginTop: 4 },
 
   content: { padding: 24, gap: 8 },

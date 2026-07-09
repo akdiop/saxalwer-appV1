@@ -267,19 +267,15 @@ function ProfilContent() {
                 icon="leaf-outline"
                 title="Étape de vie"
                 value={selectedAge ? `${selectedAge} ans` : 'Non renseigné'}
-                subtitle="Mise à jour aujourd'hui"
+                subtitle="Modifier"
                 onPress={() => router.push('/onboarding/age' as never)}
-                showEdit
-                onEditPress={() => router.push('/onboarding/age' as never)}
               />
               <ProfileStatCard
                 icon="heart-outline"
                 title="Favoris"
-                value={`${favorites.length}`}
-                subtitle="Articles sauvegardés"
+                value={`${favorites.length} articles`}
+                subtitle="Voir"
                 onPress={() => toggleWithAnimation(setFavoritesOpen, favoritesOpen)}
-                showEdit
-                onEditPress={() => toggleWithAnimation(setFavoritesOpen, favoritesOpen)}
               />
             </View>
           </View>
@@ -289,20 +285,16 @@ function ProfilContent() {
               <ProfileStatCard
                 icon="fitness-outline"
                 title="Profil santé"
-                value={userProfile.healthConditions[0] || 'Général'}
-                subtitle={`${userProfile.healthConditions.length} indicateurs suivis`}
+                value={userProfile.healthConditions[0] || 'Vide'}
+                subtitle="Modifier"
                 onPress={() => router.push('/edit-profile' as never)}
-                showEdit
-                onEditPress={() => router.push('/edit-profile' as never)}
               />
               <ProfileStatCard
                 icon="layers-outline"
                 title="Mon contexte"
-                value={selectedNeeds[0] || 'Non défini'}
-                subtitle={`${selectedNeeds.length} besoins actifs`}
+                value={selectedNeeds[0] || 'Non rempli'}
+                subtitle="Voir"
                 onPress={() => router.push('/mon-contexte' as never)}
-                showEdit
-                onEditPress={() => router.push('/mon-contexte' as never)}
               />
             </View>
           </View>
@@ -328,8 +320,6 @@ function ProfilContent() {
                       : 'Ajoute ton statut et ton terme dans le profil'
                   }
                   onPress={() => router.push('/edit-profile' as never)}
-                  showEdit
-                  onEditPress={() => router.push('/edit-profile' as never)}
                 />
               </View>
             </View>
@@ -341,19 +331,15 @@ function ProfilContent() {
                 icon="stats-chart-outline"
                 title="Statistiques"
                 value="72%"
-                subtitle="Progression hebdomadaire"
+                subtitle="Voir"
                 onPress={() => router.push('/suivi' as never)}
-                showEdit
-                onEditPress={() => router.push('/suivi' as never)}
               />
               <ProfileStatCard
                 icon="calendar-outline"
                 title="Calendrier"
                 value="3 rappels"
-                subtitle="Cette semaine"
+                subtitle="Voir"
                 onPress={() => router.push('/calendrier' as never)}
-                showEdit
-                onEditPress={() => router.push('/calendrier' as never)}
               />
             </View>
           </View>

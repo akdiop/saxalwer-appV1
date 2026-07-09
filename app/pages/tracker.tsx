@@ -1,9 +1,8 @@
-import { Feather, Ionicons } from '@expo/vector-icons';
+import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import {
   Modal,
-  Platform,
   Pressable,
   SafeAreaView,
   ScrollView,
@@ -12,22 +11,21 @@ import {
   View,
 } from 'react-native';
 
+import { HorizontalScroll } from '../../components/HorizontalScroll';
 import { SymptomLogger } from '../../components/SymptomLogger';
+import { Fonts } from '../../constants/theme';
 import type { SymptomEntry } from '../../context/appcontext';
 import { useApp } from '../../context/appcontext';
 import { usePredictiveNotifications } from '../../hooks/usepredictivenotification';
 
 const BASE = {
   beige: '#F5F1E6',
-  surface: '#FFFCF7',
   deepGreen: '#0F3D2E',
-  terracotta: '#A65D40',
+  terracotta: '#C26A3D',
   copper: '#B5622A',
   cocoa: '#4A2F27',
   gold: '#D4AF37',
 };
-
-const SERIF = Platform.OS === 'ios' ? 'CormorantGaramond-Bold' : 'serif';
 
 type TrackerView = 'cycle' | 'journal' | 'pilule';
 
@@ -45,93 +43,17 @@ const FLOW = [
   { value: 3, fr: 'Abondant', wo: 'Bari' },
 ];
 
-type PhaseId = 'menstruation' | 'folliculaire' | 'ovulation' | 'luteale';
-
-type SeasonCard = {
-  id: PhaseId;
-  icon: React.ReactNode;
-  tint: string;
-  titleFr: string;
-  titleWo: string;
-  days: string;
-  descFr: string;
-  descWo: string;
-};
-
-function buildSeasons(periodLength: number, cycleLength: number): SeasonCard[] {
-  const p = Math.max(2, Math.min(periodLength, cycleLength - 10));
-  const ovu = Math.max(p + 2, cycleLength - 14);
-
-  return [
-    {
-      id: 'menstruation',
-      icon: <Feather name="droplet" size={20} color={BASE.terracotta} />,
-      tint: `${BASE.terracotta}16`,
-      titleFr: 'Menstruation',
-      titleWo: 'Règles yi',
-      days: `Jours 1-${p}`,
-      descFr: 'Période de repos. Ton corps se renouvelle. Écoute-le et ralentis.',
-      descWo: 'Waxtu noflaay la. Sa yaram dafay yeesu. Dégluel ko te wàññi doole.',
-    },
-    {
-      id: 'folliculaire',
-      icon: <Ionicons name="leaf-outline" size={20} color={BASE.deepGreen} />,
-      tint: `${BASE.deepGreen}14`,
-      titleFr: 'Phase Folliculaire',
-      titleWo: 'Phase Folliculaire',
-      days: `Jours ${p + 1}-${ovu - 1}`,
-      descFr: "L'énergie remonte. C'est le moment idéal pour commencer de nouveaux projets.",
-      descWo: 'Doole dafay dellusi. Waxtu bu baax la ngir tàmbali ay projet yu bees.',
-    },
-    {
-      id: 'ovulation',
-      icon: <Feather name="sun" size={20} color={BASE.gold} />,
-      tint: `${BASE.gold}20`,
-      titleFr: 'Ovulation',
-      titleWo: 'Ovulation',
-      days: `Jours ${ovu}-${ovu + 2}`,
-      descFr: "Le pic d'énergie et de confiance. C'est la période la plus fertile du cycle.",
-      descWo: 'Waxtu doole ji ëpp. Waxtu la boo gën a mën a ëmb ci cycle bi.',
-    },
-    {
-      id: 'luteale',
-      icon: <Feather name="moon" size={20} color={BASE.copper} />,
-      tint: `${BASE.copper}16`,
-      titleFr: 'Phase Lutéale',
-      titleWo: 'Phase Lutéale',
-      days: `Jours ${ovu + 3}-${cycleLength}`,
-      descFr: 'Le corps ralentit doucement. Prends soin de toi et accorde-toi du calme.',
-      descWo: 'Yaram wi dafay wàññiku ndànk. Toppatool sa bopp te jox sa bopp jàmm.',
-    },
-  ];
-}
-
-function phaseForDay(day: number, periodLength: number, cycleLength: number): PhaseId {
-  const p = Math.max(2, Math.min(periodLength, cycleLength - 10));
-  const ovu = Math.max(p + 2, cycleLength - 14);
-  if (day <= p) return 'menstruation';
-  if (day < ovu) return 'folliculaire';
-  if (day <= ovu + 2) return 'ovulation';
-  return 'luteale';
-}
-
 function toDateKey(d: Date): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
-function diffDays(a: Date, b: Date): number {
-  return Math.floor((a.getTime() - b.getTime()) / 86400000);
-}
-
-function getDaysForMonth(currentDate: Date, mondayFirst = false) {
+function getDaysForMonth(currentDate: Date) {
   const year = currentDate.getFullYear();
   const month = currentDate.getMonth();
   const firstDay = new Date(year, month, 1);
   const lastDay = new Date(year, month + 1, 0);
   const daysInMonth = lastDay.getDate();
-  const startingDayOfWeek = mondayFirst
-    ? (firstDay.getDay() + 6) % 7
-    : firstDay.getDay();
+  const startingDayOfWeek = firstDay.getDay();
 
   const days: (Date | null)[] = [];
 
@@ -153,9 +75,91 @@ function formatMonthYear(date: Date) {
   }).format(date);
 }
 
+const WEEKDAY_LETTERS_MONDAY_FIRST = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
+const WEEKDAY_LETTERS_MONDAY_FIRST_WO = ['Alt', 'Tal', 'Ala', 'Alx', 'Ajj', 'Gaa', 'Dib'];
+
+function getDaysForMonthMondayFirst(currentDate: Date) {
+  const year = currentDate.getFullYear();
+  const month = currentDate.getMonth();
+  const firstDay = new Date(year, month, 1);
+  const lastDay = new Date(year, month + 1, 0);
+  const daysInMonth = lastDay.getDate();
+  const startingDayOfWeek = (firstDay.getDay() + 6) % 7;
+
+  const days: (Date | null)[] = [];
+
+  for (let i = 0; i < startingDayOfWeek; i += 1) {
+    days.push(null);
+  }
+
+  for (let i = 1; i <= daysInMonth; i += 1) {
+    days.push(new Date(year, month, i));
+  }
+
+  return days;
+}
+
+const CYCLE_PHASES = [
+  {
+    id: 'menstruation',
+    label: 'Menstruation',
+    labelWo: 'Sonn yi',
+    days: 'Jours 1-5',
+    daysWo: 'Fan 1-5',
+    icon: 'droplet' as const,
+    iconSet: 'feather' as const,
+    color: '#A65D40',
+    desc: 'Période de repos. Ton corps se renouvelle. Écoute-le et ralentis.',
+    descWo: 'Waxtu noflaay. Sa yaram dafay yeesal boppam. Dégluko te ralentiwaale.',
+  },
+  {
+    id: 'folliculaire',
+    label: 'Phase Folliculaire',
+    labelWo: 'Phase Folliculaire',
+    days: 'Jours 6-13',
+    daysWo: 'Fan 6-13',
+    icon: 'leaf' as const,
+    iconSet: 'mci' as const,
+    color: '#7A8C5A',
+    desc: "L'énergie remonte. C'est le moment idéal pour commencer de nouveaux projets.",
+    descWo: 'Sa doole dafay dellusi. Waxtu bu baax ngir tàmbali proyee yu bees.',
+  },
+  {
+    id: 'ovulation',
+    label: 'Ovulation',
+    labelWo: 'Ovulation',
+    days: 'Jours 14-16',
+    daysWo: 'Fan 14-16',
+    icon: 'white-balance-sunny' as const,
+    iconSet: 'mci' as const,
+    color: '#D4AF37',
+    desc: "Pic d'énergie et de confiance. Le moment idéal pour socialiser et créer.",
+    descWo: 'Doole ak wolof gëna yaatu. Waxtu bu baax ngir jappale ak sos.',
+  },
+  {
+    id: 'luteale',
+    label: 'Phase Lutéale',
+    labelWo: 'Phase Lutéale',
+    days: 'Jours 17-28',
+    daysWo: 'Fan 17-28',
+    icon: 'weather-night' as const,
+    iconSet: 'mci' as const,
+    color: '#5C7C6B',
+    desc: 'Ton corps se prépare. Prends soin de toi et ralentis le rythme si besoin.',
+    descWo: 'Sa yaram dafay waajal. Topp sa boppam te ralentiwaale su ko soxla.',
+  },
+];
+
+function PhaseIcon({ icon, iconSet, color, size = 20 }: { icon: string; iconSet: 'feather' | 'mci'; color: string; size?: number }) {
+  if (iconSet === 'mci') {
+    return <MaterialCommunityIcons name={icon as never} size={size} color={color} />;
+  }
+  return <Feather name={icon as never} size={size} color={color} />;
+}
+
 export default function TrackerScreen() {
   const router = useRouter();
-  const { cycleData, updateCycleData, language, discreteMode, toggleDiscreteMode } = useApp();
+  const { cycleData, updateCycleData, language, discreteMode } = useApp();
   usePredictiveNotifications();
 
   const wo = language === 'wo';
@@ -171,53 +175,13 @@ export default function TrackerScreen() {
   const [selectedFlow, setSelectedFlow] = useState<number | null>(null);
   const [showSymptomLogger, setShowSymptomLogger] = useState(false);
   const [showPeriodModal, setShowPeriodModal] = useState(false);
-  const [calendarMonth, setCalendarMonth] = useState(new Date(today.getFullYear(), today.getMonth(), 1));
   const [periodPickerMonth, setPeriodPickerMonth] = useState(new Date(today.getFullYear(), today.getMonth(), 1));
   const [periodSelectedDateKey, setPeriodSelectedDateKey] = useState<string | null>(null);
+  const [viewMonth, setViewMonth] = useState(new Date(today.getFullYear(), today.getMonth(), 1));
 
   const cd = cycleData;
-  const cycleLength = cd.cycleLength > 0 ? cd.cycleLength : null;
-  const periodLength = cd.periodLength > 0 ? cd.periodLength : null;
-  const lastPeriod = cd.lastPeriodDate ? new Date(cd.lastPeriodDate) : null;
-  const isConfigured = !!lastPeriod;
-  const cycleDay =
-    lastPeriod && cycleLength
-      ? Math.max(1, (diffDays(today, lastPeriod) % cycleLength + cycleLength) % cycleLength + 1)
-      : null;
-
-  const effectivePeriodLength = periodLength ?? 5;
-  const effectiveCycleLength = cycleLength ?? 28;
-
-  const seasons = useMemo(
-    () => buildSeasons(effectivePeriodLength, effectiveCycleLength),
-    [effectivePeriodLength, effectiveCycleLength]
-  );
-  const currentPhase = cycleDay
-    ? phaseForDay(cycleDay, effectivePeriodLength, effectiveCycleLength)
-    : null;
 
   const selectedDateKey = toDateKey(new Date(today.getFullYear(), today.getMonth(), selectedDay));
-
-  const recordedPeriodDates = useMemo(() => new Set(cd.periodDates || []), [cd.periodDates]);
-
-  type DayMark = 'period' | 'predicted' | 'ovulation' | null;
-  const markForDate = (day: Date): DayMark => {
-    const key = toDateKey(day);
-    if (recordedPeriodDates.has(key)) return 'period';
-    if (!lastPeriod) return null;
-
-    const offset = diffDays(day, lastPeriod);
-    if (offset >= 0 && offset < effectivePeriodLength) return 'period';
-    if (!cycleLength) return null;
-
-    const idx = ((offset % cycleLength) + cycleLength) % cycleLength;
-    if (offset > 0 && idx < effectivePeriodLength) return 'predicted';
-    const ovu = Math.max(effectivePeriodLength + 2, cycleLength - 14);
-    if (offset > 0 && idx >= ovu - 1 && idx <= ovu + 1) return 'ovulation';
-    return null;
-  };
-
-  const calendarDays = useMemo(() => getDaysForMonth(calendarMonth, true), [calendarMonth]);
 
   const pillStreak = useMemo(() => {
     let streak = 0;
@@ -268,80 +232,33 @@ export default function TrackerScreen() {
   }, [today, wo]);
 
   const periodPickerDays = useMemo(() => getDaysForMonth(periodPickerMonth), [periodPickerMonth]);
+  const viewMonthDays = useMemo(() => getDaysForMonthMondayFirst(viewMonth), [viewMonth]);
+  const periodDatesSet = useMemo(() => new Set(cd.periodDates || []), [cd.periodDates]);
 
   const views: TrackerView[] = cd.pillTracking ? ['cycle', 'journal', 'pilule'] : ['cycle', 'journal'];
-
-  const openPeriodModal = () => {
-    setPeriodPickerMonth(new Date(today.getFullYear(), today.getMonth(), 1));
-    setPeriodSelectedDateKey(cd.lastPeriodDate ?? toDateKey(today));
-    setShowPeriodModal(true);
-  };
-
-  const currentSeason = seasons.find((s) => s.id === currentPhase);
 
   return (
     <SafeAreaView style={styles.safe}>
       <ScrollView contentContainerStyle={styles.scroll}>
         <View style={styles.headerRow}>
-          <Pressable style={styles.roundBtn} onPress={() => router.back()}>
+          <Pressable style={styles.back} onPress={() => router.back()}>
             <Feather name="chevron-left" size={20} color={BASE.deepGreen} />
           </Pressable>
           <View style={{ flex: 1 }}>
             <Text style={styles.title}>{wo ? 'Suivi Cycle' : 'Suivi du Cycle'}</Text>
             <Text style={styles.subtitle}>{wo ? 'Sa boussole bu biir' : 'Ta boussole intérieure'}</Text>
           </View>
-          <Pressable style={styles.roundBtn} onPress={openPeriodModal}>
+          <Pressable
+            style={styles.settingsBtn}
+            onPress={() => {
+              setPeriodPickerMonth(new Date(today.getFullYear(), today.getMonth(), 1));
+              setPeriodSelectedDateKey(cd.lastPeriodDate ?? toDateKey(today));
+              setShowPeriodModal(true);
+            }}
+          >
             <Feather name="sliders" size={18} color={BASE.deepGreen} />
           </Pressable>
         </View>
-
-        {!isConfigured ? (
-          <Pressable style={styles.configBanner} onPress={openPeriodModal}>
-            <View style={styles.configIconWrap}>
-              <Feather name="calendar" size={20} color={BASE.copper} />
-            </View>
-            <View style={{ flex: 1 }}>
-              <Text style={styles.configTitle}>{wo ? 'Waajal sa cycle' : 'Configure ton cycle'}</Text>
-              <Text style={styles.configSubtitle}>
-                {wo
-                  ? 'Joxe date sa règles yu mujj ngir suivi bu personnalisé'
-                  : 'Indique la date de tes dernières règles pour un suivi personnalisé'}
-              </Text>
-            </View>
-            <View style={styles.configBtn}>
-              <Text style={styles.configBtnText}>{wo ? 'Tànn' : 'Choisir'}</Text>
-            </View>
-          </Pressable>
-        ) : (
-          <View style={[styles.configBanner, discreteMode && styles.blurred]}>
-            <View style={styles.configIconWrap}>
-              <Feather name="activity" size={20} color={BASE.copper} />
-            </View>
-            <View style={{ flex: 1 }}>
-              <Text style={styles.configTitle}>
-                {cycleDay
-                  ? wo
-                    ? `Bésu cycle bi : ${cycleDay}`
-                    : `Jour ${cycleDay} de ton cycle`
-                  : wo
-                    ? 'Cycle bi waajal na'
-                    : 'Cycle configuré'}
-              </Text>
-              <Text style={styles.configSubtitle}>
-                {currentSeason
-                  ? wo
-                    ? currentSeason.titleWo
-                    : currentSeason.titleFr
-                  : wo
-                    ? `Règles yu mujj : ${cd.lastPeriodDate}`
-                    : `Dernières règles : ${cd.lastPeriodDate}`}
-              </Text>
-            </View>
-            <Pressable style={styles.configBtn} onPress={openPeriodModal}>
-              <Text style={styles.configBtnText}>{wo ? 'Soppi' : 'Modifier'}</Text>
-            </Pressable>
-          </View>
-        )}
 
         <View style={styles.segment}>
           {views.map((v) => (
@@ -351,119 +268,115 @@ export default function TrackerScreen() {
               style={[styles.segmentBtn, view === v && styles.segmentBtnActive]}
             >
               <Text style={[styles.segmentText, view === v && styles.segmentTextActive]}>
-                {v === 'cycle' ? (wo ? 'Sama Cycle' : 'Mon Cycle') : v === 'journal' ? 'Journal' : 'Pilule'}
+                {v === 'cycle' ? (wo ? 'Sama cycle' : 'Mon Cycle') : v === 'journal' ? 'Journal' : 'Pilule'}
               </Text>
             </Pressable>
           ))}
         </View>
 
         {view === 'cycle' ? (
-          <>
-            <View style={[styles.calendarCard, discreteMode && styles.blurred]}>
-              <View style={styles.calendarHeader}>
-                <Text style={styles.calendarTitle}>{formatMonthYear(calendarMonth)}</Text>
-                <View style={styles.calendarNav}>
+          <View style={{ gap: 14 }}>
+            <View style={[styles.promptCard, discreteMode && styles.blurred]}>
+              <View style={styles.promptIconWrap}>
+                <Feather name="calendar" size={20} color={BASE.copper} />
+              </View>
+              <View style={styles.promptTextWrap}>
+                <Text style={styles.promptTitle}>Configure ton cycle</Text>
+                <Text style={styles.promptDesc}>
+                  {wo
+                    ? 'Won bésu sa règles yu mujj ngir suivi bu jëm ci yow.'
+                    : 'Indique la date de tes dernières règles pour un suivi personnalisé.'}
+                </Text>
+              </View>
+              <Pressable
+                style={styles.promptButton}
+                onPress={() => {
+                  setPeriodPickerMonth(new Date(today.getFullYear(), today.getMonth(), 1));
+                  setPeriodSelectedDateKey(cd.lastPeriodDate ?? toDateKey(today));
+                  setShowPeriodModal(true);
+                }}
+              >
+                <Text style={styles.promptButtonText}>{wo ? 'Tannal' : 'Choisir'}</Text>
+              </Pressable>
+            </View>
+
+            <View style={[styles.card, discreteMode && styles.blurred]}>
+              <View style={styles.monthPickerHeader}>
+                <Text style={styles.monthPickerTitle}>{formatMonthYear(viewMonth)}</Text>
+                <View style={styles.monthNavRow}>
                   <Pressable
-                    style={styles.calendarNavBtn}
-                    onPress={() => setCalendarMonth((prev) => new Date(prev.getFullYear(), prev.getMonth() - 1, 1))}
+                    style={styles.monthNavBtn}
+                    onPress={() => setViewMonth((prev) => new Date(prev.getFullYear(), prev.getMonth() - 1, 1))}
                   >
                     <Feather name="chevron-left" size={18} color={BASE.deepGreen} />
                   </Pressable>
                   <Pressable
-                    style={styles.calendarNavBtn}
-                    onPress={() => setCalendarMonth((prev) => new Date(prev.getFullYear(), prev.getMonth() + 1, 1))}
+                    style={styles.monthNavBtn}
+                    onPress={() => setViewMonth((prev) => new Date(prev.getFullYear(), prev.getMonth() + 1, 1))}
                   >
                     <Feather name="chevron-right" size={18} color={BASE.deepGreen} />
                   </Pressable>
                 </View>
               </View>
 
-              <View style={styles.weekHeaderRow}>
-                {['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((d, i) => (
-                  <View key={`${d}-${i}`} style={styles.weekHeaderCell}>
-                    <Text style={styles.weekHeaderText}>{d}</Text>
+              <View style={styles.periodWeekRow}>
+                {(wo ? WEEKDAY_LETTERS_MONDAY_FIRST_WO : WEEKDAY_LETTERS_MONDAY_FIRST).map((day, index) => (
+                  <View key={`${day}-${index}`} style={styles.periodWeekCell}>
+                    <Text style={styles.periodWeekText}>{day}</Text>
                   </View>
                 ))}
               </View>
 
-              <View style={styles.daysGrid}>
-                {calendarDays.map((day, index) => {
+              <View style={styles.periodDaysWrap}>
+                {viewMonthDays.map((day, index) => {
                   if (!day) {
-                    return <View key={`empty-${index}`} style={styles.dayCell} />;
+                    return <View key={`empty-${index}`} style={styles.periodEmptyCell} />;
                   }
 
-                  const isToday = toDateKey(day) === toDateKey(today);
-                  const mark = markForDate(day);
+                  const key = toDateKey(day);
+                  const isToday = key === toDateKey(today);
+                  const isPeriodDay = periodDatesSet.has(key);
 
                   return (
-                    <View key={toDateKey(day)} style={styles.dayCell}>
-                      <View
+                    <View
+                      key={key}
+                      style={[
+                        styles.periodDayCell,
+                        isToday && !isPeriodDay && styles.periodDayCellToday,
+                        isPeriodDay && styles.periodDayCellPeriod,
+                      ]}
+                    >
+                      <Text
                         style={[
-                          styles.dayInner,
-                          mark === 'period' && styles.dayPeriod,
-                          mark === 'predicted' && styles.dayPredicted,
-                          isToday && styles.dayToday,
+                          styles.periodDayText,
+                          isToday && !isPeriodDay && styles.periodDayTextToday,
+                          isPeriodDay && styles.periodDayTextSelected,
                         ]}
                       >
-                        <Text
-                          style={[
-                            styles.dayText,
-                            mark === 'period' && styles.dayTextPeriod,
-                            isToday && styles.dayTextToday,
-                          ]}
-                        >
-                          {day.getDate()}
-                        </Text>
-                        {mark === 'ovulation' ? <View style={styles.ovulationDot} /> : null}
-                      </View>
+                        {day.getDate()}
+                      </Text>
                     </View>
                   );
                 })}
               </View>
-
-              <View style={styles.legendRow}>
-                <View style={styles.legendItem}>
-                  <View style={[styles.legendSwatch, { backgroundColor: BASE.terracotta }]} />
-                  <Text style={styles.legendText}>{wo ? 'Règles' : 'Règles'}</Text>
-                </View>
-                <View style={styles.legendItem}>
-                  <View style={[styles.legendSwatch, styles.legendSwatchOutline]} />
-                  <Text style={styles.legendText}>{wo ? 'Règles yiy ñëw' : 'Règles prévues'}</Text>
-                </View>
-                <View style={styles.legendItem}>
-                  <View style={[styles.legendSwatch, { backgroundColor: BASE.gold }]} />
-                  <Text style={styles.legendText}>{wo ? 'Ovulation' : 'Ovulation estimée'}</Text>
-                </View>
-                <View style={styles.legendItem}>
-                  <View style={[styles.legendSwatch, { backgroundColor: BASE.deepGreen }]} />
-                  <Text style={styles.legendText}>{wo ? 'Tey' : "Aujourd'hui"}</Text>
-                </View>
-              </View>
             </View>
 
-            <Text style={styles.seasonsTitle}>{wo ? 'Saisons sa cycle bi' : 'Les saisons de ton cycle'}</Text>
-            <ScrollView
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              contentContainerStyle={styles.seasonsRow}
-              style={discreteMode ? styles.blurred : undefined}
-            >
-              {seasons.map((season) => {
-                const isCurrent = season.id === currentPhase;
-                return (
-                  <View key={season.id} style={[styles.seasonCard, isCurrent && styles.seasonCardCurrent]}>
-                    <View style={[styles.seasonIconWrap, { backgroundColor: season.tint }]}>{season.icon}</View>
-                    <Text style={styles.seasonName}>{wo ? season.titleWo : season.titleFr}</Text>
-                    <Text style={styles.seasonDays}>{season.days}</Text>
-                    <Text style={styles.seasonDesc}>{wo ? season.descWo : season.descFr}</Text>
-                    {isCurrent ? (
-                      <Text style={styles.seasonCurrentLabel}>{wo ? 'Fii nga tollu' : 'Tu es ici'}</Text>
-                    ) : null}
+            <View style={{ gap: 10 }}>
+              <Text style={styles.sectionHeading}>{wo ? 'Waxtu yu sa cycle' : 'Les saisons de ton cycle'}</Text>
+              <HorizontalScroll itemMinWidth={230} gap={12}>
+                {CYCLE_PHASES.map((phase) => (
+                  <View key={phase.id} style={styles.phaseCard}>
+                    <View style={[styles.phaseIconWrap, { backgroundColor: `${phase.color}18` }]}>
+                      <PhaseIcon icon={phase.icon} iconSet={phase.iconSet} color={phase.color} />
+                    </View>
+                    <Text style={styles.phaseTitle}>{wo ? phase.labelWo : phase.label}</Text>
+                    <Text style={styles.phaseDays}>{wo ? phase.daysWo : phase.days}</Text>
+                    <Text style={styles.phaseDesc}>{wo ? phase.descWo : phase.desc}</Text>
                   </View>
-                );
-              })}
-            </ScrollView>
-          </>
+                ))}
+              </HorizontalScroll>
+            </View>
+          </View>
         ) : null}
 
         {view === 'journal' ? (
@@ -534,15 +447,6 @@ export default function TrackerScreen() {
           </View>
         ) : null}
       </ScrollView>
-
-      <Pressable
-        style={styles.eyeFab}
-        onPress={toggleDiscreteMode}
-        accessibilityRole="button"
-        accessibilityLabel={wo ? 'Mode sutura' : 'Mode discret'}
-      >
-        <Feather name={discreteMode ? 'eye-off' : 'eye'} size={20} color={BASE.deepGreen} />
-      </Pressable>
 
       <Modal visible={showSymptomLogger} transparent animationType="slide" onRequestClose={() => setShowSymptomLogger(false)}>
         <View style={styles.modalBg}>
@@ -640,217 +544,41 @@ export default function TrackerScreen() {
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: BASE.beige },
-  scroll: { paddingHorizontal: 16, paddingTop: 12, paddingBottom: 40, gap: 12 },
-  headerRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  roundBtn: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
+  scroll: { paddingHorizontal: 16, paddingTop: 12, paddingBottom: 24, gap: 12 },
+  headerRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  back: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
     backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-    shadowColor: '#000',
-    shadowOpacity: 0.05,
-    shadowRadius: 6,
-    shadowOffset: { width: 0, height: 2 },
-    elevation: 2,
-  },
-  title: {
-    color: BASE.deepGreen,
-    fontSize: 28,
-    fontWeight: '700',
-    fontFamily: SERIF,
-  },
-  subtitle: { color: `${BASE.cocoa}AA`, fontSize: 14, marginTop: 2 },
-  configBanner: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    backgroundColor: 'rgba(181,98,42,0.08)',
     borderWidth: 1,
-    borderColor: 'rgba(181,98,42,0.18)',
-    borderRadius: 16,
-    padding: 14,
-    marginTop: 6,
-  },
-  configIconWrap: {
-    width: 44,
-    height: 44,
-    borderRadius: 12,
-    backgroundColor: 'rgba(181,98,42,0.12)',
+    borderColor: '#eee',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  configTitle: { color: BASE.cocoa, fontSize: 15, fontWeight: '700' },
-  configSubtitle: { color: `${BASE.cocoa}99`, fontSize: 12.5, marginTop: 2, lineHeight: 17 },
-  configBtn: {
-    backgroundColor: BASE.copper,
-    borderRadius: 999,
-    paddingVertical: 10,
-    paddingHorizontal: 18,
+  settingsBtn: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: '#fff',
+    borderWidth: 1,
+    borderColor: '#eee',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  configBtnText: { color: '#fff', fontWeight: '700', fontSize: 13 },
+  title: { color: BASE.deepGreen, fontSize: 22, fontWeight: '700', fontFamily: Fonts.serif },
+  subtitle: { color: `${BASE.cocoa}AA`, fontSize: 12 },
   segment: {
     backgroundColor: '#fff',
-    borderRadius: 999,
+    borderRadius: 14,
     padding: 4,
     flexDirection: 'row',
-    marginTop: 4,
+    marginTop: 10,
   },
-  segmentBtn: { flex: 1, borderRadius: 999, paddingVertical: 12, alignItems: 'center' },
+  segmentBtn: { flex: 1, borderRadius: 10, paddingVertical: 10, alignItems: 'center' },
   segmentBtnActive: { backgroundColor: BASE.deepGreen },
-  segmentText: { color: `${BASE.cocoa}88`, fontWeight: '600', fontSize: 14 },
+  segmentText: { color: `${BASE.cocoa}88`, fontWeight: '600', fontSize: 13 },
   segmentTextActive: { color: '#fff' },
-  calendarCard: {
-    backgroundColor: '#fff',
-    borderRadius: 24,
-    padding: 18,
-    gap: 12,
-    shadowColor: '#000',
-    shadowOpacity: 0.04,
-    shadowRadius: 8,
-    shadowOffset: { width: 0, height: 3 },
-    elevation: 2,
-  },
-  calendarHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  calendarTitle: {
-    fontSize: 20,
-    fontWeight: '700',
-    color: BASE.deepGreen,
-    textTransform: 'capitalize',
-  },
-  calendarNav: { flexDirection: 'row', gap: 8 },
-  calendarNavBtn: {
-    width: 38,
-    height: 38,
-    borderRadius: 10,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: BASE.beige,
-  },
-  weekHeaderRow: { flexDirection: 'row' },
-  weekHeaderCell: { flex: 1, alignItems: 'center', paddingVertical: 4 },
-  weekHeaderText: { fontSize: 12, color: `${BASE.cocoa}77`, fontWeight: '600' },
-  daysGrid: { flexDirection: 'row', flexWrap: 'wrap' },
-  dayCell: {
-    width: `${100 / 7}%`,
-    aspectRatio: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 2,
-  },
-  dayInner: {
-    width: '100%',
-    height: '100%',
-    borderRadius: 999,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  dayPeriod: { backgroundColor: `${BASE.terracotta}E6` },
-  dayPredicted: {
-    borderWidth: 1.5,
-    borderColor: `${BASE.terracotta}88`,
-    borderStyle: 'dashed',
-  },
-  dayToday: {
-    borderWidth: 2,
-    borderColor: BASE.deepGreen,
-  },
-  dayText: { fontSize: 13, color: BASE.cocoa, fontWeight: '500' },
-  dayTextPeriod: { color: '#fff', fontWeight: '700' },
-  dayTextToday: { color: BASE.deepGreen, fontWeight: '700' },
-  ovulationDot: {
-    position: 'absolute',
-    bottom: 4,
-    width: 5,
-    height: 5,
-    borderRadius: 3,
-    backgroundColor: BASE.gold,
-  },
-  legendRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 10,
-    paddingTop: 4,
-    borderTopWidth: 1,
-    borderTopColor: 'rgba(74,47,39,0.08)',
-  },
-  legendItem: { flexDirection: 'row', alignItems: 'center', gap: 5 },
-  legendSwatch: { width: 10, height: 10, borderRadius: 5 },
-  legendSwatchOutline: {
-    borderWidth: 1.5,
-    borderColor: `${BASE.terracotta}88`,
-    borderStyle: 'dashed',
-    backgroundColor: 'transparent',
-  },
-  legendText: { fontSize: 11, color: `${BASE.cocoa}99` },
-  seasonsTitle: {
-    fontSize: 22,
-    fontWeight: '700',
-    color: BASE.deepGreen,
-    fontFamily: SERIF,
-    marginTop: 8,
-  },
-  seasonsRow: { gap: 12, paddingRight: 16, paddingVertical: 2 },
-  seasonCard: {
-    width: 260,
-    backgroundColor: '#fff',
-    borderRadius: 20,
-    padding: 16,
-    gap: 6,
-    shadowColor: '#000',
-    shadowOpacity: 0.04,
-    shadowRadius: 8,
-    shadowOffset: { width: 0, height: 3 },
-    elevation: 2,
-  },
-  seasonCardCurrent: {
-    borderWidth: 2,
-    borderColor: BASE.deepGreen,
-  },
-  seasonIconWrap: {
-    width: 46,
-    height: 46,
-    borderRadius: 14,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 6,
-  },
-  seasonName: { fontSize: 16, fontWeight: '700', color: BASE.deepGreen },
-  seasonDays: { fontSize: 12, color: `${BASE.cocoa}77` },
-  seasonDesc: { fontSize: 13.5, color: BASE.cocoa, lineHeight: 20, marginTop: 4 },
-  seasonCurrentLabel: {
-    marginTop: 8,
-    alignSelf: 'flex-start',
-    backgroundColor: `${BASE.deepGreen}12`,
-    color: BASE.deepGreen,
-    fontWeight: '700',
-    fontSize: 11,
-    paddingVertical: 4,
-    paddingHorizontal: 10,
-    borderRadius: 999,
-    overflow: 'hidden',
-  },
-  eyeFab: {
-    position: 'absolute',
-    right: 14,
-    bottom: 90,
-    width: 48,
-    height: 48,
-    borderRadius: 24,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-    shadowColor: '#000',
-    shadowOpacity: 0.1,
-    shadowRadius: 8,
-    shadowOffset: { width: 0, height: 3 },
-    elevation: 4,
-  },
   card: {
     backgroundColor: '#fff',
     borderRadius: 18,
@@ -948,6 +676,10 @@ const styles = StyleSheet.create({
     color: BASE.deepGreen,
     textTransform: 'capitalize',
   },
+  monthNavRow: {
+    flexDirection: 'row',
+    gap: 8,
+  },
   periodWeekRow: {
     flexDirection: 'row',
     marginTop: 4,
@@ -982,6 +714,14 @@ const styles = StyleSheet.create({
   periodDayCellSelected: {
     backgroundColor: BASE.deepGreen,
   },
+  periodDayCellPeriod: {
+    backgroundColor: BASE.terracotta,
+  },
+  periodDayCellToday: {
+    borderWidth: 1.5,
+    borderColor: BASE.deepGreen,
+    backgroundColor: '#fff',
+  },
   periodDayText: {
     color: BASE.cocoa,
     fontSize: 13,
@@ -989,6 +729,90 @@ const styles = StyleSheet.create({
   },
   periodDayTextSelected: {
     color: '#fff',
+  },
+  periodDayTextToday: {
+    color: BASE.deepGreen,
+    fontWeight: '800',
+  },
+  promptCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    backgroundColor: '#FBF3E8',
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: `${BASE.copper}30`,
+    padding: 14,
+  },
+  promptIconWrap: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: `${BASE.copper}18`,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  promptTextWrap: {
+    flex: 1,
+    gap: 2,
+  },
+  promptTitle: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: BASE.deepGreen,
+  },
+  promptDesc: {
+    fontSize: 12,
+    color: `${BASE.cocoa}99`,
+    lineHeight: 17,
+  },
+  promptButton: {
+    backgroundColor: BASE.copper,
+    borderRadius: 999,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+  },
+  promptButtonText: {
+    color: '#fff',
+    fontSize: 13,
+    fontWeight: '700',
+  },
+  sectionHeading: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: BASE.deepGreen,
+    fontFamily: Fonts.serif,
+  },
+  phaseCard: {
+    backgroundColor: '#fff',
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: `${BASE.cocoa}10`,
+    padding: 16,
+    gap: 6,
+  },
+  phaseIconWrap: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 6,
+  },
+  phaseTitle: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: BASE.deepGreen,
+  },
+  phaseDays: {
+    fontSize: 12,
+    color: `${BASE.cocoa}70`,
+    marginBottom: 2,
+  },
+  phaseDesc: {
+    fontSize: 12,
+    color: `${BASE.cocoa}99`,
+    lineHeight: 17,
   },
   ghostBtn: {
     marginTop: 4,

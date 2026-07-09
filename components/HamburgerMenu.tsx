@@ -34,13 +34,6 @@ const C = {
   sage: '#7A8C5A',
 };
 
-const HUB_RESSOURCES_ITEM = {
-  icon: <Feather name="star" size={22} color={C.gold} />,
-  label: 'Hub Ressources',
-  subtitle: 'Tout au même endroit',
-  route: '/ressources',
-};
-
 const menuSections = [
   {
     title: 'PRINCIPAL',
@@ -48,10 +41,6 @@ const menuSections = [
       { icon: <Feather name="home" size={22} color={C.deepGreen} />, label: 'Accueil', subtitle: 'Tableau de bord', route: '/' },
       { icon: <Feather name="message-square" size={22} color={C.deepGreen} />, label: 'Assistant IA', subtitle: 'Pose tes questions', route: '/chat' },
       { icon: <Feather name="bell" size={22} color={C.terracotta} />, label: 'Notifications', subtitle: 'Centre de notifications', route: '/notifications' },
-      { icon: <Feather name="book-open" size={22} color={C.copper} />, label: 'Tutoriel', subtitle: 'Découvre comment utiliser l\'app', route: '/tutoriel' },
-      { icon: <Feather name="headphones" size={22} color={C.copper} />, label: 'Écouter (audio)', subtitle: 'Contenus audio éducatifs', route: '/audio' },
-      { icon: <Feather name="help-circle" size={22} color={C.gold} />, label: 'Mythe ou réalité', subtitle: 'Teste tes connaissances', route: '/mythe-ou-realite' },
-      { icon: <Feather name="file-text" size={22} color={C.deepGreen} />, label: 'Fiches éducatives', subtitle: "L'essentiel en un coup d'œil", route: '/fiches-educatives' },
     ],
   },
   {
@@ -61,6 +50,19 @@ const menuSections = [
       { icon: <Feather name="target" size={22} color={C.gold} />, label: 'Orientation Santé', subtitle: '14 questions, bilan personnalisé', route: '/orientation' },
       { icon: <Feather name="shield" size={22} color={C.sage} />, label: 'Orientation Sensible', subtitle: 'Évaluation confidentielle', route: '/orientation-sensible' },
       { icon: <Feather name="alert-triangle" size={22} color={C.red} />, label: "Numéros d'urgence", subtitle: 'Aide immédiate', route: '/urgence' },
+    ],
+  },
+  {
+    title: 'APPRENDRE',
+    items: [
+      { icon: <Feather name="book-open" size={22} color={C.deepGreen} />, label: 'Bibliothèque', subtitle: '13 articles bilingues', route: '/bibliotheque' },
+      { icon: <Feather name="file-text" size={22} color={C.cocoa} />, label: 'Glossaire médical', subtitle: '~60 termes expliqués', route: '/glossaire' },
+      { icon: <Feather name="help-circle" size={22} color={C.terracotta} />, label: 'Questions fréquentes', subtitle: 'Réponses aux questions courantes', route: '/faq' },
+      { icon: <Feather name="star" size={22} color={C.gold} />, label: 'Hub Ressources', subtitle: 'Tout au même endroit', route: '/ressources' },
+      { icon: <Feather name="book-open" size={22} color={C.copper} />, label: 'Tutoriel', subtitle: "Découvre comment utiliser l'app", route: '/tutoriel' },
+      { icon: <Feather name="headphones" size={22} color={C.copper} />, label: 'Écouter (audio)', subtitle: 'Contenus audio éducatifs', route: '/audio' },
+      { icon: <Feather name="help-circle" size={22} color={C.gold} />, label: 'Mythe ou réalité', subtitle: 'Teste tes connaissances', route: '/mythe-ou-realite' },
+      { icon: <Feather name="file-text" size={22} color={C.deepGreen} />, label: 'Fiches éducatives', subtitle: "L'essentiel en un coup d'œil", route: '/fiches-educatives' },
     ],
   },
   {
@@ -158,25 +160,6 @@ export default function HamburgerMenu({
         </View>
 
         <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: 32 }} showsVerticalScrollIndicator={false}>
-          <View style={styles.menuSection}>
-            <View style={styles.menuCard}>
-              <Pressable
-                style={styles.menuItem}
-                onPress={() => {
-                  onClose?.();
-                  onNavigate?.(HUB_RESSOURCES_ITEM.route);
-                }}
-              >
-                <View style={styles.menuIconWrap}>{HUB_RESSOURCES_ITEM.icon}</View>
-                <View style={{ flex: 1 }}>
-                  <Text style={styles.menuItemLabel}>{HUB_RESSOURCES_ITEM.label}</Text>
-                  <Text style={styles.menuItemSubtitle}>{HUB_RESSOURCES_ITEM.subtitle}</Text>
-                </View>
-                <Feather name="chevron-right" size={18} color={C.muted} />
-              </Pressable>
-            </View>
-          </View>
-
           {visibleSections.map((section) => (
             <View key={section.title} style={styles.menuSection}>
               <Text style={styles.menuSectionTitle}>{section.title}</Text>

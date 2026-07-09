@@ -1,7 +1,6 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import React, { useState } from 'react';
 import {
-    Alert,
     ScrollView,
     Share,
     StyleSheet,
@@ -11,6 +10,7 @@ import {
 } from 'react-native';
 import { colors } from '../constants/colors';
 import { useActionTracking } from '../context/ActionTrackingContext';
+import { notify } from '../utils/confirm';
 
 interface ConsultationPrepProps {
   articleTitle: string;
@@ -65,10 +65,10 @@ Généré par SaxalWér - Ton corps, ton rythme, ta paix. 🌿`;
         title: 'Fiche de consultation SaxalWér',
       });
 
-      Alert.alert('Succès', 'Fiche préparée et partagée');
+      notify('Succès', 'Fiche préparée et partagée');
     } catch (error) {
       if ((error as any).code !== 'E_SHARE_CANCELLED') {
-        Alert.alert('Erreur', 'Impossible de partager');
+        notify('Erreur', 'Impossible de partager');
       }
     } finally {
       setIsGenerating(false);

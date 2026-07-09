@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react';
 import {
     Animated,
     Dimensions,
+    Platform,
     SafeAreaView,
     ScrollView,
     StyleSheet,
@@ -107,6 +108,7 @@ const styles = StyleSheet.create({
     fontSize: 32,
     fontWeight: '800',
     lineHeight: 38,
+    fontFamily: Platform.OS === 'ios' ? 'CormorantGaramond-Bold' : 'serif',
   },
   subtitle: {
     textAlign: 'center',

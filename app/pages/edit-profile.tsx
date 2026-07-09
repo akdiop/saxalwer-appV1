@@ -324,6 +324,7 @@ function EditProfileContent() {
         <ScrollView
           showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.content}
+          keyboardShouldPersistTaps="handled"
         >
           <View style={styles.photoSection}>
             <View style={styles.photoFrameWrap}>

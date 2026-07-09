@@ -11,6 +11,7 @@ import {
     View,
 } from 'react-native';
 
+import { Fonts } from '../../constants/theme';
 import { useApp } from '../../context/appcontext';
 
 const VALUE_CARDS = [
@@ -305,6 +306,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 36,
     fontWeight: '600',
+    fontFamily: Fonts.serif,
     color: '#4A2F27',
     letterSpacing: 3,
     textAlign: 'center',
