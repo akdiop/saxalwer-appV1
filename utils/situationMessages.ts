@@ -53,6 +53,15 @@ const AGE_MESSAGES: Partial<Record<string, MessageDef>> = {
   },
 };
 
+// Une situation "ménopause" enregistrée pour un âge où ce n'est pas
+// plausible (choix explicite plus flexible dans l'onboarding, ou ancien
+// profil) ne doit pas afficher un message de ménopause à une personne de
+// 25-34 ans : on ignore la situation dans ce cas et on retombe sur le
+// message lié à l'âge, s'il y en a un.
+const IMPLAUSIBLE_AGES: Partial<Record<LifeSituation, string[]>> = {
+  menopause: ['15-17', '18-24', '25-34'],
+};
+
 export function getContextualMessage(
   selectedAge: string | null,
   lifeSituation: LifeSituation | null,
@@ -60,8 +69,11 @@ export function getContextualMessage(
 ): ContextualMessage | null {
   const wo = language === 'wo';
 
+  const situationIsPlausible =
+    !lifeSituation || !selectedAge || !IMPLAUSIBLE_AGES[lifeSituation]?.includes(selectedAge);
+
   const def =
-    (lifeSituation && SITUATION_MESSAGES[lifeSituation]) ||
+    (situationIsPlausible && lifeSituation && SITUATION_MESSAGES[lifeSituation]) ||
     (selectedAge && AGE_MESSAGES[selectedAge]);
 
   if (!def) return null;

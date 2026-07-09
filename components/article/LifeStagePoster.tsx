@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 
-export type ArticleStage = 'young' | 'pregnant' | 'mature';
+export type ArticleStage = 'young' | 'autonomie' | 'pregnant' | 'mature';
 
 type LifeStagePosterProps = {
   title?: string;
@@ -12,14 +12,16 @@ type LifeStagePosterProps = {
 // l'identité SaxalWér sans être visuellement agressif.
 const STAGE_COLORS: Record<ArticleStage, { bg: string; accent: string }> = {
   young: { bg: '#2F6350', accent: '#E8C574' },
+  autonomie: { bg: '#1A3C34', accent: '#D9C27E' },
   pregnant: { bg: '#C17A4F', accent: '#F6DFAE' },
   mature: { bg: '#7A5138', accent: '#E8C574' },
 };
 
 const STAGE_LABEL: Record<ArticleStage, string> = {
-  young: 'Jeune femme',
+  young: 'Découverte',
+  autonomie: 'Autonomie',
   pregnant: 'Maternité',
-  mature: 'Ménopause',
+  mature: 'Plénitude',
 };
 
 export function LifeStagePoster({ title, stage, height = 280 }: LifeStagePosterProps) {

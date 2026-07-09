@@ -25,6 +25,8 @@ type GoalOption = {
   detail?: string;
   icon: React.ComponentProps<typeof Feather>['name'];
   tint: 'sage' | 'sand' | 'rose';
+  /** Masqué par défaut pour ces tranches d'âge (reste accessible via "Voir toutes les options"). */
+  hiddenForAges?: string[];
 };
 
 const COLORS = {
@@ -59,6 +61,7 @@ const GOAL_OPTIONS: GoalOption[] = [
     tagline: 'Traverser cette étape avec sérénité',
     icon: 'sunrise',
     tint: 'rose',
+    hiddenForAges: ['15-17', '18-24', '25-34'],
   },
   {
     key: 'Bien-être général',
@@ -82,12 +85,23 @@ export default function ObjectifsScreen() {
   } = useOnboarding();
   const screenWidth = Dimensions.get('window').width;
   const translateX = useRef(new Animated.Value(0)).current;
+  const [showAllGoals, setShowAllGoals] = React.useState(false);
 
   React.useEffect(() => {
     if (age === '50+' && !primaryGoal) {
       setPrimaryGoal('Ménopause & Transitions');
     }
   }, [age, primaryGoal, setPrimaryGoal]);
+
+  const visibleGoals = React.useMemo(
+    () =>
+      showAllGoals
+        ? GOAL_OPTIONS
+        : GOAL_OPTIONS.filter((item) => !age || !item.hiddenForAges?.includes(age)),
+    [age, showAllGoals]
+  );
+
+  const hasHiddenGoals = visibleGoals.length < GOAL_OPTIONS.length;
 
   useEffect(() => {
     const fromValue = navigationDirection === 'back' ? -screenWidth : screenWidth;
@@ -155,7 +169,7 @@ export default function ObjectifsScreen() {
             <Text style={styles.subtitle}>{subtitle}</Text>
 
             <View style={styles.list}>
-              {GOAL_OPTIONS.map((item) => (
+              {visibleGoals.map((item) => (
                 <GoalCard
                   key={item.key}
                   label={item.label}
@@ -168,6 +182,12 @@ export default function ObjectifsScreen() {
                 />
               ))}
             </View>
+
+            {hasHiddenGoals ? (
+              <Pressable onPress={() => setShowAllGoals(true)} style={styles.showAllLink}>
+                <Text style={styles.showAllLinkText}>Ta situation est différente ? Voir toutes les options</Text>
+              </Pressable>
+            ) : null}
 
             <Pressable
               onPress={() => setSecondaryGoal(!secondaryGoal)}
@@ -300,6 +320,17 @@ const styles = StyleSheet.create({
   },
   list: {
     gap: 14,
+  },
+  showAllLink: {
+    alignSelf: 'center',
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+  },
+  showAllLinkText: {
+    color: COLORS.cocoa,
+    fontSize: 13,
+    fontWeight: '600',
+    textDecorationLine: 'underline',
   },
   secondaryToggle: {
     marginTop: 2,

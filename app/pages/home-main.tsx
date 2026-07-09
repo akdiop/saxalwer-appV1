@@ -136,18 +136,34 @@ function getSerenityMessage() {
   return SERENITY_MESSAGES[dayIndex];
 }
 
-function getLifeStageLabel(selectedAge: string | null, lifeSituation: string | null) {
+type LifeStageKey = 'young' | 'autonomie' | 'pregnant' | 'mature';
+
+// Une situation "ménopause" pour un âge de moins de 35 ans n'est pas
+// plausible par défaut (choix explicite via l'option flexible de
+// l'onboarding, ou ancien profil) : on ne l'affiche que si l'âge la
+// corrobore, pour éviter le badge "Plénitude" sur un profil 25-34 ans.
+const MENOPAUSE_IMPLAUSIBLE_AGES = new Set(['15-17', '18-24', '25-34']);
+
+function getLifeStageKey(selectedAge: string | null, lifeSituation: string | null): LifeStageKey {
   if (lifeSituation === 'pregnant' || lifeSituation === 'trying' || lifeSituation === 'postpartum') {
-    return 'Maternité';
+    return 'pregnant';
   }
-  if (lifeSituation === 'menopause' || selectedAge === '50+') {
-    return 'Plénitude';
+  const menopausePlausible = !selectedAge || !MENOPAUSE_IMPLAUSIBLE_AGES.has(selectedAge);
+  if ((lifeSituation === 'menopause' && menopausePlausible) || selectedAge === '50+') {
+    return 'mature';
   }
   if (selectedAge === '15-17') {
-    return 'Découverte';
+    return 'young';
   }
-  return 'Autonomie';
+  return 'autonomie';
 }
+
+const LIFE_STAGE_LABELS: Record<LifeStageKey, string> = {
+  young: 'Découverte',
+  autonomie: 'Autonomie',
+  pregnant: 'Maternité',
+  mature: 'Plénitude',
+};
 
 const NEEDS_SHORTCUTS = [
   {
@@ -251,20 +267,11 @@ export default function HomeMainScreen() {
       : situationTheme?.subgreeting.fr ?? 'Cet espace est tien. Explore librement.';
 
   const serenityMessage = useMemo(() => getSerenityMessage(), []);
-  const lifeStageLabel = useMemo(
-    () => getLifeStageLabel(selectedAge, lifeSituation),
+  const lifeStage = useMemo(
+    () => getLifeStageKey(selectedAge, lifeSituation),
     [selectedAge, lifeSituation],
   );
-
-  const lifeStage = useMemo<'young' | 'pregnant' | 'mature'>(() => {
-    if (lifeSituation === 'pregnant' || lifeSituation === 'trying' || lifeSituation === 'postpartum') {
-      return 'pregnant';
-    }
-    if (selectedAge === '50+') {
-      return 'mature';
-    }
-    return 'young';
-  }, [lifeSituation, selectedAge]);
+  const lifeStageLabel = LIFE_STAGE_LABELS[lifeStage];
 
   const addQuickAccess = (id: QuickAccessId) => {
     setEditingQuickAccess((prev) => (prev.includes(id) ? prev : [...prev, id]));
