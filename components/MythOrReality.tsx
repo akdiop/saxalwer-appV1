@@ -12,9 +12,10 @@ type Props = {
 	index: number;
 	total: number;
 	onNext: () => void;
+	onAnswer?: () => void;
 };
 
-export default function MythOrReality({ card, index, total, onNext }: Props) {
+export default function MythOrReality({ card, index, total, onNext, onAnswer }: Props) {
 	const [guess, setGuess] = useState<'mythe' | 'realite' | null>(null);
 
 	const revealed = guess !== null;
@@ -39,7 +40,10 @@ export default function MythOrReality({ card, index, total, onNext }: Props) {
 					<View style={styles.guessRow}>
 						<Pressable
 							style={({ pressed }) => [styles.guessButton, styles.guessMythe, pressed && styles.pressed]}
-							onPress={() => setGuess('mythe')}
+							onPress={() => {
+								setGuess('mythe');
+								onAnswer?.();
+							}}
 							accessibilityRole="button"
 						>
 							<Feather name="x" size={18} color={colors.white} />
@@ -47,7 +51,10 @@ export default function MythOrReality({ card, index, total, onNext }: Props) {
 						</Pressable>
 						<Pressable
 							style={({ pressed }) => [styles.guessButton, styles.guessRealite, pressed && styles.pressed]}
-							onPress={() => setGuess('realite')}
+							onPress={() => {
+								setGuess('realite');
+								onAnswer?.();
+							}}
 							accessibilityRole="button"
 						>
 							<Feather name="check" size={18} color={colors.white} />

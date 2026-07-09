@@ -365,7 +365,7 @@ export default function ArticleDetailScreen() {
           </Pressable>
         )}
 
-        {ficheHighlight && <FicheEducative fiche={ficheHighlight} />}
+        {ficheHighlight && <FicheEducative fiche={ficheHighlight} articleTitle={article.title} />}
 
         <View style={styles.articleCard}>
           {article.content.map((section, index) => {

@@ -50,6 +50,7 @@ type Doctor = {
   acceptsInsurance: boolean;
   themes: string[];
   verified?: boolean;
+  womanProvider?: boolean;
 };
 
 const SPECIALTIES: SpecialtyOption[] = [
@@ -72,6 +73,7 @@ const THEMES: ThemeOption[] = [
   { id: 'menopause', fr: 'Ménopause', wo: 'Menopause' },
   { id: 'fertilite', fr: 'Fertilité', wo: 'Fertilite' },
   { id: 'mental', fr: 'Santé mentale', wo: 'Weeru xel' },
+  { id: 'vbg', fr: 'Soutien VBG', wo: 'Ndimbal VBG' },
 ];
 
 const LANGUAGES_FILTER = ['Tous', 'Wolof', 'Français', 'Sérère', 'Peul', 'Anglais'];
@@ -189,6 +191,51 @@ const DOCTORS: Doctor[] = [
     themes: ['cycle', 'menopause'],
     verified: false,
   },
+  {
+    id: 9,
+    name: 'Dr. Awa Ndiaye',
+    specialty: 'Gynécologie',
+    location: 'Dakar',
+    phone: '+221771234567',
+    schedule: 'Sur rendez-vous',
+    rating: 4.6,
+    distance: '—',
+    languages: ['Français', 'Wolof'],
+    acceptsInsurance: false,
+    themes: ['cycle', 'grossesse', 'contraception'],
+    verified: false,
+    womanProvider: true,
+  },
+  {
+    id: 10,
+    name: 'Mme Fatou Sow',
+    specialty: 'Psychologie',
+    location: 'Dakar',
+    phone: '+221772345678',
+    schedule: 'Sur rendez-vous',
+    rating: 4.7,
+    distance: '—',
+    languages: ['Français', 'Wolof'],
+    acceptsInsurance: false,
+    themes: ['mental', 'vbg'],
+    verified: false,
+    womanProvider: true,
+  },
+  {
+    id: 11,
+    name: 'Dr. Moussa Ba',
+    specialty: 'Gynécologie',
+    location: 'Thiès',
+    phone: '+221773456789',
+    schedule: 'Sur rendez-vous',
+    rating: 4.4,
+    distance: '—',
+    languages: ['Français'],
+    acceptsInsurance: false,
+    themes: ['cycle', 'grossesse'],
+    verified: false,
+    womanProvider: false,
+  },
 ];
 
 function ProvidersModuleContent() {
@@ -256,6 +303,7 @@ function ProvidersModuleContent() {
   const [selectedTheme, setSelectedTheme] = useState<string>(getDefaultTheme);
   const [selectedLang, setSelectedLang] = useState<string>('Tous');
   const [insuranceOnly, setInsuranceOnly] = useState(false);
+  const [womanOnly, setWomanOnly] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [showFilters, setShowFilters] = useState<boolean>(
     () => getDefaultTheme() !== 'all' || getDefaultSpecialty() !== 'Tous'
@@ -275,8 +323,11 @@ function ProvidersModuleContent() {
     if (insuranceOnly) {
       count += 1;
     }
+    if (womanOnly) {
+      count += 1;
+    }
     return count;
-  }, [insuranceOnly, selectedLang, selectedSpecialty, selectedTheme]);
+  }, [insuranceOnly, selectedLang, selectedSpecialty, selectedTheme, womanOnly]);
 
   const filteredDoctors = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
@@ -287,6 +338,7 @@ function ProvidersModuleContent() {
       const matchesTheme = selectedTheme === 'all' || doctor.themes.includes(selectedTheme);
       const matchesLanguage = selectedLang === 'Tous' || doctor.languages.includes(selectedLang);
       const matchesInsurance = !insuranceOnly || doctor.acceptsInsurance;
+      const matchesWoman = !womanOnly || !!doctor.womanProvider;
       const matchesSearch =
         query.length === 0 ||
         doctor.name.toLowerCase().includes(query) ||
@@ -298,16 +350,18 @@ function ProvidersModuleContent() {
         matchesTheme &&
         matchesLanguage &&
         matchesInsurance &&
+        matchesWoman &&
         matchesSearch
       );
     });
-  }, [insuranceOnly, searchQuery, selectedLang, selectedSpecialty, selectedTheme]);
+  }, [insuranceOnly, searchQuery, selectedLang, selectedSpecialty, selectedTheme, womanOnly]);
 
   const resetFilters = () => {
     setSelectedSpecialty('Tous');
     setSelectedTheme('all');
     setSelectedLang('Tous');
     setInsuranceOnly(false);
+    setWomanOnly(false);
   };
 
   const toggleFilters = () => {
@@ -318,6 +372,11 @@ function ProvidersModuleContent() {
   const toggleInsurance = () => {
     LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
     setInsuranceOnly((prev) => !prev);
+  };
+
+  const toggleWoman = () => {
+    LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+    setWomanOnly((prev) => !prev);
   };
 
   const handleCallPress = async (phone: string) => {
@@ -500,6 +559,20 @@ function ProvidersModuleContent() {
               </View>
               <Text style={[styles.insuranceText, insuranceOnly && styles.insuranceTextActive]}>
                 {isWo ? 'Assurance acceptee rekk' : 'Accepte les assurances uniquement'}
+              </Text>
+            </Pressable>
+
+            <Pressable
+              onPress={toggleWoman}
+              style={[styles.insuranceBtn, womanOnly && styles.insuranceBtnActive]}
+            >
+              <View style={[styles.checkbox, womanOnly && styles.checkboxActive]}>
+                {womanOnly ? (
+                  <MaterialCommunityIcons name="check" size={12} color={colors.white} />
+                ) : null}
+              </View>
+              <Text style={[styles.insuranceText, womanOnly && styles.insuranceTextActive]}>
+                {isWo ? 'Doktoor bu jigeen rekk' : 'Praticiennes femmes uniquement'}
               </Text>
             </Pressable>
 

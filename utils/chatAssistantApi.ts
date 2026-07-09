@@ -57,6 +57,11 @@ type ChatAssistantRequest = {
     definition: string;
     definitionWo: string;
   }>;
+  mythCandidates: Array<{
+    statement: string;
+    verdict: 'mythe' | 'realite';
+    explanation: string;
+  }>;
   personalization: Pick<
     PersonalizationContext,
     | 'ageRange'
@@ -214,6 +219,7 @@ export async function requestChatAssistantReply(input: {
   recentMessages: { role: 'user' | 'assistant'; text: string }[];
   articleCandidates: Article[];
   glossaryCandidates?: { term: string; definition: string; definitionWo: string }[];
+  mythCandidates?: { statement: string; verdict: 'mythe' | 'realite'; explanation: string }[];
   personalization: PersonalizationContext;
   userProfile: UserProfile;
   sensitiveOrientation: SensitiveOrientationSession;
@@ -236,6 +242,7 @@ export async function requestChatAssistantReply(input: {
     recentMessages: sanitizeRecentMessages(input.recentMessages),
     articleCandidates: sanitizeArticleCandidates(input.articleCandidates),
     glossaryCandidates: (input.glossaryCandidates ?? []).slice(0, 5),
+    mythCandidates: (input.mythCandidates ?? []).slice(0, 3),
     personalization: {
       ageRange: input.personalization.ageRange,
       privacyLevel: input.personalization.privacyLevel,

@@ -119,12 +119,12 @@ export default function SoutienScreen() {
         </View>
 
         <Pressable
-          onPress={() => router.push('/annuaire' as any)}
+          onPress={() => router.push('/medecins' as any)}
           style={({ pressed }) => [styles.linkCard, pressed && styles.pressed]}
         >
           <Feather name="list" size={18} color={COLORS.deepGreen} />
           <Text style={styles.linkText}>
-            Voir l&apos;annuaire — volets Psychologue et Soutien VBG
+            Voir le répertoire — volets Psychologue et Soutien VBG
           </Text>
           <Feather name="chevron-right" size={18} color={COLORS.copper} />
         </Pressable>

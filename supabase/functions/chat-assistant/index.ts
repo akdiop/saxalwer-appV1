@@ -32,6 +32,11 @@ type ChatAssistantRequest = {
     content?: string;
     contentWo?: string;
   }>;
+  mythCandidates?: Array<{
+    statement: string;
+    verdict: 'mythe' | 'realite';
+    explanation: string;
+  }>;
   personalization?: Record<string, unknown>;
   userProfile?: Record<string, unknown>;
   sensitiveOrientation?: Record<string, unknown>;
@@ -112,6 +117,16 @@ Grounding — VERY IMPORTANT:
 - Whenever you draw on an article, add its id to articleIds (max 3, most relevant first).
 - If the provided articles do NOT cover the question, say so kindly and gently suggest
   talking to a health professional. NEVER invent medical facts, numbers, or treatments.
+
+Consistency — VERY IMPORTANT:
+- mythCandidates lists verdicts from SaxalWér's own "Mythe ou réalité" module on topics
+  related to this question. Your answer MUST agree with these verdicts — never contradict
+  a "mythe" (false belief) by presenting it as true, and never contradict a "realite" by
+  casting doubt on it. If a mythCandidate directly answers the question, you may reuse its
+  explanation, paraphrased.
+- Stay consistent with your own recentMessages in this conversation: don't reverse or
+  contradict something you told her earlier in the same exchange without her giving you
+  new information that would justify it.
 
 Care & safety — severity (5 non-diagnostic levels, use the lowest that fits):
 - "information": frequent, usually benign topic → simple explanation is enough.
@@ -234,6 +249,7 @@ const buildUserPayload = (payload: ChatAssistantRequest) =>
       userProfile: payload.userProfile ?? {},
       sensitiveOrientation: payload.sensitiveOrientation ?? {},
       articleCandidates: payload.articleCandidates ?? [],
+      mythCandidates: payload.mythCandidates ?? [],
     },
     null,
     2

@@ -72,14 +72,8 @@ const menuSections = [
       {
         icon: <MaterialCommunityIcons name="stethoscope" size={22} color={C.cocoa} />,
         label: 'Répertoire médecins',
-        subtitle: 'Annuaire de professionnels',
+        subtitle: 'Médecins, psychologues, soutien VBG',
         route: '/medecins',
-      },
-      {
-        icon: <Feather name="list" size={22} color={C.deepGreen} />,
-        label: 'Annuaire (à vérifier)',
-        subtitle: 'Psychologue, soutien VBG, femme',
-        route: '/annuaire',
       },
       {
         icon: <Feather name="heart" size={22} color={C.terracotta} />,
