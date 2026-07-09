@@ -28,7 +28,13 @@ const COLORS = {
 
 export default function PreferencesScreen() {
   const router = useRouter();
-  const { discreteMode, toggleDiscreteMode } = useApp();
+  const {
+    discreteMode,
+    toggleDiscreteMode,
+    quickHideRequireCode,
+    setQuickHideRequireCode,
+    appLockEnabled,
+  } = useApp();
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -65,6 +71,24 @@ export default function PreferencesScreen() {
           <Switch
             value={discreteMode}
             onValueChange={toggleDiscreteMode}
+            trackColor={{ false: '#D8CDBC', true: COLORS.deepGreen }}
+            thumbColor={COLORS.white}
+          />
+        </View>
+
+        <View style={styles.row}>
+          <View style={styles.rowText}>
+            <Text style={styles.rowTitle}>Déverrouiller avec mon code</Text>
+            <Text style={styles.rowHint}>
+              {appLockEnabled
+                ? 'Le bouton discret (icône œil) demandera ton code secret pour réafficher le contenu masqué.'
+                : "Active d'abord un code secret dans ton profil pour utiliser ce réglage."}
+            </Text>
+          </View>
+          <Switch
+            value={quickHideRequireCode}
+            onValueChange={setQuickHideRequireCode}
+            disabled={!appLockEnabled}
             trackColor={{ false: '#D8CDBC', true: COLORS.deepGreen }}
             thumbColor={COLORS.white}
           />
