@@ -139,6 +139,35 @@ function getToneLabel(
   return 'Ton clair et simple';
 }
 
+function GlossaryCard({
+  term,
+  entry,
+  wo,
+  isExpanded,
+  onPress,
+}: {
+  term: string;
+  entry: GlossaryEntry;
+  wo: boolean;
+  isExpanded: boolean;
+  onPress: () => void;
+}) {
+  return (
+    <Pressable onPress={onPress} style={styles.card}>
+      <View style={[styles.cardTop, isExpanded && styles.cardTopExpanded]}>
+        <Text style={styles.cardTerm}>{capitalizeGlossaryTerm(term)}</Text>
+        <View style={styles.badge}>
+          <Text style={styles.badgeText}>
+            {wo ? GLOSSARY_CATEGORIES[entry.category].wo : GLOSSARY_CATEGORIES[entry.category].fr}
+          </Text>
+        </View>
+        <Feather name={isExpanded ? 'chevron-up' : 'chevron-down'} size={18} color={`${COLORS.cocoa}88`} />
+      </View>
+      {isExpanded ? <Text style={styles.cardDefinition}>{wo ? entry.wo : entry.fr}</Text> : null}
+    </Pressable>
+  );
+}
+
 function SuggestTermCard({
   wo,
   language,
