@@ -160,7 +160,8 @@ export type QuickAccessId =
 	| 'urgence'
 	| 'stats-sante'
 	| 'calendrier'
-	| 'mon-contexte';
+	| 'mon-contexte'
+	| 'communaute';
 
 export interface DailyLog {
 	mood?: string;

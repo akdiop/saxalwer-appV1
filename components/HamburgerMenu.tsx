@@ -44,6 +44,12 @@ const menuSections = [
     ],
   },
   {
+    title: 'COMMUNAUTÉ',
+    items: [
+      { icon: <Feather name="users" size={22} color={C.copper} />, label: 'Espace discussion', subtitle: "Connecte-toi avec d'autres femmes", route: '/communaute' },
+    ],
+  },
+  {
     title: 'MON CYCLE & SANTÉ',
     items: [
       { icon: <Feather name="activity" size={22} color={C.terracotta} />, label: 'Suivi du Cycle', subtitle: 'Calendrier, phases & journal', route: '/suivi' },
@@ -87,12 +93,6 @@ const menuSections = [
         subtitle: 'VBG et santé mentale',
         route: '/soutien',
       },
-    ],
-  },
-  {
-    title: 'COMMUNAUTÉ',
-    items: [
-      { icon: <Feather name="users" size={22} color={C.copper} />, label: 'Espace discussion', subtitle: "Connecte-toi avec d'autres femmes", route: '/communaute' },
     ],
   },
   {
@@ -203,7 +203,10 @@ const styles = StyleSheet.create({
   panel: {
     width: '100%',
     maxWidth: 420,
-    minHeight: '100%',
+    // Hauteur bornée à l'écran (et non minHeight) : sinon, sur web, le
+    // panneau grandit à la taille de son contenu et le ScrollView interne
+    // ne défile jamais — les dernières sections deviennent inaccessibles.
+    height: '100%',
     backgroundColor: C.beige,
     paddingTop: Platform.OS === 'ios' ? 38 : 18,
     shadowColor: '#000',
