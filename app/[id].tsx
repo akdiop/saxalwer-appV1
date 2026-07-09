@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 
 import ActionPicker from '../components/ActionPicker';
-import { GlossaryText } from '../components/article/GlossaryText';
+import { findGlossaryTermKeys, GlossaryText } from '../components/article/GlossaryText';
 import { LocationFinder } from '../components/article/LocationFinder';
 import ConsultationPrep from '../components/ConsultationPrep';
 import FicheEducative from '../components/FicheEducative';
@@ -148,6 +148,44 @@ export default function ArticleDetailScreen() {
     if (cat.includes('foi')) return ['Gynecologie', 'Planning', 'Consultation'];
     return [];
   }, [article?.category]);
+
+  // Chaque terme du glossaire n'est cliquable qu'à sa première apparition dans l'article,
+  // pour ne pas alourdir le texte de rappels répétés.
+  const glossaryAllowed = useMemo(() => {
+    const seen = new Set<string>();
+
+    return (article?.content ?? []).map((section) => {
+      const rawText = language === 'wo' ? section.wo || section.content : section.fr || section.content;
+      const items = language === 'wo' ? section.itemsWo || section.items : section.itemsFr || section.items;
+
+      const textAllowed = new Set<string>();
+      if (section.type !== 'heading' && section.type !== 'list' && rawText) {
+        const adapted = adaptArticleText(rawText, personalization, language);
+        findGlossaryTermKeys(adapted).forEach((key) => {
+          if (!seen.has(key)) {
+            seen.add(key);
+            textAllowed.add(key);
+          }
+        });
+      }
+
+      const itemsAllowed = (items || []).map((item) => {
+        const itemAllowed = new Set<string>();
+        if (section.type === 'list') {
+          const adapted = adaptArticleText(item, personalization, language);
+          findGlossaryTermKeys(adapted).forEach((key) => {
+            if (!seen.has(key)) {
+              seen.add(key);
+              itemAllowed.add(key);
+            }
+          });
+        }
+        return itemAllowed;
+      });
+
+      return { text: textAllowed, items: itemsAllowed };
+    });
+  }, [article?.content, language, personalization]);
 
   if (!article) {
     return (
@@ -325,7 +363,7 @@ export default function ArticleDetailScreen() {
                 )}
 
                 {section.type === 'text' && !!text && (
-                  <GlossaryText text={text} language={language} style={styles.paragraphText} />
+                  <GlossaryText text={text} language={language} style={styles.paragraphText} allowedTerms={glossaryAllowed[index]?.text} />
                 )}
 
                 {section.type === 'list' && adaptedItems.length > 0 && (
@@ -334,7 +372,7 @@ export default function ArticleDetailScreen() {
                       {adaptedItems.map((item, i) => (
                         <View key={i} style={styles.listItemRow}>
                           <Text style={styles.listBullet}>•</Text>
-                          <GlossaryText text={item} language={language} style={styles.listItemText} />
+                          <GlossaryText text={item} language={language} style={styles.listItemText} allowedTerms={glossaryAllowed[index]?.items[i]} />
                         </View>
                       ))}
                     </View>
@@ -347,21 +385,21 @@ export default function ArticleDetailScreen() {
 
                 {section.type === 'quote' && !!text && (
                   <View style={styles.quoteCard}>
-                    <GlossaryText text={text} language={language} style={styles.quoteText} />
+                    <GlossaryText text={text} language={language} style={styles.quoteText} allowedTerms={glossaryAllowed[index]?.text} />
                   </View>
                 )}
 
                 {section.type === 'warning' && !!text && (
                   <View style={styles.noteCard}>
                     <Text style={styles.noteLabel}>{wo ? 'A retenir' : 'A retenir'}</Text>
-                    <GlossaryText text={text} language={language} style={styles.noteText} />
+                    <GlossaryText text={text} language={language} style={styles.noteText} allowedTerms={glossaryAllowed[index]?.text} />
                   </View>
                 )}
 
                 {section.type === 'tip' && !!text && (
                   <View style={styles.tipCard}>
                     <Text style={styles.tipLabel}>{wo ? 'Conseil pratique' : 'Conseil pratique'}</Text>
-                    <GlossaryText text={text} language={language} style={styles.tipText} />
+                    <GlossaryText text={text} language={language} style={styles.tipText} allowedTerms={glossaryAllowed[index]?.text} />
                   </View>
                 )}
               </View>
