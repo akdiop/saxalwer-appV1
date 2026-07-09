@@ -1,7 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
+import { usePathname, useRouter } from 'expo-router';
 import React from 'react';
 import {
+  Linking,
   Pressable,
   SafeAreaView,
   ScrollView,
@@ -13,6 +14,16 @@ import {
 import { Fonts } from '../../constants/theme';
 import { useApp } from '../../context/appcontext';
 import { LEGAL_DOCUMENTS, type LegalDocument } from '../../data/legalContent';
+
+// Ouvre directement le bon document selon la route d'entrée (/cgu,
+// /confidentialite, /mentions-legales, /avertissement-medical, /legal).
+const PATH_TO_SLUG: Record<string, LegalDocument['slug']> = {
+  '/cgu': 'cgu',
+  '/conditions-utilisation': 'cgu',
+  '/confidentialite': 'confidentialite',
+  '/mentions-legales': 'mentions-legales',
+  '/avertissement-medical': 'avertissement-medical',
+};
 
 const COLORS = {
   beige: '#F5F1E6',
@@ -32,11 +43,12 @@ const HEADER = {
 
 export default function LegalScreen() {
   const router = useRouter();
+  const pathname = usePathname();
   const { language } = useApp();
   const head = HEADER[language === 'wo' ? 'wo' : 'fr'];
 
   const [activeSlug, setActiveSlug] = React.useState<LegalDocument['slug']>(
-    'avertissement-medical'
+    () => PATH_TO_SLUG[pathname] ?? 'avertissement-medical'
   );
   const activeDoc =
     LEGAL_DOCUMENTS.find((d) => d.slug === activeSlug) ?? LEGAL_DOCUMENTS[0];
@@ -96,6 +108,21 @@ export default function LegalScreen() {
             </View>
           ))}
         </View>
+
+        {activeDoc.canonicalUrl ? (
+          <Pressable
+            onPress={() => Linking.openURL(activeDoc.canonicalUrl as string)}
+            style={({ pressed }) => [styles.canonicalLink, pressed && styles.pressed]}
+            accessibilityRole="link"
+          >
+            <Ionicons name="open-outline" size={15} color={COLORS.deepGreen} />
+            <Text style={styles.canonicalLinkText}>
+              {language === 'wo'
+                ? 'Xoolal version bu wóor bi ci www.saxalwer.com'
+                : 'Consulter la version de référence sur www.saxalwer.com'}
+            </Text>
+          </Pressable>
+        ) : null}
 
         <Text style={styles.footer}>www.saxalwer.com · contact@saxalwer.com</Text>
       </ScrollView>
@@ -161,6 +188,19 @@ const styles = StyleSheet.create({
   },
   sectionTitle: { fontSize: 16, fontWeight: '700', color: COLORS.deepGreen },
   sectionBody: { fontSize: 14, lineHeight: 21, color: COLORS.cocoa },
+  canonicalLink: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    backgroundColor: COLORS.white,
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+  },
+  canonicalLinkText: { fontSize: 13, fontWeight: '600', color: COLORS.deepGreen },
   footer: { fontSize: 12, color: COLORS.terracotta, textAlign: 'center', marginTop: 8 },
   pressed: { opacity: 0.85 },
 });
