@@ -93,13 +93,6 @@ export default function LegalScreen() {
           })}
         </ScrollView>
 
-        <View style={styles.notePill}>
-          <Ionicons name="information-circle-outline" size={14} color={COLORS.terracotta} />
-          <Text style={styles.noteText}>
-            Version de travail — à valider par un conseil juridique.
-          </Text>
-        </View>
-
         <View style={styles.sectionList}>
           {activeDoc.sections.map((section) => (
             <View key={section.heading} style={styles.sectionCard}>
@@ -166,17 +159,6 @@ const styles = StyleSheet.create({
   tabActive: { backgroundColor: COLORS.deepGreen, borderColor: COLORS.deepGreen },
   tabText: { fontSize: 12, fontWeight: '600', color: COLORS.cocoa },
   tabTextActive: { color: COLORS.white },
-  notePill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    alignSelf: 'flex-start',
-    borderRadius: 999,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    backgroundColor: '#FFF1E7',
-  },
-  noteText: { fontSize: 12, fontWeight: '600', color: COLORS.terracotta },
   sectionList: { gap: 12 },
   sectionCard: {
     borderRadius: 22,
