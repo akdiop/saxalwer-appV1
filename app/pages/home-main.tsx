@@ -47,6 +47,7 @@ const QUICK_ACCESS_CATALOG: QuickAccessDef[] = [
   { id: 'journal', fr: 'Journal', wo: 'Téere bés', route: '/journal', icon: 'book-edit-outline' },
   { id: 'faq', fr: 'FAQ', wo: 'Laaj yu bari', route: '/faq', icon: 'help-circle-outline' },
   { id: 'glossaire', fr: 'Glossaire', wo: 'Waxi-kàddu', route: '/glossaire', icon: 'alphabetical-variant' },
+  { id: 'communaute', fr: 'Communauté', wo: 'Mbootaay', route: '/communaute', icon: 'account-group-outline' },
   { id: 'urgence', fr: 'Urgence', wo: 'Gaaw', route: '/urgence', icon: 'alert-circle-outline' },
   { id: 'stats-sante', fr: 'Statistiques', wo: 'Limu yaram', route: '/suivi', icon: 'chart-line' },
   { id: 'calendrier', fr: 'Calendrier', wo: 'Kalendriye', route: '/calendrier', icon: 'calendar-month-outline' },

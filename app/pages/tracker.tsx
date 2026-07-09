@@ -181,6 +181,25 @@ export default function TrackerScreen() {
 
   const cd = cycleData;
 
+  // Cycle configuré dès qu'une date de dernières règles existe ; longueurs
+  // par défaut (28/5) quand elles n'ont pas encore été renseignées, pour que
+  // le jour de cycle et la phase se calculent quand même.
+  const lastPeriod = cd.lastPeriodDate ? new Date(`${cd.lastPeriodDate}T00:00:00`) : null;
+  const isCycleConfigured = Boolean(lastPeriod && !Number.isNaN(lastPeriod.getTime()));
+  const effectiveCycleLength = cd.cycleLength > 0 ? cd.cycleLength : 28;
+  const cycleDay = isCycleConfigured
+    ? ((Math.floor((today.getTime() - (lastPeriod as Date).getTime()) / 86400000) %
+        effectiveCycleLength) +
+        effectiveCycleLength) %
+        effectiveCycleLength +
+      1
+    : null;
+  const currentPhase = cycleDay
+    ? CYCLE_PHASES[
+        cycleDay <= 5 ? 0 : cycleDay <= 13 ? 1 : cycleDay <= 16 ? 2 : 3
+      ]
+    : null;
+
   const selectedDateKey = toDateKey(new Date(today.getFullYear(), today.getMonth(), selectedDay));
 
   const pillStreak = useMemo(() => {
@@ -278,14 +297,34 @@ export default function TrackerScreen() {
           <View style={{ gap: 14 }}>
             <View style={[styles.promptCard, discreteMode && styles.blurred]}>
               <View style={styles.promptIconWrap}>
-                <Feather name="calendar" size={20} color={BASE.copper} />
+                <Feather
+                  name={isCycleConfigured ? 'activity' : 'calendar'}
+                  size={20}
+                  color={BASE.copper}
+                />
               </View>
               <View style={styles.promptTextWrap}>
-                <Text style={styles.promptTitle}>Configure ton cycle</Text>
+                <Text style={styles.promptTitle}>
+                  {isCycleConfigured
+                    ? wo
+                      ? `Bésu cycle bi : ${cycleDay}`
+                      : `Jour ${cycleDay} de ton cycle`
+                    : wo
+                      ? 'Waajal sa cycle'
+                      : 'Configure ton cycle'}
+                </Text>
                 <Text style={styles.promptDesc}>
-                  {wo
-                    ? 'Won bésu sa règles yu mujj ngir suivi bu jëm ci yow.'
-                    : 'Indique la date de tes dernières règles pour un suivi personnalisé.'}
+                  {isCycleConfigured
+                    ? currentPhase
+                      ? wo
+                        ? `${currentPhase.labelWo} — règles yu mujj : ${cd.lastPeriodDate}`
+                        : `${currentPhase.label} — dernières règles : ${cd.lastPeriodDate}`
+                      : wo
+                        ? `Règles yu mujj : ${cd.lastPeriodDate}`
+                        : `Dernières règles : ${cd.lastPeriodDate}`
+                    : wo
+                      ? 'Won bésu sa règles yu mujj ngir suivi bu jëm ci yow.'
+                      : 'Indique la date de tes dernières règles pour un suivi personnalisé.'}
                 </Text>
               </View>
               <Pressable
@@ -296,7 +335,9 @@ export default function TrackerScreen() {
                   setShowPeriodModal(true);
                 }}
               >
-                <Text style={styles.promptButtonText}>{wo ? 'Tannal' : 'Choisir'}</Text>
+                <Text style={styles.promptButtonText}>
+                  {isCycleConfigured ? (wo ? 'Soppi' : 'Modifier') : wo ? 'Tannal' : 'Choisir'}
+                </Text>
               </Pressable>
             </View>
 
@@ -526,6 +567,8 @@ export default function TrackerScreen() {
                 updateCycleData({
                   lastPeriodDate: nextDateKey,
                   periodDates: Array.from(new Set([...(cd.periodDates || []), nextDateKey])),
+                  cycleLength: cd.cycleLength > 0 ? cd.cycleLength : 28,
+                  periodLength: cd.periodLength > 0 ? cd.periodLength : 5,
                 });
                 setShowPeriodModal(false);
               }}

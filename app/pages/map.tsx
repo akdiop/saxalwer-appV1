@@ -49,18 +49,21 @@ const TYPE_LABELS: Record<string, { fr: string; wo: string; color: string; bg: s
   ong:      { fr: 'ONG',      wo: 'ONG',           color: BASE.gold,      bg: `${BASE.gold}18` },
   hopital:  { fr: 'Hôpital',  wo: 'Dëkk bu xam',  color: BASE.terracotta,bg: `${BASE.terracotta}12` },
   poste:    { fr: 'Poste',    wo: 'Poste de santé',color: BASE.cocoa,     bg: `${BASE.cocoa}10` },
+  pharmacie:{ fr: 'Pharmacie',wo: 'Farmasi',       color: BASE.copper,    bg: `${BASE.copper}14` },
 };
 
 const CENTER_TAGS = [
   'Contraception', 'Grossesse', 'IST', 'Gynécologie', 'Pédiatrie',
   'Urgences', 'Dépistage', 'Planning familial', 'Conseils', 'Consultations', 'Cancers', 'Maternité',
+  'Pharmacie',
 ];
 
 function typeIcon(type: string) {
   switch (type) {
-    case 'hopital': return <MaterialCommunityIcons name="hospital-building" size={16} color={BASE.terracotta} />;
-    case 'ong':     return <MaterialCommunityIcons name="shield-check-outline" size={16} color={BASE.gold} />;
-    default:        return <MaterialCommunityIcons name="stethoscope" size={16} color={BASE.deepGreen} />;
+    case 'hopital':   return <MaterialCommunityIcons name="hospital-building" size={16} color={BASE.terracotta} />;
+    case 'ong':       return <MaterialCommunityIcons name="shield-check-outline" size={16} color={BASE.gold} />;
+    case 'pharmacie': return <MaterialCommunityIcons name="pill" size={16} color={BASE.copper} />;
+    default:          return <MaterialCommunityIcons name="stethoscope" size={16} color={BASE.deepGreen} />;
   }
 }
 
