@@ -270,6 +270,7 @@ export default function GlossaireScreen() {
         ref={scrollViewRef}
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
         scrollEventThrottle={32}
         onScroll={(event) => {
           if (!isBrowsing) {

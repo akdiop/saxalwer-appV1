@@ -152,17 +152,17 @@ export default function LoginScreen() {
             <Pressable
               style={({ pressed }) => [
                 styles.primaryBtn,
-                (isLoading || isSaving) && styles.primaryBtnDisabled,
-                pressed && !isLoading && !isSaving && styles.btnPressed,
+                isSaving && styles.primaryBtnDisabled,
+                pressed && !isSaving && styles.btnPressed,
               ]}
               onPress={handleContinue}
-              disabled={isLoading || isSaving}
+              disabled={isSaving}
               accessibilityRole="button"
             >
               <Text
                 style={[
                   styles.primaryBtnText,
-                  (isLoading || isSaving) && styles.primaryBtnTextDisabled,
+                  isSaving && styles.primaryBtnTextDisabled,
                 ]}
               >
                 {isSaving ? 'Enregistrement...' : 'Continuer'}

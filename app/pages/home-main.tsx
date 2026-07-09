@@ -90,7 +90,7 @@ const SUGGESTIONS = [
 const TESTIMONIALS = [
   {
     context: 'Étudiante, cycles irréguliers et douleurs difficiles à décrire',
-    quote: 'Avant, je disais seulement que j’avais mal, sans savoir expliquer quand les douleurs commençaient, combien de temps elles duraient ni ce qui les calmait. Avec les contenus de SaxalWér, j’ai appris à mieux observer mon cycle, à mettre des mots sur mes symptômes et à préparer mes questions avant ma consultation.',
+    quote: 'Avant, je savais juste que j’avais mal, sans pouvoir l’expliquer. Avec SaxalWér, j’ai appris à observer mon cycle et à mettre des mots sur mes symptômes avant ma consultation.',
     impact: 'Je me suis sentie plus écoutée, parce que j’arrivais enfin à raconter clairement ce que je vivais.',
     author: 'Aminata',
     initial: 'A',
@@ -99,7 +99,7 @@ const TESTIMONIALS = [
   },
   {
     context: 'Mère de famille, téléphone souvent utilisé dans des espaces partagés',
-    quote: 'Le mode discret m’a beaucoup aidée quand je voulais consulter des sujets sensibles sans attirer l’attention. J’ai pu lire sur la contraception, revenir sur mes notes plus tard et garder un suivi personnel, même lorsque je n’avais que quelques minutes seule pour me renseigner.',
+    quote: 'Le mode discret m’a beaucoup aidée pour consulter des sujets sensibles sans attirer l’attention, même quand je n’avais que quelques minutes seule.',
     impact: 'J’ai retrouvé de l’intimité dans ma recherche d’informations et plus de liberté pour avancer à mon rythme.',
     author: 'Fatou',
     initial: 'F',
@@ -304,6 +304,7 @@ export default function HomeMainScreen() {
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.contentContainer}
+        keyboardShouldPersistTaps="handled"
       >
         <View style={styles.headerRow}>
           <View style={styles.logoWrap}>

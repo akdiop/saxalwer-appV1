@@ -8,7 +8,6 @@ import { useRouter } from 'expo-router';
 import React from 'react';
 import {
   ActivityIndicator,
-  Alert,
   Linking,
   Pressable,
   SafeAreaView,
@@ -21,6 +20,7 @@ import {
 import NoticeCard from '../../components/NoticeCard';
 import { Fonts } from '../../constants/theme';
 import { useApp } from '../../context/appcontext';
+import { notify } from '../../utils/confirm';
 import {
   HEALTH_CENTERS,
   type HealthCenter,
@@ -69,7 +69,7 @@ async function openPhoneDialer(phone: string, wo: boolean) {
   const supported = await Linking.canOpenURL(telUrl);
 
   if (!supported) {
-    Alert.alert(
+    notify(
       'SaxalWer',
       wo ? 'Manul ubbi woote bi ci appareil bii.' : "Impossible de lancer l'appel sur cet appareil."
     );
@@ -81,7 +81,7 @@ async function openPhoneDialer(phone: string, wo: boolean) {
 
 async function openNavigationRoute(url: string, wo: boolean, isOffline: boolean) {
   if (isOffline) {
-    Alert.alert(
+    notify(
       'SaxalWer',
       wo
         ? 'Connexion internet la soxla ngir ubbi itineraire bi.'
@@ -92,7 +92,7 @@ async function openNavigationRoute(url: string, wo: boolean, isOffline: boolean)
 
   const supported = await Linking.canOpenURL(url);
   if (!supported) {
-    Alert.alert(
+    notify(
       'SaxalWer',
       wo ? 'Manul ubbi Maps ci appareil bii.' : "Impossible d'ouvrir Maps sur cet appareil."
     );
@@ -310,6 +310,7 @@ export default function MapScreen() {
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: 100 }}
+        keyboardShouldPersistTaps="handled"
       >
         {/* Header */}
         <View style={styles.header}>

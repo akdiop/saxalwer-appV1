@@ -101,13 +101,14 @@ export function HorizontalScroll({
         scrollEventThrottle={16}
         decelerationRate="fast"
         snapToAlignment="start"
+        snapToInterval={itemMinWidth + gap}
         contentContainerStyle={styles.contentContainer}
       >
         {items.map((child, index) => (
           <View
             key={`horizontal-item-${index}`}
             style={{
-              minWidth: itemMinWidth,
+              width: itemMinWidth,
               marginRight: index < items.length - 1 ? gap : 0,
             }}
           >

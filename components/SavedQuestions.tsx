@@ -1,7 +1,6 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import React, { useState } from 'react';
 import {
-    Alert,
     FlatList,
     Modal,
     StyleSheet,
@@ -12,7 +11,7 @@ import {
 } from 'react-native';
 import { colors } from '../constants/colors';
 import { useActionTracking, type SavedQuestion } from '../context/ActionTrackingContext';
-import { confirmAction } from '../utils/confirm';
+import { confirmAction, notify } from '../utils/confirm';
 
 interface SavedQuestionsProps {
   topicId?: number;
@@ -34,14 +33,14 @@ export default function SavedQuestions({
 
   const handleAddQuestion = async () => {
     if (!newQuestion.trim()) {
-      Alert.alert('Question vide', 'Veuillez entrer une question');
+      notify('Question vide', 'Veuillez entrer une question');
       return;
     }
 
     await addQuestion(newQuestion.trim(), topicTitle, topicId);
     setNewQuestion('');
     setIsAddingQuestion(false);
-    Alert.alert('Succès', 'Question enregistrée');
+    notify('Succès', 'Question enregistrée');
   };
 
   const handleDeleteQuestion = async (id: string) => {

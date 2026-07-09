@@ -2,7 +2,6 @@ import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useMemo, useRef, useState } from 'react';
 import {
-  Alert,
   Animated,
   Linking,
   Pressable,
@@ -19,6 +18,7 @@ import { Fonts } from '../../constants/theme';
 import { useSpeak } from '../../hooks/usespeak';
 import { useApp } from '../../context/appcontext';
 import { type Center, type CenterService, CENTERS_DATA } from '../../data/centers';
+import { notify } from '../../utils/confirm';
 
 const BASE = {
   beige: '#F5F1E6',
@@ -162,7 +162,7 @@ export default function CenterDetailScreen() {
     const supported = await Linking.canOpenURL(telUrl);
 
     if (!supported) {
-      Alert.alert(
+      notify(
         'SaxalWer',
         wo ? 'Manul ubbi woote bi ci appareil bii.' : "Impossible de lancer l'appel sur cet appareil."
       );
@@ -174,7 +174,7 @@ export default function CenterDetailScreen() {
 
   const openMaps = async () => {
     if (isOffline) {
-      Alert.alert(
+      notify(
         'SaxalWer',
         wo
           ? 'Connexion internet la soxla ngir ubbi itineraire bi ci Maps.'
@@ -188,7 +188,7 @@ export default function CenterDetailScreen() {
     const supported = await Linking.canOpenURL(mapUrl);
 
     if (!supported) {
-      Alert.alert(
+      notify(
         'SaxalWer',
         wo ? 'Manul ubbi Maps ci appareil bii.' : "Impossible d'ouvrir Maps sur cet appareil."
       );
@@ -208,7 +208,7 @@ export default function CenterDetailScreen() {
         speak(copy.centerShared);
       }
     } catch {
-      Alert.alert(copy.share, copy.shareFailed);
+      notify(copy.share, copy.shareFailed);
     }
   };
 

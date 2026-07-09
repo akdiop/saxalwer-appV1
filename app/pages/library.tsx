@@ -182,6 +182,7 @@ export default function LibraryScreen() {
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="handled"
       >
         <View style={styles.header}>
           <Pressable onPress={() => router.back()} style={styles.backBtn}>
