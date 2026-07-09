@@ -1,3 +1,4 @@
+import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as Speech from 'expo-speech';
 import { useMemo, useRef, useState } from 'react';
@@ -302,15 +303,22 @@ export default function ArticleDetailScreen() {
             <Pressable
               onPress={() => toggleFavorite(article.id)}
               style={[styles.secondaryButton, isBookmarked && styles.secondaryButtonActive]}
+              accessibilityRole="button"
+              accessibilityLabel={
+                isBookmarked
+                  ? wo
+                    ? 'Dindi ci sama denc'
+                    : 'Retirer des favoris'
+                  : wo
+                    ? 'Denc article bi'
+                    : 'Sauvegarder l’article'
+              }
             >
-              <Text
-                style={[
-                  styles.secondaryButtonText,
-                  isBookmarked && styles.secondaryButtonTextActive,
-                ]}
-              >
-                {wo ? 'Bëgg' : 'Sauver'}
-              </Text>
+              <Ionicons
+                name={isBookmarked ? 'heart' : 'heart-outline'}
+                size={18}
+                color={isBookmarked ? '#A65D40' : '#4A2F27'}
+              />
             </Pressable>
           </View>
         </View>

@@ -1,3 +1,4 @@
+import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import React from 'react';
 import {
@@ -80,10 +81,17 @@ function ArticleRow({
             {article.readTime} • {ARTICLE_VERIFICATION_STATUS}
           </Text>
         </View>
-        <Pressable onPress={onToggleFavorite} style={styles.savePill}>
-          <Text style={[styles.savePillText, isFavorite && styles.savePillTextActive]}>
-            {isFavorite ? (wo ? 'Sauvé' : 'Sauvé') : wo ? 'Sauver' : 'Sauver'}
-          </Text>
+        <Pressable
+          onPress={onToggleFavorite}
+          style={styles.savePill}
+          accessibilityRole="button"
+          accessibilityLabel={isFavorite ? (wo ? 'Dindi ci sama denc' : 'Retirer des favoris') : wo ? 'Denc article bi' : 'Sauvegarder l’article'}
+        >
+          <Ionicons
+            name={isFavorite ? 'heart' : 'heart-outline'}
+            size={20}
+            color={isFavorite ? BASE.terracotta : `${BASE.cocoa}88`}
+          />
         </Pressable>
       </View>
 
@@ -546,20 +554,14 @@ const styles = StyleSheet.create({
     color: 'rgba(74,47,39,0.6)',
   },
   savePill: {
-    borderRadius: 999,
+    width: 40,
+    height: 40,
+    borderRadius: 20,
     borderWidth: 1,
     borderColor: BASE.line,
-    paddingHorizontal: 11,
-    paddingVertical: 7,
+    alignItems: 'center',
+    justifyContent: 'center',
     backgroundColor: BASE.surface,
-  },
-  savePillText: {
-    fontSize: 12,
-    fontWeight: '700',
-    color: BASE.cocoa,
-  },
-  savePillTextActive: {
-    color: BASE.copper,
   },
   articleTitle: {
     fontSize: 24,
