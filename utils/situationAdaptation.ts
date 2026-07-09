@@ -92,10 +92,22 @@ const SITUATION_THEMES: Partial<Record<LifeSituation, SituationTheme>> = {
   },
 };
 
+// Certaines situations (ménopause) ne sont plausibles qu'à partir d'un
+// certain âge. Si l'âge choisi contredit la situation enregistrée (ex:
+// ménopause à 25-34 ans, possible via un choix explicite plus flexible dans
+// l'onboarding), on retombe sur le thème général plutôt que d'afficher un
+// message qui ne correspond pas du tout à la tranche d'âge de la personne.
+const MIN_PLAUSIBLE_AGE: Partial<Record<LifeSituation, string[]>> = {
+  menopause: ['15-17', '18-24', '25-34'],
+};
+
 export function getSituationTheme(
   lifeSituation: LifeSituation | null,
-  _selectedAge: string | null,
+  selectedAge: string | null,
 ): SituationTheme | null {
   if (!lifeSituation) return null;
+  if (selectedAge && MIN_PLAUSIBLE_AGE[lifeSituation]?.includes(selectedAge)) {
+    return SITUATION_THEMES.general ?? null;
+  }
   return SITUATION_THEMES[lifeSituation] ?? null;
 }
