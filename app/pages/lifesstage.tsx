@@ -16,6 +16,7 @@ import {
     View,
 } from 'react-native';
 import { LifeStagePoster } from '../../components/article/LifeStagePoster';
+import { Fonts } from '../../constants/theme';
 import { useApp } from '../../context/appcontext';
 import { ARTICLES, type Article } from '../../data/articles';
 import { useSpeak } from '../../hooks/usespeak';
@@ -231,9 +232,9 @@ export default function LifeStageDetailScreen() {
             ))}
           </Section>
 
-          {/* ── Sports ── */}
+          {/* ── Sport & Mouvement ── */}
           <Section
-            title={wo ? 'Spor yu jëm' : 'Sports adaptés'}
+            title={wo ? 'Spor yu jëm' : 'Sport & Mouvement'}
             icon="dumbbell"
             iconSet="mci"
             color={data.color}
@@ -241,28 +242,25 @@ export default function LifeStageDetailScreen() {
               speak(
                 wo
                   ? `Spor yu jem: ${data.sports.map((sp) => `${sp.nameWo}. ${sp.noteWo}`).join(' ')}`
-                  : `Sports adaptes: ${data.sports.map((sp) => `${sp.name}. ${sp.note}`).join(' ')}`
+                  : `Sport et mouvement: ${data.sports.map((sp) => `${sp.name}. ${sp.note}`).join(' ')}`
               )
             }
           >
-            <ScrollView
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              contentContainerStyle={styles.sportRow}
-            >
+            <View style={styles.bulletCard}>
               {data.sports.map((sp, i) => (
-                <View key={i} style={styles.sportCard}>
-                  <SectionIcon icon={sp.icon} iconSet={sp.iconSet} color={data.color} size={20} />
-                  <Text style={styles.sportName}>{wo ? sp.nameWo : sp.name}</Text>
-                  <Text style={styles.sportNote}>{wo ? sp.noteWo : sp.note}</Text>
+                <View key={i} style={styles.bulletRow}>
+                  <View style={[styles.bulletDot, { backgroundColor: data.color }]} />
+                  <Text style={styles.bulletText}>
+                    {wo ? `${sp.nameWo} — ${sp.noteWo}` : `${sp.name} — ${sp.note}`}
+                  </Text>
                 </View>
               ))}
-            </ScrollView>
+            </View>
           </Section>
 
-          {/* ── Myths ── */}
+          {/* ── Idées reçues vs réalité ── */}
           <Section
-            title={wo ? 'Xeet yu yees' : 'Démystification'}
+            title={wo ? 'Xeet yu yees' : 'Idées reçues vs réalité'}
             icon="alert-triangle"
             iconSet="feather"
             color={BASE.terracotta}
@@ -281,20 +279,24 @@ export default function LifeStageDetailScreen() {
             {data.myths.map((m, i) => (
               <View key={i} style={styles.mythCard}>
                 <View style={styles.mythHeader}>
-                  <Feather name="x" size={14} color={BASE.terracotta} />
+                  <View style={[styles.pill, styles.pillMyth]}>
+                    <Text style={styles.pillMythText}>MYTHE</Text>
+                  </View>
                   <Text style={styles.mythText}>{wo ? m.mythWo : m.myth}</Text>
                 </View>
                 <View style={styles.truthRow}>
-                  <Feather name="check" size={14} color={BASE.deepGreen} />
+                  <View style={[styles.pill, styles.pillTruth]}>
+                    <Text style={styles.pillTruthText}>RÉALITÉ</Text>
+                  </View>
                   <Text style={styles.truthText}>{wo ? m.truthWo : m.truth}</Text>
                 </View>
               </View>
             ))}
           </Section>
 
-          {/* ── Tips ── */}
+          {/* ── Le savais-tu ? ── */}
           <Section
-            title={wo ? 'Liggéey yu baax' : 'Conseils pratiques'}
+            title={wo ? 'Liggéey yu baax' : 'Le savais-tu ?'}
             icon="lightbulb-outline"
             iconSet="mci"
             color={BASE.gold}
@@ -302,27 +304,28 @@ export default function LifeStageDetailScreen() {
               speak(
                 wo
                   ? `Digalante yi: ${data.tips.map((tip) => `${tip.titleWo}. ${tip.descWo}`).join(' ')}`
-                  : `Conseils pratiques: ${data.tips.map((tip) => `${tip.title}. ${tip.desc}`).join(' ')}`
+                  : `Le savais-tu: ${data.tips.map((tip) => `${tip.title}. ${tip.desc}`).join(' ')}`
               )
             }
           >
-            {data.tips.map((tip, i) => (
-              <View key={i} style={[styles.tipCard, { borderLeftColor: data.color }]}>
-                <View style={[styles.tipIconWrap, { backgroundColor: `${data.color}12` }]}>
-                  <SectionIcon icon={tip.icon} iconSet={tip.iconSet} color={data.color} size={18} />
+            <View style={styles.bulletCard}>
+              {data.tips.map((tip, i) => (
+                <View key={i} style={styles.tipRow}>
+                  <MaterialCommunityIcons name="lightbulb-outline" size={16} color={BASE.gold} />
+                  <Text style={styles.tipRowText}>
+                    <Text style={styles.tipRowTitle}>{wo ? tip.titleWo : tip.title}</Text>
+                    {'  '}
+                    {wo ? tip.descWo : tip.desc}
+                  </Text>
                 </View>
-                <View style={{ flex: 1 }}>
-                  <Text style={styles.tipTitle}>{wo ? tip.titleWo : tip.title}</Text>
-                  <Text style={styles.tipDesc}>{wo ? tip.descWo : tip.desc}</Text>
-                </View>
-              </View>
-            ))}
+              ))}
+            </View>
           </Section>
 
-          {/* ── Related articles ── */}
+          {/* ── Articles pour toi ── */}
           {stageArticles.length > 0 && (
             <Section
-              title={wo ? 'Jàngale yu am' : 'Articles liés'}
+              title={wo ? 'Jàngale yu am' : 'Articles pour toi'}
               icon="book-open"
               iconSet="feather"
               color={BASE.deepGreen}
@@ -330,7 +333,7 @@ export default function LifeStageDetailScreen() {
                 speak(
                   wo
                     ? `Jangale yu am: ${stageArticles.map((article) => article.titleWo).join(', ')}`
-                    : `Articles lies: ${stageArticles.map((article) => article.title).join(', ')}`
+                    : `Articles pour toi: ${stageArticles.map((article) => article.title).join(', ')}`
                 )
               }
             >
@@ -340,11 +343,14 @@ export default function LifeStageDetailScreen() {
                   onPress={() => router.push(`/bibliotheque/${article.id}` as any)}
                   style={styles.relatedCard}
                 >
+                  <View style={styles.relatedIconWrap}>
+                    <Feather name="book-open" size={16} color={BASE.deepGreen} />
+                  </View>
                   <View style={{ flex: 1 }}>
                     <Text style={styles.relatedTitle}>{wo ? article.titleWo : article.title}</Text>
                     <View style={styles.relatedMeta}>
-                      <Feather name="clock" size={10} color={`${BASE.cocoa}60`} />
                       <Text style={styles.relatedTime}>{article.readTime}</Text>
+                      <Text style={styles.relatedTime}> · {wo ? article.categoryWo : article.category}</Text>
                     </View>
                   </View>
                   <Feather name="chevron-right" size={16} color={`${BASE.cocoa}40`} />
@@ -409,7 +415,7 @@ const styles = StyleSheet.create({
   heroLabel: {
     position: 'absolute', bottom: 20, left: 24, right: 24,
   },
-  heroLabelText: { fontSize: 28, fontWeight: '700', color: 'white' },
+  heroLabelText: { fontSize: 28, fontWeight: '700', color: 'white', fontFamily: Fonts.serif },
   heroSub: { fontSize: 13, color: 'rgba(255,255,255,0.7)', marginTop: 4 },
 
   content: { padding: 24, gap: 8 },
@@ -452,50 +458,50 @@ const styles = StyleSheet.create({
   listCardTitle: { fontSize: 14, fontWeight: '600', color: BASE.deepGreen, marginBottom: 3 },
   listCardDesc: { fontSize: 12, color: `${BASE.cocoa}70`, lineHeight: 18 },
 
-  sportRow: { gap: 12, paddingBottom: 4 },
-  sportCard: {
-    width: 130, backgroundColor: 'white', borderRadius: 16, padding: 14,
-    alignItems: 'center', gap: 8,
+  bulletCard: {
+    backgroundColor: 'white', borderRadius: 16, padding: 16, gap: 12,
     borderWidth: 1, borderColor: 'rgba(0,0,0,0.04)',
     shadowColor: '#0F3D2E', shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.04, shadowRadius: 8, elevation: 1,
   },
-  sportName: { fontSize: 13, fontWeight: '600', color: BASE.deepGreen, textAlign: 'center' },
-  sportNote: { fontSize: 10, color: `${BASE.cocoa}60`, textAlign: 'center', lineHeight: 14 },
+  bulletRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
+  bulletDot: { width: 6, height: 6, borderRadius: 3, marginTop: 7 },
+  bulletText: { flex: 1, fontSize: 13, color: BASE.cocoa, lineHeight: 19 },
 
   mythCard: {
-    backgroundColor: 'white', borderRadius: 16, padding: 14, marginBottom: 10,
+    backgroundColor: 'white', borderRadius: 16, padding: 14, marginBottom: 10, gap: 10,
     borderWidth: 1, borderColor: 'rgba(0,0,0,0.04)',
   },
-  mythHeader: { flexDirection: 'row', gap: 8, marginBottom: 8 },
+  mythHeader: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   mythText: {
-    flex: 1, fontSize: 13, color: BASE.terracotta, fontWeight: '500',
+    flex: 1, fontSize: 13, color: BASE.cocoa, fontWeight: '500',
     textDecorationLine: 'line-through', lineHeight: 18,
   },
-  truthRow: { flexDirection: 'row', gap: 8, paddingLeft: 4 },
+  truthRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   truthText: { flex: 1, fontSize: 13, color: BASE.deepGreen, lineHeight: 18 },
+  pill: {
+    borderRadius: 999, paddingHorizontal: 9, paddingVertical: 4,
+  },
+  pillMyth: { backgroundColor: 'rgba(166,93,64,0.14)' },
+  pillMythText: { fontSize: 10, fontWeight: '700', color: BASE.terracotta, letterSpacing: 0.4 },
+  pillTruth: { backgroundColor: 'rgba(26,60,52,0.10)' },
+  pillTruthText: { fontSize: 10, fontWeight: '700', color: BASE.deepGreen, letterSpacing: 0.4 },
 
-  tipCard: {
-    flexDirection: 'row', gap: 12, marginBottom: 10,
-    backgroundColor: 'white', borderRadius: 16, padding: 14,
-    borderLeftWidth: 3,
-    borderWidth: 1, borderColor: 'rgba(0,0,0,0.04)',
-    shadowColor: '#0F3D2E', shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.04, shadowRadius: 8, elevation: 1,
-  },
-  tipIconWrap: {
-    width: 36, height: 36, borderRadius: 10,
-    alignItems: 'center', justifyContent: 'center',
-  },
-  tipTitle: { fontSize: 13, fontWeight: '600', color: BASE.deepGreen, marginBottom: 3 },
-  tipDesc: { fontSize: 12, color: `${BASE.cocoa}70`, lineHeight: 18 },
+  tipRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
+  tipRowText: { flex: 1, fontSize: 13, color: BASE.cocoa, lineHeight: 19 },
+  tipRowTitle: { fontWeight: '700', color: BASE.deepGreen },
 
   relatedCard: {
     flexDirection: 'row', alignItems: 'center', gap: 10,
     backgroundColor: 'white', borderRadius: 14, padding: 14, marginBottom: 8,
     borderWidth: 1, borderColor: 'rgba(0,0,0,0.04)',
   },
-  relatedTitle: { fontSize: 13, fontWeight: '500', color: BASE.deepGreen, marginBottom: 4 },
-  relatedMeta: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  relatedIconWrap: {
+    width: 34, height: 34, borderRadius: 10,
+    backgroundColor: 'rgba(26,60,52,0.08)',
+    alignItems: 'center', justifyContent: 'center',
+  },
+  relatedTitle: { fontSize: 13, fontWeight: '700', color: BASE.deepGreen, marginBottom: 4 },
+  relatedMeta: { flexDirection: 'row', alignItems: 'center' },
   relatedTime: { fontSize: 10, color: `${BASE.cocoa}60` },
 });

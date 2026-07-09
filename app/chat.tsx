@@ -5,7 +5,6 @@ import { useRouter } from 'expo-router';
 import * as Speech from 'expo-speech';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
-    Alert,
     Animated,
     Image,
     Keyboard,
@@ -24,6 +23,7 @@ import {
 import { LocationFinder } from '../components/article/LocationFinder';
 import UrgencyBadge from '../components/UrgencyBadge';
 import type { UrgencyLevel } from '../constants/urgency';
+import { notify } from '../utils/confirm';
 import {
     useApp,
     type GoalId,
@@ -2082,7 +2082,7 @@ export default function ChatScreen() {
   const handlePickImage = useCallback(async () => {
     const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!permission.granted) {
-      Alert.alert('Permission', wo ? 'Autorisation photo refusee.' : 'Autorisation photo refusee.');
+      notify('Permission', wo ? 'Autorisation photo refusee.' : 'Autorisation photo refusee.');
       return;
     }
 
@@ -2101,7 +2101,7 @@ export default function ChatScreen() {
     try {
       const permission = await Audio.requestPermissionsAsync();
       if (!permission.granted) {
-        Alert.alert('Permission', wo ? 'Autorisation micro refusee.' : 'Autorisation micro refusee.');
+        notify('Permission', wo ? 'Autorisation micro refusee.' : 'Autorisation micro refusee.');
         return;
       }
 
@@ -2125,7 +2125,7 @@ export default function ChatScreen() {
         setRecordDuration((prev) => prev + 1);
       }, 1000);
     } catch {
-      Alert.alert('Audio', wo ? "Impossible d'enregistrer." : "Impossible d'enregistrer.");
+      notify('Audio', wo ? "Impossible d'enregistrer." : "Impossible d'enregistrer.");
     }
   }, [wo]);
 
@@ -2207,7 +2207,7 @@ export default function ChatScreen() {
         }, 1400);
       }
     } catch {
-      Alert.alert('Audio', wo ? 'Probleme avec lenregistrement.' : "Probleme avec l'enregistrement.");
+      notify('Audio', wo ? 'Probleme avec lenregistrement.' : "Probleme avec l'enregistrement.");
     }
   }, [
     discreteMode,

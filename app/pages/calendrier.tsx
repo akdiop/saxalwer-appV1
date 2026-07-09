@@ -600,6 +600,7 @@ export default function CalendrierScreen() {
             <ScrollView
               showsVerticalScrollIndicator={false}
               contentContainerStyle={styles.modalContent}
+              keyboardShouldPersistTaps="handled"
             >
               <View style={styles.formSection}>
                 <Text style={styles.fieldLabel}>{wo ? 'Xeetu rendez-vous' : 'Type de rendez-vous'}</Text>

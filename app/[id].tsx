@@ -1,6 +1,6 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as Speech from 'expo-speech';
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import {
     Pressable,
     SafeAreaView,
@@ -10,13 +10,14 @@ import {
     View,
 } from 'react-native';
 
-import ActionPicker from '../components/ActionPicker';
+import ActionPicker, { type ActionPickerActionId } from '../components/ActionPicker';
 import { findGlossaryTermKeys, GlossaryText } from '../components/article/GlossaryText';
 import { LocationFinder } from '../components/article/LocationFinder';
 import ConsultationPrep from '../components/ConsultationPrep';
 import FicheEducative from '../components/FicheEducative';
 import SavedQuestions from '../components/SavedQuestions';
 import UrgencyBadge from '../components/UrgencyBadge';
+import { Fonts } from '../constants/theme';
 import type { PersonalizationContext } from '../context/appcontext';
 import { useApp } from '../context/appcontext';
 import { ARTICLES } from '../data/articles';
@@ -129,6 +130,32 @@ export default function ArticleDetailScreen() {
     personalization,
   } = useApp();
   const [isAudioPlaying, setIsAudioPlaying] = useState(false);
+  const scrollViewRef = useRef<ScrollView>(null);
+  const sectionOffsets = useRef<Record<string, number>>({});
+
+  const handleActionSelected = (actionId: ActionPickerActionId) => {
+    if (actionId === 'continue_learning') {
+      router.push('/bibliotheque' as never);
+      return;
+    }
+    if (actionId === 'schedule_appointment') {
+      router.push('/carte' as never);
+      return;
+    }
+    if (actionId === 'prepare_consultation') {
+      const y = sectionOffsets.current.consultationPrep;
+      if (y !== undefined) {
+        scrollViewRef.current?.scrollTo({ y: Math.max(0, y - 16), animated: true });
+      }
+      return;
+    }
+    if (actionId === 'prepare_questions') {
+      const y = sectionOffsets.current.savedQuestions;
+      if (y !== undefined) {
+        scrollViewRef.current?.scrollTo({ y: Math.max(0, y - 16), animated: true });
+      }
+    }
+  };
 
   const articleId = Number(params.id);
   const article = ARTICLES.find((a) => a.id === articleId);
@@ -254,7 +281,7 @@ export default function ArticleDetailScreen() {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
+      <ScrollView ref={scrollViewRef} showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
         <View style={styles.pageHeader}>
           <Pressable onPress={() => router.back()} style={styles.textButton}>
             <Text style={styles.textButtonLabel}>{wo ? 'Retour' : 'Retour'}</Text>
@@ -419,17 +446,30 @@ export default function ArticleDetailScreen() {
         <ActionPicker
           articleId={article.id}
           articleTitle={article.title}
+          onActionSelected={handleActionSelected}
         />
 
-        <SavedQuestions
-          topicId={article.id}
-          topicTitle={article.title}
-        />
+        <View
+          onLayout={(event) => {
+            sectionOffsets.current.savedQuestions = event.nativeEvent.layout.y;
+          }}
+        >
+          <SavedQuestions
+            topicId={article.id}
+            topicTitle={article.title}
+          />
+        </View>
 
-        <ConsultationPrep
-          articleTitle={article.title}
-          articleId={article.id}
-        />
+        <View
+          onLayout={(event) => {
+            sectionOffsets.current.consultationPrep = event.nativeEvent.layout.y;
+          }}
+        >
+          <ConsultationPrep
+            articleTitle={article.title}
+            articleId={article.id}
+          />
+        </View>
 
         {article.tags.length > 0 && (
           <View style={styles.tagsWrap}>
@@ -493,6 +533,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     textAlign: 'center',
     marginBottom: 8,
+    fontFamily: Fonts.serif,
   },
   notFoundCopy: {
     fontSize: 14,
@@ -630,6 +671,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: BASE.deepGreen,
     marginBottom: 12,
+    fontFamily: Fonts.serif,
   },
   titleRow: {
     flexDirection: 'row',
@@ -725,6 +767,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: BASE.deepGreen,
     marginBottom: 12,
+    fontFamily: Fonts.serif,
   },
   headingSpaced: {
     marginTop: 18,

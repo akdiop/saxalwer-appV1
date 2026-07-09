@@ -3,7 +3,7 @@
     "strict": true,
     "target": "ESNext",
     "module": "ESNext",
-    "lib": ["deno.window", "ESNext"],
+    "lib": ["dom", "esnext"],
     "skipLibCheck": true,
     "allowJs": true,
     "esModuleInterop": true

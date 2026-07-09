@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 
 import SensitiveContent from '../../components/SensitiveContent';
+import { Fonts } from '../../constants/theme';
 import { useApp } from '../../context/appcontext';
 import { SUPPORT_ARTICLES, VBG_EMERGENCY } from '../../data/vbgContent';
 
@@ -154,7 +155,7 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     color: COLORS.terracotta,
   },
-  title: { fontSize: 28, lineHeight: 34, fontWeight: '700', color: COLORS.deepGreen },
+  title: { fontSize: 28, lineHeight: 34, fontWeight: '700', color: COLORS.deepGreen, fontFamily: Fonts.serif },
   subtitle: { fontSize: 14, lineHeight: 22, color: COLORS.cocoa },
 
   emergencyCard: {

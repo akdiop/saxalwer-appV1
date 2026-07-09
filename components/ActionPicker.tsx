@@ -1,7 +1,6 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
-    Alert,
     Modal,
     ScrollView,
     StyleSheet,
@@ -12,13 +11,27 @@ import {
 import { colors } from '../constants/colors';
 import { useActionTracking } from '../context/ActionTrackingContext';
 
+export type ActionPickerActionId =
+  | 'continue_learning'
+  | 'schedule_appointment'
+  | 'prepare_consultation'
+  | 'record_intention'
+  | 'prepare_questions';
+
 interface ActionPickerProps {
   articleId: number;
   articleTitle: string;
-  onActionSelected?: () => void;
+  onActionSelected?: (actionId: ActionPickerActionId) => void;
 }
 
-const ACTIONS = [
+const ACTIONS: {
+  id: ActionPickerActionId;
+  label: string;
+  labelEn: string;
+  description: string;
+  icon: React.ComponentProps<typeof MaterialCommunityIcons>['name'];
+  color: string;
+}[] = [
   {
     id: 'continue_learning',
     label: 'Continuer à apprendre',
@@ -67,10 +80,20 @@ export default function ActionPicker({
   onActionSelected,
 }: ActionPickerProps) {
   const [isVisible, setIsVisible] = useState(false);
+  const [toastLabel, setToastLabel] = useState<string | null>(null);
   const { addAction } = useActionTracking();
+  const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const handleActionSelect = async (actionId: string) => {
-    const action = ACTIONS.find(a => a.id === actionId);
+  useEffect(() => {
+    return () => {
+      if (toastTimer.current) {
+        clearTimeout(toastTimer.current);
+      }
+    };
+  }, []);
+
+  const handleActionSelect = async (actionId: ActionPickerActionId) => {
+    const action = ACTIONS.find((a) => a.id === actionId);
     if (!action) return;
 
     await addAction({
@@ -81,12 +104,13 @@ export default function ActionPicker({
     });
 
     setIsVisible(false);
-    onActionSelected?.();
-    Alert.alert(
-      'Merci!',
-      `Action enregistrée: ${action.label}`,
-      [{ text: 'OK' }]
-    );
+    onActionSelected?.(actionId);
+
+    if (toastTimer.current) {
+      clearTimeout(toastTimer.current);
+    }
+    setToastLabel(action.label);
+    toastTimer.current = setTimeout(() => setToastLabel(null), 2600);
   };
 
   return (
@@ -102,6 +126,13 @@ export default function ActionPicker({
         />
         <Text style={styles.buttonText}>Quoi faire maintenant?</Text>
       </TouchableOpacity>
+
+      {toastLabel ? (
+        <View style={styles.toast} pointerEvents="none">
+          <MaterialCommunityIcons name="check-circle" size={18} color={colors.white} />
+          <Text style={styles.toastText}>Action enregistrée : {toastLabel}</Text>
+        </View>
+      ) : null}
 
       <Modal
         visible={isVisible}
@@ -122,7 +153,7 @@ export default function ActionPicker({
               </TouchableOpacity>
             </View>
 
-            <ScrollView style={styles.actionsList}>
+            <ScrollView style={styles.actionsList} keyboardShouldPersistTaps="handled">
               {ACTIONS.map(action => (
                 <TouchableOpacity
                   key={action.id}
@@ -131,7 +162,7 @@ export default function ActionPicker({
                 >
                   <View style={[styles.iconBox, { backgroundColor: `${action.color}20` }]}>
                     <MaterialCommunityIcons
-                      name={action.icon as any}
+                      name={action.icon}
                       size={24}
                       color={action.color}
                     />
@@ -171,6 +202,22 @@ const styles = StyleSheet.create({
     color: colors.white,
     fontWeight: '600',
     fontSize: 14,
+  },
+  toast: {
+    marginTop: 10,
+    backgroundColor: colors.deepGreen,
+    borderRadius: 12,
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  toastText: {
+    flex: 1,
+    color: colors.white,
+    fontSize: 13,
+    fontWeight: '600',
   },
   overlay: {
     flex: 1,

@@ -90,21 +90,30 @@ const SUGGESTIONS = [
 const TESTIMONIALS = [
   {
     context: 'Étudiante, cycles irréguliers et douleurs difficiles à décrire',
-    quote: 'Avant, je disais seulement que j’avais mal, sans savoir expliquer quand les douleurs commençaient, combien de temps elles duraient ni ce qui les calmait. Avec les contenus de SaxalWér, j’ai appris à mieux observer mon cycle, à mettre des mots sur mes symptômes et à préparer mes questions avant ma consultation.',
+    quote: 'Avant, je savais juste que j’avais mal, sans pouvoir l’expliquer. Avec SaxalWér, j’ai appris à observer mon cycle et à mettre des mots sur mes symptômes avant ma consultation.',
     impact: 'Je me suis sentie plus écoutée, parce que j’arrivais enfin à raconter clairement ce que je vivais.',
-    author: 'Aminata, 24 ans',
+    author: 'Aminata',
+    initial: 'A',
+    age: '24 ans',
+    location: 'Dakar',
   },
   {
     context: 'Mère de famille, téléphone souvent utilisé dans des espaces partagés',
-    quote: 'Le mode discret m’a beaucoup aidée quand je voulais consulter des sujets sensibles sans attirer l’attention. J’ai pu lire sur la contraception, revenir sur mes notes plus tard et garder un suivi personnel, même lorsque je n’avais que quelques minutes seule pour me renseigner.',
+    quote: 'Le mode discret m’a beaucoup aidée pour consulter des sujets sensibles sans attirer l’attention, même quand je n’avais que quelques minutes seule.',
     impact: 'J’ai retrouvé de l’intimité dans ma recherche d’informations et plus de liberté pour avancer à mon rythme.',
-    author: 'Fatou, 31 ans',
+    author: 'Fatou',
+    initial: 'F',
+    age: '31 ans',
+    location: 'Thiès',
   },
   {
     context: 'Commerçante, changements hormonaux et questions restées sans réponse',
-    quote: 'Je vivais plusieurs changements en même temps, comme des règles différentes, des sautes d’humeur et des troubles du sommeil, sans réussir à faire le lien. Les explications sont restées simples, concrètes et respectueuses, ce qui m’a aidée à comprendre que mes ressentis méritaient d’être pris au sérieux et discutés sereinement.',
+    quote: 'Quand la ménopause a commencé, j’étais perdue. SaxalWér m’a montré que c’est une transition, pas une fin. Les métaphores de la nature m’apaisent.',
     impact: 'Je me sens moins seule, mieux préparée pour demander de l’aide et plus confiante dans mes décisions.',
-    author: 'Ndèye, 42 ans',
+    author: 'Ndèye',
+    initial: 'N',
+    age: '42 ans',
+    location: 'Kaolack',
   },
 ];
 
@@ -115,6 +124,45 @@ function firstName(fullName: string) {
   }
   return trimmed.split(/\s+/)[0] ?? '';
 }
+
+const SERENITY_MESSAGES = [
+  'Le vent porte la sérénité',
+  'Un pas à la fois, à ton rythme',
+  'Ton corps mérite douceur et écoute',
+];
+
+function getSerenityMessage() {
+  const dayIndex = new Date().getDate() % SERENITY_MESSAGES.length;
+  return SERENITY_MESSAGES[dayIndex];
+}
+
+function getLifeStageLabel(selectedAge: string | null, lifeSituation: string | null) {
+  if (lifeSituation === 'pregnant' || lifeSituation === 'trying' || lifeSituation === 'postpartum') {
+    return 'Maternité';
+  }
+  if (lifeSituation === 'menopause' || selectedAge === '50+') {
+    return 'Plénitude';
+  }
+  if (selectedAge === '15-17') {
+    return 'Découverte';
+  }
+  return 'Autonomie';
+}
+
+const NEEDS_SHORTCUTS = [
+  {
+    key: 'methodes',
+    label: 'Explorer les méthodes',
+    icon: 'shield-outline' as const,
+    route: '/bibliotheque?tag=Contraception',
+  },
+  {
+    key: 'fertilite',
+    label: 'Fertilité & ovulation',
+    icon: 'creation' as const,
+    route: '/bibliotheque?tag=Fertilité',
+  },
+];
 
 export default function HomeMainScreen() {
     // --- Ajout hooks et logique recherche ---
@@ -200,7 +248,13 @@ export default function HomeMainScreen() {
   const greetingSubtitle =
     language === 'wo'
       ? situationTheme?.subgreeting.wo ?? 'SaxalWér ngi fi ngir sa jàmm.'
-      : situationTheme?.subgreeting.fr ?? 'SaxalWér est là pour ton équilibre.';
+      : situationTheme?.subgreeting.fr ?? 'Cet espace est tien. Explore librement.';
+
+  const serenityMessage = useMemo(() => getSerenityMessage(), []);
+  const lifeStageLabel = useMemo(
+    () => getLifeStageLabel(selectedAge, lifeSituation),
+    [selectedAge, lifeSituation],
+  );
 
   const lifeStage = useMemo<'young' | 'pregnant' | 'mature'>(() => {
     if (lifeSituation === 'pregnant' || lifeSituation === 'trying' || lifeSituation === 'postpartum') {
@@ -255,6 +309,7 @@ export default function HomeMainScreen() {
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.contentContainer}
+        keyboardShouldPersistTaps="handled"
       >
         <View style={styles.headerRow}>
           <View style={styles.logoWrap}>
@@ -313,6 +368,24 @@ export default function HomeMainScreen() {
           </View>
         </View>
 
+        <Pressable style={styles.serenityTicker} accessibilityRole="button" accessibilityLabel={serenityMessage}>
+          <MaterialCommunityIcons name="weather-night" size={16} color={BASE.deepGreen} />
+          <Text style={styles.serenityTickerText} numberOfLines={1}>
+            {serenityMessage}
+          </Text>
+          <View style={styles.serenityTickerBadge}>
+            <Text style={styles.serenityTickerBadgeText}>+1</Text>
+          </View>
+          <MaterialCommunityIcons name="chevron-right" size={16} color={BASE.deepGreen} />
+        </Pressable>
+
+        <View style={styles.lifeStageBadge}>
+          <MaterialCommunityIcons name="compass-outline" size={13} color={BASE.deepGreen} />
+          <Text style={styles.lifeStageBadgeText}>
+            {selectedAge ? `${selectedAge} ANS · ${lifeStageLabel.toUpperCase()}` : lifeStageLabel.toUpperCase()}
+          </Text>
+        </View>
+
         {oralMode ? (
           <View style={styles.modeBanner}>
             <MaterialCommunityIcons name="volume-high" size={18} color={BASE.deepGreen} />
@@ -364,14 +437,38 @@ export default function HomeMainScreen() {
         </SensitiveContent>
 
         <SensitiveContent masked={discreteMode} label="Bannière masquée" style={styles.sensitiveBlock}>
-          <View style={styles.culturalBanner}>
-            <Text style={styles.culturalTitle}>Le mot du jour</Text>
-            <Text style={styles.culturalQuote}>
-              &quot;Ku muñ, mujj na am&quot; - En prenant soin de toi pas à pas, tu avances déjà.
-            </Text>
+          <View style={styles.communityBanner}>
+            <View style={styles.communityBannerIcon}>
+              <MaterialCommunityIcons name="account-group-outline" size={20} color={BASE.deepGreen} />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.communityBannerTitle}>Conçue avec et pour nos communautés</Text>
+              <Text style={styles.communityBannerText}>
+                Une app culturellement ancrée, co-conçue avec les communautés locales pour briser le silence et naviguer les tabous autour de la santé reproductive.
+              </Text>
+              <Pressable onPress={() => router.push('/about' as never)} style={styles.communityBannerLink}>
+                <Text style={styles.communityBannerLinkText}>En savoir plus</Text>
+                <MaterialCommunityIcons name="arrow-right" size={14} color={BASE.copper} />
+              </Pressable>
+            </View>
           </View>
         </SensitiveContent>
 
+        <Text style={styles.sectionTitle}>Adapté à tes besoins</Text>
+        <View style={styles.needsPillRow}>
+          {NEEDS_SHORTCUTS.map((item) => (
+            <Pressable
+              key={item.key}
+              onPress={() => router.push(item.route as never)}
+              style={({ pressed }) => [styles.needsPill, pressed && styles.cardPressed]}
+            >
+              <View style={styles.needsPillIcon}>
+                <MaterialCommunityIcons name={item.icon} size={18} color={BASE.deepGreen} />
+              </View>
+              <Text style={styles.needsPillLabel}>{item.label}</Text>
+            </Pressable>
+          ))}
+        </View>
 
         <View style={styles.modeToggleRow}>
           <ModeToggle />
@@ -407,7 +504,7 @@ export default function HomeMainScreen() {
           <MaterialCommunityIcons name="magnify" size={20} color={BASE.deepGreen} />
           <TextInput
             style={styles.searchInput}
-            placeholder="Rechercher un sujet: cycle, douleurs, fertilité..."
+            placeholder="Rechercher un conseil, un sujet..."
             placeholderTextColor="#8E766A"
             value={searchValue}
             onChangeText={setSearchValue}
@@ -416,7 +513,7 @@ export default function HomeMainScreen() {
             accessibilityLabel="Champ de recherche de sujet ou terme"
           />
           <Pressable onPress={handleSearch} style={styles.searchButton} accessibilityLabel="Valider la recherche">
-            <MaterialCommunityIcons name="arrow-right" size={20} color={BASE.deepGreen} />
+            <Text style={styles.searchButtonText}>Rechercher</Text>
           </Pressable>
         </View>
         {searchError ? (
@@ -460,7 +557,9 @@ export default function HomeMainScreen() {
                     : null,
                 ]}
               >
-                <MaterialCommunityIcons name={item.icon} size={22} color={BASE.deepGreen} />
+                <View style={styles.quickCardIconWrap}>
+                  <MaterialCommunityIcons name={item.icon} size={20} color={BASE.deepGreen} />
+                </View>
                 <Text style={styles.quickCardLabel}>{language === 'wo' ? item.wo : item.fr}</Text>
               </Pressable>
             ))}
@@ -468,7 +567,7 @@ export default function HomeMainScreen() {
 
         <Text style={styles.sectionTitle}>Parcours & ressources</Text>
         <HorizontalScroll itemMinWidth={292} gap={14}>
-          <Pressable onPress={() => router.push('/profil' as never)}>
+          <Pressable onPress={() => router.push(`/etape/${lifeStage}` as never)}>
             <LifeStagePoster
               title="Découvrir mon rythme"
               stage={lifeStage}
@@ -488,14 +587,27 @@ export default function HomeMainScreen() {
           </Pressable>
         </HorizontalScroll>
 
-        <Text style={styles.sectionTitle}>Témoignages</Text>
+        <View style={styles.sectionHeaderRow}>
+          <Text style={styles.sectionTitle}>Voix de la communauté</Text>
+          <View style={styles.paginationDots}>
+            <View style={[styles.paginationDot, { backgroundColor: BASE.deepGreen }]} />
+            <View style={[styles.paginationDot, { backgroundColor: BASE.deepGreen }]} />
+            <View style={[styles.paginationDot, styles.paginationDotActive]} />
+          </View>
+        </View>
         <HorizontalScroll itemMinWidth={286} gap={14}>
           {TESTIMONIALS.map((item) => (
             <View key={item.author} style={[styles.testimonialCard, discreteMode && styles.discreteMask]}>
-              <Text style={styles.testimonialContext}>{item.context}</Text>
               <Text style={styles.testimonialQuote}>&quot;{item.quote}&quot;</Text>
-              <Text style={styles.testimonialImpact}>{item.impact}</Text>
-              <Text style={styles.testimonialAuthor}>{item.author}</Text>
+              <View style={styles.testimonialFooter}>
+                <View style={styles.testimonialAvatar}>
+                  <Text style={styles.testimonialAvatarText}>{item.initial}</Text>
+                </View>
+                <View>
+                  <Text style={styles.testimonialAuthor}>{item.author} {item.initial}.</Text>
+                  <Text style={styles.testimonialMeta}>{item.age} · {item.location}</Text>
+                </View>
+              </View>
             </View>
           ))}
         </HorizontalScroll>
@@ -802,26 +914,154 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '700',
   },
-  culturalBanner: {
+  serenityTicker: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: BASE.border,
+    backgroundColor: '#FBF6EB',
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+  },
+  serenityTickerText: {
+    flex: 1,
+    fontSize: 13,
+    fontWeight: '600',
+    color: BASE.deepGreen,
+  },
+  serenityTickerBadge: {
+    borderRadius: 999,
+    backgroundColor: 'rgba(26,60,52,0.08)',
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+  },
+  serenityTickerBadgeText: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: BASE.deepGreen,
+  },
+  lifeStageBadge: {
+    alignSelf: 'flex-start',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: BASE.border,
+    backgroundColor: '#F0EAD9',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+  },
+  lifeStageBadgeText: {
+    fontSize: 11,
+    fontWeight: '700',
+    letterSpacing: 0.4,
+    color: BASE.deepGreen,
+  },
+  communityBanner: {
+    flexDirection: 'row',
+    gap: 12,
     borderRadius: 24,
     padding: 18,
     backgroundColor: '#FFF8EF',
     borderWidth: 1,
     borderColor: 'rgba(181,98,42,0.12)',
   },
-  culturalTitle: {
-    color: BASE.copper,
-    fontSize: 12,
-    textTransform: 'uppercase',
-    letterSpacing: 1,
-    marginBottom: 8,
-    fontWeight: '800',
+  communityBannerIcon: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: 'rgba(26,60,52,0.08)',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  culturalQuote: {
+  communityBannerTitle: {
     color: BASE.deepGreen,
-    fontSize: 16,
-    lineHeight: 26,
-    fontWeight: '500',
+    fontSize: 15,
+    fontWeight: '700',
+    marginBottom: 6,
+  },
+  communityBannerText: {
+    color: BASE.cocoa,
+    fontSize: 13,
+    lineHeight: 19,
+  },
+  communityBannerLink: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    marginTop: 10,
+  },
+  communityBannerLinkText: {
+    color: BASE.copper,
+    fontSize: 13,
+    fontWeight: '700',
+  },
+  needsPillRow: {
+    flexDirection: 'row',
+    gap: 10,
+  },
+  needsPill: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: BASE.border,
+    backgroundColor: '#FFFFFF',
+    paddingHorizontal: 12,
+    paddingVertical: 12,
+  },
+  needsPillIcon: {
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    backgroundColor: '#F0EAD9',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  needsPillLabel: {
+    flex: 1,
+    fontSize: 13,
+    fontWeight: '700',
+    color: BASE.deepGreen,
+  },
+  sectionHeaderRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  personalizeButton: {
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: BASE.border,
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+    backgroundColor: '#FFFFFF',
+  },
+  personalizeButtonText: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: BASE.deepGreen,
+  },
+  paginationDots: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+  },
+  paginationDot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+    opacity: 0.3,
+  },
+  paginationDotActive: {
+    width: 16,
+    opacity: 1,
+    backgroundColor: BASE.copper,
   },
   sectionTitle: {
     fontSize: 28,
@@ -906,10 +1146,10 @@ const styles = StyleSheet.create({
     shadowRadius: 18,
     elevation: 3,
   },
-  searchPlaceholder: {
-    color: '#8E766A',
-    flex: 1,
-    fontSize: 13,
+  searchButtonText: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: BASE.deepGreen,
   },
   quickGrid: {
     flexDirection: 'row',
@@ -918,20 +1158,31 @@ const styles = StyleSheet.create({
   },
   quickCard: {
     width: '48.5%',
+    flexDirection: 'row',
+    alignItems: 'center',
     borderRadius: 20,
     borderWidth: 1,
     borderColor: BASE.border,
     backgroundColor: '#FFFFFF',
-    paddingVertical: 16,
+    paddingVertical: 14,
     paddingHorizontal: 14,
-    gap: 8,
+    gap: 10,
     shadowColor: '#000000',
     shadowOffset: { width: 0, height: 8 },
     shadowOpacity: 0.04,
     shadowRadius: 16,
     elevation: 3,
   },
+  quickCardIconWrap: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: '#F0EAD9',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   quickCardLabel: {
+    flex: 1,
     fontSize: 13,
     fontWeight: '600',
     color: BASE.deepGreen,
@@ -942,21 +1193,14 @@ const styles = StyleSheet.create({
     borderColor: '#E3D9CA',
     backgroundColor: '#FFFDF8',
     padding: 18,
-    minHeight: 232,
-    gap: 10,
+    minHeight: 190,
+    justifyContent: 'space-between',
+    gap: 14,
     shadowColor: '#000000',
     shadowOffset: { width: 0, height: 10 },
     shadowOpacity: 0.04,
     shadowRadius: 18,
     elevation: 3,
-  },
-  testimonialContext: {
-    fontSize: 11,
-    lineHeight: 16,
-    color: BASE.terracotta,
-    fontWeight: '700',
-    letterSpacing: 0.4,
-    textTransform: 'uppercase',
   },
   testimonialQuote: {
     fontSize: 14,
@@ -964,16 +1208,33 @@ const styles = StyleSheet.create({
     color: BASE.cocoa,
     fontStyle: 'italic',
   },
-  testimonialImpact: {
-    fontSize: 13,
-    lineHeight: 20,
-    color: BASE.muted,
+  testimonialFooter: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+  testimonialAvatar: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: BASE.deepGreen,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  testimonialAvatarText: {
+    color: '#FFFFFF',
+    fontSize: 14,
+    fontWeight: '700',
   },
   testimonialAuthor: {
-    fontSize: 12,
+    fontSize: 13,
     color: BASE.deepGreen,
     fontWeight: '700',
-    marginTop: 'auto',
+  },
+  testimonialMeta: {
+    fontSize: 12,
+    color: BASE.muted,
+    marginTop: 2,
   },
   discreteMask: {
     opacity: 0.36,

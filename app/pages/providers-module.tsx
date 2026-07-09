@@ -1,7 +1,6 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useMemo, useState } from 'react';
 import {
-    Alert,
     LayoutAnimation,
     Linking,
     Platform,
@@ -20,6 +19,7 @@ import NoticeCard from '../../components/NoticeCard';
 import VerifiedBadge from '../../components/VerifiedBadge';
 import { colors } from '../../constants/colors';
 import { useApp } from '../../context/appcontext';
+import { notify } from '../../utils/confirm';
 import { useProfileMock } from '../../context/ProfileMockContext';
 
 if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
@@ -327,7 +327,7 @@ function ProvidersModuleContent() {
       return;
     }
 
-    Alert.alert(
+    notify(
       'SaxalWer',
       isWo ? 'Manul ubbi woote bi ci appareil bii.' : "Impossible de lancer l'appel sur cet appareil."
     );
@@ -335,7 +335,7 @@ function ProvidersModuleContent() {
 
   const handleLocationPress = async (location: string) => {
     if (isOffline) {
-      Alert.alert(
+      notify(
         'SaxalWer',
         isWo
           ? 'Connexion internet la soxla ngir ubbi itineraire bi.'
@@ -351,7 +351,7 @@ function ProvidersModuleContent() {
       return;
     }
 
-    Alert.alert(
+    notify(
       'SaxalWer',
       isWo ? 'Manul ubbi Maps ci appareil bii.' : "Impossible d'ouvrir Maps sur cet appareil."
     );
@@ -517,6 +517,7 @@ function ProvidersModuleContent() {
           style={styles.mainScroll}
           showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.mainScrollContent}
+          keyboardShouldPersistTaps="handled"
         >
           <ScrollView
             horizontal

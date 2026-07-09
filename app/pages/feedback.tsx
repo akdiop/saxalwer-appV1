@@ -4,7 +4,6 @@ import * as ImagePicker from 'expo-image-picker';
 import { useRouter } from 'expo-router';
 import React from 'react';
 import {
-    Alert,
     Modal,
     Pressable,
     SafeAreaView,
@@ -14,7 +13,9 @@ import {
     TextInput,
     View,
 } from 'react-native';
+import { Fonts } from '../../constants/theme';
 import { useApp } from '../../context/appcontext';
+import { notify } from '../../utils/confirm';
 
 const BASE = {
   beige: '#F5F1E6',
@@ -69,13 +70,13 @@ export default function FeedbackScreen() {
 
   async function pickPhoto() {
     if (photos.length >= 3) {
-      Alert.alert(wo ? 'Limite atteinte' : 'Limite atteinte', wo ? 'Menn nga yokk 3 nataal rekk' : 'Maximum 3 photos autorisees');
+      notify(wo ? 'Limite atteinte' : 'Limite atteinte', wo ? 'Menn nga yokk 3 nataal rekk' : 'Maximum 3 photos autorisees');
       return;
     }
 
     const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!permission.granted) {
-      Alert.alert(
+      notify(
         wo ? 'Permission refusée' : 'Permission refusee',
         wo ? "Nuy soxla permission photo ngir yokk nataal." : 'Nous avons besoin de la permission photo.',
       );
@@ -120,7 +121,7 @@ export default function FeedbackScreen() {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false}>
+      <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
         <View style={styles.headerRow}>
           <Pressable onPress={() => router.back()} style={styles.backButton}>
             <Feather name="chevron-left" size={22} color={BASE.deepGreen} />
@@ -290,6 +291,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 24,
     fontWeight: '800',
+    fontFamily: Fonts.serif,
     color: BASE.deepGreen,
     marginBottom: 2,
   },
@@ -501,7 +503,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginBottom: 16,
   },
-  overlayTitle: { fontSize: 30, fontWeight: '800', color: 'white', marginBottom: 6, textAlign: 'center' },
+  overlayTitle: { fontSize: 30, fontWeight: '800', fontFamily: Fonts.serif, color: 'white', marginBottom: 6, textAlign: 'center' },
   overlayDesc: {
     color: 'rgba(255,255,255,0.88)',
     textAlign: 'center',

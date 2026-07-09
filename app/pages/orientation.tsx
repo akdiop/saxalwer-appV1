@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router';
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Fonts } from '../../constants/theme';
 import { useApp } from '../../context/appcontext';
 
 type SectionId = 'profil' | 'sante' | 'habitudes' | 'relationnel' | 'priorites';
@@ -233,7 +234,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: 'rgba(0,0,0,0.05)',
   },
-  title: { fontSize: 28, fontWeight: '700', color: COLORS.deepGreen },
+  title: { fontSize: 28, fontWeight: '700', color: COLORS.deepGreen, fontFamily: Fonts.serif },
   subtitle: { fontSize: 12, color: 'rgba(74,47,39,0.6)', marginTop: 2 },
   progressWrap: {
     height: 8,

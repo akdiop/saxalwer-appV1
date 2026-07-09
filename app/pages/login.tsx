@@ -15,6 +15,7 @@ import {
 
 import BackButton from '../../components/BackButton';
 import NoticeCard from '../../components/NoticeCard';
+import { Fonts } from '../../constants/theme';
 import { DEFAULT_COMMUNITY_PROFILE } from '../../data/community';
 import {
   ensureCommunityProfile,
@@ -151,17 +152,17 @@ export default function LoginScreen() {
             <Pressable
               style={({ pressed }) => [
                 styles.primaryBtn,
-                (isLoading || isSaving) && styles.primaryBtnDisabled,
-                pressed && !isLoading && !isSaving && styles.btnPressed,
+                isSaving && styles.primaryBtnDisabled,
+                pressed && !isSaving && styles.btnPressed,
               ]}
               onPress={handleContinue}
-              disabled={isLoading || isSaving}
+              disabled={isSaving}
               accessibilityRole="button"
             >
               <Text
                 style={[
                   styles.primaryBtnText,
-                  (isLoading || isSaving) && styles.primaryBtnTextDisabled,
+                  isSaving && styles.primaryBtnTextDisabled,
                 ]}
               >
                 {isSaving ? 'Enregistrement...' : 'Continuer'}
@@ -205,6 +206,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 32,
     fontWeight: '700',
+    fontFamily: Fonts.serif,
     color: '#4A2F27',
     letterSpacing: 0.5,
   },

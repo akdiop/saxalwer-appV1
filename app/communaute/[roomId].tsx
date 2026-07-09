@@ -2,7 +2,6 @@ import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-    Alert,
     Modal,
     Pressable,
     SafeAreaView,
@@ -15,6 +14,7 @@ import {
 
 import NoticeCard from '../../components/NoticeCard';
 import { COMMUNITY_COLORS, CommunityMessage } from '../../data/community';
+import { notify } from '../../utils/confirm';
 import {
     communityHasRemoteApi,
     ensureCommunityProfile,
@@ -408,7 +408,7 @@ export default function CommunityRoomScreen() {
         speak(copy.sendDone);
       }
     } catch {
-      Alert.alert('SaxalWer', 'Impossible d envoyer le message pour le moment.');
+      notify('SaxalWer', 'Impossible d envoyer le message pour le moment.');
     } finally {
       setLoading(false);
     }
@@ -426,7 +426,7 @@ export default function CommunityRoomScreen() {
         speak(copy.reportDone);
       }
     } catch {
-      Alert.alert('SaxalWer', 'Impossible de signaler ce message maintenant.');
+      notify('SaxalWer', 'Impossible de signaler ce message maintenant.');
     }
   };
 
@@ -488,6 +488,7 @@ export default function CommunityRoomScreen() {
             ref={scrollRef}
             contentContainerStyle={styles.messagesContent}
             showsVerticalScrollIndicator={false}
+            keyboardShouldPersistTaps="handled"
           >
             <View style={styles.roomGuideCard}>
               <View style={styles.roomGuideHeader}>

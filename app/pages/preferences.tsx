@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 
 import ExperienceModeToggle from '../../components/ExperienceModeToggle';
+import { Fonts } from '../../constants/theme';
 import { useApp } from '../../context/appcontext';
 
 const COLORS = {
@@ -113,7 +114,7 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     color: COLORS.terracotta,
   },
-  title: { fontSize: 28, lineHeight: 34, fontWeight: '700', color: COLORS.deepGreen },
+  title: { fontSize: 28, lineHeight: 34, fontWeight: '700', color: COLORS.deepGreen, fontFamily: Fonts.serif },
   subtitle: { fontSize: 14, lineHeight: 22, color: COLORS.cocoa },
   sectionLabel: { fontSize: 13, fontWeight: '700', color: COLORS.deepGreen, marginTop: 8 },
   row: {

@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import BackButton from '../../components/BackButton';
+import { Fonts } from '../../constants/theme';
 
 export default function FertilityModuleScreen() {
   return (
@@ -50,6 +51,7 @@ const styles = StyleSheet.create({
     color: '#4A2F27',
     textAlign: 'center',
     letterSpacing: 0.4,
+    fontFamily: Fonts.serif,
   },
   subtitle: {
     fontSize: 15,

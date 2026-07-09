@@ -32,3 +32,18 @@ export const confirmAction = (options: ConfirmOptions): Promise<boolean> => {
 		]);
 	});
 };
+
+// Same problem as confirmAction, but for single-button "info" alerts:
+// Alert.alert never renders on react-native-web, so a bare
+// Alert.alert('Title', 'message') silently does nothing on web. This picks
+// window.alert on web and the native Alert everywhere else.
+export const notify = (title: string, message: string): void => {
+	if (Platform.OS === 'web') {
+		if (typeof window !== 'undefined' && typeof window.alert === 'function') {
+			window.alert(message ? `${title}\n\n${message}` : title);
+		}
+		return;
+	}
+
+	Alert.alert(title, message);
+};
