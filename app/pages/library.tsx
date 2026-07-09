@@ -28,11 +28,10 @@ const BASE = {
 };
 
 const LIFE_STAGES = [
-  { label: 'Toutes', filter: 'all' },
-  { label: 'Découverte', filter: 'Découverte' },
-  { label: 'Autonomie', filter: 'Autonomie' },
-  { label: 'Maternité', filter: 'Maternité' },
-  { label: 'Plénitude', filter: 'Plénitude' },
+  { label: 'Toutes', labelWo: 'Yépp', filter: 'all' },
+  { label: 'Découverte', labelWo: 'Sëttali', filter: 'young' },
+  { label: 'Maternité', labelWo: 'Yaay', filter: 'pregnant' },
+  { label: 'Plénitude', labelWo: 'Sellal', filter: 'mature' },
 ] as const;
 
 const ARTICLE_VERIFICATION_STATUS = 'Vérification en cours';
@@ -56,6 +55,7 @@ const CATEGORIES = [
   { fr: 'Urgences gynécologiques', wo: 'Aajo yu jigéen', value: 'Urgences gynécologiques' },
   { fr: 'Prévention & dépistage', wo: 'Fagaru ak saytu', value: 'Prévention & dépistage' },
   { fr: 'Bien-être & corps', wo: 'Jàmm ak yaram', value: 'Bien-être & corps' },
+  { fr: 'Savoirs traditionnels', wo: 'Xam-xamu cosaan', value: 'Savoirs traditionnels' },
 ];
 
 function ArticleRow({
@@ -139,8 +139,7 @@ export default function LibraryScreen() {
         return false;
       }
 
-      const matchesStage =
-        activeStage === 'all' || a.lifeStage === activeStage || a.lifeStage === 'Toutes';
+      const matchesStage = activeStage === 'all' || a.stage === activeStage;
       const matchesTag =
         !tagFilter ||
         a.tags.some((t) => t.toLowerCase().includes(tagFilter.toLowerCase())) ||
@@ -255,7 +254,7 @@ export default function LibraryScreen() {
               style={[styles.chip, activeStage === ls.filter && styles.chipActive]}
             >
               <Text style={[styles.chipText, activeStage === ls.filter && styles.chipTextActive]}>
-                {ls.label}
+                {wo ? ls.labelWo : ls.label}
               </Text>
             </Pressable>
           ))}

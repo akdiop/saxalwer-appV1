@@ -12,6 +12,7 @@ import {
   SORTED_TERMS,
   type GlossaryEntry,
 } from '../data/glossary';
+import { submitGlossarySuggestion } from '../utils/glossarySuggestions';
 
 const COLORS = {
   bg: '#F5F1E6',
@@ -138,32 +139,94 @@ function getToneLabel(
   return 'Ton clair et simple';
 }
 
-function GlossaryCard({
-  term,
-  entry,
+function SuggestTermCard({
   wo,
-  isExpanded,
-  onPress,
+  language,
+  initialTerm,
 }: {
-  term: string;
-  entry: GlossaryEntry;
   wo: boolean;
-  isExpanded: boolean;
-  onPress: () => void;
+  language: 'fr' | 'wo';
+  initialTerm?: string;
 }) {
-  return (
-    <Pressable onPress={onPress} style={styles.card}>
-      <View style={[styles.cardTop, isExpanded && styles.cardTopExpanded]}>
-        <Text style={styles.cardTerm}>{capitalizeGlossaryTerm(term)}</Text>
-        <View style={styles.badge}>
-          <Text style={styles.badgeText}>
-            {wo ? GLOSSARY_CATEGORIES[entry.category].wo : GLOSSARY_CATEGORIES[entry.category].fr}
+  const [term, setTerm] = React.useState(initialTerm ?? '');
+  const [status, setStatus] = React.useState<'idle' | 'sending' | 'sent'>('idle');
+
+  React.useEffect(() => {
+    if (initialTerm !== undefined) {
+      setTerm(initialTerm);
+      setStatus('idle');
+    }
+  }, [initialTerm]);
+
+  const handleSubmit = async () => {
+    const trimmed = term.trim();
+    if (trimmed.length < 2 || status === 'sending') {
+      return;
+    }
+
+    setStatus('sending');
+    const result = await submitGlossarySuggestion({ term: trimmed, language });
+    if (result.ok) {
+      setStatus('sent');
+      setTerm('');
+    } else {
+      setStatus('idle');
+    }
+  };
+
+  if (status === 'sent') {
+    return (
+      <View style={styles.suggestCard}>
+        <Text style={styles.suggestTitle}>{wo ? 'Jërëjëf !' : 'Merci !'}</Text>
+        <Text style={styles.suggestText}>
+          {wo
+            ? 'Sa baat bi jot na nu. Dinañu ko seetaat te yokk ko ci glossaire bi.'
+            : 'Ta proposition a bien été enregistrée. Elle sera relue puis ajoutée au glossaire.'}
+        </Text>
+        <Pressable onPress={() => setStatus('idle')} style={styles.suggestButton}>
+          <Text style={styles.suggestButtonText}>
+            {wo ? 'Digal beneen baat' : 'Proposer un autre terme'}
           </Text>
-        </View>
-        <Feather name={isExpanded ? 'chevron-up' : 'chevron-down'} size={18} color={`${COLORS.cocoa}88`} />
+        </Pressable>
       </View>
-      {isExpanded ? <Text style={styles.cardDefinition}>{wo ? entry.wo : entry.fr}</Text> : null}
-    </Pressable>
+    );
+  }
+
+  return (
+    <View style={styles.suggestCard}>
+      <Text style={styles.suggestTitle}>
+        {wo ? 'Gisuloo benn baat ? Digal ko nu !' : 'Tu ne trouves pas un terme ? Propose-le !'}
+      </Text>
+      <Text style={styles.suggestText}>
+        {wo
+          ? 'Bindal baat bi nga bëggoon gis, dinañu ko yokk ci glossaire bi.'
+          : 'Écris le mot qui te manque : il sera relu puis ajouté au glossaire pour toutes.'}
+      </Text>
+      <View style={styles.suggestRow}>
+        <TextInput
+          style={styles.suggestInput}
+          value={term}
+          onChangeText={setTerm}
+          onSubmitEditing={handleSubmit}
+          returnKeyType="send"
+          maxLength={80}
+          placeholder={wo ? 'Baat bi...' : 'Le terme manquant...'}
+          placeholderTextColor="rgba(74,47,39,0.45)"
+        />
+        <Pressable
+          onPress={handleSubmit}
+          disabled={term.trim().length < 2 || status === 'sending'}
+          style={[
+            styles.suggestButton,
+            (term.trim().length < 2 || status === 'sending') && styles.suggestButtonDisabled,
+          ]}
+        >
+          <Text style={styles.suggestButtonText}>
+            {status === 'sending' ? (wo ? 'Yónni...' : 'Envoi...') : wo ? 'Yónni' : 'Proposer'}
+          </Text>
+        </Pressable>
+      </View>
+    </View>
   );
 }
 
@@ -442,6 +505,12 @@ export default function GlossaireScreen() {
               />
             ))
           )}
+
+          <SuggestTermCard
+            wo={wo}
+            language={language}
+            initialTerm={glossaryItems.length === 0 ? query.trim() : undefined}
+          />
         </View>
       </ScrollView>
 
@@ -660,5 +729,59 @@ const styles = StyleSheet.create({
     color: 'rgba(74,47,39,0.58)',
     textAlign: 'center',
     lineHeight: 20,
+  },
+  suggestCard: {
+    marginTop: 6,
+    borderRadius: 22,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    backgroundColor: 'rgba(181,98,42,0.06)',
+    padding: 18,
+  },
+  suggestTitle: {
+    fontSize: 17,
+    fontWeight: '700',
+    color: COLORS.deepGreen,
+    marginBottom: 6,
+  },
+  suggestText: {
+    fontSize: 13,
+    lineHeight: 20,
+    color: 'rgba(74,47,39,0.72)',
+    marginBottom: 12,
+  },
+  suggestRow: {
+    flexDirection: 'row',
+    gap: 8,
+    alignItems: 'center',
+  },
+  suggestInput: {
+    flex: 1,
+    backgroundColor: COLORS.white,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: COLORS.softBorder,
+    paddingHorizontal: 12,
+    paddingVertical: 11,
+    color: COLORS.cocoa,
+    fontSize: 14,
+  },
+  suggestButton: {
+    borderRadius: 14,
+    backgroundColor: COLORS.deepGreen,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    minHeight: 42,
+    alignItems: 'center',
+    justifyContent: 'center',
+    alignSelf: 'flex-start',
+  },
+  suggestButtonDisabled: {
+    opacity: 0.45,
+  },
+  suggestButtonText: {
+    color: '#FFFFFF',
+    fontSize: 13,
+    fontWeight: '700',
   },
 });
