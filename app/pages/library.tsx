@@ -14,6 +14,7 @@ import {
 import { Fonts } from '../../constants/theme';
 import { useApp } from '../../context/appcontext';
 import { ARTICLES, type Article } from '../../data/articles';
+import { fetchArticleReadCounts } from '../../utils/articleReads';
 import { getDiscreetTitle } from '../../utils/discreetTitles';
 
 const BASE = {
@@ -65,12 +66,14 @@ function ArticleRow({
   isFavorite,
   onToggleFavorite,
   onNavigate,
+  realReaders,
 }: {
   article: Article;
   wo: boolean;
   isFavorite: boolean;
   onToggleFavorite: () => void;
   onNavigate: () => void;
+  realReaders?: number;
 }) {
   return (
     <Pressable onPress={onNavigate} style={styles.articleCard}>
@@ -102,10 +105,14 @@ function ArticleRow({
         <Text style={styles.articleFooterText}>
           {wo ? article.lifeStageWo : article.lifeStage}
         </Text>
-        <Text style={styles.articleFooterDivider}>•</Text>
-        <Text style={styles.articleFooterText}>
-          {article.readers.toLocaleString()} {wo ? 'lectrices' : 'lectrices'}
-        </Text>
+        {realReaders !== undefined ? (
+          <>
+            <Text style={styles.articleFooterDivider}>•</Text>
+            <Text style={styles.articleFooterText}>
+              {realReaders.toLocaleString()} {wo ? 'lectrices' : 'lectrices'}
+            </Text>
+          </>
+        ) : null}
       </View>
     </Pressable>
   );
@@ -122,6 +129,21 @@ export default function LibraryScreen() {
   const [activeTab, setActiveTab] = React.useState('Tout');
   const [activeStage, setActiveStage] = React.useState('all');
   const [searchQuery, setSearchQuery] = React.useState(urlTag);
+
+  // Compteurs de lecture réels (agrégés côté Supabase) ; le chiffre est
+  // masqué tant qu'aucune donnée réelle n'est disponible.
+  const [readCounts, setReadCounts] = React.useState<Record<number, number> | null>(null);
+  React.useEffect(() => {
+    let cancelled = false;
+    void fetchArticleReadCounts().then((counts) => {
+      if (!cancelled && counts) {
+        setReadCounts(counts);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
   const [tagFilter, setTagFilter] = React.useState(urlTag);
 
   const filteredArticles = React.useMemo(() => {
@@ -327,6 +349,7 @@ export default function LibraryScreen() {
                 isFavorite={isFavorite(article.id)}
                 onToggleFavorite={() => toggleFavorite(article.id)}
                 onNavigate={() => router.push(`/bibliotheque/${article.id}` as any)}
+                realReaders={readCounts?.[article.id]}
               />
             ))
           )}

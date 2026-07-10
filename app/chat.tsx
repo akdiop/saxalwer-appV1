@@ -1,7 +1,7 @@
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { Audio, InterruptionModeIOS } from 'expo-av';
 import * as ImagePicker from 'expo-image-picker';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as Speech from 'expo-speech';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
@@ -1205,7 +1205,12 @@ export default function ChatScreen() {
     [lifeStage, personalization, wo]
   );
 
-  const [input, setInput] = useState('');
+  // Brouillon pré-rempli (ex. « Reformuler ma fiche de consultation » depuis
+  // un article) : l'utilisatrice relit et ajuste avant d'envoyer.
+  const rawParams = useLocalSearchParams<{ draft?: string }>();
+  const initialDraft = typeof rawParams.draft === 'string' ? rawParams.draft.slice(0, 1200) : '';
+
+  const [input, setInput] = useState(initialDraft);
   const [messages, setMessages] = useState<Message[]>([]);
   const [isTyping, setIsTyping] = useState(false);
   const [showChips, setShowChips] = useState(true);

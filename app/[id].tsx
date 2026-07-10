@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as Speech from 'expo-speech';
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
     Pressable,
     SafeAreaView,
@@ -22,6 +22,7 @@ import { Fonts } from '../constants/theme';
 import type { PersonalizationContext } from '../context/appcontext';
 import { useApp } from '../context/appcontext';
 import { ARTICLES } from '../data/articles';
+import { fetchArticleReadCounts, recordArticleRead } from '../utils/articleReads';
 import { getFicheHighlight } from '../data/ficheHighlights';
 
 const BASE = {
@@ -161,6 +162,26 @@ export default function ArticleDetailScreen() {
   const articleId = Number(params.id);
   const article = ARTICLES.find((a) => a.id === articleId);
   const wo = language === 'wo';
+
+  // Compteur de lectrices réel : incrément (une fois par installation) puis
+  // lecture du total agrégé ; sans donnée réelle, le chiffre est masqué.
+  const [realReaders, setRealReaders] = useState<number | null>(null);
+  useEffect(() => {
+    if (!article) {
+      return;
+    }
+    let cancelled = false;
+    void (async () => {
+      await recordArticleRead(article.id);
+      const counts = await fetchArticleReadCounts();
+      if (!cancelled && counts && counts[article.id] !== undefined) {
+        setRealReaders(counts[article.id]);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [article]);
 
   const locationFilterTags = useMemo(() => {
     const cat = article?.category.toLowerCase() || '';
@@ -327,10 +348,14 @@ export default function ArticleDetailScreen() {
           <View style={styles.metaTopRow}>
             <Text style={styles.categoryPill}>{displayCategory}</Text>
             <Text style={styles.metaInline}>{article.readTime}</Text>
-            <Text style={styles.metaDivider}>•</Text>
-            <Text style={styles.metaInline}>
-              {article.readers.toLocaleString()} {wo ? 'lectrices' : 'lectrices'}
-            </Text>
+            {realReaders !== null ? (
+              <>
+                <Text style={styles.metaDivider}>•</Text>
+                <Text style={styles.metaInline}>
+                  {realReaders.toLocaleString()} {wo ? 'lectrices' : 'lectrices'}
+                </Text>
+              </>
+            ) : null}
           </View>
 
           <Text style={styles.authorLine}>{displaySource}</Text>
