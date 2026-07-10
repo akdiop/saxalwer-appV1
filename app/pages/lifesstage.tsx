@@ -44,7 +44,7 @@ const STAGE_DATA: Record<
     activities: { icon: string; iconSet: 'feather' | 'mci'; title: string; titleWo: string; desc: string; descWo: string }[];
     sports: { name: string; nameWo: string; icon: string; iconSet: 'feather' | 'mci'; note: string; noteWo: string }[];
     myths: { myth: string; mythWo: string; truth: string; truthWo: string }[];
-    tips: { icon: string; iconSet: 'feather' | 'mci'; title: string; titleWo: string; desc: string; descWo: string }[];
+    tips: { icon: string; iconSet: 'feather' | 'mci'; title: string; titleWo: string; desc: string; descWo: string; route?: string }[];
   }
 > = {
   young: {
@@ -93,8 +93,8 @@ const STAGE_DATA: Record<
       { myth: 'Le sport est dangereux pendant la grossesse.', mythWo: 'Spor dafa xam-xam ci gàtt.', truth: 'L\'activité physique modérée est généralement bénéfique.', truthWo: 'Jëf bu dëgëër dafa baax lool.' },
     ],
     tips: [
-      { icon: 'book-open', iconSet: 'feather', title: 'Plan de naissance', titleWo: 'Plan wuute', desc: 'Préparez vos souhaits pour l\'accouchement avec votre équipe médicale.', descWo: 'Dëggël sa bëgg ci wuute ak dokteur yi.' },
-      { icon: 'heart', iconSet: 'feather', title: 'Soutien post-partum', titleWo: 'Ndimbal ginnaaw doom', desc: 'Ressources pour le baby-blues et la dépression post-partum.', descWo: 'Ndimbal ci baby-blues ak dépression ginnaaw doom.' },
+      { icon: 'book-open', iconSet: 'feather', title: 'Plan de naissance', titleWo: 'Plan wuute', desc: 'Préparez vos souhaits pour l\'accouchement avec votre équipe médicale.', descWo: 'Dëggël sa bëgg ci wuute ak dokteur yi.', route: '/bibliotheque/130' },
+      { icon: 'heart', iconSet: 'feather', title: 'Soutien post-partum', titleWo: 'Ndimbal ginnaaw doom', desc: 'Ressources pour le baby-blues et la dépression post-partum.', descWo: 'Ndimbal ci baby-blues ak dépression ginnaaw doom.', route: '/bibliotheque/131' },
     ],
   },
   mature: {
@@ -310,14 +310,22 @@ export default function LifeStageDetailScreen() {
           >
             <View style={styles.bulletCard}>
               {data.tips.map((tip, i) => (
-                <View key={i} style={styles.tipRow}>
+                <Pressable
+                  key={i}
+                  disabled={!tip.route}
+                  onPress={() => tip.route && router.push(tip.route as never)}
+                  style={styles.tipRow}
+                >
                   <MaterialCommunityIcons name="lightbulb-outline" size={16} color={BASE.gold} />
                   <Text style={styles.tipRowText}>
                     <Text style={styles.tipRowTitle}>{wo ? tip.titleWo : tip.title}</Text>
                     {'  '}
                     {wo ? tip.descWo : tip.desc}
                   </Text>
-                </View>
+                  {tip.route ? (
+                    <Feather name="chevron-right" size={15} color={`${BASE.cocoa}55`} />
+                  ) : null}
+                </Pressable>
               ))}
             </View>
           </Section>

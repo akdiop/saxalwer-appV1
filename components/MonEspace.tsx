@@ -43,9 +43,9 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
               <Feather name="chevron-left" size={18} color={C.deepGreen} />
             </Pressable>
             <View>
-              <Text style={styles.title}>{modeDiscret ? "Agenda Santé" : "Mon Espace"}</Text>
+              <Text style={styles.title}>{modeDiscret ? "Agenda Santé" : "SamaWér"}</Text>
               <Text style={styles.subtitle}>
-                {modeDiscret ? "Mode discret actif" : "Ton espace intime et sécurisé"}
+                {modeDiscret ? "Mode discret actif" : "Journal, audio & apaisement — ton espace intime"}
               </Text>
             </View>
           </View>
