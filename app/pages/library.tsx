@@ -1,3 +1,4 @@
+import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import React from 'react';
 import {
@@ -13,6 +14,7 @@ import {
 import { Fonts } from '../../constants/theme';
 import { useApp } from '../../context/appcontext';
 import { ARTICLES, type Article } from '../../data/articles';
+import { fetchArticleReadCounts } from '../../utils/articleReads';
 import { getDiscreetTitle } from '../../utils/discreetTitles';
 
 const BASE = {
@@ -64,12 +66,14 @@ function ArticleRow({
   isFavorite,
   onToggleFavorite,
   onNavigate,
+  realReaders,
 }: {
   article: Article;
   wo: boolean;
   isFavorite: boolean;
   onToggleFavorite: () => void;
   onNavigate: () => void;
+  realReaders?: number;
 }) {
   return (
     <Pressable onPress={onNavigate} style={styles.articleCard}>
@@ -80,10 +84,17 @@ function ArticleRow({
             {article.readTime} • {ARTICLE_VERIFICATION_STATUS}
           </Text>
         </View>
-        <Pressable onPress={onToggleFavorite} style={styles.savePill}>
-          <Text style={[styles.savePillText, isFavorite && styles.savePillTextActive]}>
-            {isFavorite ? (wo ? 'Sauvé' : 'Sauvé') : wo ? 'Sauver' : 'Sauver'}
-          </Text>
+        <Pressable
+          onPress={onToggleFavorite}
+          style={styles.savePill}
+          accessibilityRole="button"
+          accessibilityLabel={isFavorite ? (wo ? 'Dindi ci sama denc' : 'Retirer des favoris') : wo ? 'Denc article bi' : 'Sauvegarder l’article'}
+        >
+          <Ionicons
+            name={isFavorite ? 'heart' : 'heart-outline'}
+            size={20}
+            color={isFavorite ? BASE.terracotta : `${BASE.cocoa}88`}
+          />
         </Pressable>
       </View>
 
@@ -94,10 +105,14 @@ function ArticleRow({
         <Text style={styles.articleFooterText}>
           {wo ? article.lifeStageWo : article.lifeStage}
         </Text>
-        <Text style={styles.articleFooterDivider}>•</Text>
-        <Text style={styles.articleFooterText}>
-          {article.readers.toLocaleString()} {wo ? 'lectrices' : 'lectrices'}
-        </Text>
+        {realReaders !== undefined ? (
+          <>
+            <Text style={styles.articleFooterDivider}>•</Text>
+            <Text style={styles.articleFooterText}>
+              {realReaders.toLocaleString()} {wo ? 'lectrices' : 'lectrices'}
+            </Text>
+          </>
+        ) : null}
       </View>
     </Pressable>
   );
@@ -114,6 +129,21 @@ export default function LibraryScreen() {
   const [activeTab, setActiveTab] = React.useState('Tout');
   const [activeStage, setActiveStage] = React.useState('all');
   const [searchQuery, setSearchQuery] = React.useState(urlTag);
+
+  // Compteurs de lecture réels (agrégés côté Supabase) ; le chiffre est
+  // masqué tant qu'aucune donnée réelle n'est disponible.
+  const [readCounts, setReadCounts] = React.useState<Record<number, number> | null>(null);
+  React.useEffect(() => {
+    let cancelled = false;
+    void fetchArticleReadCounts().then((counts) => {
+      if (!cancelled && counts) {
+        setReadCounts(counts);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
   const [tagFilter, setTagFilter] = React.useState(urlTag);
 
   const filteredArticles = React.useMemo(() => {
@@ -319,6 +349,7 @@ export default function LibraryScreen() {
                 isFavorite={isFavorite(article.id)}
                 onToggleFavorite={() => toggleFavorite(article.id)}
                 onNavigate={() => router.push(`/bibliotheque/${article.id}` as any)}
+                realReaders={readCounts?.[article.id]}
               />
             ))
           )}
@@ -546,20 +577,14 @@ const styles = StyleSheet.create({
     color: 'rgba(74,47,39,0.6)',
   },
   savePill: {
-    borderRadius: 999,
+    width: 40,
+    height: 40,
+    borderRadius: 20,
     borderWidth: 1,
     borderColor: BASE.line,
-    paddingHorizontal: 11,
-    paddingVertical: 7,
+    alignItems: 'center',
+    justifyContent: 'center',
     backgroundColor: BASE.surface,
-  },
-  savePillText: {
-    fontSize: 12,
-    fontWeight: '700',
-    color: BASE.cocoa,
-  },
-  savePillTextActive: {
-    color: BASE.copper,
   },
   articleTitle: {
     fontSize: 24,

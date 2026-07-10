@@ -1,7 +1,7 @@
 import { Feather } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import React from 'react';
 import {
     Modal,
@@ -16,6 +16,7 @@ import {
 import { Fonts } from '../../constants/theme';
 import { useApp } from '../../context/appcontext';
 import { notify } from '../../utils/confirm';
+import { submitFeedbackRemote, type RemoteFeedback } from '../../utils/feedbackApi';
 
 const BASE = {
   beige: '#F5F1E6',
@@ -55,14 +56,26 @@ const FEEDBACK_TYPES = [
     color: BASE.copper,
     description: { fr: 'Une nouvelle fonctionnalite souhaitee', wo: 'Fonctionnalite bu bees bu la begg' },
   },
+  {
+    id: 'temoignage',
+    icon: 'message-circle' as const,
+    label: { fr: 'Témoignage', wo: 'Seede' },
+    color: '#7A8C5A',
+    description: { fr: 'Partage ton expérience pour inspirer d\'autres femmes', wo: 'Séddoo sa expérience ngir dimbali yeneen jigéen' },
+  },
 ];
 
 export default function FeedbackScreen() {
   const router = useRouter();
+  const rawParams = useLocalSearchParams();
+  const initialType =
+    typeof rawParams.type === 'string' && FEEDBACK_TYPES.some((t) => t.id === rawParams.type)
+      ? rawParams.type
+      : '';
   const { language, addFeedback, userProfile } = useApp();
   const wo = language === 'wo';
 
-  const [selectedType, setSelectedType] = React.useState('');
+  const [selectedType, setSelectedType] = React.useState(initialType);
   const [message, setMessage] = React.useState('');
   const [rating, setRating] = React.useState(0);
   const [submitted, setSubmitted] = React.useState(false);
@@ -108,6 +121,16 @@ export default function FeedbackScreen() {
       timestamp: Date.now(),
       userName: userProfile.name || 'Anonyme',
       photos,
+    });
+
+    // Copie envoyée à l'équipe (best-effort, insert-only) : sans elle les
+    // retours et témoignages resteraient uniquement sur le téléphone.
+    void submitFeedbackRemote({
+      type: selectedType as RemoteFeedback['type'],
+      message: message.trim(),
+      rating: rating || undefined,
+      displayName: userProfile.name || undefined,
+      language: wo ? 'wo' : 'fr',
     });
 
     setSubmitted(true);

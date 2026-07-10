@@ -506,7 +506,9 @@ export default function TrackerScreen() {
       <Modal visible={showPeriodModal} transparent animationType="fade" onRequestClose={() => setShowPeriodModal(false)}>
         <View style={styles.modalBg}>
           <View style={styles.periodCard}>
-            <Text style={styles.cardTitle}>{wo ? 'Dernières règles' : 'Dernières règles'}</Text>
+            <Text style={styles.cardTitle}>
+              {wo ? 'Bésu tàmbali sa règles yu mujj' : 'Date de début de tes dernières règles'}
+            </Text>
             <View style={styles.monthPickerHeader}>
               <Pressable
                 style={styles.monthNavBtn}
@@ -564,11 +566,18 @@ export default function TrackerScreen() {
               style={styles.primaryBtn}
               onPress={() => {
                 const nextDateKey = periodSelectedDateKey ?? selectedDateKey;
+                const effectivePeriodLength = cd.periodLength > 0 ? cd.periodLength : 5;
+                // Marque toute la durée des règles à partir de la date de
+                // début, pour que le calendrier reflète la période complète.
+                const periodStart = new Date(`${nextDateKey}T00:00:00`);
+                const markedDays = Array.from({ length: effectivePeriodLength }, (_, offset) =>
+                  toDateKey(new Date(periodStart.getTime() + offset * 86400000))
+                );
                 updateCycleData({
                   lastPeriodDate: nextDateKey,
-                  periodDates: Array.from(new Set([...(cd.periodDates || []), nextDateKey])),
+                  periodDates: Array.from(new Set([...(cd.periodDates || []), ...markedDays])),
                   cycleLength: cd.cycleLength > 0 ? cd.cycleLength : 28,
-                  periodLength: cd.periodLength > 0 ? cd.periodLength : 5,
+                  periodLength: effectivePeriodLength,
                 });
                 setShowPeriodModal(false);
               }}

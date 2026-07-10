@@ -1,7 +1,7 @@
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { Audio, InterruptionModeIOS } from 'expo-av';
 import * as ImagePicker from 'expo-image-picker';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as Speech from 'expo-speech';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
@@ -39,6 +39,7 @@ import {
     requestChatAssistantReply,
     type ChatAssistantReply,
 } from '../utils/chatAssistantApi';
+import { transcribeAudio } from '../utils/transcribeAudio';
 import {
     detectSensitiveChatIntent,
     getSensitiveChatFollowUpOptions,
@@ -1205,7 +1206,12 @@ export default function ChatScreen() {
     [lifeStage, personalization, wo]
   );
 
-  const [input, setInput] = useState('');
+  // Brouillon pré-rempli (ex. « Reformuler ma fiche de consultation » depuis
+  // un article) : l'utilisatrice relit et ajuste avant d'envoyer.
+  const rawParams = useLocalSearchParams<{ draft?: string }>();
+  const initialDraft = typeof rawParams.draft === 'string' ? rawParams.draft.slice(0, 1200) : '';
+
+  const [input, setInput] = useState(initialDraft);
   const [messages, setMessages] = useState<Message[]>([]);
   const [isTyping, setIsTyping] = useState(false);
   const [showChips, setShowChips] = useState(true);
@@ -2282,8 +2288,9 @@ export default function ChatScreen() {
       recordingRef.current = null;
 
       if (uri) {
+        const voiceMessageId = `user-voice-${Date.now()}`;
         const userVoiceMessage: Message = {
-          id: `user-voice-${Date.now()}`,
+          id: voiceMessageId,
           role: 'user',
           text: wo ? 'Message vocal' : 'Message vocal',
           audioUri: uri,
@@ -2294,15 +2301,47 @@ export default function ChatScreen() {
         setShowChips(false);
         setIsTyping(true);
 
-        setTimeout(() => {
+        // Transcription du vocal : la question orale devient du texte, qui
+        // suit ensuite le pipeline normal (triage déterministe + assistante).
+        // Une option "fiche écrite" est proposée pour que l'utilisatrice
+        // reparte avec une version synthétique à présenter en consultation.
+        void (async () => {
+          const transcription = await transcribeAudio(uri, wo ? 'wo' : 'fr');
+
+          if (transcription) {
+            setMessages((prev) =>
+              prev.map((message) =>
+                message.id === voiceMessageId
+                  ? { ...message, text: transcription }
+                  : message
+              )
+            );
+
+            const botMessage = await generateResponse(transcription);
+            const withSheetOption: Message = {
+              ...botMessage,
+              followUpOptions: [
+                {
+                  fr: 'Mets ma question par écrit pour ma consultation',
+                  wo: 'Bindal sama laaj ngir sama consultation',
+                },
+                ...(botMessage.followUpOptions ?? []),
+              ].slice(0, 4),
+            };
+            setPendingBotSpeechId(withSheetOption.id);
+            setMessages((prev) => [...prev, withSheetOption]);
+            setIsTyping(false);
+            return;
+          }
+
           const response: Message = {
             id: `bot-${Date.now()}`,
             role: 'bot',
             text: buildAdaptiveText(
               {
                 text: wo
-                  ? 'Degg naa sa baat. Ngir ma man la dimbali gëna baax, mën nga bind sa laaj wala tànnal ci themes yi ci suuf.'
-                  : "J'ai bien recu ton message vocal. Pour t'aider au mieux, tu peux aussi ecrire ta question ou choisir un theme ci-dessous.",
+                  ? 'Degg naa sa baat waaye mënuma ko jël leegi (réseau). Mën nga bind sa laaj wala jéemaat.'
+                  : "J'ai bien reçu ton message vocal mais je n'ai pas pu le transcrire (réseau). Tu peux écrire ta question ou réessayer.",
                 topic: 'fallback',
               },
               personalization,
@@ -2322,13 +2361,14 @@ export default function ChatScreen() {
           setMessages((prev) => [...prev, response]);
           setIsTyping(false);
           setShowChips(true);
-        }, 1400);
+        })();
       }
     } catch {
       notify('Audio', wo ? 'Probleme avec lenregistrement.' : "Probleme avec l'enregistrement.");
     }
   }, [
     discreteMode,
+    generateResponse,
     lifeStage,
     personalization,
     recordDuration,

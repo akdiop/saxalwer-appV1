@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Animated,
   LayoutAnimation,
+  Linking,
   Platform,
   Pressable,
   SafeAreaView,
@@ -610,6 +611,12 @@ function ProfilContent() {
                 icon="business-outline"
                 title="Mentions légales"
                 onPress={() => router.push('/mentions-legales' as never)}
+              />
+              <View style={styles.rowDivider} />
+              <ProfileRowItem
+                icon="mail-outline"
+                title="Nous écrire — contact@saxalwer.com"
+                onPress={() => Linking.openURL('mailto:contact@saxalwer.com')}
               />
             </View>
           </View>

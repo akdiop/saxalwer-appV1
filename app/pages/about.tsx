@@ -4,6 +4,7 @@ import * as Speech from 'expo-speech';
 import { useEffect, useRef } from 'react';
 import {
     Animated,
+    Linking,
     Pressable,
     SafeAreaView,
     ScrollView,
@@ -233,6 +234,18 @@ export default function AboutScreen() {
               </View>
 
               <View style={[styles.headerActionsRow, isCompact && styles.headerActionsRowCompact]}>
+                <Pressable
+                  onPress={() => router.replace('/' as never)}
+                  style={styles.headerPrimaryChip}
+                  accessibilityRole="button"
+                  accessibilityLabel={wo ? 'Dem ci sama espace' : 'Découvrir mon espace'}
+                >
+                  <Ionicons name="home-outline" size={14} color="#FFFFFF" />
+                  <Text style={styles.headerPrimaryChipText}>
+                    {wo ? 'Sama espace' : 'Mon espace'}
+                  </Text>
+                </Pressable>
+
                 <Pressable onPress={() => setLanguage(wo ? 'fr' : 'wo')} style={styles.headerChip}>
                   <Text style={styles.headerChipText}>{wo ? 'Français' : 'Wolof'}</Text>
                 </Pressable>
@@ -395,9 +408,14 @@ export default function AboutScreen() {
                   <Text style={styles.ctaButtonText}>{wo ? 'Jox sa xalaat' : 'Partager mon retour'}</Text>
                 </Pressable>
 
-                <Pressable onPress={() => router.replace('/' as never)} style={styles.secondaryCtaButton}>
+                <Pressable
+                  onPress={() => Linking.openURL('mailto:contact@saxalwer.com')}
+                  style={styles.secondaryCtaButton}
+                  accessibilityRole="link"
+                >
+                  <Ionicons name="mail-outline" size={16} color={BASE.deepGreen} />
                   <Text style={styles.secondaryCtaButtonText}>
-                    {wo ? 'Dem ci sama espace' : 'Découvrir mon espace'}
+                    {wo ? 'Bindal nu : contact@saxalwer.com' : 'Nous écrire : contact@saxalwer.com'}
                   </Text>
                 </Pressable>
               </View>
@@ -480,6 +498,21 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 12,
+  },
+  headerPrimaryChip: {
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: BASE.deepGreen,
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexDirection: 'row',
+    gap: 6,
+    paddingHorizontal: 14,
+  },
+  headerPrimaryChipText: {
+    fontSize: 12,
+    fontWeight: '800',
+    color: '#FFFFFF',
   },
   headerChipText: {
     fontSize: 12,
@@ -821,6 +854,9 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: 'rgba(26,60,52,0.14)',
     backgroundColor: 'rgba(255,255,255,0.84)',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
   },
   secondaryCtaButtonText: {
     color: BASE.deepGreen,

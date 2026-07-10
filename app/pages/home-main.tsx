@@ -620,6 +620,17 @@ export default function HomeMainScreen() {
           ))}
         </HorizontalScroll>
 
+        <Pressable
+          onPress={() => router.push('/feedback?type=temoignage' as never)}
+          style={({ pressed }) => [styles.shareTestimonialButton, pressed && styles.cardPressed]}
+          accessibilityRole="button"
+        >
+          <MaterialCommunityIcons name="comment-quote-outline" size={18} color={BASE.deepGreen} />
+          <Text style={styles.shareTestimonialText}>
+            {language === 'wo' ? 'Séddoo sa seede' : 'Partager mon témoignage'}
+          </Text>
+        </Pressable>
+
         <View style={styles.bottomSpacer} />
       </ScrollView>
 
@@ -1250,6 +1261,24 @@ const styles = StyleSheet.create({
   cardPressed: {
     transform: [{ scale: 0.98 }],
     opacity: 0.92,
+  },
+  shareTestimonialButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    marginTop: 14,
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: BASE.border,
+    backgroundColor: '#FFFFFF',
+    paddingVertical: 13,
+    paddingHorizontal: 18,
+  },
+  shareTestimonialText: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: BASE.deepGreen,
   },
   bottomSpacer: {
     height: 38,
