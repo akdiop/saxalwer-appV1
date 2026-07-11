@@ -1017,7 +1017,17 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 	};
 
 	const resetAppState = React.useCallback(async () => {
-		await AsyncStorage.removeItem(STORAGE_KEY);
+		// "Effacer mes données" doit couvrir toutes les traces locales, pas
+		// seulement l'état principal : suivi d'actions ("Votre prochain pas"),
+		// questions enregistrées, files d'attente et compteurs locaux.
+		await AsyncStorage.multiRemove([
+			STORAGE_KEY,
+			'saxalwer_tracked_actions',
+			'saxalwer_orientations',
+			'saxalwer_saved_questions',
+			'saxalwer_counted_articles',
+			'saxalwer_glossary_suggestions_pending',
+		]);
 		setState(defaultState);
 	}, []);
 
