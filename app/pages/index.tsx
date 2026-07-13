@@ -282,18 +282,13 @@ const styles = StyleSheet.create({
     color: '#F5F1E6',
   },
   logoCard: {
+    // Ni fond, ni ombre : sur web l'ombre rendait un halo clair autour du
+    // logo, qui doit se fondre entièrement dans le fond beige.
     width: 144,
     height: 144,
     alignSelf: 'center',
-    borderRadius: 72,
-    // backgroundColor removed for melted effect
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: '#1A3C34',
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.08,
-    shadowRadius: 16,
-    elevation: 4,
   },
   logo: {
     width: 120,

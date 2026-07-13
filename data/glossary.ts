@@ -641,6 +641,52 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 		wo: 'Produit (bu gën ci ndox) bu di yombal séy te di wàññi coono bu noyy. Jëf ju yomb ngir yomb, te amul kersa ci wax ko.',
 		category: 'general',
 	},
+	// === FERTILITÉ & PMA (termes du bilan et du parcours) ===
+	varicocèle: {
+		fr: "Dilatation des veines autour du testicule, un peu comme des varices. C'est une cause fréquente et souvent traitable de baisse de la fertilité masculine.",
+		wo: 'Veines yi wër testicule bi dañuy yaatu, ni varices. Mooy benn ci li gën a faral di wàññi fertilité góor, te dafay faju.',
+		category: 'fertilite',
+	},
+	FSH: {
+		fr: "Hormone folliculo-stimulante : hormone du cerveau qui stimule les ovaires pour faire mûrir les ovules. Son dosage dans le sang renseigne sur la réserve et le fonctionnement des ovaires.",
+		wo: 'Hormone bu yuq bi (cerveau) buy yee ovaires yi ngir ovules yi màgg. Seetal ko ci deret dafay wone ni ovaires yi di doxe.',
+		category: 'fertilite',
+	},
+	LH: {
+		fr: "Hormone lutéinisante : hormone du cerveau qui déclenche l'ovulation (la libération de l'ovule). C'est elle que détectent les tests d'ovulation.",
+		wo: 'Hormone bu yuq bi buy tàggat ovulation (génne ovule bi). Mooy li tests d\'ovulation di seet.',
+		category: 'fertilite',
+	},
+	AMH: {
+		fr: "Hormone anti-müllérienne : reflète la réserve ovarienne, c'est-à-dire le nombre d'ovules restant dans les ovaires. Utile pour évaluer la fertilité, elle ne prédit pas à elle seule les chances de grossesse.",
+		wo: 'Hormone buy wone lim u ovules yi des ci ovaires yi (réserve ovarienne). Am na solo ci saytu fertilité, waaye du moom rekk di wax chances yu gàtt.',
+		category: 'fertilite',
+	},
+	spermogramme: {
+		fr: "Examen du sperme au laboratoire : nombre, mobilité et forme des spermatozoïdes. C'est l'examen de base de la fertilité masculine, simple et indolore.",
+		wo: 'Saytu soqu góor ci laboratoire : lim, yëngu ak melo spermatozoïdes yi. Mooy saytu bu jëkk bu fertilité góor, yomb te metti wul.',
+		category: 'fertilite',
+	},
+	hystérosalpingographie: {
+		fr: "Radiographie de l'utérus et des trompes avec un produit de contraste, pour vérifier que les trompes ne sont pas bouchées. L'examen dure quelques minutes et peut être inconfortable mais bref.",
+		wo: 'Radio bu utérus bi ak trompes yi ak produit de contraste, ngir seet ndax trompes yi tëjuñu. Ay minutes rekk la, mën na am tuuti coono waaye gaaw na.',
+		category: 'fertilite',
+	},
+	"insémination artificielle": {
+		fr: "Technique de PMA où le sperme préparé au laboratoire est déposé directement dans l'utérus au moment de l'ovulation. Plus simple et moins coûteuse que la FIV.",
+		wo: 'Pexe PMA : soqu bi ñu waajal ci laboratoire dañu koy teg ci biir utérus bi ci waxtu ovulation. Gën a yomb te gën a néew njëg FIV.',
+		category: 'fertilite',
+	},
+	"stimulation ovarienne": {
+		fr: "Traitement hormonal qui pousse les ovaires à faire mûrir un ou plusieurs ovules, sous surveillance médicale (prises de sang et échographies).",
+		wo: 'Traitement hormonal buy yee ovaires yi ngir benn walla ay ovules màgg, ak topp bu doktoor (deret ak échographies).',
+		category: 'fertilite',
+	},
+	"réserve ovarienne": {
+		fr: "Nombre d'ovules encore présents dans les ovaires. Elle diminue naturellement avec l'âge, surtout après 35 ans.",
+		wo: 'Lim u ovules yi des ci ovaires yi. Dafay wàññiku ak at yi, rawatina ginnaaw 35 at.',
+		category: 'fertilite',
+	},
 };
 
 // Catégories avec libellés bilingues

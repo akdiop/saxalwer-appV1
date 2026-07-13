@@ -1,6 +1,8 @@
 import { Feather } from "@expo/vector-icons";
 import React from "react";
-import { Pressable, SafeAreaView, StyleSheet, Text, View } from "react-native";
+import { Pressable, SafeAreaView, StyleSheet, Text, View,
+    Image,
+} from 'react-native';
 
 import { useApp } from "../context/appcontext";
 
@@ -41,7 +43,11 @@ export default function Onboarding({ onFinish }: OnboardingProps) {
             <View style={styles.outerRing} />
             <View style={styles.innerRing} />
             <View style={styles.logoCircle}>
-              <Text style={styles.logoText}>SW</Text>
+              <Image
+              source={require('../assets/brand/SAXALWER_Logo_fond-transparent.png')}
+              style={{ width: 150, height: 150 }}
+              resizeMode="contain"
+            />
             </View>
           </View>
 
@@ -106,12 +112,10 @@ const styles = StyleSheet.create({
     borderColor: "rgba(26,60,52,0.12)",
   },
   logoCircle: {
+    // Fond et bordure retirés : le logo se fond dans le fond beige de
+    // l'écran au lieu de flotter dans un disque blanc.
     width: 180,
     height: 180,
-    borderRadius: 90,
-    backgroundColor: "#FFFFFF",
-    borderWidth: 1,
-    borderColor: "rgba(26,60,52,0.14)",
     alignItems: "center",
     justifyContent: "center",
   },

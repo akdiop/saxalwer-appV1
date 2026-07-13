@@ -5162,14 +5162,30 @@ function getUrgencyByCategory(category: string): UrgencyLevel {
 	return 'information';
 }
 
+// Temps de lecture calculé depuis le contenu réel (~170 mots/min, rythme
+// adapté à un texte santé grand public), plutôt que des valeurs figées qui
+// ne suivaient pas les enrichissements successifs des articles.
+function computeReadTime(article: Article, sections: ArticleSection[]): string {
+	const texts: string[] = [article.description];
+	for (const section of sections) {
+		if (section.fr) texts.push(section.fr);
+		else if (section.content) texts.push(section.content);
+		if (section.itemsFr) texts.push(section.itemsFr.join(' '));
+		else if (section.items) texts.push(section.items.join(' '));
+	}
+	const words = texts.join(' ').split(/\s+/).filter(Boolean).length;
+	const minutes = Math.max(1, Math.round(words / 170));
+	return `${minutes} min`;
+}
+
 function enrichArticle(article: Article): Article {
 	const extraSections = buildArticleExtras(article);
-	const extraReadTime = Math.max(2, Math.ceil(extraSections.length / 2));
+	const fullContent = [...article.content, ...extraSections];
 
 	return {
 		...article,
-		readTime: `${parseInt(article.readTime, 10) + extraReadTime} min`,
-		content: [...article.content, ...extraSections],
+		readTime: computeReadTime(article, fullContent),
+		content: fullContent,
 		verified: true,
 		urgencyLevel: getUrgencyByCategory(article.category),
 	};
