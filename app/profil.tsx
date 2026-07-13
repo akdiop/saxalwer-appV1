@@ -29,7 +29,6 @@ import { useProfileMock } from '../context/ProfileMockContext';
 import { useApp } from '../context/appcontext';
 import { ARTICLES } from '../data/mockArticles';
 import { confirmAction } from '../utils/confirm';
-import { resetSplashShown } from '../utils/splashUtils';
 
 if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
   UIManager.setLayoutAnimationEnabledExperimental(true);
@@ -155,7 +154,6 @@ function ProfilContent() {
     clearHistory();
     await resetAppState();
     await clearHistory();
-    resetSplashShown();
     router.replace('/welcome' as never);
   };
 

@@ -1,3 +1,4 @@
+import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import { useEffect, useRef } from 'react';
 import {
@@ -9,222 +10,250 @@ import {
     Text,
     View,
 } from 'react-native';
-import Svg, { Path } from 'react-native-svg';
 
-import { getPostSplashRoute, markSplashAsShown } from '../../utils/splashUtils';
+import { getPostSplashRoute } from '../../utils/splashUtils';
 
 const LOGO_SOURCE = require('../../assets/brand/SAXALWER_Logo_fond-transparent.png');
 
-export default function SplashScreen() {
+const COLORS = {
+  cocoaDeep: '#2E1D16',
+  cocoa: '#4A2F27',
+  terracotta: '#C26A3D',
+  copper: '#A65D40',
+  cream: '#F5EFE0',
+};
+
+const RAY_ANGLES = [0, 30, -30, 60, -60, 90, -90];
+
+type SplashScreenProps = {
+  /** Quand fourni, appelé a la fin au lieu de naviguer (usage "overlay au demarrage"). */
+  onFinish?: () => void;
+  durationMs?: number;
+};
+
+export default function SplashScreen({ onFinish, durationMs = 2100 }: SplashScreenProps) {
   const router = useRouter();
 
   const contentOpacity = useRef(new Animated.Value(0)).current;
   const contentTranslateY = useRef(new Animated.Value(14)).current;
-  const logoOpacity = useRef(new Animated.Value(0)).current;
-
-  const dot1 = useRef(new Animated.Value(0)).current;
-  const dot2 = useRef(new Animated.Value(0)).current;
-  const dot3 = useRef(new Animated.Value(0)).current;
+  const medallionScale = useRef(new Animated.Value(0.94)).current;
+  const rayOpacity = useRef(new Animated.Value(0.25)).current;
+  const barFill = useRef(new Animated.Value(0)).current;
+  const screenOpacity = useRef(new Animated.Value(1)).current;
 
   useEffect(() => {
-    markSplashAsShown();
-
     Animated.parallel([
       Animated.timing(contentOpacity, {
         toValue: 1,
-        duration: 800,
+        duration: 750,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: true,
       }),
       Animated.timing(contentTranslateY, {
         toValue: 0,
-        duration: 900,
-        easing: Easing.out(Easing.cubic),
-        useNativeDriver: true,
-      }),
-      Animated.timing(logoOpacity, {
-        toValue: 1,
-        duration: 950,
-        delay: 220,
+        duration: 800,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: true,
       }),
     ]).start();
 
-    const createDotLoop = (value: Animated.Value, delay: number) =>
-      Animated.loop(
-        Animated.sequence([
-          Animated.delay(delay),
-          Animated.timing(value, {
-            toValue: -10,
-            duration: 340,
-            easing: Easing.out(Easing.quad),
-            useNativeDriver: true,
-          }),
-          Animated.timing(value, {
-            toValue: 0,
-            duration: 340,
-            easing: Easing.in(Easing.quad),
-            useNativeDriver: true,
-          }),
-          Animated.delay(320),
-        ])
-      );
+    const breatheLoop = Animated.loop(
+      Animated.sequence([
+        Animated.timing(medallionScale, {
+          toValue: 1.045,
+          duration: 1500,
+          easing: Easing.inOut(Easing.sin),
+          useNativeDriver: true,
+        }),
+        Animated.timing(medallionScale, {
+          toValue: 0.94,
+          duration: 1500,
+          easing: Easing.inOut(Easing.sin),
+          useNativeDriver: true,
+        }),
+      ])
+    );
+    const rayLoop = Animated.loop(
+      Animated.sequence([
+        Animated.timing(rayOpacity, {
+          toValue: 0.85,
+          duration: 1500,
+          easing: Easing.inOut(Easing.sin),
+          useNativeDriver: true,
+        }),
+        Animated.timing(rayOpacity, {
+          toValue: 0.25,
+          duration: 1500,
+          easing: Easing.inOut(Easing.sin),
+          useNativeDriver: true,
+        }),
+      ])
+    );
 
-    const loop1 = createDotLoop(dot1, 0);
-    const loop2 = createDotLoop(dot2, 140);
-    const loop3 = createDotLoop(dot3, 280);
+    breatheLoop.start();
+    rayLoop.start();
 
-    loop1.start();
-    loop2.start();
-    loop3.start();
+    Animated.timing(barFill, {
+      toValue: 1,
+      duration: durationMs - 200,
+      easing: Easing.out(Easing.cubic),
+      useNativeDriver: false,
+    }).start();
 
     const timeout = setTimeout(() => {
-      router.replace(getPostSplashRoute() as never);
-    }, 5000);
+      Animated.timing(screenOpacity, {
+        toValue: 0,
+        duration: 260,
+        easing: Easing.in(Easing.cubic),
+        useNativeDriver: true,
+      }).start(() => {
+        if (onFinish) {
+          onFinish();
+        } else {
+          router.replace(getPostSplashRoute() as never);
+        }
+      });
+    }, durationMs);
 
     return () => {
       clearTimeout(timeout);
-      loop1.stop();
-      loop2.stop();
-      loop3.stop();
+      breatheLoop.stop();
+      rayLoop.stop();
     };
-  }, [
-    contentOpacity,
-    contentTranslateY,
-    dot1,
-    dot2,
-    dot3,
-    logoOpacity,
-    router,
-  ]);
+  }, [barFill, contentOpacity, contentTranslateY, durationMs, medallionScale, onFinish, rayOpacity, router, screenOpacity]);
 
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <View style={styles.container}>
-        <View style={styles.africaWrap}>
-          <Svg width={310} height={370} viewBox="0 0 310 370" fill="none">
-            <Path
-              d="M155 22C173 36 185 46 200 62C220 84 243 107 244 136C245 157 230 175 230 198C231 218 243 232 243 252C242 275 221 295 204 312C189 326 177 344 158 351C140 356 123 345 110 332C96 318 79 306 71 289C61 269 67 246 57 226C49 209 31 195 29 175C27 151 44 131 60 114C72 100 82 86 93 71C104 56 111 37 127 28C137 22 145 18 155 22Z"
-              stroke="#0F3D2E"
-              strokeOpacity={0.1}
-              strokeWidth={2}
-            />
-            <Path
-              d="M117 145C125 156 129 166 138 176C147 186 158 196 164 208C169 217 168 229 174 238C180 248 191 252 198 261"
-              stroke="#0F3D2E"
-              strokeOpacity={0.07}
-              strokeWidth={1.5}
-            />
-            <Path
-              d="M173 106C187 116 194 130 194 145C194 163 185 176 175 189"
-              stroke="#0F3D2E"
-              strokeOpacity={0.07}
-              strokeWidth={1.5}
-            />
-          </Svg>
-        </View>
-
-        <Animated.View
-          style={[
-            styles.content,
-            {
-              opacity: contentOpacity,
-              transform: [{ translateY: contentTranslateY }],
-            },
-          ]}
+    <Animated.View style={[styles.root, { opacity: screenOpacity }]}>
+      <SafeAreaView style={styles.safeArea}>
+        <LinearGradient
+          colors={[COLORS.cocoaDeep, COLORS.cocoa, '#22140F']}
+          start={{ x: 0.5, y: 0 }}
+          end={{ x: 0.5, y: 1 }}
+          style={styles.container}
         >
-          <Animated.View style={[styles.logoGlowWrap, { opacity: logoOpacity }]}>
-            <View style={styles.logoGlow} />
-            <Image source={LOGO_SOURCE} style={styles.logo} resizeMode="contain" />
+          <View style={styles.raysWrap} pointerEvents="none">
+            {RAY_ANGLES.map((angle) => (
+              <Animated.View
+                key={angle}
+                style={[
+                  styles.ray,
+                  {
+                    opacity: rayOpacity,
+                    transform: [{ rotate: `${angle}deg` }, { translateY: -46 }],
+                  },
+                ]}
+              />
+            ))}
+          </View>
+
+          <Animated.View
+            style={[
+              styles.content,
+              {
+                opacity: contentOpacity,
+                transform: [{ translateY: contentTranslateY }],
+              },
+            ]}
+          >
+            <Animated.View style={[styles.medallion, { transform: [{ scale: medallionScale }] }]}>
+              <Image source={LOGO_SOURCE} style={styles.logo} resizeMode="contain" />
+            </Animated.View>
+
+            <Text style={styles.title}>SAXALWÉR</Text>
+            <Text style={styles.tagline}>Un espace discret pour comprendre ton corps.</Text>
           </Animated.View>
 
-          <Text style={styles.title}>SAXALWER</Text>
-          <Text style={styles.tagline}>Un espace discret pour comprendre ton corps.</Text>
-        </Animated.View>
-
-        <View style={styles.loaderRow}>
-          <Animated.View style={[styles.dot, { transform: [{ translateY: dot1 }] }]} />
-          <Animated.View style={[styles.dot, { transform: [{ translateY: dot2 }] }]} />
-          <Animated.View style={[styles.dot, { transform: [{ translateY: dot3 }] }]} />
-        </View>
-      </View>
-    </SafeAreaView>
+          <View style={styles.barTrack}>
+            <Animated.View
+              style={[
+                styles.barFill,
+                {
+                  width: barFill.interpolate({ inputRange: [0, 1], outputRange: ['0%', '100%'] }),
+                },
+              ]}
+            />
+          </View>
+        </LinearGradient>
+      </SafeAreaView>
+    </Animated.View>
   );
 }
 
 const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
   safeArea: {
     flex: 1,
-    backgroundColor: '#E8DCC8',
+    backgroundColor: COLORS.cocoaDeep,
   },
   container: {
     flex: 1,
-    backgroundColor: '#E8DCC8',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  africaWrap: {
+  raysWrap: {
     position: 'absolute',
+    width: '100%',
+    height: '100%',
     alignItems: 'center',
     justifyContent: 'center',
-    opacity: 0.42,
+  },
+  ray: {
+    position: 'absolute',
+    width: 1.5,
+    height: 130,
+    borderRadius: 1,
+    backgroundColor: COLORS.terracotta,
   },
   content: {
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 28,
-    marginBottom: 26,
   },
-  logoGlowWrap: {
-    width: 178,
-    height: 178,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 18,
-  },
-  logoGlow: {
-    position: 'absolute',
-    width: 150,
-    height: 150,
-    borderRadius: 75,
-    backgroundColor: '#0F3D2E',
-    opacity: 0.11,
-  },
-  logo: {
+  medallion: {
     width: 132,
     height: 132,
-    opacity: 0.93,
+    borderRadius: 66,
+    borderWidth: 1,
+    borderColor: 'rgba(194,106,61,0.4)',
+    backgroundColor: 'rgba(194,106,61,0.08)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 22,
+  },
+  logo: {
+    width: 84,
+    height: 84,
   },
   title: {
-    fontSize: 48,
-    lineHeight: 52,
-    color: '#4A2F27',
-    letterSpacing: 1.4,
+    fontSize: 32,
+    lineHeight: 38,
+    color: COLORS.cream,
+    letterSpacing: 3,
     textAlign: 'center',
     fontWeight: '700',
   },
   tagline: {
     marginTop: 14,
-    maxWidth: 276,
+    maxWidth: 260,
     textAlign: 'center',
-    color: '#4A2F27',
-    fontSize: 17,
-    lineHeight: 25,
-    opacity: 0.92,
+    color: 'rgba(245,239,224,0.75)',
+    fontSize: 14,
+    lineHeight: 21,
   },
-  loaderRow: {
+  barTrack: {
     position: 'absolute',
-    bottom: 52,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 10,
+    bottom: 56,
+    width: 130,
+    height: 2,
+    borderRadius: 1,
+    backgroundColor: 'rgba(245,239,224,0.14)',
+    overflow: 'hidden',
   },
-  dot: {
-    width: 9,
-    height: 9,
-    borderRadius: 4.5,
-    backgroundColor: '#C26A3D',
+  barFill: {
+    height: '100%',
+    backgroundColor: COLORS.terracotta,
+    borderRadius: 1,
   },
 });
