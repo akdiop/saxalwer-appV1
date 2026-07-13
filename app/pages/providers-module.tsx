@@ -20,7 +20,6 @@ import VerifiedBadge from '../../components/VerifiedBadge';
 import { colors } from '../../constants/colors';
 import { useApp } from '../../context/appcontext';
 import { notify } from '../../utils/confirm';
-import { useProfileMock } from '../../context/ProfileMockContext';
 
 if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
   UIManager.setLayoutAnimationEnabledExperimental(true);
@@ -239,8 +238,7 @@ const DOCTORS: Doctor[] = [
 ];
 
 function ProvidersModuleContent() {
-  const { language, selectedNeeds, discreteMode } = useProfileMock();
-  const { isOffline } = useApp();
+  const { language, selectedNeeds, discreteMode, isOffline } = useApp();
   const isWo = language === 'wo';
 
   const getDefaultTheme = (): string => {

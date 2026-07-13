@@ -12,7 +12,7 @@ import {
 } from 'react-native';
 
 import { Fonts } from '../../constants/theme';
-import { useProfileMock } from '../../context/ProfileMockContext';
+import { useApp } from '../../context/appcontext';
 
 const BASE = {
   beige: '#F5F1E6',
@@ -199,7 +199,7 @@ function ResourceCard({ resource, wo, index }: { resource: FaithResource; wo: bo
 
 function FaithResourcesContent() {
   const router = useRouter();
-  const { language, oralMode, discreteMode } = useProfileMock();
+  const { language, oralMode, discreteMode } = useApp();
   const wo = language === 'wo';
 
   const christianityResources = useMemo(
