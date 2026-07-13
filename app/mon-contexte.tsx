@@ -329,7 +329,7 @@ function buildExportText(language: Language, copy: Copy, values: Record<string, 
 	].join('\n');
 }
 
-export default function MonContexteScreen() {
+export function MonContexteBody() {
 	const router = useRouter();
 	const {
 		language,
@@ -447,13 +447,7 @@ export default function MonContexteScreen() {
 	const cardStyle = [styles.valueCard, isWide ? styles.valueCardWide : null];
 
 	return (
-		<SafeAreaView style={styles.safeArea}>
-			<ScrollView
-				contentContainerStyle={styles.scrollContent}
-				showsVerticalScrollIndicator={false}
-			>
-				<BackButton />
-
+		<>
 				<Animated.View
 					style={[
 						styles.heroCard,
@@ -626,6 +620,16 @@ export default function MonContexteScreen() {
 							<Text style={styles.secondaryActionText}>{copy.buttons.notifications}</Text>
 						</Pressable>
 				</View>
+		</>
+	);
+}
+
+export default function MonContexteScreen() {
+	return (
+		<SafeAreaView style={styles.safeArea}>
+			<ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+				<BackButton />
+				<MonContexteBody />
 			</ScrollView>
 		</SafeAreaView>
 	);

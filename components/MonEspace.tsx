@@ -3,6 +3,7 @@ import { useRouter } from "expo-router";
 import React from "react";
 import { Linking, Pressable, SafeAreaView, ScrollView, StyleSheet, Switch, Text, TextInput, View } from "react-native";
 
+import { MonContexteBody } from "../app/mon-contexte";
 import { useActionTracking } from "../context/ActionTrackingContext";
 import { useApp } from "../context/appcontext";
 import { ARTICLES } from "../data/articles";
@@ -29,8 +30,8 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
   const router = useRouter();
   const { favorites, resetAppState, resetOnboarding, appLockEnabled, setAppLockCode, disableAppLock, lockApp } = useApp();
   const { clearHistory } = useActionTracking();
-  // SamaWér et Mon Parcours sont fusionnés : un seul espace, deux onglets.
-  const [tab, setTab] = React.useState<"bienetre" | "parcours">("bienetre");
+  // SamaWér et Mon Parcours sont fusionnés : un seul espace, plusieurs onglets.
+  const [tab, setTab] = React.useState<"bienetre" | "parcours" | "contexte">("bienetre");
   const [modeDiscret, setModeDiscret] = React.useState(false);
   const [audioEdu, setAudioEdu] = React.useState(false);
   const [audioCalm, setAudioCalm] = React.useState(false);
@@ -151,7 +152,9 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
                   ? "Mode discret actif"
                   : tab === "bienetre"
                     ? "Journal, audio & apaisement — ton espace intime"
-                    : "Profil, favoris & paramètres"}
+                    : tab === "parcours"
+                      ? "Profil, favoris & paramètres"
+                      : "Tes réglages de vie, d'apprentissage et de confidentialité"}
               </Text>
             </View>
           </View>
@@ -188,9 +191,19 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
           >
             <Text style={[styles.tabText, tab === "parcours" && styles.tabTextActive]}>Mon parcours</Text>
           </Pressable>
+          <Pressable
+            onPress={() => setTab("contexte")}
+            style={[styles.tabBtn, tab === "contexte" && styles.tabBtnActive]}
+          >
+            <Text style={[styles.tabText, tab === "contexte" && styles.tabTextActive]}>Mon contexte</Text>
+          </Pressable>
         </View>
 
-        {tab === "parcours" ? (
+        {tab === "contexte" ? (
+        <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+          <MonContexteBody />
+        </ScrollView>
+        ) : tab === "parcours" ? (
         <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
           <Section title="Mon profil" icon="user" color={C.deepGreen}>
             <LinkRow label="Modifier mon profil" sub="Nom, situation, santé" onPress={() => router.push('/edit-profile')} />
