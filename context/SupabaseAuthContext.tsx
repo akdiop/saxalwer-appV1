@@ -8,28 +8,16 @@ type AuthResult = {
   error: string | null;
 };
 
-type SignUpResult = AuthResult & {
-  requiresEmailConfirmation: boolean;
-};
-
 type SupabaseAuthContextValue = {
   initialized: boolean;
   isConfigured: boolean;
   configurationError: string | null;
   session: Session | null;
   user: User | null;
-  signInWithPassword: (email: string, password: string) => Promise<AuthResult>;
-  signUpWithPassword: (
-    firstName: string,
-    email: string,
-    password: string
-  ) => Promise<SignUpResult>;
   signOut: () => Promise<AuthResult>;
 };
 
 const SupabaseAuthContext = createContext<SupabaseAuthContextValue | undefined>(undefined);
-
-const normalizeEmail = (value: string) => value.trim().toLowerCase();
 
 export function SupabaseAuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
@@ -108,41 +96,6 @@ export function SupabaseAuthProvider({ children }: { children: ReactNode }) {
       configurationError,
       session,
       user,
-      signInWithPassword: async (email, password) => {
-        if (!supabaseConfig.isConfigured) {
-          return { error: configurationError ?? "Supabase n'est pas configuré." };
-        }
-
-        const { error } = await supabase.auth.signInWithPassword({
-          email: normalizeEmail(email),
-          password,
-        });
-
-        return { error: error?.message ?? null };
-      },
-      signUpWithPassword: async (firstName, email, password) => {
-        if (!supabaseConfig.isConfigured) {
-          return {
-            error: configurationError ?? "Supabase n'est pas configuré.",
-            requiresEmailConfirmation: false,
-          };
-        }
-
-        const { data, error } = await supabase.auth.signUp({
-          email: normalizeEmail(email),
-          password,
-          options: {
-            data: {
-              first_name: firstName.trim(),
-            },
-          },
-        });
-
-        return {
-          error: error?.message ?? null,
-          requiresEmailConfirmation: !error && !data.session,
-        };
-      },
       signOut: async () => {
         if (!supabaseConfig.isConfigured) {
           return { error: configurationError ?? "Supabase n'est pas configuré." };
