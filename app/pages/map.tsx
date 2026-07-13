@@ -4,7 +4,7 @@
  */
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 import * as Location from 'expo-location';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import React from 'react';
 import {
   ActivityIndicator,
@@ -210,6 +210,10 @@ function CenterCard({
 // ---------------------------------------------------------------------------
 export default function MapScreen() {
   const router = useRouter();
+  // Tag pré-sélectionné quand on arrive avec /carte?tag=... (ex. bouton
+  // Bajenu Gox de Soutien & écoute), sinon le paramètre était ignoré.
+  const rawParams = useLocalSearchParams<{ tag?: string }>();
+  const initialTag = typeof rawParams.tag === 'string' && rawParams.tag.trim() ? [rawParams.tag.trim()] : [];
   const { language, sensitiveOrientation, isOffline } = useApp();
   const wo = language === 'wo';
 
@@ -219,7 +223,7 @@ export default function MapScreen() {
 
   const [searchQuery, setSearchQuery] = React.useState('');
   const [selectedType, setSelectedType] = React.useState<string | null>(null);
-  const [selectedTags, setSelectedTags] = React.useState<string[]>([]);
+  const [selectedTags, setSelectedTags] = React.useState<string[]>(initialTag);
   const [showFilters, setShowFilters] = React.useState(false);
 
   const sensitiveSummary = React.useMemo(

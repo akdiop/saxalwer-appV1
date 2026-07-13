@@ -1,5 +1,5 @@
 import { Feather } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -261,9 +261,13 @@ function SuggestTermCard({
 
 export default function GlossaireScreen() {
   const router = useRouter();
+  // Terme pré-rempli quand on arrive depuis la recherche de l'accueil
+  // (/glossaire?terme=...), sinon le paramètre était ignoré.
+  const rawParams = useLocalSearchParams<{ terme?: string }>();
+  const initialTerm = typeof rawParams.terme === 'string' ? rawParams.terme : '';
   const { language, trackGlossaryView, personalization } = useApp();
   const wo = language === 'wo';
-  const [query, setQuery] = React.useState('');
+  const [query, setQuery] = React.useState(initialTerm);
   const [activeTheme, setActiveTheme] = React.useState<ThemeKey>('all');
   const [expandedTerm, setExpandedTerm] = React.useState<string | null>(null);
   const [activeLetter, setActiveLetter] = React.useState<string | null>(null);
