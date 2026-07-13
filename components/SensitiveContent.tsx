@@ -19,7 +19,7 @@ export default function SensitiveContent({
   actionLabel = 'Afficher',
   resetKey,
   style,
-  strength = 'soft',
+  strength = 'strong',
 }: SensitiveContentProps) {
   const [revealed, setRevealed] = React.useState(false);
 
@@ -78,10 +78,10 @@ export default function SensitiveContent({
 
 const styles = StyleSheet.create({
   maskedContent: {
-    opacity: 0.24,
+    opacity: 0.1,
   },
   maskedContentStrong: {
-    opacity: 0.08,
+    opacity: 0.04,
   },
   overlay: {
     ...StyleSheet.absoluteFill,
@@ -89,10 +89,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   overlaySoft: {
-    backgroundColor: 'transparent',
+    backgroundColor: 'rgba(245,241,230,0.9)',
   },
   overlayStrong: {
-    backgroundColor: 'rgba(245,241,230,0.78)',
+    backgroundColor: 'rgba(245,241,230,0.96)',
     paddingHorizontal: 18,
   },
   privacyPattern: {

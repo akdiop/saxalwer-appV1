@@ -1,10 +1,10 @@
 import { useRouter, useSegments } from 'expo-router';
 import React from 'react';
-import { Pressable, SafeAreaView, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView, StyleSheet, Text, View } from 'react-native';
 
 import { colors } from '../constants/colors';
 import { useApp } from '../context/appcontext';
-import Onboarding from './Onboarding';
+import WelcomeScreen from './WelcomeScreen';
 
 export default function InitialFlowGate({ children }: { children: React.ReactNode }) {
   const { isLoaded, hasConsented, hasSeenWelcome, isOnboarded, setConsent, setHasSeenWelcome } = useApp();
@@ -12,9 +12,8 @@ export default function InitialFlowGate({ children }: { children: React.ReactNod
   const segments = useSegments();
   const isOnOnboardingRoute = segments[0] === 'onboarding';
 
-  const acceptConsent = () => setConsent(true);
-
-  const finishWelcome = () => {
+  const enterApp = () => {
+    setConsent(true);
     setHasSeenWelcome();
     router.replace('/onboarding/age');
   };
@@ -41,35 +40,8 @@ export default function InitialFlowGate({ children }: { children: React.ReactNod
     );
   }
 
-  if (!hasConsented) {
-    return (
-      <SafeAreaView style={styles.safeArea}>
-        <View style={styles.container}>
-          <Text style={styles.title}>Consentement</Text>
-          <Text style={styles.text}>
-            SaxalWér est un espace d’information et d’orientation. L’application ne remplace pas une consultation médicale. Les informations saisies servent uniquement à personnaliser ton parcours.
-          </Text>
-          <Text style={styles.legalLinks}>
-            En continuant, tu acceptes nos{' '}
-            <Text style={styles.legalLink} onPress={() => router.push('/cgu' as never)}>
-              conditions d’utilisation
-            </Text>{' '}
-            et notre{' '}
-            <Text style={styles.legalLink} onPress={() => router.push('/confidentialite' as never)}>
-              politique de confidentialité
-            </Text>
-            .
-          </Text>
-          <Pressable onPress={acceptConsent} style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}>
-            <Text style={styles.buttonText}>J’ai compris et je continue</Text>
-          </Pressable>
-        </View>
-      </SafeAreaView>
-    );
-  }
-
-  if (!hasSeenWelcome) {
-    return <Onboarding onFinish={finishWelcome} />;
+  if (!hasConsented || !hasSeenWelcome) {
+    return <WelcomeScreen onEnter={enterApp} />;
   }
 
   if (!isOnboarded && !isOnOnboardingRoute) {
@@ -90,20 +62,6 @@ export default function InitialFlowGate({ children }: { children: React.ReactNod
 const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: colors.beige },
   centered: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
-  container: { flex: 1, justifyContent: 'center', padding: 24, gap: 18 },
   brand: { color: colors.deepGreen, fontSize: 28, fontWeight: '700' },
-  title: { color: colors.deepGreen, fontSize: 28, fontWeight: '700' },
   text: { color: colors.cocoa, fontSize: 15, lineHeight: 23 },
-  legalLinks: { color: colors.cocoa, fontSize: 13, lineHeight: 20, opacity: 0.8 },
-  legalLink: { color: colors.deepGreen, fontWeight: '700', textDecorationLine: 'underline' },
-  button: {
-    backgroundColor: colors.deepGreen,
-    borderRadius: 999,
-    minHeight: 54,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 22,
-  },
-  buttonPressed: { transform: [{ scale: 0.98 }] },
-  buttonText: { color: colors.beige, fontSize: 15, fontWeight: '700' },
 });

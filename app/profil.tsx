@@ -60,7 +60,15 @@ function ProfilContent() {
     firstName,
     resetProfileMockState,
   } = useProfileMock();
-  const { resetAppState, resetOnboarding, appLockEnabled, setAppLockCode, disableAppLock, lockApp } = useApp();
+  const {
+    resetAppState,
+    resetOnboarding,
+    appLockEnabled,
+    setAppLockCode,
+    disableAppLock,
+    lockApp,
+    knowledgeScore,
+  } = useApp();
   const { clearHistory } = useActionTracking();
 
   const [menuOpen, setMenuOpen] = useState(false);
@@ -146,6 +154,7 @@ function ProfilContent() {
     // stockage : sinon la carte réapparaît jusqu'au prochain rechargement.
     clearHistory();
     await resetAppState();
+    await clearHistory();
     resetSplashShown();
     router.replace('/welcome' as never);
   };
@@ -347,6 +356,25 @@ function ProfilContent() {
                 value="3 rappels"
                 subtitle="Voir"
                 onPress={() => router.push('/calendrier' as never)}
+              />
+            </View>
+          </View>
+
+          <View style={styles.section}>
+            <View style={styles.grid2}>
+              <ProfileStatCard
+                icon="school-outline"
+                title="Connaissance"
+                value={`${knowledgeScore} points`}
+                subtitle="Mythes & fiches"
+                onPress={() => router.push('/mythe-ou-realite' as never)}
+              />
+              <ProfileStatCard
+                icon="gift-outline"
+                title="Récompenses"
+                value="Bientôt"
+                subtitle="Kits d'hygiène à venir"
+                onPress={() => router.push('/fiches-educatives' as never)}
               />
             </View>
           </View>

@@ -1228,7 +1228,6 @@ export default function ChatScreen() {
   const recordingTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const symptomFlowRef = useRef<{ flow: SymptomFlow; step: number; answers: string[] } | null>(null);
   const pendingTopicRef = useRef<string | null>(null);
-
   const getFirstName = useCallback(() => {
     const fullName = userProfile.name?.trim();
     if (!fullName) {

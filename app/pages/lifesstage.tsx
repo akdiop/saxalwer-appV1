@@ -21,7 +21,7 @@ import { useApp } from '../../context/appcontext';
 import { ARTICLES, type Article } from '../../data/articles';
 import { useSpeak } from '../../hooks/usespeak';
 
-type StageKey = 'young' | 'pregnant' | 'mature';
+type StageKey = 'young' | 'autonomie' | 'pregnant' | 'mature';
 
 const BASE = {
   deepGreen: '#1A3C34',
@@ -72,6 +72,31 @@ const STAGE_DATA: Record<
       { icon: 'heart', iconSet: 'feather', title: 'Consentement', titleWo: 'Dëggël', desc: 'Comprendre et communiquer ses limites et désirs.', descWo: 'Xam te wax sa dëgg ak sa dëkk.' },
     ],
   },
+  autonomie: {
+    label: 'Autonomie',
+    labelWo: 'Sag bopp',
+    sub: 'Choix éclairés, équilibre et vie active',
+    subWo: 'Tànn yu leer, jàmm ak dund gu am doole',
+    color: '#B5622A',
+    activities: [
+      { icon: 'shield', iconSet: 'feather', title: 'Choisir sa contraception', titleWo: 'Tànn sa contraception', desc: 'Comparer les méthodes et trouver celle qui convient à ta vie.', descWo: 'Comparer méthodes yi ak gis bi la gëna nekk.' },
+      { icon: 'activity', iconSet: 'feather', title: 'Suivi du cycle et symptômes', titleWo: 'Topp sa cycle', desc: 'Repérer les irrégularités et mieux dialoguer avec un professionnel.', descWo: 'Xam soppeeku yi te wax ko ak dokteur bi.' },
+      { icon: 'users', iconSet: 'feather', title: 'Santé sexuelle et couple', titleWo: 'Wér ci séy', desc: 'Communication, plaisir et prévention dans une vie intime épanouie.', descWo: 'Waxtaan, neex ak jiitu ci sa dund intime.' },
+    ],
+    sports: [
+      { name: 'Renforcement musculaire', nameWo: 'Dëgg matt', icon: 'activity', iconSet: 'feather', note: 'Énergie et posture au quotidien', noteWo: 'Doole ak position bu baax' },
+      { name: 'Marche rapide', nameWo: 'Dem-dem bu gaaw', icon: 'compass', iconSet: 'feather', note: 'Accessible et bon pour le cœur', noteWo: 'Baax na ci xol bi' },
+      { name: 'Yoga ou pilates', nameWo: 'Yoga', icon: 'wind', iconSet: 'feather', note: 'Gestion du stress et souplesse', noteWo: 'Xool stress ak sa yaram' },
+    ],
+    myths: [
+      { myth: 'La contraception hormonale rend infertile à long terme.', mythWo: 'Contraception dafa mën xàddi doom ba fàww.', truth: 'La fertilité revient après l\'arrêt, quelle que soit la durée d\'utilisation.', truthWo: 'Man a am doom dellu na su ko bàyyee, li mu yagg.' },
+      { myth: 'Sans symptôme, pas besoin de suivi gynécologique.', mythWo: 'Su amul symptôme, waruloo suivi gynécologique.', truth: 'Un dépistage régulier reste utile même sans symptôme apparent.', truthWo: 'Dépistage bu dëgëër am na solo, symptôme walla amul.' },
+    ],
+    tips: [
+      { icon: 'calendar', iconSet: 'feather', title: 'Bilan annuel', titleWo: 'Bilan bu at', desc: 'Une consultation gynécologique par an, même sans symptôme.', descWo: 'Benn consultation gynécologique ci at bi, symptôme walla amul.' },
+      { icon: 'shield', iconSet: 'feather', title: 'Dépistage IST', titleWo: 'Dépistage IST', desc: 'À renouveler à chaque nouveau partenaire.', descWo: 'Def ko ci bépp partenaire bu bees.' },
+    ],
+  },
   pregnant: {
     label: 'Maternité',
     labelWo: 'Yaay',
@@ -93,8 +118,8 @@ const STAGE_DATA: Record<
       { myth: 'Le sport est dangereux pendant la grossesse.', mythWo: 'Spor dafa xam-xam ci gàtt.', truth: 'L\'activité physique modérée est généralement bénéfique.', truthWo: 'Jëf bu dëgëër dafa baax lool.' },
     ],
     tips: [
-      { icon: 'book-open', iconSet: 'feather', title: 'Plan de naissance', titleWo: 'Plan wuute', desc: 'Préparez vos souhaits pour l\'accouchement avec votre équipe médicale.', descWo: 'Dëggël sa bëgg ci wuute ak dokteur yi.', route: '/bibliotheque/130' },
-      { icon: 'heart', iconSet: 'feather', title: 'Soutien post-partum', titleWo: 'Ndimbal ginnaaw doom', desc: 'Ressources pour le baby-blues et la dépression post-partum.', descWo: 'Ndimbal ci baby-blues ak dépression ginnaaw doom.', route: '/bibliotheque/131' },
+      { icon: 'book-open', iconSet: 'feather', title: 'Plan de naissance', titleWo: 'Plan wuute', desc: 'Préparez vos souhaits pour l\'accouchement avec votre équipe médicale.', descWo: 'Dëggël sa bëgg ci wuute ak dokteur yi.', route: '/bibliotheque/132' },
+      { icon: 'heart', iconSet: 'feather', title: 'Soutien post-partum', titleWo: 'Ndimbal ginnaaw doom', desc: 'Ressources pour le baby-blues et la dépression post-partum.', descWo: 'Ndimbal ci baby-blues ak dépression ginnaaw doom.', route: '/bibliotheque/133' },
     ],
   },
   mature: {
@@ -136,7 +161,7 @@ export default function LifeStageDetailScreen() {
   const router = useRouter();
   const rawParams = useLocalSearchParams();
   const stageParam = typeof rawParams.stage === 'string' ? rawParams.stage : 'young';
-  const stage: StageKey = ['young', 'pregnant', 'mature'].includes(stageParam)
+  const stage: StageKey = ['young', 'autonomie', 'pregnant', 'mature'].includes(stageParam)
     ? (stageParam as StageKey)
     : 'young';
 
@@ -145,8 +170,11 @@ export default function LifeStageDetailScreen() {
   const wo = language === 'wo';
   const data = STAGE_DATA[stage];
 
+  // Le stage "autonomie" (18-49 ans) n'a pas encore son propre lot d'articles
+  // dédiés : il reprend le fonds "young", qui couvre déjà la contraception,
+  // les IST et le suivi de cycle, pertinents pour cette tranche d'âge.
   const stageArticles: Article[] = ARTICLES.filter(
-    (a) => a.stage === stage,
+    (a) => a.stage === stage || (stage === 'autonomie' && a.stage === 'young'),
   ).slice(0, 4);
 
   const stageSummary = React.useMemo(() => {

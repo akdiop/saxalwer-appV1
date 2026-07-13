@@ -15,7 +15,6 @@ export { default as HorizontalScroll } from "./HorizontalScroll";
 export { default as ModeToggle } from "./ModeToggle";
 export { default as MonEspace } from "./MonEspace";
 export { default as NextStep } from "./NextStep";
-export { default as Onboarding } from "./Onboarding";
 export { default as OralHelper } from "./OralHelper";
 export { default as OrientationHistory } from "./OrientationHistory";
 export { default as PersonalGoals } from "./PersonalGoals";
@@ -25,6 +24,7 @@ export { default as SaxalwerLogo } from "./SaxalwerLogo";
 export { default as SymptomLogger } from "./SymptomLogger";
 export { default as UrgencyBadge } from "./UrgencyBadge";
 export { default as VerifiedBadge } from "./VerifiedBadge";
+export { default as WelcomeScreen } from "./WelcomeScreen";
 
 // Article components
 export { default as GlossaryText } from "./article/GlossaryText";

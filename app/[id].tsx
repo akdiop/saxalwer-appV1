@@ -400,7 +400,7 @@ export default function ArticleDetailScreen() {
           </Pressable>
         )}
 
-        {ficheHighlight && <FicheEducative fiche={ficheHighlight} />}
+        {ficheHighlight && <FicheEducative fiche={ficheHighlight} articleTitle={article.title} />}
 
         <Pressable
           onPress={async () => {

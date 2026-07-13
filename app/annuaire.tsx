@@ -1,1 +1,1 @@
-export { default } from './pages/annuaire';
+export { default } from './pages/providers-module';

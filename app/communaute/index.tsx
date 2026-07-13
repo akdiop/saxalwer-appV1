@@ -24,6 +24,7 @@ import {
   communityHasRemoteApi,
   ensureCommunityProfile,
   generateCommunityPseudonym,
+  loadRoomMessages,
   saveCommunityProfile,
 } from '../../utils/communityApi';
 import { useApp } from '../../context/appcontext';
@@ -143,18 +144,66 @@ type MatchCard = {
 
 export default function CommunityRoomsScreen() {
   const router = useRouter();
-  const { language, oralMode, selectedAge, lifeSituation, selectedNeeds, isOffline } = useApp();
+  const {
+    language,
+    oralMode,
+    selectedAge,
+    lifeSituation,
+    selectedNeeds,
+    isOffline,
+    followedRooms,
+    toggleFollowRoom,
+    roomLastSeen,
+  } = useApp();
   const { speak } = useSpeak();
 
   const copy = TEXT[language];
   const [showProfileSettings, setShowProfileSettings] = useState(false);
   const [communityProfile, setCommunityProfile] = useState<CommunityProfile>(DEFAULT_COMMUNITY_PROFILE);
+  const [unreadByRoom, setUnreadByRoom] = useState<Record<string, number>>({});
 
   useEffect(() => {
     ensureCommunityProfile()
       .then(setCommunityProfile)
       .catch(() => setCommunityProfile(DEFAULT_COMMUNITY_PROFILE));
   }, []);
+
+  // Une "bulle" de notification pour les sujets suivis : on ne pousse rien
+  // en arriere-plan (pas d'infra push cote app), mais a chaque ouverture de
+  // l'espace discussion on recompte les messages recus depuis la derniere
+  // visite de chaque salon suivi.
+  useEffect(() => {
+    let active = true;
+
+    const checkFollowedRooms = async () => {
+      const entries = await Promise.all(
+        followedRooms.map(async (roomId) => {
+          try {
+            const messages = await loadRoomMessages(roomId, { offline: isOffline });
+            const lastSeen = roomLastSeen[roomId] ?? 0;
+            const unread = messages.filter((message) => message.timestamp > lastSeen).length;
+            return [roomId, unread] as const;
+          } catch {
+            return [roomId, 0] as const;
+          }
+        })
+      );
+
+      if (active) {
+        setUnreadByRoom(Object.fromEntries(entries));
+      }
+    };
+
+    if (followedRooms.length > 0) {
+      checkFollowedRooms();
+    } else {
+      setUnreadByRoom({});
+    }
+
+    return () => {
+      active = false;
+    };
+  }, [followedRooms, isOffline, roomLastSeen]);
 
   const needsSummary = useMemo(() => {
     if (!selectedNeeds || selectedNeeds.length === 0) {
@@ -336,6 +385,13 @@ export default function CommunityRoomsScreen() {
               >
                 <View style={[styles.roomIconWrap, { backgroundColor: `${room.color}22` }]}>
                   <Ionicons name={room.iconName} size={24} color={room.color} />
+                  {unreadByRoom[room.id] > 0 ? (
+                    <View style={styles.roomUnreadBubble}>
+                      <Text style={styles.roomUnreadBubbleText}>
+                        {unreadByRoom[room.id] > 9 ? '9+' : unreadByRoom[room.id]}
+                      </Text>
+                    </View>
+                  ) : null}
                 </View>
 
                 <View style={styles.roomTextWrap}>
@@ -343,7 +399,24 @@ export default function CommunityRoomsScreen() {
                   <Text style={styles.roomDesc}>{language === 'fr' ? room.descFr : room.descWo}</Text>
                 </View>
 
-                <Ionicons name="chatbubble-ellipses-outline" size={20} color={room.color} />
+                <Pressable
+                  onPress={(event) => {
+                    event.stopPropagation();
+                    toggleFollowRoom(room.id);
+                  }}
+                  hitSlop={8}
+                  accessibilityRole="button"
+                  accessibilityLabel={
+                    followedRooms.includes(room.id) ? 'Ne plus suivre ce salon' : 'Suivre ce salon'
+                  }
+                  style={styles.followButton}
+                >
+                  <Ionicons
+                    name={followedRooms.includes(room.id) ? 'notifications' : 'notifications-outline'}
+                    size={20}
+                    color={followedRooms.includes(room.id) ? room.color : `${COMMUNITY_COLORS.cacao}66`}
+                  />
+                </Pressable>
               </Pressable>
             ))}
           </View>
@@ -800,6 +873,32 @@ const styles = StyleSheet.create({
     width: 46,
     height: 46,
     borderRadius: 11,
+    alignItems: 'center',
+    justifyContent: 'center',
+    position: 'relative',
+  },
+  roomUnreadBubble: {
+    position: 'absolute',
+    top: -4,
+    right: -4,
+    minWidth: 18,
+    height: 18,
+    borderRadius: 9,
+    paddingHorizontal: 4,
+    backgroundColor: COMMUNITY_COLORS.terracotta,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1.5,
+    borderColor: COMMUNITY_COLORS.warmWhite,
+  },
+  roomUnreadBubbleText: {
+    color: '#FFFFFF',
+    fontSize: 10,
+    fontWeight: '800',
+  },
+  followButton: {
+    width: 32,
+    height: 32,
     alignItems: 'center',
     justifyContent: 'center',
   },

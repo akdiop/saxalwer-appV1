@@ -752,7 +752,7 @@ const styles = StyleSheet.create({
     gap: 24,
   },
   discreteBlur: {
-    opacity: 0.84,
+    opacity: 0.06,
   },
   headerActions: {
     flexDirection: 'row',

@@ -212,6 +212,12 @@ interface AppState {
 	cycleData: CycleData;
 	personalization: PersonalizationContext;
 	discreteModeManual: boolean | null; // null = auto, true/false = manuel
+	quickHideActive: boolean;
+	quickHideRequireCode: boolean;
+	mythsAnswered: number[];
+	fichesRead: number[];
+	followedRooms: string[];
+	roomLastSeen: Record<string, number>;
 }
 
 export interface AppContextType extends AppState {
@@ -227,6 +233,14 @@ export interface AppContextType extends AppState {
 	setLifeSituation: (situation: LifeSituation) => void;
 	toggleDiscreteMode: () => void;
 	toggleOralMode: () => void;
+	setQuickHideActive: (active: boolean) => void;
+	setQuickHideRequireCode: (value: boolean) => void;
+	verifyAppLockCode: (code: string) => boolean;
+	recordMythAnswer: (id: number) => void;
+	recordFicheRead: (id: number) => void;
+	knowledgeScore: number;
+	toggleFollowRoom: (roomId: string) => void;
+	markRoomSeen: (roomId: string, timestamp: number) => void;
 	completeOnboarding: () => void;
 	resetOnboarding: () => void;
 	completeTutorial: () => void;
@@ -368,6 +382,12 @@ const defaultState: AppState = {
 		needsSupport: false,
 	},
 	discreteModeManual: null, // null = auto, true/false = manuel
+	quickHideActive: false,
+	quickHideRequireCode: false,
+	mythsAnswered: [],
+	fichesRead: [],
+	followedRooms: [],
+	roomLastSeen: {},
 };
 
 const AppContext = React.createContext<AppContextType | undefined>(undefined);
@@ -798,6 +818,33 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			};
 		});
 	const toggleOralMode = () => setState((prev) => ({ ...prev, oralMode: !prev.oralMode }));
+	const setQuickHideActive = (active: boolean) =>
+		setState((prev) => ({ ...prev, quickHideActive: active }));
+	const setQuickHideRequireCode = (value: boolean) =>
+		setState((prev) => ({ ...prev, quickHideRequireCode: value }));
+	const recordMythAnswer = (id: number) =>
+		setState((prev) =>
+			prev.mythsAnswered.includes(id)
+				? prev
+				: { ...prev, mythsAnswered: [...prev.mythsAnswered, id] }
+		);
+	const recordFicheRead = (id: number) =>
+		setState((prev) =>
+			prev.fichesRead.includes(id) ? prev : { ...prev, fichesRead: [...prev.fichesRead, id] }
+		);
+	const knowledgeScore = state.mythsAnswered.length + state.fichesRead.length;
+	const toggleFollowRoom = (roomId: string) =>
+		setState((prev) => ({
+			...prev,
+			followedRooms: prev.followedRooms.includes(roomId)
+				? prev.followedRooms.filter((id) => id !== roomId)
+				: [...prev.followedRooms, roomId],
+		}));
+	const markRoomSeen = (roomId: string, timestamp: number) =>
+		setState((prev) => ({
+			...prev,
+			roomLastSeen: { ...prev.roomLastSeen, [roomId]: timestamp },
+		}));
 	const completeOnboarding = () => setState((prev) => ({ ...prev, isOnboarded: true }));
 	const resetOnboarding = () =>
 		setState((prev) => ({
@@ -1104,8 +1151,16 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 				}
 				return false;
 			},
+			setQuickHideActive,
+			setQuickHideRequireCode,
+			verifyAppLockCode: (code: string) => appLockCode !== null && code === appLockCode,
+			recordMythAnswer,
+			recordFicheRead,
+			knowledgeScore,
+			toggleFollowRoom,
+			markRoomSeen,
 		}),
-		[state, unreadCount, isFavorite, resetAppState, networkStatus, refreshNetworkStatus, appLockEnabled, appLockReady, isAppLocked, appLockCode]
+		[state, unreadCount, isFavorite, resetAppState, networkStatus, refreshNetworkStatus, appLockEnabled, appLockReady, isAppLocked, appLockCode, knowledgeScore]
 	);
 
 	return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

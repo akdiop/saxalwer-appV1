@@ -1,19 +1,50 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Platform, StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { colors } from '../constants/colors';
 import type { FicheHighlight } from '../data/ficheHighlights';
+import { notify } from '../utils/confirm';
+import { shareFicheAsPdf } from '../utils/ficheExport';
 
 const SERIF = Platform.OS === 'ios' ? 'CormorantGaramond-Bold' : 'serif';
 
 type Props = {
 	fiche: FicheHighlight;
+	articleTitle: string;
 };
 
-export default function FicheEducative({ fiche }: Props) {
+export default function FicheEducative({ fiche, articleTitle }: Props) {
+	const [isSharing, setIsSharing] = useState(false);
+
+	const handleShare = async () => {
+		if (isSharing) return;
+		setIsSharing(true);
+		try {
+			await shareFicheAsPdf(fiche, articleTitle);
+		} catch (error) {
+			console.error('Failed to export fiche as PDF', error);
+			notify('SaxalWér', "Impossible de générer le PDF pour le moment. Réessaie plus tard.");
+		} finally {
+			setIsSharing(false);
+		}
+	};
+
 	return (
 		<View style={styles.card}>
-			<Text style={styles.pill}>{fiche.pill}</Text>
+			<View style={styles.headRow}>
+				<Text style={styles.pill}>{fiche.pill}</Text>
+				<Pressable
+					onPress={() => void handleShare()}
+					disabled={isSharing}
+					style={({ pressed }) => [styles.shareButton, pressed && styles.shareButtonPressed]}
+					accessibilityRole="button"
+					accessibilityLabel="Partager cette fiche en PDF"
+				>
+					<Ionicons name="share-outline" size={16} color={colors.deepGreen} />
+					<Text style={styles.shareButtonText}>{isSharing ? '...' : 'PDF'}</Text>
+				</Pressable>
+			</View>
 			<Text style={styles.subtitle}>{fiche.subtitle}</Text>
 			<Text style={styles.intro}>{fiche.intro}</Text>
 
@@ -57,6 +88,12 @@ const styles = StyleSheet.create({
 		padding: 22,
 		marginBottom: 18,
 	},
+	headRow: {
+		flexDirection: 'row',
+		alignItems: 'center',
+		justifyContent: 'space-between',
+		marginBottom: 10,
+	},
 	pill: {
 		alignSelf: 'flex-start',
 		backgroundColor: colors.copper,
@@ -68,7 +105,25 @@ const styles = StyleSheet.create({
 		paddingHorizontal: 14,
 		paddingVertical: 6,
 		borderRadius: 20,
-		marginBottom: 10,
+	},
+	shareButton: {
+		flexDirection: 'row',
+		alignItems: 'center',
+		gap: 6,
+		backgroundColor: colors.beige,
+		borderRadius: 20,
+		paddingHorizontal: 12,
+		paddingVertical: 6,
+		borderWidth: 1,
+		borderColor: colors.border,
+	},
+	shareButtonPressed: {
+		opacity: 0.8,
+	},
+	shareButtonText: {
+		fontSize: 12,
+		fontWeight: '700',
+		color: colors.deepGreen,
 	},
 	subtitle: {
 		fontFamily: SERIF,
