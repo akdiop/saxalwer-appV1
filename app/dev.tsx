@@ -1,8 +1,7 @@
 import { Feather, Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { markSplashAsShown } from '../utils/splashUtils';
 import { useRouter } from 'expo-router';
-import React from 'react';
+import React, { useEffect } from 'react';
 import {
   Pressable,
   SafeAreaView,
@@ -12,6 +11,8 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native';
+
+import { confirmAction } from '@/utils/confirm';
 
 import { Fonts } from '@/constants/theme';
 import { secureStorage } from '@/utils/secureStorage';
@@ -50,8 +51,7 @@ const routes: RouteItem[] = [
   { path: '/mon-contexte', name: 'Mon Contexte', icon: 'settings', iconSet: 'feather', color: BASE.terracotta, target: '/mon-contexte' },
   { path: '/communaute', name: 'Communauté (Liggéey)', icon: 'users', iconSet: 'feather', color: BASE.copper, target: '/communaute' },
   { path: '/calendrier', name: 'Calendrier', icon: 'calendar', iconSet: 'feather', color: BASE.deepGreen, target: '/calendrier' },
-  { path: '/suivi', name: 'Statistiques Santé', icon: 'bar-chart-3', iconSet: 'feather', color: BASE.terracotta, target: '/suivi' },
-  { path: '/suivi', name: 'Suivi Santé', icon: 'heart', iconSet: 'feather', color: BASE.copper, target: '/suivi' },
+  { path: '/suivi', name: 'Suivi Santé', icon: 'bar-chart-3', iconSet: 'feather', color: BASE.terracotta, target: '/suivi' },
   { path: '/urgence', name: 'Urgence', icon: 'alert-circle', iconSet: 'feather', color: BASE.terracotta, target: '/urgence' },
   { path: '/journal', name: 'Journal Intime', icon: 'book', iconSet: 'feather', color: BASE.copper, target: '/journal' },
   { path: '/medecins', name: 'Médecins', icon: 'user', iconSet: 'feather', color: BASE.deepGreen, target: '/medecins' },
@@ -97,22 +97,38 @@ export default function DevNavigationScreen() {
   const isMedium = width >= 540;
   const cardWidth = isTablet ? '48%' : isMedium ? '47.5%' : '100%';
 
+  useEffect(() => {
+    if (!__DEV__) {
+      router.replace('/');
+    }
+  }, [router]);
+
   // Debug: Reset onboarding/splash state
   const handleResetState = async () => {
+    const confirmed = await confirmAction({
+      title: 'Réinitialiser toutes les données ?',
+      message: "Ceci efface l'état local de l'app (profil, onboarding, splash) pour retester le parcours complet.",
+      confirmLabel: 'Réinitialiser',
+      destructive: true,
+    });
+
+    if (!confirmed) {
+      return;
+    }
+
     try {
       await AsyncStorage.removeItem('splash_shown');
       await secureStorage.removeItem('samawer_state');
       // If you use other keys for onboarding, add them here
-      // Reset in-memory flag if needed
-      if (typeof markSplashAsShown === 'function') {
-        // This will only mark as shown, so you may want to reload the app after clearing storage
-      }
-      // Optionally reload app or navigate to splash
       router.replace('/splash');
     } catch (e) {
       console.error('Failed to reset onboarding/splash state', e);
     }
   };
+
+  if (!__DEV__) {
+    return null;
+  }
 
   return (
     <SafeAreaView style={styles.safeArea}>
