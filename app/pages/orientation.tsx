@@ -98,13 +98,62 @@ const SECTION_LABELS: Record<SectionId, { fr: string; wo: string }> = {
   priorites: { fr: 'Priorités', wo: 'Jubluwaay' },
 };
 
+// L'onboarding sert de pré-réglage : les réponses déjà connues (âge,
+// situation de vie, préférences) sont pré-remplies et restent modifiables.
+const AGE_TO_BAND: Record<string, string> = {
+  '15-17': '15-19',
+  '18-24': '20-29',
+  '25-34': '30-39',
+  '35-49': '40-49',
+  '50+': '50+',
+};
+
+const SITUATION_TO_CONCERN: Record<string, string> = {
+  cycles: 'cycle',
+  trying: 'fertility',
+  pregnant: 'pregnancy',
+  postpartum: 'pregnancy',
+  contraception: 'prevention',
+  menopause: 'menopause',
+};
+
 export default function OrientationPage() {
   const router = useRouter();
-  const { completeOnboarding, language, saveOrientation, setLifeSituation } = useApp();
+  const {
+    completeOnboarding,
+    language,
+    saveOrientation,
+    setLifeSituation,
+    selectedAge,
+    lifeSituation,
+    personalization,
+    isOnboarded,
+  } = useApp();
   const wo = language === 'wo';
 
+  const prefilledAnswers = React.useMemo(() => {
+    const prefill: Record<string, string> = {};
+    if (selectedAge && AGE_TO_BAND[selectedAge]) {
+      prefill['age-band'] = AGE_TO_BAND[selectedAge];
+    }
+    if (lifeSituation && SITUATION_TO_CONCERN[lifeSituation]) {
+      prefill['primary-concern'] = SITUATION_TO_CONCERN[lifeSituation];
+    }
+    if (personalization.audioPreference) {
+      prefill['content-format'] = 'audio';
+    }
+    if (personalization.privacyLevel === 'very-high' || personalization.privacyLevel === 'high') {
+      prefill['support-style'] = 'private';
+    }
+    return prefill;
+  }, [lifeSituation, personalization.audioPreference, personalization.privacyLevel, selectedAge]);
+
+  const hasPrefill = isOnboarded && Object.keys(prefilledAnswers).length > 0;
+
   const [currentIndex, setCurrentIndex] = React.useState(0);
-  const [answers, setAnswers] = React.useState<Record<string, string>>({});
+  const [answers, setAnswers] = React.useState<Record<string, string>>(() =>
+    isOnboarded ? { ...prefilledAnswers } : {}
+  );
 
   const current = QUESTIONS[currentIndex];
   const isLast = currentIndex === QUESTIONS.length - 1;
@@ -181,6 +230,17 @@ export default function OrientationPage() {
           <View style={[styles.progressInner, { width: `${completion}%` }]} />
         </View>
 
+        {hasPrefill ? (
+          <View style={styles.prefillBanner}>
+            <Feather name="check-circle" size={15} color={COLORS.deepGreen} />
+            <Text style={styles.prefillText}>
+              {wo
+                ? 'Sunu onboarding bi taxawal na ay tontu — soppil leen su soxlaa.'
+                : 'Certaines réponses sont pré-remplies depuis ton profil — modifie-les si besoin.'}
+            </Text>
+          </View>
+        ) : null}
+
         <View style={styles.sectionsRow}>
           {SECTION_ORDER.map((section) => {
             const stats = sectionProgress[section];
@@ -244,6 +304,17 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   progressInner: { height: '100%', backgroundColor: COLORS.deepGreen },
+  prefillBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    backgroundColor: '#E8F0EB',
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    marginBottom: 12,
+  },
+  prefillText: { flex: 1, fontSize: 12, color: COLORS.deepGreen, lineHeight: 17 },
   sectionsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 7, marginBottom: 14 },
   sectionBadge: {
     borderRadius: 99,

@@ -2,6 +2,9 @@ import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 import React from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 
+import { ARTICLES } from '../data/articles';
+import { SORTED_TERMS } from '../data/glossary';
+
 type HamburgerMenuProps = {
   isOpen?: boolean;
   onClose?: () => void;
@@ -44,10 +47,16 @@ const menuSections = [
     ],
   },
   {
+    title: 'COMMUNAUTÉ',
+    items: [
+      { icon: <Feather name="users" size={22} color={C.copper} />, label: 'Espace discussion', subtitle: "Connecte-toi avec d'autres femmes", route: '/communaute' },
+    ],
+  },
+  {
     title: 'MON CYCLE & SANTÉ',
     items: [
       { icon: <Feather name="activity" size={22} color={C.terracotta} />, label: 'Suivi du Cycle', subtitle: 'Calendrier, phases & journal', route: '/suivi' },
-      { icon: <Feather name="target" size={22} color={C.gold} />, label: 'Orientation Santé', subtitle: '14 questions, bilan personnalisé', route: '/orientation' },
+      { icon: <Feather name="target" size={22} color={C.gold} />, label: 'Orientation Santé', subtitle: 'Quelques questions, bilan personnalisé', route: '/orientation' },
       { icon: <Feather name="shield" size={22} color={C.sage} />, label: 'Orientation Sensible', subtitle: 'Évaluation confidentielle', route: '/orientation-sensible' },
       { icon: <Feather name="alert-triangle" size={22} color={C.red} />, label: "Numéros d'urgence", subtitle: 'Aide immédiate', route: '/urgence' },
     ],
@@ -55,8 +64,8 @@ const menuSections = [
   {
     title: 'APPRENDRE',
     items: [
-      { icon: <Feather name="book-open" size={22} color={C.deepGreen} />, label: 'Bibliothèque', subtitle: '13 articles bilingues', route: '/bibliotheque' },
-      { icon: <Feather name="file-text" size={22} color={C.cocoa} />, label: 'Glossaire médical', subtitle: '~60 termes expliqués', route: '/glossaire' },
+      { icon: <Feather name="book-open" size={22} color={C.deepGreen} />, label: 'Bibliothèque', subtitle: `${ARTICLES.length} articles bilingues`, route: '/bibliotheque' },
+      { icon: <Feather name="file-text" size={22} color={C.cocoa} />, label: 'Glossaire médical', subtitle: `${SORTED_TERMS.length} termes expliqués`, route: '/glossaire' },
       { icon: <Feather name="help-circle" size={22} color={C.terracotta} />, label: 'Questions fréquentes', subtitle: 'Réponses aux questions courantes', route: '/faq' },
       { icon: <Feather name="star" size={22} color={C.gold} />, label: 'Hub Ressources', subtitle: 'Tout au même endroit', route: '/ressources' },
       { icon: <Feather name="book-open" size={22} color={C.copper} />, label: 'Tutoriel', subtitle: "Découvre comment utiliser l'app", route: '/tutoriel' },
@@ -84,15 +93,9 @@ const menuSections = [
     ],
   },
   {
-    title: 'COMMUNAUTÉ',
-    items: [
-      { icon: <Feather name="users" size={22} color={C.copper} />, label: 'Espace discussion', subtitle: "Connecte-toi avec d'autres femmes", route: '/communaute' },
-    ],
-  },
-  {
     title: 'MON ESPACE',
     items: [
-      { icon: <Feather name="heart" size={22} color={C.copper} />, label: 'SamaWér', subtitle: 'Mon espace — suivi & préférences', route: '/samawer' },
+      { icon: <Feather name="heart" size={22} color={C.copper} />, label: 'SamaWér', subtitle: 'Journal intime, audio & apaisement', route: '/samawer' },
       { icon: <Feather name="user" size={22} color={C.deepGreen} />, label: 'Mon Parcours', subtitle: 'Profil, favoris & paramètres', route: '/profil' },
       { icon: <Feather name="edit-3" size={22} color={C.cocoa} />, label: 'Journal intime', subtitle: 'Exprime-toi en toute sécurité', route: '/journal' },
       { icon: <Feather name="settings" size={22} color={C.cocoa} />, label: 'Modifier mon profil', subtitle: '', route: '/edit-profile' },
@@ -197,7 +200,10 @@ const styles = StyleSheet.create({
   panel: {
     width: '100%',
     maxWidth: 420,
-    minHeight: '100%',
+    // Hauteur bornée à l'écran (et non minHeight) : sinon, sur web, le
+    // panneau grandit à la taille de son contenu et le ScrollView interne
+    // ne défile jamais — les dernières sections deviennent inaccessibles.
+    height: '100%',
     backgroundColor: C.beige,
     paddingTop: Platform.OS === 'ios' ? 38 : 18,
     shadowColor: '#000',

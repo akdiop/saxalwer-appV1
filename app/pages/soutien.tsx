@@ -118,6 +118,36 @@ export default function SoutienScreen() {
           })}
         </View>
 
+        {/* Bajenu Gox — marraines de quartier */}
+        <View style={styles.bajenuCard}>
+          <View style={styles.bajenuHead}>
+            <Feather name="users" size={18} color={COLORS.deepGreen} />
+            <Text style={styles.bajenuTitle}>
+              {wo ? 'Waxtaan ak benn Bajenu Gox' : 'Parler à une Bajenu Gox'}
+            </Text>
+          </View>
+          <Text style={styles.bajenuBody}>
+            {wo
+              ? 'Bajenu Gox yi, jigéen ñu am xam-xam lañu, ministère de la Santé taxawal leen ci gox yi ngir jàppale jigéen ñi ci wér, gàtt ak njaboot. Mën nañu la déglu, digal la te gunge la ci structure de santé, ci sutura.'
+              : "Les Bajenu Gox (« marraines de quartier ») sont des femmes relais formées, mises en place par le ministère de la Santé dans les quartiers et villages. Elles écoutent, conseillent et accompagnent les femmes sur la santé, la grossesse et la famille — gratuitement et avec discrétion."}
+          </Text>
+          <Text style={styles.bajenuHint}>
+            {wo
+              ? 'Ngir gis Bajenu Gox bu sa gox : laajal ci poste de santé walla centre de santé bi gën a jege — ñoo xam ku fa nekk.'
+              : 'Pour être mise en contact avec la Bajenu Gox de ton quartier, demande au poste ou centre de santé le plus proche : ce sont eux qui coordonnent le réseau local.'}
+          </Text>
+          <Pressable
+            onPress={() => router.push('/carte?tag=Planning%20familial' as any)}
+            style={({ pressed }) => [styles.bajenuButton, pressed && styles.pressed]}
+            accessibilityRole="button"
+          >
+            <Feather name="map-pin" size={15} color={COLORS.white} />
+            <Text style={styles.bajenuButtonText}>
+              {wo ? 'Gis centre bi gën a jege' : 'Trouver le centre le plus proche'}
+            </Text>
+          </Pressable>
+        </View>
+
         <Pressable
           onPress={() => router.push('/medecins' as any)}
           style={({ pressed }) => [styles.linkCard, pressed && styles.pressed]}
@@ -216,6 +246,30 @@ const styles = StyleSheet.create({
   },
   disclaimerText: { flex: 1, fontSize: 11, lineHeight: 16, color: COLORS.cocoa },
 
+  bajenuCard: {
+    backgroundColor: '#EDF3EE',
+    borderRadius: 22,
+    padding: 18,
+    borderWidth: 1,
+    borderColor: 'rgba(26,60,52,0.14)',
+    gap: 10,
+  },
+  bajenuHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  bajenuTitle: { fontSize: 16, fontWeight: '700', color: COLORS.deepGreen },
+  bajenuBody: { fontSize: 13, lineHeight: 20, color: COLORS.cocoa },
+  bajenuHint: { fontSize: 12, lineHeight: 18, color: COLORS.terracotta, fontStyle: 'italic' },
+  bajenuButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    backgroundColor: COLORS.deepGreen,
+    borderRadius: 999,
+    paddingVertical: 12,
+    paddingHorizontal: 18,
+    alignSelf: 'flex-start',
+  },
+  bajenuButtonText: { color: COLORS.white, fontSize: 13, fontWeight: '700' },
   linkCard: {
     flexDirection: 'row',
     alignItems: 'center',

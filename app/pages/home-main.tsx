@@ -47,6 +47,7 @@ const QUICK_ACCESS_CATALOG: QuickAccessDef[] = [
   { id: 'journal', fr: 'Journal', wo: 'Téere bés', route: '/journal', icon: 'book-edit-outline' },
   { id: 'faq', fr: 'FAQ', wo: 'Laaj yu bari', route: '/faq', icon: 'help-circle-outline' },
   { id: 'glossaire', fr: 'Glossaire', wo: 'Waxi-kàddu', route: '/glossaire', icon: 'alphabetical-variant' },
+  { id: 'communaute', fr: 'Communauté', wo: 'Mbootaay', route: '/communaute', icon: 'account-group-outline' },
   { id: 'urgence', fr: 'Urgence', wo: 'Gaaw', route: '/urgence', icon: 'alert-circle-outline' },
   { id: 'stats-sante', fr: 'Statistiques', wo: 'Limu yaram', route: '/suivi', icon: 'chart-line' },
   { id: 'calendrier', fr: 'Calendrier', wo: 'Kalendriye', route: '/calendrier', icon: 'calendar-month-outline' },
@@ -302,6 +303,11 @@ export default function HomeMainScreen() {
     setSettingsOpen(false);
   };
 
+  const openQuickAccessSettings = () => {
+    setEditingQuickAccess(visibleQuickAccess);
+    setSettingsOpen(true);
+  };
+
   const unusedQuickAccess = QUICK_ACCESS_CATALOG.filter(
     (item) => !editingQuickAccess.includes(item.id),
   );
@@ -351,10 +357,7 @@ export default function HomeMainScreen() {
             </Pressable>
 
             <Pressable
-              onPress={() => {
-                setEditingQuickAccess(visibleQuickAccess);
-                setSettingsOpen(true);
-              }}
+              onPress={openQuickAccessSettings}
               style={({ pressed }) => [styles.headerIconButton, pressed && styles.headerPressed]}
               accessibilityRole="button"
               accessibilityLabel="Ouvrir les réglages du tableau de bord"
@@ -525,18 +528,25 @@ export default function HomeMainScreen() {
           <Text style={styles.searchError}>{searchError}</Text>
         ) : null}
 
-        <View style={styles.sectionHeaderRow}>
+        <View style={styles.sectionTitleRow}>
           <Text style={styles.sectionTitle}>Accès rapide</Text>
           <Pressable
-            onPress={() => {
-              setEditingQuickAccess(visibleQuickAccess);
-              setSettingsOpen(true);
-            }}
-            style={styles.personalizeButton}
+            onPress={openQuickAccessSettings}
+            style={({ pressed }) => [styles.customizeButton, pressed && styles.headerPressed]}
+            accessibilityRole="button"
+            accessibilityLabel="Personnaliser les accès rapides"
           >
-            <Text style={styles.personalizeButtonText}>Personnaliser</Text>
+            <MaterialCommunityIcons name="pencil-outline" size={16} color={BASE.deepGreen} />
+            <Text style={styles.customizeButtonText}>
+              {language === 'wo' ? 'Soppi' : 'Personnaliser'}
+            </Text>
           </Pressable>
         </View>
+        <Text style={styles.sectionHint}>
+          {language === 'wo'
+            ? 'Bësal te yàgg ci benn carte ngir soppi sa dashboard.'
+            : 'Appui long sur une carte pour réorganiser ton tableau de bord.'}
+        </Text>
         <View style={styles.quickGrid}>
           {visibleQuickAccess
             .map((id) => QUICK_ACCESS_CATALOG.find((item) => item.id === id))
@@ -545,6 +555,8 @@ export default function HomeMainScreen() {
               <Pressable
                 key={item.id}
                 onPress={() => router.push(item.route as never)}
+                onLongPress={openQuickAccessSettings}
+                delayLongPress={420}
                 style={({ pressed }) => [
                   styles.quickCard,
                   pressed && styles.cardPressed,
@@ -607,6 +619,17 @@ export default function HomeMainScreen() {
             </View>
           ))}
         </HorizontalScroll>
+
+        <Pressable
+          onPress={() => router.push('/feedback?type=temoignage' as never)}
+          style={({ pressed }) => [styles.shareTestimonialButton, pressed && styles.cardPressed]}
+          accessibilityRole="button"
+        >
+          <MaterialCommunityIcons name="comment-quote-outline" size={18} color={BASE.deepGreen} />
+          <Text style={styles.shareTestimonialText}>
+            {language === 'wo' ? 'Séddoo sa seede' : 'Partager mon témoignage'}
+          </Text>
+        </Pressable>
 
         <View style={styles.bottomSpacer} />
       </ScrollView>
@@ -1066,6 +1089,34 @@ const styles = StyleSheet.create({
     marginTop: 4,
     fontFamily: Platform.OS === 'ios' ? 'CormorantGaramond-Bold' : 'serif',
   },
+  sectionTitleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 12,
+  },
+  sectionHint: {
+    fontSize: 12,
+    color: '#8E766A',
+    marginTop: 2,
+  },
+  customizeButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: BASE.border,
+    backgroundColor: '#FFFFFF',
+    paddingHorizontal: 14,
+    paddingVertical: 9,
+    minHeight: 40,
+  },
+  customizeButtonText: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: BASE.deepGreen,
+  },
   suggestionCard: {
     borderRadius: 24,
     padding: 16,
@@ -1211,6 +1262,24 @@ const styles = StyleSheet.create({
     transform: [{ scale: 0.98 }],
     opacity: 0.92,
   },
+  shareTestimonialButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    marginTop: 14,
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: BASE.border,
+    backgroundColor: '#FFFFFF',
+    paddingVertical: 13,
+    paddingHorizontal: 18,
+  },
+  shareTestimonialText: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: BASE.deepGreen,
+  },
   bottomSpacer: {
     height: 38,
   },
@@ -1283,9 +1352,9 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   tinyAction: {
-    width: 30,
-    height: 30,
-    borderRadius: 15,
+    width: 40,
+    height: 40,
+    borderRadius: 20,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: '#F7EFE4',
@@ -1317,8 +1386,10 @@ const styles = StyleSheet.create({
     borderRadius: 999,
     borderWidth: 1,
     borderColor: '#D6C8B5',
-    paddingHorizontal: 10,
-    paddingVertical: 6,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    minHeight: 40,
+    justifyContent: 'center',
     backgroundColor: '#FFFDF8',
   },
   availableChipText: {

@@ -297,14 +297,34 @@ export default function TrackerScreen() {
           <View style={{ gap: 14 }}>
             <View style={[styles.promptCard, discreteMode && styles.blurred]}>
               <View style={styles.promptIconWrap}>
-                <Feather name="calendar" size={20} color={BASE.copper} />
+                <Feather
+                  name={isCycleConfigured ? 'activity' : 'calendar'}
+                  size={20}
+                  color={BASE.copper}
+                />
               </View>
               <View style={styles.promptTextWrap}>
-                <Text style={styles.promptTitle}>Configure ton cycle</Text>
+                <Text style={styles.promptTitle}>
+                  {isCycleConfigured
+                    ? wo
+                      ? `Bésu cycle bi : ${cycleDay}`
+                      : `Jour ${cycleDay} de ton cycle`
+                    : wo
+                      ? 'Waajal sa cycle'
+                      : 'Configure ton cycle'}
+                </Text>
                 <Text style={styles.promptDesc}>
-                  {wo
-                    ? 'Won bésu sa règles yu mujj ngir suivi bu jëm ci yow.'
-                    : 'Indique la date de tes dernières règles pour un suivi personnalisé.'}
+                  {isCycleConfigured
+                    ? currentPhase
+                      ? wo
+                        ? `${currentPhase.labelWo} — règles yu mujj : ${cd.lastPeriodDate}`
+                        : `${currentPhase.label} — dernières règles : ${cd.lastPeriodDate}`
+                      : wo
+                        ? `Règles yu mujj : ${cd.lastPeriodDate}`
+                        : `Dernières règles : ${cd.lastPeriodDate}`
+                    : wo
+                      ? 'Won bésu sa règles yu mujj ngir suivi bu jëm ci yow.'
+                      : 'Indique la date de tes dernières règles pour un suivi personnalisé.'}
                 </Text>
               </View>
               <Pressable
@@ -315,7 +335,9 @@ export default function TrackerScreen() {
                   setShowPeriodModal(true);
                 }}
               >
-                <Text style={styles.promptButtonText}>{wo ? 'Tannal' : 'Choisir'}</Text>
+                <Text style={styles.promptButtonText}>
+                  {isCycleConfigured ? (wo ? 'Soppi' : 'Modifier') : wo ? 'Tannal' : 'Choisir'}
+                </Text>
               </Pressable>
             </View>
 
@@ -514,7 +536,9 @@ export default function TrackerScreen() {
       <Modal visible={showPeriodModal} transparent animationType="fade" onRequestClose={() => setShowPeriodModal(false)}>
         <View style={styles.modalBg}>
           <View style={styles.periodCard}>
-            <Text style={styles.cardTitle}>{wo ? 'Dernières règles' : 'Dernières règles'}</Text>
+            <Text style={styles.cardTitle}>
+              {wo ? 'Bésu tàmbali sa règles yu mujj' : 'Date de début de tes dernières règles'}
+            </Text>
             <View style={styles.monthPickerHeader}>
               <Pressable
                 style={styles.monthNavBtn}
@@ -572,9 +596,18 @@ export default function TrackerScreen() {
               style={styles.primaryBtn}
               onPress={() => {
                 const nextDateKey = periodSelectedDateKey ?? selectedDateKey;
+                const effectivePeriodLength = cd.periodLength > 0 ? cd.periodLength : 5;
+                // Marque toute la durée des règles à partir de la date de
+                // début, pour que le calendrier reflète la période complète.
+                const periodStart = new Date(`${nextDateKey}T00:00:00`);
+                const markedDays = Array.from({ length: effectivePeriodLength }, (_, offset) =>
+                  toDateKey(new Date(periodStart.getTime() + offset * 86400000))
+                );
                 updateCycleData({
                   lastPeriodDate: nextDateKey,
-                  periodDates: Array.from(new Set([...(cd.periodDates || []), nextDateKey])),
+                  periodDates: Array.from(new Set([...(cd.periodDates || []), ...markedDays])),
+                  cycleLength: cd.cycleLength > 0 ? cd.cycleLength : 28,
+                  periodLength: effectivePeriodLength,
                 });
                 setShowPeriodModal(false);
               }}

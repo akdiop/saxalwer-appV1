@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Animated,
   LayoutAnimation,
+  Linking,
   Platform,
   Pressable,
   SafeAreaView,
@@ -16,6 +17,7 @@ import {
 } from 'react-native';
 
 import OrientationHistory from '../components/OrientationHistory';
+import { useActionTracking } from '../context/ActionTrackingContext';
 import NotificationCategoryCard, {
   NotificationFrequency,
 } from '../components/profile/NotificationCategoryCard';
@@ -148,6 +150,10 @@ function ProfilContent() {
     }
 
     resetProfileMockState();
+    // Vide aussi l'état en mémoire du suivi d'actions ("Votre prochain pas",
+    // questions enregistrées, historique d'orientation), pas seulement le
+    // stockage : sinon la carte réapparaît jusqu'au prochain rechargement.
+    clearHistory();
     await resetAppState();
     await clearHistory();
     resetSplashShown();
@@ -640,6 +646,12 @@ function ProfilContent() {
                 icon="business-outline"
                 title="Mentions légales"
                 onPress={() => router.push('/mentions-legales' as never)}
+              />
+              <View style={styles.rowDivider} />
+              <ProfileRowItem
+                icon="mail-outline"
+                title="Nous écrire — contact@saxalwer.com"
+                onPress={() => Linking.openURL('mailto:contact@saxalwer.com')}
               />
             </View>
           </View>

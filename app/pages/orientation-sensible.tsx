@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Fonts } from '../../constants/theme';
 import { useApp, type SensitiveOrientationLevel } from '../../context/appcontext';
+import { submitOrientationStat } from '../../utils/orientationStats';
 
 type Step = 1 | 2 | 3 | 4;
 
@@ -341,6 +342,18 @@ export default function OrientationSensiblePage() {
       riskDimensions,
       privacyRisk,
     });
+
+    // Statistique anonymisée (niveau + dimensions, jamais les réponses ni
+    // d'identifiant) pour orienter contenu, chatbot et conseils de l'app.
+    if (level) {
+      void submitOrientationStat({
+        level,
+        riskDimensions,
+        privacyRisk,
+        language: wo ? 'wo' : 'fr',
+      });
+    }
+
     router.push('/' as never);
   }
 

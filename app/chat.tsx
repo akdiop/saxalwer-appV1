@@ -1,7 +1,7 @@
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { Audio, InterruptionModeIOS } from 'expo-av';
 import * as ImagePicker from 'expo-image-picker';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as Speech from 'expo-speech';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
@@ -40,6 +40,7 @@ import {
     requestChatAssistantReply,
     type ChatAssistantReply,
 } from '../utils/chatAssistantApi';
+import { transcribeAudio } from '../utils/transcribeAudio';
 import {
     detectSensitiveChatIntent,
     getSensitiveChatFollowUpOptions,
@@ -122,16 +123,26 @@ const URGENT_KEYWORDS = [
   'beaucoup de sang',
   'douleur intense',
   'douleur insupportable',
-  'évanouissement',
-  'evanouissement',
+  // Formes verbales et racines : « je me suis évanouie », « je saigne
+  // énormément »... doivent déclencher autant que les formes nominales.
+  'évanoui',
+  'evanoui',
   'malaise',
   'fièvre',
   'fievre',
   'je saigne beaucoup',
+  'saigne énormément',
+  'saigne enormement',
+  'saigne trop',
+  'perds beaucoup de sang',
+  'perds connaissance',
+  'perdu connaissance',
   'viol',
   'agression',
   'violence',
   'impossible de respirer',
+  'mal à respirer',
+  'mal a respirer',
 ];
 
 const KEYWORD_MAP: Record<string, number[]> = {
@@ -292,7 +303,7 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     severePathologyId: 6,
   },
   {
-    trigger: /\b(saignement|sang|hémorragie|perte|tache|bleeding)\b/i,
+    trigger: /\b(saignement|saigne|saigner|sang|hémorragie|perte|tache|bleeding)\b/i,
     questionsFr: [
       'Est-ce que ce saignement est en dehors de tes regles habituelles ?',
       'Quelle est la couleur ? (rouge vif, brun, rose)',
@@ -570,6 +581,20 @@ function detectLocationTags(text: string): string[] | null {
 function hasUrgentSignal(text: string) {
   const lower = text.toLowerCase();
   return URGENT_KEYWORDS.some((keyword) => lower.includes(keyword));
+}
+
+// Le triage local reste le plancher de sévérité : la synthèse rédigée par
+// l'assistant peut relever le palier, jamais l'abaisser.
+const URGENCY_RANK: Record<UrgencyLevel, number> = {
+  information: 0,
+  prevention: 1,
+  consultation: 2,
+  prioritaire: 3,
+  urgence: 4,
+};
+
+function maxUrgency(a: UrgencyLevel, b: UrgencyLevel): UrgencyLevel {
+  return URGENCY_RANK[a] >= URGENCY_RANK[b] ? a : b;
 }
 
 function buildGlossaryCandidates(text: string) {
@@ -1201,7 +1226,12 @@ export default function ChatScreen() {
     [lifeStage, personalization, wo]
   );
 
-  const [input, setInput] = useState('');
+  // Brouillon pré-rempli (ex. « Reformuler ma fiche de consultation » depuis
+  // un article) : l'utilisatrice relit et ajuste avant d'envoyer.
+  const rawParams = useLocalSearchParams<{ draft?: string }>();
+  const initialDraft = typeof rawParams.draft === 'string' ? rawParams.draft.slice(0, 1200) : '';
+
+  const [input, setInput] = useState(initialDraft);
   const [messages, setMessages] = useState<Message[]>([]);
   const [isTyping, setIsTyping] = useState(false);
   const [showChips, setShowChips] = useState(true);
@@ -1895,7 +1925,7 @@ export default function ChatScreen() {
   const buildRecentMessagesForAssistant = useCallback(
     (currentUserText: string, imageUri?: string) => {
       const recentMessages: { role: 'user' | 'assistant'; text: string }[] = messagesRef.current
-        .slice(-5)
+        .slice(-11)
         .map((message) => {
           const role: 'user' | 'assistant' =
             message.role === 'bot' ? 'assistant' : 'user';
@@ -1928,7 +1958,7 @@ export default function ChatScreen() {
           : currentUserText,
       });
 
-      return recentMessages.slice(-6);
+      return recentMessages.slice(-12);
     },
     [wo]
   );
@@ -1996,6 +2026,46 @@ export default function ChatScreen() {
     [discreteMode, lifeStage, personalization, sensitiveOrientation, userProfile, wo]
   );
 
+  const tryAssistantReply = useCallback(
+    async (
+      messageText: string,
+      articleCandidates: Article[],
+      imageUri?: string
+    ): Promise<ChatAssistantReply | null> => {
+      try {
+        return await requestChatAssistantReply({
+          message: messageText,
+          language: wo ? 'wo' : 'fr',
+          lifeStage,
+          discreteMode,
+          recentMessages: buildRecentMessagesForAssistant(messageText, imageUri),
+          articleCandidates,
+          glossaryCandidates: buildGlossaryCandidates(messageText),
+          personalization,
+          userProfile,
+          sensitiveOrientation,
+        });
+      } catch (error) {
+        console.error('Failed to generate remote chat response', error);
+        return null;
+      }
+    },
+    [
+      buildRecentMessagesForAssistant,
+      discreteMode,
+      lifeStage,
+      personalization,
+      sensitiveOrientation,
+      userProfile,
+      wo,
+    ]
+  );
+
+  // Routage hybride : le triage déterministe garde la main sur tout ce qui
+  // touche à la sécurité (signaux urgents, intentions sensibles, mots-clés de
+  // gravité), l'assistant conversationnel prend le reste — y compris les
+  // symptômes légers et la synthèse de fin de questionnaire — avec repli
+  // systématique sur les réponses locales s'il est indisponible.
   const generateResponse = useCallback(
     async (userText: string, imageUri?: string): Promise<Message> => {
       const sensitiveIntent = detectSensitiveChatIntent(userText);
@@ -2010,17 +2080,19 @@ export default function ChatScreen() {
         imageUri ||
         hasUrgentSignal(userText) ||
         Boolean(sensitiveIntent) ||
-        Boolean(symptomFlowRef.current) ||
         Boolean(pendingTopicRef.current) ||
-        Boolean(matchedFlow) ||
         Boolean(definition) ||
         isDirectLocationRequest
       ) {
         return generateLocalResponse(userText, imageUri);
       }
 
-      const fallbackArticles = findRelevantArticles(userText);
-      const fallbackLocationTags = detectLocationTags(userText);
+      const activeFlow = symptomFlowRef.current;
+      if (activeFlow) {
+        const isFinalAnswer = activeFlow.step >= activeFlow.flow.questionsFr.length - 1;
+        if (!isFinalAnswer) {
+          return generateLocalResponse(userText, imageUri);
+        }
 
       // Une meme question posee deux fois dans la conversation doit recevoir
       // la meme reponse : le LLM etant non-deterministe, on rejoue la reponse
@@ -2047,26 +2119,59 @@ export default function ChatScreen() {
           sensitiveOrientation,
         });
 
+        const reply = await tryAssistantReply(synthesisMessage, flowArticles, imageUri);
         if (reply) {
           answerCacheRef.current.set(cacheKey, reply);
           return buildGenerativeMessage(reply, fallbackArticles, fallbackLocationTags);
         }
-      } catch (error) {
-        console.error('Failed to generate remote chat response', error);
+
+        return generateLocalResponse(userText, imageUri);
+      }
+
+      if (matchedFlow) {
+        const lower = userText.toLowerCase();
+        const hasSeveritySignal = matchedFlow.severityKeywords.some((keyword) =>
+          lower.includes(keyword)
+        );
+        if (hasSeveritySignal) {
+          return generateLocalResponse(userText, imageUri);
+        }
+
+        // Symptôme sans signal de gravité : l'assistant répond directement
+        // (structure "expliquer avant d'orienter"), le questionnaire reste le
+        // repli hors-ligne.
+        const flowArticles = ARTICLES.filter((article) =>
+          matchedFlow.articleIds.includes(article.id)
+        );
+        const candidates = [...findRelevantArticles(userText), ...flowArticles].filter(
+          (article, index, list) =>
+            list.findIndex((item) => item.id === article.id) === index
+        );
+        const reply = await tryAssistantReply(userText, candidates, imageUri);
+        if (reply) {
+          return buildGenerativeMessage(reply, candidates, detectLocationTags(userText));
+        }
+
+        return generateLocalResponse(userText, imageUri);
+      }
+
+      const fallbackArticles = findRelevantArticles(userText);
+      const fallbackLocationTags = detectLocationTags(userText);
+
+      const reply = await tryAssistantReply(userText, fallbackArticles, imageUri);
+      if (reply) {
+        return buildGenerativeMessage(reply, fallbackArticles, fallbackLocationTags);
       }
 
       return generateLocalResponse(userText, imageUri);
     },
     [
       buildGenerativeMessage,
-      buildRecentMessagesForAssistant,
-      discreteMode,
       findRelevantArticles,
       generateLocalResponse,
-      lifeStage,
-      personalization,
-      sensitiveOrientation,
-      userProfile,
+      getMatchedPathology,
+      isSevere,
+      tryAssistantReply,
       wo,
     ]
   );
@@ -2197,8 +2302,9 @@ export default function ChatScreen() {
       recordingRef.current = null;
 
       if (uri) {
+        const voiceMessageId = `user-voice-${Date.now()}`;
         const userVoiceMessage: Message = {
-          id: `user-voice-${Date.now()}`,
+          id: voiceMessageId,
           role: 'user',
           text: wo ? 'Message vocal' : 'Message vocal',
           audioUri: uri,
@@ -2209,15 +2315,47 @@ export default function ChatScreen() {
         setShowChips(false);
         setIsTyping(true);
 
-        setTimeout(() => {
+        // Transcription du vocal : la question orale devient du texte, qui
+        // suit ensuite le pipeline normal (triage déterministe + assistante).
+        // Une option "fiche écrite" est proposée pour que l'utilisatrice
+        // reparte avec une version synthétique à présenter en consultation.
+        void (async () => {
+          const transcription = await transcribeAudio(uri, wo ? 'wo' : 'fr');
+
+          if (transcription) {
+            setMessages((prev) =>
+              prev.map((message) =>
+                message.id === voiceMessageId
+                  ? { ...message, text: transcription }
+                  : message
+              )
+            );
+
+            const botMessage = await generateResponse(transcription);
+            const withSheetOption: Message = {
+              ...botMessage,
+              followUpOptions: [
+                {
+                  fr: 'Mets ma question par écrit pour ma consultation',
+                  wo: 'Bindal sama laaj ngir sama consultation',
+                },
+                ...(botMessage.followUpOptions ?? []),
+              ].slice(0, 4),
+            };
+            setPendingBotSpeechId(withSheetOption.id);
+            setMessages((prev) => [...prev, withSheetOption]);
+            setIsTyping(false);
+            return;
+          }
+
           const response: Message = {
             id: `bot-${Date.now()}`,
             role: 'bot',
             text: buildAdaptiveText(
               {
                 text: wo
-                  ? 'Degg naa sa baat. Ngir ma man la dimbali gëna baax, mën nga bind sa laaj wala tànnal ci themes yi ci suuf.'
-                  : "J'ai bien recu ton message vocal. Pour t'aider au mieux, tu peux aussi ecrire ta question ou choisir un theme ci-dessous.",
+                  ? 'Degg naa sa baat waaye mënuma ko jël leegi (réseau). Mën nga bind sa laaj wala jéemaat.'
+                  : "J'ai bien reçu ton message vocal mais je n'ai pas pu le transcrire (réseau). Tu peux écrire ta question ou réessayer.",
                 topic: 'fallback',
               },
               personalization,
@@ -2237,13 +2375,14 @@ export default function ChatScreen() {
           setMessages((prev) => [...prev, response]);
           setIsTyping(false);
           setShowChips(true);
-        }, 1400);
+        })();
       }
     } catch {
       notify('Audio', wo ? 'Probleme avec lenregistrement.' : "Probleme avec l'enregistrement.");
     }
   }, [
     discreteMode,
+    generateResponse,
     lifeStage,
     personalization,
     recordDuration,

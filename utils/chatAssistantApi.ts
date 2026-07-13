@@ -144,7 +144,7 @@ const sanitizeRecentMessages = (
       text: message.text.trim().slice(0, 800),
     }))
     .filter((message) => message.text.length > 0)
-    .slice(-6);
+    .slice(-12);
 
 const isFollowUpOption = (value: unknown): value is { fr: string; wo: string } => {
   if (!value || typeof value !== 'object') {

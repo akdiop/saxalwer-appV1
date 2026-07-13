@@ -4,7 +4,7 @@
  */
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 import * as Location from 'expo-location';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import React from 'react';
 import {
   ActivityIndicator,
@@ -49,18 +49,21 @@ const TYPE_LABELS: Record<string, { fr: string; wo: string; color: string; bg: s
   ong:      { fr: 'ONG',      wo: 'ONG',           color: BASE.gold,      bg: `${BASE.gold}18` },
   hopital:  { fr: 'Hôpital',  wo: 'Dëkk bu xam',  color: BASE.terracotta,bg: `${BASE.terracotta}12` },
   poste:    { fr: 'Poste',    wo: 'Poste de santé',color: BASE.cocoa,     bg: `${BASE.cocoa}10` },
+  pharmacie:{ fr: 'Pharmacie',wo: 'Farmasi',       color: BASE.copper,    bg: `${BASE.copper}14` },
 };
 
 const CENTER_TAGS = [
   'Contraception', 'Grossesse', 'IST', 'Gynécologie', 'Pédiatrie',
   'Urgences', 'Dépistage', 'Planning familial', 'Conseils', 'Consultations', 'Cancers', 'Maternité',
+  'Pharmacie',
 ];
 
 function typeIcon(type: string) {
   switch (type) {
-    case 'hopital': return <MaterialCommunityIcons name="hospital-building" size={16} color={BASE.terracotta} />;
-    case 'ong':     return <MaterialCommunityIcons name="shield-check-outline" size={16} color={BASE.gold} />;
-    default:        return <MaterialCommunityIcons name="stethoscope" size={16} color={BASE.deepGreen} />;
+    case 'hopital':   return <MaterialCommunityIcons name="hospital-building" size={16} color={BASE.terracotta} />;
+    case 'ong':       return <MaterialCommunityIcons name="shield-check-outline" size={16} color={BASE.gold} />;
+    case 'pharmacie': return <MaterialCommunityIcons name="pill" size={16} color={BASE.copper} />;
+    default:          return <MaterialCommunityIcons name="stethoscope" size={16} color={BASE.deepGreen} />;
   }
 }
 
@@ -207,6 +210,10 @@ function CenterCard({
 // ---------------------------------------------------------------------------
 export default function MapScreen() {
   const router = useRouter();
+  // Tag pré-sélectionné quand on arrive avec /carte?tag=... (ex. bouton
+  // Bajenu Gox de Soutien & écoute), sinon le paramètre était ignoré.
+  const rawParams = useLocalSearchParams<{ tag?: string }>();
+  const initialTag = typeof rawParams.tag === 'string' && rawParams.tag.trim() ? [rawParams.tag.trim()] : [];
   const { language, sensitiveOrientation, isOffline } = useApp();
   const wo = language === 'wo';
 
@@ -216,7 +223,7 @@ export default function MapScreen() {
 
   const [searchQuery, setSearchQuery] = React.useState('');
   const [selectedType, setSelectedType] = React.useState<string | null>(null);
-  const [selectedTags, setSelectedTags] = React.useState<string[]>([]);
+  const [selectedTags, setSelectedTags] = React.useState<string[]>(initialTag);
   const [showFilters, setShowFilters] = React.useState(false);
 
   const sensitiveSummary = React.useMemo(
