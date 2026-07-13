@@ -110,7 +110,7 @@ export default function ActionPicker({
       clearTimeout(toastTimer.current);
     }
     setToastLabel(action.label);
-    toastTimer.current = setTimeout(() => setToastLabel(null), 2600);
+    toastTimer.current = setTimeout(() => setToastLabel(null), 3200);
   };
 
   return (
@@ -124,13 +124,13 @@ export default function ActionPicker({
           size={20}
           color={colors.white}
         />
-        <Text style={styles.buttonText}>Quoi faire maintenant?</Text>
+        <Text style={styles.buttonText}>Choisir ma prochaine étape</Text>
       </TouchableOpacity>
 
       {toastLabel ? (
         <View style={styles.toast} pointerEvents="none">
           <MaterialCommunityIcons name="check-circle" size={18} color={colors.white} />
-          <Text style={styles.toastText}>Action enregistrée : {toastLabel}</Text>
+          <Text style={styles.toastText}>{toastLabel} — retrouve ta prochaine étape sur l&apos;accueil</Text>
         </View>
       ) : null}
 
@@ -143,7 +143,12 @@ export default function ActionPicker({
         <View style={styles.overlay}>
           <View style={styles.content}>
             <View style={styles.header}>
-              <Text style={styles.title}>Votre prochain pas</Text>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.title}>Choisis ta prochaine étape</Text>
+                <Text style={styles.subtitleText}>
+                  Elle t&apos;attendra sur l&apos;accueil, dans la carte « Votre prochain pas ».
+                </Text>
+              </View>
               <TouchableOpacity onPress={() => setIsVisible(false)}>
                 <MaterialCommunityIcons
                   name="close"
@@ -218,6 +223,12 @@ const styles = StyleSheet.create({
     color: colors.white,
     fontSize: 13,
     fontWeight: '600',
+  },
+  subtitleText: {
+    fontSize: 12,
+    color: colors.mutedText,
+    marginTop: 4,
+    lineHeight: 17,
   },
   overlay: {
     flex: 1,

@@ -2874,6 +2874,51 @@ const BASE_ARTICLES: Article[] = [
 			},
 			{
 				type: 'heading',
+				fr: 'Phase 1 — Les règles (jours 1 à 5 environ)',
+				wo: 'Phase 1 — Règles yi (fan 1 ba 5 lu tollu)',
+			},
+			{
+				type: 'text',
+				fr: "Le premier jour des règles est le jour 1 du cycle. L'utérus évacue sa muqueuse : les hormones (œstrogènes et progestérone) sont au plus bas, ce qui explique la fatigue et le besoin de repos. Le flux normal représente l'équivalent de 2 à 6 cuillères à soupe sur toute la durée des règles ; des caillots petits et occasionnels sont fréquents.",
+				wo: 'Bés bu jëkk bu règles yi mooy fan 1 bu cycle bi. Utérus bi dafay génne muqueuse-am : hormones yi (œstrogènes ak progestérone) ñu ngi ci suuf lool, loolu moo tax coono ak soxla noflaay. Deret ju normal mi ngi tollu ci 2 ba 6 kuddu ci mbooleem règles yi ; caillots yu ndaw te du faral, lu bare la.',
+			},
+			{
+				type: 'heading',
+				fr: 'Phase 2 — La phase folliculaire (jours 6 à 13 environ)',
+				wo: 'Phase 2 — Phase folliculaire (fan 6 ba 13 lu tollu)',
+			},
+			{
+				type: 'text',
+				fr: "Les œstrogènes remontent : l'énergie, la concentration et l'humeur s'améliorent souvent. Dans les ovaires, plusieurs follicules mûrissent et l'un d'eux prendra la tête pour libérer un ovule. La muqueuse de l'utérus se reconstruit. C'est souvent la période où l'on se sent le mieux.",
+				wo: 'Œstrogènes yi dañuy yéeg : doole, xel ak humeur dañuy gën. Ci ovaires yi, ay follicules dañuy màgg te benn ci ñoom mooy génne ovule. Muqueuse bu utérus bi dafay tabaxaat. Mooy waxtu wi nga gën a faral di yég jàmm.',
+			},
+			{
+				type: 'heading',
+				fr: "Phase 3 — L'ovulation (autour du jour 14)",
+				wo: 'Phase 3 — Ovulation (ci wetu fan 14)',
+			},
+			{
+				type: 'text',
+				fr: "Un ovule est libéré et peut être fécondé pendant 12 à 24 heures ; comme les spermatozoïdes survivent jusqu'à 5 jours, la période fertile couvre environ 6 jours avant et pendant l'ovulation. Signes possibles : glaire transparente et filante comme du blanc d'œuf, légère douleur d'un côté du bas-ventre, libido plus élevée. Attention : le jour exact varie d'un cycle à l'autre, surtout si tes cycles sont irréguliers.",
+				wo: 'Ovule dafay génn te mën nañu ko boole ak soqu ci diirub 12 ba 24 waxtu ; ndax spermatozoïdes yi mën nañu dund ba 5 fan, waxtu fertile bi dafa tollu ci 6 fan balaa ak ci diirub ovulation. Signes yi mën a am : glaire bu leer tey xëcc ni blanc d\'œuf, mettit wu ndaw ci benn wet ci suufu biir, libido bu gën a kawe. Moytul : bés bi dafay soppeeku ci cycle bu nekk, rawatina su sa cycles dul sax.',
+			},
+			{
+				type: 'heading',
+				fr: 'Phase 4 — La phase lutéale (jours 15 à 28 environ)',
+				wo: 'Phase 4 — Phase lutéale (fan 15 ba 28 lu tollu)',
+			},
+			{
+				type: 'text',
+				fr: "La progestérone domine : elle prépare l'utérus à accueillir une éventuelle grossesse. Si l'ovule n'est pas fécondé, les hormones chutent en fin de phase — c'est là qu'apparaissent les signes prémenstruels (SPM) : seins sensibles, ballonnements, irritabilité, envies alimentaires, fatigue. Puis les règles reviennent et un nouveau cycle commence.",
+				wo: 'Progestérone moo jiitu : dafay waajal utérus bi ngir gàtt bu mën a am. Su ovule bi amul boole, hormones yi dañuy wàcc ci jeexitalu phase bi — foofu la signes yu balaa règles (SPM) di feeñ : sein yu yëgël, biir buy foof, mer bu yomb, bëgg-bëgg lekk, coono. Ginnaaw loolu règles yi dellusi te cycle bu bees tàmbali.',
+			},
+			{
+				type: 'tip',
+				fr: "Chaque phase a ses forces : planifie les tâches exigeantes en phase folliculaire, accorde-toi du calme pendant les règles et la fin de phase lutéale. Le suivi du cycle dans SaxalWér t'indique automatiquement ta phase du moment.",
+				wo: 'Phase bu nekk am na ay dooleem : waajal liggéey yu jafe ci phase folliculaire, te jox sa bopp jàmm ci diirub règles yi ak jeexitalu phase lutéale. Suivi du cycle ci SaxalWér dafay wone sa phase bu léegi ci saa si.',
+			},
+			{
+				type: 'heading',
 				fr: 'Pendant les règles, qu’est-ce qui peut être fréquent ?',
 				wo: 'Bu règles yi agsee, lan moo mën a nekk lu siiw ?',
 			},
@@ -4366,6 +4411,675 @@ const BASE_ARTICLES: Article[] = [
       },
     ],
   },
+  {
+    id: 129,
+    category: 'Savoirs traditionnels',
+    categoryWo: 'Xam-xamu cosaan',
+    lifeStage: 'Toutes',
+    lifeStageWo: 'Yépp',
+    lifeSituations: ['general', 'cycles', 'pregnant', 'postpartum', 'menopause', 'curious'],
+    ageRange: 'all',
+    title: 'Herbes et méthodes traditionnelles sénégalaises : ce qui aide, ce qui est à éviter',
+    titleWo: 'Garab ak pexe yu cosaan ci Senegaal : li mën a dimbali, li war a bàyyi',
+    description:
+      "Kinkeliba, gingembre, karité, nébéday... Un tour d'horizon respectueux des remèdes traditionnels par sujet de santé, avec ce que l'on sait de leur usage et les pratiques à éviter.",
+    descriptionWo:
+      'Kenkeliba, jinjeer, karite, nebedaay... Xool bu am yërmande ci garab yu cosaan ci wàllu wér, ak li nu xam ci seen jëfandikoo ak pexe yi war a bàyyi.',
+    stage: 'young',
+    audio: true,
+    readTime: '11 min',
+    author: 'Équipe SaxalWér',
+    authorWo: 'Ekibu SaxalWér',
+    rating: 4.7,
+    readers: 856,
+    featured: false,
+    tags: ['Savoirs traditionnels', 'Herbes', 'Remèdes naturels', 'Culture', 'Prévention'],
+    tagsWo: ['Xam-xamu cosaan', 'Garab', 'Pexe cosaan', 'Aada', 'Fagaru'],
+    content: [
+      {
+        type: 'heading',
+        fr: 'Un savoir précieux, à utiliser avec discernement',
+        wo: 'Xam-xam bu am solo, boo war a jëfandikoo ak sago',
+      },
+      {
+        type: 'text',
+        fr: "Au Sénégal et en Afrique de l'Ouest, les plantes et les gestes transmis par nos mères et grand-mères font partie du soin au quotidien. Ce savoir mérite le respect. Certaines pratiques apportent un vrai confort ; d'autres sont sans effet démontré ; quelques-unes peuvent être dangereuses. Cette fiche t'aide à faire la différence, sujet par sujet.",
+        wo: 'Ci Senegaal ak Afrig sowu-jant, garab yi ak pexe yi sunuy yaay ak maam jottali nañu ko ci topptoo bés bu nekk. Xam-xam boobu yelloo na teral. Yenn pexe yi dañuy indi dal bu wér ; yeneen amuñu njeriñ bu firndeel ; yenn yi mën nañu am lor. Fiche bii dina la dimbali nga ràññee, sujet ci sujet.',
+      },
+      {
+        type: 'warning',
+        fr: "Les usages décrits ici sont issus de la tradition et sont encore en cours de vérification par des professionnels de santé. Une plante « naturelle » n'est pas toujours sans danger, surtout pendant la grossesse. En cas de symptôme inquiétant, consulter d'abord : le remède traditionnel ne doit jamais retarder les soins.",
+        wo: 'Jëfandikoo yi nu wax fii ci cosaan lañu jóge te ñu ngi leen di seetaat ak professionnels de santé. Garab bu « naturel » du saa su nekk lu wóor, rawatina ci gàtt. Su symptôme buy jaaxal feeñee, jëkkal ci consultation : garab u cosaan warul yeexal topptoo bi mukk.',
+      },
+      {
+        type: 'heading',
+        fr: 'Règles douloureuses et confort du cycle',
+        wo: 'Règles yu metti ak dalu cycle bi',
+      },
+      {
+        type: 'list',
+        itemsFr: [
+          'Chaleur sur le bas-ventre (bouillotte, linge chauffé) : soulagement reconnu des crampes',
+          'Infusion de gingembre : des études suggèrent un effet réel sur les douleurs de règles',
+          'Kinkeliba en tisane : boisson apaisante et hydratante, sans danger connu',
+          'Repos, marche douce et hydratation : aident le corps à traverser la période',
+        ],
+        itemsWo: [
+          'Tàngal ci suufu biir (buyot, sér bu tàng) : dindi mettitu crampes, lu ñu xam la',
+          'Jinjeer ci ndox mu tàng : gëstu yi wone nañu njeriñ ci mettitu règles',
+          'Kenkeliba ci attaaya : naan gu dal te di naanloo ndox, amul lor bu ñu xam',
+          'Noppalu, dox bu woyof ak naan ndox : dañuy dimbali yaram bi ci waxtu boobu',
+        ],
+      },
+      {
+        type: 'heading',
+        fr: 'Grossesse : la période qui demande le plus de prudence',
+        wo: 'Gàtt : waxtu bi gën a laaj teey',
+      },
+      {
+        type: 'text',
+        fr: "Pendant la grossesse, beaucoup de plantes sont déconseillées car elles peuvent provoquer des contractions ou nuire au bébé. Les décoctions concentrées, les purges et les plantes « pour nettoyer le ventre » sont à éviter. Ce qui reste sûr : une alimentation locale riche (feuilles de nébéday en sauce, poisson, fruits), le repos et le suivi prénatal régulier.",
+        wo: 'Ci gàtt, garab yu bare terewuñu leen ndax mën nañu jur contractions walla lor doom ji. Décoctions yu dëgër, purge yi ak garab yu « setal biir » war nañu leen bàyyi. Li des lu wóor : lekk gu naat gu sunu réew (xobi nebedaay ci ñeex, jën, doomi garab), noppalu ak suivi prénatal bu sax.',
+      },
+      {
+        type: 'warning',
+        fr: "Ne prends aucune tisane ou décoction pendant la grossesse sans en parler à la sage-femme ou au médecin qui te suit, même si une proche te la recommande avec bienveillance.",
+        wo: 'Bul naan attaaya walla décoction ci gàtt te waxuloo ko sage-femme walla doktoor biy topp sa yaram, doonte sa mbokk moo la ko digal ak xol bu leer.',
+      },
+      {
+        type: 'heading',
+        fr: 'Post-partum : les gestes qui font du bien',
+        wo: 'Ginnaaw doom : pexe yiy indi jàmm',
+      },
+      {
+        type: 'list',
+        itemsFr: [
+          'Massage au beurre de karité chaud : détend, nourrit la peau et accompagne la récupération',
+          "L'entourage des femmes de la famille et la marraine de quartier (bajenu gox) : un vrai soutien moral",
+          'Bouillons et plats riches (soupe kanja, mbum) : aident à reprendre des forces',
+          "Boire beaucoup d'eau et de tisanes douces (kinkeliba) pendant l'allaitement",
+        ],
+        itemsWo: [
+          'Pétrisaas ak karite bu tàng : dalal, di dundal der bi te ànd ak yaram biy tane',
+          'Ndimbalu jigéeni kër gi ak bajenu gox : ndimbal xol bu wér la',
+          'Supp ak lekk gu naat (suppu kanja, mbum) : dañuy dimbali nga jëlaat doole',
+          'Naan ndox mu bare ak attaaya yu woyof (kenkeliba) ci diirub nàmpal',
+        ],
+      },
+      {
+        type: 'heading',
+        fr: 'Ménopause et âge mûr',
+        wo: 'Ménopause ak màggat',
+      },
+      {
+        type: 'text',
+        fr: "Pour les bouffées de chaleur et le sommeil difficile, les tisanes apaisantes (kinkeliba, bissap léger peu sucré), les vêtements en coton et l'activité physique régulière apportent un confort réel. Le lait caillé et les feuilles vertes locales soutiennent les os grâce au calcium. Aucun remède traditionnel ne remplace un avis médical si les symptômes sont intenses.",
+        wo: 'Ngir tàngoor yi ak nelaw bu jafe, attaaya yu dal (kenkeliba, bisaab bu woyof bu néew suukër), yére yu koton ak jëf yaram bu sax dañuy indi dal bu wér. Soow ak xob yu wert yu sunu réew dañuy dëgëral yax yi ndax calcium. Benn garab u cosaan du wuutu xalaatu doktoor su symptômes yi tara.',
+      },
+      {
+        type: 'heading',
+        fr: 'Hygiène intime : la tradition à ne pas suivre',
+        wo: 'Setalu yaram wu sutura : cosaan gi nga warul topp',
+      },
+      {
+        type: 'text',
+        fr: "Certaines pratiques répandues sont à éviter formellement : bains de vapeur intimes, herbes ou produits placés dans le vagin, « nettoyages » internes, produits pour resserrer ou parfumer. Le vagin se nettoie tout seul ; ces pratiques détruisent son équilibre naturel et favorisent infections, irritations et douleurs.",
+        wo: 'Yenn pexe yu tas war nañu leen bàyyi bu wér : duusu vapeur ci yaram wu sutura, garab walla produit yu ñu def ci biir vagin, « setal » biir, produits yuy ñeewal walla xetal. Vagin bi dafay setu boppam ; pexe yooyu dañuy yàq natt bi te jur feebar, xasan ak mettit.',
+      },
+      {
+        type: 'heading',
+        fr: 'Quand la tradition ne suffit pas',
+        wo: 'Bu cosaan gi doyul',
+      },
+      {
+        type: 'list',
+        itemsFr: [
+          'Saignements abondants ou en dehors des règles',
+          'Fièvre, douleurs intenses ou qui durent',
+          'Pertes inhabituelles avec odeur forte ou démangeaisons',
+          'Douleur qui empêche de dormir, de travailler ou d\'aller à l\'école',
+          'Tout symptôme pendant la grossesse',
+        ],
+        itemsWo: [
+          'Deret ju bare walla ju feeñ ci biti règles yi',
+          'Yaram wu tàng, mettit wu tar walla wuy yàgg',
+          'Pertes yu ràññeeku yu am xet gu tar walla xasan',
+          'Mettit wuy tere nelaw, liggéey walla jàng',
+          'Bépp symptôme ci diirub gàtt',
+        ],
+      },
+      {
+        type: 'tip',
+        fr: "Tradition et médecine peuvent avancer ensemble : note les tisanes ou remèdes que tu utilises et cite-les en consultation. Cela aide la professionnelle à te conseiller sans jugement et à vérifier qu'ils sont compatibles avec un éventuel traitement.",
+        wo: 'Cosaan ak médecine mën nañu ànd : bindal attaaya yi ak garab yi ngay jëfandikoo te wax leen ci consultation. Loolu dina dimbali professionnelle bi mu digal la te du la àtte, te mu seet ndax dañoo mën a àndandoo ak traitement.',
+      },
+      {
+        type: 'quote',
+        fr: '« Ndank-ndank mooy jàpp golo ci ñaay » — prendre soin de soi, c\'est avancer pas à pas, en gardant le meilleur d\'hier et d\'aujourd\'hui.',
+        wo: '« Ndank-ndank mooy jàpp golo ci ñaay » — topptoo sa bopp mooy dox ndànk, di denc li gën ci démb ak tey.',
+      },
+    ],
+  },
+  {
+    id: 130,
+    category: 'Infertilité',
+    categoryWo: 'Ñàkk doom',
+    lifeStage: 'Conception',
+    lifeStageWo: 'Am doom',
+    lifeSituations: ['trying', 'general', 'curious'],
+    ageRange: '18-49',
+    title: "PMA au Sénégal : insémination, FIV et cadre légal",
+    titleWo: 'PMA ci Senegaal : insémination, FIV ak yoon wi ko aju',
+    description:
+      "Comprendre la procréation médicalement assistée : insémination artificielle, fécondation in vitro, où les faire au Sénégal, à quel coût, et ce que dit le cadre légal.",
+    descriptionWo:
+      'Xam PMA : insémination artificielle, FIV, fan la ñu koy defe ci Senegaal, ñaata lay jar, ak lu yoon wi wax.',
+    stage: 'young',
+    audio: true,
+    readTime: '12 min',
+    author: 'Équipe SaxalWér',
+    authorWo: 'Ekibu SaxalWér',
+    rating: 4.8,
+    readers: 642,
+    featured: false,
+    tags: ['PMA', 'FIV', 'Insémination', 'Infertilité', 'Cadre légal'],
+    tagsWo: ['PMA', 'FIV', 'Insémination', 'Ñàkk doom', 'Yoon'],
+    content: [
+      {
+        type: 'heading',
+        fr: "La PMA : un espoir médical encadré",
+        wo: 'PMA : yaakaar bu médecine te yoon topp ko',
+      },
+      {
+        type: 'text',
+        fr: "La Procréation Médicalement Assistée (PMA) regroupe les techniques médicales qui aident un couple à concevoir quand la grossesse ne vient pas naturellement. Les deux principales sont l'insémination artificielle et la fécondation in vitro (FIV). Elles sont pratiquées au Sénégal, principalement dans des cliniques privées à Dakar.",
+        wo: 'PMA mooy mbooleem pexe médecine yiy dimbali jëkkër ak jabar am doom su gàtt bi ñëwul ci anam bu naturel. Ñaari yi gën a mag ñooy insémination artificielle ak FIV. Dañu leen di def ci Senegaal, rawatina ci cliniques privées ci Ndakaaru.',
+      },
+      {
+        type: 'heading',
+        fr: "L'insémination artificielle (IIU)",
+        wo: 'Insémination artificielle (IIU)',
+      },
+      {
+        type: 'text',
+        fr: "Le sperme du conjoint est préparé au laboratoire puis déposé directement dans l'utérus au moment de l'ovulation. C'est la technique la plus simple et la moins coûteuse. Elle est proposée quand les trompes sont perméables et que le sperme est de qualité suffisante. Plusieurs cycles sont souvent nécessaires.",
+        wo: 'Dañuy waajal soqu jëkkër bi ci laboratoire te teg ko ci biir utérus bi ci waxtu ovulation. Pexe mi gën a yomb la te gën a néew njëg. Dañu koy digal su trompes yi ubbeeku te soqu bi baax. Faral na laaj ay cycles yu bare.',
+      },
+      {
+        type: 'heading',
+        fr: 'La fécondation in vitro (FIV)',
+        wo: 'FIV',
+      },
+      {
+        type: 'text',
+        fr: "Les ovocytes sont prélevés après une stimulation hormonale, fécondés au laboratoire avec le sperme du conjoint, puis un embryon est transféré dans l'utérus. La FIV est indiquée quand les trompes sont bouchées, en cas d'endométriose sévère, de trouble important du sperme, ou après échec des autres méthodes.",
+        wo: 'Dañuy jël ovocytes yi ginnaaw stimulation hormonale, boole leen ak soqu jëkkër bi ci laboratoire, te teg embryon bi ci utérus bi. FIV dañu koy digal su trompes yi tëju, su endométriose bi tar, su soqu bi am jafe-jafe bu réy, walla ginnaaw yeneen pexe yi antuwul.',
+      },
+      {
+        type: 'heading',
+        fr: 'Où et à quel coût au Sénégal ?',
+        wo: 'Fan ak ñaata ci Senegaal ?',
+      },
+      {
+        type: 'list',
+        itemsFr: [
+          'Des cliniques privées de Dakar pratiquent la FIV et l\'insémination depuis les années 2000',
+          'Compte de l\'ordre de 2 à 4 millions FCFA pour un cycle de FIV (à vérifier auprès des centres)',
+          'L\'insémination coûte nettement moins cher (quelques centaines de milliers de FCFA)',
+          'Ces actes ne sont généralement pas pris en charge par l\'assurance maladie publique',
+          'Un bilan complet du couple (hormonal, échographie, spermogramme) est toujours la première étape',
+        ],
+        itemsWo: [
+          'Cliniques privées ci Ndakaaru dañuy def FIV ak insémination li dale atum 2000',
+          'Xaalis bi mën na tollu ci 2 ba 4 milyoŋ FCFA ci benn cycle FIV (laajal centres yi)',
+          'Insémination dafa gën a yomb njëg (ay téeméeri junni FCFA)',
+          'Assurance maladie bu réew mi du faral di fay pexe yooyu',
+          'Bilan bu mat ci jëkkër ak jabar (hormones, échographie, spermogramme) mooy jëkk',
+        ],
+      },
+      {
+        type: 'heading',
+        fr: 'Le parcours PMA, étape par étape',
+        wo: 'Yoonu PMA, jéego ci jéego',
+      },
+      {
+        type: 'list',
+        itemsFr: [
+          '1. Consultation de fertilité du couple (gynécologue ou centre spécialisé), après 12 mois d\'essais — ou 6 mois après 35 ans',
+          '2. Bilan complet : bilan hormonal (FSH, LH, AMH), échographie pelvienne, hystérosalpingographie pour elle ; spermogramme pour lui',
+          '3. Discussion des options selon les résultats : stimulation simple, insémination ou FIV',
+          '4. Si FIV : stimulation ovarienne (10-12 jours d\'injections avec suivi), ponction des ovocytes, fécondation au laboratoire',
+          '5. Transfert de l\'embryon dans l\'utérus (geste indolore, quelques minutes)',
+          '6. Test de grossesse environ 12 jours après le transfert',
+        ],
+        itemsWo: [
+          '1. Consultation fertilité bu sëy bi (gynécologue walla centre spécialisé), ginnaaw 12 weer di jéem — walla 6 weer ginnaaw 35 at',
+          '2. Bilan bu mat : bilan hormonal (FSH, LH, AMH), échographie pelvienne, hystérosalpingographie ngir moom ; spermogramme ngir góor gi',
+          '3. Waxtaane options yi ci résultats yi : stimulation bu yomb, insémination walla FIV',
+          '4. Su FIV : stimulation ovarienne (10-12 fan yu piqûres ak topp), jël ovocytes yi, boole ci laboratoire',
+          '5. Teg embryon bi ci utérus bi (du metti, ay minutes rekk)',
+          '6. Test gàtt lu tollu 12 fan ginnaaw teg bi',
+        ],
+      },
+      {
+        type: 'heading',
+        fr: 'Où faire une PMA au Sénégal ?',
+        wo: 'Fan la PMA di defe ci Senegaal ?',
+      },
+      {
+        type: 'text',
+        fr: "Plusieurs structures dakaroises pratiquent l'assistance médicale à la procréation, dont des cliniques privées pionnières de la FIV en Afrique de l'Ouest. Les centres référencés dans SaxalWér (onglet Carte, filtre « PMA ») sont donnés à titre indicatif et en cours de vérification : appelle toujours pour confirmer les services, les délais et les tarifs avant de te déplacer.",
+        wo: 'Ay structures ci Ndakaaru dañuy def PMA, ak cliniques privées yu jëkk ci FIV ci Afrig sowu-jant. Centres yi nekk ci SaxalWér (Carte, filtre « PMA ») ay indications lañu te ñu ngi leen di seetaat : wootal saa su nekk ngir wóoral services yi, delais yi ak njëg yi balaa nga dem.',
+      },
+      {
+        type: 'heading',
+        fr: 'Le cadre légal et éthique au Sénégal',
+        wo: 'Yoon ak éthique ci Senegaal',
+      },
+      {
+        type: 'text',
+        fr: "À ce jour, le Sénégal ne dispose pas encore d'une loi spécifique encadrant la PMA. La pratique s'appuie sur la réglementation générale de la médecine et le code de déontologie médicale, et un projet de loi sur la bioéthique est en discussion depuis plusieurs années. En pratique, les centres sénégalais réservent la PMA aux couples mariés et utilisent les gamètes du couple lui-même : le don d'ovocytes ou de sperme et la gestation pour autrui ne sont pas encadrés par la loi et ne sont pas proposés.",
+        wo: 'Ba tey, Senegaal amagul loi bu wóor buy encadrer PMA. Pexe mi mi ngi tegu ci réglementation générale bu médecine ak code de déontologie, te projet de loi ci bioéthique ñu ngi ko waxtaane ay at. Ci pratique, centres yu Senegaal dañuy réserver PMA ci jëkkër ak jabar yu takk, te jëfandikoo seen gamètes bopp : don bu ovocytes walla soqu ak gestation pour autrui, yoon encadréwu leen te duñu leen proposer.',
+      },
+      {
+        type: 'warning',
+        fr: "Ces informations sur les coûts et le cadre légal sont données à titre indicatif et sont en cours de vérification. Avant tout engagement, demande un devis écrit au centre et renseigne-toi sur son agrément auprès du ministère de la Santé.",
+        wo: 'Xibaar yii ci njëg ak yoon, ay indications lañu te ñu ngi leen di seetaat. Balaa nga fas yéene, laajal centre bi devis bu bind te seetal ndax am na agrément ci ministère de la Santé.',
+      },
+      {
+        type: 'heading',
+        fr: 'Foi, couple et PMA',
+        wo: 'Ngëm, sëy ak PMA',
+      },
+      {
+        type: 'text',
+        fr: "Au Sénégal, les autorités religieuses musulmanes et chrétiennes acceptent généralement la PMA quand elle utilise les gamètes du couple marié, car elle aide le couple à réaliser son désir d'enfant sans tiers. Le recours à un donneur extérieur reste en revanche largement refusé. Parler avec un guide religieux de confiance peut aider à cheminer sereinement.",
+        wo: 'Ci Senegaal, kilifa diine yu lislaam ak yu kerceen dañuy gën a nangu PMA su jëfandikoo gamètes yu jëkkër ak jabar yu takk, ndax dafay dimbali sëy bi am doom te kenn du ci dugal boppam. Waaye jël donneur bu biti, lu ñu bañ la lu bare. Waxtaan ak kilifa diine bu la wóor mën na la dimbali.',
+      },
+      {
+        type: 'tip',
+        fr: "Le parcours PMA peut être long et éprouvant émotionnellement. Fais-toi accompagner : ton conjoint, une psychologue, un groupe de parole. Et n'attends pas trop pour consulter — après 35 ans, chaque année compte.",
+        wo: 'Yoonu PMA mën na yàgg te metti ci xol. Nanga ànd ak ñu lay jàppale : sa jëkkër, psychologue, groupe de parole. Te bul xaar lu yàgg ngir consulter — ginnaaw 35 at, at mu nekk am na solo.',
+      },
+    ],
+  },
+  {
+    id: 131,
+    category: 'Infertilité',
+    categoryWo: 'Ñàkk doom',
+    lifeStage: 'Conception',
+    lifeStageWo: 'Am doom',
+    lifeSituations: ['trying', 'general', 'curious', 'contraception'],
+    ageRange: '18-45',
+    title: "Congélation d'ovules : préserver sa fertilité pour plus tard",
+    titleWo: 'Denc ovules : aar sa fertilité ngir ëllëg',
+    description:
+      "Ce qu'est la congélation d'ovocytes, à qui elle s'adresse (avant un traitement contre le cancer, projet d'enfant différé), sa disponibilité en Afrique de l'Ouest et son statut légal.",
+    descriptionWo:
+      'Lu denc ovocytes di tekki, ñan la jëm (balaa traitement cancer, doom bu ñu yeexal), fan la am ci Afrig sowu-jant ak lu yoon wi wax.',
+    stage: 'young',
+    audio: true,
+    readTime: '9 min',
+    author: 'Équipe SaxalWér',
+    authorWo: 'Ekibu SaxalWér',
+    rating: 4.7,
+    readers: 418,
+    featured: false,
+    tags: ['Congélation d\'ovules', 'Fertilité', 'PMA', 'Oncofertilité', 'Cadre légal'],
+    tagsWo: ['Denc ovules', 'Fertilité', 'PMA', 'Oncofertilité', 'Yoon'],
+    content: [
+      {
+        type: 'heading',
+        fr: "Qu'est-ce que la congélation d'ovocytes ?",
+        wo: 'Lu denc ovocytes di tekki ?',
+      },
+      {
+        type: 'text',
+        fr: "La congélation d'ovocytes (vitrification) consiste à prélever des ovules après une stimulation hormonale, puis à les conserver à très basse température pour les utiliser plus tard dans le cadre d'une FIV. La qualité des ovules congelés reste celle de l'âge au moment du prélèvement — c'est tout l'intérêt de la technique.",
+        wo: 'Denc ovocytes (vitrification) mooy jël ovules ginnaaw stimulation hormonale, te denc leen ci sedd bu tar ngir jëfandikoo leen ëllëg ci FIV. Ovules yi ñu denc dañuy des ak qualité bu at ma ñu leen jële — loolu mooy njeriñu pexe mi.',
+      },
+      {
+        type: 'heading',
+        fr: 'À qui cela s\'adresse-t-il ?',
+        wo: 'Ñan la jëm ?',
+      },
+      {
+        type: 'list',
+        itemsFr: [
+          'Avant une chimiothérapie ou radiothérapie qui peut abîmer les ovaires (oncofertilité) — c\'est l\'indication médicale principale',
+          'Avant une chirurgie des ovaires (endométriose sévère, kystes récidivants)',
+          'En cas d\'insuffisance ovarienne précoce dans la famille',
+          'Pour un projet d\'enfant différé, quand les circonstances de vie ne le permettent pas encore',
+        ],
+        itemsWo: [
+          'Balaa chimiothérapie walla radiothérapie bu mën a yàq ovaires yi (oncofertilité) — mooy indication médicale bi gën a mag',
+          'Balaa opération ci ovaires yi (endométriose bu tar, kystes yuy delluwaat)',
+          'Su insuffisance ovarienne précoce am ci mbokk yi',
+          'Ngir doom bu ñu yeexal, su dund bi mayul leegi',
+        ],
+      },
+      {
+        type: 'heading',
+        fr: 'Est-ce disponible au Sénégal ?',
+        wo: 'Ndax am na ci Senegaal ?',
+      },
+      {
+        type: 'text',
+        fr: "La vitrification d'ovocytes reste peu disponible en Afrique de l'Ouest. Quelques centres privés de PMA à Dakar disposent d'un laboratoire capable de congeler ovocytes ou embryons, surtout dans le cadre d'une FIV. Pour une préservation avant traitement du cancer, parles-en immédiatement à ton oncologue : le prélèvement doit se faire avant le début de la chimiothérapie.",
+        wo: 'Vitrification bu ovocytes amul lu bare ci Afrig sowu-jant. Ay centres privés yu PMA ci Ndakaaru am nañu laboratoire bu mën a denc ovocytes walla embryons, rawatina ci FIV. Su dee aar fertilité balaa traitement cancer, waxal sa oncologue léegi : jël bi war na ñëw balaa chimiothérapie tàmbali.',
+      },
+      {
+        type: 'heading',
+        fr: 'Cadre légal et questions éthiques',
+        wo: 'Yoon ak laaj yu éthique',
+      },
+      {
+        type: 'text',
+        fr: "Comme pour l'ensemble de la PMA, le Sénégal n'a pas encore de loi spécifique sur la conservation des ovocytes : la durée de conservation, le devenir des ovules non utilisés et leur éventuel transfert vers l'étranger ne sont pas encadrés par un texte dédié. Chaque centre applique ses propres règles contractuelles — lis attentivement le consentement écrit avant de signer, et pose la question du coût annuel de conservation.",
+        wo: 'Ni PMA bépp, Senegaal amagul loi bu wóor ci denc ovocytes : diirub denc bi, lu ovules yi ñu jëfandikoowul di doon ak seen yóbbu bitim réew, dara encadréwu leen ci texte bu wóor. Centre bu nekk ak ay règles-am — jàngal bu baax consentement bi balaa nga signer, te laajal njëgu denc bi at mu nekk.',
+      },
+      {
+        type: 'warning',
+        fr: "La congélation d'ovules n'est pas une garantie de grossesse future : les chances dépendent de l'âge au prélèvement et du nombre d'ovocytes conservés. Ces informations sont en cours de vérification — demande toujours les chiffres du centre que tu consultes.",
+        wo: 'Denc ovules du garantie bu gàtt ëllëg : chances yi dañu aju ci at ma ñu jële ovules yi ak seen lim. Xibaar yii ñu ngi leen di seetaat — laajal saa su nekk chiffres yu centre bi ngay seeti.',
+      },
+      {
+        type: 'tip',
+        fr: "Si tu dois commencer un traitement contre le cancer, demande dès la première consultation : « Est-ce que ce traitement peut affecter ma fertilité, et quelles sont mes options ? ». C'est ton droit, et le temps compte.",
+        wo: 'Su nga wara tàmbali traitement cancer, laajal ci consultation bu jëkk : « Ndax traitement bii mën na laal sama fertilité, ak yan options laa am ? ». Sa droit la, te waxtu wi am na solo.',
+      },
+    ],
+  },
+  {
+    id: 132,
+    category: 'Grossesse',
+    categoryWo: 'Gàtt',
+    lifeStage: 'Maternité',
+    lifeStageWo: 'Yaayam',
+    lifeSituations: ['pregnant', 'trying'],
+    ageRange: 'all',
+    title: 'Préparer son plan de naissance',
+    titleWo: 'Waajal sa plan de naissance',
+    description:
+      "Un plan de naissance, c'est écrire à l'avance tes souhaits pour l'accouchement et en parler avec l'équipe qui t'accompagnera. Modèle simple et conseils adaptés aux maternités sénégalaises.",
+    descriptionWo:
+      'Plan de naissance mooy bind lu jiitu sa bëgg-bëgg ci wàllu fànnaan te waxtaane ko ak ekib biy topp sa yaram. Modèle bu yomb ak digalante yu méngoo ak maternités yu Senegaal.',
+    stage: 'pregnant',
+    audio: true,
+    readTime: '9 min',
+    author: 'Équipe SaxalWér',
+    authorWo: 'Ekibu SaxalWér',
+    rating: 4.8,
+    readers: 512,
+    featured: false,
+    tags: ['Plan de naissance', 'Accouchement', 'Grossesse', 'Maternité', 'Préparation'],
+    tagsWo: ['Plan de naissance', 'Fànnaan', 'Gàtt', 'Yaayam', 'Waajal'],
+    content: [
+      {
+        type: 'heading',
+        fr: "Qu'est-ce qu'un plan de naissance ?",
+        wo: 'Lu plan de naissance di tekki ?',
+      },
+      {
+        type: 'text',
+        fr: "C'est un document simple, d'une page, où tu notes tes souhaits pour le jour de l'accouchement : qui t'accompagne, comment tu veux gérer la douleur, ce qui compte pour toi juste après la naissance. Ce n'est pas un contrat : c'est une base de dialogue avec la sage-femme et l'équipe, qui reste maîtresse des décisions médicales si la situation l'exige.",
+        wo: 'Kayit bu yomb la, benn xët, foo bind sa bëgg-bëgg ci bésu fànnaan : kan mooy ànd ak yow, naka nga bëgg saytu mettit wi, lu am solo ci yow ginnaaw juddu gi. Du kontara : ndeyu waxtaan la ak sage-femme bi ak ekib bi, ñoom ñooy wéy di dogal ci wàllu médecine su aajo amee.',
+      },
+      {
+        type: 'heading',
+        fr: 'Ce que tu peux y noter',
+        wo: 'Lu nga mën cee bind',
+      },
+      {
+        type: 'list',
+        itemsFr: [
+          "La personne qui t'accompagne (mari, mère, sœur) — vérifie ce que ta maternité autorise",
+          'Tes préférences pour gérer la douleur (bouger, positions, respiration, massage)',
+          'Ta volonté de peau à peau et de première tétée juste après la naissance',
+          "Tes souhaits culturels ou religieux (prière, appel à un proche, rituels d'accueil du bébé)",
+          'Les informations médicales importantes : groupe sanguin, allergies, suivi particulier',
+          'Qui prévenir en cas de décision urgente à prendre',
+        ],
+        itemsWo: [
+          'Ki lay ànd (jëkkër, yaay, mag jigéen) — seetal lu sa maternité may',
+          'Sa bëgg-bëgg ngir saytu mettit wi (yëngu, positions, noyyi, pétrisaas)',
+          'Sa bëgg ci peau à peau ak nàmpal bu jëkk ginnaaw juddu gi',
+          'Sa bëgg-bëgg ci aada walla diine (julli, woo mbokk, teraanga ngir doom ji)',
+          'Xibaar yu médecine yu am solo : groupe sanguin, allergies, suivi bu wóor',
+          'Kan la ñu war a yégal su dogal bu gaaw waree am',
+        ],
+      },
+      {
+        type: 'heading',
+        fr: 'Comment le préparer, étape par étape',
+        wo: 'Naka ko waajal, jéego ci jéego',
+      },
+      {
+        type: 'list',
+        itemsFr: [
+          'Vers le 7ᵉ mois, note tes souhaits avec tes mots simples',
+          'Discute-les avec la sage-femme lors d\'une consultation prénatale',
+          'Visite la maternité si possible, pour connaître les lieux et les règles',
+          'Garde une copie dans ton carnet de santé et donnes-en une à ton accompagnante',
+          'Reste souple : le jour J, la sécurité de toi et du bébé passe avant tout',
+        ],
+        itemsWo: [
+          'Ci 7eelu weer, bindal sa bëgg-bëgg ak say baat yu yomb',
+          'Waxtaane leen ak sage-femme bi ci consultation prénatale',
+          'Seetsil maternité bi su mënee, ngir xam béréb bi ak règles yi',
+          'Dencal benn copie ci sa carnet de santé te jox benn ki lay ànd',
+          'Nangul coppite : bésu fànnaan, kaaraangeg yow ak doom ji moo jiitu lépp',
+        ],
+      },
+      {
+        type: 'tip',
+        fr: "Prépare aussi ton sac de maternité dès le 8ᵉ mois : carnet de santé, pagnes propres, vêtements du bébé, savon, serviettes hygiéniques, et de quoi boire et manger pour l'accompagnante.",
+        wo: 'Waajal it sa saaku maternité li dale 8eelu weer : carnet de santé, sér yu set, yérey doom ji, saabu, serviettes hygiéniques, ak lu ñu naan ak lekk ngir ki lay ànd.',
+      },
+      {
+        type: 'warning',
+        fr: "Un plan de naissance ne remplace pas le suivi prénatal. Les signes d'alerte (saignements, maux de tête violents, fièvre, perte de liquide, bébé qui bouge moins) imposent de consulter immédiatement, plan ou pas.",
+        wo: 'Plan de naissance du wuutu suivi prénatal. Signes yu alerte (deret, tëj bu tar, yaram wu tàng, ndox muy génn, doom juy yëngu néew) dañuy laaj nga consulter léegi, am plan walla amul.',
+      },
+    ],
+  },
+  {
+    id: 133,
+    category: 'Post-partum',
+    categoryWo: 'Ginnaaw doom',
+    lifeStage: 'Maternité',
+    lifeStageWo: 'Yaayam',
+    lifeSituations: ['postpartum', 'pregnant'],
+    ageRange: 'all',
+    title: 'Soutien post-partum : où trouver de l\'aide après la naissance',
+    titleWo: 'Ndimbal ginnaaw doom : fan la jëli ndimbal ginnaaw juddu gi',
+    description:
+      "Baby blues, épuisement, dépression post-partum : les ressources concrètes pour être soutenue après l'accouchement — famille, bajenu gox, structures de santé et lignes d'écoute.",
+    descriptionWo:
+      'Baby blues, sonn, dépression ginnaaw doom : ndimbal yu wér ngir ñu taxawu la ginnaaw fànnaan — njaboot, bajenu gox, structures de santé ak déglu.',
+    stage: 'pregnant',
+    audio: true,
+    readTime: '10 min',
+    author: 'Équipe SaxalWér',
+    authorWo: 'Ekibu SaxalWér',
+    rating: 4.9,
+    readers: 634,
+    featured: false,
+    tags: ['Post-partum', 'Soutien', 'Baby blues', 'Dépression post-partum', 'Santé mentale'],
+    tagsWo: ['Ginnaaw doom', 'Ndimbal', 'Baby blues', 'Dépression', 'Wér gu xel'],
+    content: [
+      {
+        type: 'heading',
+        fr: 'Après la naissance : demander de l\'aide est normal',
+        wo: 'Ginnaaw juddu gi : laaj ndimbal lu normal la',
+      },
+      {
+        type: 'text',
+        fr: "Les semaines qui suivent l'accouchement sont exigeantes pour le corps et pour le moral. Fatigue intense, pleurs sans raison, sentiment d'être dépassée : ces vécus sont fréquents et ne font pas de toi une mauvaise mère. Être soutenue n'est pas un luxe, c'est un besoin de santé.",
+        wo: 'Ayubés yi topp fànnaan dañu jafe ci yaram ak ci xol. Sonn bu tar, jooy bu amul njeexit, yég ne dara ëpp na la : yëg-yëg yu bare lañu te duñu tax nga doon yaay ju bon. Am ndimbal du lu ëpp, aajo la ci wér.',
+      },
+      {
+        type: 'heading',
+        fr: 'Baby blues ou dépression post-partum ?',
+        wo: 'Baby blues walla dépression ginnaaw doom ?',
+      },
+      {
+        type: 'list',
+        itemsFr: [
+          'Baby blues (50-80 % des mères) : arrive 3-5 jours après la naissance, pleurs et sautes d\'humeur, passe seul en 1 à 2 semaines',
+          'Dépression post-partum (10-15 %) : tristesse intense qui dure plus de 2 semaines, perte d\'intérêt pour le bébé, épuisement constant, pensées noires',
+          'La dépression post-partum se soigne bien — mais elle nécessite une aide professionnelle, pas seulement du repos',
+        ],
+        itemsWo: [
+          'Baby blues (50-80 % yaay yi) : dafay ñëw 3-5 fan ginnaaw juddu, jooy ak coppite xol, dafay jàll boppam ci 1 ba 2 ayubés',
+          'Dépression ginnaaw doom (10-15 %) : naqar wu tar wuy yàgg lu ëpp 2 ayubés, ñàkk yitte ci doom ji, sonn bu sax, xalaat yu ñuul',
+          'Dépression ginnaaw doom dafay faju bu baax — waaye dafa laaj ndimbalu professionnel, du noflaay rekk',
+        ],
+      },
+      {
+        type: 'heading',
+        fr: 'Les ressources concrètes autour de toi',
+        wo: 'Ndimbal yi la wër',
+      },
+      {
+        type: 'list',
+        itemsFr: [
+          'La visite post-natale : prévue dans les 6 semaines après l\'accouchement au centre de santé — parles-y aussi de ton moral, pas seulement du bébé',
+          'La bajenu gox de ton quartier : écoute, conseils et accompagnement vers les soins, gratuitement (demande au poste de santé)',
+          'Les femmes de ta famille et le voisinage : accepter l\'aide pour les repas, le linge et le bébé n\'est pas une faiblesse',
+          'Ton mari ou partenaire : l\'impliquer dans les nuits et les soins du bébé protège ta santé',
+          'Les sages-femmes et médecins : en cas de tristesse durable, ce sont eux qui peuvent évaluer et orienter (psychologue, traitement si besoin)',
+          "L'espace Soutien & écoute de SaxalWér : lignes d'écoute et annuaire de psychologues",
+        ],
+        itemsWo: [
+          'Visite post-natale : ci 6 ayubés ginnaaw fànnaan ci centre de santé — waxal fa it sa xol, du doom ji rekk',
+          'Bajenu gox bu sa gox : déglu, digalante ak gunge ci topptoo, ci dara (laajal ci poste de santé)',
+          'Jigéeni sa njaboot ak dëkkandoo yi : nangu ndimbal ci lekk, fóot ak doom ji du ñàkk doole',
+          'Sa jëkkër walla sa àndandoo : boole ko ci guddi yi ak topptoo doom ji dafay aar sa wér',
+          'Sages-femmes ak doktoor yi : su naqar wi yàggee, ñoo mën a saytu te jubbanti la (psychologue, garab su aajo amee)',
+          'Béréb Soutien & écoute bu SaxalWér : déglu ak annuaire psychologues',
+        ],
+      },
+      {
+        type: 'warning',
+        fr: "Consulte sans attendre si : tristesse ou pleurs au-delà de 2 semaines, pensées de te faire du mal ou d'en faire au bébé, fièvre, saignements abondants, ou seins rouges et douloureux. Ce sont des urgences qui se traitent.",
+        wo: 'Consultez te bul xaar su : naqar walla jooy lu ëpp 2 ayubés, xalaat di lor sa bopp walla doom ji, yaram wu tàng, deret ju bare, walla sein yu xonq te metti. Aajo yu ñuy faj lañu.',
+      },
+      {
+        type: 'tip',
+        fr: "Le rituel du massage post-partum au beurre de karité et la présence des femmes de la famille sont de vrais soutiens — combine-les avec le suivi médical, l'un n'exclut pas l'autre.",
+        wo: 'Pétrisaas ginnaaw doom ak karite ak teewaayu jigéeni njaboot gi, ndimbal yu wér lañu — boole leen ak suivi médical, kenn du tere keneen.',
+      },
+      {
+        type: 'quote',
+        fr: '« Il faut tout un village pour élever un enfant — et pour soutenir sa mère. »',
+        wo: '« Dëkk bépp a koy yar doom — te di taxawu yaayam. »',
+      },
+    ],
+  },
+  {
+    id: 134,
+    category: 'Fertilité',
+    categoryWo: 'Fertilité',
+    lifeStage: 'Conception',
+    lifeStageWo: 'Am doom',
+    lifeSituations: ['trying', 'curious', 'general'],
+    ageRange: '18-45',
+    title: 'Préparer son corps et son esprit à la maternité',
+    titleWo: 'Waajal sa yaram ak sa xel ngir yaayu',
+    description:
+      "Avant même la grossesse, quelques mois de préparation font une vraie différence : bilan préconceptionnel, acide folique, hygiène de vie, équilibre émotionnel et dialogue de couple.",
+    descriptionWo:
+      'Balaa gàtt bi sax, ay weer yu waajal dañuy am njeriñ bu wér : bilan préconceptionnel, acide folique, dundin bu sell, jàmm xel ak waxtaanu sëy.',
+    stage: 'pregnant',
+    audio: true,
+    readTime: '10 min',
+    author: 'Équipe SaxalWér',
+    authorWo: 'Ekibu SaxalWér',
+    rating: 4.9,
+    readers: 728,
+    featured: false,
+    tags: ['Préconception', 'Fertilité', 'Grossesse', 'Préparation', 'Bien-être'],
+    tagsWo: ['Balaa gàtt', 'Fertilité', 'Gàtt', 'Waajal', 'Jàmm'],
+    content: [
+      {
+        type: 'heading',
+        fr: 'Pourquoi se préparer avant la grossesse ?',
+        wo: 'Lu tax waajal balaa gàtt bi ?',
+      },
+      {
+        type: 'text',
+        fr: "Les trois premiers mois de grossesse sont décisifs pour le bébé — souvent avant même que tu saches que tu es enceinte. Préparer son corps 3 à 6 mois à l'avance augmente les chances de concevoir, réduit les risques de complications et permet d'aborder la grossesse plus sereinement.",
+        wo: 'Ñetti weer yu njëkk yu gàtt bi ñoo gën a am solo ngir doom ji — faral la balaa nga xam sax ne dangaa ëmb. Waajal sa yaram 3 ba 6 weer balaa, dafay yokk chances yu am doom, wàññi risques yu complications te tax nga dund gàtt bi ci jàmm.',
+      },
+      {
+        type: 'heading',
+        fr: 'La consultation préconceptionnelle',
+        wo: 'Consultation balaa gàtt',
+      },
+      {
+        type: 'text',
+        fr: "C'est une visite chez la sage-femme ou le médecin AVANT d'arrêter la contraception. Au programme : vérification des vaccins (rubéole, tétanos, hépatite B), dépistages (VIH, syphilis, hépatites), bilan des maladies existantes (diabète, hypertension, drépanocytose) et ajustement des traitements incompatibles avec une grossesse.",
+        wo: 'Seetsi sage-femme walla doktoor BALAA nga bàyyi contraception. Ci programme bi : seet vaccins yi (rubéole, tétanos, hépatite B), dépistages (VIH, syphilis, hépatites), saytu feebar yi am (diabète, tension, drépanocytose) ak jubbanti garab yi dul ànd ak gàtt.',
+      },
+      {
+        type: 'heading',
+        fr: 'Préparer son corps',
+        wo: 'Waajal sa yaram',
+      },
+      {
+        type: 'list',
+        itemsFr: [
+          "Acide folique (vitamine B9) : à commencer au moins 1 mois avant la conception — il prévient des malformations graves du bébé. Disponible en centre de santé, souvent gratuit",
+          'Alimentation variée : céréales complètes, poissons, légumes verts, fruits, lait caillé',
+          "Réduire thé/café, arrêter tabac et alcool — ils diminuent la fertilité et nuisent au bébé",
+          'Atteindre un poids de forme : le surpoids comme la maigreur perturbent l\'ovulation',
+          'Activité physique régulière et sommeil suffisant',
+          'Soigner les dents : les infections dentaires augmentent les risques pendant la grossesse',
+        ],
+        itemsWo: [
+          'Acide folique (vitamine B9) : tàmbali ko lu mat benn weer balaa conception — dafay fagaru malformations yu réy. Am na ci centre de santé, faral gratuit',
+          'Lekk gu naat : céréales complètes, jën, xob yu wert, doomi garab, soow',
+          'Wàññi attaaya/kafe, bàyyi tabak ak sangara — dañuy wàññi fertilité te lor doom ji',
+          'Am poids bu sell : dund gu ëpp walla gu néew dañuy jaxase ovulation',
+          'Jëf yaram bu sax ak nelaw bu doy',
+          'Faj bëñ yi : feebar yu bëñ dañuy yokk risques ci diirub gàtt',
+        ],
+      },
+      {
+        type: 'heading',
+        fr: 'Préparer son esprit et son couple',
+        wo: 'Waajal sa xel ak sa sëy',
+      },
+      {
+        type: 'list',
+        itemsFr: [
+          "Parlez-en à deux : projet, calendrier, partage des rôles — un projet bébé se porte à deux",
+          'Réduire les sources de stress quand c\'est possible : le stress chronique perturbe le cycle',
+          "Prévoir le budget : consultations prénatales, accouchement, layette — anticiper apaise",
+          "S'entourer : identifier les femmes de confiance (mère, sœur, bajenu gox) qui accompagneront",
+          "Accepter que cela puisse prendre du temps : jusqu'à 12 mois d'essais est normal",
+        ],
+        itemsWo: [
+          'Waxtaane ko ñaar : projet bi, kalandriye bi, séddoo liggéey — projet doom, ñaar ñooy ko yor',
+          'Wàññi stress bu mën : stress bu sax dafay jaxase cycle bi',
+          'Waajal xaalis : consultations prénatales, fànnaan, yérey doom — waajal dafay dalal',
+          'Wër sa bopp : xam jigéen ñi nga wóolu (yaay, mag, bajenu gox) ñiy ànd ak yow',
+          'Nangu ne mën na yàgg : ba 12 weer di jéem, lu normal la',
+        ],
+      },
+      {
+        type: 'warning',
+        fr: "Si tu prends un traitement au long cours (épilepsie, hypertension, diabète, dépression...), n'arrête jamais seule : consulte AVANT le projet de grossesse pour adapter le traitement.",
+        wo: 'Su ngay jël garab gu yàgg (épilepsie, tension, diabète, dépression...), bul ko bàyyi sa bopp mukk : consultez BALAA projet gàtt bi ngir jubbanti garab gi.',
+      },
+      {
+        type: 'tip',
+        fr: "Commence dès maintenant à noter tes cycles dans le suivi SaxalWér : connaître ta date d'ovulation est le premier outil pour concevoir — et ces données aideront la sage-femme si besoin.",
+        wo: 'Tàmbali léegi bind say cycles ci suivi SaxalWér : xam sa bésu ovulation mooy jumtukaay bu jëkk ngir am doom — te xibaar yooyu dinañu dimbali sage-femme bi su aajo amee.',
+      },
+    ],
+  },
 ];
 
 function heading(fr: string, wo: string): ArticleSection {
@@ -4750,14 +5464,30 @@ function getUrgencyByCategory(category: string): UrgencyLevel {
 	return 'information';
 }
 
+// Temps de lecture calculé depuis le contenu réel (~170 mots/min, rythme
+// adapté à un texte santé grand public), plutôt que des valeurs figées qui
+// ne suivaient pas les enrichissements successifs des articles.
+function computeReadTime(article: Article, sections: ArticleSection[]): string {
+	const texts: string[] = [article.description];
+	for (const section of sections) {
+		if (section.fr) texts.push(section.fr);
+		else if (section.content) texts.push(section.content);
+		if (section.itemsFr) texts.push(section.itemsFr.join(' '));
+		else if (section.items) texts.push(section.items.join(' '));
+	}
+	const words = texts.join(' ').split(/\s+/).filter(Boolean).length;
+	const minutes = Math.max(1, Math.round(words / 170));
+	return `${minutes} min`;
+}
+
 function enrichArticle(article: Article): Article {
 	const extraSections = buildArticleExtras(article);
-	const extraReadTime = Math.max(2, Math.ceil(extraSections.length / 2));
+	const fullContent = [...article.content, ...extraSections];
 
 	return {
 		...article,
-		readTime: `${parseInt(article.readTime, 10) + extraReadTime} min`,
-		content: [...article.content, ...extraSections],
+		readTime: computeReadTime(article, fullContent),
+		content: fullContent,
 		verified: true,
 		urgencyLevel: getUrgencyByCategory(article.category),
 	};

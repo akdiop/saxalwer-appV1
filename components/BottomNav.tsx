@@ -46,9 +46,9 @@ const TABS: TabDef[] = [
   {
     key: 'profil',
     label: 'Profil',
-    route: '/profil',
+    route: '/samawer',
     icon: 'user',
-    match: (segments) => segments[0] === 'profil',
+    match: (segments) => segments[0] === 'samawer' || segments[0] === 'profil' || segments[0] === 'mes-fiches',
   },
 ];
 

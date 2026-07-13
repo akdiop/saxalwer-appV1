@@ -1,5 +1,6 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import React, { useState } from 'react';
+import { Audio } from 'expo-av';
+import React, { useEffect, useRef, useState } from 'react';
 import {
     FlatList,
     Modal,
@@ -11,7 +12,9 @@ import {
 } from 'react-native';
 import { colors } from '../constants/colors';
 import { useActionTracking, type SavedQuestion } from '../context/ActionTrackingContext';
+import { useApp } from '../context/appcontext';
 import { confirmAction, notify } from '../utils/confirm';
+import { transcribeAudio } from '../utils/transcribeAudio';
 
 interface SavedQuestionsProps {
   topicId?: number;
@@ -24,8 +27,67 @@ export default function SavedQuestions({
 }: SavedQuestionsProps) {
   const { savedQuestions, addQuestion, removeQuestion, getQuestionsByTopic } =
     useActionTracking();
+  const { language } = useApp();
   const [isAddingQuestion, setIsAddingQuestion] = useState(false);
   const [newQuestion, setNewQuestion] = useState('');
+  // Dictée vocale : pour les utilisatrices qui préfèrent (ou ne peuvent que)
+  // parler, la question est enregistrée puis transcrite en texte modifiable.
+  const [isRecording, setIsRecording] = useState(false);
+  const [isTranscribing, setIsTranscribing] = useState(false);
+  const recordingRef = useRef<Audio.Recording | null>(null);
+
+  useEffect(
+    () => () => {
+      recordingRef.current?.stopAndUnloadAsync().catch(() => {});
+    },
+    []
+  );
+
+  const toggleDictation = async () => {
+    if (isRecording) {
+      const active = recordingRef.current;
+      recordingRef.current = null;
+      setIsRecording(false);
+      if (!active) return;
+      try {
+        await active.stopAndUnloadAsync();
+        const uri = active.getURI();
+        if (uri) {
+          setIsTranscribing(true);
+          const transcription = await transcribeAudio(uri, language === 'wo' ? 'wo' : 'fr');
+          setIsTranscribing(false);
+          if (transcription) {
+            setNewQuestion((prev) => (prev.trim() ? `${prev.trim()} ${transcription}` : transcription));
+          } else {
+            notify(
+              'Transcription impossible',
+              "Je n'ai pas pu transcrire l'audio (réseau ?). Tu peux réessayer ou écrire ta question."
+            );
+          }
+        }
+      } catch {
+        setIsTranscribing(false);
+        notify('Audio', "Problème avec l'enregistrement.");
+      }
+      return;
+    }
+
+    try {
+      const permission = await Audio.requestPermissionsAsync();
+      if (!permission.granted) {
+        notify('Micro', "L'accès au micro est nécessaire pour dicter ta question.");
+        return;
+      }
+      await Audio.setAudioModeAsync({ allowsRecordingIOS: true, playsInSilentModeIOS: true });
+      const recording = new Audio.Recording();
+      await recording.prepareToRecordAsync(Audio.RecordingOptionsPresets.HIGH_QUALITY);
+      await recording.startAsync();
+      recordingRef.current = recording;
+      setIsRecording(true);
+    } catch {
+      notify('Audio', "Impossible de démarrer l'enregistrement sur cet appareil.");
+    }
+  };
 
   const topicQuestions = topicTitle
     ? getQuestionsByTopic(topicTitle)
@@ -138,6 +200,27 @@ export default function SavedQuestions({
               maxLength={200}
             />
 
+            <TouchableOpacity
+              style={[styles.dictationButton, isRecording && styles.dictationButtonActive]}
+              onPress={toggleDictation}
+              disabled={isTranscribing}
+              accessibilityRole="button"
+              accessibilityLabel={isRecording ? 'Arrêter la dictée' : 'Dicter ma question'}
+            >
+              <MaterialCommunityIcons
+                name={isRecording ? 'stop-circle' : 'microphone'}
+                size={20}
+                color={isRecording ? colors.white : colors.deepGreen}
+              />
+              <Text style={[styles.dictationText, isRecording && styles.dictationTextActive]}>
+                {isTranscribing
+                  ? 'Transcription en cours...'
+                  : isRecording
+                    ? "J'ai fini — transcrire"
+                    : 'Dicter ma question à voix haute'}
+              </Text>
+            </TouchableOpacity>
+
             <View style={styles.modalFooter}>
               <TouchableOpacity
                 style={styles.buttonSecondary}
@@ -245,6 +328,29 @@ const styles = StyleSheet.create({
     minHeight: 80,
     marginBottom: 16,
     textAlignVertical: 'top',
+  },
+  dictationButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: 'rgba(26,60,52,0.25)',
+    paddingVertical: 11,
+    marginBottom: 16,
+  },
+  dictationButtonActive: {
+    backgroundColor: colors.terracotta,
+    borderColor: colors.terracotta,
+  },
+  dictationText: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: colors.deepGreen,
+  },
+  dictationTextActive: {
+    color: colors.white,
   },
   modalFooter: {
     flexDirection: 'row',
