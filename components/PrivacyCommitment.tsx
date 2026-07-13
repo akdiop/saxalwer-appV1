@@ -1,6 +1,8 @@
 import { Feather, MaterialIcons } from "@expo/vector-icons";
 import React from "react";
-import { Pressable, SafeAreaView, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, SafeAreaView, ScrollView, StyleSheet, Text, View,
+    Image,
+} from 'react-native';
 
 const BASE = {
   beige: "#F5F1E6",
@@ -20,7 +22,11 @@ export default function PrivacyCommitment({ onAccept }: PrivacyCommitmentProps) 
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.logoWrap}>
           <View style={styles.logoCircle}>
-            <Text style={styles.logoText}>SW</Text>
+            <Image
+              source={require('../assets/brand/SAXALWER_Logo_fond-transparent.png')}
+              style={{ width: 100, height: 100 }}
+              resizeMode="contain"
+            />
           </View>
         </View>
 
@@ -100,12 +106,9 @@ const styles = StyleSheet.create({
     marginBottom: 18,
   },
   logoCircle: {
+    // Fond et bordure retirés : le logo se fond dans le fond beige.
     width: 120,
     height: 120,
-    borderRadius: 60,
-    backgroundColor: "#FFFFFF",
-    borderWidth: 1,
-    borderColor: "rgba(26,60,52,0.14)",
     alignItems: "center",
     justifyContent: "center",
   },

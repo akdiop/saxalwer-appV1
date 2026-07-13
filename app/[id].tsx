@@ -23,6 +23,8 @@ import type { PersonalizationContext } from '../context/appcontext';
 import { useApp } from '../context/appcontext';
 import { ARTICLES } from '../data/articles';
 import { fetchArticleReadCounts, recordArticleRead } from '../utils/articleReads';
+import { notify } from '../utils/confirm';
+import { saveMyFiche } from '../utils/myFiches';
 import { getFicheHighlight } from '../data/ficheHighlights';
 
 const BASE = {
@@ -190,7 +192,7 @@ export default function ArticleDetailScreen() {
     if (cat.includes('contraception')) return ['Planning', 'Contraception'];
     if (cat.includes('ménopause') || cat.includes('menopause')) return ['Gynecologie', 'Menopause', 'Endocrinologie'];
     if (cat.includes('grossesse') || cat.includes('post-partum')) return ['Maternite'];
-    if (cat.includes('fertilite') || cat.includes('infertilite')) return ['Gynecologie', 'Fertilite'];
+    if (cat.includes('fertilité') || cat.includes('infertilité') || cat.includes('fertilite') || cat.includes('infertilite')) return ['Fertilité', 'PMA', 'Gynecologie'];
     if (cat.includes('maladies chroniques')) return ['Gynecologie', 'Endocrinologie', 'Consultation'];
     if (cat.includes('ssr')) return ['Gynecologie', 'Planning', 'Consultation'];
     if (cat.includes('foi')) return ['Gynecologie', 'Planning', 'Consultation'];
@@ -400,6 +402,25 @@ export default function ArticleDetailScreen() {
 
         {ficheHighlight && <FicheEducative fiche={ficheHighlight} articleTitle={article.title} />}
 
+        <Pressable
+          onPress={async () => {
+            await saveMyFiche(article);
+            notify(
+              wo ? 'Fiche denc na' : 'Fiche créée',
+              wo
+                ? 'Sa fiche synthétique nekk na ci « Mes fiches » (Mon espace) : mën nga ko séddoo walla imprimer.'
+                : 'Ta fiche synthétique est dans « Mes fiches » (Mon espace) : tu peux la partager ou l’imprimer.'
+            );
+          }}
+          style={({ pressed }) => [styles.createFicheButton, pressed && { opacity: 0.85 }]}
+          accessibilityRole="button"
+        >
+          <Ionicons name="document-text-outline" size={17} color="#1A3C34" />
+          <Text style={styles.createFicheText}>
+            {wo ? 'Sos sama fiche synthétique' : 'Créer ma fiche synthétique'}
+          </Text>
+        </Pressable>
+
         <View style={styles.articleCard}>
           {article.content.map((section, index) => {
             const rawText = language === 'wo' ? section.wo || section.content : section.fr || section.content;
@@ -549,6 +570,19 @@ export default function ArticleDetailScreen() {
 }
 
 const styles = StyleSheet.create({
+  createFicheButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: 'rgba(26,60,52,0.22)',
+    backgroundColor: '#FFFCF7',
+    paddingVertical: 13,
+    marginBottom: 14,
+  },
+  createFicheText: { fontSize: 14, fontWeight: '700', color: '#1A3C34' },
   notFoundSafeArea: {
     flex: 1,
     backgroundColor: BASE.beige,

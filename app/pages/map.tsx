@@ -55,7 +55,7 @@ const TYPE_LABELS: Record<string, { fr: string; wo: string; color: string; bg: s
 const CENTER_TAGS = [
   'Contraception', 'Grossesse', 'IST', 'Gynécologie', 'Pédiatrie',
   'Urgences', 'Dépistage', 'Planning familial', 'Conseils', 'Consultations', 'Cancers', 'Maternité',
-  'Pharmacie',
+  'Pharmacie', 'PMA',
 ];
 
 function typeIcon(type: string) {

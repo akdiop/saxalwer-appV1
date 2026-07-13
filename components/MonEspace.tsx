@@ -1,7 +1,13 @@
 import { Feather } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import React from "react";
-import { Pressable, SafeAreaView, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
+import { Linking, Pressable, SafeAreaView, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
+
+import { useActionTracking } from "../context/ActionTrackingContext";
+import { useApp } from "../context/appcontext";
+import { ARTICLES } from "../data/articles";
+import { confirmAction } from "../utils/confirm";
+import OrientationHistory from "./OrientationHistory";
 
 const C = {
   deepGreen: "#0F3D2E",
@@ -21,6 +27,10 @@ interface MonEspaceProps {
 
 export default function MonEspace({ onBack }: MonEspaceProps) {
   const router = useRouter();
+  const { favorites, resetAppState } = useApp();
+  const { clearHistory } = useActionTracking();
+  // SamaWér et Mon Parcours sont fusionnés : un seul espace, deux onglets.
+  const [tab, setTab] = React.useState<"bienetre" | "parcours">("bienetre");
   const [modeDiscret, setModeDiscret] = React.useState(false);
   const [audioEdu, setAudioEdu] = React.useState(false);
   const [audioCalm, setAudioCalm] = React.useState(false);
@@ -34,6 +44,25 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
     "Les audios d'apaisement m'aident à mieux dormir.",
   ];
 
+  const favoriteArticles = favorites
+    .map((id) => ARTICLES.find((article) => article.id === id))
+    .filter((article): article is (typeof ARTICLES)[number] => Boolean(article))
+    .slice(0, 5);
+
+  const handleEraseData = async () => {
+    const confirmed = await confirmAction({
+      title: "Effacer toutes les données ?",
+      message:
+        "Cela supprimera ton profil, ton parcours, tes favoris, tes fiches et tes préférences enregistrées sur cet appareil.",
+      confirmLabel: "Effacer et quitter",
+      destructive: true,
+    });
+    if (!confirmed) return;
+    clearHistory();
+    await resetAppState();
+    router.replace("/welcome" as never);
+  };
+
   return (
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.container}>
@@ -45,7 +74,11 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
             <View>
               <Text style={styles.title}>{modeDiscret ? "Agenda Santé" : "SamaWér"}</Text>
               <Text style={styles.subtitle}>
-                {modeDiscret ? "Mode discret actif" : "Journal, audio & apaisement — ton espace intime"}
+                {modeDiscret
+                  ? "Mode discret actif"
+                  : tab === "bienetre"
+                    ? "Journal, audio & apaisement — ton espace intime"
+                    : "Profil, favoris & paramètres"}
               </Text>
             </View>
           </View>
@@ -69,6 +102,71 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
           <Switch value={modeDiscret} onValueChange={setModeDiscret} thumbColor="#FFFFFF" trackColor={{ false: "rgba(74,47,39,0.2)", true: C.deepGreen }} />
         </Pressable>
 
+        <View style={styles.tabsRow}>
+          <Pressable
+            onPress={() => setTab("bienetre")}
+            style={[styles.tabBtn, tab === "bienetre" && styles.tabBtnActive]}
+          >
+            <Text style={[styles.tabText, tab === "bienetre" && styles.tabTextActive]}>Bien-être</Text>
+          </Pressable>
+          <Pressable
+            onPress={() => setTab("parcours")}
+            style={[styles.tabBtn, tab === "parcours" && styles.tabBtnActive]}
+          >
+            <Text style={[styles.tabText, tab === "parcours" && styles.tabTextActive]}>Mon parcours</Text>
+          </Pressable>
+        </View>
+
+        {tab === "parcours" ? (
+        <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+          <Section title="Mon profil" icon="user" color={C.deepGreen}>
+            <LinkRow label="Modifier mon profil" sub="Nom, situation, santé" onPress={() => router.push('/edit-profile')} />
+            <LinkRow label="Préférences" sub="Mode simplifié/complet, langue, discret" onPress={() => router.push('/preferences')} />
+            <LinkRow label="Profil numérique" sub="Autonomie & contexte" onPress={() => router.push('/profil-numerique')} />
+          </Section>
+
+          <Section title="Mes contenus" icon="heart" color={C.terracotta}>
+            {favoriteArticles.length === 0 ? (
+              <Text style={styles.bodyText}>Aucun article favori pour l&apos;instant — appuie sur le cœur d&apos;un article pour le garder ici.</Text>
+            ) : (
+              favoriteArticles.map((article) => (
+                <LinkRow
+                  key={article.id}
+                  label={article.title}
+                  sub={article.category}
+                  onPress={() => router.push(`/bibliotheque/${article.id}` as never)}
+                />
+              ))
+            )}
+            <LinkRow label="Mes fiches synthétiques" sub="À partager ou imprimer" onPress={() => router.push('/mes-fiches')} />
+          </Section>
+
+          <Section title="Mon historique" icon="clock" color={C.copper}>
+            <OrientationHistory maxItems={5} />
+          </Section>
+
+          <Section title="Légal & contact" icon="file-text" color={C.green2}>
+            <LinkRow label="Conditions générales d'utilisation" sub="" onPress={() => router.push('/cgu')} />
+            <LinkRow label="Politique de confidentialité" sub="" onPress={() => router.push('/confidentialite')} />
+            <LinkRow label="Mentions légales" sub="" onPress={() => router.push('/mentions-legales')} />
+            <LinkRow label="Nous écrire" sub="contact@saxalwer.com" onPress={() => Linking.openURL('mailto:contact@saxalwer.com')} />
+          </Section>
+
+          <Section title="Paramètres avancés" icon="settings" color={C.cocoa}>
+            <LinkRow label="Notifications, verrou d'app & statistiques" sub="Écran de réglages détaillés" onPress={() => router.push('/profil')} />
+          </Section>
+
+          <Pressable onPress={handleEraseData} style={styles.dangerButton}>
+            <Feather name="trash-2" size={15} color="#B23A2E" />
+            <Text style={styles.dangerText}>Effacer mes données et quitter</Text>
+          </Pressable>
+
+          <View style={styles.footerNote}>
+            <Feather name="lock" size={10} color={`${C.cocoa}66`} />
+            <Text style={styles.footerText}>Tes données ne quittent jamais cet appareil.</Text>
+          </View>
+        </ScrollView>
+        ) : (
         <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
           <Section title="Journal personnel" icon="edit-3" color={C.terracotta}>
             <Text style={styles.bodyText}>{modeDiscret ? "██████ ██████████ ████..." : "Aujourd&apos;hui, je me sens plus à l&apos;écoute de mon corps."}</Text>
@@ -132,6 +230,7 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
             <Text style={styles.footerText}>Tes données ne quittent jamais cet appareil.</Text>
           </View>
         </ScrollView>
+        )}
       </View>
     </SafeAreaView>
   );
@@ -437,5 +536,46 @@ const styles = StyleSheet.create({
   },
   pressed: {
     opacity: 0.9,
+  },
+  tabsRow: {
+    flexDirection: 'row',
+    backgroundColor: '#EDE5D0',
+    borderRadius: 14,
+    padding: 4,
+    marginHorizontal: 20,
+    marginBottom: 10,
+  },
+  tabBtn: {
+    flex: 1,
+    borderRadius: 10,
+    paddingVertical: 10,
+    alignItems: 'center',
+  },
+  tabBtnActive: {
+    backgroundColor: '#0F3D2E',
+  },
+  tabText: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: '#4A2F27',
+  },
+  tabTextActive: {
+    color: '#F5F1E6',
+  },
+  dangerButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: 'rgba(178,58,46,0.35)',
+    paddingVertical: 13,
+    marginTop: 4,
+  },
+  dangerText: {
+    color: '#B23A2E',
+    fontSize: 13,
+    fontWeight: '700',
   },
 });

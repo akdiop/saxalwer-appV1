@@ -25,7 +25,6 @@ import ProfileRowItem from '../components/profile/ProfileRowItem';
 import ProfileStatCard from '../components/profile/ProfileStatCard';
 import { colors } from '../constants/colors';
 import { Fonts } from '../constants/theme';
-import { useActionTracking } from '../context/ActionTrackingContext';
 import { useProfileMock } from '../context/ProfileMockContext';
 import { useApp } from '../context/appcontext';
 import { ARTICLES } from '../data/mockArticles';
