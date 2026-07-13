@@ -137,13 +137,13 @@ export default function SoutienScreen() {
               : 'Pour être mise en contact avec la Bajenu Gox de ton quartier, demande au poste ou centre de santé le plus proche : ce sont eux qui coordonnent le réseau local.'}
           </Text>
           <Pressable
-            onPress={() => router.push('/carte?tag=Planning%20familial' as any)}
+            onPress={() => router.push('/bajenu-gox' as any)}
             style={({ pressed }) => [styles.bajenuButton, pressed && styles.pressed]}
             accessibilityRole="button"
           >
-            <Feather name="map-pin" size={15} color={COLORS.white} />
+            <Feather name="arrow-right" size={15} color={COLORS.white} />
             <Text style={styles.bajenuButtonText}>
-              {wo ? 'Gis centre bi gën a jege' : 'Trouver le centre le plus proche'}
+              {wo ? 'Xool xët Bajenu Gox bi' : 'Découvrir la page Bajenu Gox'}
             </Text>
           </Pressable>
         </View>

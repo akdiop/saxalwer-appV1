@@ -96,6 +96,12 @@ const menuSections = [
         subtitle: 'VBG et santé mentale',
         route: '/soutien',
       },
+      {
+        icon: <MaterialCommunityIcons name="hand-heart-outline" size={22} color={C.sage} />,
+        label: 'Bajenu Gox',
+        subtitle: 'Marraines de quartier & santé communautaire',
+        route: '/bajenu-gox',
+      },
     ],
   },
   {
