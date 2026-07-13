@@ -1,6 +1,5 @@
 import { Feather, Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { markSplashAsShown } from '../utils/splashUtils';
 import { useRouter } from 'expo-router';
 import React from 'react';
 import {
@@ -103,11 +102,6 @@ export default function DevNavigationScreen() {
       await AsyncStorage.removeItem('splash_shown');
       await secureStorage.removeItem('samawer_state');
       // If you use other keys for onboarding, add them here
-      // Reset in-memory flag if needed
-      if (typeof markSplashAsShown === 'function') {
-        // This will only mark as shown, so you may want to reload the app after clearing storage
-      }
-      // Optionally reload app or navigate to splash
       router.replace('/splash');
     } catch (e) {
       console.error('Failed to reset onboarding/splash state', e);
