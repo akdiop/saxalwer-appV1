@@ -17,6 +17,7 @@ import {
 } from 'react-native';
 
 import OrientationHistory from '../components/OrientationHistory';
+import { useActionTracking } from '../context/ActionTrackingContext';
 import NotificationCategoryCard, {
   NotificationFrequency,
 } from '../components/profile/NotificationCategoryCard';
@@ -60,6 +61,7 @@ function ProfilContent() {
     resetProfileMockState,
   } = useProfileMock();
   const { resetAppState, resetOnboarding, appLockEnabled, setAppLockCode, disableAppLock, lockApp } = useApp();
+  const { clearHistory } = useActionTracking();
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [favoritesOpen, setFavoritesOpen] = useState(true);
@@ -139,6 +141,10 @@ function ProfilContent() {
     }
 
     resetProfileMockState();
+    // Vide aussi l'état en mémoire du suivi d'actions ("Votre prochain pas",
+    // questions enregistrées, historique d'orientation), pas seulement le
+    // stockage : sinon la carte réapparaît jusqu'au prochain rechargement.
+    clearHistory();
     await resetAppState();
     resetSplashShown();
     router.replace('/welcome' as never);

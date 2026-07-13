@@ -1,4 +1,5 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
 import React from 'react';
 import {
     StyleSheet,
@@ -17,6 +18,7 @@ interface NextStepProps {
 }
 
 export default function NextStep({ onPress }: NextStepProps) {
+  const router = useRouter();
   const { nextStep, completeOrientation } = useActionTracking();
 
   if (!nextStep) {
@@ -55,6 +57,10 @@ export default function NextStep({ onPress }: NextStepProps) {
       if (confirmed) {
         completeOrientation(nextStep.id);
       }
+    } else if (action?.subjectId) {
+      // Retourne au sujet d'origine de l'action ("Préparer mes questions"
+      // sur un article ramène à cet article, pas au suivi du cycle).
+      router.push(`/bibliotheque/${action.subjectId}` as never);
     } else {
       onPress?.();
     }
