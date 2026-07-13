@@ -1027,6 +1027,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			'saxalwer_saved_questions',
 			'saxalwer_counted_articles',
 			'saxalwer_glossary_suggestions_pending',
+			'saxalwer_my_fiches',
 		]);
 		setState(defaultState);
 	}, []);
