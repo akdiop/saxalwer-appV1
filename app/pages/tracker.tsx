@@ -256,6 +256,36 @@ export default function TrackerScreen() {
 
   const views: TrackerView[] = cd.pillTracking ? ['cycle', 'journal', 'pilule'] : ['cycle', 'journal'];
 
+  const isCycleConfigured = Boolean(cd.lastPeriodDate);
+
+  const cycleDay = useMemo(() => {
+    if (!cd.lastPeriodDate) return null;
+    const cycleLength = cd.cycleLength || 28;
+    const lastPeriod = new Date(cd.lastPeriodDate);
+    lastPeriod.setHours(0, 0, 0, 0);
+    const daysSince = Math.floor((today.getTime() - lastPeriod.getTime()) / 86400000);
+    if (daysSince < 0) return 1;
+    return (daysSince % cycleLength) + 1;
+  }, [cd.lastPeriodDate, cd.cycleLength, today]);
+
+  const currentPhase = useMemo(() => {
+    if (!cycleDay) return null;
+    const cycleLength = cd.cycleLength || 28;
+    const periodLength = cd.periodLength || 5;
+    const ovulationDay = Math.max(periodLength + 1, cycleLength - 14);
+
+    if (cycleDay <= periodLength) {
+      return { label: 'Phase des règles', labelWo: 'Waxtu règles yi' };
+    }
+    if (cycleDay < ovulationDay - 1) {
+      return { label: 'Phase folliculaire', labelWo: 'Waxtu folliculaire' };
+    }
+    if (cycleDay <= ovulationDay + 1) {
+      return { label: 'Ovulation — fenêtre fertile', labelWo: 'Ovulation — waxtu fertile' };
+    }
+    return { label: 'Phase lutéale', labelWo: 'Waxtu lutéale' };
+  }, [cycleDay, cd.cycleLength, cd.periodLength]);
+
   return (
     <SafeAreaView style={styles.safe}>
       <ScrollView contentContainerStyle={styles.scroll}>
