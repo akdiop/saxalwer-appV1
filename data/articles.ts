@@ -5435,6 +5435,381 @@ function buildArticleExtras(article: Article): ArticleSection[] {
 				),
 				...buildCenterSections(article),
 			];
+		case 17:
+			return [
+				heading('Après la prise', 'Ginnaaw nga ko naan'),
+				list(
+					[
+						'De légers saignements ou un décalage de tes prochaines règles sont possibles et ne veulent pas forcément dire qu’elle n’a pas fonctionné.',
+						'Des nausées passagères peuvent survenir dans les heures qui suivent.',
+						'Elle peut être un peu moins efficace chez les femmes en surpoids selon le type utilisé — demande conseil si c’est ton cas.',
+					],
+					[
+						'Deret bu ndaw walla règles yu bees yu wéy mën nañu am te du tekki ne garab bi jëfandikoowul.',
+						'Nausées bu diir tuuti mën na am ci waxtu yi ci topp.',
+						'Mën na gën a néew doole ci jigéen yu am ndoxoy yu bari selon garab bi — laajal ndigal su fekkee mooy sa xaalis.',
+					]
+				),
+				heading('Après, penser à une méthode régulière', 'Ginnaaw, xalaatal méthode bu siiw'),
+				text(
+					'La contraception d’urgence protège seulement ce rapport-là. Si tu la prends souvent, c’est le bon moment d’en parler à une professionnelle pour trouver une méthode régulière adaptée à ta vie.',
+					'Contraception d’urgence dafay aar rapport boobu rekk. Bu nga ko naanee bu bari, mooy waxtu wu baax ngir waxtaan ak jiganaaw ngir gis méthode bu siiw bu méngoo ak sa dund.'
+				),
+				warning(
+					'Si tes règles ont plus de 7 jours de retard, si tu as une douleur intense ou inhabituelle d’un côté du ventre, un test de grossesse ou une consultation permettent d’écarter une grossesse, y compris une grossesse extra-utérine.',
+					'Su sa règles yi weesoo 7 fan retard, su nga am mettit bu tar walla bu dul siiw ci benn wetu biir, test gàtt walla consultation mën nañu wóor ndax amul ëmb, ci lu jëm itam ci ëmb bu génn utérus bi.'
+				),
+				...buildCenterSections(article),
+			];
+		case 18:
+			return [
+				heading('Faire le test au bon moment', 'Def test bi ci waxtu wu jub'),
+				list(
+					[
+						'Un test urinaire est le plus fiable à partir du premier jour de retard de règles.',
+						'Fais-le de préférence le matin, quand les urines sont plus concentrées.',
+						'Un test très précoce peut donner un faux négatif : recommence quelques jours plus tard si le doute persiste.',
+					],
+					[
+						'Test ci saw mooy gën a wóor li dale ci bés bu njëkk bu retard règles.',
+						'Defal ko ci suba, waxtu bu saw bi gën a dëgër.',
+						'Test bu njëkk lool mën na jox faux négatif : delluwaatal ay fan ci kanam su duda bi wéyee.',
+					]
+				),
+				heading('Si le test est positif', 'Su test bi wóoree'),
+				text(
+					'Prends rendez-vous pour une première consultation prénatale le plus tôt possible, idéalement avant 12 semaines. On y vérifie ta santé, la date prévue et on te propose un bilan adapté.',
+					'Jëlal rendez-vous ngir consultation prénatale bu njëkk bu gaaw, gën na bala 12 semaines. Foofu dañuy seetaan sa wér-gi-yaram, bés bi war a am ak bilan bu méngoo.'
+				),
+				tip(
+					'La prise d’acide folique dès que tu envisages ou découvres une grossesse aide au bon développement du bébé — demande-en à une professionnelle de santé.',
+					'Naan acide folique ci saa si ngay xalaat walla gis nga ëmb dafay dimbali doom bi mag bu baax — laajal ko ci jiganaaw wér-gi-yaram.'
+				),
+				warning(
+					'Une douleur intense d’un seul côté du ventre, des saignements abondants ou un malaise en début de grossesse doivent être vus rapidement, pour écarter une grossesse extra-utérine.',
+					'Mettit bu tar ci benn wetu biir rekk, deret bu bari walla ngëlén ci njëkk ëmb war nañu ñu leen seetaan bu gaaw, ngir wóor ndax amul ëmb bu génn utérus bi.'
+				),
+				...buildCenterSections(article),
+			];
+		case 19:
+			return [
+				heading('Les options selon les symptômes', 'Options yi selon symptômes yi'),
+				list(
+					[
+						'Sans symptôme gênant : une simple surveillance régulière suffit souvent.',
+						'Règles abondantes ou douloureuses : des traitements médicaux peuvent réduire les saignements avant d’envisager autre chose.',
+						'Gêne importante ou désir de grossesse compliqué par le fibrome : une intervention peut être discutée selon la taille et la position.',
+					],
+					[
+						'Su amul symptôme buy tox : xool bu sax rekk daf a doy ci ëpp.',
+						'Règles yu bari walla yu metti : garab yu médical mën nañu wàññi deret bi bala xalaat leneen.',
+						'Coono bu réy walla bëgg-bëgg ëmb bu jafe ndax fibrome bi : opération mën na am waxtaan selon tolluwaay ak bérab bi.',
+					]
+				),
+				tip(
+					'En cas de règles très abondantes de façon répétée, manger des aliments riches en fer (viande, poisson, légumes verts, dattes) aide à limiter la fatigue liée à l’anémie.',
+					'Su règles yu bari di dellusi ay yoon, lekk lu am fer (yàpp, jën, verdure, tàndarma) dafay dimbali wàññi tàyyeel bu jëm ci anémie.'
+				),
+				...buildCenterSections(article),
+			];
+		case 20:
+			return [
+				heading('Bien réagir face à un changement', 'Jëf bu jub bu soppeeku am'),
+				list(
+					[
+						'Évite les douches vaginales internes : elles perturbent l’équilibre naturel et favorisent les infections plutôt que de les prévenir.',
+						'Préfère des sous-vêtements en coton et évite les protections parfumées.',
+						'Ne commence pas un traitement sans avis, même vendu librement : la cause doit d’abord être identifiée.',
+					],
+					[
+						'Moytu duuj vagin bi ci biir : dañuy yàq ndaje bu ndaje bi te dañuy indi feebar diko fagaru.',
+						'Tànnal yère yu coton te moytu protections yu am xeeñ.',
+						'Bul tàmbali garab bu amul avis, doonte ñuy jaay ko librement : lu ko waral war naa ñu ko xam ci njëkk.',
+					]
+				),
+				heading('Ce qu’une consultation permet', 'Li consultation mën a def'),
+				text(
+					'Un prélèvement simple et rapide permet d’identifier la cause exacte — mycose, vaginose bactérienne ou IST — et donc de proposer le bon traitement. Si une IST est confirmée, le ou la partenaire doit aussi être dépisté·e et traité·e.',
+					'Prélèvement bu yomb te gaaw mën na wone lu ko waral ci wàll — mycose, vaginose bactérienne walla IST — te jox garab bu jub. Su IST wóoree, partenaire bi itam war naa ñu ko saytu te faj ko.'
+				),
+				...buildCenterSections(article),
+			];
+		case 21:
+			return [
+				heading('Des gestes qui aident au quotidien', 'Jëf yiy dimbali ci bés bu nekk'),
+				list(
+					[
+						'Garder des horaires de sommeil réguliers, même le week-end.',
+						'Limiter la caféine et l’alcool en fin de journée, qui perturbent le sommeil et peuvent accentuer les bouffées de chaleur.',
+						'Une pièce fraîche et des vêtements légers la nuit aident à mieux dormir malgré les bouffées de chaleur.',
+						'Une activité physique douce et régulière améliore souvent l’humeur et la qualité du sommeil.',
+					],
+					[
+						'Sax ci waxtu nelaw yu sax, doonte week-end.',
+						'Wàññi caféine ak alcool ci njeexital bés bi, dañuy yàq nelaw te yokk bouffées de chaleur yi.',
+						'Néeg bu sedd ak yère yu woyof guddi dañuy dimbali nelaw doonte bouffées de chaleur yi am.',
+						'Tàggat-yaram bu woyof te bu sax dafay dimbali humeur ak nelaw.',
+					]
+				),
+				tip(
+					'Parler du sommeil, de l’anxiété ou de l’humeur en consultation n’est jamais un détail sans importance : des solutions simples (traitement, accompagnement) existent souvent.',
+					'Wax ci nelaw, anxiété walla humeur ci consultation du mbir bu amul solo : solutions yu yomb (garab, ndimbal) am na ci ëpp.'
+				),
+				warning(
+					'Si la tristesse devient envahissante, si tu perds goût à tout ou si des pensées sombres apparaissent, parles-en rapidement à une professionnelle de santé ou à une personne de confiance : ce n’est pas une faiblesse, c’est un signal à prendre au sérieux.',
+					'Su naqar di yokk lool, su la neex sotoo ci lépp walla xalaat yu bon feeñ, waxal ko bu gaaw ak jiganaaw wér-gi-yaram walla nit ku nga wóolu : du néew-doole, mooy firnde bu war a jàppe ci solo.'
+				),
+				...buildCenterSections(article),
+			];
+		case 22:
+			return [
+				heading('Reconnaître les signes de pression ou de contrôle', 'Xàmmee firnde u pression walla contrôle'),
+				list(
+					[
+						'Être isolée de sa famille ou de ses ami·e·s, ou surveillée en permanence.',
+						'Se sentir obligée d’accepter un rapport pour éviter des reproches, du chantage ou de la violence.',
+						'Avoir peur de dire non ou de poser une limite.',
+					],
+					[
+						'Ñu la teg ci wet sa njaboot walla say xarit, walla ñu la topp ci saa su nekk.',
+						'Yëg ne dangay wara nangu rapport ngir moytu ñaan, chantage walla fitna.',
+						'Ragal wax déedéet walla tere sa limite.',
+					]
+				),
+				heading('Où trouver de l’aide', 'Fan la jëli ndimbal'),
+				text(
+					'Si tu te reconnais dans ces situations, tu n’es pas seule et ce n’est pas de ta faute. Le hub « Soutien & écoute » de l’application regroupe des ressources et des contacts pour les violences basées sur le genre.',
+					'Su nga gis sa bopp ci xaalis yii, doo la kenn te du sa bàkkaar. Bërëb « Soutien & écoute » ci application bi dafa dajale ressources ak contacts ngir fitna yu aju ci séy.'
+				),
+				tip(
+					'Parler à une seule personne de confiance — amie, membre de la famille, professionnelle — est déjà un premier pas important.',
+					'Wax ak benn nit ku nga wóolu — xarit, waa njaboot, jiganaaw — mooy jërël njëkk bu am solo.'
+				),
+				...buildCenterSections(article),
+			];
+		case 23:
+			return [
+				heading('Gérer les douleurs et les crevasses', 'Jëf ci mettit ak crevasses yi'),
+				list(
+					[
+						'Vérifie que le bébé prend bien tout le mamelon et pas seulement le bout, ce qui limite souvent la douleur.',
+						'Une goutte de lait maternel étalée sur le mamelon après la tétée peut aider à cicatriser.',
+						'En cas de seins engorgés, une compresse tiède avant la tétée et une compresse fraîche après peuvent soulager.',
+					],
+					[
+						'Xoolal ndax doom bi jàpp naa ween wépp, du bopp bi rekk, loolu dafay wàññi mettit yu bare.',
+						'Meew bu ndaw bu ñu tegg ci ween wi ginnaaw doom bi naan mën na dimbali cicatrisation.',
+						'Su ween yi rëyee, compresse bu tàng bala doom bi naan ak compresse bu sedd ginnaaw mën nañu dalal.',
+					]
+				),
+				heading('Si l’allaitement n’est pas possible ou pas choisi', 'Su allaitement mënatul walla nga tannul ko'),
+				text(
+					'Nourrir son bébé au lait infantile est un choix tout aussi valable. Ce qui compte, c’est que le bébé grandisse bien et que toi tu ailles bien : il n’y a aucune faute à ne pas allaiter ou à arrêter.',
+					'Lekkal doom bi ak meew infantile mooy tànn bu am solo itam. Li am solo mooy doom bi mag bu baax te yaw nekk bu baax : amul bàkkaar bu doo allaiter walla bu ko bàyyi.'
+				),
+				...buildCenterSections(article),
+			];
+		case 24:
+			return [
+				heading('Se remettre physiquement', 'Delluwaat ci yaram'),
+				text(
+					'Un léger saignement peut durer quelques jours à quelques semaines. Les règles reviennent généralement dans les 4 à 6 semaines. Il est possible de retomber enceinte avant leur retour, donc parle de contraception avec une professionnelle si tu ne souhaites pas de grossesse immédiate.',
+					'Deret bu ndaw mën na yàgg ay fan ba ay semaine. Règles yi dañuy dellusi ci diggante 4 ba 6 semaines. Mën nga mën a ëmb bala règles yi dellusi, wax ci contraception ak jiganaaw su bëggoo ëmb ci saa si.'
+				),
+				heading('Traverser l’épreuve émotionnellement', 'Jaar ci nattu bi ci xol'),
+				list(
+					[
+						'La tristesse, la colère ou le sentiment de vide sont des réactions normales, quelle que soit l’avancée de la grossesse.',
+						'Il n’y a pas de « bonne durée » pour faire son deuil : chacune avance à son rythme.',
+						'En parler avec ton ou ta partenaire, une personne de confiance ou une professionnelle peut alléger le poids de cette épreuve.',
+					],
+					[
+						'Naqar, mer walla yëg xóom yépp lañu réaction yu jub, doonte ëmb bi mana yagg.',
+						'Amul « diir bu baax » ngir jaar ci deuil bi : ku nekk am na sa rythme.',
+						'Wax ko ak sa partenaire, nit ku nga wóolu walla jiganaaw mën na woyofal diis bu nattu bii.',
+					]
+				),
+				tip(
+					'La majorité des femmes qui vivent une fausse couche ont ensuite une grossesse qui se déroule bien : cette épreuve ne dit rien de tes chances futures.',
+					'Xaaj bu bari ci jigéen yi jaar ci fausse couche am nañu ëmb bu wéy bu baax : nattu bii waxul dara ci say chances ci kanam.'
+				),
+				...buildCenterSections(article),
+			];
+		case 101:
+			return [
+				heading('Des gestes qui soulagent au quotidien', 'Jëf yiy dalal ci bés bu nekk'),
+				list(
+					[
+						'La chaleur (bouillotte, linge tiède) sur le bas-ventre détend les muscles et calme souvent la douleur.',
+						'Une activité douce (marche, étirements) peut aider plus que le repos strict.',
+						'Une bonne hydratation et un repos suffisant soutiennent le corps pendant les épisodes douloureux.',
+					],
+					[
+						'Tàngoor (bouillotte, tuur bu tàng) ci suuf biir dafay woyofal muscles yi te dalal metit bi.',
+						'Jëf bu woyof (dox, étirements) mën na dimbali ëpp noflaay bu wéddu.',
+						'Naan ndox lu doy ak noflaay lu doy dañuy dimbali yaram bi ci waxtu metit yi.',
+					]
+				),
+				heading('Quand consulter', 'Kañ nga wara konsulte'),
+				list(
+					[
+						'Douleur si intense qu’elle empêche de vivre normalement.',
+						'Douleur nouvelle en dehors des règles, ou pendant les rapports.',
+						'Douleur d’un seul côté associée à un retard de règles : à faire vérifier rapidement.',
+						'Fièvre associée à la douleur pelvienne.',
+					],
+					[
+						'Metit bu tar lool ba tere nga dund bu jub.',
+						'Metit bu bees ci biti règles, walla ci jamono jëkkër.',
+						'Metit ci benn wetu biir rekk ànd ak retard règles : war naa ñu ko seetaan bu gaaw.',
+						'Tàngoor ànd ak metit ci biir bi.',
+					]
+				),
+				...buildCenterSections(article),
+			];
+		case 102:
+			return [
+				heading('Bien réagir face à un changement', 'Jëf bu jub bu soppeeku am'),
+				list(
+					[
+						'Les pertes deviennent souvent plus abondantes et élastiques autour de l’ovulation : c’est normal.',
+						'Évite les douches vaginales internes et les savons parfumés, qui fragilisent l’équilibre naturel.',
+						'Des sous-vêtements en coton et un séchage soigneux après la toilette limitent les irritations.',
+					],
+					[
+						'Set yi dañuy bari te yoor ci waxtu ovulation : dafa baax.',
+						'Moytu duuj ci biir vagin ak savon yu am xeeñ, dañuy yàq ndaje bu boppam.',
+						'Yère yu coton ak wow bu baax ginnaaw setal wàññi na irritations.',
+					]
+				),
+				tip(
+					'Note la couleur, l’odeur et le moment d’apparition d’un changement : ces détails aident beaucoup une professionnelle à identifier la cause rapidement.',
+					'Bindal melo, xeeñ ak waxtu bu soppeeku bi feeñee : detay yii dañuy dimbali lool jiganaaw ngir xam lu ko waral bu gaaw.'
+				),
+				...buildCenterSections(article),
+			];
+		case 103:
+			return [
+				heading('Se protéger efficacement', 'Aar sa bopp bu jub'),
+				list(
+					[
+						'Le préservatif (masculin ou féminin) reste le seul moyen de se protéger à la fois d’une grossesse non désirée et des IST.',
+						'Combiner préservatif et une autre méthode contraceptive offre une double protection.',
+						'Un dépistage IST régulier, surtout après un nouveau partenaire, est un réflexe de santé responsable.',
+					],
+					[
+						'Préservatif (bu góor walla bu jigéen) mooy rekk doole bu lay aar ci ëmb bu nga bëggul ak IST yi.',
+						'Boole préservatif ak beneen méthode contraceptive dafay jox aar bu ñaari yoon.',
+						'Saytu IST bu sax, rawatina ginnaaw partenaire bu bees, mooy jëf bu am solo ci wér-gi-yaram.',
+					]
+				),
+				heading('Douleur ou gêne : des solutions existent', 'Metit walla coono : am na solutions'),
+				text(
+					'La douleur pendant les rapports n’est jamais à minimiser. Sécheresse, manque de préliminaires, infection ou tension musculaire peuvent l’expliquer, et une professionnelle peut t’aider à en trouver la cause et la solution adaptée.',
+					'Metit ci jamono jëkkër du dara lu ñu war a moytu. Wow, ñàkk préliminaires, feebar walla tension muscles mën koo waral, te jiganaaw mën na la dimbali gis lu ko waral ak solution bu jub.'
+				),
+				...buildCenterSections(article),
+			];
+		case 104:
+			return [
+				heading('Le déroulement du dépistage', 'Naka saytu biy doxe'),
+				list(
+					[
+						'Le frottis ou le test HPV se fait en quelques minutes lors d’une consultation, sans anesthésie.',
+						'Il peut être un peu inconfortable mais n’est normalement pas douloureux.',
+						'La fréquence recommandée dépend de ton âge et des résultats précédents : une professionnelle te l’indiquera.',
+					],
+					[
+						'Frottis walla test HPV dafay am ci ay minutes ci consultation, amul anesthésie.',
+						'Mën na tuuti coono waaye normalement du metti.',
+						'Fréquence bi ñu digal dafay aju ci sa at ak résultats yu jëkk : jiganaaw dinga ko wone.',
+					]
+				),
+				heading('Si le résultat est anormal', 'Su résultat bi dul normal'),
+				text(
+					'Un résultat anormal ne veut pas dire cancer : le plus souvent, il s’agit de cellules à surveiller ou à traiter simplement. Un suivi rapproché permet d’intervenir tôt, avant que quoi que ce soit ne devienne grave.',
+					'Résultat bu dul normal waxul cancer : ci ëpp, dañu koy seetaan walla faj ci wàll bu yomb. Toppatoo bu jege dafay may ñu jëf ci njëkk, bala dara du am.'
+				),
+				...buildCenterSections(article),
+			];
+		case 105:
+			return [
+				heading('Les bons gestes au quotidien', 'Jëf yu baax ci bés bu nekk'),
+				list(
+					[
+						'Laver uniquement l’extérieur (vulve) à l’eau tiède, une fois par jour suffit.',
+						'Essuyer d’avant en arrière après être allée aux toilettes.',
+						'Préférer les sous-vêtements en coton et éviter les vêtements trop serrés.',
+						'Changer régulièrement les protections pendant les règles.',
+					],
+					[
+						'Raxasal ci biti (vulve) rekk ak ndox mu tàng, benn yoon ci bés bi doy na.',
+						'Fóotal jëme kanam ba ginnaaw ginnaaw ngay dem ci wanag.',
+						'Tànnal yère yu coton te moytu yère yu njool lool.',
+						'Soppi protections yi bu sax ci weer.',
+					]
+				),
+				tip(
+					'Il n’y a pas besoin de produit spécial pour « sentir bon » : un corps en bonne santé a sa propre odeur naturelle, et vouloir la faire disparaître fragilise souvent l’équilibre intime.',
+					'Soxlawuñu produit spécial ngir « am xeeñ bu neex » : yaram bu wér am na xeeñam bu boppam, te bëgg koo dindi dafay yàq ndaje bu séy bi.'
+				),
+				...buildCenterSections(article),
+			];
+		case 106:
+			return [
+				heading('Se préparer avant d’arriver', 'Waajal balaa ngay dem'),
+				list(
+					[
+						'Si possible, fais-toi accompagner et évite de conduire toi-même en cas de douleur intense ou de malaise.',
+						'Note l’heure de début des symptômes, leur intensité et ce qui les a déclenchés si tu t’en souviens.',
+						'Emporte une pièce d’identité et, si tu en as, ton carnet de santé ou de grossesse.',
+					],
+					[
+						'Su mën nga, nangul ku la àndal te bul jog bopp bu amee metit bu tar walla ngëlén.',
+						'Bindal waxtu symptômes yi tàmbalee, seen doole ak li leen indi su nga ko fàttaliku.',
+						'Yóbbaale kart identité ak, su nga ko amee, sa carnet santé walla gàtt.',
+					]
+				),
+				...buildCenterSections(article),
+			];
+		case 107:
+			return [
+				heading('Repères selon les grandes étapes de vie', 'Firnde selon étape yu mag ci dund'),
+				list(
+					[
+						'18-24 ans : vaccination HPV si non déjà faite, dépistage IST selon activité sexuelle, suivi gynécologique de base.',
+						'25-39 ans : frottis ou test HPV régulier, suivi contraceptif ou de fertilité selon le projet de vie.',
+						'40 ans et plus : suivi renforcé (tension, poids, examen des seins), attention aux premiers signes de la périménopause.',
+					],
+					[
+						'18-24 at : vaccination HPV su amagul, saytu IST selon activité sexuelle, suivi gynécologique bu njëkk.',
+						'25-39 at : frottis walla test HPV bu sax, suivi contraceptif walla fertilité selon projet de dund.',
+						'40 at ak lu ëpp : suivi bu doole (tension, tolluwaay, seetu wën), gëstu firnde yu njëkk yu périménopause.',
+					]
+				),
+				...buildCenterSections(article),
+			];
+		case 108:
+			return [
+				heading('Des habitudes simples qui font une différence', 'Aada yu yomb yiy soppi lu bare'),
+				list(
+					[
+						'Un sommeil régulier et suffisant reste l’un des piliers les plus sous-estimés du bien-être.',
+						'Une alimentation variée, sans culpabilité, nourrit autant le corps que le moral.',
+						'Prendre quelques minutes chaque jour pour soi, sans écran, aide à se recentrer.',
+					],
+					[
+						'Nelaw bu sax te bu doy mooy benn ci pilier yi ñuy jàppe ci suuf.',
+						'Lekk bu wuute, amul gàcce, dafay yëngal yaram ak xel.',
+						'Jëlal ay minutes bés bu nekk ngir sa bopp, amul écran, dafay dimbali nga dellu ci sa bopp.',
+					]
+				),
+				tip(
+					'Se comparer en permanence aux corps ou vies vues sur les réseaux sociaux abîme souvent l’estime de soi : ce que tu vois n’est presque jamais la réalité complète.',
+					'Comparer sa bopp ci saa su nekk ak yaram walla dund yi ñuy gis ci réseaux sociaux dafay yàq xam-sa-bopp : li ngay gis du ci ëpp réalité bu mat.'
+				),
+				...buildCenterSections(article),
+			];
 		default:
 			return buildCenterSections(article);
 	}
