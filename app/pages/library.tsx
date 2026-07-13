@@ -146,6 +146,15 @@ export default function LibraryScreen() {
   }, []);
   const [tagFilter, setTagFilter] = React.useState(urlTag);
 
+  // Expo Router reste sur la meme instance d'ecran quand seul le parametre
+  // change (ex: on tape "Explorer les methodes" depuis l'accueil alors que
+  // /bibliotheque est deja monte) : sans cet effet, le filtre garde son
+  // ancienne valeur et les articles dedies ne s'affichent jamais.
+  React.useEffect(() => {
+    setTagFilter(urlTag);
+    setSearchQuery(urlTag);
+  }, [urlTag]);
+
   const filteredArticles = React.useMemo(() => {
     return ARTICLES.filter((a) => {
       if (activeTab === 'PourToi') {

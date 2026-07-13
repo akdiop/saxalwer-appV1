@@ -577,7 +577,7 @@ const styles = StyleSheet.create({
     paddingBottom: 100,
   },
   discreteLayer: {
-    opacity: 0.38,
+    opacity: 0.06,
   },
   hero: {
     position: 'relative',

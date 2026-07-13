@@ -34,6 +34,7 @@ import {
 } from '../context/appcontext';
 import { ARTICLES, type Article } from '../data/articles';
 import { GLOSSARY } from '../data/glossary';
+import { MYTHS_REALITIES } from '../data/mythsRealities';
 import { PATHOLOGY_TRIGGERS } from '../data/pathologyTriggers';
 import {
     requestChatAssistantReply,
@@ -624,6 +625,25 @@ function scoreArticleRelevance(text: string) {
   return [...scores.entries()]
     .sort((a, b) => b[1] - a[1])
     .map(([id]) => id);
+}
+
+// Passe les verdicts "Mythe ou réalité" déjà validés par l'app comme
+// contexte de vérité pour l'assistant, afin qu'il ne contredise jamais
+// une idée reçue déjà traitée ailleurs dans SaxalWér.
+function findRelevantMyths(text: string) {
+  const lower = text.toLowerCase();
+  const words = lower.split(/[^a-zàâäéèêëïîôöùûüçñ]+/i).filter((w) => w.length > 3);
+
+  return MYTHS_REALITIES.filter((card) => {
+    const haystack = `${card.category} ${card.statementFr}`.toLowerCase();
+    return words.some((word) => haystack.includes(word));
+  })
+    .slice(0, 3)
+    .map((card) => ({
+      statement: card.statementFr,
+      verdict: card.verdict,
+      explanation: card.explanationFr,
+    }));
 }
 
 function findDefinition(text: string): { fr: string; wo: string } | null {
@@ -1228,6 +1248,7 @@ export default function ChatScreen() {
   const recordingTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const symptomFlowRef = useRef<{ flow: SymptomFlow; step: number; answers: string[] } | null>(null);
   const pendingTopicRef = useRef<string | null>(null);
+  const answerCacheRef = useRef<Map<string, ChatAssistantReply>>(new Map());
 
   const getFirstName = useCallback(() => {
     const fullName = userProfile.name?.trim();
@@ -2073,42 +2094,35 @@ export default function ChatScreen() {
           return generateLocalResponse(userText, imageUri);
         }
 
-        // Dernière réponse du questionnaire : le palier local (pathologie de
-        // référence + mots-clés de gravité) sert de plancher, l'assistant
-        // rédige la synthèse chaleureuse à partir des réponses collectées.
-        const nextAnswers = [...activeFlow.answers, userText];
-        const severe = isSevere(nextAnswers, activeFlow.flow);
-        const matchedPathology = getMatchedPathology(activeFlow.flow, severe);
-        const floorUrgency = matchedPathology?.baseUrgency ?? 'information';
-        const flowArticles = ARTICLES.filter((article) =>
-          activeFlow.flow.articleIds.includes(article.id)
-        );
-        const questions = wo ? activeFlow.flow.questionsWo : activeFlow.flow.questionsFr;
-        const synthesisMessage = [
-          wo
-            ? 'Tontu naa laaj yi ci sama symptômes :'
-            : 'Voici mes réponses aux questions sur mes symptômes :',
-          ...questions.map(
-            (question, index) => `- ${question} ${nextAnswers[index] ?? ''}`
-          ),
-          wo
-            ? 'Mën nga ma leeral lu mën a doon ak lu ma war a def ?'
-            : "Peux-tu m'expliquer ce que ça peut être et ce que je devrais faire ?",
-        ].join('\n');
+      // Une meme question posee deux fois dans la conversation doit recevoir
+      // la meme reponse : le LLM etant non-deterministe, on rejoue la reponse
+      // deja donnee plutot que de risquer une formulation differente (voire
+      // contradictoire) sur un sujet de sante.
+      const cacheKey = `${wo ? 'wo' : 'fr'}::${userText.trim().toLowerCase()}`;
+      const cachedReply = answerCacheRef.current.get(cacheKey);
+      if (cachedReply) {
+        return buildGenerativeMessage(cachedReply, fallbackArticles, fallbackLocationTags);
+      }
+
+      try {
+        const reply = await requestChatAssistantReply({
+          message: userText,
+          language: wo ? 'wo' : 'fr',
+          lifeStage,
+          discreteMode,
+          recentMessages: buildRecentMessagesForAssistant(userText, imageUri),
+          articleCandidates: fallbackArticles,
+          glossaryCandidates: buildGlossaryCandidates(userText),
+          mythCandidates: findRelevantMyths(userText),
+          personalization,
+          userProfile,
+          sensitiveOrientation,
+        });
 
         const reply = await tryAssistantReply(synthesisMessage, flowArticles, imageUri);
         if (reply) {
-          symptomFlowRef.current = null;
-          const flooredSeverity = maxUrgency(floorUrgency, reply.severity);
-          const needsReferral =
-            flooredSeverity === 'consultation' ||
-            flooredSeverity === 'prioritaire' ||
-            flooredSeverity === 'urgence';
-          return buildGenerativeMessage(
-            { ...reply, severity: flooredSeverity },
-            flowArticles,
-            needsReferral ? activeFlow.flow.locationTags : null
-          );
+          answerCacheRef.current.set(cacheKey, reply);
+          return buildGenerativeMessage(reply, fallbackArticles, fallbackLocationTags);
         }
 
         return generateLocalResponse(userText, imageUri);

@@ -170,7 +170,7 @@ export default function TrackerScreen() {
   }, []);
 
   const [view, setView] = useState<TrackerView>('cycle');
-  const [selectedDay] = useState(() => today.getDate());
+  const [selectedDateKey, setSelectedDateKey] = useState(() => toDateKey(today));
   const [selectedMood, setSelectedMood] = useState<string | null>(null);
   const [selectedFlow, setSelectedFlow] = useState<number | null>(null);
   const [showSymptomLogger, setShowSymptomLogger] = useState(false);
@@ -181,26 +181,26 @@ export default function TrackerScreen() {
 
   const cd = cycleData;
 
-  // Cycle configuré dès qu'une date de dernières règles existe ; longueurs
-  // par défaut (28/5) quand elles n'ont pas encore été renseignées, pour que
-  // le jour de cycle et la phase se calculent quand même.
-  const lastPeriod = cd.lastPeriodDate ? new Date(`${cd.lastPeriodDate}T00:00:00`) : null;
-  const isCycleConfigured = Boolean(lastPeriod && !Number.isNaN(lastPeriod.getTime()));
-  const effectiveCycleLength = cd.cycleLength > 0 ? cd.cycleLength : 28;
-  const cycleDay = isCycleConfigured
-    ? ((Math.floor((today.getTime() - (lastPeriod as Date).getTime()) / 86400000) %
-        effectiveCycleLength) +
-        effectiveCycleLength) %
-        effectiveCycleLength +
-      1
-    : null;
-  const currentPhase = cycleDay
-    ? CYCLE_PHASES[
-        cycleDay <= 5 ? 0 : cycleDay <= 13 ? 1 : cycleDay <= 16 ? 2 : 3
-      ]
-    : null;
+  const handleSelectJournalDate = (key: string) => {
+    setSelectedDateKey(key);
+    const existing = cd.dailyLogs?.[key];
+    setSelectedMood(existing?.mood ?? null);
+    setSelectedFlow(existing?.flow ?? null);
+  };
 
-  const selectedDateKey = toDateKey(new Date(today.getFullYear(), today.getMonth(), selectedDay));
+  const togglePeriodDate = (key: string) => {
+    const nextDates = new Set(cd.periodDates || []);
+    if (nextDates.has(key)) {
+      nextDates.delete(key);
+    } else {
+      nextDates.add(key);
+    }
+    const sortedDates = Array.from(nextDates).sort();
+    updateCycleData({
+      periodDates: sortedDates,
+      lastPeriodDate: sortedDates.length > 0 ? sortedDates[sortedDates.length - 1] : null,
+    });
+  };
 
   const pillStreak = useMemo(() => {
     let streak = 0;
@@ -379,13 +379,20 @@ export default function TrackerScreen() {
                   const isPeriodDay = periodDatesSet.has(key);
 
                   return (
-                    <View
+                    <Pressable
                       key={key}
+                      onPress={() => togglePeriodDate(key)}
                       style={[
                         styles.periodDayCell,
                         isToday && !isPeriodDay && styles.periodDayCellToday,
                         isPeriodDay && styles.periodDayCellPeriod,
                       ]}
+                      accessibilityRole="button"
+                      accessibilityLabel={
+                        isPeriodDay
+                          ? `Retirer le ${day.getDate()} des jours de règles`
+                          : `Marquer le ${day.getDate()} comme jour de règles`
+                      }
                     >
                       <Text
                         style={[
@@ -396,10 +403,15 @@ export default function TrackerScreen() {
                       >
                         {day.getDate()}
                       </Text>
-                    </View>
+                    </Pressable>
                   );
                 })}
               </View>
+              <Text style={styles.calendarHint}>
+                {wo
+                  ? 'Bësal benn bés ngir won walla wàññi bés yu sonn.'
+                  : 'Touche un jour pour le marquer (ou le retirer) comme jour de règles.'}
+              </Text>
             </View>
 
             <View style={{ gap: 10 }}>
@@ -423,6 +435,24 @@ export default function TrackerScreen() {
         {view === 'journal' ? (
           <View style={[styles.card, discreteMode && styles.blurred]}>
             <Text style={styles.cardTitle}>{wo ? 'Journal bés bi' : 'Journal du jour'}</Text>
+
+            <View style={styles.journalDayRow}>
+              {weekPills.map((d) => {
+                const isSelected = d.key === selectedDateKey;
+                const hasLog = Boolean(cd.dailyLogs?.[d.key]);
+                return (
+                  <Pressable
+                    key={d.key}
+                    onPress={() => handleSelectJournalDate(d.key)}
+                    style={[styles.journalDayCell, isSelected && styles.journalDayCellActive]}
+                  >
+                    <Text style={[styles.journalDayLabel, isSelected && styles.journalDayLabelActive]}>{d.label}</Text>
+                    <Text style={[styles.journalDayNum, isSelected && styles.journalDayNumActive]}>{d.day}</Text>
+                    {hasLog ? <View style={[styles.journalDayDot, isSelected && styles.journalDayDotActive]} /> : null}
+                  </Pressable>
+                );
+              })}
+            </View>
             <Text style={styles.dateLabel}>{selectedDateKey}</Text>
 
             <Text style={styles.sectionTitle}>{wo ? 'Humeur' : 'Humeur'}</Text>
@@ -639,10 +669,47 @@ const styles = StyleSheet.create({
     borderColor: `${BASE.copper}22`,
     gap: 10,
   },
-  blurred: { opacity: 0.42 },
+  blurred: { opacity: 0.06 },
   cardTitle: { fontSize: 18, fontWeight: '700', color: BASE.deepGreen },
   cardLine: { fontSize: 14, color: BASE.cocoa },
   dateLabel: { fontSize: 12, color: `${BASE.cocoa}99` },
+  calendarHint: {
+    fontSize: 12,
+    color: `${BASE.cocoa}88`,
+    textAlign: 'center',
+    marginTop: 6,
+  },
+  journalDayRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    gap: 6,
+    marginTop: 4,
+    marginBottom: 4,
+  },
+  journalDayCell: {
+    alignItems: 'center',
+    gap: 4,
+    flex: 1,
+    backgroundColor: `${BASE.cocoa}06`,
+    borderRadius: 10,
+    paddingVertical: 8,
+  },
+  journalDayCellActive: {
+    backgroundColor: BASE.deepGreen,
+  },
+  journalDayLabel: { fontSize: 11, color: `${BASE.cocoa}88`, fontWeight: '600' },
+  journalDayLabelActive: { color: '#FFFFFFCC' },
+  journalDayNum: { fontSize: 13, color: BASE.cocoa, fontWeight: '700' },
+  journalDayNumActive: { color: '#FFFFFF' },
+  journalDayDot: {
+    width: 5,
+    height: 5,
+    borderRadius: 3,
+    backgroundColor: BASE.terracotta,
+  },
+  journalDayDotActive: {
+    backgroundColor: BASE.gold,
+  },
   sectionTitle: { fontSize: 13, color: BASE.deepGreen, fontWeight: '700', marginTop: 8 },
   moodRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   moodBtn: {

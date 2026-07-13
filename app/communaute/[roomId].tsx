@@ -199,7 +199,7 @@ function getPendingQueueText(language: 'fr' | 'wo', count: number) {
 export default function CommunityRoomScreen() {
   const { roomId } = useLocalSearchParams<{ roomId?: string }>();
   const router = useRouter();
-  const { language, oralMode, discreteMode, isOffline, isOnline } = useApp();
+  const { language, oralMode, discreteMode, isOffline, isOnline, markRoomSeen } = useApp();
   const { speak } = useSpeak();
 
   const copy = TEXT[language];
@@ -320,6 +320,7 @@ export default function CommunityRoomScreen() {
       const nextMessages = await loadRoomMessages(selectedRoomId, { offline: isOffline });
       if (active) {
         setMessages(nextMessages);
+        markRoomSeen(selectedRoomId, Date.now());
       }
     };
 
@@ -333,7 +334,7 @@ export default function CommunityRoomScreen() {
       active = false;
       clearInterval(interval);
     };
-  }, [isLoaded, isOffline, selectedRoomId]);
+  }, [isLoaded, isOffline, markRoomSeen, selectedRoomId]);
 
   useEffect(() => {
     if (!selectedRoomId || !isLoaded || !communityHasRemoteApi || !isOnline) {
@@ -969,7 +970,7 @@ const styles = StyleSheet.create({
   },
   discreteVeil: {
     ...StyleSheet.absoluteFill,
-    backgroundColor: 'rgba(253,250,245,0.52)',
+    backgroundColor: 'rgba(253,250,245,0.96)',
   },
   inputArea: {
     borderTopWidth: 1,

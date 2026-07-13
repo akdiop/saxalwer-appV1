@@ -208,7 +208,7 @@ export default function HomeMainScreen() {
         (a) => normalize(a.title).includes(query) || (a.tags && a.tags.some((t) => normalize(t).includes(query)))
       );
       if (foundArticle) {
-        router.push(`/article/${foundArticle.id}` as never);
+        router.push(`/bibliotheque/${foundArticle.id}` as never);
         return;
       }
 
@@ -1256,7 +1256,7 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   discreteMask: {
-    opacity: 0.36,
+    opacity: 0.06,
   },
   cardPressed: {
     transform: [{ scale: 0.98 }],
