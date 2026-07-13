@@ -1066,7 +1066,7 @@ const styles = StyleSheet.create({
     gap: 14,
   },
   discreteBlur: {
-    opacity: 0.42,
+    opacity: 0.06,
   },
   emptyCard: {
     alignItems: 'center',

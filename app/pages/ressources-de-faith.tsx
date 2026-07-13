@@ -344,7 +344,7 @@ const styles = StyleSheet.create({
     backgroundColor: BASE.beige,
   },
   discreteWrap: {
-    opacity: 0.84,
+    opacity: 0.06,
   },
   header: {
     paddingHorizontal: 24,

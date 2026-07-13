@@ -215,6 +215,8 @@ interface AppState {
 	quickHideRequireCode: boolean;
 	mythsAnswered: number[];
 	fichesRead: number[];
+	followedRooms: string[];
+	roomLastSeen: Record<string, number>;
 }
 
 export interface AppContextType extends AppState {
@@ -236,6 +238,8 @@ export interface AppContextType extends AppState {
 	recordMythAnswer: (id: number) => void;
 	recordFicheRead: (id: number) => void;
 	knowledgeScore: number;
+	toggleFollowRoom: (roomId: string) => void;
+	markRoomSeen: (roomId: string, timestamp: number) => void;
 	completeOnboarding: () => void;
 	resetOnboarding: () => void;
 	completeTutorial: () => void;
@@ -381,6 +385,8 @@ const defaultState: AppState = {
 	quickHideRequireCode: false,
 	mythsAnswered: [],
 	fichesRead: [],
+	followedRooms: [],
+	roomLastSeen: {},
 };
 
 const AppContext = React.createContext<AppContextType | undefined>(undefined);
@@ -826,6 +832,18 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			prev.fichesRead.includes(id) ? prev : { ...prev, fichesRead: [...prev.fichesRead, id] }
 		);
 	const knowledgeScore = state.mythsAnswered.length + state.fichesRead.length;
+	const toggleFollowRoom = (roomId: string) =>
+		setState((prev) => ({
+			...prev,
+			followedRooms: prev.followedRooms.includes(roomId)
+				? prev.followedRooms.filter((id) => id !== roomId)
+				: [...prev.followedRooms, roomId],
+		}));
+	const markRoomSeen = (roomId: string, timestamp: number) =>
+		setState((prev) => ({
+			...prev,
+			roomLastSeen: { ...prev.roomLastSeen, [roomId]: timestamp },
+		}));
 	const completeOnboarding = () => setState((prev) => ({ ...prev, isOnboarded: true }));
 	const resetOnboarding = () =>
 		setState((prev) => ({
@@ -1127,6 +1145,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			recordMythAnswer,
 			recordFicheRead,
 			knowledgeScore,
+			toggleFollowRoom,
+			markRoomSeen,
 		}),
 		[state, unreadCount, isFavorite, resetAppState, networkStatus, refreshNetworkStatus, appLockEnabled, appLockReady, isAppLocked, appLockCode, knowledgeScore]
 	);
