@@ -190,7 +190,7 @@ export default function ArticleDetailScreen() {
     if (cat.includes('contraception')) return ['Planning', 'Contraception'];
     if (cat.includes('ménopause') || cat.includes('menopause')) return ['Gynecologie', 'Menopause', 'Endocrinologie'];
     if (cat.includes('grossesse') || cat.includes('post-partum')) return ['Maternite'];
-    if (cat.includes('fertilite') || cat.includes('infertilite')) return ['Gynecologie', 'Fertilite'];
+    if (cat.includes('fertilité') || cat.includes('infertilité') || cat.includes('fertilite') || cat.includes('infertilite')) return ['Fertilité', 'PMA', 'Gynecologie'];
     if (cat.includes('maladies chroniques')) return ['Gynecologie', 'Endocrinologie', 'Consultation'];
     if (cat.includes('ssr')) return ['Gynecologie', 'Planning', 'Consultation'];
     if (cat.includes('foi')) return ['Gynecologie', 'Planning', 'Consultation'];

@@ -1033,6 +1033,56 @@ export const HEALTH_CENTERS: HealthCenter[] = [
 		tags: ['Pharmacie', 'Contraception', 'Conseils'],
 		tagsWo: ['Farmasi', 'Contraception', 'Digalante'],
 	},
+	// ════════════════════════════════════════════
+	// SÉNÉGAL — CENTRES PMA / FERTILITÉ (services à
+	// confirmer par téléphone ; liste en cours de
+	// vérification)
+	// ════════════════════════════════════════════
+	{
+		id: 70,
+		name: 'Clinique de la Madeleine (centre AMP)',
+		type: 'prive',
+		typeLabel: 'Clinique privée',
+		typeLabelWo: 'Clinique privée',
+		city: 'Dakar-Plateau',
+		cityWo: 'Ndakaaru-Plateau',
+		country: 'Sénégal',
+		address: '18 Avenue des Jambaar, Dakar-Plateau',
+		lat: 14.6644,
+		lng: -17.4337,
+		tags: ['PMA', 'FIV', 'Fertilité', 'Gynécologie', 'Maternité'],
+		tagsWo: ['PMA', 'FIV', 'Fertilité', 'Gynécologie', 'Yaayam'],
+	},
+	{
+		id: 71,
+		name: 'Hôpital Principal de Dakar (gynécologie)',
+		type: 'hopital',
+		typeLabel: 'Hôpital national',
+		typeLabelWo: 'Hôpital bu mag',
+		city: 'Dakar-Plateau',
+		cityWo: 'Ndakaaru-Plateau',
+		country: 'Sénégal',
+		address: '1 Avenue Nelson Mandela, Dakar-Plateau',
+		lat: 14.6592,
+		lng: -17.4350,
+		tags: ['Fertilité', 'Gynécologie', 'Bilan hormonal', 'PMA'],
+		tagsWo: ['Fertilité', 'Gynécologie', 'Bilan hormonal', 'PMA'],
+	},
+	{
+		id: 72,
+		name: 'CHU Aristide Le Dantec (unité de fertilité)',
+		type: 'hopital',
+		typeLabel: 'Hôpital universitaire',
+		typeLabelWo: 'Hôpital bu mag',
+		city: 'Dakar-Plateau',
+		cityWo: 'Ndakaaru-Plateau',
+		country: 'Sénégal',
+		address: 'Avenue Pasteur, Dakar-Plateau',
+		lat: 14.6653,
+		lng: -17.4381,
+		tags: ['Fertilité', 'Gynécologie', 'Bilan hormonal', 'Spermogramme'],
+		tagsWo: ['Fertilité', 'Gynécologie', 'Bilan hormonal', 'Spermogramme'],
+	},
 ];
 
 /**

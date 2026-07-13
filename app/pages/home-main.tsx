@@ -150,20 +150,49 @@ function getLifeStageLabel(selectedAge: string | null, lifeSituation: string | n
   return 'Autonomie';
 }
 
-const NEEDS_SHORTCUTS = [
-  {
-    key: 'methodes',
-    label: 'Explorer les méthodes',
-    icon: 'shield-outline' as const,
-    route: '/bibliotheque?tag=Contraception',
-  },
-  {
-    key: 'fertilite',
-    label: 'Fertilité & ovulation',
-    icon: 'creation' as const,
-    route: '/bibliotheque?tag=Fertilité',
-  },
-];
+// « Adapté à tes besoins » doit l'être vraiment : les raccourcis suivent la
+// situation de vie choisie à l'onboarding (une femme en projet bébé ne doit
+// pas être renvoyée vers la contraception).
+function getNeedsShortcuts(lifeSituation: string | null) {
+  switch (lifeSituation) {
+    case 'trying':
+      return [
+        { key: 'preparer', label: 'Préparer mon corps à la grossesse', icon: 'sprout-outline' as const, route: '/bibliotheque/132' },
+        { key: 'fertilite', label: 'Fertilité & ovulation', icon: 'creation' as const, route: '/bibliotheque?tag=Fertilité' },
+        { key: 'pma', label: 'PMA & options médicales', icon: 'hospital-box-outline' as const, route: '/bibliotheque/128' },
+      ];
+    case 'pregnant':
+      return [
+        { key: 'grossesse', label: 'Suivre ma grossesse', icon: 'baby-face-outline' as const, route: '/bibliotheque?tag=Grossesse' },
+        { key: 'plan', label: 'Mon plan de naissance', icon: 'clipboard-text-outline' as const, route: '/bibliotheque/130' },
+      ];
+    case 'postpartum':
+      return [
+        { key: 'soutien', label: 'Soutien post-partum', icon: 'hand-heart-outline' as const, route: '/bibliotheque/131' },
+        { key: 'allaitement', label: 'Allaitement', icon: 'baby-bottle-outline' as const, route: '/bibliotheque/23' },
+      ];
+    case 'menopause':
+      return [
+        { key: 'menopause', label: 'Vivre la ménopause', icon: 'white-balance-sunny' as const, route: '/bibliotheque?tag=Ménopause' },
+        { key: 'sommeil', label: 'Sommeil & humeur', icon: 'weather-night' as const, route: '/bibliotheque/21' },
+      ];
+    case 'cycles':
+      return [
+        { key: 'cycle', label: 'Comprendre mon cycle', icon: 'moon-waning-crescent' as const, route: '/bibliotheque/25' },
+        { key: 'douleurs', label: 'Douleurs de règles', icon: 'lightning-bolt-outline' as const, route: '/bibliotheque?tag=Douleurs' },
+      ];
+    case 'contraception':
+      return [
+        { key: 'methodes', label: 'Explorer les méthodes', icon: 'shield-outline' as const, route: '/bibliotheque?tag=Contraception' },
+        { key: 'urgence', label: "Contraception d'urgence", icon: 'clock-alert-outline' as const, route: '/bibliotheque/17' },
+      ];
+    default:
+      return [
+        { key: 'methodes', label: 'Explorer les méthodes', icon: 'shield-outline' as const, route: '/bibliotheque?tag=Contraception' },
+        { key: 'fertilite', label: 'Fertilité & ovulation', icon: 'creation' as const, route: '/bibliotheque?tag=Fertilité' },
+      ];
+  }
+}
 
 export default function HomeMainScreen() {
     // --- Ajout hooks et logique recherche ---
@@ -457,7 +486,7 @@ export default function HomeMainScreen() {
 
         <Text style={styles.sectionTitle}>Adapté à tes besoins</Text>
         <View style={styles.needsPillRow}>
-          {NEEDS_SHORTCUTS.map((item) => (
+          {getNeedsShortcuts(lifeSituation).map((item) => (
             <Pressable
               key={item.key}
               onPress={() => router.push(item.route as never)}
