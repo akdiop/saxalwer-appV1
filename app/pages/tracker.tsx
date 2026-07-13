@@ -99,6 +99,17 @@ function getDaysForMonthMondayFirst(currentDate: Date) {
   return days;
 }
 
+// Bornes de jours (inclusives) associees aux phases ci-dessous, utilisees
+// pour deriver la phase courante a partir de cycleDay. Gardees separees du
+// tableau CYCLE_PHASES (qui sert aussi a l'affichage "Les saisons de ton
+// cycle") pour ne pas changer sa forme utilisee ailleurs.
+const PHASE_DAY_RANGES: Record<string, [number, number]> = {
+  menstruation: [1, 5],
+  folliculaire: [6, 13],
+  ovulation: [14, 16],
+  luteale: [17, 28],
+};
+
 const CYCLE_PHASES = [
   {
     id: 'menstruation',
@@ -180,6 +191,24 @@ export default function TrackerScreen() {
   const [viewMonth, setViewMonth] = useState(new Date(today.getFullYear(), today.getMonth(), 1));
 
   const cd = cycleData;
+
+  const isCycleConfigured = Boolean(cd.lastPeriodDate);
+  const cycleLengthValue = cd.cycleLength > 0 ? cd.cycleLength : 28;
+  const cycleDay = useMemo(() => {
+    if (!cd.lastPeriodDate) return 1;
+    const lastPeriod = new Date(`${cd.lastPeriodDate}T00:00:00`);
+    const daysSince = Math.floor((today.getTime() - lastPeriod.getTime()) / 86400000);
+    if (daysSince < 0) return 1;
+    return (daysSince % cycleLengthValue) + 1;
+  }, [cd.lastPeriodDate, cycleLengthValue, today]);
+  const currentPhase = useMemo(
+    () =>
+      CYCLE_PHASES.find((phase) => {
+        const range = PHASE_DAY_RANGES[phase.id];
+        return range ? cycleDay >= range[0] && cycleDay <= range[1] : false;
+      }) ?? null,
+    [cycleDay]
+  );
 
   const handleSelectJournalDate = (key: string) => {
     setSelectedDateKey(key);
