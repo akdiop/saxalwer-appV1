@@ -25,10 +25,19 @@ import ProfileRowItem from '../components/profile/ProfileRowItem';
 import ProfileStatCard from '../components/profile/ProfileStatCard';
 import { colors } from '../constants/colors';
 import { Fonts } from '../constants/theme';
-import { useProfileMock } from '../context/ProfileMockContext';
-import { useApp } from '../context/appcontext';
-import { ARTICLES } from '../data/mockArticles';
+import { useApp, type NotifFrequency } from '../context/appcontext';
+import { ARTICLES } from '../data/articles';
 import { confirmAction } from '../utils/confirm';
+import { secureStorage } from '../utils/secureStorage';
+
+type StoredAppointment = { date: string; reminder?: boolean };
+
+function toDateKeyLocal(value: Date) {
+  const year = value.getFullYear();
+  const month = `${value.getMonth() + 1}`.padStart(2, '0');
+  const day = `${value.getDate()}`.padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
 
 if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
   UIManager.setLayoutAnimationEnabledExperimental(true);
@@ -40,8 +49,6 @@ function ProfilContent() {
     language,
     setLanguage,
     selectedAge,
-    favorites,
-    removeFavorite,
     selectedNeeds,
     selectedGoals,
     discreteMode,
@@ -53,13 +60,8 @@ function ProfilContent() {
     userProfile,
     sensitiveOrientation,
     notificationPreferences,
-    setNotificationPreferenceEnabled,
-    setNotificationPreferenceFrequency,
+    setNotificationPreferences,
     cycleNotifications,
-    firstName,
-    resetProfileMockState,
-  } = useProfileMock();
-  const {
     resetAppState,
     resetOnboarding,
     appLockEnabled,
@@ -67,8 +69,66 @@ function ProfilContent() {
     disableAppLock,
     lockApp,
     knowledgeScore,
+    cycleData,
+    favorites,
+    toggleFavorite,
   } = useApp();
   const { clearHistory } = useActionTracking();
+
+  const firstName = userProfile.name?.trim().split(/\s+/)[0] || '';
+
+  const FREQ_TO_UI: Record<NotifFrequency, NotificationFrequency> = {
+    daily: 'Quotidien',
+    weekly: 'Hebdo',
+    monthly: 'Mensuel',
+  };
+  const FREQ_TO_API: Record<NotificationFrequency, NotifFrequency> = {
+    Quotidien: 'daily',
+    Hebdo: 'weekly',
+    Mensuel: 'monthly',
+  };
+
+  const toggleNotifPref = (key: 'cycles' | 'contraception' | 'dailyTip') => {
+    setNotificationPreferences({
+      ...notificationPreferences,
+      [key]: !notificationPreferences[key],
+    });
+  };
+
+  const setNotifFreq = (key: 'cycles' | 'contraception' | 'dailyTip', value: NotificationFrequency) => {
+    setNotificationPreferences({
+      ...notificationPreferences,
+      frequencies: { ...notificationPreferences.frequencies, [key]: FREQ_TO_API[value] },
+    });
+  };
+
+  const [upcomingReminderCount, setUpcomingReminderCount] = useState(0);
+  useEffect(() => {
+    let active = true;
+    secureStorage
+      .getJSON<StoredAppointment[]>('saxalwer_appointments')
+      .then((stored) => {
+        if (!active || !stored) return;
+        const todayKey = toDateKeyLocal(new Date());
+        const count = stored.filter((item) => item.reminder && item.date >= todayKey).length;
+        setUpcomingReminderCount(count);
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const trackingConsistency = useMemo(() => {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    let logged = 0;
+    for (let i = 0; i < 30; i += 1) {
+      const key = toDateKeyLocal(new Date(today.getTime() - i * 86400000));
+      if (cycleData.dailyLogs?.[key]) logged += 1;
+    }
+    return Math.round((logged / 30) * 100);
+  }, [cycleData.dailyLogs]);
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [favoritesOpen, setFavoritesOpen] = useState(true);
@@ -147,13 +207,11 @@ function ProfilContent() {
       return;
     }
 
-    resetProfileMockState();
     // Vide aussi l'état en mémoire du suivi d'actions ("Votre prochain pas",
     // questions enregistrées, historique d'orientation), pas seulement le
     // stockage : sinon la carte réapparaît jusqu'au prochain rechargement.
     clearHistory();
     await resetAppState();
-    await clearHistory();
     router.replace('/welcome' as never);
   };
 
@@ -280,7 +338,7 @@ function ProfilContent() {
               <ProfileStatCard
                 icon="leaf-outline"
                 title="Étape de vie"
-                value={selectedAge ? `${selectedAge} ans` : 'Non renseigné'}
+                value={selectedAge || 'Non renseigné'}
                 subtitle="Modifier"
                 onPress={() => router.push('/onboarding/age' as never)}
               />
@@ -344,14 +402,18 @@ function ProfilContent() {
               <ProfileStatCard
                 icon="stats-chart-outline"
                 title="Statistiques"
-                value="72%"
-                subtitle="Voir"
+                value={`${trackingConsistency}%`}
+                subtitle="Suivi sur 30 jours"
                 onPress={() => router.push('/suivi' as never)}
               />
               <ProfileStatCard
                 icon="calendar-outline"
                 title="Calendrier"
-                value="3 rappels"
+                value={
+                  upcomingReminderCount > 0
+                    ? `${upcomingReminderCount} rappel${upcomingReminderCount > 1 ? 's' : ''}`
+                    : 'Aucun rappel'
+                }
                 subtitle="Voir"
                 onPress={() => router.push('/calendrier' as never)}
               />
@@ -465,14 +527,14 @@ function ProfilContent() {
                   <View key={article.id} style={styles.favoriteRow}>
                     <Pressable
                       style={styles.favoriteTextWrap}
-                      onPress={() => router.push(article.route as never)}
+                      onPress={() => router.push(`/bibliotheque/${article.id}` as never)}
                     >
                       <Text style={styles.favoriteTitle}>{article.title}</Text>
                       <Text style={styles.favoriteMeta}>
                         {article.category} · {article.readTime}
                       </Text>
                     </Pressable>
-                    <Pressable onPress={() => removeFavorite(article.id)} style={styles.removeBtn}>
+                    <Pressable onPress={() => toggleFavorite(article.id)} style={styles.removeBtn}>
                       <Ionicons name="close" size={16} color={colors.terracotta} />
                     </Pressable>
                   </View>
@@ -505,12 +567,25 @@ function ProfilContent() {
 
             {notificationsOpen && (
               <View style={styles.expandedBodyCard}>
+                {cycleNotifications.length === 0 && (
+                  <View style={styles.emptyWrap}>
+                    <Ionicons name="notifications-outline" size={20} color={colors.mutedSage} />
+                    <Text style={styles.emptyText}>Aucune notification pour le moment.</Text>
+                  </View>
+                )}
                 {cycleNotifications.map((item) => (
                   <View key={item.id} style={styles.notifItem}>
                     <View style={styles.notifDot} />
                     <View style={styles.notifTextWrap}>
-                      <Text style={styles.notifTitle}>{item.title}</Text>
-                      <Text style={styles.notifTime}>{item.time}</Text>
+                      <Text style={styles.notifTitle}>{item.message}</Text>
+                      <Text style={styles.notifTime}>
+                        {new Date(item.timestamp).toLocaleString('fr-FR', {
+                          day: '2-digit',
+                          month: '2-digit',
+                          hour: '2-digit',
+                          minute: '2-digit',
+                        })}
+                      </Text>
                     </View>
                   </View>
                 ))}
@@ -535,47 +610,26 @@ function ProfilContent() {
                 <NotificationCategoryCard
                   title="Cycle"
                   description="Rappels de suivi et fenêtres importantes"
-                  enabled={notificationPreferences.cycle.enabled}
-                  frequency={notificationPreferences.cycle.frequency as NotificationFrequency}
-                  onToggle={() =>
-                    setNotificationPreferenceEnabled(
-                      'cycle',
-                      !notificationPreferences.cycle.enabled
-                    )
-                  }
-                  onChangeFrequency={(value) =>
-                    setNotificationPreferenceFrequency('cycle', value)
-                  }
+                  enabled={notificationPreferences.cycles}
+                  frequency={FREQ_TO_UI[notificationPreferences.frequencies.cycles]}
+                  onToggle={() => toggleNotifPref('cycles')}
+                  onChangeFrequency={(value) => setNotifFreq('cycles', value)}
                 />
                 <NotificationCategoryCard
                   title="Médication"
                   description="Rappels de prise et suivi régulier"
-                  enabled={notificationPreferences.medication.enabled}
-                  frequency={notificationPreferences.medication.frequency as NotificationFrequency}
-                  onToggle={() =>
-                    setNotificationPreferenceEnabled(
-                      'medication',
-                      !notificationPreferences.medication.enabled
-                    )
-                  }
-                  onChangeFrequency={(value) =>
-                    setNotificationPreferenceFrequency('medication', value)
-                  }
+                  enabled={notificationPreferences.contraception}
+                  frequency={FREQ_TO_UI[notificationPreferences.frequencies.contraception]}
+                  onToggle={() => toggleNotifPref('contraception')}
+                  onChangeFrequency={(value) => setNotifFreq('contraception', value)}
                 />
                 <NotificationCategoryCard
                   title="Bien-être"
                   description="Hydratation, respiration et repos"
-                  enabled={notificationPreferences.wellness.enabled}
-                  frequency={notificationPreferences.wellness.frequency as NotificationFrequency}
-                  onToggle={() =>
-                    setNotificationPreferenceEnabled(
-                      'wellness',
-                      !notificationPreferences.wellness.enabled
-                    )
-                  }
-                  onChangeFrequency={(value) =>
-                    setNotificationPreferenceFrequency('wellness', value)
-                  }
+                  enabled={notificationPreferences.dailyTip}
+                  frequency={FREQ_TO_UI[notificationPreferences.frequencies.dailyTip]}
+                  onToggle={() => toggleNotifPref('dailyTip')}
+                  onChangeFrequency={(value) => setNotifFreq('dailyTip', value)}
                 />
               </View>
             )}
@@ -589,7 +643,8 @@ function ProfilContent() {
               <View>
                 <Text style={styles.orientationTitle}>Orientation sensible</Text>
                 <Text style={styles.orientationMeta}>
-                  Niveau: {sensitiveOrientation.level} · {sensitiveOrientation.answers} réponses
+                  Niveau: {sensitiveOrientation.level ?? 'Non défini'} ·{' '}
+                  {Object.keys(sensitiveOrientation.answers).length} réponses
                 </Text>
               </View>
               <Ionicons name="chevron-forward" size={18} color={colors.deepGreen} />

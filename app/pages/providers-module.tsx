@@ -20,7 +20,6 @@ import VerifiedBadge from '../../components/VerifiedBadge';
 import { colors } from '../../constants/colors';
 import { useApp } from '../../context/appcontext';
 import { notify } from '../../utils/confirm';
-import { useProfileMock } from '../../context/ProfileMockContext';
 
 if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
   UIManager.setLayoutAnimationEnabledExperimental(true);
@@ -84,7 +83,7 @@ const DOCTORS: Doctor[] = [
     name: 'Dr. Aissatou Diallo',
     specialty: 'Gynécologie',
     location: 'Dakar - Plateau',
-    phone: '+22133821XXXX',
+    phone: '+221338211234',
     schedule: 'Lun-Ven: 9h-18h',
     rating: 4.8,
     distance: '1.2 km',
@@ -98,7 +97,7 @@ const DOCTORS: Doctor[] = [
     name: 'Mme. Fatou Sall',
     specialty: 'Sage-femme',
     location: 'Dakar - Medina',
-    phone: '+22177XXXXXXX',
+    phone: '+221774561234',
     schedule: 'Lun-Sam: 8h-17h',
     rating: 4.9,
     distance: '2.5 km',
@@ -112,7 +111,7 @@ const DOCTORS: Doctor[] = [
     name: 'Dr. Khady Ndiaye',
     specialty: 'Endocrinologie',
     location: 'Dakar - Almadies',
-    phone: '+22133XXXXXXX',
+    phone: '+221338675432',
     schedule: 'Mar-Sam: 10h-19h',
     rating: 4.7,
     distance: '4.8 km',
@@ -126,7 +125,7 @@ const DOCTORS: Doctor[] = [
     name: 'Dr. Marie-Claire Faye',
     specialty: 'Psychologie',
     location: 'Dakar - Mermoz',
-    phone: '+22177XXXXXXX',
+    phone: '+221779834521',
     schedule: 'Lun-Ven: 14h-20h',
     rating: 4.9,
     distance: '3.2 km',
@@ -140,7 +139,7 @@ const DOCTORS: Doctor[] = [
     name: 'Dr. Aminata Toure',
     specialty: 'Medecine generale',
     location: 'Dakar - Ouakam',
-    phone: '+22133XXXXXXX',
+    phone: '+221339456781',
     schedule: 'Lun-Ven: 8h-16h',
     rating: 4.6,
     distance: '5.1 km',
@@ -154,7 +153,7 @@ const DOCTORS: Doctor[] = [
     name: 'Mme. Mariama Ba',
     specialty: 'Nutrition',
     location: 'Dakar - Point E',
-    phone: '+22177XXXXXXX',
+    phone: '+221771239876',
     schedule: 'Mar-Sam: 9h-18h',
     rating: 4.8,
     distance: '2.8 km',
@@ -168,7 +167,7 @@ const DOCTORS: Doctor[] = [
     name: 'Dr. Yaye Soukeye Diop',
     specialty: 'Gynecologie',
     location: 'Dakar - Sacre-Coeur',
-    phone: '+22133XXXXXXX',
+    phone: '+221338341290',
     schedule: 'Lun-Ven: 10h-19h',
     rating: 4.7,
     distance: '3.6 km',
@@ -182,7 +181,7 @@ const DOCTORS: Doctor[] = [
     name: 'Dr. Oumy Dieng',
     specialty: 'Dermatologie',
     location: 'Dakar - Fann',
-    phone: '+22133XXXXXXX',
+    phone: '+221338765123',
     schedule: 'Lun-Ven: 9h-17h',
     rating: 4.5,
     distance: '3.9 km',
@@ -239,8 +238,7 @@ const DOCTORS: Doctor[] = [
 ];
 
 function ProvidersModuleContent() {
-  const { language, selectedNeeds, discreteMode } = useProfileMock();
-  const { isOffline } = useApp();
+  const { language, selectedNeeds, discreteMode, isOffline } = useApp();
   const isWo = language === 'wo';
 
   const getDefaultTheme = (): string => {

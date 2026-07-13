@@ -17,7 +17,7 @@ import {
 } from 'react-native';
 
 import { colors } from '../../constants/colors';
-import { useProfileMock } from '../../context/ProfileMockContext';
+import { useApp } from '../../context/appcontext';
 
 if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
   UIManager.setLayoutAnimationEnabledExperimental(true);
@@ -199,7 +199,7 @@ function SelectField({
 
 function EditProfileContent() {
   const router = useRouter();
-  const { userProfile, updateUserProfile, language } = useProfileMock();
+  const { userProfile, updateUserProfile, language } = useApp();
   const wo = language === 'wo';
 
   const [name, setName] = useState(userProfile.name);
