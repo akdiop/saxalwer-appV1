@@ -16,13 +16,17 @@ import {
 import BackButton from '../../components/onboarding/BackButton';
 import GoalCard from '../../components/onboarding/GoalCard';
 import StepIndicator from '../../components/onboarding/StepIndicator';
+import { useApp } from '../../context/appcontext';
 import { useOnboarding } from '../../context/OnboardingContext';
 
 type GoalOption = {
   key: string;
   label: string;
+  labelWo: string;
   tagline: string;
+  taglineWo: string;
   detail?: string;
+  detailWo?: string;
   icon: React.ComponentProps<typeof Feather>['name'];
   tint: 'sage' | 'sand' | 'rose';
   /** Masqué par défaut pour ces tranches d'âge (reste accessible via "Voir toutes les options"). */
@@ -43,22 +47,29 @@ const GOAL_OPTIONS: GoalOption[] = [
   {
     key: 'Cycle & Règles',
     label: 'Cycle & Règles',
+    labelWo: 'Weer & Fajar',
     tagline: 'Comprendre et apprivoiser mon rythme',
+    taglineWo: 'Xam te jappoo sama aw yoon',
     icon: 'clock',
     tint: 'sage',
   },
   {
     key: 'Grossesse & Fertilité',
     label: 'Grossesse & Fertilité',
+    labelWo: 'Gatt & Am doom',
     tagline: 'Mon chemin vers la maternité',
+    taglineWo: 'Sama yoon jëm ci yaayoo',
     detail: 'Fertilité · Conception · Accompagnement prénatal',
+    detailWo: 'Am doom · Xale · Ndimbal balaa juddu',
     icon: 'heart',
     tint: 'sand',
   },
   {
     key: 'Ménopause & Transitions',
     label: 'Ménopause & Transitions',
+    labelWo: 'Ménopause & Coppite',
     tagline: 'Traverser cette étape avec sérénité',
+    taglineWo: 'Jaar ci etap bii ak jàmm',
     icon: 'sunrise',
     tint: 'rose',
     hiddenForAges: ['15-17', '18-24', '25-34'],
@@ -66,7 +77,9 @@ const GOAL_OPTIONS: GoalOption[] = [
   {
     key: 'Bien-être général',
     label: 'Bien-être général',
+    labelWo: 'Wér-gu-yaram bu mat',
     tagline: 'Prendre soin de moi au quotidien',
+    taglineWo: 'Topp sama bopp bés-bu-nekk',
     icon: 'shield',
     tint: 'rose',
   },
@@ -83,6 +96,8 @@ export default function ObjectifsScreen() {
     navigationDirection,
     setNavigationDirection,
   } = useOnboarding();
+  const { language } = useApp();
+  const wo = language === 'wo';
   const screenWidth = Dimensions.get('window').width;
   const translateX = useRef(new Animated.Value(0)).current;
   const [showAllGoals, setShowAllGoals] = React.useState(false);
@@ -138,12 +153,20 @@ export default function ObjectifsScreen() {
   const isDisabled = !primaryGoal;
   const title =
     age === '50+'
-      ? 'Quel est ton objectif principal pour cette étape de transition ?'
-      : 'Quel est ton objectif principal ?';
+      ? wo
+        ? 'Loo bëgg mooy sa jubluwaay bu njëkk ci etap bu coppite bii ?'
+        : 'Quel est ton objectif principal pour cette étape de transition ?'
+      : wo
+        ? 'Loo bëgg mooy sa jubluwaay bu njëkk ?'
+        : 'Quel est ton objectif principal ?';
   const subtitle =
     age === '50+'
-      ? 'Le parcours ménopause et pré/post-ménopause est déjà mis en avant pour toi, mais tu peux choisir librement ce dont tu as besoin.'
-      : 'Tu peux aussi ajouter le bien-être général à ton objectif.';
+      ? wo
+        ? 'Yoon ménopause ak jëkk/ginnaaw ménopause dañu la ko wone ba léegi, waaye mën nga tànn bu sa bopp la nga soxla.'
+        : 'Le parcours ménopause et pré/post-ménopause est déjà mis en avant pour toi, mais tu peux choisir librement ce dont tu as besoin.'
+      : wo
+        ? 'Mën nga itam yokk wér-gu-yaram bu mat ci sa jubluwaay.'
+        : 'Tu peux aussi ajouter le bien-être général à ton objectif.';
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -152,7 +175,7 @@ export default function ObjectifsScreen() {
           <BackButton onPress={handleBack} />
           <View style={styles.progressWrap}>
             <StepIndicator activeStep={3} totalSteps={3} />
-            <Text style={styles.progressLabel}>ÉTAPE 3 / 3</Text>
+            <Text style={styles.progressLabel}>{wo ? 'ETAP 3 / 3' : 'ÉTAPE 3 / 3'}</Text>
           </View>
           <View style={styles.sideSpace} />
         </View>
@@ -172,9 +195,9 @@ export default function ObjectifsScreen() {
               {visibleGoals.map((item) => (
                 <GoalCard
                   key={item.key}
-                  label={item.label}
-                  tagline={item.tagline}
-                  detail={item.detail}
+                  label={(wo && item.labelWo) || item.label}
+                  tagline={(wo && item.taglineWo) || item.tagline}
+                  detail={(wo && item.detailWo) || item.detail}
                   icon={item.icon}
                   tint={item.tint}
                   selected={primaryGoal === item.key}
@@ -185,7 +208,9 @@ export default function ObjectifsScreen() {
 
             {hasHiddenGoals ? (
               <Pressable onPress={() => setShowAllGoals(true)} style={styles.showAllLink}>
-                <Text style={styles.showAllLinkText}>Ta situation est différente ? Voir toutes les options</Text>
+                <Text style={styles.showAllLinkText}>
+                  {wo ? 'Sa xew-xew bu wuute la ? Xool tànneef yépp' : 'Ta situation est différente ? Voir toutes les options'}
+                </Text>
               </Pressable>
             ) : null}
 
@@ -197,7 +222,7 @@ export default function ObjectifsScreen() {
                 {secondaryGoal ? <Feather name="check" size={12} color="#FFFFFF" /> : null}
               </View>
               <Text style={[styles.secondaryToggleText, secondaryGoal && styles.secondaryToggleTextActive]}>
-                Ajouter aussi « Bien-être général »
+                {wo ? 'Yokk itam « Wér-gu-yaram bu mat »' : 'Ajouter aussi « Bien-être général »'}
               </Text>
             </Pressable>
           </View>
@@ -211,7 +236,7 @@ export default function ObjectifsScreen() {
           >
             <View style={styles.primaryButtonInner}>
               <Text style={[styles.primaryButtonText, isDisabled && styles.primaryButtonTextDisabled]}>
-                Découvrir mon espace
+                {wo ? 'Xool sama bérab' : 'Découvrir mon espace'}
               </Text>
               <Feather
                 name="arrow-right"
@@ -220,7 +245,9 @@ export default function ObjectifsScreen() {
               />
             </View>
           </Pressable>
-          <Text style={styles.footerHint}>TU POURRAS MODIFIER CELA DANS MON ESPACE</Text>
+          <Text style={styles.footerHint}>
+            {wo ? 'MËN NGA KO SOPPI CI SAMA BÉRAB' : 'TU POURRAS MODIFIER CELA DANS MON ESPACE'}
+          </Text>
         </View>
       </Animated.View>
     </SafeAreaView>

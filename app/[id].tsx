@@ -260,7 +260,7 @@ export default function ArticleDetailScreen() {
     );
   }
 
-  const ficheHighlight = !wo ? getFicheHighlight(article.id) : undefined;
+  const ficheHighlight = getFicheHighlight(article.id);
   const isBookmarked = isFavorite(article.id);
   const displayTitle = language === 'wo' ? article.titleWo : article.title;
   const displayDescription = adaptArticleText(
