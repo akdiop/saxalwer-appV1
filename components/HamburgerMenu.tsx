@@ -67,7 +67,6 @@ const menuSections = [
       { icon: <Feather name="book-open" size={22} color={C.deepGreen} />, label: 'Bibliothèque', subtitle: `${ARTICLES.length} articles bilingues`, route: '/bibliotheque' },
       { icon: <Feather name="file-text" size={22} color={C.cocoa} />, label: 'Glossaire médical', subtitle: `${SORTED_TERMS.length} termes expliqués`, route: '/glossaire' },
       { icon: <Feather name="help-circle" size={22} color={C.terracotta} />, label: 'Questions fréquentes', subtitle: 'Réponses aux questions courantes', route: '/faq' },
-      { icon: <Feather name="star" size={22} color={C.gold} />, label: 'Hub Ressources', subtitle: 'Tout au même endroit', route: '/ressources' },
       { icon: <Feather name="book-open" size={22} color={C.copper} />, label: 'Tutoriel', subtitle: "Découvre comment utiliser l'app", route: '/tutoriel' },
       { icon: <Feather name="headphones" size={22} color={C.copper} />, label: 'Écouter (audio)', subtitle: 'Contenus audio éducatifs', route: '/audio' },
       { icon: <Feather name="help-circle" size={22} color={C.gold} />, label: 'Mythe ou réalité', subtitle: 'Teste tes connaissances', route: '/mythe-ou-realite' },
@@ -101,14 +100,9 @@ const menuSections = [
   {
     title: 'MON ESPACE',
     items: [
-      { icon: <Feather name="heart" size={22} color={C.copper} />, label: 'SamaWér', subtitle: 'Bien-être & mon parcours — tout mon espace', route: '/samawer' },
-      { icon: <Feather name="file-text" size={22} color={C.gold} />, label: 'Mes fiches', subtitle: 'Fiches synthétiques à partager', route: '/mes-fiches' },
-      { icon: <Feather name="edit-3" size={22} color={C.cocoa} />, label: 'Journal intime', subtitle: 'Exprime-toi en toute sécurité', route: '/journal' },
-      { icon: <Feather name="settings" size={22} color={C.cocoa} />, label: 'Modifier mon profil', subtitle: '', route: '/edit-profile' },
+      { icon: <Feather name="heart" size={22} color={C.copper} />, label: 'SamaWér', subtitle: 'Bien-être, parcours & contexte — tout mon espace', route: '/samawer' },
       { icon: <Feather name="heart" size={22} color={C.terracotta} />, label: 'Donner un avis', subtitle: '', route: '/feedback' },
       { icon: <Feather name="info" size={22} color={C.deepGreen} />, label: 'À propos', subtitle: '', route: '/about' },
-      { icon: <Feather name="sliders" size={22} color={C.cocoa} />, label: 'Préférences', subtitle: 'Mode simplifié/complet, discret', route: '/preferences' },
-      { icon: <Feather name="bar-chart-2" size={22} color={C.terracotta} />, label: 'Profil numérique', subtitle: 'Autonomie & contexte', route: '/profil-numerique' },
     ],
   },
 ];
