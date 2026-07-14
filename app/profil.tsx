@@ -76,6 +76,7 @@ function ProfilContent() {
   const { clearHistory } = useActionTracking();
 
   const firstName = userProfile.name?.trim().split(/\s+/)[0] || '';
+  const wo = language === 'wo';
 
   const FREQ_TO_UI: Record<NotifFrequency, NotificationFrequency> = {
     daily: 'Quotidien',
@@ -197,9 +198,11 @@ function ProfilContent() {
 
   const handleEraseData = async () => {
     const confirmed = await confirmAction({
-      title: 'Effacer toutes les données ?',
-      message: 'Cela supprimera ton profil, ton parcours, tes favoris et tes préférences enregistrées sur cet appareil.',
-      confirmLabel: 'Effacer et quitter',
+      title: wo ? 'Fassal lépp xibaar yi ?' : 'Effacer toutes les données ?',
+      message: wo
+        ? 'Lii dina fàggu sa profil, sa yoon, say bànneex ak say tànneef yi bind ci telefon bi.'
+        : 'Cela supprimera ton profil, ton parcours, tes favoris et tes préférences enregistrées sur cet appareil.',
+      confirmLabel: wo ? 'Fassal te génn' : 'Effacer et quitter',
       destructive: true,
     });
 
@@ -243,12 +246,12 @@ function ProfilContent() {
     const normalizedConfirmCode = lockConfirmCode.replace(/\D/g, '');
 
     if (normalizedCode.length !== 4) {
-      setLockError('Choisis un code a 4 chiffres.');
+      setLockError(wo ? 'Tànn benn code bu am 4 chiffre.' : 'Choisis un code a 4 chiffres.');
       return;
     }
 
     if (normalizedCode !== normalizedConfirmCode) {
-      setLockError('Les deux codes ne correspondent pas.');
+      setLockError(wo ? 'Ñaari code yi bokkuñu.' : 'Les deux codes ne correspondent pas.');
       return;
     }
 
@@ -257,7 +260,9 @@ function ProfilContent() {
     setLockBusy(false);
 
     if (!success) {
-      setLockError("Impossible d'activer le code pour le moment.");
+      setLockError(
+        wo ? "Mënuma activé code bi léegi." : "Impossible d'activer le code pour le moment."
+      );
       return;
     }
 
@@ -268,7 +273,7 @@ function ProfilContent() {
     const normalizedCode = lockCode.replace(/\D/g, '');
 
     if (normalizedCode.length !== 4) {
-      setLockError('Entre ton code actuel a 4 chiffres.');
+      setLockError(wo ? 'Bind sa code bu léegi, 4 chiffre.' : 'Entre ton code actuel a 4 chiffres.');
       return;
     }
 
@@ -277,7 +282,7 @@ function ProfilContent() {
     setLockBusy(false);
 
     if (!success) {
-      setLockError('Le code actuel est incorrect.');
+      setLockError(wo ? 'Code bi léegi baaxul.' : 'Le code actuel est incorrect.');
       return;
     }
 
@@ -324,29 +329,29 @@ function ProfilContent() {
                 </Pressable>
                 <View style={styles.securePill}>
                   <Ionicons name="shield-checkmark" size={12} color={colors.white} />
-                  <Text style={styles.securePillText}>Session Sécurisée</Text>
+                  <Text style={styles.securePillText}>{wo ? 'Waxtaan wu Aar' : 'Session Sécurisée'}</Text>
                 </View>
               </View>
             </View>
 
             <Text style={styles.headerTitle}>{profileTitle}</Text>
-            <Text style={styles.headerSubtitle}>Ton Sanctuaire Personnel</Text>
+            <Text style={styles.headerSubtitle}>{wo ? 'Sa Bérab bu Sell' : 'Ton Sanctuaire Personnel'}</Text>
           </View>
 
           <View style={styles.section}>
             <View style={styles.grid2}>
               <ProfileStatCard
                 icon="leaf-outline"
-                title="Étape de vie"
-                value={selectedAge || 'Non renseigné'}
-                subtitle="Modifier"
+                title={wo ? 'Étape gu ngay dund' : 'Étape de vie'}
+                value={selectedAge || (wo ? 'Binduwul' : 'Non renseigné')}
+                subtitle={wo ? 'Soppi' : 'Modifier'}
                 onPress={() => router.push('/onboarding/age' as never)}
               />
               <ProfileStatCard
                 icon="heart-outline"
-                title="Favoris"
-                value={`${favorites.length} articles`}
-                subtitle="Voir"
+                title={wo ? 'Bànneex' : 'Favoris'}
+                value={wo ? `${favorites.length} xibaar` : `${favorites.length} articles`}
+                subtitle={wo ? 'Xool' : 'Voir'}
                 onPress={() => toggleWithAnimation(setFavoritesOpen, favoritesOpen)}
               />
             </View>
@@ -356,16 +361,16 @@ function ProfilContent() {
             <View style={styles.grid2}>
               <ProfileStatCard
                 icon="fitness-outline"
-                title="Profil santé"
-                value={userProfile.healthConditions[0] || 'Vide'}
-                subtitle="Modifier"
+                title={wo ? 'Sa wer-gi-yaram' : 'Profil santé'}
+                value={userProfile.healthConditions[0] || (wo ? 'Amul' : 'Vide')}
+                subtitle={wo ? 'Soppi' : 'Modifier'}
                 onPress={() => router.push('/edit-profile' as never)}
               />
               <ProfileStatCard
                 icon="layers-outline"
-                title="Mon contexte"
-                value={selectedNeeds[0] || 'Non rempli'}
-                subtitle="Voir"
+                title={wo ? 'Sa xew-xew' : 'Mon contexte'}
+                value={selectedNeeds[0] || (wo ? 'Feesalu ko' : 'Non rempli')}
+                subtitle={wo ? 'Xool' : 'Voir'}
                 onPress={() => router.push('/mon-contexte' as never)}
               />
             </View>
@@ -376,20 +381,32 @@ function ProfilContent() {
               <View style={styles.singleCardWrap}>
                 <ProfileStatCard
                   icon="medical-outline"
-                  title="Suivi grossesse"
+                  title={wo ? 'Wottu gatt gi' : 'Suivi grossesse'}
                   value={
                     userProfile.pregnancyStatus === 'pregnant'
-                      ? `${userProfile.pregnancyWeeks || '?'} semaines`
+                      ? wo
+                        ? `${userProfile.pregnancyWeeks || '?'} ayubés`
+                        : `${userProfile.pregnancyWeeks || '?'} semaines`
                       : userProfile.pregnancyStatus === 'trying'
-                        ? 'Projet de grossesse'
+                        ? wo
+                          ? 'Dama seet doom'
+                          : 'Projet de grossesse'
                         : userProfile.pregnancyStatus === 'postpartum'
-                          ? 'Post-partum'
-                          : 'À renseigner'
+                          ? wo
+                            ? 'Ginnaaw wasin'
+                            : 'Post-partum'
+                          : wo
+                            ? 'Feesalu ko'
+                            : 'À renseigner'
                   }
                   subtitle={
                     userProfile.pregnancyStatus === 'pregnant' && userProfile.pregnancyDueDate
-                      ? `Terme prévu : ${userProfile.pregnancyDueDate}`
-                      : 'Ajoute ton statut et ton terme dans le profil'
+                      ? wo
+                        ? `Bés bu muñ : ${userProfile.pregnancyDueDate}`
+                        : `Terme prévu : ${userProfile.pregnancyDueDate}`
+                      : wo
+                        ? 'Bindal sa statut ak sa bés ci profil bi'
+                        : 'Ajoute ton statut et ton terme dans le profil'
                   }
                   onPress={() => router.push('/edit-profile' as never)}
                 />
@@ -401,20 +418,24 @@ function ProfilContent() {
             <View style={styles.grid2}>
               <ProfileStatCard
                 icon="stats-chart-outline"
-                title="Statistiques"
+                title={wo ? 'Statistig yi' : 'Statistiques'}
                 value={`${trackingConsistency}%`}
-                subtitle="Suivi sur 30 jours"
+                subtitle={wo ? 'Wottu ci 30 fan' : 'Suivi sur 30 jours'}
                 onPress={() => router.push('/suivi' as never)}
               />
               <ProfileStatCard
                 icon="calendar-outline"
-                title="Calendrier"
+                title={wo ? 'Kalandar' : 'Calendrier'}
                 value={
                   upcomingReminderCount > 0
-                    ? `${upcomingReminderCount} rappel${upcomingReminderCount > 1 ? 's' : ''}`
-                    : 'Aucun rappel'
+                    ? wo
+                      ? `${upcomingReminderCount} xalaatal`
+                      : `${upcomingReminderCount} rappel${upcomingReminderCount > 1 ? 's' : ''}`
+                    : wo
+                      ? 'Amul xalaatal'
+                      : 'Aucun rappel'
                 }
-                subtitle="Voir"
+                subtitle={wo ? 'Xool' : 'Voir'}
                 onPress={() => router.push('/calendrier' as never)}
               />
             </View>
@@ -424,16 +445,16 @@ function ProfilContent() {
             <View style={styles.grid2}>
               <ProfileStatCard
                 icon="school-outline"
-                title="Connaissance"
-                value={`${knowledgeScore} points`}
-                subtitle="Mythes & fiches"
+                title={wo ? 'Xam-xam' : 'Connaissance'}
+                value={wo ? `${knowledgeScore} point` : `${knowledgeScore} points`}
+                subtitle={wo ? 'Njaaxum ak fiches' : 'Mythes & fiches'}
                 onPress={() => router.push('/mythe-ou-realite' as never)}
               />
               <ProfileStatCard
                 icon="gift-outline"
-                title="Récompenses"
-                value="Bientôt"
-                subtitle="Kits d'hygiène à venir"
+                title={wo ? 'Njariñ yi' : 'Récompenses'}
+                value={wo ? 'Ci kanam' : 'Bientôt'}
+                subtitle={wo ? 'Kits hygiène ñuy indi' : "Kits d'hygiène à venir"}
                 onPress={() => router.push('/fiches-educatives' as never)}
               />
             </View>
@@ -454,17 +475,19 @@ function ProfilContent() {
                 </View>
                 <View style={styles.discreteTextWrap}>
                   <Text style={[styles.discreteTitle, discreteMode && styles.discreteTitleActive]}>
-                    Mode Discret
+                    {wo ? 'Mode Nëbbu' : 'Mode Discret'}
                   </Text>
                   <Text style={[styles.discreteDesc, discreteMode && styles.discreteDescActive]}>
-                    Notifications et contenus adoucis pour plus de confidentialité
+                    {wo
+                      ? 'Notification yi ak jataay yi ñu wàññi ngir sa suf-sellal'
+                      : 'Notifications et contenus adoucis pour plus de confidentialité'}
                   </Text>
                 </View>
               </View>
 
               <View style={[styles.discreteStatusPill, discreteMode && styles.discreteStatusPillActive]}>
                 <Text style={[styles.discreteStatusText, discreteMode && styles.discreteStatusTextActive]}>
-                  {discreteMode ? 'Actif' : 'Off'}
+                  {discreteMode ? (wo ? 'Ànd na' : 'Actif') : 'Off'}
                 </Text>
               </View>
             </Pressable>
@@ -485,19 +508,23 @@ function ProfilContent() {
                 </View>
                 <View style={styles.discreteTextWrap}>
                   <Text style={[styles.discreteTitle, appLockEnabled && styles.appLockTitleActive]}>
-                    Code de l&apos;application
+                    {wo ? 'Code bu app bi' : "Code de l'application"}
                   </Text>
                   <Text style={[styles.discreteDesc, appLockEnabled && styles.appLockDescActive]}>
                     {appLockEnabled
-                      ? "Un code secret protege maintenant l'ouverture de l'app"
-                      : "Ajoute un code secret a 4 chiffres pour ouvrir l'app"}
+                      ? (wo
+                          ? "Benn code bu nëbbu di aar léegi ubbite app bi"
+                          : "Un code secret protege maintenant l'ouverture de l'app")
+                      : (wo
+                          ? "Bindal benn code bu nëbbu, 4 chiffre, ngir ubbi app bi"
+                          : "Ajoute un code secret a 4 chiffres pour ouvrir l'app")}
                   </Text>
                 </View>
               </View>
 
               <View style={[styles.discreteStatusPill, appLockEnabled && styles.appLockStatusPillActive]}>
                 <Text style={[styles.discreteStatusText, appLockEnabled && styles.appLockStatusTextActive]}>
-                  {appLockEnabled ? 'Actif' : 'Off'}
+                  {appLockEnabled ? (wo ? 'Ànd na' : 'Actif') : 'Off'}
                 </Text>
               </View>
             </Pressable>
@@ -508,7 +535,7 @@ function ProfilContent() {
               onPress={() => toggleWithAnimation(setFavoritesOpen, favoritesOpen)}
               style={styles.expandHeaderCard}
             >
-              <Text style={styles.expandTitle}>Mes Favoris</Text>
+              <Text style={styles.expandTitle}>{wo ? 'Sama Bànneex' : 'Mes Favoris'}</Text>
               <Animated.View style={{ transform: [{ rotate: rotateFromAnim(favChevron) }] }}>
                 <Ionicons name="chevron-down" size={18} color={colors.deepGreen} />
               </Animated.View>
@@ -519,7 +546,9 @@ function ProfilContent() {
                 {favoriteArticles.length === 0 && (
                   <View style={styles.emptyWrap}>
                     <Ionicons name="bookmark-outline" size={20} color={colors.mutedSage} />
-                    <Text style={styles.emptyText}>Aucun favori pour le moment.</Text>
+                    <Text style={styles.emptyText}>
+                      {wo ? 'Amul benn bànneex léegi.' : 'Aucun favori pour le moment.'}
+                    </Text>
                   </View>
                 )}
 
@@ -549,7 +578,7 @@ function ProfilContent() {
                 style={styles.notificationsHeaderMain}
                 onPress={() => toggleWithAnimation(setNotificationsOpen, notificationsOpen)}
               >
-                <Text style={styles.expandTitle}>Notifications</Text>
+                <Text style={styles.expandTitle}>{wo ? 'Xibaar yi' : 'Notifications'}</Text>
                 <View style={styles.badgeCount}>
                   <Text style={styles.badgeCountText}>{unreadCount}</Text>
                 </View>
@@ -570,7 +599,9 @@ function ProfilContent() {
                 {cycleNotifications.length === 0 && (
                   <View style={styles.emptyWrap}>
                     <Ionicons name="notifications-outline" size={20} color={colors.mutedSage} />
-                    <Text style={styles.emptyText}>Aucune notification pour le moment.</Text>
+                    <Text style={styles.emptyText}>
+                      {wo ? 'Amul xibaar léegi.' : 'Aucune notification pour le moment.'}
+                    </Text>
                   </View>
                 )}
                 {cycleNotifications.map((item) => (
@@ -590,7 +621,9 @@ function ProfilContent() {
                   </View>
                 ))}
                 <Pressable style={styles.clearBtn} onPress={clearNotifications}>
-                  <Text style={styles.clearBtnText}>Effacer les notifications</Text>
+                  <Text style={styles.clearBtnText}>
+                    {wo ? 'Fassal xibaar yi' : 'Effacer les notifications'}
+                  </Text>
                 </Pressable>
               </View>
             )}
@@ -599,7 +632,7 @@ function ProfilContent() {
               onPress={() => toggleWithAnimation(setPreferencesOpen, preferencesOpen)}
               style={styles.expandHeaderCard}
             >
-              <Text style={styles.expandTitle}>Choisis tes rappels</Text>
+              <Text style={styles.expandTitle}>{wo ? 'Tànnal say xalaatal' : 'Choisis tes rappels'}</Text>
               <Animated.View style={{ transform: [{ rotate: rotateFromAnim(prefChevron) }] }}>
                 <Ionicons name="chevron-down" size={18} color={colors.deepGreen} />
               </Animated.View>
@@ -608,24 +641,26 @@ function ProfilContent() {
             {preferencesOpen && (
               <View style={[styles.expandedBodyCard, styles.preferencesList]}>
                 <NotificationCategoryCard
-                  title="Cycle"
-                  description="Rappels de suivi et fenêtres importantes"
+                  title={wo ? 'Weer gi' : 'Cycle'}
+                  description={
+                    wo ? 'Xalaatal ci wottu ak fan yu am solo' : 'Rappels de suivi et fenêtres importantes'
+                  }
                   enabled={notificationPreferences.cycles}
                   frequency={FREQ_TO_UI[notificationPreferences.frequencies.cycles]}
                   onToggle={() => toggleNotifPref('cycles')}
                   onChangeFrequency={(value) => setNotifFreq('cycles', value)}
                 />
                 <NotificationCategoryCard
-                  title="Médication"
-                  description="Rappels de prise et suivi régulier"
+                  title={wo ? 'Garab' : 'Médication'}
+                  description={wo ? 'Xalaatal ngir naan garab bu wóor' : 'Rappels de prise et suivi régulier'}
                   enabled={notificationPreferences.contraception}
                   frequency={FREQ_TO_UI[notificationPreferences.frequencies.contraception]}
                   onToggle={() => toggleNotifPref('contraception')}
                   onChangeFrequency={(value) => setNotifFreq('contraception', value)}
                 />
                 <NotificationCategoryCard
-                  title="Bien-être"
-                  description="Hydratation, respiration et repos"
+                  title={wo ? 'Wér-gu-yaram' : 'Bien-être'}
+                  description={wo ? 'Naan ndox, noppalu ak yaram wu sedd' : 'Hydratation, respiration et repos'}
                   enabled={notificationPreferences.dailyTip}
                   frequency={FREQ_TO_UI[notificationPreferences.frequencies.dailyTip]}
                   onToggle={() => toggleNotifPref('dailyTip')}
@@ -641,10 +676,13 @@ function ProfilContent() {
               style={styles.orientationCard}
             >
               <View>
-                <Text style={styles.orientationTitle}>Orientation sensible</Text>
+                <Text style={styles.orientationTitle}>
+                  {wo ? 'Jubluwaay bu nëbbu' : 'Orientation sensible'}
+                </Text>
                 <Text style={styles.orientationMeta}>
-                  Niveau: {sensitiveOrientation.level ?? 'Non défini'} ·{' '}
-                  {Object.keys(sensitiveOrientation.answers).length} réponses
+                  {wo ? 'Xët:' : 'Niveau:'} {sensitiveOrientation.level ?? (wo ? 'Amul' : 'Non défini')}{' '}
+                  · {Object.keys(sensitiveOrientation.answers).length}{' '}
+                  {wo ? 'tontu' : 'réponses'}
                 </Text>
               </View>
               <Ionicons name="chevron-forward" size={18} color={colors.deepGreen} />
@@ -652,57 +690,63 @@ function ProfilContent() {
           </View>
 
           <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Historique d&apos;orientation</Text>
+            <Text style={styles.sectionTitle}>
+              {wo ? "Taariix jubluwaay yi" : "Historique d'orientation"}
+            </Text>
             <OrientationHistory maxItems={5} />
           </View>
 
           <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Aide et support</Text>
+            <Text style={styles.sectionTitle}>{wo ? 'Ndimbal' : 'Aide et support'}</Text>
             <View style={styles.groupCard}>
               <ProfileRowItem
                 icon="help-circle-outline"
-                title="FAQ & Questions"
+                title={wo ? 'FAQ & Laaj yi' : 'FAQ & Questions'}
                 onPress={() => router.push('/faq' as never)}
               />
               <View style={styles.rowDivider} />
               <ProfileRowItem
                 icon="book-outline"
-                title="Glossaire Santé"
+                title={wo ? 'Baatujaŋ Wér-gu-yaram' : 'Glossaire Santé'}
                 onPress={() => router.push('/glossaire' as never)}
               />
               <View style={styles.rowDivider} />
               <ProfileRowItem
                 icon="chatbubble-ellipses-outline"
-                title="Suggestions & Feedback"
+                title={wo ? 'Sa xalaat & Retour' : 'Suggestions & Feedback'}
                 onPress={() => router.push('/feedback' as never)}
               />
             </View>
           </View>
 
           <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Légal</Text>
+            <Text style={styles.sectionTitle}>{wo ? 'Yoon' : 'Légal'}</Text>
             <View style={styles.groupCard}>
               <ProfileRowItem
                 icon="document-text-outline"
-                title="Conditions générales d'utilisation"
+                title={wo ? 'Àndandoo yu jëfandikoo' : "Conditions générales d'utilisation"}
                 onPress={() => router.push('/cgu' as never)}
               />
               <View style={styles.rowDivider} />
               <ProfileRowItem
                 icon="shield-checkmark-outline"
-                title="Confidentialité"
+                title={wo ? 'Suf-sellal' : 'Confidentialité'}
                 onPress={() => router.push('/confidentialite' as never)}
               />
               <View style={styles.rowDivider} />
               <ProfileRowItem
                 icon="business-outline"
-                title="Mentions légales"
+                title={wo ? 'Xibaar ci sàrt yi' : 'Mentions légales'}
                 onPress={() => router.push('/mentions-legales' as never)}
               />
               <View style={styles.rowDivider} />
               <ProfileRowItem
                 icon="mail-outline"
-                title="Nous écrire — contact@saxalwer.com"
+                title={
+                  wo
+                    ? 'Bindal nu — contact@saxalwer.com'
+                    : 'Nous écrire — contact@saxalwer.com'
+                }
                 onPress={() => Linking.openURL('mailto:contact@saxalwer.com')}
               />
             </View>
@@ -711,13 +755,17 @@ function ProfilContent() {
           <View style={styles.section}>
             <View style={styles.legalStrip}>
               <Ionicons name="lock-closed" size={14} color={colors.deepGreen} />
-              <Text style={styles.legalText}>Vos données sont cryptées localement.</Text>
+              <Text style={styles.legalText}>
+                {wo ? 'Say xibaar ñu nëbbu léegi ci telefon bi.' : 'Vos données sont cryptées localement.'}
+              </Text>
             </View>
           </View>
 
           <View style={styles.sectionBottom}>
             <Pressable style={styles.dangerBtn} onPress={handleEraseData}>
-              <Text style={styles.dangerText}>Effacer mes données et quitter</Text>
+              <Text style={styles.dangerText}>
+                {wo ? 'Fassal sama xibaar te génn' : 'Effacer mes données et quitter'}
+              </Text>
             </Pressable>
           </View>
         </ScrollView>
@@ -750,8 +798,8 @@ function ProfilContent() {
             >
               <ProfileRowItem
                 icon="language"
-                title="Changer la langue"
-                subtitle="Basculer entre Français et Wolof"
+                title={wo ? 'Soppi làkk bi' : 'Changer la langue'}
+                subtitle={wo ? 'Wéeru ci Français ak Wolof' : 'Basculer entre Français et Wolof'}
                 rightText={language === 'fr' ? 'Français' : 'Wolof'}
                 onPress={() => {
                   setLanguage(language === 'fr' ? 'wo' : 'fr');
@@ -760,12 +808,12 @@ function ProfilContent() {
               />
               <ProfileRowItem
                 icon="person-outline"
-                title="Modifier mon profil"
+                title={wo ? 'Soppi sama profil' : 'Modifier mon profil'}
                 onPress={() => closeMenuAndNavigate('/edit-profile')}
               />
               <ProfileRowItem
                 icon="refresh-circle-outline"
-                title="Refaire onboarding"
+                title={wo ? 'Def onboarding bi de-nak' : 'Refaire onboarding'}
                 onPress={() => {
                   resetOnboarding();
                   closeMenuAndNavigate('/onboarding/age');
@@ -773,15 +821,15 @@ function ProfilContent() {
               />
               <ProfileRowItem
                 icon="at-outline"
-                title="Pseudonyme communauté"
-                subtitle="Choisir ou modifier mon pseudo"
+                title={wo ? 'Turu-mbind ci mbokk yi' : 'Pseudonyme communauté'}
+                subtitle={wo ? 'Tànnal walla soppi sa tur' : 'Choisir ou modifier mon pseudo'}
                 onPress={() => closeMenuAndNavigate('/login')}
               />
               <ProfileRowItem
                 icon="volume-high-outline"
-                title="Mode oral"
-                subtitle="Lecture vocale des contenus"
-                rightText={oralMode ? 'Actif' : 'Off'}
+                title={wo ? 'Mode wax' : 'Mode oral'}
+                subtitle={wo ? 'Jàngal jataay yi ci baat' : 'Lecture vocale des contenus'}
+                rightText={oralMode ? (wo ? 'Ànd na' : 'Actif') : 'Off'}
                 onPress={() => {
                   toggleOralMode();
                   setMenuOpen(false);
@@ -797,16 +845,24 @@ function ProfilContent() {
             <View style={styles.lockSheet}>
               <View style={styles.lockHandle} />
               <Text style={styles.lockSheetTitle}>
-                {appLockEnabled ? "Verrouillage de l'app" : 'Ajouter un code secret'}
+                {appLockEnabled
+                  ? (wo ? "Sarru app bi" : "Verrouillage de l'app")
+                  : (wo ? 'Yokk benn code bu nëbbu' : 'Ajouter un code secret')}
               </Text>
               <Text style={styles.lockSheetSubtitle}>
                 {appLockEnabled
-                  ? 'Entre ton code actuel pour retirer le verrou, ou verrouille immediatement l application.'
-                  : "Choisis un code secret a 4 chiffres pour proteger l'ouverture de l'app sur cet appareil."}
+                  ? (wo
+                      ? 'Bindal sa code bu léegi ngir dindi sarr bi, walla sarru app bi léegi.'
+                      : 'Entre ton code actuel pour retirer le verrou, ou verrouille immediatement l application.')
+                  : (wo
+                      ? "Tànnal benn code bu nëbbu, 4 chiffre, ngir aar ubbite app bi ci sa telefon."
+                      : "Choisis un code secret a 4 chiffres pour proteger l'ouverture de l'app sur cet appareil.")}
               </Text>
 
               <View style={styles.lockInputGroup}>
-                <Text style={styles.lockInputLabel}>{appLockEnabled ? 'Code actuel' : 'Code secret'}</Text>
+                <Text style={styles.lockInputLabel}>
+                  {appLockEnabled ? (wo ? 'Code bu léegi' : 'Code actuel') : (wo ? 'Code bu nëbbu' : 'Code secret')}
+                </Text>
                 <TextInput
                   editable={!lockBusy}
                   keyboardType="number-pad"
@@ -828,7 +884,7 @@ function ProfilContent() {
 
               {!appLockEnabled ? (
                 <View style={styles.lockInputGroup}>
-                  <Text style={styles.lockInputLabel}>Confirmer le code</Text>
+                  <Text style={styles.lockInputLabel}>{wo ? 'Wóoral code bi' : 'Confirmer le code'}</Text>
                   <TextInput
                     editable={!lockBusy}
                     keyboardType="number-pad"
@@ -856,7 +912,7 @@ function ProfilContent() {
                   onPress={closeLockSheet}
                   style={({ pressed }) => [styles.lockSecondaryButton, pressed && styles.lockSecondaryButtonPressed]}
                 >
-                  <Text style={styles.lockSecondaryButtonText}>Annuler</Text>
+                  <Text style={styles.lockSecondaryButtonText}>{wo ? 'Bàyyi' : 'Annuler'}</Text>
                 </Pressable>
                 <Pressable
                   onPress={() => void (appLockEnabled ? handleDisableAppLock() : handleEnableAppLock())}
@@ -867,7 +923,9 @@ function ProfilContent() {
                   ]}
                 >
                   <Text style={styles.lockPrimaryButtonText}>
-                    {appLockEnabled ? 'Retirer le code' : 'Activer le code'}
+                    {appLockEnabled
+                      ? (wo ? 'Dindi code bi' : 'Retirer le code')
+                      : (wo ? 'Activé code bi' : 'Activer le code')}
                   </Text>
                 </Pressable>
               </View>
@@ -878,11 +936,15 @@ function ProfilContent() {
                   style={({ pressed }) => [styles.lockNowButton, pressed && styles.lockNowButtonPressed]}
                 >
                   <Ionicons name="lock-closed" size={14} color={colors.deepGreen} />
-                  <Text style={styles.lockNowButtonText}>Verrouiller maintenant</Text>
+                  <Text style={styles.lockNowButtonText}>
+                    {wo ? 'Sarru léegi' : 'Verrouiller maintenant'}
+                  </Text>
                 </Pressable>
               ) : null}
 
-              <Text style={styles.lockHintText}>Le code reste stocke localement sur cet appareil.</Text>
+              <Text style={styles.lockHintText}>
+                {wo ? 'Code bi dafa nëbbu ci sa telefon rekk.' : 'Le code reste stocke localement sur cet appareil.'}
+              </Text>
             </View>
           </View>
         ) : null}

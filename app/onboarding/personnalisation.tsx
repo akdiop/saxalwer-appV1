@@ -61,93 +61,111 @@ type Question<T extends string> = {
   options: Option<T>[];
 };
 
-const QUESTIONS: Question<any>[] = [
-  {
-    key: 'ageRange',
-    title: "Quelle est ta tranche d'âge ?",
-    subtitle: 'Cela nous aide à adapter les exemples et les conseils à ton moment de vie.',
-    options: [
-      { value: '15-17', label: '15 à 17 ans', description: 'Adolescence et premiers repères', icon: 'calendar' },
-      { value: '18-24', label: '18 à 24 ans', description: 'Jeunes adultes et nouvelles habitudes', icon: 'calendar' },
-      { value: '25-34', label: '25 à 34 ans', description: 'Vie active, projets et équilibre', icon: 'calendar' },
-      { value: '35-49', label: '35 à 49 ans', description: 'Transitions, stabilité et prévention', icon: 'calendar' },
-      { value: '50+', label: '50 ans et plus', description: 'Pré-ménopause, ménopause ou post-ménopause', icon: 'calendar' },
-    ],
-  },
-  {
-    key: 'livingContext',
-    title: 'Avec qui vis-tu en ce moment ?',
-    subtitle: 'Cela nous aide à proposer un niveau de discrétion adapté à ton quotidien.',
-    options: [
-      { value: 'alone', label: 'Seule', description: 'Je gère mon espace seule', icon: 'home' },
-      { value: 'parents', label: 'Avec mes parents', description: 'Je partage mon quotidien avec mes parents', icon: 'users' },
-      { value: 'partner', label: 'Avec mon partenaire', description: 'Je vis avec mon partenaire', icon: 'heart' },
-      { value: 'roommates', label: 'Avec des amies ou colocataires', description: 'Je partage mon logement avec des proches', icon: 'user-plus' },
-      { value: 'family', label: 'En famille élargie', description: 'Je vis dans un cadre familial plus large', icon: 'home' },
-    ],
-  },
-  {
-    key: 'privacyLevel',
-    title: 'Quel est ton besoin de confidentialité ?',
-    subtitle: 'Nous activerons automatiquement le mode discret si nécessaire.',
-    options: [
-      { value: 'low', label: 'Peu de besoin de discrétion', description: "Je peux utiliser l'app ouvertement", icon: 'eye' },
-      { value: 'medium', label: 'Besoin modéré', description: 'Je préfère rester discrète', icon: 'lock' },
-      { value: 'high', label: 'Besoin élevé', description: 'La confidentialité est importante', icon: 'shield' },
-      { value: 'very-high', label: 'Besoin très élevé', description: 'Ma sécurité est prioritaire', icon: 'shield-off' },
-    ],
-  },
-  {
-    key: 'socialNorms',
-    title: 'Comment est ton environnement social ?',
-    subtitle: 'Cela nous aide à adapter le ton aux normes culturelles.',
-    options: [
-      { value: 'conservative', label: 'Tabous importants', description: 'Je préfère un ton très respectueux', icon: 'users' },
-      { value: 'moderate', label: 'Modéré', description: 'Équilibre entre respect et franchise', icon: 'users' },
-      { value: 'open', label: 'Ouvert', description: "Je suis à l'aise avec des sujets directs", icon: 'users' },
-    ],
-  },
-  {
-    key: 'educationLevel',
-    title: 'Comment préfères-tu les explications ?',
-    subtitle: 'Cela nous aide à doser la complexité des réponses.',
-    options: [
-      { value: 'basic', label: 'Explications simples', description: 'Utiliser des mots de tous les jours', icon: 'message-circle' },
-      { value: 'intermediate', label: 'Niveau intermédiaire', description: 'Mélange de vulgarisation et de termes médicaux', icon: 'message-circle' },
-      { value: 'advanced', label: 'Explications détaillées', description: "J'apprécie les termes médicaux précis", icon: 'message-circle' },
-    ],
-  },
-  {
-    key: 'preferredTone',
-    title: "Comment souhaites-tu que le chatbot s'adresse à toi ?",
-    subtitle: 'Tu pourras changer ce ton plus tard depuis ton espace si tu veux.',
-    options: [
-      { value: 'sisterly', label: 'Ton complice', description: 'Chaleureux, doux et très proche', icon: 'smile' },
-      { value: 'friendly', label: 'Ton bienveillant', description: 'Simple, rassurant et naturel', icon: 'sun' },
-      { value: 'formal', label: 'Ton respectueux', description: 'Plus posé, plus neutre et plus formel', icon: 'bookmark' },
-    ],
-  },
-  {
-    key: 'audioPreference',
-    title: "Souhaites-tu utiliser l'audio ?",
-    subtitle: "Tu pourras toujours changer d'avis et demander une transcription dans l'application.",
-    options: [
-      { value: 'always', label: 'Toujours', description: "Je veux privilégier l'audio quand c'est possible", icon: 'volume-2' },
-      { value: 'sometimes', label: 'Parfois', description: "Je veux l'audio seulement selon le moment", icon: 'headphones' },
-      { value: 'never', label: 'Jamais', description: 'Je préfère rester sur du texte', icon: 'volume-x' },
-    ],
-  },
-  {
-    key: 'needsSupport',
-    title: 'As-tu besoin de soutien émotionnel ?',
-    subtitle: "Cela nous aide à adopter un ton plus rassurant et à mieux t'accompagner si besoin.",
-    options: [
-      { value: 'yes', label: "Oui, j'en ai besoin", description: "Je veux un accompagnement plus doux et réconfortant", icon: 'heart' },
-      { value: 'sometimes', label: 'Parfois', description: 'Selon les sujets ou les moments, cela peut m’aider', icon: 'moon' },
-      { value: 'no', label: 'Pas spécialement', description: 'Je préfère surtout des réponses directes et pratiques', icon: 'check-circle' },
-    ],
-  },
-];
+function buildQuestions(wo: boolean): Question<any>[] {
+  return [
+    {
+      key: 'ageRange',
+      title: wo ? "Ñaata at nga am ?" : "Quelle est ta tranche d'âge ?",
+      subtitle: wo
+        ? 'Lii dina nu dimbali ngir jubluji misaal yi ak digal yi ci sa waxtu ci dund.'
+        : 'Cela nous aide à adapter les exemples et les conseils à ton moment de vie.',
+      options: [
+        { value: '15-17', label: wo ? '15 ba 17 at' : '15 à 17 ans', description: wo ? 'Ndaw ak jëkk njariñ' : 'Adolescence et premiers repères', icon: 'calendar' },
+        { value: '18-24', label: wo ? '18 ba 24 at' : '18 à 24 ans', description: wo ? 'Ndaw ñu mag ak jëf yu bees' : 'Jeunes adultes et nouvelles habitudes', icon: 'calendar' },
+        { value: '25-34', label: wo ? '25 ba 34 at' : '25 à 34 ans', description: wo ? 'Dund gu am solo, njekk ak lëkkalekaay' : 'Vie active, projets et équilibre', icon: 'calendar' },
+        { value: '35-49', label: wo ? '35 ba 49 at' : '35 à 49 ans', description: wo ? 'Coppite, wóoraat ak wottu' : 'Transitions, stabilité et prévention', icon: 'calendar' },
+        { value: '50+', label: wo ? '50 at ak lu ëpp' : '50 ans et plus', description: wo ? 'Jëkk ménopause, ménopause walla ginnaaw ménopause' : 'Pré-ménopause, ménopause ou post-ménopause', icon: 'calendar' },
+      ],
+    },
+    {
+      key: 'livingContext',
+      title: wo ? 'Ku ngay dund ak moom léegi ?' : 'Avec qui vis-tu en ce moment ?',
+      subtitle: wo
+        ? 'Lii dina nu dimbali ngir artu benn xët bu nëbbu bu jubluji sa bés-bu-nekk.'
+        : 'Cela nous aide à proposer un niveau de discrétion adapté à ton quotidien.',
+      options: [
+        { value: 'alone', label: wo ? 'Sama bopp rekk' : 'Seule', description: wo ? 'Maa ngi topp sama bérab sama bopp' : 'Je gère mon espace seule', icon: 'home' },
+        { value: 'parents', label: wo ? 'Ak sama waajur' : 'Avec mes parents', description: wo ? 'Maa ngi bokk sama bés-bu-nekk ak sama waajur' : 'Je partage mon quotidien avec mes parents', icon: 'users' },
+        { value: 'partner', label: wo ? 'Ak sama jëkker/jabar' : 'Avec mon partenaire', description: wo ? 'Maa ngi dund ak sama jëkker/jabar' : 'Je vis avec mon partenaire', icon: 'heart' },
+        { value: 'roommates', label: wo ? 'Ak samay xarit walla ñu bokk kër' : 'Avec des amies ou colocataires', description: wo ? 'Maa ngi bokk sama kër ak ñu ma jege' : 'Je partage mon logement avec des proches', icon: 'user-plus' },
+        { value: 'family', label: wo ? 'Ci mbokk yu bare' : 'En famille élargie', description: wo ? 'Maa ngi dund ci benn waa-kër bu réy' : 'Je vis dans un cadre familial plus large', icon: 'home' },
+      ],
+    },
+    {
+      key: 'privacyLevel',
+      title: wo ? 'Naka la sa soxla ci suf-sellal ?' : 'Quel est ton besoin de confidentialité ?',
+      subtitle: wo
+        ? 'Dinañu melal mode nëbbu bu ko soxla.'
+        : 'Nous activerons automatiquement le mode discret si nécessaire.',
+      options: [
+        { value: 'low', label: wo ? 'Soxlawuma nëbbu lool' : 'Peu de besoin de discrétion', description: wo ? "Mën naa jëfandikoo app bi ci kaw" : "Je peux utiliser l'app ouvertement", icon: 'eye' },
+        { value: 'medium', label: wo ? 'Soxla bu diggante' : 'Besoin modéré', description: wo ? 'Bëgg naa des ci nëbbu' : 'Je préfère rester discrète', icon: 'lock' },
+        { value: 'high', label: wo ? 'Soxla bu réy' : 'Besoin élevé', description: wo ? 'Suf-sellal dafa am solo lool' : 'La confidentialité est importante', icon: 'shield' },
+        { value: 'very-high', label: wo ? 'Soxla bu réy lool' : 'Besoin très élevé', description: wo ? 'Sama kaaraange mooy jëkk' : 'Ma sécurité est prioritaire', icon: 'shield-off' },
+      ],
+    },
+    {
+      key: 'socialNorms',
+      title: wo ? 'Naka la sa waa-kër ak mbokk yi tegoo ?' : 'Comment est ton environnement social ?',
+      subtitle: wo
+        ? 'Lii dina nu dimbali ngir jubluji baat bi ak aada yi.'
+        : 'Cela nous aide à adapter le ton aux normes culturelles.',
+      options: [
+        { value: 'conservative', label: wo ? 'Tabu yu am solo' : 'Tabous importants', description: wo ? 'Bëgg naa benn baat bu ñu gën a teral' : 'Je préfère un ton très respectueux', icon: 'users' },
+        { value: 'moderate', label: wo ? 'Diggante' : 'Modéré', description: wo ? 'Lëkkalekaay diggante teraal ak leeral' : 'Équilibre entre respect et franchise', icon: 'users' },
+        { value: 'open', label: wo ? 'Ubbeeku' : 'Ouvert', description: wo ? "Bég naa ci mbir yu leer" : "Je suis à l'aise avec des sujets directs", icon: 'users' },
+      ],
+    },
+    {
+      key: 'educationLevel',
+      title: wo ? 'Naka nga bëgg leeral yi ?' : 'Comment préfères-tu les explications ?',
+      subtitle: wo
+        ? 'Lii dina nu dimbali ngir tëral tontu yi ci sa hakk.'
+        : 'Cela nous aide à doser la complexité des réponses.',
+      options: [
+        { value: 'basic', label: wo ? 'Leeral yu woyof' : 'Explications simples', description: wo ? 'Jëfandikoo baat yu bés-bu-nekk' : 'Utiliser des mots de tous les jours', icon: 'message-circle' },
+        { value: 'intermediate', label: wo ? 'Xët bu diggante' : 'Niveau intermédiaire', description: wo ? 'Jaxasoo baat yu woyof ak baat yu doktoor' : 'Mélange de vulgarisation et de termes médicaux', icon: 'message-circle' },
+        { value: 'advanced', label: wo ? 'Leeral yu xóot' : 'Explications détaillées', description: wo ? "Bëgg naa baat yu doktoor yu wóor" : "J'apprécie les termes médicaux précis", icon: 'message-circle' },
+      ],
+    },
+    {
+      key: 'preferredTone',
+      title: wo ? "Naka nga bëgg chatbot bi wax ak yow ?" : "Comment souhaites-tu que le chatbot s'adresse à toi ?",
+      subtitle: wo
+        ? 'Mën nga soppi baat bii ci kanam, ci sa bérab.'
+        : 'Tu pourras changer ce ton plus tard depuis ton espace si tu veux.',
+      options: [
+        { value: 'sisterly', label: wo ? 'Baat bu mbokk' : 'Ton complice', description: wo ? 'Bu tàng, bu neex te jege lool' : 'Chaleureux, doux et très proche', icon: 'smile' },
+        { value: 'friendly', label: wo ? 'Baat bu baax' : 'Ton bienveillant', description: wo ? 'Bu woyof, dëgëral te dëggu' : 'Simple, rassurant et naturel', icon: 'sun' },
+        { value: 'formal', label: wo ? 'Baat bu teral' : 'Ton respectueux', description: wo ? 'Bu sedd, bu wóor te bu teral' : 'Plus posé, plus neutre et plus formel', icon: 'bookmark' },
+      ],
+    },
+    {
+      key: 'audioPreference',
+      title: wo ? "Bëgg nga jëfandikoo baat (audio) ?" : "Souhaites-tu utiliser l'audio ?",
+      subtitle: wo
+        ? "Mën nga soppi sa xalaat ci kanam te laaj transcription ci app bi."
+        : "Tu pourras toujours changer d'avis et demander une transcription dans l'application.",
+      options: [
+        { value: 'always', label: wo ? 'Léegi léegi' : 'Toujours', description: wo ? "Bëgg naa jëfandikoo baat bu ko mën" : "Je veux privilégier l'audio quand c'est possible", icon: 'volume-2' },
+        { value: 'sometimes', label: wo ? 'Yenn yoon' : 'Parfois', description: wo ? "Bëgg naa baat rekk ci yenn waxtu" : "Je veux l'audio seulement selon le moment", icon: 'headphones' },
+        { value: 'never', label: wo ? 'Muñu ko' : 'Jamais', description: wo ? 'Bëgg naa des ci bataaxal' : 'Je préfère rester sur du texte', icon: 'volume-x' },
+      ],
+    },
+    {
+      key: 'needsSupport',
+      title: wo ? 'Ndax soxla nga ndimbal ci xol ?' : 'As-tu besoin de soutien émotionnel ?',
+      subtitle: wo
+        ? "Lii dina nu dimbali ngir jël benn baat bu gën a dëgëral la te gën lay àndal."
+        : "Cela nous aide à adopter un ton plus rassurant et à mieux t'accompagner si besoin.",
+      options: [
+        { value: 'yes', label: wo ? "Waaw, soxla naa ko" : "Oui, j'en ai besoin", description: wo ? "Bëgg naa ndimbal bu gën a neex te dëgëral" : "Je veux un accompagnement plus doux et réconfortant", icon: 'heart' },
+        { value: 'sometimes', label: wo ? 'Yenn yoon' : 'Parfois', description: wo ? 'Ci lu ci mbir mi walla waxtu wi, mën naa ci am njariñ' : 'Selon les sujets ou les moments, cela peut m’aider', icon: 'moon' },
+        { value: 'no', label: wo ? 'Bu ko wóor' : 'Pas spécialement', description: wo ? 'Bëgg naa lu jëkk tontu yu leer te njariñ' : 'Je préfère surtout des réponses directes et pratiques', icon: 'check-circle' },
+      ],
+    },
+  ];
+}
 
 type Answers = Pick<
   PersonalizationContext,
@@ -219,7 +237,10 @@ export default function PersonnalisationScreen() {
     completeOnboarding,
     hasCompletedTutorial,
     setExperienceMode,
+    language,
   } = useApp();
+  const wo = language === 'wo';
+  const QUESTIONS = useMemo(() => buildQuestions(wo), [wo]);
 
   const screenWidth = Dimensions.get('window').width;
   const translateX = useRef(new Animated.Value(0)).current;
@@ -256,10 +277,10 @@ export default function PersonnalisationScreen() {
 
   const continueLabel = useMemo(() => {
     if (isLastQuestion) {
-      return 'Decouvrir mon espace';
+      return wo ? 'Xool sama bérab' : 'Decouvrir mon espace';
     }
-    return 'Continuer';
-  }, [isLastQuestion]);
+    return wo ? 'Jokkoo' : 'Continuer';
+  }, [isLastQuestion, wo]);
 
   const handleBack = () => {
     if (currentQuestionIndex > 0) {
@@ -323,6 +344,7 @@ export default function PersonnalisationScreen() {
         audioPreference: nextPersonalization.audioPreference,
         privacyLevel: nextPersonalization.privacyLevel,
         completedTutorial: hasCompletedTutorial,
+        language,
       });
       setExperienceMode(autonomy.recommendedMode);
       saveOrientation({
@@ -431,7 +453,7 @@ export default function PersonnalisationScreen() {
         >
           <View style={styles.headingBlock}>
             <Text style={styles.progressLabel}>
-              Question {currentQuestionIndex + 1} / {QUESTIONS.length}
+              {wo ? 'Laaj' : 'Question'} {currentQuestionIndex + 1} / {QUESTIONS.length}
             </Text>
             <Text style={styles.title}>{currentQuestion.title}</Text>
             <Text style={styles.subtitle}>{currentQuestion.subtitle}</Text>
@@ -466,11 +488,15 @@ export default function PersonnalisationScreen() {
           </Pressable>
 
           <Pressable onPress={handleSkip} style={styles.skipButton}>
-            <Text style={styles.skipButtonText}>Passer cette etape pour le moment</Text>
+            <Text style={styles.skipButtonText}>
+              {wo ? 'Wàcce etap bii léegi' : 'Passer cette etape pour le moment'}
+            </Text>
           </Pressable>
 
       <Text style={styles.footnote}>
-            Tu pourras modifier ces préférences dans Mon espace à tout moment.
+            {wo
+              ? 'Mën nga soppi tànneef yii ci Sama bérab, ci lu ne waxtu.'
+              : 'Tu pourras modifier ces préférences dans Mon espace à tout moment.'}
           </Text>
         </View>
       </Animated.View>

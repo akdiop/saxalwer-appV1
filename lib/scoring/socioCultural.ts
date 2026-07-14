@@ -21,6 +21,7 @@ export type LivingContext =
   | 'family';
 export type PrivacyLevel = 'low' | 'medium' | 'high' | 'very-high';
 export type PreferredTone = 'formal' | 'friendly' | 'sisterly';
+export type Language = 'fr' | 'wo';
 
 export interface SocioCulturalInput {
   socialNorms?: SocialNorms | null;
@@ -28,6 +29,7 @@ export interface SocioCulturalInput {
   privacyLevel?: PrivacyLevel | null;
   preferredTone?: PreferredTone | null;
   needsSupport?: boolean;
+  language?: Language | null;
 }
 
 export type SensitivityTier = 'ouvert' | 'modere' | 'prudent' | 'tres-prudent';
@@ -124,14 +126,24 @@ export function computeSocioCultural(
         ? 'sisterly'
         : 'friendly');
 
+  const wo = input.language === 'wo';
+
   const explanation =
     tier === 'tres-prudent'
-      ? "Contexte très sensible : le mode discret et les titres neutres sont conseillés, avec un ton mesuré et beaucoup de confidentialité."
+      ? wo
+        ? "Xew-xew bu am solo lool : mode nëbbu ak tur yu wóor ñu leen artu, ak baat bu néewaal ak suf-sellal bu bare."
+        : "Contexte très sensible : le mode discret et les titres neutres sont conseillés, avec un ton mesuré et beaucoup de confidentialité."
       : tier === 'prudent'
-        ? "Contexte sensible : on privilégie la discrétion et un ton bienveillant, sans rien imposer."
+        ? wo
+          ? "Xew-xew bu am solo : dañuy jubluji ci nëbbu ak baat bu baax, te du ñu la dugal dara ci kaw."
+          : "Contexte sensible : on privilégie la discrétion et un ton bienveillant, sans rien imposer."
         : tier === 'modere'
-          ? "Contexte intermédiaire : accompagnement clair et bienveillant, discrétion disponible si besoin."
-          : "Contexte ouvert : tu peux accéder librement aux contenus, avec un ton proche et chaleureux.";
+          ? wo
+            ? "Xew-xew wu diggante : ndimbal bu leer te baax, nëbbu ci ndigël boo ko soxlaa."
+            : "Contexte intermédiaire : accompagnement clair et bienveillant, discrétion disponible si besoin."
+          : wo
+            ? "Xew-xew wu ubbeeku : mën nga jot jataay yépp ci mbóoloo, ak baat bu ñu jege te tàng."
+            : "Contexte ouvert : tu peux accéder librement aux contenus, avec un ton proche et chaleureux.";
 
   return {
     sensitivityScore,
