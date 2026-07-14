@@ -15,6 +15,7 @@ type HamburgerMenuProps = {
   onToggleOral?: () => void;
   /** Mode Simplifié masque les fonctionnalités avancées (feuille 11_Experience_Utilisatrice). */
   experienceMode?: 'guide' | 'complet';
+  language?: 'fr' | 'wo';
 };
 
 // Routes réservées au Mode Complet, d'après la matrice mode_guide=Non de
@@ -37,81 +38,83 @@ const C = {
   sage: '#7A8C5A',
 };
 
-const menuSections = [
-  {
-    title: 'PRINCIPAL',
-    items: [
-      { icon: <Feather name="home" size={22} color={C.deepGreen} />, label: 'Accueil', subtitle: 'Tableau de bord', route: '/' },
-      { icon: <Feather name="message-square" size={22} color={C.deepGreen} />, label: 'Assistant IA', subtitle: 'Pose tes questions', route: '/chat' },
-      { icon: <Feather name="bell" size={22} color={C.terracotta} />, label: 'Notifications', subtitle: 'Centre de notifications', route: '/notifications' },
-    ],
-  },
-  {
-    title: 'COMMUNAUTÉ',
-    items: [
-      { icon: <Feather name="users" size={22} color={C.copper} />, label: 'Espace discussion', subtitle: "Connecte-toi avec d'autres femmes", route: '/communaute' },
-    ],
-  },
-  {
-    title: 'MON CYCLE & SANTÉ',
-    items: [
-      { icon: <Feather name="activity" size={22} color={C.terracotta} />, label: 'Suivi du Cycle', subtitle: 'Calendrier, phases & journal', route: '/suivi' },
-      { icon: <Feather name="target" size={22} color={C.gold} />, label: 'Orientation Santé', subtitle: 'Quelques questions, bilan personnalisé', route: '/orientation' },
-      { icon: <Feather name="shield" size={22} color={C.sage} />, label: 'Orientation Sensible', subtitle: 'Évaluation confidentielle', route: '/orientation-sensible' },
-      { icon: <Feather name="alert-triangle" size={22} color={C.red} />, label: "Numéros d'urgence", subtitle: 'Aide immédiate', route: '/urgence' },
-    ],
-  },
-  {
-    title: 'APPRENDRE',
-    items: [
-      { icon: <Feather name="book-open" size={22} color={C.deepGreen} />, label: 'Bibliothèque', subtitle: `${ARTICLES.length} articles bilingues`, route: '/bibliotheque' },
-      { icon: <Feather name="file-text" size={22} color={C.cocoa} />, label: 'Glossaire médical', subtitle: `${SORTED_TERMS.length} termes expliqués`, route: '/glossaire' },
-      { icon: <Feather name="help-circle" size={22} color={C.terracotta} />, label: 'Questions fréquentes', subtitle: 'Réponses aux questions courantes', route: '/faq' },
-      { icon: <Feather name="star" size={22} color={C.gold} />, label: 'Hub Ressources', subtitle: 'Tout au même endroit', route: '/ressources' },
-      { icon: <Feather name="book-open" size={22} color={C.copper} />, label: 'Tutoriel', subtitle: "Découvre comment utiliser l'app", route: '/tutoriel' },
-      { icon: <Feather name="headphones" size={22} color={C.copper} />, label: 'Écouter (audio)', subtitle: 'Contenus audio éducatifs', route: '/audio' },
-      { icon: <Feather name="help-circle" size={22} color={C.gold} />, label: 'Mythe ou réalité', subtitle: 'Teste tes connaissances', route: '/mythe-ou-realite' },
-      { icon: <Feather name="file-text" size={22} color={C.deepGreen} />, label: 'Fiches éducatives', subtitle: "L'essentiel en un coup d'œil", route: '/fiches-educatives' },
-    ],
-  },
-  {
-    title: "TROUVER DE L'AIDE",
-    items: [
-      { icon: <Feather name="map-pin" size={22} color={C.copper} />, label: 'Centres de santé', subtitle: 'Centres au Sénégal', route: '/carte' },
-      {
-        icon: <MaterialCommunityIcons name="stethoscope" size={22} color={C.cocoa} />,
-        label: 'Répertoire médecins',
-        subtitle: 'Médecins, psychologues, soutien VBG',
-        route: '/medecins',
-      },
-      {
-        icon: <Feather name="heart" size={22} color={C.terracotta} />,
-        label: 'Soutien & écoute',
-        subtitle: 'VBG et santé mentale',
-        route: '/soutien',
-      },
-      {
-        icon: <MaterialCommunityIcons name="hand-heart-outline" size={22} color={C.sage} />,
-        label: 'Bajenu Gox',
-        subtitle: 'Marraines de quartier & santé communautaire',
-        route: '/bajenu-gox',
-      },
-    ],
-  },
-  {
-    title: 'MON ESPACE',
-    items: [
-      { icon: <Feather name="heart" size={22} color={C.copper} />, label: 'SamaWér', subtitle: 'Bien-être & mon parcours — tout mon espace', route: '/samawer' },
-      { icon: <Feather name="file-text" size={22} color={C.gold} />, label: 'Mes fiches', subtitle: 'Fiches synthétiques à partager', route: '/mes-fiches' },
-      { icon: <Feather name="edit-3" size={22} color={C.cocoa} />, label: 'Journal intime', subtitle: 'Exprime-toi en toute sécurité', route: '/journal' },
-      { icon: <Feather name="settings" size={22} color={C.cocoa} />, label: 'Modifier mon profil', subtitle: '', route: '/edit-profile' },
-      { icon: <Feather name="heart" size={22} color={C.terracotta} />, label: 'Donner un avis', subtitle: '', route: '/feedback' },
-      { icon: <Feather name="info" size={22} color={C.deepGreen} />, label: 'À propos', subtitle: '', route: '/about' },
-      { icon: <Feather name="sliders" size={22} color={C.cocoa} />, label: 'Préférences', subtitle: 'Mode simplifié/complet, discret', route: '/preferences' },
-      { icon: <Feather name="bar-chart-2" size={22} color={C.terracotta} />, label: 'Profil numérique', subtitle: 'Autonomie & contexte', route: '/profil-numerique' },
-    ],
-  },
-];
+function getMenuSections(wo: boolean) {
+  return [
+    {
+      title: wo ? 'BOPP BI' : 'PRINCIPAL',
+      items: [
+        { icon: <Feather name="home" size={22} color={C.deepGreen} />, label: wo ? 'Ker gi' : 'Accueil', subtitle: wo ? 'Tablo bi' : 'Tableau de bord', route: '/' },
+        { icon: <Feather name="message-square" size={22} color={C.deepGreen} />, label: wo ? 'Ndimbal IA' : 'Assistant IA', subtitle: wo ? 'Laajal sa laaj yi' : 'Pose tes questions', route: '/chat' },
+        { icon: <Feather name="bell" size={22} color={C.terracotta} />, label: wo ? 'Xibaar yi' : 'Notifications', subtitle: wo ? 'Bérab xibaar yi' : 'Centre de notifications', route: '/notifications' },
+      ],
+    },
+    {
+      title: wo ? 'MBOKK YI' : 'COMMUNAUTÉ',
+      items: [
+        { icon: <Feather name="users" size={22} color={C.copper} />, label: wo ? 'Bérab waxtaan' : 'Espace discussion', subtitle: wo ? "Jokkoo ak yeneen jigéen" : "Connecte-toi avec d'autres femmes", route: '/communaute' },
+      ],
+    },
+    {
+      title: wo ? 'SAMA WEER & WER-GU-YARAM' : 'MON CYCLE & SANTÉ',
+      items: [
+        { icon: <Feather name="activity" size={22} color={C.terracotta} />, label: wo ? 'Wottu Weer gi' : 'Suivi du Cycle', subtitle: wo ? 'Kalandar, xët yi & journal' : 'Calendrier, phases & journal', route: '/suivi' },
+        { icon: <Feather name="target" size={22} color={C.gold} />, label: wo ? 'Jubluwaay Wér-gu-yaram' : 'Orientation Santé', subtitle: wo ? 'Yenn laaj, bilan bu jubluji la' : 'Quelques questions, bilan personnalisé', route: '/orientation' },
+        { icon: <Feather name="shield" size={22} color={C.sage} />, label: wo ? 'Jubluwaay bu nëbbu' : 'Orientation Sensible', subtitle: wo ? 'Xayma bu nëbbu' : 'Évaluation confidentielle', route: '/orientation-sensible' },
+        { icon: <Feather name="alert-triangle" size={22} color={C.red} />, label: wo ? "Limu jamp" : "Numéros d'urgence", subtitle: wo ? 'Ndimbal léegi léegi' : 'Aide immédiate', route: '/urgence' },
+      ],
+    },
+    {
+      title: wo ? 'JÀNG' : 'APPRENDRE',
+      items: [
+        { icon: <Feather name="book-open" size={22} color={C.deepGreen} />, label: wo ? 'Bibliotheque' : 'Bibliothèque', subtitle: wo ? `${ARTICLES.length} xibaar ci ñaari làkk` : `${ARTICLES.length} articles bilingues`, route: '/bibliotheque' },
+        { icon: <Feather name="file-text" size={22} color={C.cocoa} />, label: wo ? 'Baatujaŋ doktoor' : 'Glossaire médical', subtitle: wo ? `${SORTED_TERMS.length} baat yu leer` : `${SORTED_TERMS.length} termes expliqués`, route: '/glossaire' },
+        { icon: <Feather name="help-circle" size={22} color={C.terracotta} />, label: wo ? 'Laaj yu bare' : 'Questions fréquentes', subtitle: wo ? 'Tontu ci laaj yu bare' : 'Réponses aux questions courantes', route: '/faq' },
+        { icon: <Feather name="star" size={22} color={C.gold} />, label: wo ? 'Hub Xibaar yi' : 'Hub Ressources', subtitle: wo ? 'Lépp ci benn bérab' : 'Tout au même endroit', route: '/ressources' },
+        { icon: <Feather name="book-open" size={22} color={C.copper} />, label: wo ? 'Tutoriel' : 'Tutoriel', subtitle: wo ? "Xam nan ñuy jëfandikoo app bi" : "Découvre comment utiliser l'app", route: '/tutoriel' },
+        { icon: <Feather name="headphones" size={22} color={C.copper} />, label: wo ? 'Déglu (audio)' : 'Écouter (audio)', subtitle: wo ? 'Jataay audio yu jàng' : 'Contenus audio éducatifs', route: '/audio' },
+        { icon: <Feather name="help-circle" size={22} color={C.gold} />, label: wo ? 'Njaaxum walla dëgg' : 'Mythe ou réalité', subtitle: wo ? 'Xayma sa xam-xam' : 'Teste tes connaissances', route: '/mythe-ou-realite' },
+        { icon: <Feather name="file-text" size={22} color={C.deepGreen} />, label: wo ? 'Fiches jàng' : 'Fiches éducatives', subtitle: wo ? "Lu am solo ci benn xool" : "L'essentiel en un coup d'œil", route: '/fiches-educatives' },
+      ],
+    },
+    {
+      title: wo ? 'GIS NDIMBAL' : "TROUVER DE L'AIDE",
+      items: [
+        { icon: <Feather name="map-pin" size={22} color={C.copper} />, label: wo ? 'Bérab wér-gu-yaram' : 'Centres de santé', subtitle: wo ? 'Bérab yi ci Senegaal' : 'Centres au Sénégal', route: '/carte' },
+        {
+          icon: <MaterialCommunityIcons name="stethoscope" size={22} color={C.cocoa} />,
+          label: wo ? 'Limu doktoor yi' : 'Répertoire médecins',
+          subtitle: wo ? 'Doktoor, sikoloog, ndimbal VBG' : 'Médecins, psychologues, soutien VBG',
+          route: '/medecins',
+        },
+        {
+          icon: <Feather name="heart" size={22} color={C.terracotta} />,
+          label: wo ? 'Ndimbal & déglu' : 'Soutien & écoute',
+          subtitle: wo ? 'VBG ak wér-gu-xel' : 'VBG et santé mentale',
+          route: '/soutien',
+        },
+        {
+          icon: <MaterialCommunityIcons name="hand-heart-outline" size={22} color={C.sage} />,
+          label: wo ? 'Bajenu Gox' : 'Bajenu Gox',
+          subtitle: wo ? 'Bajenu gox yi & wér-gu-yaram mbokk' : 'Marraines de quartier & santé communautaire',
+          route: '/bajenu-gox',
+        },
+      ],
+    },
+    {
+      title: wo ? 'SAMA BÉRAB' : 'MON ESPACE',
+      items: [
+        { icon: <Feather name="heart" size={22} color={C.copper} />, label: 'SamaWér', subtitle: wo ? 'Wér-gu-yaram & sama yoon — sama bérab bépp' : 'Bien-être & mon parcours — tout mon espace', route: '/samawer' },
+        { icon: <Feather name="file-text" size={22} color={C.gold} />, label: wo ? 'Sama fiches' : 'Mes fiches', subtitle: wo ? 'Fiches yu woyof ngir séddoo' : 'Fiches synthétiques à partager', route: '/mes-fiches' },
+        { icon: <Feather name="edit-3" size={22} color={C.cocoa} />, label: wo ? 'Journal bu sa bopp' : 'Journal intime', subtitle: wo ? 'Wax say xalaat ci kaaraange' : 'Exprime-toi en toute sécurité', route: '/journal' },
+        { icon: <Feather name="settings" size={22} color={C.cocoa} />, label: wo ? 'Soppi sama profil' : 'Modifier mon profil', subtitle: '', route: '/edit-profile' },
+        { icon: <Feather name="heart" size={22} color={C.terracotta} />, label: wo ? 'Jox sa xalaat' : 'Donner un avis', subtitle: '', route: '/feedback' },
+        { icon: <Feather name="info" size={22} color={C.deepGreen} />, label: wo ? 'Ci mbir mi' : 'À propos', subtitle: '', route: '/about' },
+        { icon: <Feather name="sliders" size={22} color={C.cocoa} />, label: wo ? 'Tànneef yi' : 'Préférences', subtitle: wo ? 'Mode woyof/mat, nëbbu' : 'Mode simplifié/complet, discret', route: '/preferences' },
+        { icon: <Feather name="bar-chart-2" size={22} color={C.terracotta} />, label: wo ? 'Profil numerig' : 'Profil numérique', subtitle: wo ? 'Bopp-sa-bopp & xew-xew' : 'Autonomie & contexte', route: '/profil-numerique' },
+      ],
+    },
+  ];
+}
 
 export default function HamburgerMenu({
   isOpen = true,
@@ -122,8 +125,12 @@ export default function HamburgerMenu({
   oralMode,
   onToggleOral,
   experienceMode = 'complet',
+  language = 'fr',
 }: HamburgerMenuProps) {
   if (!isOpen) return null;
+
+  const wo = language === 'wo';
+  const menuSections = getMenuSections(wo);
 
   const visibleSections =
     experienceMode === 'guide'
@@ -141,7 +148,7 @@ export default function HamburgerMenu({
       <View style={styles.panel}>
         <View style={styles.menuHeader}>
           <Text style={styles.menuLogo}><Text style={{ color: C.deepGreen }}>Saxal</Text><Text style={{ color: C.terracotta }}>Wér</Text></Text>
-          <Text style={styles.menuSlogan}>Ta santé, ta force</Text>
+          <Text style={styles.menuSlogan}>{wo ? 'Sa wér-gu-yaram, sa doole' : 'Ta santé, ta force'}</Text>
           <Pressable style={styles.menuCloseBtn} onPress={onClose}>
             <Feather name="x" size={22} color={C.cocoa} />
           </Pressable>
@@ -150,13 +157,13 @@ export default function HamburgerMenu({
         <View style={styles.switchBlock}>
           <View style={styles.switchRow}>
             <MaterialCommunityIcons name="weather-night" size={20} color={C.cocoa} style={{ marginRight: 8 }} />
-            <Text style={styles.switchLabel}>Mode discret</Text>
+            <Text style={styles.switchLabel}>{wo ? 'Mode Nëbbu' : 'Mode discret'}</Text>
             <View style={{ flex: 1 }} />
             <Switch value={!!discreteMode} onValueChange={onToggleDiscrete} trackColor={{ false: '#E6DED6', true: '#B5622A' }} thumbColor={discreteMode ? C.terracotta : '#FFF'} />
           </View>
           <View style={styles.switchRow}>
             <MaterialCommunityIcons name="headphones" size={20} color={C.cocoa} style={{ marginRight: 8 }} />
-            <Text style={styles.switchLabel}>Mode écouter</Text>
+            <Text style={styles.switchLabel}>{wo ? 'Mode déglu' : 'Mode écouter'}</Text>
             <View style={{ flex: 1 }} />
             <Switch value={!!oralMode} onValueChange={onToggleOral} trackColor={{ false: '#E6DED6', true: '#A7C2B6' }} thumbColor={oralMode ? C.deepGreen : '#FFF'} />
           </View>
