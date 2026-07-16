@@ -16,6 +16,7 @@ import { useApp } from '../../context/appcontext';
 import { ARTICLES, type Article } from '../../data/articles';
 import { fetchArticleReadCounts } from '../../utils/articleReads';
 import { getDiscreetTitle } from '../../utils/discreetTitles';
+import { pickFeaturedArticle } from '../../utils/featuredArticle';
 
 const BASE = {
   bg: '#F5F1E6',
@@ -123,7 +124,7 @@ export default function LibraryScreen() {
   const rawParams = useLocalSearchParams();
   const urlTag = typeof rawParams.tag === 'string' ? rawParams.tag : '';
 
-  const { toggleFavorite, isFavorite, language, userProfile, personalization, discreteMode } = useApp();
+  const { toggleFavorite, isFavorite, language, userProfile, personalization, discreteMode, lifeSituation, selectedAge } = useApp();
   const wo = language === 'wo';
 
   const [activeTab, setActiveTab] = React.useState('Tout');
@@ -194,7 +195,10 @@ export default function LibraryScreen() {
     });
   }, [activeStage, activeTab, searchQuery, tagFilter, userProfile]);
 
-  const featuredArticle = ARTICLES.find((a) => a.featured);
+  const featuredArticle = React.useMemo(
+    () => pickFeaturedArticle(ARTICLES, lifeSituation, selectedAge),
+    [lifeSituation, selectedAge]
+  );
   const showFeatured = activeTab === 'Tout' && activeStage === 'all' && !!featuredArticle;
   const listArticles = filteredArticles.filter((a) => !(showFeatured && a.featured));
 
