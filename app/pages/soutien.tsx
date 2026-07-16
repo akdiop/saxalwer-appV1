@@ -45,16 +45,17 @@ export default function SoutienScreen() {
             onPress={() => router.back()}
             style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}
             accessibilityRole="button"
-            accessibilityLabel="Retour"
+            accessibilityLabel={wo ? 'Dellu' : 'Retour'}
           >
             <Feather name="arrow-left" size={18} color={COLORS.deepGreen} />
           </Pressable>
           <View style={styles.headerText}>
-            <Text style={styles.eyebrow}>Soutien & écoute</Text>
-            <Text style={styles.title}>Tu n&apos;es pas seule</Text>
+            <Text style={styles.eyebrow}>{wo ? 'Ndimbal & déglu' : 'Soutien & écoute'}</Text>
+            <Text style={styles.title}>{wo ? 'Doo ci sa bopp' : "Tu n'es pas seule"}</Text>
             <Text style={styles.subtitle}>
-              Information, écoute et orientation, en toute confidentialité. SaxalWér ne juge pas
-              et ne remplace pas une professionnelle de santé.
+              {wo
+                ? 'Xibaar, déglu ak jubluwaay, ci sutura bu wóor. SaxalWér du la àtte te wuutewul benn doktoor.'
+                : 'Information, écoute et orientation, en toute confidentialité. SaxalWér ne juge pas et ne remplace pas une professionnelle de santé.'}
             </Text>
           </View>
         </View>
@@ -63,25 +64,28 @@ export default function SoutienScreen() {
         <View style={styles.emergencyCard}>
           <View style={styles.emergencyHead}>
             <Feather name="alert-triangle" size={18} color={COLORS.red} />
-            <Text style={styles.emergencyTitle}>En cas de danger immédiat</Text>
+            <Text style={styles.emergencyTitle}>{wo ? 'Su am jamp léegi léegi' : 'En cas de danger immédiat'}</Text>
           </View>
-          <Text style={styles.emergencyIntro}>{VBG_EMERGENCY.intro}</Text>
+          <Text style={styles.emergencyIntro}>{(wo && VBG_EMERGENCY.introWo) || VBG_EMERGENCY.intro}</Text>
           <View style={styles.callRow}>
-            {VBG_EMERGENCY.numbers.map((n) => (
-              <Pressable
-                key={n.tel}
-                onPress={() => call(n.tel)}
-                style={({ pressed }) => [styles.callBtn, pressed && styles.pressed]}
-                accessibilityRole="button"
-                accessibilityLabel={`Appeler ${n.label} ${n.tel}`}
-              >
-                <Feather name="phone" size={14} color={COLORS.white} />
-                <Text style={styles.callLabel}>{n.label}</Text>
-                <Text style={styles.callTel}>{n.tel}</Text>
-              </Pressable>
-            ))}
+            {VBG_EMERGENCY.numbers.map((n) => {
+              const label = (wo && n.labelWo) || n.label;
+              return (
+                <Pressable
+                  key={n.tel}
+                  onPress={() => call(n.tel)}
+                  style={({ pressed }) => [styles.callBtn, pressed && styles.pressed]}
+                  accessibilityRole="button"
+                  accessibilityLabel={wo ? `Wooal ${label} ${n.tel}` : `Appeler ${label} ${n.tel}`}
+                >
+                  <Feather name="phone" size={14} color={COLORS.white} />
+                  <Text style={styles.callLabel}>{label}</Text>
+                  <Text style={styles.callTel}>{n.tel}</Text>
+                </Pressable>
+              );
+            })}
           </View>
-          <Text style={styles.emergencyNote}>{VBG_EMERGENCY.note}</Text>
+          <Text style={styles.emergencyNote}>{(wo && VBG_EMERGENCY.noteWo) || VBG_EMERGENCY.note}</Text>
         </View>
 
         {/* Articles VBG + soutien psychologique */}
@@ -92,26 +96,29 @@ export default function SoutienScreen() {
               <View key={a.id} style={styles.articleCard}>
                 <View style={styles.tagRow}>
                   <View style={styles.catTag}>
-                    <Text style={styles.catTagText}>{a.category}</Text>
+                    <Text style={styles.catTagText}>{(wo && a.categoryWo) || a.category}</Text>
                   </View>
                   {a.audioPlanned ? (
                     <View style={styles.audioTag}>
                       <Feather name="headphones" size={11} color={COLORS.copper} />
-                      <Text style={styles.audioTagText}>Audio à venir</Text>
+                      <Text style={styles.audioTagText}>{wo ? 'Audio ci kanam' : 'Audio à venir'}</Text>
                     </View>
                   ) : null}
                 </View>
 
-                <Text style={styles.articleTitle}>{wo && a.titleWo ? a.titleWo : a.title}</Text>
-                <Text style={styles.articleSummary}>{a.summary}</Text>
+                <Text style={styles.articleTitle}>{(wo && a.titleWo) || a.title}</Text>
+                <Text style={styles.articleSummary}>{(wo && a.summaryWo) || a.summary}</Text>
 
-                <SensitiveContent masked={masked} label="Contenu sensible — appuie pour afficher">
-                  <Text style={styles.articleBody}>{a.content}</Text>
+                <SensitiveContent
+                  masked={masked}
+                  label={wo ? 'Jataay bu nëbbu — bësal ngir wone' : 'Contenu sensible — appuie pour afficher'}
+                >
+                  <Text style={styles.articleBody}>{(wo && a.contentWo) || a.content}</Text>
                 </SensitiveContent>
 
                 <View style={styles.disclaimerBox}>
                   <Feather name="info" size={12} color={COLORS.terracotta} />
-                  <Text style={styles.disclaimerText}>{a.disclaimer}</Text>
+                  <Text style={styles.disclaimerText}>{(wo && a.disclaimerWo) || a.disclaimer}</Text>
                 </View>
               </View>
             );
@@ -154,7 +161,7 @@ export default function SoutienScreen() {
         >
           <Feather name="list" size={18} color={COLORS.deepGreen} />
           <Text style={styles.linkText}>
-            Voir le répertoire — volets Psychologue et Soutien VBG
+            {wo ? 'Xool limu — sikoloog ak ndimbal VBG' : 'Voir le répertoire — volets Psychologue et Soutien VBG'}
           </Text>
           <Feather name="chevron-right" size={18} color={COLORS.copper} />
         </Pressable>
