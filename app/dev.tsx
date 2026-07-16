@@ -44,7 +44,7 @@ const routes: RouteItem[] = [
   { path: '/onboarding/age', name: 'Onboarding - Age', icon: 'user', iconSet: 'feather', color: BASE.terracotta, target: '/onboarding/age' },
   { path: '/onboarding/besoins', name: 'Onboarding - Besoins', icon: 'heart', iconSet: 'feather', color: BASE.terracotta, target: '/onboarding/besoins' },
   { path: '/', name: 'Dashboard', icon: 'home', iconSet: 'feather', color: BASE.deepGreen, target: '/' },
-  { path: '/profil', name: 'Profil', icon: 'user', iconSet: 'feather', color: BASE.copper, target: '/profil' },
+  { path: '/samawer', name: 'SamaWér', icon: 'user', iconSet: 'feather', color: BASE.copper, target: '/samawer' },
   { path: '/chat', name: 'Chatbot Ndeysaan', icon: 'message-square', iconSet: 'feather', color: BASE.terracotta, target: '/chat' },
   { path: '/bibliotheque', name: 'Bibliothèque', icon: 'book-open', iconSet: 'feather', color: BASE.copper, target: '/bibliotheque' },
   { path: '/carte', name: 'Lieux de soin', icon: 'map-pin', iconSet: 'feather', color: BASE.deepGreen, target: '/carte' },

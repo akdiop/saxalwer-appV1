@@ -1,8 +1,9 @@
 import { Feather } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import React from "react";
-import { Linking, Pressable, SafeAreaView, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
+import { Linking, Pressable, SafeAreaView, ScrollView, StyleSheet, Switch, Text, TextInput, View } from "react-native";
 
+import { MonContexteBody } from "../app/mon-contexte";
 import { useActionTracking } from "../context/ActionTrackingContext";
 import { useApp } from "../context/appcontext";
 import { ARTICLES } from "../data/articles";
@@ -27,16 +28,21 @@ interface MonEspaceProps {
 
 export default function MonEspace({ onBack }: MonEspaceProps) {
   const router = useRouter();
-  const { favorites, resetAppState } = useApp();
+  const { favorites, resetAppState, resetOnboarding, appLockEnabled, setAppLockCode, disableAppLock, lockApp } = useApp();
   const { clearHistory } = useActionTracking();
-  // SamaWér et Mon Parcours sont fusionnés : un seul espace, deux onglets.
-  const [tab, setTab] = React.useState<"bienetre" | "parcours">("bienetre");
+  // SamaWér et Mon Parcours sont fusionnés : un seul espace, plusieurs onglets.
+  const [tab, setTab] = React.useState<"bienetre" | "parcours" | "contexte">("bienetre");
   const [modeDiscret, setModeDiscret] = React.useState(false);
   const [audioEdu, setAudioEdu] = React.useState(false);
   const [audioCalm, setAudioCalm] = React.useState(false);
   const [testimony, setTestimony] = React.useState(0);
   const [biometric, setBiometric] = React.useState(true);
   const [autoDelete, setAutoDelete] = React.useState(false);
+  const [lockSheetOpen, setLockSheetOpen] = React.useState(false);
+  const [lockCode, setLockCode] = React.useState('');
+  const [lockConfirmCode, setLockConfirmCode] = React.useState('');
+  const [lockError, setLockError] = React.useState('');
+  const [lockBusy, setLockBusy] = React.useState(false);
 
   const testimonies = [
     "J'ai enfin compris mon cycle, et je me sens plus sereine.",
@@ -63,6 +69,74 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
     router.replace("/welcome" as never);
   };
 
+  const openLockSheet = () => {
+    setLockCode('');
+    setLockConfirmCode('');
+    setLockError('');
+    setLockSheetOpen(true);
+  };
+
+  const closeLockSheet = () => {
+    if (lockBusy) return;
+    setLockSheetOpen(false);
+    setLockCode('');
+    setLockConfirmCode('');
+    setLockError('');
+  };
+
+  const handleEnableAppLock = async () => {
+    const normalizedCode = lockCode.replace(/\D/g, '');
+    const normalizedConfirmCode = lockConfirmCode.replace(/\D/g, '');
+
+    if (normalizedCode.length !== 4) {
+      setLockError('Choisis un code à 4 chiffres.');
+      return;
+    }
+    if (normalizedCode !== normalizedConfirmCode) {
+      setLockError('Les deux codes ne correspondent pas.');
+      return;
+    }
+
+    setLockBusy(true);
+    const success = await setAppLockCode(normalizedCode);
+    setLockBusy(false);
+
+    if (!success) {
+      setLockError("Impossible d'activer le code pour le moment.");
+      return;
+    }
+    closeLockSheet();
+  };
+
+  const handleDisableAppLock = async () => {
+    const normalizedCode = lockCode.replace(/\D/g, '');
+
+    if (normalizedCode.length !== 4) {
+      setLockError('Entre ton code actuel à 4 chiffres.');
+      return;
+    }
+
+    setLockBusy(true);
+    const success = await disableAppLock(normalizedCode);
+    setLockBusy(false);
+
+    if (!success) {
+      setLockError('Le code actuel est incorrect.');
+      return;
+    }
+    closeLockSheet();
+  };
+
+  const handleLockNow = () => {
+    closeLockSheet();
+    lockApp();
+  };
+
+  const handleRedoOnboarding = () => {
+    resetOnboarding();
+    router.push('/onboarding/age' as never);
+  };
+
   return (
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.container}>
@@ -78,7 +152,9 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
                   ? "Mode discret actif"
                   : tab === "bienetre"
                     ? "Journal, audio & apaisement — ton espace intime"
-                    : "Profil, favoris & paramètres"}
+                    : tab === "parcours"
+                      ? "Profil, favoris & paramètres"
+                      : "Tes réglages de vie, d'apprentissage et de confidentialité"}
               </Text>
             </View>
           </View>
@@ -115,14 +191,25 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
           >
             <Text style={[styles.tabText, tab === "parcours" && styles.tabTextActive]}>Mon parcours</Text>
           </Pressable>
+          <Pressable
+            onPress={() => setTab("contexte")}
+            style={[styles.tabBtn, tab === "contexte" && styles.tabBtnActive]}
+          >
+            <Text style={[styles.tabText, tab === "contexte" && styles.tabTextActive]}>Mon contexte</Text>
+          </Pressable>
         </View>
 
-        {tab === "parcours" ? (
+        {tab === "contexte" ? (
+        <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+          <MonContexteBody />
+        </ScrollView>
+        ) : tab === "parcours" ? (
         <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
           <Section title="Mon profil" icon="user" color={C.deepGreen}>
             <LinkRow label="Modifier mon profil" sub="Nom, situation, santé" onPress={() => router.push('/edit-profile')} />
             <LinkRow label="Préférences" sub="Mode simplifié/complet, langue, discret" onPress={() => router.push('/preferences')} />
             <LinkRow label="Profil numérique" sub="Autonomie & contexte" onPress={() => router.push('/profil-numerique')} />
+            <LinkRow label="Refaire l'onboarding" sub="Reprendre le profilage initial (âge, besoins...)" onPress={handleRedoOnboarding} />
           </Section>
 
           <Section title="Mes contenus" icon="heart" color={C.terracotta}>
@@ -153,7 +240,21 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
           </Section>
 
           <Section title="Paramètres avancés" icon="settings" color={C.cocoa}>
-            <LinkRow label="Notifications, verrou d'app & statistiques" sub="Écran de réglages détaillés" onPress={() => router.push('/profil')} />
+            <Pressable onPress={openLockSheet} style={styles.lockRow}>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.linkLabel}>Code de l&apos;application</Text>
+                <Text style={styles.linkSub}>
+                  {appLockEnabled
+                    ? "Un code protège l'ouverture de l'app"
+                    : "Ajouter un code secret à 4 chiffres"}
+                </Text>
+              </View>
+              <View style={[styles.lockStatusPill, appLockEnabled && styles.lockStatusPillActive]}>
+                <Text style={[styles.lockStatusText, appLockEnabled && styles.lockStatusTextActive]}>
+                  {appLockEnabled ? 'Actif' : 'Off'}
+                </Text>
+              </View>
+            </Pressable>
           </Section>
 
           <Pressable onPress={handleEraseData} style={styles.dangerButton}>
@@ -231,6 +332,88 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
           </View>
         </ScrollView>
         )}
+
+        {lockSheetOpen ? (
+          <View pointerEvents="box-none" style={styles.lockLayer}>
+            <Pressable style={styles.lockBackdrop} onPress={closeLockSheet} />
+            <View style={styles.lockSheet}>
+              <View style={styles.lockHandle} />
+              <Text style={styles.lockSheetTitle}>
+                {appLockEnabled ? "Verrouillage de l'app" : 'Ajouter un code secret'}
+              </Text>
+              <Text style={styles.lockSheetSubtitle}>
+                {appLockEnabled
+                  ? "Entre ton code actuel pour retirer le verrou, ou verrouille l'application maintenant."
+                  : "Choisis un code secret à 4 chiffres pour protéger l'ouverture de l'app sur cet appareil."}
+              </Text>
+
+              <View style={styles.lockInputGroup}>
+                <Text style={styles.lockInputLabel}>{appLockEnabled ? 'Code actuel' : 'Code secret'}</Text>
+                <TextInput
+                  editable={!lockBusy}
+                  keyboardType="number-pad"
+                  maxLength={4}
+                  onChangeText={(value) => {
+                    setLockCode(value.replace(/[^0-9]/g, ''));
+                    if (lockError) setLockError('');
+                  }}
+                  placeholder="0000"
+                  placeholderTextColor="rgba(74,47,39,0.35)"
+                  secureTextEntry
+                  style={styles.lockInput}
+                  textContentType="oneTimeCode"
+                  value={lockCode}
+                />
+              </View>
+
+              {!appLockEnabled ? (
+                <View style={styles.lockInputGroup}>
+                  <Text style={styles.lockInputLabel}>Confirmer le code</Text>
+                  <TextInput
+                    editable={!lockBusy}
+                    keyboardType="number-pad"
+                    maxLength={4}
+                    onChangeText={(value) => {
+                      setLockConfirmCode(value.replace(/[^0-9]/g, ''));
+                      if (lockError) setLockError('');
+                    }}
+                    placeholder="0000"
+                    placeholderTextColor="rgba(74,47,39,0.35)"
+                    secureTextEntry
+                    style={styles.lockInput}
+                    textContentType="oneTimeCode"
+                    value={lockConfirmCode}
+                  />
+                </View>
+              ) : null}
+
+              {lockError ? <Text style={styles.lockErrorText}>{lockError}</Text> : null}
+
+              <View style={styles.lockButtonsRow}>
+                <Pressable onPress={closeLockSheet} style={styles.lockSecondaryButton}>
+                  <Text style={styles.lockSecondaryButtonText}>Annuler</Text>
+                </Pressable>
+                <Pressable
+                  onPress={() => void (appLockEnabled ? handleDisableAppLock() : handleEnableAppLock())}
+                  style={[styles.lockPrimaryButton, lockBusy && styles.lockPrimaryButtonDisabled]}
+                >
+                  <Text style={styles.lockPrimaryButtonText}>
+                    {appLockEnabled ? 'Retirer le code' : 'Activer le code'}
+                  </Text>
+                </Pressable>
+              </View>
+
+              {appLockEnabled ? (
+                <Pressable onPress={handleLockNow} style={styles.lockNowButton}>
+                  <Feather name="lock" size={14} color={C.deepGreen} />
+                  <Text style={styles.lockNowButtonText}>Verrouiller maintenant</Text>
+                </Pressable>
+              ) : null}
+
+              <Text style={styles.lockHintText}>Le code reste stocké localement sur cet appareil.</Text>
+            </View>
+          </View>
+        ) : null}
       </View>
     </SafeAreaView>
   );
@@ -302,6 +485,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: C.beige,
+    position: 'relative',
   },
   header: {
     paddingHorizontal: 18,
@@ -577,5 +761,158 @@ const styles = StyleSheet.create({
     color: '#B23A2E',
     fontSize: 13,
     fontWeight: '700',
+  },
+  lockRow: {
+    borderRadius: 14,
+    backgroundColor: "rgba(232,220,200,0.45)",
+    paddingHorizontal: 12,
+    paddingVertical: 11,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+  },
+  lockStatusPill: {
+    minWidth: 50,
+    minHeight: 26,
+    paddingHorizontal: 10,
+    borderRadius: 999,
+    backgroundColor: '#F1E7DB',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  lockStatusPillActive: {
+    backgroundColor: C.deepGreen,
+  },
+  lockStatusText: {
+    color: C.cocoa,
+    fontSize: 11,
+    fontWeight: '800',
+  },
+  lockStatusTextActive: {
+    color: C.beige,
+  },
+  lockLayer: {
+    ...StyleSheet.absoluteFillObject,
+    zIndex: 60,
+    justifyContent: 'flex-end',
+  },
+  lockBackdrop: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: 'rgba(26,60,52,0.18)',
+  },
+  lockSheet: {
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    backgroundColor: '#FFF9F2',
+    paddingHorizontal: 18,
+    paddingTop: 12,
+    paddingBottom: 28,
+    borderTopWidth: 1,
+    borderLeftWidth: 1,
+    borderRightWidth: 1,
+    borderColor: '#E9DCCB',
+    gap: 12,
+  },
+  lockHandle: {
+    alignSelf: 'center',
+    width: 42,
+    height: 4,
+    borderRadius: 2,
+    backgroundColor: '#D7C9B8',
+    marginBottom: 4,
+  },
+  lockSheetTitle: {
+    color: C.cocoa,
+    fontSize: 20,
+    fontWeight: '800',
+  },
+  lockSheetSubtitle: {
+    color: `${C.cocoa}99`,
+    fontSize: 13,
+    lineHeight: 20,
+  },
+  lockInputGroup: {
+    gap: 6,
+  },
+  lockInputLabel: {
+    color: C.cocoa,
+    fontSize: 13,
+    fontWeight: '700',
+  },
+  lockInput: {
+    height: 50,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: C.sand,
+    backgroundColor: '#FFFFFF',
+    paddingHorizontal: 16,
+    color: C.cocoa,
+    fontSize: 18,
+    fontWeight: '700',
+    textAlign: 'center',
+    letterSpacing: 6,
+  },
+  lockErrorText: {
+    color: '#8F3529',
+    fontSize: 13,
+    fontWeight: '700',
+  },
+  lockButtonsRow: {
+    flexDirection: 'row',
+    gap: 10,
+    marginTop: 2,
+  },
+  lockSecondaryButton: {
+    flex: 1,
+    height: 48,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: C.sand,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#FFFDFC',
+  },
+  lockSecondaryButtonText: {
+    color: C.cocoa,
+    fontSize: 14,
+    fontWeight: '700',
+  },
+  lockPrimaryButton: {
+    flex: 1,
+    height: 48,
+    borderRadius: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: C.deepGreen,
+  },
+  lockPrimaryButtonDisabled: {
+    opacity: 0.58,
+  },
+  lockPrimaryButtonText: {
+    color: C.beige,
+    fontSize: 14,
+    fontWeight: '800',
+  },
+  lockNowButton: {
+    height: 46,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: '#DCE8E1',
+    backgroundColor: '#E8F0EB',
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexDirection: 'row',
+    gap: 8,
+  },
+  lockNowButtonText: {
+    color: C.cocoa,
+    fontSize: 14,
+    fontWeight: '800',
+  },
+  lockHintText: {
+    color: `${C.cocoa}99`,
+    fontSize: 12,
+    lineHeight: 18,
+    textAlign: 'center',
   },
 });
