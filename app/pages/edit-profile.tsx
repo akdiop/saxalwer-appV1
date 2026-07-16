@@ -111,6 +111,7 @@ const PREGNANCY_STATUS_OPTIONS: OptionItem[] = [
   { id: 'pregnant', fr: 'Je suis enceinte', wo: 'Dama gatt' },
   { id: 'not-pregnant', fr: 'Je ne suis pas enceinte', wo: 'Gattuma' },
   { id: 'trying', fr: "J'essaie de tomber enceinte", wo: 'Dama seet doom' },
+  { id: 'difficulty', fr: 'J’ai des difficultés à concevoir', wo: 'Am naa jafe-jafe ci am doom' },
   { id: 'postpartum', fr: 'Je suis en post-partum', wo: 'Maangi ci ginnaaw wasin' },
   { id: 'prefer-not-say', fr: 'Je préfère ne pas dire', wo: 'Begguma wax' },
 ];
