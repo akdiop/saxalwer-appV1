@@ -65,8 +65,18 @@ const DEFAULT_QUICK_ACCESS: QuickAccessId[] = [
   'urgence',
 ];
 
-const SUGGESTIONS = [
+type SuggestionItem = {
+  key: string;
+  title: string;
+  subtitle: string;
+  route: string;
+  icon: React.ComponentProps<typeof MaterialCommunityIcons>['name'];
+  tone: string;
+};
+
+const FALLBACK_SUGGESTIONS: SuggestionItem[] = [
   {
+    key: 'fallback-cycle',
     title: 'Comprendre mon cycle',
     subtitle: 'Un guide clair pour relier symptômes et périodes du cycle.',
     route: '/bibliotheque/25',
@@ -74,6 +84,7 @@ const SUGGESTIONS = [
     tone: '#E9D4C5',
   },
   {
+    key: 'fallback-consultation',
     title: 'Parler sans gêne en consultation',
     subtitle: 'Prépare tes mots-clés avant de voir un professionnel.',
     route: '/ressources?focus=consultation',
@@ -81,6 +92,7 @@ const SUGGESTIONS = [
     tone: '#DCE8DF',
   },
   {
+    key: 'fallback-suivi',
     title: 'Suivi rapide aujourd’hui',
     subtitle: 'Enregistre humeur, douleurs et énergie en moins d’une minute.',
     route: '/suivi',
@@ -88,6 +100,82 @@ const SUGGESTIONS = [
     tone: '#F0E8CB',
   },
 ];
+
+// « Suggestions pour aujourd'hui » doit vraiment suivre le profil : ces cartes
+// s'appuyaient jusqu'ici sur un contenu identique pour tout le monde. On
+// combine maintenant la situation de vie, les besoins choisis à l'onboarding,
+// et — quand elle existe — la réponse "objectif" de l'orientation santé
+// (jusque-là enregistrée mais jamais relue nulle part).
+function getPersonalizedSuggestions(
+  lifeSituation: string | null,
+  selectedNeeds: string[],
+  orientationGoal: string | null | undefined,
+): SuggestionItem[] {
+  const suggestions: SuggestionItem[] = [];
+
+  if (orientationGoal === 'consult') {
+    suggestions.push({
+      key: 'goal-consult',
+      title: 'Trouver un centre près de toi',
+      subtitle: 'Localise les structures de santé les plus proches, avec filtres utiles.',
+      route: '/carte',
+      icon: 'map-marker-radius-outline',
+      tone: '#DCE8DF',
+    });
+  } else if (orientationGoal === 'prevent') {
+    suggestions.push({
+      key: 'goal-prevent',
+      title: 'Mieux te prémunir',
+      subtitle: 'Dépistage, contraception et gestes de prévention essentiels.',
+      route: '/bibliotheque?tag=Prévention',
+      icon: 'shield-check-outline',
+      tone: '#E9D4C5',
+    });
+  } else if (lifeSituation === 'trying') {
+    suggestions.push({
+      key: 'life-trying',
+      title: 'Optimiser tes chances de conception',
+      subtitle: 'Repères sur la fenêtre fertile et le suivi de l’ovulation.',
+      route: '/bibliotheque?tag=Fertilité',
+      icon: 'creation',
+      tone: '#E9D4C5',
+    });
+  } else if (lifeSituation === 'pregnant' || selectedNeeds.includes('Suivi de grossesse')) {
+    suggestions.push({
+      key: 'life-pregnant',
+      title: 'Suivre ma grossesse semaine après semaine',
+      subtitle: 'Étapes clés, rendez-vous à prévoir, signes à surveiller.',
+      route: '/bibliotheque?tag=Grossesse',
+      icon: 'baby-face-outline',
+      tone: '#E9D4C5',
+    });
+  } else if (lifeSituation === 'menopause') {
+    suggestions.push({
+      key: 'life-menopause',
+      title: 'Vivre sereinement la ménopause',
+      subtitle: 'Bouffées de chaleur, sommeil, humeur : ce qui aide vraiment.',
+      route: '/bibliotheque?tag=Ménopause',
+      icon: 'white-balance-sunny',
+      tone: '#E9D4C5',
+    });
+  } else if (lifeSituation === 'contraception') {
+    suggestions.push({
+      key: 'life-contraception',
+      title: 'Comparer les méthodes de contraception',
+      subtitle: 'Efficacité, effets secondaires, ce qui convient à ta situation.',
+      route: '/bibliotheque?tag=Contraception',
+      icon: 'shield-outline',
+      tone: '#E9D4C5',
+    });
+  } else {
+    suggestions.push(FALLBACK_SUGGESTIONS[0]);
+  }
+
+  suggestions.push(FALLBACK_SUGGESTIONS[1]);
+  suggestions.push(FALLBACK_SUGGESTIONS[2]);
+
+  return suggestions.slice(0, 3);
+}
 
 const TESTIMONIALS = [
   {
@@ -259,6 +347,7 @@ export default function HomeMainScreen() {
     userProfile,
     selectedAge,
     lifeSituation,
+    selectedNeeds,
     language,
     setLanguage,
     unreadCount,
@@ -367,6 +456,12 @@ export default function HomeMainScreen() {
 
     return hints.filter((hint) => !dismissedSuggestionCards.includes(hint.id));
   }, [isProfileEmpty, orientationSession?.completedAt, sensitiveOrientation?.completedAt, dismissedSuggestionCards]);
+
+  const orientationGoal = orientationSession?.completedAt ? orientationSession.answers?.['goal'] : null;
+  const personalizedSuggestions = useMemo(
+    () => getPersonalizedSuggestions(lifeSituation, selectedNeeds, orientationGoal),
+    [lifeSituation, selectedNeeds, orientationGoal],
+  );
 
   const addQuickAccess = (id: QuickAccessId) => {
     setEditingQuickAccess((prev) => (prev.includes(id) ? prev : [...prev, id]));
@@ -617,9 +712,9 @@ export default function HomeMainScreen() {
 
         <Text style={styles.sectionTitle}>Suggestions pour aujourd’hui</Text>
         <HorizontalScroll itemMinWidth={270} gap={14}>
-          {SUGGESTIONS.map((item) => (
+          {personalizedSuggestions.map((item) => (
             <Pressable
-              key={item.title}
+              key={item.key}
               onPress={() => router.push(item.route as never)}
               style={({ pressed }) => [
                 styles.suggestionCard,
