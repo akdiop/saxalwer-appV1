@@ -3,6 +3,7 @@ import React from 'react';
 import { Platform, AppState as RNAppState } from 'react-native';
 
 import { mapPersonalizationToProfile } from '@/utils/personalizationMapper';
+import { secureStorage } from '@/utils/secureStorage';
 
 export type GoalId = 'cycle' | 'grossesse' | 'menopause' | 'bienetre';
 export type Language = 'fr' | 'wo';
@@ -214,6 +215,7 @@ interface AppState {
 	discreteModeManual: boolean | null; // null = auto, true/false = manuel
 	quickHideActive: boolean;
 	quickHideRequireCode: boolean;
+	biometricUnlockEnabled: boolean;
 	mythsAnswered: number[];
 	fichesRead: number[];
 	followedRooms: string[];
@@ -276,11 +278,14 @@ export interface AppContextType extends AppState {
 	isAppLocked: boolean;
 	lockApp: () => Promise<boolean>;
 	unlockApp: (code: string) => Promise<boolean>;
+	unlockAppWithBiometrics: () => void;
 	setAppLockCode: (code: string) => Promise<boolean>;
 	disableAppLock: (code: string) => Promise<boolean>;
+	toggleBiometricUnlock: () => void;
 }
 
 const STORAGE_KEY = 'samawer_state';
+const APP_LOCK_CODE_KEY = 'saxalwer_app_lock_code';
 
 const defaultState: AppState = {
 	selectedAge: null,
@@ -384,6 +389,7 @@ const defaultState: AppState = {
 	discreteModeManual: null, // null = auto, true/false = manuel
 	quickHideActive: false,
 	quickHideRequireCode: false,
+	biometricUnlockEnabled: false,
 	mythsAnswered: [],
 	fichesRead: [],
 	followedRooms: [],
@@ -539,6 +545,72 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			}
 		};
 	}, []);
+
+	// appLockCode vivait uniquement en useState : fermer l'app le réinitialisait
+	// à chaque fois, donc le code secret ne survivait jamais à un redémarrage.
+	// Chargé depuis secureStorage (Keychain/Keystore côté natif) plutôt que
+	// AsyncStorage, vu qu'il s'agit d'un secret d'accès.
+	React.useEffect(() => {
+		let active = true;
+
+		(async () => {
+			try {
+				const savedCode = await secureStorage.getItem(APP_LOCK_CODE_KEY);
+
+				if (!active) {
+					return;
+				}
+
+				if (savedCode) {
+					setAppLockCodeState(savedCode);
+					setIsAppLocked(true);
+				}
+			} catch (error) {
+				console.error('Failed to load app lock code', error);
+			} finally {
+				if (active) {
+					setAppLockReady(true);
+				}
+			}
+		})();
+
+		return () => {
+			active = false;
+		};
+	}, []);
+
+	// Un code d'application n'a de valeur que si quitter l'app la reverrouille
+	// vraiment : sans ça, appLockEnabled/isAppLocked ne faisaient que changer
+	// un état jamais lu par aucun écran.
+	React.useEffect(() => {
+		if (!appLockEnabled) {
+			return;
+		}
+
+		const appStateSubscription = RNAppState.addEventListener('change', (nextState) => {
+			if (nextState !== 'active') {
+				setIsAppLocked(true);
+			}
+		});
+
+		const handleVisibilityChange = () => {
+			if (typeof document !== 'undefined' && document.hidden) {
+				setIsAppLocked(true);
+			}
+		};
+
+		if (Platform.OS === 'web' && typeof document !== 'undefined') {
+			document.addEventListener('visibilitychange', handleVisibilityChange);
+		}
+
+		return () => {
+			appStateSubscription.remove();
+
+			if (Platform.OS === 'web' && typeof document !== 'undefined') {
+				document.removeEventListener('visibilitychange', handleVisibilityChange);
+			}
+		};
+	}, [appLockEnabled]);
 
 	React.useEffect(() => {
 		const loadState = async () => {
@@ -927,7 +999,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 					tags,
 					photos,
 				},
-				...prev.journalEntries.slice(0, 9),
+				// Un journal intime est fait pour s'accumuler dans la durée : pas de
+				// petite limite arbitraire comme pour les notifications éphémères.
+				...prev.journalEntries.slice(0, 299),
 			],
 		}));
 	};
@@ -1076,6 +1150,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			'saxalwer_glossary_suggestions_pending',
 			'saxalwer_my_fiches',
 		]);
+		await secureStorage.removeItem(APP_LOCK_CODE_KEY);
+		setAppLockCodeState(null);
+		setIsAppLocked(false);
 		setState(defaultState);
 	}, []);
 
@@ -1137,20 +1214,33 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 				}
 				return false;
 			},
+			unlockAppWithBiometrics: () => {
+				setIsAppLocked(false);
+			},
 			setAppLockCode: async (code: string) => {
 				setAppLockCodeState(code);
-				setAppLockReady(true);
+				try {
+					await secureStorage.setItem(APP_LOCK_CODE_KEY, code);
+				} catch (error) {
+					console.error('Failed to persist app lock code', error);
+				}
 				return true;
 			},
 			disableAppLock: async (code: string) => {
 				if (code === appLockCode) {
 					setAppLockCodeState(null);
 					setIsAppLocked(false);
-					setAppLockReady(false);
+					try {
+						await secureStorage.removeItem(APP_LOCK_CODE_KEY);
+					} catch (error) {
+						console.error('Failed to remove app lock code', error);
+					}
 					return true;
 				}
 				return false;
 			},
+			toggleBiometricUnlock: () =>
+				setState((prev) => ({ ...prev, biometricUnlockEnabled: !prev.biometricUnlockEnabled })),
 			setQuickHideActive,
 			setQuickHideRequireCode,
 			verifyAppLockCode: (code: string) => appLockCode !== null && code === appLockCode,

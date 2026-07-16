@@ -7,8 +7,15 @@ import { MonContexteBody } from "../app/mon-contexte";
 import { useActionTracking } from "../context/ActionTrackingContext";
 import { useApp } from "../context/appcontext";
 import { ARTICLES } from "../data/articles";
-import { confirmAction } from "../utils/confirm";
+import { AUDIO_CONTENTS } from "../data/audioContent";
+import { confirmAction, notify } from "../utils/confirm";
 import OrientationHistory from "./OrientationHistory";
+
+function formatAudioDuration(seconds: number): string {
+  const minutes = Math.floor(seconds / 60);
+  const remainingSeconds = seconds % 60;
+  return remainingSeconds === 0 ? `${minutes} min` : `${minutes} min ${remainingSeconds}s`;
+}
 
 const C = {
   deepGreen: "#0F3D2E",
@@ -28,7 +35,18 @@ interface MonEspaceProps {
 
 export default function MonEspace({ onBack }: MonEspaceProps) {
   const router = useRouter();
-  const { favorites, resetAppState, resetOnboarding, appLockEnabled, setAppLockCode, disableAppLock, lockApp, language } = useApp();
+  const {
+    favorites,
+    resetAppState,
+    resetOnboarding,
+    appLockEnabled,
+    setAppLockCode,
+    disableAppLock,
+    lockApp,
+    language,
+    biometricUnlockEnabled,
+    toggleBiometricUnlock,
+  } = useApp();
   const { clearHistory } = useActionTracking();
   const wo = language === 'wo';
   // SamaWér et Mon Parcours sont fusionnés : un seul espace, plusieurs onglets.
@@ -36,8 +54,7 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
   const [modeDiscret, setModeDiscret] = React.useState(false);
   const [audioEdu, setAudioEdu] = React.useState(false);
   const [audioCalm, setAudioCalm] = React.useState(false);
-  const [testimony, setTestimony] = React.useState(0);
-  const [biometric, setBiometric] = React.useState(true);
+  const [testimony, setTestimony] = React.useState(() => new Date().getDate() % 6);
   const [autoDelete, setAutoDelete] = React.useState(false);
   const [lockSheetOpen, setLockSheetOpen] = React.useState(false);
   const [lockCode, setLockCode] = React.useState('');
@@ -50,12 +67,25 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
         "Legi dégg naa sama weer gi, te mangi gëna dal.",
         "Mode nëbbu bi may na ma jëfandikoo app bi ci kóoluteg.",
         "Audio yu dal yi dimbali na ma ngir gëna nelaw.",
+        "Fiches yu woyof yi dimbali na ma ngir waajal sama consultation.",
+        "Bajenu gox bi dimbali na ma bu ma amee soxla ci sama gox.",
+        "Sama journal bi may na ma wax say xalaat ci kaaraange.",
       ]
     : [
         "J'ai enfin compris mon cycle, et je me sens plus sereine.",
         "Le mode discret m'a permis d'utiliser l'app en toute confiance.",
         "Les audios d'apaisement m'aident à mieux dormir.",
+        "Les fiches synthétiques m'ont aidée à préparer ma consultation.",
+        "La Bajenu Gox m'a orientée quand j'en avais besoin, près de chez moi.",
+        "Mon journal m'aide à mettre des mots sur ce que je ressens, en sécurité.",
       ];
+
+  // Rotation quotidienne pour ne pas montrer toujours le même contenu.
+  const dayIndex = React.useMemo(() => new Date().getDate(), []);
+  const educatifPool = React.useMemo(() => AUDIO_CONTENTS.filter((a) => a.type === "educatif"), []);
+  const apaisementPool = React.useMemo(() => AUDIO_CONTENTS.filter((a) => a.type === "apaisement"), []);
+  const educatifTrack = educatifPool[dayIndex % educatifPool.length];
+  const apaisementTrack = apaisementPool[dayIndex % apaisementPool.length];
 
   const favoriteArticles = favorites
     .map((id) => ARTICLES.find((article) => article.id === id))
@@ -289,22 +319,56 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
           </Section>
 
           <Section title={wo ? "Audio jàng" : "Audio éducatif"} icon="headphones" color={C.copper}>
-            <Text style={styles.bodyText}>{wo ? "Dégg sama weer gi - 12:30" : "Comprendre mon cycle - 12:30"}</Text>
+            <Text style={styles.bodyText}>
+              {(wo ? educatifTrack.titleWo || educatifTrack.title : educatifTrack.title)} - {formatAudioDuration(educatifTrack.durationTarget)}
+            </Text>
             <View style={styles.audioRow}>
-              <Pressable onPress={() => setAudioEdu((v) => !v)} style={styles.audioButton}>
-                <Feather name={audioEdu ? "pause" : "play"} size={16} color={C.beige} />
+              <Pressable
+                onPress={() => {
+                  if (educatifTrack.status !== "disponible") {
+                    notify("SaxalWér", wo ? "Piste bii dina ñëw léegi." : "Cette piste arrive bientôt.");
+                    return;
+                  }
+                  setAudioEdu((v) => !v);
+                }}
+                style={styles.audioButton}
+              >
+                <Feather name={educatifTrack.status !== "disponible" ? "clock" : audioEdu ? "pause" : "play"} size={16} color={C.beige} />
               </Pressable>
-              <Text style={styles.audioHint}>{audioEdu ? (wo ? "Mu ngi tëj" : "Lecture en cours") : (wo ? "Bësal ngir déglu" : "Appuie pour écouter")}</Text>
+              <Text style={styles.audioHint}>
+                {educatifTrack.status !== "disponible"
+                  ? (wo ? "Bientôt disponible" : "Bientôt disponible")
+                  : audioEdu
+                    ? (wo ? "Mu ngi tëj" : "Lecture en cours")
+                    : (wo ? "Bësal ngir déglu" : "Appuie pour écouter")}
+              </Text>
             </View>
           </Section>
 
           <Section title={wo ? "Audio noflaay" : "Audio apaisement"} icon="wind" color={C.green2}>
-            <Text style={styles.bodyText}>{wo ? "Taw ci savaan bi - 15:00" : "Pluie sur la savane - 15:00"}</Text>
+            <Text style={styles.bodyText}>
+              {(wo ? apaisementTrack.titleWo || apaisementTrack.title : apaisementTrack.title)} - {formatAudioDuration(apaisementTrack.durationTarget)}
+            </Text>
             <View style={styles.audioRow}>
-              <Pressable onPress={() => setAudioCalm((v) => !v)} style={[styles.audioButton, { backgroundColor: C.green2 }]}>
-                <Feather name={audioCalm ? "pause" : "play"} size={16} color={C.beige} />
+              <Pressable
+                onPress={() => {
+                  if (apaisementTrack.status !== "disponible") {
+                    notify("SaxalWér", wo ? "Piste bii dina ñëw léegi." : "Cette piste arrive bientôt.");
+                    return;
+                  }
+                  setAudioCalm((v) => !v);
+                }}
+                style={[styles.audioButton, { backgroundColor: C.green2 }]}
+              >
+                <Feather name={apaisementTrack.status !== "disponible" ? "clock" : audioCalm ? "pause" : "play"} size={16} color={C.beige} />
               </Pressable>
-              <Text style={styles.audioHint}>{audioCalm ? (wo ? "Noflaay bi dafa dox" : "Apaisement actif") : (wo ? "Tàmbali ambiance bi" : "Démarrer l'ambiance")}</Text>
+              <Text style={styles.audioHint}>
+                {apaisementTrack.status !== "disponible"
+                  ? (wo ? "Bientôt disponible" : "Bientôt disponible")
+                  : audioCalm
+                    ? (wo ? "Noflaay bi dafa dox" : "Apaisement actif")
+                    : (wo ? "Tàmbali ambiance bi" : "Démarrer l'ambiance")}
+              </Text>
             </View>
           </Section>
 
@@ -320,9 +384,14 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
           <Section title={wo ? "Sutura" : "Confidentialité"} icon="shield" color={C.deepGreen}>
             <ToggleRow
               label={wo ? "Ubbi ak biometrik" : "Déverrouillage biométrique"}
-              sub={wo ? "Baaraam walla kanam" : "Empreinte ou visage"}
-              value={biometric}
-              onChange={setBiometric}
+              sub={
+                appLockEnabled
+                  ? (wo ? "Baaraam walla Face ID, ci wetu kod bi" : "Empreinte ou Face ID, en plus du code")
+                  : (wo ? "Activel jëkk kod bu app bi (Paramètres avancés)" : "Active d'abord le code de l'app (Paramètres avancés)")
+              }
+              value={biometricUnlockEnabled}
+              onChange={toggleBiometricUnlock}
+              disabled={!appLockEnabled}
             />
             <ToggleRow
               label={wo ? "Far bu bopp (30j)" : "Suppression auto (30j)"}
@@ -459,19 +528,27 @@ function ToggleRow({
   sub,
   value,
   onChange,
+  disabled,
 }: {
   label: string;
   sub: string;
   value: boolean;
   onChange: (v: boolean) => void;
+  disabled?: boolean;
 }) {
   return (
-    <View style={styles.toggleRow}>
+    <View style={[styles.toggleRow, disabled && styles.toggleRowDisabled]}>
       <View style={{ flex: 1 }}>
         <Text style={styles.toggleLabel}>{label}</Text>
         <Text style={styles.toggleSub}>{sub}</Text>
       </View>
-      <Switch value={value} onValueChange={onChange} thumbColor="#FFFFFF" trackColor={{ false: "rgba(74,47,39,0.25)", true: C.deepGreen }} />
+      <Switch
+        value={value}
+        onValueChange={onChange}
+        disabled={disabled}
+        thumbColor="#FFFFFF"
+        trackColor={{ false: "rgba(74,47,39,0.25)", true: C.deepGreen }}
+      />
     </View>
   );
 }
@@ -686,6 +763,9 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     marginBottom: 8,
+  },
+  toggleRowDisabled: {
+    opacity: 0.55,
   },
   toggleLabel: {
     fontSize: 13,

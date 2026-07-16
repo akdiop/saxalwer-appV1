@@ -2,6 +2,7 @@ import { Slot } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import AppLockGate from '../../components/AppLockGate';
 import BottomNav from '../../components/BottomNav';
 import InitialFlowGate from '../../components/InitialFlowGate';
 import QuickHideOverlay from '../../components/QuickHideOverlay';
@@ -16,13 +17,15 @@ export function RootLayout() {
 
   return (
     <InitialFlowGate>
-      <View style={styles.root}>
-        <View style={styles.content}>
-          <Slot />
+      <AppLockGate>
+        <View style={styles.root}>
+          <View style={styles.content}>
+            <Slot />
+          </View>
+          <BottomNav />
+          <QuickHideOverlay />
         </View>
-        <BottomNav />
-        <QuickHideOverlay />
-      </View>
+      </AppLockGate>
     </InitialFlowGate>
   );
 }
