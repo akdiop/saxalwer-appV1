@@ -752,9 +752,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		if (prefs.cycles && isDue('cycles')) {
 			const cyclePool = [
 				{ msg: "Ton cycle approche d'un nouveau chapitre", metaphor: 'La lune change de visage' },
-				{ msg: 'Ecoute les signes de ton corps', metaphor: 'Le baobab murmure au vent' },
+				{ msg: 'Écoute les signes de ton corps', metaphor: 'Le baobab murmure au vent' },
 				{ msg: 'Prends un moment pour toi', metaphor: "La terre se repose avant l'aube" },
-				{ msg: 'Ta sagesse interieure grandit', metaphor: 'Les etoiles guident en silence' },
+				{ msg: 'Ta sagesse intérieure grandit', metaphor: 'Les étoiles guident en silence' },
 			];
 			const pick = cyclePool[Math.floor(Math.random() * cyclePool.length)];
 			newNotifs.push({
@@ -770,10 +770,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		if (prefs.contraception && isDue('contraception')) {
 			const contraPool = [
 				{
-					msg: 'As-tu pense a ton rendez-vous contraception ?',
+					msg: 'As-tu pensé à ton rendez-vous contraception ?',
 					metaphor: 'Le fleuve suit son cours',
 				},
-				{ msg: 'Ta methode te convient-elle toujours ?', metaphor: 'Chaque saison porte ses choix' },
+				{ msg: 'Ta méthode te convient-elle toujours ?', metaphor: 'Chaque saison porte ses choix' },
 			];
 			const pick = contraPool[Math.floor(Math.random() * contraPool.length)];
 			newNotifs.push({
@@ -792,7 +792,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 					msg: "Un article t'attend dans la bibliothèque",
 					metaphor: "Le savoir nourrit l'esprit",
 				},
-				{ msg: 'Decouvre la lecture du jour', metaphor: 'Chaque page ouvre un chemin' },
+				{ msg: 'Découvre la lecture du jour', metaphor: 'Chaque page ouvre un chemin' },
 			];
 			const pick = articlePool[Math.floor(Math.random() * articlePool.length)];
 			newNotifs.push({
@@ -808,13 +808,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		if (prefs.dailyTip && isDue('dailyTip')) {
 			const tipPool = [
 				{
-					msg: "Boire de l'eau tiede le matin aide ton corps a s'eveiller",
-					metaphor: 'La rosee nourrit la terre',
+					msg: "Boire de l'eau tiède le matin aide ton corps à s'éveiller",
+					metaphor: 'La rosée nourrit la terre',
 				},
-				{ msg: 'Respire profondement, ton corps te remercie', metaphor: 'Le vent porte la serenite' },
+				{ msg: 'Respire profondément, ton corps te remercie', metaphor: 'Le vent porte la sérénité' },
 				{
 					msg: "Prends 5 minutes pour toi aujourd'hui",
-					metaphor: "L'ombre du baobab accueille qui s'arrete",
+					metaphor: "L'ombre du baobab accueille qui s'arrête",
 				},
 			];
 			const pick = tipPool[Math.floor(Math.random() * tipPool.length)];
@@ -832,11 +832,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			const logPool = [
 				{
 					msg: "Comment te sens-tu aujourd'hui ? Note-le dans ton journal",
-					metaphor: 'Les mots liberent le coeur',
+					metaphor: 'Les mots libèrent le cœur',
 				},
 				{
-					msg: 'Enregistrer tes symptomes aide a mieux te connaitre',
-					metaphor: 'La memoire du corps est precieuse',
+					msg: 'Enregistrer tes symptômes aide à mieux te connaître',
+					metaphor: 'La mémoire du corps est précieuse',
 				},
 			];
 			const pick = logPool[Math.floor(Math.random() * logPool.length)];
@@ -854,10 +854,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			const oriPool = [
 				{
 					msg: 'Pense à réévaluer ton orientation santé',
-					metaphor: 'Le chemin se redessine a chaque pas',
+					metaphor: 'Le chemin se redessine à chaque pas',
 				},
 				{
-					msg: 'Ton bien-etre evolue, ton orientation aussi',
+					msg: 'Ton bien-être évolue, ton orientation aussi',
 					metaphor: 'Les saisons changent, toi aussi',
 				},
 			];
