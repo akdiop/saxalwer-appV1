@@ -3,6 +3,8 @@ import { useRouter } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { CENTERS_DATA } from '../../data/centers';
+import { distanceKm } from '../../data/healthcenters';
+import { useDeviceLocation } from '../../hooks/usedevicelocation';
 
 type LocationFinderProps = {
   language: 'fr' | 'wo';
@@ -21,6 +23,7 @@ export function LocationFinder({
   maxItems = 2,
 }: LocationFinderProps) {
   const router = useRouter();
+  const { lat: userLat, lng: userLng } = useDeviceLocation();
   const filtered =
     filterTags.length === 0
       ? CENTERS
@@ -81,10 +84,14 @@ export function LocationFinder({
             </View>
 
             <View style={styles.metaRow}>
-              <View style={styles.metaItem}>
-                <Ionicons name="location-outline" size={12} color="#7D5A44" />
-                <Text style={styles.metaText}>{center.distance}</Text>
-              </View>
+              {userLat !== null && userLng !== null ? (
+                <View style={styles.metaItem}>
+                  <Ionicons name="location-outline" size={12} color="#7D5A44" />
+                  <Text style={styles.metaText}>
+                    {distanceKm(userLat, userLng, center.lat, center.lng).toFixed(1)} km
+                  </Text>
+                </View>
+              ) : null}
 
               <View style={styles.metaItem}>
                 <Ionicons name="star" size={12} color="#D4AF37" />

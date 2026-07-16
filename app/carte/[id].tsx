@@ -15,9 +15,11 @@ import {
 
 import NoticeCard from '../../components/NoticeCard';
 import { Fonts } from '../../constants/theme';
-import { useSpeak } from '../../hooks/usespeak';
 import { useApp } from '../../context/appcontext';
 import { type Center, type CenterService, CENTERS_DATA } from '../../data/centers';
+import { distanceKm } from '../../data/healthcenters';
+import { useDeviceLocation } from '../../hooks/usedevicelocation';
+import { useSpeak } from '../../hooks/usespeak';
 import { notify } from '../../utils/confirm';
 
 const BASE = {
@@ -157,6 +159,14 @@ export default function CenterDetailScreen() {
   const centerExists = useMemo(() => !!CENTERS_DATA[id ?? ''], [id]);
   const center = useMemo(() => CENTERS_DATA[id ?? '1'] ?? CENTERS_DATA['1'], [id]);
   const typeColor = getTypeColor(center.type);
+
+  // Distance réelle depuis la position de l'appareil plutôt qu'une valeur
+  // figée dans les données (qui serait identique pour tout le monde).
+  const { lat: userLat, lng: userLng, status: locationStatus } = useDeviceLocation();
+  const distanceLabel = useMemo(() => {
+    if (userLat === null || userLng === null) return null;
+    return `${distanceKm(userLat, userLng, center.lat, center.lng).toFixed(1)} km`;
+  }, [userLat, userLng, center.lat, center.lng]);
 
   const openPhone = async (phone: string) => {
     const telUrl = `tel:${phone.replace(/\s/g, '')}`;
@@ -367,10 +377,17 @@ export default function CenterDetailScreen() {
                 <Text style={styles.ratingCount}>{copy.reviewLabel(center.reviewCount)}</Text>
               </View>
 
-              <View style={styles.distanceRow}>
-                <MaterialCommunityIcons name="navigation-variant-outline" size={13} color={BASE.copper} />
-                <Text style={styles.distanceText}>{center.distance}</Text>
-              </View>
+              {distanceLabel ? (
+                <View style={styles.distanceRow}>
+                  <MaterialCommunityIcons name="navigation-variant-outline" size={13} color={BASE.copper} />
+                  <Text style={styles.distanceText}>{distanceLabel}</Text>
+                </View>
+              ) : locationStatus === 'loading' ? (
+                <View style={styles.distanceRow}>
+                  <MaterialCommunityIcons name="navigation-variant-outline" size={13} color={BASE.copper} />
+                  <Text style={styles.distanceText}>{wo ? 'Xool ndeg-ndeg…' : 'Calcul…'}</Text>
+                </View>
+              ) : null}
             </View>
 
             <View style={styles.badgesWrap}>
