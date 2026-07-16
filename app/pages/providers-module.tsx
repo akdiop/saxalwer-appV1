@@ -251,6 +251,7 @@ function ProvidersModuleContent() {
       'Règles & Cycle': 'cycle',
       'Grossesse & Maternite': 'grossesse',
       'Grossesse & Maternité': 'grossesse',
+      'Suivi de grossesse': 'grossesse',
       Contraception: 'contraception',
       Menopause: 'menopause',
       'Ménopause': 'menopause',
@@ -278,7 +279,8 @@ function ProvidersModuleContent() {
 
     if (
       selectedNeeds.includes('Grossesse & Maternite') ||
-      selectedNeeds.includes('Grossesse & Maternité')
+      selectedNeeds.includes('Grossesse & Maternité') ||
+      selectedNeeds.includes('Suivi de grossesse')
     ) {
       return 'Sage-femme';
     }

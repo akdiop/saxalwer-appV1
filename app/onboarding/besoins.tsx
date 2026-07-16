@@ -86,6 +86,14 @@ const NEED_OPTIONS: NeedOption[] = [
     tint: 'sand' as const,
   },
   {
+    label: 'Suivi de grossesse',
+    labelWo: 'Wottu gatt',
+    subtitle: 'Rendez-vous, préparation, symptômes',
+    subtitleWo: 'Rendez-vous, waajal, xàmmiukaay',
+    icon: 'heart',
+    tint: 'sage' as const,
+  },
+  {
     label: 'Ménopause',
     labelWo: 'Ménopause',
     subtitle: 'Bouffées de chaleur, sommeil, changements du corps',
