@@ -15,6 +15,7 @@ import SensitiveContent from '../../components/SensitiveContent';
 import { Fonts } from '../../constants/theme';
 import { useApp } from '../../context/appcontext';
 import { SUPPORT_ARTICLES, VBG_EMERGENCY } from '../../data/vbgContent';
+import { notify } from '../../utils/confirm';
 
 const COLORS = {
   beige: '#F5F1E6',
@@ -33,8 +34,19 @@ export default function SoutienScreen() {
   const { language, discreteMode } = useApp();
   const wo = language === 'wo';
 
-  const call = (tel: string) => {
-    Linking.openURL(`tel:${tel}`).catch(() => {});
+  const call = async (tel: string) => {
+    const telUrl = `tel:${tel}`;
+    const supported = await Linking.canOpenURL(telUrl);
+
+    if (!supported) {
+      notify(
+        'SaxalWér',
+        wo ? 'Manul ubbi woote bi ci appareil bii.' : "Impossible de lancer l'appel sur cet appareil."
+      );
+      return;
+    }
+
+    await Linking.openURL(telUrl);
   };
 
   return (
@@ -73,7 +85,7 @@ export default function SoutienScreen() {
               return (
                 <Pressable
                   key={n.tel}
-                  onPress={() => call(n.tel)}
+                  onPress={() => void call(n.tel)}
                   style={({ pressed }) => [styles.callBtn, pressed && styles.pressed]}
                   accessibilityRole="button"
                   accessibilityLabel={wo ? `Wooal ${label} ${n.tel}` : `Appeler ${label} ${n.tel}`}

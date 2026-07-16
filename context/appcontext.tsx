@@ -609,6 +609,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			const np = state.notificationPreferences;
 			const alreadyApplied =
 				np.cycles === false &&
+				np.predictive === false &&
+				np.symptomLog === false &&
 				np.frequencies?.cycles === 'monthly' &&
 				np.frequencies?.symptomLog === 'monthly';
 			if (!alreadyApplied) {
@@ -617,6 +619,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 					notificationPreferences: {
 						...prev.notificationPreferences,
 						cycles: false,
+						predictive: false,
+						symptomLog: false,
 						frequencies: {
 							...prev.notificationPreferences.frequencies,
 							cycles: 'monthly',
@@ -635,6 +639,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		state.personalization.audioPreference,
 		state.personalization.livingContext,
 		state.notificationPreferences.cycles,
+		state.notificationPreferences.predictive,
+		state.notificationPreferences.symptomLog,
 		state.notificationPreferences.frequencies?.cycles,
 		state.notificationPreferences.frequencies?.symptomLog,
 	]);
