@@ -140,14 +140,14 @@ export function getSensitiveChatSupportLines(
     if (signals.prefersDiscretion) {
       lines.push(
         fr
-          ? "On peut rester tres discrete ici, sans tout nommer frontalement."
+          ? "On peut rester très discrète ici, sans tout nommer frontalement."
           : 'Man nanu des ci sutura fii te waxu ko ci lu tar.'
       );
     }
     if (signals.needsNeutralWords) {
       lines.push(
         fr
-          ? 'Tu peux utiliser des mots neutres ou tres simples, je comprendrai.'
+          ? 'Tu peux utiliser des mots neutres ou très simples, je comprendrai.'
           : 'Men nga jefandikoo ay wax yu dal walla yu yomb, dinaa la degg.'
       );
     }
@@ -200,21 +200,21 @@ export function getSensitiveChatFollowUpOptions(
 
   if (signals.needsNeutralWords || signals.prefersDiscretion) {
     options.push({
-      fr: 'Je prefere des mots neutres',
+      fr: 'Je préfère des mots neutres',
       wo: 'Begg naa wax yu dal',
     });
   }
 
   if (signals.needsConsultationPrep) {
     options.push({
-      fr: 'Preparer ce que je peux dire',
+      fr: 'Préparer ce que je peux dire',
       wo: 'Waajal li ma men a wax',
     });
   }
 
   if (signals.needsRightsInfo) {
     options.push({
-      fr: 'Comprendre mes marges de decision',
+      fr: 'Comprendre mes marges de décision',
       wo: 'Xam sama marges de decision',
     });
   }
@@ -238,7 +238,7 @@ export function getSensitiveChatFollowUpOptions(
 
   if (signals.needsReassurance) {
     options.push({
-      fr: 'Avancer pas a pas',
+      fr: 'Avancer pas à pas',
       wo: 'Dem ndank ndank',
     });
   }

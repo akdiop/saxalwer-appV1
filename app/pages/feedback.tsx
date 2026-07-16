@@ -33,28 +33,28 @@ const FEEDBACK_TYPES = [
     icon: 'edit-3' as const,
     label: { fr: 'Suggestion', wo: 'Proposition' },
     color: BASE.gold,
-    description: { fr: "Une idee pour ameliorer l'app", wo: 'Xalaat bu mat ngir yaggal app bi' },
+    description: { fr: "Une idée pour améliorer l'app", wo: 'Xalaat bu mat ngir yaggal app bi' },
   },
   {
     id: 'bug',
     icon: 'alert-triangle' as const,
-    label: { fr: 'Probleme technique', wo: 'Bug / Probleme' },
+    label: { fr: 'Problème technique', wo: 'Bug / Probleme' },
     color: BASE.terracotta,
     description: { fr: 'Signaler un bug ou dysfonctionnement', wo: 'Signaler bug walla probleme' },
   },
   {
     id: 'appreciation',
     icon: 'heart' as const,
-    label: { fr: 'Appreciation', wo: 'Begg na lool' },
+    label: { fr: 'Appréciation', wo: 'Begg na lool' },
     color: BASE.deepGreen,
-    description: { fr: 'Ce qui vous plait dans SaxalWer', wo: 'Lu la neex ci SaxalWer' },
+    description: { fr: 'Ce qui vous plaît dans SaxalWer', wo: 'Lu la neex ci SaxalWer' },
   },
   {
     id: 'request',
     icon: 'star' as const,
-    label: { fr: 'Demande de fonctionnalite', wo: 'Demande fonctionnalite' },
+    label: { fr: 'Demande de fonctionnalité', wo: 'Demande fonctionnalite' },
     color: BASE.copper,
-    description: { fr: 'Une nouvelle fonctionnalite souhaitee', wo: 'Fonctionnalite bu bees bu la begg' },
+    description: { fr: 'Une nouvelle fonctionnalité souhaitée', wo: 'Fonctionnalite bu bees bu la begg' },
   },
   {
     id: 'temoignage',
@@ -163,11 +163,11 @@ export default function FeedbackScreen() {
           <View style={styles.introIcon}>
             <Feather name="message-square" size={24} color="white" />
           </View>
-          <Text style={styles.introTitle}>{wo ? 'Sa xalaat bi important na' : 'Votre voix est precieuse'}</Text>
+          <Text style={styles.introTitle}>{wo ? 'Sa xalaat bi important na' : 'Votre voix est précieuse'}</Text>
           <Text style={styles.introDesc}>
             {wo
               ? 'SaxalWer defar na ak yeen, te ngir yeen. Waxal nu lu la neex, lu begg soppi walla probleme bi nga gis.'
-              : 'SaxalWer est concu avec vous, pour vous. Dites-nous ce qui vous plait, ce que vous voulez ameliorer, ou les problemes rencontres.'}
+              : 'SaxalWer est conçu avec vous, pour vous. Dites-nous ce qui vous plaît, ce que vous voulez améliorer, ou les problèmes rencontrés.'}
           </Text>
         </View>
 
@@ -225,7 +225,7 @@ export default function FeedbackScreen() {
         <Text style={styles.photoHint}>
           {wo
             ? 'Yokk nataal ngir woneel symptome walla situation physique (max 3).'
-            : 'Ajoutez des photos pour illustrer un symptome ou une situation physique (max 3).'}
+            : 'Ajoutez des photos pour illustrer un symptôme ou une situation physique (max 3).'}
         </Text>
 
         <View style={styles.photoRow}>

@@ -233,51 +233,51 @@ const KEYWORD_MAP: Record<string, number[]> = {
 
 const BRIEF_RESPONSES: Record<number, { fr: string; wo: string }> = {
   1: {
-    fr: "La contraception, c'est un choix personnel. Pilule, implant, DIU, preservatif, methodes naturelles : chacune a ses avantages.",
+    fr: "La contraception, c'est un choix personnel. Pilule, implant, DIU, préservatif, méthodes naturelles : chacune a ses avantages.",
     wo: 'Contraception moo di tannal bu dal ci sa yaram. Pilule, implant, DIU, preservatif, methodes naturelles.',
   },
   2: {
-    fr: "Un bon suivi prenatal, une alimentation equilibree et un soutien emotionnel sont essentiels.",
+    fr: "Un bon suivi prénatal, une alimentation équilibrée et un soutien émotionnel sont essentiels.",
     wo: 'Suivi prenatal bu baax, lekk bu sell ak ndimbal dagnuy am solo.',
   },
   3: {
-    fr: "L'ovulation survient generalement 14 jours avant les regles. Glaire claire, legere douleur au bas-ventre.",
+    fr: "L'ovulation survient généralement 14 jours avant les règles. Glaire claire, légère douleur au bas-ventre.",
     wo: 'Ovulation dafay am ci fukk ak nent fan balaa regles yi.',
   },
   4: {
-    fr: "Le depistage regulier est essentiel : beaucoup d'IST sont silencieuses mais traitables.",
+    fr: "Le dépistage régulier est essentiel : beaucoup d'IST sont silencieuses mais traitables.",
     wo: 'Depistage bu siiw am na solo : IST yu bari danyu siiw waaye men nanu ko faj.',
   },
   5: {
-    fr: "L'endometriose touche environ 1 femme sur 10. Un diagnostic precoce permet une meilleure prise en charge.",
+    fr: "L'endométriose touche environ 1 femme sur 10. Un diagnostic précoce permet une meilleure prise en charge.",
     wo: 'Endometriose dafay am ci 1 jigeen ci 10. Diagnostic bu gaaw dafay dimbali.',
   },
   6: {
-    fr: "Le SOPK peut provoquer des cycles irreguliers, de l'acne, et parfois une prise de poids. C'est traitable.",
+    fr: "Le SOPK peut provoquer des cycles irréguliers, de l'acné, et parfois une prise de poids. C'est traitable.",
     wo: 'SOPK men na def cycles yuy yees, acne, ak epp ci tolluwaayu yaram.',
   },
   7: {
-    fr: "Les changements d'humeur, la fatigue et les defis de l'allaitement sont normaux. Prends soin de toi.",
+    fr: "Les changements d'humeur, la fatigue et les défis de l'allaitement sont normaux. Prends soin de toi.",
     wo: 'Humeur buy soppi, nuul ak jafe-jafe ci allaitement dagnu normal.',
   },
   8: {
-    fr: 'La menopause est une transition naturelle. Des solutions existent pour chaque symptome.',
+    fr: 'La ménopause est une transition naturelle. Des solutions existent pour chaque symptôme.',
     wo: 'Menopause mooy waxtu bu yaram bi di soppi, du feebar. Am na solution ci lepp.',
   },
   9: {
-    fr: "L'infertilite touche femmes et hommes. La PMA offre des solutions.",
+    fr: "L'infertilité touche femmes et hommes. La PMA offre des solutions.",
     wo: 'Infertilite dafa am ci jigeen ak goor. PMA am na solutions.',
   },
   10: {
-    fr: 'Les maladies chroniques necessitent un suivi specifique pendant la vie reproductive.',
+    fr: 'Les maladies chroniques nécessitent un suivi spécifique pendant la vie reproductive.',
     wo: 'Feebar yu gudd soxla na suivi bu baax ci sa dund.',
   },
   11: {
-    fr: 'Le cancer du col est presque entierement evitable grace au depistage et a la vaccination HPV.',
+    fr: 'Le cancer du col est presque entièrement évitable grâce au dépistage et à la vaccination HPV.',
     wo: 'Cancer col uterus men nanu ko jiitu ci depistage ak vaccination HPV.',
   },
   12: {
-    fr: "L'autopalpation mensuelle et la mammographie reguliere sauvent des vies.",
+    fr: "L'autopalpation mensuelle et la mammographie régulière sauvent des vies.",
     wo: 'Autopalpation ci weer wu nekk ak mammographie dagnuy musal dund.',
   },
   13: {
@@ -290,9 +290,9 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
   {
     trigger: /\b(douleur|mal|maux|crampe|metti|yoor)\b/i,
     questionsFr: [
-      'Ou ressens-tu cette douleur ? (bas-ventre, poitrine, dos, tete...)',
+      'Où ressens-tu cette douleur ? (bas-ventre, poitrine, dos, tête...)',
       'Depuis combien de temps as-tu ces douleurs ?',
-      "Sur une echelle de 1 a 5, comment evaluerais-tu l'intensite ?",
+      "Sur une échelle de 1 à 5, comment évaluerais-tu l'intensité ?",
     ],
     questionsWo: [
       'Fan la douleur bi nekk ? (biir, poitrine, ginnaaw, bopp...)',
@@ -308,7 +308,7 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
   {
     trigger: /\b(saignement|saigne|saigner|sang|hémorragie|perte|tache|bleeding)\b/i,
     questionsFr: [
-      'Est-ce que ce saignement est en dehors de tes regles habituelles ?',
+      'Est-ce que ce saignement est en dehors de tes règles habituelles ?',
       'Quelle est la couleur ? (rouge vif, brun, rose)',
       'Depuis combien de temps cela dure-t-il ?',
     ],
@@ -326,7 +326,7 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
   {
     trigger: /\b(démangeaison|brûlure|pertes|odeur|gratte|irritation|mycose)\b/i,
     questionsFr: [
-      'Ou exactement ? (zone intime, vulve, vagin)',
+      'Où exactement ? (zone intime, vulve, vagin)',
       "As-tu des pertes inhabituelles (couleur, odeur) ?",
       'Depuis quand ressens-tu ces symptômes ?',
     ],
@@ -344,8 +344,8 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
   {
     trigger: /\b(retard|règles.*pas|ñàkk.*règles|pas.*règles|absence|aménorrhée)\b/i,
     questionsFr: [
-      'Depuis combien de temps as-tu ce retard de regles ?',
-      'As-tu eu des rapports sexuels non proteges recemment ?',
+      'Depuis combien de temps as-tu ce retard de règles ?',
+      'As-tu eu des rapports sexuels non protégés récemment ?',
       "Ressens-tu d'autres symptômes ? (nausées, fatigue, seins sensibles)",
     ],
     questionsWo: [
@@ -363,8 +363,8 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     trigger: /\b(bouffée|chaleur|sueur|insomnie|sécheresse|ménopause|50|45)\b/i,
     questionsFr: [
       'Quel âge as-tu ? Ces symptômes sont-ils récents ?',
-      'Combien de bouffees de chaleur as-tu par jour environ ?',
-      "Comment cela affecte-t-il ton quotidien ? (sommeil, humeur, energie)",
+      'Combien de bouffées de chaleur as-tu par jour environ ?',
+      "Comment cela affecte-t-il ton quotidien ? (sommeil, humeur, énergie)",
     ],
     questionsWo: [
       'Naata at ngaa am ? Ndax symptomes yi bees nanu ?',
@@ -398,22 +398,22 @@ const FOLLOW_UPS: Record<
   }
 > = {
   contraception: {
-    questionFr: 'Pour mieux te guider, peux-tu me preciser ta situation ?',
+    questionFr: 'Pour mieux te guider, peux-tu me préciser ta situation ?',
     questionWo: 'Ngir ma gena la dimbali, waxal ma sa waxtu :',
     options: [
-      { fr: 'Je decouvre la contraception', wo: 'Mangi foog xam contraception', refineKeywords: ['contraception', 'pilule'] },
-      { fr: 'Je veux changer de methode', wo: 'Begg naa soppi methode', refineKeywords: ['implant', 'stérilet'] },
-      { fr: 'Contraception apres accouchement', wo: 'Contraception gannaaw doom', refineKeywords: ['post-partum', 'contraception'] },
+      { fr: 'Je découvre la contraception', wo: 'Mangi foog xam contraception', refineKeywords: ['contraception', 'pilule'] },
+      { fr: 'Je veux changer de méthode', wo: 'Begg naa soppi methode', refineKeywords: ['implant', 'stérilet'] },
+      { fr: 'Contraception après accouchement', wo: 'Contraception gannaaw doom', refineKeywords: ['post-partum', 'contraception'] },
       { fr: 'Planning familial / couple', wo: 'Planning familial / jekeur', refineKeywords: ['planning familial'] },
     ],
   },
   grossesse: {
-    questionFr: 'A quel stade es-tu ?',
+    questionFr: 'À quel stade es-tu ?',
     questionWo: 'Fan ngay nekk ci gatt gi ?',
     options: [
       { fr: 'Je veux tomber enceinte', wo: 'Begg naa am doom', refineKeywords: ['fertilité', 'ovulation'] },
       { fr: 'Je suis enceinte', wo: 'Am naa gatt', refineKeywords: ['grossesse', 'prénatal'] },
-      { fr: "Apres l'accouchement", wo: 'Gannaaw doom bi', refineKeywords: ['post-partum', 'allaitement'] },
+      { fr: "Après l'accouchement", wo: 'Gannaaw doom bi', refineKeywords: ['post-partum', 'allaitement'] },
     ],
   },
   cancer: {
@@ -421,35 +421,35 @@ const FOLLOW_UPS: Record<
     questionWo: 'Ban cancer ngay begg xam ?',
     options: [
       { fr: 'Cancer du sein', wo: 'Cancer sein', refineKeywords: ['cancer sein', 'mammographie'] },
-      { fr: 'Cancer du col uterin / HPV', wo: 'Cancer col uterus / HPV', refineKeywords: ['cancer col', 'hpv'] },
-      { fr: 'Depistage en general', wo: 'Depistage bu epp', refineKeywords: ['dépistage'] },
+      { fr: 'Cancer du col utérin / HPV', wo: 'Cancer col uterus / HPV', refineKeywords: ['cancer col', 'hpv'] },
+      { fr: 'Dépistage en général', wo: 'Depistage bu epp', refineKeywords: ['dépistage'] },
     ],
   },
   ist: {
     questionFr: 'Que souhaites-tu savoir exactement ?',
     questionWo: 'Lu la begg xam ci IST ?',
     options: [
-      { fr: 'Se proteger des IST', wo: 'Naakkati IST', refineKeywords: ['préservatif', 'ist'] },
-      { fr: 'Je veux me faire depister', wo: 'Begg naa depistage', refineKeywords: ['dépistage', 'ist'] },
-      { fr: 'Symptomes et traitements', wo: 'Signes ak faj', refineKeywords: ['infection', 'ist'] },
+      { fr: 'Se protéger des IST', wo: 'Naakkati IST', refineKeywords: ['préservatif', 'ist'] },
+      { fr: 'Je veux me faire dépister', wo: 'Begg naa depistage', refineKeywords: ['dépistage', 'ist'] },
+      { fr: 'Symptômes et traitements', wo: 'Signes ak faj', refineKeywords: ['infection', 'ist'] },
     ],
   },
   cycle: {
-    questionFr: "Qu'est-ce qui te preoccupe ?",
+    questionFr: "Qu'est-ce qui te préoccupe ?",
     questionWo: 'Lu la di xalaat ?',
     options: [
-      { fr: 'Regles douloureuses', wo: 'Regles yuy metti', refineKeywords: ['endométriose', 'douleur'] },
-      { fr: 'Cycles irreguliers', wo: 'Cycle buy yees', refineKeywords: ['sopk', 'cycle irrégulier'] },
+      { fr: 'Règles douloureuses', wo: 'Regles yuy metti', refineKeywords: ['endométriose', 'douleur'] },
+      { fr: 'Cycles irréguliers', wo: 'Cycle buy yees', refineKeywords: ['sopk', 'cycle irrégulier'] },
       { fr: 'Comprendre mon ovulation', wo: 'Xam sama ovulation', refineKeywords: ['ovulation', 'fertilité'] },
     ],
   },
   menopause: {
-    questionFr: "Qu'est-ce qui te preoccupe le plus ?",
+    questionFr: "Qu'est-ce qui te préoccupe le plus ?",
     questionWo: 'Lu la gena di xalaat ?',
     options: [
-      { fr: 'Bouffees de chaleur', wo: 'Bouffees de chaleur', refineKeywords: ['ménopause', 'bouffées'] },
+      { fr: 'Bouffées de chaleur', wo: 'Bouffees de chaleur', refineKeywords: ['ménopause', 'bouffées'] },
       { fr: "Changements d'humeur et sommeil", wo: 'Humeur ak nelaw', refineKeywords: ['ménopause', 'bien-être'] },
-      { fr: 'Secheresse et inconfort', wo: 'Secheresse ak jafe-jafe', refineKeywords: ['ménopause'] },
+      { fr: 'Sécheresse et inconfort', wo: 'Secheresse ak jafe-jafe', refineKeywords: ['ménopause'] },
       { fr: 'Traitements et solutions', wo: 'Faj ak solution', refineKeywords: ['ménopause', 'hormones'] },
     ],
   },
@@ -458,47 +458,47 @@ const FOLLOW_UPS: Record<
 const DEFINITIONS: Definition[] = [
   {
     keywords: ['libido', 'désir sexuel', 'désir'],
-    fr: "La libido, c'est le desir sexuel. Elle varie selon les hormones, le stress, l'age, la fatigue ou les emotions. C'est normal qu'elle fluctue.",
+    fr: "La libido, c'est le désir sexuel. Elle varie selon les hormones, le stress, l'âge, la fatigue ou les émotions. C'est normal qu'elle fluctue.",
     wo: 'Libido mooy begg ci jef bu nit. Dafa soppi selon hormones, stress, at, nuul wala xalaat. Normal la bu am soppi.',
   },
   {
     keywords: ['utérus', 'uterus'],
-    fr: "L'uterus est un organe situe dans le bas-ventre. C'est la que le bebe grandit pendant la grossesse.",
+    fr: "L'utérus est un organe situé dans le bas-ventre. C'est là que le bébé grandit pendant la grossesse.",
     wo: 'Uterus mooy organe bu nekk ci biir. Foofu la doom bi di mag ci gatt gi.',
   },
   {
     keywords: ['ovulation'],
-    fr: "L'ovulation, c'est le moment ou un ovule est libere par l'ovaire. C'est la periode la plus fertile.",
+    fr: "L'ovulation, c'est le moment où un ovule est libéré par l'ovaire. C'est la période la plus fertile.",
     wo: 'Ovulation mooy waxtu bu ovule bi di genn ci ovaire bi. Mooy waxtu bu gena am fertilite.',
   },
   {
     keywords: ['clitoris'],
-    fr: 'Le clitoris est un organe situe au sommet de la vulve, dont la fonction principale est le plaisir.',
+    fr: 'Le clitoris est un organe situé au sommet de la vulve, dont la fonction principale est le plaisir.',
     wo: 'Clitoris mooy organe bu nekk ci kaw vulve bi, bu am fonction neex.',
   },
   {
     keywords: ['vagin', 'vulve'],
-    fr: "Le vagin est le canal interieur. La vulve, c'est la partie exterieure visible.",
+    fr: "Le vagin est le canal intérieur. La vulve, c'est la partie extérieure visible.",
     wo: 'Vagin mooy yoonu biir bi. Vulve mooy partie bu ci biti.',
   },
   {
     keywords: ['ménopause', 'menopause', 'préménopause'],
-    fr: "La menopause marque l'arret definitif des regles, generalement entre 45 et 55 ans.",
+    fr: "La ménopause marque l'arrêt définitif des règles, généralement entre 45 et 55 ans.",
     wo: 'Menopause mooy jeex ci regles yi, ci 45 ba 55 at.',
   },
 ];
 
 const CHIP_CATEGORIES: ChipCategory[] = [
   {
-    labelFr: 'Symptomes',
+    labelFr: 'Symptômes',
     labelWo: 'Signes',
     icon: 'stethoscope',
     iconSet: 'mci',
     chips: [
       { fr: "J'ai des douleurs au bas-ventre", wo: 'Am naa douleur ci biir' },
-      { fr: 'Mes regles sont tres douloureuses', wo: 'Sama regles yi danyuy metti' },
+      { fr: 'Mes règles sont très douloureuses', wo: 'Sama regles yi danyuy metti' },
       { fr: "J'ai des pertes inhabituelles", wo: 'Am naa pertes yu bees' },
-      { fr: "J'ai un retard de regles", wo: 'Sama regles yi yaggul' },
+      { fr: "J'ai un retard de règles", wo: 'Sama regles yi yaggul' },
     ],
   },
   {
@@ -507,9 +507,9 @@ const CHIP_CATEGORIES: ChipCategory[] = [
     icon: 'moon-outline',
     iconSet: 'ion',
     chips: [
-      { fr: 'Mon cycle est irregulier', wo: 'Sama cycle buy yees' },
+      { fr: 'Mon cycle est irrégulier', wo: 'Sama cycle buy yees' },
       { fr: "Signes d'ovulation", wo: 'Signes ci ovulation' },
-      { fr: 'Bouffees de chaleur', wo: 'Bouffees de chaleur' },
+      { fr: 'Bouffées de chaleur', wo: 'Bouffees de chaleur' },
       { fr: "Fatigue et changements d'humeur", wo: 'Nuul ak humeur buy soppi' },
     ],
   },
@@ -531,30 +531,30 @@ const CHIP_CATEGORIES: ChipCategory[] = [
     iconSet: 'mci',
     chips: [
       { fr: 'Suivi de grossesse', wo: 'Suivi gatt' },
-      { fr: 'Nutrition prenatale', wo: 'Lekk ci gatt' },
+      { fr: 'Nutrition prénatale', wo: 'Lekk ci gatt' },
       { fr: 'Post-partum', wo: 'Apres doom' },
     ],
   },
   {
-    labelFr: 'Depistage',
+    labelFr: 'Dépistage',
     labelWo: 'Depistage',
     icon: 'ribbon',
     iconSet: 'mci',
     chips: [
       { fr: 'Quand faire une mammographie ?', wo: 'Kan la def mammographie ?' },
-      { fr: 'Depistage HPV', wo: 'Depistage HPV' },
-      { fr: 'Je veux me faire depister IST', wo: 'Begg naa depistage IST' },
+      { fr: 'Dépistage HPV', wo: 'Depistage HPV' },
+      { fr: 'Je veux me faire dépister IST', wo: 'Begg naa depistage IST' },
     ],
   },
   {
-    labelFr: 'Menopause',
+    labelFr: 'Ménopause',
     labelWo: 'Menopause',
     icon: 'leaf',
     iconSet: 'mci',
     chips: [
-      { fr: "Qu'est-ce que la menopause ?", wo: 'Lan la menopause ?' },
+      { fr: "Qu'est-ce que la ménopause ?", wo: 'Lan la menopause ?' },
       { fr: 'Solutions naturelles', wo: 'Solutions bu aada' },
-      { fr: 'Secheresse vaginale', wo: 'Secheresse vaginale' },
+      { fr: 'Sécheresse vaginale', wo: 'Secheresse vaginale' },
     ],
   },
   {
@@ -566,7 +566,7 @@ const CHIP_CATEGORIES: ChipCategory[] = [
       { fr: "Qu'est-ce que la libido ?", wo: 'Lan la libido ?' },
       { fr: "Explique-moi l'ovulation", wo: 'Lan la ovulation ?' },
       { fr: "C'est quoi le clitoris ?", wo: 'Lan la clitoris ?' },
-      { fr: "Qu'est-ce que l'uterus ?", wo: 'Lan la uterus ?' },
+      { fr: "Qu'est-ce que l'utérus ?", wo: 'Lan la uterus ?' },
     ],
   },
 ];
@@ -831,7 +831,7 @@ function buildAdaptiveText(
     lines.push(
       wo
         ? 'Soo bëggee, men nga wax ak baat yu gatt ngir nga des ci sutura.'
-        : 'Si tu preferes rester discrete, tu peux aussi ecrire avec des mots simples ou tres courts.'
+        : 'Si tu préfères rester discrète, tu peux aussi écrire avec des mots simples ou très courts.'
     );
   }
 
@@ -879,10 +879,10 @@ function getAdaptiveFollowUpOptions(
       pushUnique({ fr: 'Question sur ma grossesse', wo: 'Laaj ci sama gatt' });
       pushUnique({ fr: 'Signes qui doivent faire consulter', wo: 'Signes yu war a tax ma dem tabax' });
     } else if (stage === 'postpartum') {
-      pushUnique({ fr: 'Fatigue apres accouchement', wo: 'Fatigue gannaaw doom' });
+      pushUnique({ fr: 'Fatigue après accouchement', wo: 'Fatigue gannaaw doom' });
       pushUnique({ fr: "Question sur l'allaitement", wo: "Laaj ci allaitement" });
     } else if (stage === 'menopause') {
-      pushUnique({ fr: 'Bouffees de chaleur', wo: 'Bouffees de chaleur' });
+      pushUnique({ fr: 'Bouffées de chaleur', wo: 'Bouffees de chaleur' });
       pushUnique({ fr: 'Sommeil et humeur', wo: 'Nelaw ak humeur' });
     } else if (stage === 'contraception') {
       pushUnique({ fr: 'Choisir une contraception', wo: 'Tannal contraception' });
@@ -895,12 +895,12 @@ function getAdaptiveFollowUpOptions(
   }
 
   if (topic === 'symptom') {
-    pushUnique({ fr: 'Trouver un professionnel pres de moi', wo: 'Seet tabax bu jege ci man' });
+    pushUnique({ fr: 'Trouver un professionnel près de moi', wo: 'Seet tabax bu jege ci man' });
     if (personalization.needsSupport) {
-      pushUnique({ fr: "J'ai besoin d'etre rassuree", wo: 'Soxla naa ndimbal ak rassurance' });
+      pushUnique({ fr: "J'ai besoin d'être rassurée", wo: 'Soxla naa ndimbal ak rassurance' });
     }
     if (personalization.privacyLevel === 'high' || personalization.privacyLevel === 'very-high') {
-      pushUnique({ fr: 'Je prefere rester discrete', wo: 'Begg naa des ci sutura' });
+      pushUnique({ fr: 'Je préfère rester discrète', wo: 'Begg naa des ci sutura' });
     }
     pushUnique({ fr: "J'ai d'autres questions", wo: 'Am naa yeneen laaj' });
   }
@@ -908,20 +908,20 @@ function getAdaptiveFollowUpOptions(
   if (topic === 'definition') {
     pushUnique({ fr: "Explique-moi plus simplement", wo: 'Leeral ma ko bu gëna yomb' });
     if (personalization.educationLevel === 'advanced') {
-      pushUnique({ fr: 'Donne-moi plus de details medicaux', wo: 'Jox ma detalles medicaux' });
+      pushUnique({ fr: 'Donne-moi plus de détails médicaux', wo: 'Jox ma detalles medicaux' });
     }
     pushUnique({ fr: 'Trouver un professionnel', wo: 'Seet tabax' });
   }
 
   if (topic === 'orientation') {
     if (stage === 'contraception') {
-      pushUnique({ fr: 'Comparer les methodes', wo: 'Melooy méthodes yi' });
+      pushUnique({ fr: 'Comparer les méthodes', wo: 'Melooy méthodes yi' });
     }
     if (stage === 'pregnancy') {
       pushUnique({ fr: 'Suivi de grossesse', wo: 'Suivi gatt' });
     }
     if (stage === 'menopause') {
-      pushUnique({ fr: 'Solutions pour la menopause', wo: 'Solutions ci menopause' });
+      pushUnique({ fr: 'Solutions pour la ménopause', wo: 'Solutions ci menopause' });
     }
     if (personalization.privacyLevel === 'high' || personalization.privacyLevel === 'very-high') {
       pushUnique({ fr: 'Conseils discrets', wo: 'Conseils yu sutura' });
@@ -931,9 +931,9 @@ function getAdaptiveFollowUpOptions(
 
   if (topic === 'image') {
     pushUnique({ fr: "J'ai des douleurs", wo: 'Am naa douleur' });
-    pushUnique({ fr: "J'ai des demangeaisons", wo: 'Am naa demangeaison' });
+    pushUnique({ fr: "J'ai des démangeaisons", wo: 'Am naa demangeaison' });
     if (personalization.privacyLevel !== 'low') {
-      pushUnique({ fr: "Je prefere lecrire discretement", wo: 'Begg naa ko bind ci sutura' });
+      pushUnique({ fr: "Je préfère l'écrire discrètement", wo: 'Begg naa ko bind ci sutura' });
     }
     pushUnique({ fr: 'Consulter un professionnel', wo: 'Dem tabax' });
   }
@@ -946,13 +946,13 @@ function getAdaptiveFollowUpOptions(
       pushUnique({ fr: 'Question sur ma grossesse', wo: 'Laaj ci sama gatt' });
       pushUnique({ fr: 'Je ne me sens pas bien', wo: 'Dama sonn' });
     } else if (stage === 'menopause') {
-      pushUnique({ fr: 'Question sur la menopause', wo: 'Laaj ci menopause' });
-      pushUnique({ fr: 'Bouffees de chaleur', wo: 'Bouffees de chaleur' });
+      pushUnique({ fr: 'Question sur la ménopause', wo: 'Laaj ci menopause' });
+      pushUnique({ fr: 'Bouffées de chaleur', wo: 'Bouffees de chaleur' });
     } else {
-      pushUnique({ fr: "J'ai des symptomes", wo: 'Am naa signes' });
+      pushUnique({ fr: "J'ai des symptômes", wo: 'Am naa signes' });
       pushUnique({ fr: 'Question sur mon cycle', wo: 'Laaj ci sama cycle' });
     }
-    pushUnique({ fr: 'Trouver un centre de sante', wo: 'Seet ker wu jamm' });
+    pushUnique({ fr: 'Trouver un centre de santé', wo: 'Seet ker wu jamm' });
   }
 
   return [...priorityOptions, ...options].slice(0, 4);
@@ -979,16 +979,16 @@ function getAdaptiveChipCategories(
 
   const prioritizedLabels =
     stage === 'pregnancy'
-      ? ['Grossesse', 'Symptomes', 'Depistage']
+      ? ['Grossesse', 'Symptômes', 'Dépistage']
       : stage === 'postpartum'
-        ? ['Grossesse', 'Symptomes', 'Corps et cycles']
+        ? ['Grossesse', 'Symptômes', 'Corps et cycles']
         : stage === 'menopause'
-          ? ['Menopause', 'Corps et cycles', 'Symptomes']
+          ? ['Ménopause', 'Corps et cycles', 'Symptômes']
           : stage === 'contraception'
-            ? ['Contraception', 'Symptomes', 'Depistage']
+            ? ['Contraception', 'Symptômes', 'Dépistage']
             : stage === 'adolescent'
-              ? ['Corps et cycles', 'Symptomes', 'Comprendre']
-              : ['Symptomes', 'Corps et cycles', 'Contraception'];
+              ? ['Corps et cycles', 'Symptômes', 'Comprendre']
+              : ['Symptômes', 'Corps et cycles', 'Contraception'];
 
   const ordered = [...categories].sort((a, b) => {
     const ai = prioritizedLabels.indexOf(a.labelFr);
@@ -1253,7 +1253,7 @@ export default function ChatScreen() {
       discreteMode || personalization.privacyLevel === 'high' || personalization.privacyLevel === 'very-high'
         ? wo
           ? 'Soo bëggee, men nga wax ak baat yu gatt ngir nga des ci sutura.'
-          : 'Si tu veux, tu peux parler de facon tres discrete et avec peu de details.'
+          : 'Si tu veux, tu peux parler de façon très discrète et avec peu de détails.'
         : wo
           ? 'Lu nekk siiw la fii.'
           : 'Tout est confidentiel ici.';
@@ -1277,15 +1277,15 @@ export default function ChatScreen() {
 
       switch (stage) {
         case 'adolescent':
-          return 'Tu peux me parler de ton cycle, des changements de ton corps ou de questions intimes en toute securite.';
+          return 'Tu peux me parler de ton cycle, des changements de ton corps ou de questions intimes en toute sécurité.';
         case 'contraception':
-          return 'Tu peux me demander un comparatif des methodes, des effets secondaires ou une aide pour faire un choix.';
+          return 'Tu peux me demander un comparatif des méthodes, des effets secondaires ou une aide pour faire un choix.';
         case 'pregnancy':
           return 'Tu peux me parler de grossesse, de suivi, d\'alimentation ou de signes qui doivent faire consulter.';
         case 'postpartum':
           return "Tu peux me parler du post-partum, de l'allaitement, de la fatigue ou des changements d'humeur.";
         case 'menopause':
-          return 'Tu peux me parler de menopause, de bouffees de chaleur, du sommeil ou du confort intime.';
+          return 'Tu peux me parler de ménopause, de bouffées de chaleur, du sommeil ou du confort intime.';
         default:
           return "Tu peux me décrire tes symptômes, poser une question, ou m'envoyer une photo pour m'aider à comprendre.";
       }
@@ -1549,7 +1549,7 @@ export default function ChatScreen() {
             text: adaptText(
               wo
                 ? 'Baax na. Men nga wax ko ak ay kadu yu yomb te yu dal. Ci misaal: "damaa am metit ci suuf", "am naa xel mu dalul", walla "am naa benn doute". Dinaa la topp te du ma la àtte.'
-                : 'Tres bien. Tu peux utiliser des mots simples et neutres. Par exemple : "j ai une gene", "j ai mal en bas", "je ne me sens pas bien", ou "j ai un doute". Je te suivrai sans jugement.',
+                : "Très bien. Tu peux utiliser des mots simples et neutres. Par exemple : \"j'ai une gêne\", \"j'ai mal en bas\", \"je ne me sens pas bien\", ou \"j'ai un doute\". Je te suivrai sans jugement.",
               { topic: 'symptom' }
             ),
             followUpOptions: getAdaptiveFollowUpOptions(
@@ -1568,7 +1568,7 @@ export default function ChatScreen() {
             text: adaptText(
               wo
                 ? 'Men nga tambalee ak lii: "Salaam, soxla naa conseil ci benn mbir bu sutura. Am naa [symptome] depuis [duree]." Soo bëggee, man naa la dimbali nga ko soppi ci sa waxin.'
-                : 'Tu peux partir de cette phrase courte : "Bonjour, j ai besoin d un conseil pour un souci intime. J ai [symptome] depuis [duree]." Si tu veux, je peux t aider a la reformuler avec tes mots.',
+                : "Tu peux partir de cette phrase courte : \"Bonjour, j'ai besoin d'un conseil pour un souci intime. J'ai [symptôme] depuis [durée].\" Si tu veux, je peux t'aider à la reformuler avec tes mots.",
               { topic: 'orientation' }
             ),
             followUpOptions: getAdaptiveFollowUpOptions(
@@ -1587,7 +1587,7 @@ export default function ChatScreen() {
             text: adaptText(
               wo
                 ? 'Man nanu xool ndank ndank li nga mën a dogal sa bopp, li nga mën a laaj ci professionnel de sante, ak naka nga mën a ubbi waxtaan bi ci sutura.'
-                : 'On peut clarifier ensemble ce qui depend de toi, ce que tu peux demander a un soignant, et comment ouvrir la discussion sans tout dire d un coup.',
+                : "On peut clarifier ensemble ce qui dépend de toi, ce que tu peux demander à un soignant, et comment ouvrir la discussion sans tout dire d'un coup.",
               { topic: 'orientation' }
             ),
             followUpOptions: getAdaptiveFollowUpOptions(
@@ -1606,7 +1606,7 @@ export default function ChatScreen() {
             text: adaptText(
               wo
                 ? 'Baax na. Dem nanu ndank ndank: 1. Ban mbir moo gëna la sonal leegi ? 2. Kañ la tambali ? 3. Ndax dafa metti lool walla man nga ko muñ ?'
-                : 'D accord. On va faire simple, pas a pas : 1. Qu est-ce qui te gene le plus en ce moment ? 2. Depuis quand ? 3. Est-ce supportable ou tres intense ?',
+                : "D'accord. On va faire simple, pas à pas : 1. Qu'est-ce qui te gêne le plus en ce moment ? 2. Depuis quand ? 3. Est-ce supportable ou très intense ?",
               { topic: 'symptom' }
             ),
             followUpOptions: getAdaptiveFollowUpOptions(
@@ -1665,7 +1665,7 @@ export default function ChatScreen() {
             text: adaptText(
               wo
                 ? `Jerejef ci sa tontu. ${flow.questionsWo[step + 1]}`
-                : `Merci pour ta reponse. ${flow.questionsFr[step + 1]}`,
+                : `Merci pour ta réponse. ${flow.questionsFr[step + 1]}`,
               { topic: 'symptom' }
             ),
           };
@@ -2398,7 +2398,7 @@ export default function ChatScreen() {
         })();
       }
     } catch {
-      notify('Audio', wo ? 'Probleme avec lenregistrement.' : "Probleme avec l'enregistrement.");
+      notify('Audio', wo ? 'Probleme avec lenregistrement.' : "Problème avec l'enregistrement.");
     }
   }, [
     discreteMode,

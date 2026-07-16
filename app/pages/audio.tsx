@@ -53,12 +53,12 @@ export default function AudioScreen() {
       />
 
       <SaxalHeroCard
-        badge={wo ? 'Bibliotheque audio' : 'Bibliotheque audio'}
-        title={wo ? 'Degglu tey, ci xel mu dal' : 'Des voix claires pour apprendre sans gene'}
+        badge={wo ? 'Bibliothèque audio' : 'Bibliothèque audio'}
+        title={wo ? 'Degglu tey, ci xel mu dal' : 'Des voix claires pour apprendre sans gêne'}
         description={
           wo
             ? 'Lu gatt, leer te sutura. SaxalWer may na la nit ñi jàng ci doxalin bu xam ne yaram ak xel dañu wara am jamm.'
-            : 'Le site pose une voix douce et digne. On reprend ici ce meme ton: des contenus simples, rassurants et culturellement ancrés pour apprendre en confiance.'
+            : 'Le site pose une voix douce et digne. On reprend ici ce même ton : des contenus simples, rassurants et culturellement ancrés pour apprendre en confiance.'
         }
         footer={
           <View style={styles.heroMetaRow}>
@@ -165,8 +165,8 @@ export default function AudioScreen() {
       <View style={styles.footerCard}>
         <Text style={styles.footerTitle}>Rappel important</Text>
         <Text style={styles.footerText}>
-          SaxalWer informe et oriente. Si un symptome t&apos;inquiete ou si la douleur s&apos;aggrave,
-          une professionnelle de sante reste la meilleure personne a consulter.
+          SaxalWer informe et oriente. Si un symptôme t&apos;inquiète ou si la douleur s&apos;aggrave,
+          une professionnelle de santé reste la meilleure personne à consulter.
         </Text>
       </View>
     </SaxalPage>

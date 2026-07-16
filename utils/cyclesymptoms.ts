@@ -80,9 +80,9 @@ export function getPredictiveNotificationsForDay(cycleDay: number): PredictiveNo
 	if (cycleDay <= 3) {
 		return [
 			{
-				messageFr: 'Ton energie peut etre plus basse aujourd\'hui. Repose-toi si possible.',
+				messageFr: 'Ton énergie peut être plus basse aujourd\'hui. Repose-toi si possible.',
 				messageWo: 'Sa doole man naa wacc tey. Noppalu bu fekkee ne man nga ko def.',
-				metaphorFr: 'Comme la terre apres la pluie, ton corps se regenere.',
+				metaphorFr: 'Comme la terre après la pluie, ton corps se régénère.',
 				metaphorWo: 'Mel ni suuf su tawee, sa yaram dafa dellusi doole.',
 				symptomIds: ['cramps', 'fatigue', 'back-pain'],
 			},
@@ -99,9 +99,9 @@ export function getPredictiveNotificationsForDay(cycleDay: number): PredictiveNo
 	if (cycleDay >= 12 && cycleDay <= 16) {
 		return [
 			{
-				messageFr: 'Ta vitalite peut monter. Profite-en pour tes activites importantes.',
+				messageFr: 'Ta vitalité peut monter. Profite-en pour tes activités importantes.',
 				messageWo: 'Sa kàttan man naa yokku. Jariñ ko ngir sa liggeey yu am solo.',
-				metaphorFr: 'Le soleil est au zenith, ton elan aussi.',
+				metaphorFr: 'Le soleil est au zénith, ton élan aussi.',
 				metaphorWo: 'Janta bi dafa ci kaw, sa doole itam dafa yokku.',
 				symptomIds: ['acne', 'cravings', 'mood-swings'],
 			},
@@ -111,14 +111,14 @@ export function getPredictiveNotificationsForDay(cycleDay: number): PredictiveNo
 	if (cycleDay >= 20) {
 		return [
 			{
-				messageFr: 'Ton corps annonce peut-etre un changement de phase. Sois douce avec toi.',
+				messageFr: 'Ton corps annonce peut-être un changement de phase. Sois douce avec toi.',
 				messageWo: 'Sa yaram man naa doon waajal beneen jamono. Defal sa bopp lu lewet.',
 				metaphorFr: 'Le vent tourne avant la prochaine saison.',
 				metaphorWo: 'Ngelaw li day soppi bala jamono ji topp.',
 				symptomIds: ['mood-swings', 'bloating', 'breast-pain', 'irritability'],
 			},
 			{
-				messageFr: 'Un peu de sommeil en plus peut faire une vraie difference aujourd\'hui.',
+				messageFr: 'Un peu de sommeil en plus peut faire une vraie différence aujourd\'hui.',
 				messageWo: 'Noppalu lu gën man naa la jariñ lool tey.',
 				metaphorFr: 'La nuit soigne ce que le jour fatigue.',
 				metaphorWo: 'Guddi day faj lu bëccëg sonal.',
@@ -129,9 +129,9 @@ export function getPredictiveNotificationsForDay(cycleDay: number): PredictiveNo
 
 	return [
 		{
-			messageFr: 'Continue ton rythme, ton corps avance pas a pas.',
+			messageFr: 'Continue ton rythme, ton corps avance pas à pas.',
 			messageWo: 'Dëppoo ak sa doxalin, sa yaram dafay jëfandikoo ndank ndank.',
-			metaphorFr: 'Le baobab grandit en silence, jour apres jour.',
+			metaphorFr: 'Le baobab grandit en silence, jour après jour.',
 			metaphorWo: 'Guy gi day mag ci jamm, bés bu nekk.',
 			symptomIds: ['fatigue', 'headache'],
 		},
