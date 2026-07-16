@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import React from 'react';
 import { Platform, AppState as RNAppState } from 'react-native';
 
+import { notify } from '@/utils/confirm';
 import { mapPersonalizationToProfile } from '@/utils/personalizationMapper';
 import { secureStorage } from '@/utils/secureStorage';
 
@@ -632,27 +633,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 	}, []);
 
 	React.useEffect(() => {
-		// Sans ça, le code de verrouillage vivait uniquement en mémoire : il
-		// disparaissait à chaque redémarrage et l'app ne se relançait jamais
-		// verrouillée, même quand un code avait été défini.
-		const loadAppLockCode = async () => {
-			try {
-				const saved = await secureStorage.getItem(APP_LOCK_STORAGE_KEY);
-				if (saved) {
-					setAppLockCodeState(saved);
-					setIsAppLocked(true);
-				}
-			} catch (error) {
-				console.error('Failed to load app lock code', error);
-			} finally {
-				setAppLockReady(true);
-			}
-		};
-
-		loadAppLockCode();
-	}, []);
-
-	React.useEffect(() => {
 		if (!isLoaded) {
 			return;
 		}
@@ -1263,33 +1243,23 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			},
 			setAppLockCode: async (code: string) => {
 				try {
-					await secureStorage.setItem(APP_LOCK_STORAGE_KEY, code);
+					await secureStorage.setItem(APP_LOCK_CODE_KEY, code);
 				} catch (error) {
 					console.error('Failed to save app lock code', error);
 					return false;
 				}
 				setAppLockCodeState(code);
-				try {
-					await secureStorage.setItem(APP_LOCK_CODE_KEY, code);
-				} catch (error) {
-					console.error('Failed to persist app lock code', error);
-				}
 				return true;
 			},
 			disableAppLock: async (code: string) => {
 				if (code === appLockCode) {
 					try {
-						await secureStorage.removeItem(APP_LOCK_STORAGE_KEY);
+						await secureStorage.removeItem(APP_LOCK_CODE_KEY);
 					} catch (error) {
 						console.error('Failed to remove app lock code', error);
 					}
 					setAppLockCodeState(null);
 					setIsAppLocked(false);
-					try {
-						await secureStorage.removeItem(APP_LOCK_CODE_KEY);
-					} catch (error) {
-						console.error('Failed to remove app lock code', error);
-					}
 					return true;
 				}
 				return false;
