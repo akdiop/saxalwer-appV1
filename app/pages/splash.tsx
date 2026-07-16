@@ -11,6 +11,7 @@ import {
     View,
 } from 'react-native';
 
+import { useApp } from '../../context/appcontext';
 import { getPostSplashRoute } from '../../utils/splashUtils';
 
 const LOGO_SOURCE = require('../../assets/brand/SAXALWER_Logo_fond-transparent.png');
@@ -33,6 +34,8 @@ type SplashScreenProps = {
 
 export default function SplashScreen({ onFinish, durationMs = 2100 }: SplashScreenProps) {
   const router = useRouter();
+  const { language } = useApp();
+  const wo = language === 'wo';
 
   const contentOpacity = useRef(new Animated.Value(0)).current;
   const contentTranslateY = useRef(new Animated.Value(14)).current;
@@ -160,7 +163,7 @@ export default function SplashScreen({ onFinish, durationMs = 2100 }: SplashScre
             </Animated.View>
 
             <Text style={styles.title}>SAXALWÉR</Text>
-            <Text style={styles.tagline}>Un espace discret pour comprendre ton corps.</Text>
+            <Text style={styles.tagline}>{wo ? 'Benn bérab bu sutura ngir dégg sa yaram.' : 'Un espace discret pour comprendre ton corps.'}</Text>
           </Animated.View>
 
           <View style={styles.barTrack}>

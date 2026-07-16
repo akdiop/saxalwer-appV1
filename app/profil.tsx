@@ -455,8 +455,8 @@ function ProfilContent() {
               <ProfileStatCard
                 icon="gift-outline"
                 title={wo ? 'Njariñ yi' : 'Récompenses'}
-                value={wo ? 'Ci kanam' : 'Bientôt'}
-                subtitle={wo ? 'Kits hygiène ñuy indi' : "Kits d'hygiène à venir"}
+                value={wo ? 'Bant bu ñuy defe' : 'Tirage au sort'}
+                subtitle={wo ? 'Kits, consultations, invitations' : "Kits, consultations, invitations"}
                 onPress={() => router.push('/fiches-educatives' as never)}
               />
             </View>

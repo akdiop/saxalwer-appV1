@@ -34,7 +34,9 @@ export default function PreferencesScreen() {
     quickHideRequireCode,
     setQuickHideRequireCode,
     appLockEnabled,
+    language,
   } = useApp();
+  const wo = language === 'wo';
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -44,28 +46,32 @@ export default function PreferencesScreen() {
             onPress={() => router.back()}
             style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}
             accessibilityRole="button"
-            accessibilityLabel="Retour"
+            accessibilityLabel={wo ? 'Delluwaat' : 'Retour'}
           >
             <Feather name="arrow-left" size={18} color={COLORS.deepGreen} />
           </Pressable>
           <View style={styles.headerText}>
-            <Text style={styles.eyebrow}>Préférences</Text>
-            <Text style={styles.title}>Mon expérience</Text>
+            <Text style={styles.eyebrow}>{wo ? 'Tànneef yi' : 'Préférences'}</Text>
+            <Text style={styles.title}>{wo ? 'Sama jëfandiku' : 'Mon expérience'}</Text>
             <Text style={styles.subtitle}>
-              Tu peux changer ces réglages à tout moment. Ils restent sur ton appareil.
+              {wo
+                ? 'Mën nga soppi réglages yii saa su nekk. Duñu génn ci sa appareil.'
+                : 'Tu peux changer ces réglages à tout moment. Ils restent sur ton appareil.'}
             </Text>
           </View>
         </View>
 
-        <Text style={styles.sectionLabel}>Mode d&apos;expérience</Text>
+        <Text style={styles.sectionLabel}>{wo ? "Mode jëfandiku" : "Mode d'expérience"}</Text>
         <ExperienceModeToggle />
 
-        <Text style={styles.sectionLabel}>Confidentialité</Text>
+        <Text style={styles.sectionLabel}>{wo ? 'Sutura' : 'Confidentialité'}</Text>
         <View style={styles.row}>
           <View style={styles.rowText}>
-            <Text style={styles.rowTitle}>Mode discret</Text>
+            <Text style={styles.rowTitle}>{wo ? 'Mode nëbbu' : 'Mode discret'}</Text>
             <Text style={styles.rowHint}>
-              Masque les contenus sensibles et neutralise les titres des rubriques.
+              {wo
+                ? 'Nëbbu jataay yu am solo te far tur yu rubrik yi.'
+                : 'Masque les contenus sensibles et neutralise les titres des rubriques.'}
             </Text>
           </View>
           <Switch
@@ -78,11 +84,11 @@ export default function PreferencesScreen() {
 
         <View style={styles.row}>
           <View style={styles.rowText}>
-            <Text style={styles.rowTitle}>Déverrouiller avec mon code</Text>
+            <Text style={styles.rowTitle}>{wo ? 'Ubbi ak sama kod' : 'Déverrouiller avec mon code'}</Text>
             <Text style={styles.rowHint}>
               {appLockEnabled
-                ? 'Le bouton discret (icône œil) demandera ton code secret pour réafficher le contenu masqué.'
-                : "Active d'abord un code secret dans ton profil pour utiliser ce réglage."}
+                ? (wo ? 'Bouton nëbbu bi (xool bi) dina laaj sa kod bu nëbbu ngir wone jataay bi nëbbu.' : 'Le bouton discret (icône œil) demandera ton code secret pour réafficher le contenu masqué.')
+                : (wo ? "Activel jëkk benn kod bu nëbbu ci sa profil ngir jëfandikoo réglage bii." : "Active d'abord un code secret dans ton profil pour utiliser ce réglage.")}
             </Text>
           </View>
           <Switch
@@ -99,7 +105,7 @@ export default function PreferencesScreen() {
           style={({ pressed }) => [styles.linkCard, pressed && styles.pressed]}
         >
           <Feather name="bar-chart-2" size={18} color={COLORS.deepGreen} />
-          <Text style={styles.linkText}>Mon profil numérique & socio-culturel</Text>
+          <Text style={styles.linkText}>{wo ? 'Sama profil numerig & cosaan' : 'Mon profil numérique & socio-culturel'}</Text>
           <Feather name="chevron-right" size={18} color={COLORS.copper} />
         </Pressable>
 
@@ -108,7 +114,7 @@ export default function PreferencesScreen() {
           style={({ pressed }) => [styles.linkCard, pressed && styles.pressed]}
         >
           <Feather name="file-text" size={18} color={COLORS.deepGreen} />
-          <Text style={styles.linkText}>Informations légales</Text>
+          <Text style={styles.linkText}>{wo ? 'Xibaar yu yoon' : 'Informations légales'}</Text>
           <Feather name="chevron-right" size={18} color={COLORS.copper} />
         </Pressable>
       </ScrollView>
