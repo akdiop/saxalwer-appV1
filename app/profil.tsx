@@ -410,7 +410,13 @@ function ProfilContent() {
                         ? 'Bindal sa statut ak sa bés ci profil bi'
                         : 'Ajoute ton statut et ton terme dans le profil'
                   }
-                  onPress={() => router.push('/edit-profile' as never)}
+                  onPress={() =>
+                    router.push(
+                      (userProfile.pregnancyStatus === 'pregnant' || userProfile.pregnancyStatus === 'postpartum'
+                        ? '/grossesse'
+                        : '/edit-profile') as never
+                    )
+                  }
                 />
               </View>
             </View>
