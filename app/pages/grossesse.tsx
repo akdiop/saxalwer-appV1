@@ -1,0 +1,840 @@
+import { Feather } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
+import { useEffect, useMemo, useState } from 'react';
+import {
+  Modal,
+  Pressable,
+  SafeAreaView,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
+
+import { HorizontalScroll } from '../../components/HorizontalScroll';
+import { SymptomLogger } from '../../components/SymptomLogger';
+import { Fonts } from '../../constants/theme';
+import type { SymptomEntry } from '../../context/appcontext';
+import { useApp } from '../../context/appcontext';
+
+const BASE = {
+  beige: '#F5F1E6',
+  deepGreen: '#0F3D2E',
+  terracotta: '#C26A3D',
+  copper: '#B5622A',
+  cocoa: '#4A2F27',
+  gold: '#D4AF37',
+};
+
+type PregnancyView = 'grossesse' | 'journal';
+
+const MOODS = [
+  { id: 'joyful', label: 'Joyeuse', labelWo: 'Neex', icon: 'sun', color: BASE.gold },
+  { id: 'calm', label: 'Calme', labelWo: 'Dal', icon: 'moon', color: BASE.deepGreen },
+  { id: 'neutral', label: 'Neutre', labelWo: 'Normal', icon: 'minus-circle', color: BASE.copper },
+  { id: 'difficult', label: 'Difficile', labelWo: 'Metti', icon: 'frown', color: BASE.terracotta },
+];
+
+const TOTAL_PREGNANCY_DAYS = 280; // 40 semaines, calcul standard depuis les dernières règles/le terme.
+
+type WeekMilestone = {
+  weekMax: number;
+  sizeFr: string;
+  sizeWo: string;
+  titleFr: string;
+  titleWo: string;
+  textFr: string;
+  textWo: string;
+};
+
+// Reperes par palier de semaines plutôt qu'un texte par semaine exacte : cela
+// reste chaleureux et concret (taille du bébé, ce qui se joue) sans exiger un
+// contenu médical unique pour chacune des 40 semaines.
+const WEEK_MILESTONES: WeekMilestone[] = [
+  {
+    weekMax: 6,
+    sizeFr: 'un grain de riz',
+    sizeWo: 'benn dugub',
+    titleFr: 'Les tout premiers battements',
+    titleWo: 'Xol bi dafa tàmbali dogu',
+    textFr:
+      'Le cœur de ton bébé commence tout juste à battre. Certaines ne ressentent encore rien, d’autres sont déjà très fatiguées : chaque grossesse a son propre rythme.',
+    textWo:
+      'Xolu sa doom dafa tàmbali dogu. Yenn du yëg dara, yenn dañuy yëg tuuru: gatt gu nekk am na sa aw yoon.',
+  },
+  {
+    weekMax: 10,
+    sizeFr: 'une framboise',
+    sizeWo: 'benn framboise',
+    titleFr: 'Les organes se mettent en place',
+    titleWo: 'Xeetu yaram yi dañuy sos',
+    textFr:
+      'Les organes principaux de bébé se forment. Les nausées sont fréquentes à ce stade : sois douce avec toi-même, ça ne dure pas toujours.',
+    textWo: 'Xeetu yaram yu am solo yi dañuy sos. Xel mu daw ci suuf mës na am, jàppale sa bopp ci lu néew.',
+  },
+  {
+    weekMax: 13,
+    sizeFr: 'une prune',
+    sizeWo: 'benn prune',
+    titleFr: 'Fin du premier trimestre',
+    titleWo: 'Mujj bu njëkk trimestre bi',
+    textFr:
+      'Le risque de fausse couche diminue nettement à partir de maintenant. Beaucoup de femmes trouvent cette étape rassurante.',
+    textWo: 'Njàng bu ñàkk doom dafay wàññi léegi. Ñu bare dañuy yëg xel mu dal ci etap bii.',
+  },
+  {
+    weekMax: 17,
+    sizeFr: 'une poire',
+    sizeWo: 'benn poire',
+    titleFr: 'Le deuxième trimestre commence',
+    titleWo: 'Ñaareelu trimestre bi tàmbali',
+    textFr: 'Beaucoup ressentent un regain d’énergie et moins de nausées à ce stade. Profite de ce moment plus léger.',
+    textWo: 'Ñu bare dañuy yëg doole bu bees ak néew xel mu daw. Bàyyi sa bopp ci waxtu wu woyof wii.',
+  },
+  {
+    weekMax: 21,
+    sizeFr: 'une banane',
+    sizeWo: 'benn banaana',
+    titleFr: 'Les premiers mouvements',
+    titleWo: 'Jëkk yëngu-yëngu yi',
+    textFr:
+      'Tu pourrais commencer à sentir les premiers mouvements de ton bébé, comme de petits papillons. Un moment souvent très ému.',
+    textWo: 'Mën nga tàmbali yëg jëkk yëngu-yëngu yu sa doom, ni ay xel yu néew. Waxtu wu bari xew a soppeeku xol.',
+  },
+  {
+    weekMax: 27,
+    sizeFr: 'une aubergine',
+    sizeWo: 'benn aubergine',
+    titleFr: 'Bébé t’entend déjà',
+    titleWo: 'Sa doom dafay dégg la',
+    textFr:
+      'L’audition de bébé se développe. C’est le moment idéal pour lui parler, chanter, et le laisser reconnaître ta voix.',
+    textWo: 'Dégg gu sa doom dafay yokku. Waxtu bu baax ngir wax ak moom, woy, te bàyyi mu xàm sa baat.',
+  },
+  {
+    weekMax: 31,
+    sizeFr: 'une noix de coco',
+    sizeWo: 'benn kokoo',
+    titleFr: 'Le troisième trimestre commence',
+    titleWo: 'Ñetteelu trimestre bi tàmbali',
+    textFr:
+      'Ton corps commence doucement à se préparer à l’accouchement. La fatigue peut revenir, écoute ce dont tu as besoin.',
+    textWo: 'Sa yaram dafay waajal ndànk-ndànk ci sori. Sonn si mën na dellusi, dégluko sa soxla.',
+  },
+  {
+    weekMax: 36,
+    sizeFr: 'un ananas',
+    sizeWo: 'benn ananas',
+    titleFr: 'Bébé grandit encore',
+    titleWo: 'Sa doom dafay gën a mag',
+    textFr:
+      'Bébé prend du poids chaque semaine qui passe. Le repos devient de plus en plus important, autorise-toi à ralentir.',
+    textWo: 'Sa doom dafay yokku diir ci semaine bu nekk. Noflaay dafa gën a am solo, may sa bopp ngir ralentiwaale.',
+  },
+  {
+    weekMax: 40,
+    sizeFr: 'une pastèque',
+    sizeWo: 'benn xàll',
+    titleFr: 'Tu arrives au terme',
+    titleWo: 'Yaw nga egg ci bés bu muñ',
+    textFr:
+      'Ton bébé est prêt à te rencontrer, à son propre rythme. Prends soin de toi et entoure-toi des personnes qui te rassurent.',
+    textWo: 'Sa doom dafa waajal wat sa kanam, ci sa aw yoon. Topp sa boppam te bokk ak ñi la dëgëral.',
+  },
+];
+
+function getMilestoneForWeek(week: number): WeekMilestone {
+  return WEEK_MILESTONES.find((m) => week <= m.weekMax) ?? WEEK_MILESTONES[WEEK_MILESTONES.length - 1];
+}
+
+function getTrimester(week: number): 1 | 2 | 3 {
+  if (week <= 13) return 1;
+  if (week <= 27) return 2;
+  return 3;
+}
+
+function toDateKey(d: Date): string {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+function getDaysForMonth(currentDate: Date) {
+  const year = currentDate.getFullYear();
+  const month = currentDate.getMonth();
+  const firstDay = new Date(year, month, 1);
+  const lastDay = new Date(year, month + 1, 0);
+  const daysInMonth = lastDay.getDate();
+  const startingDayOfWeek = firstDay.getDay();
+
+  const days: (Date | null)[] = [];
+  for (let i = 0; i < startingDayOfWeek; i += 1) {
+    days.push(null);
+  }
+  for (let i = 1; i <= daysInMonth; i += 1) {
+    days.push(new Date(year, month, i));
+  }
+  return days;
+}
+
+function formatMonthYear(date: Date) {
+  return new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' }).format(date);
+}
+
+const TRIMESTER_OVERVIEW = [
+  {
+    id: 1,
+    label: 'Premier trimestre',
+    labelWo: 'Njëkk trimestre',
+    days: 'Semaines 1-13',
+    daysWo: 'Semaine 1-13',
+    icon: 'sunrise' as const,
+    color: '#D4AF37',
+    desc: 'La formation des organes principaux. Fatigue et nausées sont fréquentes : sois douce avec toi-même.',
+    descWo: 'Sos gu xeetu yaram yu am solo. Sonn ak xel mu daw ci suuf mës na am : jàppale sa bopp.',
+  },
+  {
+    id: 2,
+    label: 'Deuxième trimestre',
+    labelWo: 'Ñaareelu trimestre',
+    days: 'Semaines 14-27',
+    daysWo: 'Semaine 14-27',
+    icon: 'sun' as const,
+    color: '#7A8C5A',
+    desc: 'Souvent la période la plus confortable : plus d’énergie, premiers mouvements de bébé.',
+    descWo: 'Ci lu bari mooy waxtu wu gën a neex : doole bu bees, jëkk yëngu-yëngu yu sa doom.',
+  },
+  {
+    id: 3,
+    label: 'Troisième trimestre',
+    labelWo: 'Ñetteelu trimestre',
+    days: 'Semaines 28-40',
+    daysWo: 'Semaine 28-40',
+    icon: 'moon' as const,
+    color: '#5C7C6B',
+    desc: 'Le corps se prépare à l’accouchement. Repos, écoute de ton corps et derniers préparatifs.',
+    descWo: 'Yaram bi dafay waajal ci sori. Noflaay, dégluko sa yaram ak mujj waajal yi.',
+  },
+];
+
+export default function GrossesseScreen() {
+  const router = useRouter();
+  const { userProfile, updateUserProfile, pregnancyData, updatePregnancyData, language, discreteMode } = useApp();
+  const wo = language === 'wo';
+
+  const today = useMemo(() => {
+    const next = new Date();
+    next.setHours(0, 0, 0, 0);
+    return next;
+  }, []);
+
+  const [view, setView] = useState<PregnancyView>('grossesse');
+  const [selectedDateKey, setSelectedDateKey] = useState(() => toDateKey(today));
+  const [selectedMood, setSelectedMood] = useState<string | null>(null);
+  const [showSymptomLogger, setShowSymptomLogger] = useState(false);
+  const [showDueDateModal, setShowDueDateModal] = useState(false);
+  const [dueDatePickerMonth, setDueDatePickerMonth] = useState(new Date(today.getFullYear(), today.getMonth(), 1));
+  const [dueDatePickerSelected, setDueDatePickerSelected] = useState<string | null>(null);
+
+  const dueDate = userProfile.pregnancyDueDate || pregnancyData.dueDate;
+  const isConfigured = Boolean(dueDate);
+
+  const daysRemaining = useMemo(() => {
+    if (!dueDate) return null;
+    const due = new Date(`${dueDate}T00:00:00`);
+    return Math.ceil((due.getTime() - today.getTime()) / 86400000);
+  }, [dueDate, today]);
+
+  const currentWeek = useMemo(() => {
+    if (daysRemaining === null) return null;
+    const daysPregnant = TOTAL_PREGNANCY_DAYS - daysRemaining;
+    return Math.min(42, Math.max(1, Math.floor(daysPregnant / 7) + 1));
+  }, [daysRemaining]);
+
+  const milestone = currentWeek !== null ? getMilestoneForWeek(currentWeek) : null;
+  const trimester = currentWeek !== null ? getTrimester(currentWeek) : null;
+
+  const dueDatePickerDays = useMemo(() => getDaysForMonth(dueDatePickerMonth), [dueDatePickerMonth]);
+
+  const weekPills = useMemo(() => {
+    const rows: { key: string; label: string; day: number }[] = [];
+    const dayNames = wo ? ['Dib', 'Alt', 'Tal', 'Ala', 'Alx', 'Ajj', 'Gaa'] : ['D', 'L', 'M', 'M', 'J', 'V', 'S'];
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date(today.getTime() - i * 86400000);
+      rows.push({ key: toDateKey(d), day: d.getDate(), label: dayNames[d.getDay()] });
+    }
+    return rows;
+  }, [today, wo]);
+
+  const handleSelectJournalDate = (key: string) => {
+    setSelectedDateKey(key);
+    const existing = pregnancyData.dailyLogs?.[key];
+    setSelectedMood(existing?.mood ?? null);
+  };
+
+  useEffect(() => {
+    const existing = pregnancyData.dailyLogs?.[selectedDateKey];
+    const nextMood = selectedMood || undefined;
+    if (existing?.mood === nextMood) {
+      return;
+    }
+    if (nextMood === undefined && !existing) {
+      return;
+    }
+
+    updatePregnancyData({
+      dailyLogs: {
+        ...(pregnancyData.dailyLogs || {}),
+        [selectedDateKey]: {
+          ...existing,
+          mood: nextMood,
+        },
+      },
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedMood, selectedDateKey]);
+
+  const onSymptomSave = (symptoms: SymptomEntry[], notes?: string) => {
+    const logs = { ...(pregnancyData.dailyLogs || {}) };
+    logs[selectedDateKey] = {
+      ...logs[selectedDateKey],
+      mood: selectedMood || undefined,
+      symptoms,
+      notes,
+    };
+    updatePregnancyData({ dailyLogs: logs });
+    setShowSymptomLogger(false);
+  };
+
+  const openDueDateModal = () => {
+    setDueDatePickerMonth(dueDate ? new Date(`${dueDate}T00:00:00`) : new Date(today.getFullYear(), today.getMonth(), 1));
+    setDueDatePickerSelected(dueDate ?? null);
+    setShowDueDateModal(true);
+  };
+
+  const saveDueDate = () => {
+    if (!dueDatePickerSelected) return;
+    updateUserProfile({ pregnancyStatus: 'pregnant', pregnancyDueDate: dueDatePickerSelected });
+    updatePregnancyData({ dueDate: dueDatePickerSelected });
+    setShowDueDateModal(false);
+  };
+
+  return (
+    <SafeAreaView style={styles.safe}>
+      <ScrollView contentContainerStyle={styles.scroll}>
+        <View style={styles.headerRow}>
+          <Pressable
+            style={styles.back}
+            onPress={() => router.back()}
+            accessibilityRole="button"
+            accessibilityLabel={wo ? 'Dellu' : 'Retour'}
+          >
+            <Feather name="chevron-left" size={20} color={BASE.deepGreen} />
+          </Pressable>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.title}>{wo ? 'Wottu Gatt Gi' : 'Suivi de Grossesse'}</Text>
+            <Text style={styles.subtitle}>{wo ? 'Sa yoon jëm ci yaayoo' : 'Ton chemin vers la maternité'}</Text>
+          </View>
+          <Pressable
+            style={styles.settingsBtn}
+            onPress={openDueDateModal}
+            accessibilityRole="button"
+            accessibilityLabel={wo ? 'Bindal bés bu muñ' : 'Régler la date du terme'}
+          >
+            <Feather name="sliders" size={18} color={BASE.deepGreen} />
+          </Pressable>
+        </View>
+
+        <View style={styles.segment}>
+          {(['grossesse', 'journal'] as PregnancyView[]).map((v) => (
+            <Pressable
+              key={v}
+              onPress={() => setView(v)}
+              style={[styles.segmentBtn, view === v && styles.segmentBtnActive]}
+            >
+              <Text style={[styles.segmentText, view === v && styles.segmentTextActive]}>
+                {v === 'grossesse' ? (wo ? 'Sama gatt' : 'Ma grossesse') : 'Journal'}
+              </Text>
+            </Pressable>
+          ))}
+        </View>
+
+        {view === 'grossesse' ? (
+          <View style={{ gap: 14 }}>
+            <View style={[styles.promptCard, discreteMode && styles.blurred]}>
+              <View style={styles.promptIconWrap}>
+                <Feather name={isConfigured ? 'heart' : 'calendar'} size={20} color={BASE.copper} />
+              </View>
+              <View style={styles.promptTextWrap}>
+                <Text style={styles.promptTitle}>
+                  {isConfigured
+                    ? wo
+                      ? `Semaine ${currentWeek} ci sa gatt`
+                      : `Semaine ${currentWeek} de grossesse`
+                    : wo
+                      ? 'Waajal sa wottu gatt gi'
+                      : 'Configure ton suivi de grossesse'}
+                </Text>
+                <Text style={styles.promptDesc}>
+                  {isConfigured
+                    ? daysRemaining !== null && daysRemaining >= 0
+                      ? wo
+                        ? `Des na ${daysRemaining} fan balaa bés bu muñ (${dueDate})`
+                        : `Il reste ${daysRemaining} jours avant le terme prévu (${dueDate})`
+                      : wo
+                        ? 'Nga egg ci bés bu muñ. Sa doom mën na feeñ ci lu ne waxtu.'
+                        : 'Tu as atteint le terme prévu. Ton bébé peut arriver à tout moment.'
+                    : wo
+                      ? 'Won bés bu muñ ngir suivi bu jëm ci yow, semaine ci semaine.'
+                      : 'Indique la date prévue de ton terme pour un suivi personnalisé, semaine après semaine.'}
+                </Text>
+              </View>
+              <Pressable style={styles.promptButton} onPress={openDueDateModal}>
+                <Text style={styles.promptButtonText}>
+                  {isConfigured ? (wo ? 'Soppi' : 'Modifier') : wo ? 'Tannal' : 'Choisir'}
+                </Text>
+              </Pressable>
+            </View>
+
+            {isConfigured && milestone ? (
+              <View style={[styles.card, discreteMode && styles.blurred]}>
+                <Text style={styles.cardTitle}>
+                  {wo
+                    ? `Sa doom ci léegi : ${milestone.sizeWo}`
+                    : `Ton bébé en ce moment : la taille ${milestone.sizeFr}`}
+                </Text>
+                <Text style={styles.milestoneSubtitle}>{wo ? milestone.titleWo : milestone.titleFr}</Text>
+                <Text style={styles.milestoneText}>{wo ? milestone.textWo : milestone.textFr}</Text>
+                {trimester ? (
+                  <View style={styles.trimesterBadge}>
+                    <Text style={styles.trimesterBadgeText}>
+                      {wo ? `Trimestre ${trimester}` : `${trimester}${trimester === 1 ? 'er' : 'ème'} trimestre`}
+                    </Text>
+                  </View>
+                ) : null}
+              </View>
+            ) : null}
+
+            <View style={{ gap: 10 }}>
+              <Text style={styles.sectionHeading}>{wo ? 'Ñetti trimestre yi' : 'Les trois trimestres'}</Text>
+              <HorizontalScroll itemMinWidth={230} gap={12}>
+                {TRIMESTER_OVERVIEW.map((t) => (
+                  <View key={t.id} style={[styles.phaseCard, trimester === t.id && styles.phaseCardActive]}>
+                    <View style={[styles.phaseIconWrap, { backgroundColor: `${t.color}18` }]}>
+                      <Feather name={t.icon} size={20} color={t.color} />
+                    </View>
+                    <Text style={styles.phaseTitle}>{wo ? t.labelWo : t.label}</Text>
+                    <Text style={styles.phaseDays}>{wo ? t.daysWo : t.days}</Text>
+                    <Text style={styles.phaseDesc}>{wo ? t.descWo : t.desc}</Text>
+                  </View>
+                ))}
+              </HorizontalScroll>
+            </View>
+          </View>
+        ) : null}
+
+        {view === 'journal' ? (
+          <View style={[styles.card, discreteMode && styles.blurred]}>
+            <Text style={styles.cardTitle}>{wo ? 'Journal bés bi' : 'Journal du jour'}</Text>
+
+            <View style={styles.journalDayRow}>
+              {weekPills.map((d) => {
+                const isSelected = d.key === selectedDateKey;
+                const hasLog = Boolean(pregnancyData.dailyLogs?.[d.key]);
+                return (
+                  <Pressable
+                    key={d.key}
+                    onPress={() => handleSelectJournalDate(d.key)}
+                    style={[styles.journalDayCell, isSelected && styles.journalDayCellActive]}
+                  >
+                    <Text style={[styles.journalDayLabel, isSelected && styles.journalDayLabelActive]}>{d.label}</Text>
+                    <Text style={[styles.journalDayNum, isSelected && styles.journalDayNumActive]}>{d.day}</Text>
+                    {hasLog ? <View style={[styles.journalDayDot, isSelected && styles.journalDayDotActive]} /> : null}
+                  </Pressable>
+                );
+              })}
+            </View>
+            <Text style={styles.dateLabel}>{selectedDateKey}</Text>
+
+            <Text style={styles.sectionTitle}>{wo ? 'Humeur' : 'Humeur'}</Text>
+            <View style={styles.moodRow}>
+              {MOODS.map((m) => (
+                <Pressable
+                  key={m.id}
+                  onPress={() => setSelectedMood(m.id)}
+                  style={[styles.moodBtn, selectedMood === m.id && { borderColor: m.color, backgroundColor: `${m.color}22` }]}
+                >
+                  <Feather name={m.icon as never} size={16} color={selectedMood === m.id ? m.color : BASE.cocoa} />
+                  <Text style={[styles.moodText, selectedMood === m.id && { color: m.color }]}>{wo ? m.labelWo : m.label}</Text>
+                </Pressable>
+              ))}
+            </View>
+
+            <Pressable style={styles.primaryBtn} onPress={() => setShowSymptomLogger(true)}>
+              <Feather name="check" size={16} color="#fff" />
+              <Text style={styles.primaryText}>{wo ? 'Bindal jangoro yi' : 'Noter mes symptômes'}</Text>
+            </Pressable>
+          </View>
+        ) : null}
+      </ScrollView>
+
+      <Modal visible={showSymptomLogger} transparent animationType="slide" onRequestClose={() => setShowSymptomLogger(false)}>
+        <View style={styles.modalBg}>
+          <View style={styles.modalCard}>
+            <SymptomLogger
+              date={selectedDateKey}
+              onSave={onSymptomSave}
+              onCancel={() => setShowSymptomLogger(false)}
+              existingSymptoms={pregnancyData.dailyLogs?.[selectedDateKey]?.symptoms || []}
+              existingNotes={pregnancyData.dailyLogs?.[selectedDateKey]?.notes}
+            />
+          </View>
+        </View>
+      </Modal>
+
+      <Modal visible={showDueDateModal} transparent animationType="fade" onRequestClose={() => setShowDueDateModal(false)}>
+        <View style={styles.modalBg}>
+          <View style={styles.periodCard}>
+            <Text style={styles.cardTitle}>{wo ? 'Bés bu muñ' : 'Date prévue du terme'}</Text>
+            <View style={styles.monthPickerHeader}>
+              <Pressable
+                style={styles.monthNavBtn}
+                onPress={() => setDueDatePickerMonth((prev) => new Date(prev.getFullYear(), prev.getMonth() - 1, 1))}
+                accessibilityRole="button"
+                accessibilityLabel={wo ? 'Weer bu weesu' : 'Mois précédent'}
+              >
+                <Feather name="chevron-left" size={18} color={BASE.deepGreen} />
+              </Pressable>
+              <Text style={styles.monthPickerTitle}>{formatMonthYear(dueDatePickerMonth)}</Text>
+              <Pressable
+                style={styles.monthNavBtn}
+                onPress={() => setDueDatePickerMonth((prev) => new Date(prev.getFullYear(), prev.getMonth() + 1, 1))}
+                accessibilityRole="button"
+                accessibilityLabel={wo ? 'Weer bu ëllëg' : 'Mois suivant'}
+              >
+                <Feather name="chevron-right" size={18} color={BASE.deepGreen} />
+              </Pressable>
+            </View>
+            <View style={styles.periodWeekRow}>
+              {(wo ? ['Dim', 'Alt', 'Tal', 'Ala', 'Alx', 'Ajj', 'Gaa'] : ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam']).map((day) => (
+                <View key={day} style={styles.periodWeekCell}>
+                  <Text style={styles.periodWeekText}>{day}</Text>
+                </View>
+              ))}
+            </View>
+            <View style={styles.periodDaysWrap}>
+              {dueDatePickerDays.map((day, index) => {
+                if (!day) {
+                  return <View key={`empty-${index}`} style={styles.periodEmptyCell} />;
+                }
+
+                const key = toDateKey(day);
+                const isSelected = key === dueDatePickerSelected;
+
+                return (
+                  <Pressable
+                    key={key}
+                    style={[styles.periodDayCell, isSelected && styles.periodDayCellSelected]}
+                    onPress={() => setDueDatePickerSelected(key)}
+                  >
+                    <Text style={[styles.periodDayText, isSelected && styles.periodDayTextSelected]}>{day.getDate()}</Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+            <Text style={styles.dateLabel}>{dueDatePickerSelected ?? (wo ? 'Tannal bés bi' : 'Choisis une date')}</Text>
+            <Pressable style={styles.primaryBtn} onPress={saveDueDate}>
+              <Text style={styles.primaryText}>{wo ? 'Save bés bi' : 'Enregistrer cette date'}</Text>
+            </Pressable>
+            <Pressable style={styles.ghostBtn} onPress={() => setShowDueDateModal(false)}>
+              <Text style={styles.ghostText}>{wo ? 'Annuler' : 'Annuler'}</Text>
+            </Pressable>
+          </View>
+        </View>
+      </Modal>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  safe: { flex: 1, backgroundColor: BASE.beige },
+  scroll: { paddingHorizontal: 16, paddingTop: 12, paddingBottom: 24, gap: 12 },
+  headerRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  back: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: '#fff',
+    borderWidth: 1,
+    borderColor: '#eee',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  settingsBtn: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: '#fff',
+    borderWidth: 1,
+    borderColor: '#eee',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  title: { color: BASE.deepGreen, fontSize: 22, fontWeight: '700', fontFamily: Fonts.serif },
+  subtitle: { color: `${BASE.cocoa}AA`, fontSize: 12 },
+  segment: {
+    backgroundColor: '#fff',
+    borderRadius: 14,
+    padding: 4,
+    flexDirection: 'row',
+    marginTop: 10,
+  },
+  segmentBtn: { flex: 1, borderRadius: 10, paddingVertical: 10, alignItems: 'center' },
+  segmentBtnActive: { backgroundColor: BASE.deepGreen },
+  segmentText: { color: `${BASE.cocoa}88`, fontWeight: '600', fontSize: 13 },
+  segmentTextActive: { color: '#fff' },
+  card: {
+    backgroundColor: '#fff',
+    borderRadius: 18,
+    padding: 14,
+    borderWidth: 1,
+    borderColor: `${BASE.copper}22`,
+    gap: 10,
+  },
+  blurred: { opacity: 0.06 },
+  cardTitle: { fontSize: 18, fontWeight: '700', color: BASE.deepGreen },
+  milestoneSubtitle: { fontSize: 14, fontWeight: '700', color: BASE.copper },
+  milestoneText: { fontSize: 13, lineHeight: 20, color: `${BASE.cocoa}CC` },
+  trimesterBadge: {
+    alignSelf: 'flex-start',
+    borderRadius: 999,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    backgroundColor: `${BASE.deepGreen}12`,
+  },
+  trimesterBadgeText: { fontSize: 11, fontWeight: '700', color: BASE.deepGreen, textTransform: 'uppercase', letterSpacing: 0.6 },
+  dateLabel: { fontSize: 12, color: `${BASE.cocoa}99` },
+  journalDayRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    gap: 6,
+    marginTop: 4,
+    marginBottom: 4,
+  },
+  journalDayCell: {
+    alignItems: 'center',
+    gap: 4,
+    flex: 1,
+    backgroundColor: `${BASE.cocoa}06`,
+    borderRadius: 10,
+    paddingVertical: 8,
+  },
+  journalDayCellActive: {
+    backgroundColor: BASE.deepGreen,
+  },
+  journalDayLabel: { fontSize: 11, color: `${BASE.cocoa}88`, fontWeight: '600' },
+  journalDayLabelActive: { color: '#FFFFFFCC' },
+  journalDayNum: { fontSize: 13, color: BASE.cocoa, fontWeight: '700' },
+  journalDayNumActive: { color: '#FFFFFF' },
+  journalDayDot: {
+    width: 5,
+    height: 5,
+    borderRadius: 3,
+    backgroundColor: BASE.terracotta,
+  },
+  journalDayDotActive: {
+    backgroundColor: BASE.gold,
+  },
+  sectionTitle: { fontSize: 13, color: BASE.deepGreen, fontWeight: '700', marginTop: 8 },
+  moodRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  moodBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    borderWidth: 1,
+    borderColor: `${BASE.cocoa}22`,
+    borderRadius: 10,
+    paddingVertical: 8,
+    paddingHorizontal: 10,
+    backgroundColor: '#fff',
+  },
+  moodText: { color: BASE.cocoa, fontSize: 12, fontWeight: '600' },
+  primaryBtn: {
+    marginTop: 8,
+    backgroundColor: BASE.deepGreen,
+    borderRadius: 12,
+    paddingVertical: 12,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: 8,
+  },
+  primaryText: { color: '#fff', fontSize: 13, fontWeight: '700' },
+  modalBg: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.45)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 16,
+  },
+  modalCard: { width: '100%', maxHeight: '90%' },
+  periodCard: {
+    width: '100%',
+    backgroundColor: '#fff',
+    borderRadius: 16,
+    padding: 16,
+    gap: 10,
+  },
+  monthPickerHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  monthNavBtn: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: `${BASE.cocoa}08`,
+  },
+  monthPickerTitle: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: BASE.deepGreen,
+    textTransform: 'capitalize',
+  },
+  periodWeekRow: {
+    flexDirection: 'row',
+    marginTop: 4,
+  },
+  periodWeekCell: {
+    flex: 1,
+    alignItems: 'center',
+    paddingVertical: 4,
+  },
+  periodWeekText: {
+    fontSize: 11,
+    color: `${BASE.cocoa}88`,
+    fontWeight: '600',
+  },
+  periodDaysWrap: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 6,
+  },
+  periodEmptyCell: {
+    width: '13.2%',
+    aspectRatio: 1,
+  },
+  periodDayCell: {
+    width: '13.2%',
+    aspectRatio: 1,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: `${BASE.cocoa}06`,
+  },
+  periodDayCellSelected: {
+    backgroundColor: BASE.deepGreen,
+  },
+  periodDayText: {
+    color: BASE.cocoa,
+    fontSize: 13,
+    fontWeight: '600',
+  },
+  periodDayTextSelected: {
+    color: '#fff',
+  },
+  promptCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    backgroundColor: '#FBF3E8',
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: `${BASE.copper}30`,
+    padding: 14,
+  },
+  promptIconWrap: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: `${BASE.copper}18`,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  promptTextWrap: {
+    flex: 1,
+    gap: 2,
+  },
+  promptTitle: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: BASE.deepGreen,
+  },
+  promptDesc: {
+    fontSize: 12,
+    color: `${BASE.cocoa}99`,
+    lineHeight: 17,
+  },
+  promptButton: {
+    backgroundColor: BASE.copper,
+    borderRadius: 999,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+  },
+  promptButtonText: {
+    color: '#fff',
+    fontSize: 13,
+    fontWeight: '700',
+  },
+  sectionHeading: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: BASE.deepGreen,
+    fontFamily: Fonts.serif,
+  },
+  phaseCard: {
+    backgroundColor: '#fff',
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: `${BASE.cocoa}10`,
+    padding: 16,
+    gap: 6,
+  },
+  phaseCardActive: {
+    borderColor: BASE.copper,
+    borderWidth: 1.5,
+  },
+  phaseIconWrap: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 6,
+  },
+  phaseTitle: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: BASE.deepGreen,
+  },
+  phaseDays: {
+    fontSize: 12,
+    color: `${BASE.cocoa}70`,
+    marginBottom: 2,
+  },
+  phaseDesc: {
+    fontSize: 12,
+    color: `${BASE.cocoa}99`,
+    lineHeight: 17,
+  },
+  ghostBtn: {
+    marginTop: 4,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: `${BASE.cocoa}22`,
+    paddingVertical: 10,
+    alignItems: 'center',
+  },
+  ghostText: { color: BASE.cocoa, fontWeight: '600' },
+});
