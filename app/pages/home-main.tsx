@@ -269,6 +269,10 @@ export default function HomeMainScreen() {
     toggleOralMode,
     toggleDiscreteMode,
     experienceMode,
+    orientationSession,
+    sensitiveOrientation,
+    dismissedSuggestionCards,
+    dismissSuggestionCard,
   } = useApp();
 
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -306,6 +310,63 @@ export default function HomeMainScreen() {
     [selectedAge, lifeSituation],
   );
   const lifeStageLabel = LIFE_STAGE_LABELS[lifeStage];
+
+  // Suggestions volontaires : jamais bloquantes, jamais répétées une fois
+  // fermées. On ne les propose que si l'étape correspondante n'est ni
+  // faite ni déjà écartée par l'utilisatrice.
+  const isProfileEmpty =
+    !userProfile.name &&
+    !userProfile.religiousFaith &&
+    !userProfile.aboutMe &&
+    userProfile.healthConditions.length === 0;
+
+  const profileHints = useMemo(() => {
+    const hints: {
+      id: string;
+      icon: React.ComponentProps<typeof MaterialCommunityIcons>['name'];
+      title: string;
+      titleWo: string;
+      subtitle: string;
+      subtitleWo: string;
+      route: string;
+    }[] = [];
+
+    if (isProfileEmpty) {
+      hints.push({
+        id: 'fill-profile',
+        icon: 'account-edit-outline',
+        title: 'Souhaites-tu remplir ton profil ?',
+        titleWo: 'Bëgg nga feesal sa profil ?',
+        subtitle: 'Pour des suggestions plus adaptées à ta situation. Optionnel.',
+        subtitleWo: 'Ngir am njariñ yu gëna jëm ci yow. Du fardo.',
+        route: '/edit-profile',
+      });
+    }
+    if (!orientationSession?.completedAt) {
+      hints.push({
+        id: 'orientation-sante',
+        icon: 'compass-outline',
+        title: "Souhaites-tu faire ton orientation santé ?",
+        titleWo: 'Bëgg nga def sa orientation wér ?',
+        subtitle: '5 questions rapides pour un bilan personnalisé. Optionnel.',
+        subtitleWo: '5 laaj yu gaaw ngir am bilan bu jëm ci yow. Du fardo.',
+        route: '/orientation',
+      });
+    }
+    if (!sensitiveOrientation?.completedAt) {
+      hints.push({
+        id: 'orientation-sensible',
+        icon: 'shield-outline',
+        title: 'Souhaites-tu compléter ton orientation sensible ?',
+        titleWo: 'Bëgg nga jeexal sa orientation bu sell ?',
+        subtitle: 'Pour des recommandations plus discrètes si besoin. Optionnel.',
+        subtitleWo: 'Ngir njëriñ yu gëna sutura su ko soxlaa. Du fardo.',
+        route: '/orientation-sensible',
+      });
+    }
+
+    return hints.filter((hint) => !dismissedSuggestionCards.includes(hint.id));
+  }, [isProfileEmpty, orientationSession?.completedAt, sensitiveOrientation?.completedAt, dismissedSuggestionCards]);
 
   const addQuickAccess = (id: QuickAccessId) => {
     setEditingQuickAccess((prev) => (prev.includes(id) ? prev : [...prev, id]));
@@ -494,6 +555,43 @@ export default function HomeMainScreen() {
             </View>
           </View>
         </SensitiveContent>
+
+        {profileHints.length > 0 ? (
+          <View style={{ gap: 10 }}>
+            {profileHints.map((hint) => (
+              <View key={hint.id} style={styles.hintCard}>
+                <View style={styles.hintCardIcon}>
+                  <MaterialCommunityIcons name={hint.icon} size={20} color={BASE.copper} />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.hintCardTitle}>
+                    {language === 'wo' ? hint.titleWo : hint.title}
+                  </Text>
+                  <Text style={styles.hintCardSubtitle}>
+                    {language === 'wo' ? hint.subtitleWo : hint.subtitle}
+                  </Text>
+                  <Pressable
+                    onPress={() => router.push(hint.route as never)}
+                    style={styles.hintCardCta}
+                  >
+                    <Text style={styles.hintCardCtaText}>
+                      {language === 'wo' ? 'Waaw, dem foofu' : 'Oui, allons-y'}
+                    </Text>
+                    <MaterialCommunityIcons name="arrow-right" size={14} color={BASE.copper} />
+                  </Pressable>
+                </View>
+                <Pressable
+                  onPress={() => dismissSuggestionCard(hint.id)}
+                  style={styles.hintCardClose}
+                  accessibilityRole="button"
+                  accessibilityLabel={language === 'wo' ? 'Tëj' : 'Fermer'}
+                >
+                  <MaterialCommunityIcons name="close" size={16} color={BASE.muted} />
+                </Pressable>
+              </View>
+            ))}
+          </View>
+        ) : null}
 
         <Text style={styles.sectionTitle}>Adapté à tes besoins</Text>
         <View style={styles.needsPillRow}>
@@ -1012,6 +1110,54 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     letterSpacing: 0.4,
     color: BASE.deepGreen,
+  },
+  hintCard: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 12,
+    borderRadius: 20,
+    padding: 16,
+    backgroundColor: BASE.card,
+    borderWidth: 1,
+    borderColor: BASE.border,
+  },
+  hintCardIcon: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    backgroundColor: 'rgba(181,98,42,0.1)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  hintCardTitle: {
+    color: BASE.deepGreen,
+    fontSize: 14,
+    fontWeight: '700',
+    marginBottom: 4,
+  },
+  hintCardSubtitle: {
+    color: BASE.muted,
+    fontSize: 12,
+    lineHeight: 17,
+    marginBottom: 10,
+  },
+  hintCardCta: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'flex-start',
+    gap: 4,
+  },
+  hintCardCtaText: {
+    color: BASE.copper,
+    fontSize: 13,
+    fontWeight: '700',
+  },
+  hintCardClose: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   communityBanner: {
     flexDirection: 'row',

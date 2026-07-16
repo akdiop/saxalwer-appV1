@@ -221,6 +221,7 @@ interface AppState {
 	fichesRead: number[];
 	followedRooms: string[];
 	roomLastSeen: Record<string, number>;
+	dismissedSuggestionCards: string[];
 }
 
 export interface AppContextType extends AppState {
@@ -244,6 +245,7 @@ export interface AppContextType extends AppState {
 	knowledgeScore: number;
 	toggleFollowRoom: (roomId: string) => void;
 	markRoomSeen: (roomId: string, timestamp: number) => void;
+	dismissSuggestionCard: (id: string) => void;
 	completeOnboarding: () => void;
 	resetOnboarding: () => void;
 	completeTutorial: () => void;
@@ -395,6 +397,7 @@ const defaultState: AppState = {
 	fichesRead: [],
 	followedRooms: [],
 	roomLastSeen: {},
+	dismissedSuggestionCards: [],
 };
 
 const AppContext = React.createContext<AppContextType | undefined>(undefined);
@@ -938,6 +941,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			...prev,
 			roomLastSeen: { ...prev.roomLastSeen, [roomId]: timestamp },
 		}));
+	const dismissSuggestionCard = (id: string) =>
+		setState((prev) =>
+			prev.dismissedSuggestionCards.includes(id)
+				? prev
+				: { ...prev, dismissedSuggestionCards: [...prev.dismissedSuggestionCards, id] }
+		);
 	const completeOnboarding = () => setState((prev) => ({ ...prev, isOnboarded: true }));
 	const resetOnboarding = () =>
 		setState((prev) => ({
@@ -1274,6 +1283,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			knowledgeScore,
 			toggleFollowRoom,
 			markRoomSeen,
+			dismissSuggestionCard,
 		}),
 		[state, unreadCount, isFavorite, resetAppState, networkStatus, refreshNetworkStatus, appLockEnabled, appLockReady, isAppLocked, appLockCode, knowledgeScore]
 	);
