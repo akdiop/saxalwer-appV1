@@ -154,6 +154,7 @@ export default function OrientationPage() {
   const [answers, setAnswers] = React.useState<Record<string, string>>(() =>
     isOnboarded ? { ...prefilledAnswers } : {}
   );
+  const [showResult, setShowResult] = React.useState(false);
 
   const current = QUESTIONS[currentIndex];
   const isLast = currentIndex === QUESTIONS.length - 1;
@@ -197,7 +198,11 @@ export default function OrientationPage() {
         level: 'recommended',
       });
       completeOnboarding();
-      router.replace('/about' as any);
+      // Avant : on repartait direct sur /about, une page de présentation
+      // générique de l'app sans aucun lien avec les réponses de
+      // l'utilisatrice. On affiche maintenant un aperçu de ce qu'on a
+      // compris de sa situation avant de la laisser continuer.
+      setShowResult(true);
       return;
     }
     setCurrentIndex((v) => v + 1);
@@ -212,6 +217,48 @@ export default function OrientationPage() {
   }
 
   const completion = Math.round(((currentIndex + 1) / QUESTIONS.length) * 100);
+
+  if (showResult) {
+    return (
+      <SafeAreaView style={styles.safe}>
+        <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+          <View style={styles.resultCard}>
+            <View style={styles.resultIconWrap}>
+              <Feather name="check-circle" size={22} color={COLORS.deepGreen} />
+            </View>
+            <Text style={styles.resultTitle}>
+              {wo ? 'Jërejef, xam nanu bu baax sa profil' : 'Merci, on a bien compris ton profil'}
+            </Text>
+            <Text style={styles.resultLead}>
+              {wo
+                ? 'Lii lanu jël ngir jubluji sa waxtu :'
+                : "Voici ce qu'on retient pour adapter tes suggestions :"}
+            </Text>
+            <View style={styles.resultList}>
+              {QUESTIONS.map((question) => {
+                const chosen = question.options.find((opt) => opt.id === answers[question.id]);
+                if (!chosen) return null;
+                return (
+                  <View key={question.id} style={styles.resultRow}>
+                    <Feather name="check" size={14} color={COLORS.copper} />
+                    <Text style={styles.resultRowText}>
+                      <Text style={styles.resultRowLabel}>{wo ? question.wo : question.fr} </Text>
+                      {wo ? chosen.wo : chosen.fr}
+                    </Text>
+                  </View>
+                );
+              })}
+            </View>
+          </View>
+
+          <Pressable style={styles.nextBtn} onPress={() => router.replace('/' as never)}>
+            <Text style={styles.nextText}>{wo ? 'Xool sama espace' : 'Découvrir mon espace'}</Text>
+            <Feather name="arrow-right" size={16} color="white" />
+          </Pressable>
+        </ScrollView>
+      </SafeAreaView>
+    );
+  }
 
   return (
     <SafeAreaView style={styles.safe}>
@@ -364,4 +411,56 @@ const styles = StyleSheet.create({
   },
   nextBtnDisabled: { opacity: 0.45 },
   nextText: { color: '#fff', fontSize: 14, fontWeight: '700' },
+  resultCard: {
+    backgroundColor: '#fff',
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: 'rgba(0,0,0,0.05)',
+    padding: 20,
+    marginBottom: 16,
+    alignItems: 'center',
+    gap: 10,
+  },
+  resultIconWrap: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: 'rgba(26,60,52,0.1)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 4,
+  },
+  resultTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: COLORS.deepGreen,
+    fontFamily: Fonts.serif,
+    textAlign: 'center',
+  },
+  resultLead: {
+    fontSize: 14,
+    lineHeight: 21,
+    color: COLORS.cocoa,
+    textAlign: 'center',
+  },
+  resultList: {
+    alignSelf: 'stretch',
+    marginTop: 6,
+    gap: 10,
+  },
+  resultRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 8,
+  },
+  resultRowText: {
+    flex: 1,
+    fontSize: 13,
+    lineHeight: 19,
+    color: COLORS.cocoa,
+  },
+  resultRowLabel: {
+    fontWeight: '700',
+    color: COLORS.deepGreen,
+  },
 });
