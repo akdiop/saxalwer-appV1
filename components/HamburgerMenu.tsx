@@ -2,8 +2,11 @@ import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 import React from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 
+import { useActionTracking } from '../context/ActionTrackingContext';
+import { useApp } from '../context/appcontext';
 import { ARTICLES } from '../data/articles';
 import { SORTED_TERMS } from '../data/glossary';
+import { confirmAction } from '../utils/confirm';
 
 type HamburgerMenuProps = {
   isOpen?: boolean;
@@ -38,6 +41,9 @@ const C = {
   muted: '#A7A7A7',
   red: '#C0392B',
   sage: '#7A8C5A',
+  dangerBg: '#FAEDEA',
+  dangerBorder: '#F0D5CC',
+  dangerText: '#8F3529',
 };
 
 function getMenuSections(wo: boolean, isPregnant: boolean) {
@@ -126,10 +132,36 @@ export default function HamburgerMenu({
   language = 'fr',
   lifeSituation = null,
 }: HamburgerMenuProps) {
+  const { resetAppState } = useApp();
+  const { clearHistory } = useActionTracking();
+
   if (!isOpen) return null;
 
   const wo = language === 'wo';
   const menuSections = getMenuSections(wo, lifeSituation === 'pregnant');
+
+  const handleEraseData = async () => {
+    const confirmed = await confirmAction({
+      title: wo ? 'Fassal lépp xibaar yi ?' : 'Effacer toutes les données ?',
+      message: wo
+        ? 'Lii dina fàggu sa profil, sa yoon, say bànneex ak say tànneef yi bind ci telefon bi.'
+        : 'Cela supprimera ton profil, ton parcours, tes favoris et tes préférences enregistrées sur cet appareil.',
+      confirmLabel: wo ? 'Fassal te génn' : 'Effacer et quitter',
+      destructive: true,
+    });
+
+    if (!confirmed) {
+      return;
+    }
+
+    // Vide aussi l'état en mémoire du suivi d'actions ("Votre prochain pas",
+    // questions enregistrées, historique d'orientation), pas seulement le
+    // stockage : sinon la carte réapparaît jusqu'au prochain rechargement.
+    clearHistory();
+    await resetAppState();
+    onClose?.();
+    onNavigate?.('/welcome');
+  };
 
   const visibleSections =
     experienceMode === 'guide'
@@ -193,6 +225,15 @@ export default function HamburgerMenu({
               </View>
             </View>
           ))}
+
+          <View style={styles.menuSection}>
+            <Pressable style={styles.eraseDataBtn} onPress={handleEraseData}>
+              <Feather name="trash-2" size={16} color={C.dangerText} />
+              <Text style={styles.eraseDataText}>
+                {wo ? 'Fassal sama xibaar te génn' : 'Effacer mes données et quitter'}
+              </Text>
+            </Pressable>
+          </View>
         </ScrollView>
       </View>
     </View>
@@ -289,6 +330,22 @@ const styles = StyleSheet.create({
     marginBottom: 8,
     letterSpacing: 1,
     textTransform: 'uppercase',
+  },
+  eraseDataBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    height: 48,
+    borderRadius: 16,
+    backgroundColor: C.dangerBg,
+    borderWidth: 1,
+    borderColor: C.dangerBorder,
+  },
+  eraseDataText: {
+    color: C.dangerText,
+    fontSize: 14,
+    fontWeight: '800',
   },
   menuCard: {
     backgroundColor: C.white,
