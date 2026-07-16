@@ -158,7 +158,7 @@ function getPersonalizedSuggestions(
       key: 'life-pregnant',
       title: 'Suivre ma grossesse semaine après semaine',
       subtitle: 'Étapes clés, rendez-vous à prévoir, signes à surveiller.',
-      route: '/bibliotheque?tag=Grossesse',
+      route: '/grossesse',
       icon: 'baby-face-outline',
       tone: '#E9D4C5',
     });
@@ -281,7 +281,7 @@ function getNeedsShortcuts(lifeSituation: string | null) {
       ];
     case 'pregnant':
       return [
-        { key: 'grossesse', label: 'Suivre ma grossesse', icon: 'baby-face-outline' as const, route: '/bibliotheque?tag=Grossesse' },
+        { key: 'grossesse', label: 'Suivre ma grossesse', icon: 'baby-face-outline' as const, route: '/grossesse' },
         { key: 'plan', label: 'Mon plan de naissance', icon: 'clipboard-text-outline' as const, route: '/bibliotheque/132' },
       ];
     case 'postpartum':
