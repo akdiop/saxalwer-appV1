@@ -11,6 +11,7 @@ import SensitiveContent from '../../components/SensitiveContent';
 import { useApp, type QuickAccessId } from '../../context/appcontext';
 import { ARTICLES } from '../../data/articles';
 import { GLOSSARY } from '../../data/glossary';
+import { setPendingGlossaryTerm } from '../../utils/pendingGlossaryTerm';
 import { getSituationTheme } from '../../utils/situationAdaptation';
 import { getContextualMessage } from '../../utils/situationMessages';
 
@@ -241,10 +242,13 @@ export default function HomeMainScreen() {
         return;
       }
 
-      // Recherche dans le glossaire (terme)
+      // Recherche dans le glossaire (terme) : transmis en mémoire plutôt
+      // que par l'URL, pour ne pas laisser une recherche santé dans
+      // l'historique du navigateur sur le build web.
       const foundTerm = Object.keys(GLOSSARY).find((term) => normalize(term).includes(query));
       if (foundTerm) {
-        router.push(`/glossaire?terme=${encodeURIComponent(foundTerm)}` as never);
+        setPendingGlossaryTerm(foundTerm);
+        router.push('/glossaire' as never);
         return;
       }
 

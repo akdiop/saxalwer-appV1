@@ -13,6 +13,7 @@ import {
   type GlossaryEntry,
 } from '../data/glossary';
 import { submitGlossarySuggestion } from '../utils/glossarySuggestions';
+import { consumePendingGlossaryTerm } from '../utils/pendingGlossaryTerm';
 
 const COLORS = {
   bg: '#F5F1E6',
@@ -261,13 +262,16 @@ function SuggestTermCard({
 
 export default function GlossaireScreen() {
   const router = useRouter();
-  // Terme pré-rempli quand on arrive depuis la recherche de l'accueil
-  // (/glossaire?terme=...), sinon le paramètre était ignoré.
+  // Terme pré-rempli quand on arrive depuis la recherche de l'accueil.
+  // Passé en mémoire (utils/pendingGlossaryTerm) plutôt que par un query
+  // param, pour ne pas laisser une recherche santé dans l'historique du
+  // navigateur ; on garde `?terme=` en repli pour d'éventuels autres liens.
   const rawParams = useLocalSearchParams<{ terme?: string }>();
-  const initialTerm = typeof rawParams.terme === 'string' ? rawParams.terme : '';
   const { language, trackGlossaryView, personalization } = useApp();
   const wo = language === 'wo';
-  const [query, setQuery] = React.useState(initialTerm);
+  const [query, setQuery] = React.useState(
+    () => consumePendingGlossaryTerm() ?? (typeof rawParams.terme === 'string' ? rawParams.terme : '')
+  );
   const [activeTheme, setActiveTheme] = React.useState<ThemeKey>('all');
   const [expandedTerm, setExpandedTerm] = React.useState<string | null>(null);
   const [activeLetter, setActiveLetter] = React.useState<string | null>(null);

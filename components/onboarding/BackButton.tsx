@@ -3,11 +3,17 @@ import { Pressable, StyleSheet, Text } from 'react-native';
 
 type BackButtonProps = {
   onPress: () => void;
+  label?: string;
 };
 
-export default function BackButton({ onPress }: BackButtonProps) {
+export default function BackButton({ onPress, label = 'Retour' }: BackButtonProps) {
   return (
-    <Pressable onPress={onPress} style={styles.button}>
+    <Pressable
+      onPress={onPress}
+      style={styles.button}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+    >
       <Text style={styles.icon}>{'<'}</Text>
     </Pressable>
   );

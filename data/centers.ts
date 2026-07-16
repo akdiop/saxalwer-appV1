@@ -30,7 +30,11 @@ export type Center = {
   type: CenterType;
   location: string;
   fullAddress: string;
-  distance: string;
+  /** Coordonnées réelles utilisées pour calculer une distance en direct
+   * (voir hooks/usedevicelocation.ts + data/healthcenters.ts#distanceKm) ;
+   * ne pas confondre avec un champ `distance` figé. */
+  lat: number;
+  lng: number;
   phone: string;
   phoneAlt: string | null;
   rating: number;
@@ -55,7 +59,8 @@ export const CENTERS_DATA: Record<string, Center> = {
     type: 'Public',
     location: 'Guédiawaye, Dakar',
     fullAddress: 'Route de Guédiawaye, en face du marché Boubess, Dakar',
-    distance: '2.4 km',
+    lat: 14.7747,
+    lng: -17.3937,
     phone: '+221 33 837 00 00',
     phoneAlt: '+221 77 123 45 67',
     rating: 4.6,
@@ -109,7 +114,8 @@ export const CENTERS_DATA: Record<string, Center> = {
     type: 'Privé',
     location: 'Ouakam, Dakar',
     fullAddress: 'Avenue Cheikh Anta Diop, Ouakam, Dakar',
-    distance: '4.1 km',
+    lat: 14.7340,
+    lng: -17.4890,
     phone: '+221 33 869 00 00',
     phoneAlt: null,
     rating: 4.8,
@@ -155,7 +161,8 @@ export const CENTERS_DATA: Record<string, Center> = {
     type: 'ONG',
     location: 'Dakar-Plateau',
     fullAddress: 'Rue Moussé Diop x Rue Vincens, Dakar-Plateau',
-    distance: '5.8 km',
+    lat: 14.6668,
+    lng: -17.4287,
     phone: '+221 800 00 84 84',
     phoneAlt: null,
     rating: 4.5,

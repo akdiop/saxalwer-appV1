@@ -60,7 +60,7 @@ const FAQ_ITEMS: Record<'fr' | 'wo', FaqCategory[]> = {
         },
         {
           q: 'Qui peut voir mon journal intime ?',
-          a: "Personne. Votre journal est chiffré et stocké uniquement sur votre appareil. Même nous, les créateurs de SaxalWér, ne pouvons pas y accéder. C'est votre espace sacré et privé.",
+          a: "Personne. Votre journal est stocké uniquement sur votre appareil, jamais transmis ailleurs. Même nous, les créateurs de SaxalWér, ne pouvons pas y accéder. C'est votre espace sacré et privé.",
         },
       ],
     },
@@ -200,7 +200,7 @@ const FAQ_ITEMS: Record<'fr' | 'wo', FaqCategory[]> = {
         },
         {
           q: 'Kan moo man a xool sama journal intime ?',
-          a: 'Kenn. Sa journal bi chiffré na te doxal na ci sa téléphone bi rekk. Waaye ñunu, ñi defar SaxalWér, du ñu man a gis. Sa boppu la, sutura bu mat.',
+          a: 'Kenn. Sa journal bi dafay des ci sa téléphone bi rekk, du ñu ko yónnee fenn. Waaye ñunu, ñi defar SaxalWér, du ñu man a gis. Sa boppu la, sutura bu mat.',
         },
       ],
     },

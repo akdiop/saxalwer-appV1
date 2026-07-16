@@ -29,7 +29,7 @@ const C = {
 
 type PrefKey = keyof Pick<
   NotificationPreferences,
-  'cycles' | 'contraception' | 'articleOfDay' | 'dailyTip' | 'symptomLog' | 'orientation'
+  'cycles' | 'contraception' | 'articleOfDay' | 'dailyTip' | 'symptomLog' | 'orientation' | 'predictive'
 >;
 
 type SmartSuggestion = {
@@ -53,6 +53,7 @@ const CATEGORIES: {
   { id: 'dailyTip', icon: 'lightbulb-outline', iconSet: 'mci', color: C.terracotta, labelFr: 'Conseils', labelWo: 'Digalante' },
   { id: 'symptomLog', icon: 'clipboard', iconSet: 'feather', color: C.sage, labelFr: 'Symptomes', labelWo: 'Metit' },
   { id: 'orientation', icon: 'compass', iconSet: 'feather', color: C.cocoa, labelFr: 'Orientation', labelWo: 'Orientation' },
+  { id: 'predictive', icon: 'zap', iconSet: 'feather', color: C.terracotta, labelFr: 'Prédictions', labelWo: 'Jubluwaay yu jëkk' },
 ];
 
 const FREQ_LABELS: Record<NotifFrequency, { fr: string; wo: string; icon: React.ComponentProps<typeof Feather>['name'] }> = {
@@ -208,6 +209,7 @@ export default function NotificationCenterPage() {
       dailyTip: notificationPreferences.dailyTip,
       symptomLog: notificationPreferences.symptomLog,
       orientation: notificationPreferences.orientation,
+      predictive: notificationPreferences.predictive,
     };
     return getSmartSuggestions(
       lifeSituation,

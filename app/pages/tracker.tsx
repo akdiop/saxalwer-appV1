@@ -1,6 +1,6 @@
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Modal,
   Pressable,
@@ -217,6 +217,33 @@ export default function TrackerScreen() {
     setSelectedFlow(existing?.flow ?? null);
   };
 
+  // Sauvegarde l'humeur/le flux dès qu'ils sont choisis, plutôt que
+  // d'attendre la fermeture du modal symptômes : sinon quitter/changer
+  // d'onglet avant d'avoir terminé le symptomLogger perdait silencieusement
+  // la sélection déjà faite.
+  useEffect(() => {
+    const existing = cd.dailyLogs?.[selectedDateKey];
+    const nextMood = selectedMood || undefined;
+    if (existing?.mood === nextMood && (existing?.flow ?? null) === selectedFlow) {
+      return;
+    }
+    if (nextMood === undefined && selectedFlow === null && !existing) {
+      return;
+    }
+
+    updateCycleData({
+      dailyLogs: {
+        ...(cd.dailyLogs || {}),
+        [selectedDateKey]: {
+          ...existing,
+          mood: nextMood,
+          flow: selectedFlow,
+        },
+      },
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedMood, selectedFlow, selectedDateKey]);
+
   const togglePeriodDate = (key: string) => {
     const nextDates = new Set(cd.periodDates || []);
     if (nextDates.has(key)) {
@@ -289,7 +316,12 @@ export default function TrackerScreen() {
     <SafeAreaView style={styles.safe}>
       <ScrollView contentContainerStyle={styles.scroll}>
         <View style={styles.headerRow}>
-          <Pressable style={styles.back} onPress={() => router.back()}>
+          <Pressable
+            style={styles.back}
+            onPress={() => router.back()}
+            accessibilityRole="button"
+            accessibilityLabel={wo ? 'Dellu' : 'Retour'}
+          >
             <Feather name="chevron-left" size={20} color={BASE.deepGreen} />
           </Pressable>
           <View style={{ flex: 1 }}>
@@ -303,6 +335,8 @@ export default function TrackerScreen() {
               setPeriodSelectedDateKey(cd.lastPeriodDate ?? toDateKey(today));
               setShowPeriodModal(true);
             }}
+            accessibilityRole="button"
+            accessibilityLabel={wo ? 'Réglages weer gi' : 'Réglages du cycle'}
           >
             <Feather name="sliders" size={18} color={BASE.deepGreen} />
           </Pressable>
@@ -377,12 +411,16 @@ export default function TrackerScreen() {
                   <Pressable
                     style={styles.monthNavBtn}
                     onPress={() => setViewMonth((prev) => new Date(prev.getFullYear(), prev.getMonth() - 1, 1))}
+                    accessibilityRole="button"
+                    accessibilityLabel={wo ? 'Weer bu weesu' : 'Mois précédent'}
                   >
                     <Feather name="chevron-left" size={18} color={BASE.deepGreen} />
                   </Pressable>
                   <Pressable
                     style={styles.monthNavBtn}
                     onPress={() => setViewMonth((prev) => new Date(prev.getFullYear(), prev.getMonth() + 1, 1))}
+                    accessibilityRole="button"
+                    accessibilityLabel={wo ? 'Weer bu ëllëg' : 'Mois suivant'}
                   >
                     <Feather name="chevron-right" size={18} color={BASE.deepGreen} />
                   </Pressable>
@@ -576,6 +614,8 @@ export default function TrackerScreen() {
                     (prev) => new Date(prev.getFullYear(), prev.getMonth() - 1, 1)
                   )
                 }
+                accessibilityRole="button"
+                accessibilityLabel={wo ? 'Weer bu weesu' : 'Mois précédent'}
               >
                 <Feather name="chevron-left" size={18} color={BASE.deepGreen} />
               </Pressable>
@@ -587,6 +627,8 @@ export default function TrackerScreen() {
                     (prev) => new Date(prev.getFullYear(), prev.getMonth() + 1, 1)
                   )
                 }
+                accessibilityRole="button"
+                accessibilityLabel={wo ? 'Weer bu ëllëg' : 'Mois suivant'}
               >
                 <Feather name="chevron-right" size={18} color={BASE.deepGreen} />
               </Pressable>
