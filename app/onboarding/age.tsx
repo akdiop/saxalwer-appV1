@@ -13,6 +13,7 @@ import {
 
 import AgeCard from '../../components/onboarding/AgeCard';
 import StepIndicator from '../../components/onboarding/StepIndicator';
+import { useApp } from '../../context/appcontext';
 import { useOnboarding } from '../../context/OnboardingContext';
 
 const AGE_OPTIONS = ['15-17', '18-24', '25-34', '35-49', '50+'];
@@ -20,6 +21,8 @@ const AGE_OPTIONS = ['15-17', '18-24', '25-34', '35-49', '50+'];
 export default function AgeScreen() {
   const router = useRouter();
   const { age, setAge, navigationDirection, setNavigationDirection } = useOnboarding();
+  const { language } = useApp();
+  const wo = language === 'wo';
   const screenWidth = Dimensions.get('window').width;
   const translateX = useRef(new Animated.Value(0)).current;
 
@@ -57,8 +60,10 @@ export default function AgeScreen() {
 
         <ScrollView contentContainerStyle={styles.contentContainer} showsVerticalScrollIndicator={false}>
           <View style={styles.contentBlock}>
-            <Text style={styles.title}>Choisis ta tranche d&apos;age</Text>
-            <Text style={styles.subtitle}>Pour un accompagnement adapte a ton parcours.</Text>
+            <Text style={styles.title}>{wo ? "Tànnal sa mboor-mag" : "Choisis ta tranche d'age"}</Text>
+            <Text style={styles.subtitle}>
+              {wo ? 'Ngir benn ndimbal bu jubluji sa yoon.' : 'Pour un accompagnement adapte a ton parcours.'}
+            </Text>
 
             <View style={styles.grid}>
               {AGE_OPTIONS.map((item) => (

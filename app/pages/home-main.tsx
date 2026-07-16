@@ -773,6 +773,7 @@ export default function HomeMainScreen() {
           oralMode={oralMode}
           onToggleOral={toggleOralMode}
           experienceMode={experienceMode}
+          language={language}
         />
       </Modal>
     </SafeAreaView>

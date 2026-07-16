@@ -16,16 +16,21 @@ import {
 import BackButton from '../../components/onboarding/BackButton';
 import NeedCard from '../../components/onboarding/NeedCard';
 import StepIndicator from '../../components/onboarding/StepIndicator';
+import { useApp } from '../../context/appcontext';
 import { useOnboarding } from '../../context/OnboardingContext';
 
 type NeedOption = {
   label: string;
+  labelWo: string;
   subtitle: string;
+  subtitleWo: string;
   icon: React.ComponentProps<typeof Feather>['name'];
   tint: 'sage' | 'sand';
   minAge?: string;
   age50Label?: string;
+  age50LabelWo?: string;
   age50Subtitle?: string;
+  age50SubtitleWo?: string;
 };
 
 const COLORS = {
@@ -42,46 +47,62 @@ const COLORS = {
 const NEED_OPTIONS: NeedOption[] = [
   {
     label: 'Cycle & Règles',
+    labelWo: 'Weer & Fajar',
     subtitle: 'Suivi, irrégularités, douleurs',
+    subtitleWo: 'Wottu, wóoraatul, metit',
     icon: 'clock',
     tint: 'sage' as const,
   },
   {
     label: 'Douleurs & Symptômes',
+    labelWo: 'Metit & Xàmmiukaay',
     subtitle: 'Corps, inconfort, signaux',
+    subtitleWo: 'Yaram, jur att, xàmmiukaay',
     icon: 'activity',
     tint: 'sand' as const,
   },
   {
     label: 'Contraception',
+    labelWo: 'Contraception',
     subtitle: 'Méthodes, conseils, choix',
+    subtitleWo: 'Fexe, digal, tànneef',
     icon: 'shield',
     tint: 'sage' as const,
   },
   {
     label: 'Prévention IST',
+    labelWo: 'Aar ci IST',
     subtitle: 'Protection, dépistage',
+    subtitleWo: 'Aar, seetlu',
     icon: 'eye',
     tint: 'sand' as const,
   },
   {
     label: 'Fertilité',
+    labelWo: 'Am doom',
     subtitle: "Désir d'enfant, ovulation",
+    subtitleWo: 'Bëgg am doom, ovulation',
     icon: 'sun',
     tint: 'sand' as const,
   },
   {
     label: 'Ménopause',
+    labelWo: 'Ménopause',
     subtitle: 'Bouffées de chaleur, sommeil, changements du corps',
+    subtitleWo: 'Tàngoor, nelaw, coppite yaram',
     icon: 'sunrise',
     tint: 'sand' as const,
     minAge: '50+',
     age50Label: 'Infos ménopause 50+',
+    age50LabelWo: 'Xibaar ménopause 50+',
     age50Subtitle: 'Pré, péri ou post-ménopause, symptômes et repères utiles',
+    age50SubtitleWo: 'Jëkk, ci diggante walla ginnaaw ménopause, xàmmiukaay ak njariñ',
   },
   {
     label: 'Protection & Urgence',
+    labelWo: 'Aar & Jamp',
     subtitle: 'Aide, ressources, sécurité',
+    subtitleWo: 'Ndimbal, xibaar, kaaraange',
     icon: 'map-pin',
     tint: 'sage' as const,
   },
@@ -90,6 +111,8 @@ const NEED_OPTIONS: NeedOption[] = [
 export default function BesoinsScreen() {
   const router = useRouter();
   const { age, needs, toggleNeed, navigationDirection, setNavigationDirection } = useOnboarding();
+  const { language } = useApp();
+  const wo = language === 'wo';
   const screenWidth = Dimensions.get('window').width;
   const translateX = useRef(new Animated.Value(0)).current;
 
@@ -132,8 +155,10 @@ export default function BesoinsScreen() {
 
   const isDisabled = needs.length === 0;
   const buttonLabel = isDisabled
-    ? 'Choisis au moins un besoin'
-    : `Continuer (${needs.length} besoin${needs.length > 1 ? 's' : ''})`;
+    ? (wo ? 'Tànnal ci suuf benn soxla' : 'Choisis au moins un besoin')
+    : wo
+      ? `Jokkoo (${needs.length} soxla)`
+      : `Continuer (${needs.length} besoin${needs.length > 1 ? 's' : ''})`;
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -142,7 +167,7 @@ export default function BesoinsScreen() {
           <BackButton onPress={handleBack} />
           <View style={styles.progressWrap}>
             <StepIndicator activeStep={2} totalSteps={3} />
-            <Text style={styles.progressLabel}>ÉTAPE 2 / 3</Text>
+            <Text style={styles.progressLabel}>{wo ? 'ETAP 2 / 3' : 'ÉTAPE 2 / 3'}</Text>
           </View>
           <View style={styles.sideSpace} />
         </View>
@@ -155,29 +180,42 @@ export default function BesoinsScreen() {
           </View>
 
           <View style={styles.contentBlock}>
-            <Text style={styles.title}>Quel est ton besoin{"\n"}aujourd&apos;hui ?</Text>
+            <Text style={styles.title}>
+              {wo ? `Loo soxla léegi ${'\n'}tey ?` : `Quel est ton besoin${'\n'}aujourd'hui ?`}
+            </Text>
             <Text style={styles.subtitle}>
-              Sélectionne tous les besoins qui te concernent. Le premier deviendra ton objectif principal.
+              {wo
+                ? 'Tànnal soxla yépp yu la jëm. Bu jëkk bi mooy sa jubluwaay bu njëkk.'
+                : 'Sélectionne tous les besoins qui te concernent. Le premier deviendra ton objectif principal.'}
             </Text>
 
             <View style={styles.grid}>
               {visibleNeeds.map((item) => {
+                // Le label français reste la valeur stockée/comparée ailleurs
+                // (goalMap, providers-module) ; seul l'affichage est traduit.
                 const resolvedLabel = age === '50+' && item.age50Label ? item.age50Label : item.label;
+                const resolvedDisplayLabel =
+                  age === '50+' && item.age50Label
+                    ? (wo && item.age50LabelWo) || item.age50Label
+                    : (wo && item.labelWo) || item.label;
                 const resolvedSubtitle =
-                  age === '50+' && item.age50Subtitle ? item.age50Subtitle : item.subtitle;
+                  age === '50+' && item.age50Subtitle
+                    ? (wo && item.age50SubtitleWo) || item.age50Subtitle
+                    : (wo && item.subtitleWo) || item.subtitle;
                 const needIndex = needs.indexOf(resolvedLabel);
                 const badge = needIndex === 0 ? 'principal' : needIndex === 1 ? 'secondaire' : undefined;
 
                 return (
                   <View key={resolvedLabel} style={styles.gridItem}>
                     <NeedCard
-                      label={resolvedLabel}
+                      label={resolvedDisplayLabel}
                       subtitle={resolvedSubtitle}
                       icon={item.icon}
                       tint={item.tint}
                       selected={needIndex >= 0}
                       badge={badge}
                       onPress={() => toggleNeed(resolvedLabel)}
+                      language={language}
                     />
                   </View>
                 );
