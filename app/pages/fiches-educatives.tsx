@@ -53,8 +53,8 @@ export default function FichesEducativesScreen() {
 					</Text>
 					<Text style={styles.scoreBannerHint}>
 						{wo
-							? "Benn benn point dina la jegeeñti récompenses yi ñëw (kits d'hygiène, ak yeneen)."
-							: "Chaque point te rapproche de futures récompenses (kits d'hygiène, etc.)."}
+							? "Point yi dinañu la may cëslaay ci bant bu ñuy defe (tirage au sort) : kits d'hygiène, consultations yu amul njëg, invitations, ak yeneen."
+							: "Tes points te donnent des chances au tirage au sort : kits d'hygiène, consultations gratuites, invitations, etc."}
 					</Text>
 				</View>
 
