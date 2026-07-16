@@ -2436,7 +2436,12 @@ export default function ChatScreen() {
           <View style={styles.headerDecorationInner} />
 
           <View style={styles.headerRow}>
-            <Pressable onPress={() => router.back()} style={styles.headerBackButton}>
+            <Pressable
+              onPress={() => router.back()}
+              style={styles.headerBackButton}
+              accessibilityRole="button"
+              accessibilityLabel={wo ? 'Dellu' : 'Retour'}
+            >
               <Ionicons name="chevron-back" size={18} color={C.beige} />
             </Pressable>
 
@@ -2533,6 +2538,12 @@ export default function ChatScreen() {
                           styles.bubbleSpeechButton,
                           playingMsgId === message.id && styles.bubbleSpeechButtonActive,
                         ]}
+                        accessibilityRole="button"
+                        accessibilityLabel={
+                          playingMsgId === message.id
+                            ? (wo ? 'Taxaw baat bi' : 'Arrêter la lecture')
+                            : (wo ? 'Dégglu baat bi' : 'Écouter le message')
+                        }
                       >
                         <Ionicons
                           name={playingMsgId === message.id ? 'volume-mute-outline' : 'volume-high-outline'}
@@ -2698,10 +2709,20 @@ export default function ChatScreen() {
             <RecordingWaveform />
 
             <View style={styles.recordingActions}>
-              <Pressable onPress={() => void cancelRecording()} style={styles.recordingActionMuted}>
+              <Pressable
+                onPress={() => void cancelRecording()}
+                style={styles.recordingActionMuted}
+                accessibilityRole="button"
+                accessibilityLabel={wo ? 'Bàyyi enregistrement bi' : "Annuler l'enregistrement"}
+              >
                 <Ionicons name="mic-off" size={14} color={C.beige} />
               </Pressable>
-              <Pressable onPress={() => void stopRecording()} style={styles.recordingActionSend}>
+              <Pressable
+                onPress={() => void stopRecording()}
+                style={styles.recordingActionSend}
+                accessibilityRole="button"
+                accessibilityLabel={wo ? 'Yónnee enregistrement bi' : "Envoyer l'enregistrement"}
+              >
                 <Ionicons name="send" size={13} color={C.beige} />
               </Pressable>
             </View>
@@ -2714,7 +2735,12 @@ export default function ChatScreen() {
             <Text style={styles.pendingImageText}>
               {wo ? 'Nataal bi settaati' : 'Photo prete a envoyer'}
             </Text>
-            <Pressable onPress={() => setPendingImage(null)} style={styles.pendingImageClose}>
+            <Pressable
+              onPress={() => setPendingImage(null)}
+              style={styles.pendingImageClose}
+              accessibilityRole="button"
+              accessibilityLabel={wo ? 'Dindi nataal bi' : "Retirer la photo"}
+            >
               <Ionicons name="close" size={14} color={C.cocoa} />
             </Pressable>
           </View>
@@ -2722,7 +2748,12 @@ export default function ChatScreen() {
 
         <View style={styles.inputWrap}>
           <View style={styles.inputBar}>
-            <Pressable onPress={() => void handlePickImage()} style={styles.inputIconButton}>
+            <Pressable
+              onPress={() => void handlePickImage()}
+              style={styles.inputIconButton}
+              accessibilityRole="button"
+              accessibilityLabel={wo ? 'Yokk nataal' : 'Ajouter une photo'}
+            >
               <Ionicons name="camera-outline" size={15} color="rgba(74,47,39,0.55)" />
             </Pressable>
 
@@ -2753,7 +2784,12 @@ export default function ChatScreen() {
             />
 
             {!isRecording ? (
-              <Pressable onPress={() => void startRecording()} style={styles.inputIconButton}>
+              <Pressable
+                onPress={() => void startRecording()}
+                style={styles.inputIconButton}
+                accessibilityRole="button"
+                accessibilityLabel={wo ? 'Enregistrer benn baat' : 'Enregistrer un message vocal'}
+              >
                 <Ionicons name="mic-outline" size={15} color="rgba(74,47,39,0.65)" />
               </Pressable>
             ) : null}
@@ -2764,6 +2800,8 @@ export default function ChatScreen() {
                 styles.sendButton,
                 (input.trim() || pendingImage) && styles.sendButtonActive,
               ]}
+              accessibilityRole="button"
+              accessibilityLabel={wo ? 'Yónnee' : 'Envoyer'}
             >
               <Ionicons
                 name="send"

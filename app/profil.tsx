@@ -324,6 +324,8 @@ function ProfilContent() {
                 <Pressable
                   onPress={() => setMenuOpen((prev) => !prev)}
                   style={({ pressed }) => [styles.settingsButton, pressed && styles.pressedScale]}
+                  accessibilityRole="button"
+                  accessibilityLabel={wo ? 'Ubbi paramet yi' : 'Ouvrir les paramètres'}
                 >
                   <Ionicons name="settings-outline" size={18} color={colors.white} />
                 </Pressable>
@@ -563,7 +565,12 @@ function ProfilContent() {
                         {article.category} · {article.readTime}
                       </Text>
                     </Pressable>
-                    <Pressable onPress={() => toggleFavorite(article.id)} style={styles.removeBtn}>
+                    <Pressable
+                      onPress={() => toggleFavorite(article.id)}
+                      style={styles.removeBtn}
+                      accessibilityRole="button"
+                      accessibilityLabel={wo ? 'Dindi ci bànneex' : 'Retirer des favoris'}
+                    >
                       <Ionicons name="close" size={16} color={colors.terracotta} />
                     </Pressable>
                   </View>
@@ -589,6 +596,8 @@ function ProfilContent() {
               <Pressable
                 style={styles.notifGearBtn}
                 onPress={() => toggleWithAnimation(setPreferencesOpen, preferencesOpen)}
+                accessibilityRole="button"
+                accessibilityLabel={wo ? 'Tànneef xibaar yi' : 'Préférences de notifications'}
               >
                 <Ionicons name="settings-outline" size={18} color={colors.deepGreen} />
               </Pressable>

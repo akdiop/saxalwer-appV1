@@ -316,7 +316,12 @@ export default function TrackerScreen() {
     <SafeAreaView style={styles.safe}>
       <ScrollView contentContainerStyle={styles.scroll}>
         <View style={styles.headerRow}>
-          <Pressable style={styles.back} onPress={() => router.back()}>
+          <Pressable
+            style={styles.back}
+            onPress={() => router.back()}
+            accessibilityRole="button"
+            accessibilityLabel={wo ? 'Dellu' : 'Retour'}
+          >
             <Feather name="chevron-left" size={20} color={BASE.deepGreen} />
           </Pressable>
           <View style={{ flex: 1 }}>
@@ -330,6 +335,8 @@ export default function TrackerScreen() {
               setPeriodSelectedDateKey(cd.lastPeriodDate ?? toDateKey(today));
               setShowPeriodModal(true);
             }}
+            accessibilityRole="button"
+            accessibilityLabel={wo ? 'Réglages weer gi' : 'Réglages du cycle'}
           >
             <Feather name="sliders" size={18} color={BASE.deepGreen} />
           </Pressable>
@@ -404,12 +411,16 @@ export default function TrackerScreen() {
                   <Pressable
                     style={styles.monthNavBtn}
                     onPress={() => setViewMonth((prev) => new Date(prev.getFullYear(), prev.getMonth() - 1, 1))}
+                    accessibilityRole="button"
+                    accessibilityLabel={wo ? 'Weer bu weesu' : 'Mois précédent'}
                   >
                     <Feather name="chevron-left" size={18} color={BASE.deepGreen} />
                   </Pressable>
                   <Pressable
                     style={styles.monthNavBtn}
                     onPress={() => setViewMonth((prev) => new Date(prev.getFullYear(), prev.getMonth() + 1, 1))}
+                    accessibilityRole="button"
+                    accessibilityLabel={wo ? 'Weer bu ëllëg' : 'Mois suivant'}
                   >
                     <Feather name="chevron-right" size={18} color={BASE.deepGreen} />
                   </Pressable>
@@ -603,6 +614,8 @@ export default function TrackerScreen() {
                     (prev) => new Date(prev.getFullYear(), prev.getMonth() - 1, 1)
                   )
                 }
+                accessibilityRole="button"
+                accessibilityLabel={wo ? 'Weer bu weesu' : 'Mois précédent'}
               >
                 <Feather name="chevron-left" size={18} color={BASE.deepGreen} />
               </Pressable>
@@ -614,6 +627,8 @@ export default function TrackerScreen() {
                     (prev) => new Date(prev.getFullYear(), prev.getMonth() + 1, 1)
                   )
                 }
+                accessibilityRole="button"
+                accessibilityLabel={wo ? 'Weer bu ëllëg' : 'Mois suivant'}
               >
                 <Feather name="chevron-right" size={18} color={BASE.deepGreen} />
               </Pressable>
