@@ -26,7 +26,7 @@ export function usePredictiveNotifications() {
 	useEffect(() => {
 		const run = async () => {
 			if (!isOnboarded) return;
-			if (!notificationPreferences.cycles && !notificationPreferences.predictive) return;
+			if (!notificationPreferences.predictive) return;
 
 			const cycleDay = calculateCycleDay(cycleData.lastPeriodDate, cycleData.cycleLength);
 			if (cycleDay === null) return;
@@ -98,7 +98,6 @@ export function usePredictiveNotifications() {
 		cycleData.lastPeriodDate,
 		isOnboarded,
 		language,
-		notificationPreferences.cycles,
 		notificationPreferences.predictive,
 		personalization,
 	]);

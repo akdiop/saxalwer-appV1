@@ -488,6 +488,7 @@ const mergeLoadedState = (loadedState: Partial<AppState>): AppState => {
 export function AppProvider({ children }: { children: React.ReactNode }) {
 	const [state, setState] = React.useState<AppState>(defaultState);
 	const [isLoaded, setIsLoaded] = React.useState(false);
+	const hasWarnedPersistFailure = React.useRef(false);
 	const [networkStatus, setNetworkStatus] = React.useState<NetworkStatus>('unknown');
 	const [appLockCode, setAppLockCodeState] = React.useState<string | null>(null);
 	const [isAppLocked, setIsAppLocked] = React.useState(false);
@@ -631,6 +632,27 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 	}, []);
 
 	React.useEffect(() => {
+		// Sans ça, le code de verrouillage vivait uniquement en mémoire : il
+		// disparaissait à chaque redémarrage et l'app ne se relançait jamais
+		// verrouillée, même quand un code avait été défini.
+		const loadAppLockCode = async () => {
+			try {
+				const saved = await secureStorage.getItem(APP_LOCK_STORAGE_KEY);
+				if (saved) {
+					setAppLockCodeState(saved);
+					setIsAppLocked(true);
+				}
+			} catch (error) {
+				console.error('Failed to load app lock code', error);
+			} finally {
+				setAppLockReady(true);
+			}
+		};
+
+		loadAppLockCode();
+	}, []);
+
+	React.useEffect(() => {
 		if (!isLoaded) {
 			return;
 		}
@@ -638,8 +660,21 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		const persistState = async () => {
 			try {
 				await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+				hasWarnedPersistFailure.current = false;
 			} catch (error) {
 				console.error('Failed to save state', error);
+				// Best-effort, une seule fois : sinon chaque frappe/toggle qui
+				// suit un échec (l'effet redéclenche à chaque changement de
+				// state) redéclencherait le même toast en boucle.
+				if (!hasWarnedPersistFailure.current) {
+					hasWarnedPersistFailure.current = true;
+					notify(
+						'SaxalWér',
+						state.language === 'wo'
+							? "Mënuma denc say coppite léegi. Xool ndax sa telefon am na bérab."
+							: "Impossible d'enregistrer tes modifications pour le moment. Vérifie l'espace de stockage disponible sur ton appareil."
+					);
+				}
 			}
 		};
 
@@ -681,6 +716,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			const np = state.notificationPreferences;
 			const alreadyApplied =
 				np.cycles === false &&
+				np.predictive === false &&
+				np.symptomLog === false &&
 				np.frequencies?.cycles === 'monthly' &&
 				np.frequencies?.symptomLog === 'monthly';
 			if (!alreadyApplied) {
@@ -689,6 +726,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 					notificationPreferences: {
 						...prev.notificationPreferences,
 						cycles: false,
+						predictive: false,
+						symptomLog: false,
 						frequencies: {
 							...prev.notificationPreferences.frequencies,
 							cycles: 'monthly',
@@ -707,6 +746,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		state.personalization.audioPreference,
 		state.personalization.livingContext,
 		state.notificationPreferences.cycles,
+		state.notificationPreferences.predictive,
+		state.notificationPreferences.symptomLog,
 		state.notificationPreferences.frequencies?.cycles,
 		state.notificationPreferences.frequencies?.symptomLog,
 	]);
@@ -1154,6 +1195,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		setAppLockCodeState(null);
 		setIsAppLocked(false);
 		setState(defaultState);
+		setAppLockCodeState(null);
+		setIsAppLocked(false);
+		setAppLockReady(true);
 	}, []);
 
 	const value = React.useMemo<AppContextType>(
@@ -1218,6 +1262,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 				setIsAppLocked(false);
 			},
 			setAppLockCode: async (code: string) => {
+				try {
+					await secureStorage.setItem(APP_LOCK_STORAGE_KEY, code);
+				} catch (error) {
+					console.error('Failed to save app lock code', error);
+					return false;
+				}
 				setAppLockCodeState(code);
 				try {
 					await secureStorage.setItem(APP_LOCK_CODE_KEY, code);
@@ -1228,6 +1278,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			},
 			disableAppLock: async (code: string) => {
 				if (code === appLockCode) {
+					try {
+						await secureStorage.removeItem(APP_LOCK_STORAGE_KEY);
+					} catch (error) {
+						console.error('Failed to remove app lock code', error);
+					}
 					setAppLockCodeState(null);
 					setIsAppLocked(false);
 					try {

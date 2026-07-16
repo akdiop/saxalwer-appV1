@@ -89,14 +89,14 @@ function ProfilContent() {
     Mensuel: 'monthly',
   };
 
-  const toggleNotifPref = (key: 'cycles' | 'contraception' | 'dailyTip') => {
+  const toggleNotifPref = (key: 'cycles' | 'contraception' | 'dailyTip' | 'predictive') => {
     setNotificationPreferences({
       ...notificationPreferences,
       [key]: !notificationPreferences[key],
     });
   };
 
-  const setNotifFreq = (key: 'cycles' | 'contraception' | 'dailyTip', value: NotificationFrequency) => {
+  const setNotifFreq = (key: 'cycles' | 'contraception' | 'dailyTip' | 'predictive', value: NotificationFrequency) => {
     setNotificationPreferences({
       ...notificationPreferences,
       frequencies: { ...notificationPreferences.frequencies, [key]: FREQ_TO_API[value] },
@@ -324,6 +324,8 @@ function ProfilContent() {
                 <Pressable
                   onPress={() => setMenuOpen((prev) => !prev)}
                   style={({ pressed }) => [styles.settingsButton, pressed && styles.pressedScale]}
+                  accessibilityRole="button"
+                  accessibilityLabel={wo ? 'Ubbi paramet yi' : 'Ouvrir les paramètres'}
                 >
                   <Ionicons name="settings-outline" size={18} color={colors.white} />
                 </Pressable>
@@ -563,7 +565,12 @@ function ProfilContent() {
                         {article.category} · {article.readTime}
                       </Text>
                     </Pressable>
-                    <Pressable onPress={() => toggleFavorite(article.id)} style={styles.removeBtn}>
+                    <Pressable
+                      onPress={() => toggleFavorite(article.id)}
+                      style={styles.removeBtn}
+                      accessibilityRole="button"
+                      accessibilityLabel={wo ? 'Dindi ci bànneex' : 'Retirer des favoris'}
+                    >
                       <Ionicons name="close" size={16} color={colors.terracotta} />
                     </Pressable>
                   </View>
@@ -589,6 +596,8 @@ function ProfilContent() {
               <Pressable
                 style={styles.notifGearBtn}
                 onPress={() => toggleWithAnimation(setPreferencesOpen, preferencesOpen)}
+                accessibilityRole="button"
+                accessibilityLabel={wo ? 'Tànneef xibaar yi' : 'Préférences de notifications'}
               >
                 <Ionicons name="settings-outline" size={18} color={colors.deepGreen} />
               </Pressable>
@@ -665,6 +674,18 @@ function ProfilContent() {
                   frequency={FREQ_TO_UI[notificationPreferences.frequencies.dailyTip]}
                   onToggle={() => toggleNotifPref('dailyTip')}
                   onChangeFrequency={(value) => setNotifFreq('dailyTip', value)}
+                />
+                <NotificationCategoryCard
+                  title={wo ? 'Jubluwaay yu jëkk' : 'Prédictions'}
+                  description={
+                    wo
+                      ? 'Xalaatal yu jubluji sa weer ak say symptôme'
+                      : 'Alertes anticipées basées sur ton cycle et tes symptômes'
+                  }
+                  enabled={notificationPreferences.predictive}
+                  frequency={FREQ_TO_UI[notificationPreferences.frequencies.predictive]}
+                  onToggle={() => toggleNotifPref('predictive')}
+                  onChangeFrequency={(value) => setNotifFreq('predictive', value)}
                 />
               </View>
             )}
@@ -756,7 +777,7 @@ function ProfilContent() {
             <View style={styles.legalStrip}>
               <Ionicons name="lock-closed" size={14} color={colors.deepGreen} />
               <Text style={styles.legalText}>
-                {wo ? 'Say xibaar ñu nëbbu léegi ci telefon bi.' : 'Vos données sont cryptées localement.'}
+                {wo ? 'Say xibaar ñu nëbbu léegi ci telefon bi.' : 'Vos données restent stockées localement sur cet appareil.'}
               </Text>
             </View>
           </View>

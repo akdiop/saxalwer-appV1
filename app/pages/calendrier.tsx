@@ -1,7 +1,7 @@
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import * as Speech from 'expo-speech';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Modal,
   Pressable,
@@ -17,6 +17,7 @@ import { SaxalHeroCard, SaxalPage, SaxalPageHeading } from '../../components/ui/
 import { colors } from '../../constants/colors';
 import { Fonts } from '../../constants/theme';
 import { useApp } from '../../context/appcontext';
+import { notify } from '../../utils/confirm';
 import { secureStorage } from '../../utils/secureStorage';
 
 type AppointmentType = 'medical' | 'contraception' | 'cycle' | 'other';
@@ -139,6 +140,7 @@ export default function CalendrierScreen() {
   const [showAddModal, setShowAddModal] = useState(false);
   const [appointments, setAppointments] = useState<Appointment[]>([]);
   const [draft, setDraft] = useState<NewAppointmentDraft>(INITIAL_DRAFT);
+  const hasWarnedSaveFailure = useRef(false);
 
   const wo = language === 'wo';
   const isWide = width >= 1120;
@@ -168,12 +170,24 @@ export default function CalendrierScreen() {
     const saveAppointments = async () => {
       try {
         await secureStorage.setJSON(STORAGE_KEY, appointments);
+        hasWarnedSaveFailure.current = false;
       } catch {
+        // Une seule fois par session : l'effet redéclenche à chaque
+        // changement de la liste, un rendez-vous ajouté/modifié/supprimé.
+        if (!hasWarnedSaveFailure.current) {
+          hasWarnedSaveFailure.current = true;
+          notify(
+            'SaxalWér',
+            wo
+              ? "Mënuma denc sa rendez-vous léegi. Xool ndax sa telefon am na bérab."
+              : "Impossible d'enregistrer ton rendez-vous pour le moment. Vérifie l'espace de stockage disponible sur ton appareil."
+          );
+        }
       }
     };
 
     saveAppointments();
-  }, [appointments]);
+  }, [appointments, wo]);
 
   const days = useMemo(() => getDaysForMonth(currentDate), [currentDate]);
 

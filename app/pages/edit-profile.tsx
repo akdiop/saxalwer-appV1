@@ -272,7 +272,11 @@ function EditProfileContent() {
     });
     setSaved(true);
     setTimeout(() => {
-      router.back();
+      if (router.canGoBack()) {
+        router.back();
+      } else {
+        router.replace('/profil' as never);
+      }
     }, 600);
   };
   const handlePhotoUpload = async () => {

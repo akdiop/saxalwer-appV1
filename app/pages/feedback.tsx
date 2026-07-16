@@ -136,7 +136,11 @@ export default function FeedbackScreen() {
     setSubmitted(true);
     setTimeout(() => {
       setSubmitted(false);
-      router.back();
+      if (router.canGoBack()) {
+        router.back();
+      } else {
+        router.replace('/profil' as never);
+      }
     }, 2200);
   }
 
