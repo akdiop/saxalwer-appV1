@@ -4,6 +4,7 @@ import { SafeAreaView, StyleSheet, Text, View } from 'react-native';
 
 import { colors } from '../constants/colors';
 import { useApp } from '../context/appcontext';
+import { LEGAL_ROUTES } from '../data/legalContent';
 import WelcomeScreen from './WelcomeScreen';
 
 export default function InitialFlowGate({ children }: { children: React.ReactNode }) {
@@ -11,6 +12,13 @@ export default function InitialFlowGate({ children }: { children: React.ReactNod
   const router = useRouter();
   const segments = useSegments();
   const isOnOnboardingRoute = segments[0] === 'onboarding';
+  // Les pages légales restent accessibles depuis l'onboarding (une fois le
+  // consentement donné) sans être renvoyées vers /onboarding/age. Avant le
+  // consentement en revanche, ces liens pointent vers le site public
+  // (WelcomeScreen ouvre canonicalUrl via Linking) : tant que hasConsented
+  // est faux, ce garde doit continuer à n'afficher que WelcomeScreen, y
+  // compris pour un accès direct/deep-link à /cgu ou /confidentialite.
+  const isOnLegalRoute = LEGAL_ROUTES.includes(`/${segments.join('/')}` as (typeof LEGAL_ROUTES)[number]);
 
   const enterApp = () => {
     setConsent(true);
@@ -24,10 +32,10 @@ export default function InitialFlowGate({ children }: { children: React.ReactNod
   // directement vers /onboarding/age sans repasser par ici, et isOnboarded
   // reste vrai pendant ce parcours donc cet effet ne s'y déclenche pas.
   React.useEffect(() => {
-    if (isLoaded && hasConsented && hasSeenWelcome && !isOnboarded && !isOnOnboardingRoute) {
+    if (isLoaded && hasConsented && hasSeenWelcome && !isOnboarded && !isOnOnboardingRoute && !isOnLegalRoute) {
       router.replace('/onboarding/age');
     }
-  }, [isLoaded, hasConsented, hasSeenWelcome, isOnboarded, isOnOnboardingRoute, router]);
+  }, [isLoaded, hasConsented, hasSeenWelcome, isOnboarded, isOnOnboardingRoute, isOnLegalRoute, router]);
 
   if (!isLoaded) {
     return (
@@ -44,7 +52,7 @@ export default function InitialFlowGate({ children }: { children: React.ReactNod
     return <WelcomeScreen onEnter={enterApp} />;
   }
 
-  if (!isOnboarded && !isOnOnboardingRoute) {
+  if (!isOnboarded && !isOnOnboardingRoute && !isOnLegalRoute) {
     // Le useEffect ci-dessus redirige vers /onboarding/age ; on évite un
     // flash de contenu non personnalisé pendant la navigation.
     return (

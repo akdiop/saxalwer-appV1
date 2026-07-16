@@ -4,7 +4,7 @@ import React from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { useApp } from '../../context/appcontext';
+import { LifeSituation, useApp } from '../../context/appcontext';
 import { ARTICLES } from '../../data/articles';
 import { GLOSSARY } from '../../data/glossary';
 import { fetchArticleReadCounts } from '../../utils/articleReads';
@@ -17,9 +17,80 @@ const COLORS = {
 };
 
 const DEFAULT_QUICK_TAGS = ['Contraception', 'Grossesse', 'IST', 'Ménopause', 'Infertilité', 'Post-partum'];
-const CONSULTATION_TAGS = ['Cycle menstruel', 'Douleurs', 'Pertes vaginales', 'Contraception', 'Fertilité', 'Grossesse'];
-const CONSULTATION_ARTICLE_IDS = [26, 25, 20, 10, 16];
-const CONSULTATION_GLOSSARY_TERMS = ['consultation', 'symptômes', 'antécédents', 'diagnostic', 'ordonnance'] as const;
+
+// Labels wolof des tags affichés (le tag français reste la clé utilisée pour
+// la navigation/le filtre dans la bibliothèque) : repris des traductions déjà
+// utilisées dans data/articles.ts (tagsWo) pour rester cohérent avec le reste
+// de l'app plutôt que d'inventer un nouveau vocabulaire.
+const TAG_LABELS_WO: Record<string, string> = {
+  Grossesse: 'Gàtt',
+  'Post-partum': 'Après doom',
+  Alimentation: 'Lekk',
+  Sommeil: 'Nelaw',
+  'Bouffées de chaleur': 'Bouffées chaleur',
+  Douleurs: 'Mettit',
+};
+
+function tagLabel(tag: string, wo: boolean) {
+  return wo ? TAG_LABELS_WO[tag] ?? tag : tag;
+}
+
+type ConsultationProfile = {
+  tags: string[];
+  articleIds: number[];
+  glossaryTerms: string[];
+};
+
+// Le contenu de "Préparer ma consultation" doit correspondre au parcours réel
+// de l'utilisatrice (context.lifeSituation) plutôt qu'à une liste générique :
+// une personne qui essaie de concevoir n'a pas à préparer les mêmes questions
+// qu'une personne enceinte ou en post-partum.
+const DEFAULT_CONSULTATION_PROFILE: ConsultationProfile = {
+  tags: ['Cycle menstruel', 'Douleurs', 'Pertes vaginales', 'Contraception', 'Fertilité', 'Grossesse'],
+  articleIds: [26, 25, 20, 10, 16],
+  glossaryTerms: ['consultation', 'symptômes', 'antécédents', 'diagnostic', 'ordonnance'],
+};
+
+const CONSULTATION_PROFILES: Partial<Record<LifeSituation, ConsultationProfile>> = {
+  cycles: {
+    tags: ['Cycle menstruel', 'Règles', 'Douleurs', 'Ovulation', 'Endométriose'],
+    articleIds: [25, 5, 19, 20, 26],
+    glossaryTerms: ['cycle menstruel', 'dysménorrhée', 'endométriose', 'cycle irrégulier', 'consultation'],
+  },
+  contraception: {
+    tags: ['Contraception', 'IST', 'Urgence', 'Effets secondaires'],
+    articleIds: [1, 17, 4, 20, 26],
+    glossaryTerms: ['contraception', 'DIU', 'pilule', 'pilule du lendemain', 'consultation'],
+  },
+  pregnant: {
+    tags: ['Grossesse', 'Suivi prénatal', 'Symptômes', 'Alimentation'],
+    articleIds: [2, 18, 24, 20, 26],
+    glossaryTerms: ['prénatal', 'échographie', 'grossesse extra-utérine', 'test de grossesse', 'consultation'],
+  },
+  trying: {
+    tags: ['Fertilité', 'Ovulation', 'Conception', 'SOPK'],
+    articleIds: [3, 9, 6, 24, 26],
+    glossaryTerms: ['fertilité', 'ovulation', 'infertilité', 'SOPK', 'consultation'],
+  },
+  postpartum: {
+    tags: ['Post-partum', 'Allaitement', 'Récupération', 'Baby blues'],
+    articleIds: [7, 23, 20, 26, 10],
+    glossaryTerms: ['post-partum', 'allaitement', 'colostrum', 'contractions', 'consultation'],
+  },
+  menopause: {
+    tags: ['Ménopause', 'Bouffées de chaleur', 'Sommeil', 'Hormones'],
+    articleIds: [8, 21, 20, 26, 10],
+    glossaryTerms: ['ménopause', 'hormones', 'aménorrhée', 'symptômes', 'consultation'],
+  },
+};
+
+function getConsultationProfile(lifeSituation: LifeSituation | null): ConsultationProfile {
+  if (lifeSituation && CONSULTATION_PROFILES[lifeSituation]) {
+    return CONSULTATION_PROFILES[lifeSituation] as ConsultationProfile;
+  }
+
+  return DEFAULT_CONSULTATION_PROFILE;
+}
 const CONSULTATION_PREP = [
   {
     icon: 'edit-3',
@@ -55,20 +126,22 @@ function formatTerm(term: string) {
 export default function RessourcesPage() {
   const router = useRouter();
   const params = useLocalSearchParams<{ focus?: string }>();
-  const { language, oralMode } = useApp();
+  const { language, oralMode, lifeSituation } = useApp();
   const wo = language === 'wo';
   const isConsultationFocus = params.focus === 'consultation';
   const [query, setQuery] = React.useState('');
+
+  const consultationProfile = React.useMemo(() => getConsultationProfile(lifeSituation), [lifeSituation]);
 
   const suggestedPool = React.useMemo(() => {
     if (!isConsultationFocus) {
       return ARTICLES;
     }
 
-    return CONSULTATION_ARTICLE_IDS
+    return consultationProfile.articleIds
       .map((id) => ARTICLES.find((article) => article.id === id))
       .filter((article): article is (typeof ARTICLES)[number] => Boolean(article));
-  }, [isConsultationFocus]);
+  }, [isConsultationFocus, consultationProfile]);
 
   const suggested = React.useMemo(() => {
     if (!query.trim()) {
@@ -85,11 +158,11 @@ export default function RessourcesPage() {
 
   const glossaryPreview = React.useMemo(
     () =>
-      CONSULTATION_GLOSSARY_TERMS.map((term) => ({
+      consultationProfile.glossaryTerms.map((term) => ({
         term,
         entry: GLOSSARY[term],
       })),
-    []
+    [consultationProfile]
   );
 
   // "Sujets populaires" doit refléter un usage réel plutôt qu'un ordre figé :
@@ -111,7 +184,7 @@ export default function RessourcesPage() {
   }, []);
 
   const quickTags = React.useMemo(() => {
-    const base = isConsultationFocus ? CONSULTATION_TAGS : DEFAULT_QUICK_TAGS;
+    const base = isConsultationFocus ? consultationProfile.tags : DEFAULT_QUICK_TAGS;
     if (isConsultationFocus || !readCounts) {
       return base;
     }
@@ -130,7 +203,7 @@ export default function RessourcesPage() {
     );
 
     return [...base].sort((a, b) => (readsByTag.get(b) ?? 0) - (readsByTag.get(a) ?? 0));
-  }, [isConsultationFocus, readCounts]);
+  }, [isConsultationFocus, readCounts, consultationProfile]);
 
   function onOpenTag(tag: string) {
     router.push({ pathname: '/bibliotheque', params: { tag } } as any);
@@ -237,7 +310,7 @@ export default function RessourcesPage() {
         <View style={styles.tagsWrap}>
           {quickTags.map((tag) => (
             <Pressable key={tag} style={styles.tag} onPress={() => onOpenTag(tag)}>
-              <Text style={styles.tagText}>{tag}</Text>
+              <Text style={styles.tagText}>{tagLabel(tag, wo)}</Text>
             </Pressable>
           ))}
         </View>

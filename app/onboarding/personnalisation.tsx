@@ -38,6 +38,7 @@ const COLORS = {
 type FeatherIcon = React.ComponentProps<typeof Feather>['name'];
 
 type QuestionKey =
+  | 'fertilityStage'
   | 'ageRange'
   | 'livingContext'
   | 'privacyLevel'
@@ -61,8 +62,48 @@ type Question<T extends string> = {
   options: Option<T>[];
 };
 
-function buildQuestions(wo: boolean): Question<any>[] {
+function buildQuestions(wo: boolean, primaryGoal: string | null): Question<any>[] {
+  const fertilityQuestion: Question<any>[] =
+    primaryGoal === 'Grossesse & Fertilité'
+      ? [
+          {
+            key: 'fertilityStage',
+            title: wo ? 'Foo nekk ci sa yoon jëm ci am doom ?' : 'Où en es-tu dans ton parcours vers la maternité ?',
+            subtitle: wo
+              ? 'Bëgg nanu xam foo nekk ngir àndal ak yow ci jëm-jëm bu neex. Mën nga soppi tontu bii bu ne waxtu.'
+              : "C'est entre nous, et cela nous aide à t'accompagner avec les bons mots dès maintenant. Tu pourras changer cette réponse à tout moment.",
+            options: [
+              {
+                value: 'trying',
+                label: wo ? 'Maa ngi seeti am doom' : 'Je souhaite tomber enceinte',
+                description: wo
+                  ? "Maa ngi waajal walla seeti sama doom, te bëgg naa ndimbal ci jamono jii"
+                  : "Je me prépare ou j'essaie de concevoir, et j'aimerais être accompagnée sur cette période",
+                icon: 'sun',
+              },
+              {
+                value: 'pregnant',
+                label: wo ? 'Maa ngi gatt' : 'Je suis enceinte',
+                description: wo
+                  ? 'Bëgg naa topp sama gatt, semaine ci semaine, ak xel mu dal'
+                  : 'Je veux suivre ma grossesse, semaine après semaine, en toute sérénité',
+                icon: 'smile',
+              },
+              {
+                value: 'difficulty',
+                label: wo ? 'Am naa jafe-jafe ci am doom' : 'J’ai des difficultés à concevoir',
+                description: wo
+                  ? 'Yoon bi gën na gudde ci man, te bëgg naa ndimbal ak wottéef bu neex'
+                  : "Le chemin est plus long que prévu, et j'aimerais du soutien, sans jugement",
+                icon: 'heart',
+              },
+            ],
+          },
+        ]
+      : [];
+
   return [
+    ...fertilityQuestion,
     {
       key: 'ageRange',
       title: wo ? "Ñaata at nga am ?" : "Quelle est ta tranche d'âge ?",
@@ -178,6 +219,7 @@ type Answers = Pick<
   | 'audioPreference'
 > & {
   needsSupportChoice: 'yes' | 'sometimes' | 'no' | null;
+  fertilityStage: 'trying' | 'pregnant' | 'difficulty' | null;
 };
 
 type OptionCardProps = {
@@ -233,6 +275,7 @@ export default function PersonnalisationScreen() {
     setPersonalization,
     setPrivacyConcern,
     setLifeSituation,
+    updateUserProfile,
     saveOrientation,
     completeOnboarding,
     hasCompletedTutorial,
@@ -240,7 +283,7 @@ export default function PersonnalisationScreen() {
     language,
   } = useApp();
   const wo = language === 'wo';
-  const QUESTIONS = useMemo(() => buildQuestions(wo), [wo]);
+  const QUESTIONS = useMemo(() => buildQuestions(wo, primaryGoal), [wo, primaryGoal]);
 
   const screenWidth = Dimensions.get('window').width;
   const translateX = useRef(new Animated.Value(0)).current;
@@ -256,6 +299,7 @@ export default function PersonnalisationScreen() {
     preferredTone: currentPersonalization.preferredTone,
     audioPreference: currentPersonalization.audioPreference,
     needsSupportChoice: currentPersonalization.needsSupport ? 'yes' : null,
+    fertilityStage: null,
   });
 
   useEffect(() => {
@@ -272,7 +316,9 @@ export default function PersonnalisationScreen() {
   const currentValue =
     currentQuestion.key === 'needsSupport'
       ? answers.needsSupportChoice
-      : answers[currentQuestion.key];
+      : currentQuestion.key === 'fertilityStage'
+        ? answers.fertilityStage
+        : answers[currentQuestion.key];
   const isLastQuestion = currentQuestionIndex === QUESTIONS.length - 1;
 
   const continueLabel = useMemo(() => {
@@ -307,6 +353,14 @@ export default function PersonnalisationScreen() {
       return;
     }
 
+    if (currentQuestion.key === 'fertilityStage') {
+      setAnswers((prev) => ({
+        ...prev,
+        fertilityStage: value as Answers['fertilityStage'],
+      }));
+      return;
+    }
+
     setAnswers((prev) => ({
       ...prev,
       [currentQuestion.key]: value,
@@ -324,7 +378,9 @@ export default function PersonnalisationScreen() {
         primaryGoal === 'Cycle & Règles'
           ? 'cycles'
           : primaryGoal === 'Grossesse & Fertilité'
-            ? 'trying'
+            ? answers.fertilityStage === 'pregnant'
+              ? 'pregnant'
+              : 'trying'
             : primaryGoal === 'Ménopause & Transitions'
               ? 'menopause'
               : 'general';
@@ -335,6 +391,9 @@ export default function PersonnalisationScreen() {
           nextPersonalization.privacyLevel === 'very-high'
       );
       setLifeSituation(resolvedSituation);
+      if (answers.fertilityStage) {
+        updateUserProfile({ pregnancyStatus: answers.fertilityStage });
+      }
 
       // Score d'autonomie numérique (06_Contexte_Normes_Silence, items 19-23) :
       // calculé dès la fin de l'onboarding pour proposer le bon mode par
