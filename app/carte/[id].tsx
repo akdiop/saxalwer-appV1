@@ -154,6 +154,7 @@ export default function CenterDetailScreen() {
     ]).start();
   }, [cardFade, cardTranslate]);
 
+  const centerExists = useMemo(() => !!CENTERS_DATA[id ?? ''], [id]);
   const center = useMemo(() => CENTERS_DATA[id ?? '1'] ?? CENTERS_DATA['1'], [id]);
   const typeColor = getTypeColor(center.type);
 
@@ -232,6 +233,26 @@ export default function CenterDetailScreen() {
       ))}
     </View>
   );
+
+  if (!centerExists) {
+    return (
+      <SafeAreaView style={styles.notFoundSafeArea}>
+        <View style={styles.notFoundContainer}>
+          <Text style={styles.notFoundTitle}>{wo ? 'Bérab bi amul' : 'Centre introuvable'}</Text>
+          <Text style={styles.notFoundCopy}>
+            {wo
+              ? 'Mën na ne bérab bi dem na walla jublu ci beneen bopp.'
+              : "Le centre demandé n'est pas disponible pour le moment."}
+          </Text>
+          <Pressable onPress={() => router.push('/carte' as never)} style={styles.notFoundButton}>
+            <Text style={styles.notFoundButtonText}>
+              {wo ? 'Dellusi ci kart bi' : 'Retour à la carte'}
+            </Text>
+          </Pressable>
+        </View>
+      </SafeAreaView>
+    );
+  }
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -568,6 +589,44 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: BASE.beige,
+  },
+  notFoundSafeArea: {
+    flex: 1,
+    backgroundColor: BASE.beige,
+  },
+  notFoundContainer: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 28,
+  },
+  notFoundTitle: {
+    fontSize: 28,
+    lineHeight: 34,
+    color: BASE.deepGreen,
+    fontWeight: '700',
+    textAlign: 'center',
+    marginBottom: 8,
+    fontFamily: Fonts.serif,
+  },
+  notFoundCopy: {
+    fontSize: 14,
+    lineHeight: 22,
+    color: BASE.cocoa,
+    opacity: 0.72,
+    textAlign: 'center',
+  },
+  notFoundButton: {
+    marginTop: 18,
+    paddingHorizontal: 22,
+    paddingVertical: 12,
+    borderRadius: 999,
+    backgroundColor: BASE.deepGreen,
+  },
+  notFoundButtonText: {
+    color: '#FFFFFF',
+    fontSize: 14,
+    fontWeight: '700',
   },
   scroll: {
     flex: 1,

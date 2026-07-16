@@ -3,6 +3,7 @@ import React from 'react';
 import { Platform, AppState as RNAppState } from 'react-native';
 
 import { mapPersonalizationToProfile } from '@/utils/personalizationMapper';
+import { notify } from '@/utils/confirm';
 
 export type GoalId = 'cycle' | 'grossesse' | 'menopause' | 'bienetre';
 export type Language = 'fr' | 'wo';
@@ -482,6 +483,7 @@ const mergeLoadedState = (loadedState: Partial<AppState>): AppState => {
 export function AppProvider({ children }: { children: React.ReactNode }) {
 	const [state, setState] = React.useState<AppState>(defaultState);
 	const [isLoaded, setIsLoaded] = React.useState(false);
+	const hasWarnedPersistFailure = React.useRef(false);
 	const [networkStatus, setNetworkStatus] = React.useState<NetworkStatus>('unknown');
 	const [appLockCode, setAppLockCodeState] = React.useState<string | null>(null);
 	const [isAppLocked, setIsAppLocked] = React.useState(false);
@@ -566,8 +568,21 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		const persistState = async () => {
 			try {
 				await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+				hasWarnedPersistFailure.current = false;
 			} catch (error) {
 				console.error('Failed to save state', error);
+				// Best-effort, une seule fois : sinon chaque frappe/toggle qui
+				// suit un échec (l'effet redéclenche à chaque changement de
+				// state) redéclencherait le même toast en boucle.
+				if (!hasWarnedPersistFailure.current) {
+					hasWarnedPersistFailure.current = true;
+					notify(
+						'SaxalWér',
+						state.language === 'wo'
+							? "Mënuma denc say coppite léegi. Xool ndax sa telefon am na bérab."
+							: "Impossible d'enregistrer tes modifications pour le moment. Vérifie l'espace de stockage disponible sur ton appareil."
+					);
+				}
 			}
 		};
 
