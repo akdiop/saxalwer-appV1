@@ -18,6 +18,23 @@ const COLORS = {
 
 const DEFAULT_QUICK_TAGS = ['Contraception', 'Grossesse', 'IST', 'Ménopause', 'Infertilité', 'Post-partum'];
 
+// Labels wolof des tags affichés (le tag français reste la clé utilisée pour
+// la navigation/le filtre dans la bibliothèque) : repris des traductions déjà
+// utilisées dans data/articles.ts (tagsWo) pour rester cohérent avec le reste
+// de l'app plutôt que d'inventer un nouveau vocabulaire.
+const TAG_LABELS_WO: Record<string, string> = {
+  Grossesse: 'Gàtt',
+  'Post-partum': 'Après doom',
+  Alimentation: 'Lekk',
+  Sommeil: 'Nelaw',
+  'Bouffées de chaleur': 'Bouffées chaleur',
+  Douleurs: 'Mettit',
+};
+
+function tagLabel(tag: string, wo: boolean) {
+  return wo ? TAG_LABELS_WO[tag] ?? tag : tag;
+}
+
 type ConsultationProfile = {
   tags: string[];
   articleIds: number[];
@@ -293,7 +310,7 @@ export default function RessourcesPage() {
         <View style={styles.tagsWrap}>
           {quickTags.map((tag) => (
             <Pressable key={tag} style={styles.tag} onPress={() => onOpenTag(tag)}>
-              <Text style={styles.tagText}>{tag}</Text>
+              <Text style={styles.tagText}>{tagLabel(tag, wo)}</Text>
             </Pressable>
           ))}
         </View>

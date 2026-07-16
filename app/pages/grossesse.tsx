@@ -542,7 +542,7 @@ export default function GrossesseScreen() {
             </View>
             <Text style={styles.dateLabel}>{dueDatePickerSelected ?? (wo ? 'Tannal bés bi' : 'Choisis une date')}</Text>
             <Pressable style={styles.primaryBtn} onPress={saveDueDate}>
-              <Text style={styles.primaryText}>{wo ? 'Save bés bi' : 'Enregistrer cette date'}</Text>
+              <Text style={styles.primaryText}>{wo ? 'Bindal bés bi' : 'Enregistrer cette date'}</Text>
             </Pressable>
             <Pressable style={styles.ghostBtn} onPress={() => setShowDueDateModal(false)}>
               <Text style={styles.ghostText}>{wo ? 'Annuler' : 'Annuler'}</Text>
