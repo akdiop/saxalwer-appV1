@@ -9,8 +9,20 @@ import { useApp } from '../../context/appcontext';
 import { MYTHS_REALITIES } from '../../data/mythsRealities';
 
 export default function MytheOuRealiteScreen() {
-	const [index, setIndex] = useState(0);
-	const { recordMythAnswer, mythsAnswered, knowledgeScore } = useApp();
+	const { recordMythAnswer, mythsAnswered, knowledgeScore, language } = useApp();
+
+	// Sans ça, l'écran rouvre toujours sur la carte n°1 : on tire au hasard
+	// une carte pas encore explorée (pour privilégier la découverte), ou une
+	// carte au hasard dans tout le lot une fois qu'il est entièrement exploré.
+	const [index, setIndex] = useState(() => {
+		const unexploredIndexes = MYTHS_REALITIES.reduce<number[]>((acc, m, i) => {
+			if (!mythsAnswered.includes(m.id)) acc.push(i);
+			return acc;
+		}, []);
+		const pool = unexploredIndexes.length > 0 ? unexploredIndexes : MYTHS_REALITIES.map((_, i) => i);
+		return pool[Math.floor(Math.random() * pool.length)];
+	});
+	const wo = language === 'wo';
 	const card = MYTHS_REALITIES[index];
 
 	const handleNext = () => {
@@ -21,18 +33,23 @@ export default function MytheOuRealiteScreen() {
 		<SafeAreaView style={styles.safeArea}>
 			<ScrollView contentContainerStyle={styles.content}>
 				<BackButton />
-				<Text style={styles.title}>Mythe ou réalité ?</Text>
+				<Text style={styles.title}>{wo ? 'Njaaxum walla dëgg ?' : 'Mythe ou réalité ?'}</Text>
 				<Text style={styles.subtitle}>
-					Devine avant de découvrir la réponse. Une idée reçue à la fois, pour mieux connaître ton corps.
+					{wo
+						? 'Xalaatal balaa nga xam tontu bi. Benn xalaat bu bon ci yoon, ngir gën a xam sa yaram.'
+						: 'Devine avant de découvrir la réponse. Une idée reçue à la fois, pour mieux connaître ton corps.'}
 				</Text>
 
 				<View style={styles.scoreBanner}>
 					<Text style={styles.scoreBannerText}>
-						{mythsAnswered.length} / {MYTHS_REALITIES.length} idées explorées · {knowledgeScore} points de
-						connaissance
+						{wo
+							? `${mythsAnswered.length} / ${MYTHS_REALITIES.length} xalaat yu seetlu · ${knowledgeScore} point xam-xam`
+							: `${mythsAnswered.length} / ${MYTHS_REALITIES.length} idées explorées · ${knowledgeScore} points de connaissance`}
 					</Text>
 					<Text style={styles.scoreBannerHint}>
-						Chaque point te rapproche de futures récompenses (kits d&apos;hygiène, etc.).
+						{wo
+							? 'Point bu ne dafay la jege njariñ yu ci kanam (kits hygiène, jsts.).'
+							: "Chaque point te rapproche de futures récompenses (kits d'hygiène, etc.)."}
 					</Text>
 				</View>
 
@@ -43,6 +60,7 @@ export default function MytheOuRealiteScreen() {
 						total={MYTHS_REALITIES.length}
 						onNext={handleNext}
 						onAnswer={() => recordMythAnswer(card.id)}
+						language={language}
 					/>
 				) : null}
 			</ScrollView>

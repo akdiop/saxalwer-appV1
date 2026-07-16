@@ -94,12 +94,20 @@ export function computeDigitalAutonomy(
     input.audioPreference === 'sometimes' ||
     level === 'accompagnee';
 
+  const wo = input.language === 'wo';
+
   const explanation =
     level === 'autonome'
-      ? "Tu navigues à l'aise : le mode complet te donne accès à toutes les rubriques, filtres et détails."
+      ? wo
+        ? "Danga dox bu baax : mode bu mat bi jox na la yoon bépp rubrik, filtre ak detay."
+        : "Tu navigues à l'aise : le mode complet te donne accès à toutes les rubriques, filtres et détails."
       : level === 'intermediaire'
-        ? "Un parcours guidé, avec des étapes claires et l'audio disponible, peut rendre l'expérience plus confortable."
-        : "Le mode simplifié met en avant de gros boutons, peu de texte et l'audio, pour avancer pas à pas et sans pression.";
+        ? wo
+          ? "Benn yoon bu ñu koy àndal, ak etap yu leer ak baat bu ñu mën a dégg, mën na gën a woyof."
+          : "Un parcours guidé, avec des étapes claires et l'audio disponible, peut rendre l'expérience plus confortable."
+        : wo
+          ? "Mode bu woyofal bi day wone boppi-bëj yu réy, tëdd bataaxal, ak baat, ngir dox ndànk ndànk."
+          : "Le mode simplifié met en avant de gros boutons, peu de texte et l'audio, pour avancer pas à pas et sans pression.";
 
   return { score, level, recommendedMode, suggestAudio, explanation };
 }

@@ -45,7 +45,8 @@ export default function LegalScreen() {
   const router = useRouter();
   const pathname = usePathname();
   const { language } = useApp();
-  const head = HEADER[language === 'wo' ? 'wo' : 'fr'];
+  const wo = language === 'wo';
+  const head = HEADER[wo ? 'wo' : 'fr'];
 
   const [activeSlug, setActiveSlug] = React.useState<LegalDocument['slug']>(
     () => PATH_TO_SLUG[pathname] ?? 'avertissement-medical'
@@ -68,8 +69,8 @@ export default function LegalScreen() {
 
           <View style={styles.headerText}>
             <Text style={styles.eyebrow}>{head.eyebrow}</Text>
-            <Text style={styles.title}>{activeDoc.title}</Text>
-            <Text style={styles.subtitle}>{activeDoc.updated}</Text>
+            <Text style={styles.title}>{(wo && activeDoc.titleWo) || activeDoc.title}</Text>
+            <Text style={styles.subtitle}>{(wo && activeDoc.updatedWo) || activeDoc.updated}</Text>
           </View>
         </View>
 
@@ -87,7 +88,9 @@ export default function LegalScreen() {
                 onPress={() => setActiveSlug(doc.slug)}
                 style={[styles.tab, active && styles.tabActive]}
               >
-                <Text style={[styles.tabText, active && styles.tabTextActive]}>{doc.title}</Text>
+                <Text style={[styles.tabText, active && styles.tabTextActive]}>
+                  {(wo && doc.titleWo) || doc.title}
+                </Text>
               </Pressable>
             );
           })}
@@ -96,8 +99,8 @@ export default function LegalScreen() {
         <View style={styles.sectionList}>
           {activeDoc.sections.map((section) => (
             <View key={section.heading} style={styles.sectionCard}>
-              <Text style={styles.sectionTitle}>{section.heading}</Text>
-              <Text style={styles.sectionBody}>{section.body}</Text>
+              <Text style={styles.sectionTitle}>{(wo && section.headingWo) || section.heading}</Text>
+              <Text style={styles.sectionBody}>{(wo && section.bodyWo) || section.body}</Text>
             </View>
           ))}
         </View>
@@ -110,7 +113,7 @@ export default function LegalScreen() {
           >
             <Ionicons name="open-outline" size={15} color={COLORS.deepGreen} />
             <Text style={styles.canonicalLinkText}>
-              {language === 'wo'
+              {wo
                 ? 'Xoolal version bu wóor bi ci www.saxalwer.com'
                 : 'Consulter la version de référence sur www.saxalwer.com'}
             </Text>

@@ -10,6 +10,7 @@ type NeedCardProps = {
   selected?: boolean;
   badge?: 'principal' | 'secondaire';
   onPress: () => void;
+  language?: 'fr' | 'wo';
 };
 
 const TONES = {
@@ -36,8 +37,8 @@ const TONES = {
 } as const;
 
 const BADGES = {
-  principal: { label: 'Principal', background: '#1A3C34', color: '#FFFFFF' },
-  secondaire: { label: 'Secondaire', background: '#D39B83', color: '#FFFFFF' },
+  principal: { label: 'Principal', labelWo: 'Njëkk', background: '#1A3C34', color: '#FFFFFF' },
+  secondaire: { label: 'Secondaire', labelWo: 'Ci ëllëg', background: '#D39B83', color: '#FFFFFF' },
 } as const;
 
 export default function NeedCard({
@@ -48,9 +49,11 @@ export default function NeedCard({
   selected = false,
   badge,
   onPress,
+  language = 'fr',
 }: NeedCardProps) {
   const tone = TONES[tint];
   const badgeStyle = badge ? BADGES[badge] : null;
+  const badgeLabel = badgeStyle ? (language === 'wo' ? badgeStyle.labelWo : badgeStyle.label) : null;
 
   return (
     <Pressable
@@ -68,7 +71,7 @@ export default function NeedCard({
       <View style={styles.topRow}>
         {badgeStyle ? (
           <View style={[styles.badge, { backgroundColor: badgeStyle.background }]}>
-            <Text style={[styles.badgeText, { color: badgeStyle.color }]}>{badgeStyle.label}</Text>
+            <Text style={[styles.badgeText, { color: badgeStyle.color }]}>{badgeLabel}</Text>
           </View>
         ) : (
           <View style={[styles.iconWrap, { backgroundColor: tone.iconBg }]}>

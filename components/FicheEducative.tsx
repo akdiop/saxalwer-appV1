@@ -12,10 +12,12 @@ const SERIF = Platform.OS === 'ios' ? 'CormorantGaramond-Bold' : 'serif';
 type Props = {
 	fiche: FicheHighlight;
 	articleTitle: string;
+	language?: 'fr' | 'wo';
 };
 
-export default function FicheEducative({ fiche, articleTitle }: Props) {
+export default function FicheEducative({ fiche, articleTitle, language = 'fr' }: Props) {
 	const [isSharing, setIsSharing] = useState(false);
+	const wo = language === 'wo';
 
 	const handleShare = async () => {
 		if (isSharing) return;
@@ -24,7 +26,10 @@ export default function FicheEducative({ fiche, articleTitle }: Props) {
 			await shareFicheAsPdf(fiche, articleTitle);
 		} catch (error) {
 			console.error('Failed to export fiche as PDF', error);
-			notify('SaxalWér', "Impossible de générer le PDF pour le moment. Réessaie plus tard.");
+			notify(
+				'SaxalWér',
+				wo ? "Mënuma generé PDF bi léegi. Jéema ci kanam." : "Impossible de générer le PDF pour le moment. Réessaie plus tard."
+			);
 		} finally {
 			setIsSharing(false);
 		}
@@ -33,48 +38,52 @@ export default function FicheEducative({ fiche, articleTitle }: Props) {
 	return (
 		<View style={styles.card}>
 			<View style={styles.headRow}>
-				<Text style={styles.pill}>{fiche.pill}</Text>
+				<Text style={styles.pill}>{(wo && fiche.pillWo) || fiche.pill}</Text>
 				<Pressable
 					onPress={() => void handleShare()}
 					disabled={isSharing}
 					style={({ pressed }) => [styles.shareButton, pressed && styles.shareButtonPressed]}
 					accessibilityRole="button"
-					accessibilityLabel="Partager cette fiche en PDF"
+					accessibilityLabel={wo ? 'Séddoo fiche bii ci PDF' : 'Partager cette fiche en PDF'}
 				>
 					<Ionicons name="share-outline" size={16} color={colors.deepGreen} />
 					<Text style={styles.shareButtonText}>{isSharing ? '...' : 'PDF'}</Text>
 				</Pressable>
 			</View>
-			<Text style={styles.subtitle}>{fiche.subtitle}</Text>
-			<Text style={styles.intro}>{fiche.intro}</Text>
+			<Text style={styles.subtitle}>{(wo && fiche.subtitleWo) || fiche.subtitle}</Text>
+			<Text style={styles.intro}>{(wo && fiche.introWo) || fiche.intro}</Text>
 
-			<Text style={styles.eyebrow}>L&rsquo;essentiel</Text>
+			<Text style={styles.eyebrow}>{wo ? 'Lu am solo' : "L’essentiel"}</Text>
 			{fiche.points.map((point, index) => (
 				<View key={index} style={styles.point}>
 					<View style={styles.pointIconWrap}>
 						<Ionicons name={point.icon} size={18} color={colors.copper} />
 					</View>
-					<Text style={styles.pointText}>{point.text}</Text>
+					<Text style={styles.pointText}>{(wo && point.textWo) || point.text}</Text>
 				</View>
 			))}
 
 			<View style={styles.retain}>
 				<Ionicons name="sparkles-outline" size={20} color="#E8C9A6" style={styles.retainIcon} />
 				<Text style={styles.retainText}>
-					<Text style={styles.retainBold}>À retenir. </Text>
-					{fiche.retain}
+					<Text style={styles.retainBold}>{wo ? 'Fàttalikoo. ' : 'À retenir. '}</Text>
+					{(wo && fiche.retainWo) || fiche.retain}
 				</Text>
 			</View>
 
 			<View style={styles.consult}>
 				<View style={styles.consultHead}>
 					<Ionicons name="warning-outline" size={18} color={colors.copper} />
-					<Text style={styles.consultHeadText}>Quand consulter ?</Text>
+					<Text style={styles.consultHeadText}>{wo ? 'Kañ nga war a dem ci doktoor ?' : 'Quand consulter ?'}</Text>
 				</View>
-				<Text style={styles.consultText}>{fiche.consult}</Text>
+				<Text style={styles.consultText}>{(wo && fiche.consultWo) || fiche.consult}</Text>
 			</View>
 
-			<Text style={styles.disclaimer}>Information à visée éducative. Ne remplace pas une consultation médicale.</Text>
+			<Text style={styles.disclaimer}>
+				{wo
+					? 'Xibaar bii ngir jàng rekk la. Wuutewul benn consultation ak doktoor.'
+					: 'Information à visée éducative. Ne remplace pas une consultation médicale.'}
+			</Text>
 		</View>
 	);
 }

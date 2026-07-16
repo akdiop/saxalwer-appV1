@@ -15,6 +15,7 @@ type HamburgerMenuProps = {
   onToggleOral?: () => void;
   /** Mode Simplifié masque les fonctionnalités avancées (feuille 11_Experience_Utilisatrice). */
   experienceMode?: 'guide' | 'complet';
+  language?: 'fr' | 'wo';
 };
 
 // Routes réservées au Mode Complet, d'après la matrice mode_guide=Non de
@@ -116,8 +117,12 @@ export default function HamburgerMenu({
   oralMode,
   onToggleOral,
   experienceMode = 'complet',
+  language = 'fr',
 }: HamburgerMenuProps) {
   if (!isOpen) return null;
+
+  const wo = language === 'wo';
+  const menuSections = getMenuSections(wo);
 
   const visibleSections =
     experienceMode === 'guide'
@@ -135,7 +140,7 @@ export default function HamburgerMenu({
       <View style={styles.panel}>
         <View style={styles.menuHeader}>
           <Text style={styles.menuLogo}><Text style={{ color: C.deepGreen }}>Saxal</Text><Text style={{ color: C.terracotta }}>Wér</Text></Text>
-          <Text style={styles.menuSlogan}>Ta santé, ta force</Text>
+          <Text style={styles.menuSlogan}>{wo ? 'Sa wér-gu-yaram, sa doole' : 'Ta santé, ta force'}</Text>
           <Pressable style={styles.menuCloseBtn} onPress={onClose}>
             <Feather name="x" size={22} color={C.cocoa} />
           </Pressable>
@@ -144,13 +149,13 @@ export default function HamburgerMenu({
         <View style={styles.switchBlock}>
           <View style={styles.switchRow}>
             <MaterialCommunityIcons name="weather-night" size={20} color={C.cocoa} style={{ marginRight: 8 }} />
-            <Text style={styles.switchLabel}>Mode discret</Text>
+            <Text style={styles.switchLabel}>{wo ? 'Mode Nëbbu' : 'Mode discret'}</Text>
             <View style={{ flex: 1 }} />
             <Switch value={!!discreteMode} onValueChange={onToggleDiscrete} trackColor={{ false: '#E6DED6', true: '#B5622A' }} thumbColor={discreteMode ? C.terracotta : '#FFF'} />
           </View>
           <View style={styles.switchRow}>
             <MaterialCommunityIcons name="headphones" size={20} color={C.cocoa} style={{ marginRight: 8 }} />
-            <Text style={styles.switchLabel}>Mode écouter</Text>
+            <Text style={styles.switchLabel}>{wo ? 'Mode déglu' : 'Mode écouter'}</Text>
             <View style={{ flex: 1 }} />
             <Switch value={!!oralMode} onValueChange={onToggleOral} trackColor={{ false: '#E6DED6', true: '#A7C2B6' }} thumbColor={oralMode ? C.deepGreen : '#FFF'} />
           </View>
