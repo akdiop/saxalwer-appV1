@@ -24,6 +24,7 @@ import { LocationFinder } from '../components/article/LocationFinder';
 import UrgencyBadge from '../components/UrgencyBadge';
 import type { UrgencyLevel } from '../constants/urgency';
 import { notify } from '../utils/confirm';
+import { secureStorage } from '../utils/secureStorage';
 import {
     useApp,
     type GoalId,
@@ -46,6 +47,9 @@ import {
     getSensitiveChatSupportLines,
     getSensitiveLocationTags,
 } from '../utils/sensitiveOrientation';
+
+const CHAT_HISTORY_KEY = 'saxalwer_chat_history';
+const CHAT_HISTORY_MAX_MESSAGES = 60;
 
 const C = {
   deepGreen: '#1A3C34',
@@ -1213,6 +1217,7 @@ export default function ChatScreen() {
 
   const [input, setInput] = useState(initialDraft);
   const [messages, setMessages] = useState<Message[]>([]);
+  const [historyLoaded, setHistoryLoaded] = useState(false);
   const [isTyping, setIsTyping] = useState(false);
   const [showChips, setShowChips] = useState(true);
   const [activeChipCat, setActiveChipCat] = useState(0);
@@ -1327,8 +1332,31 @@ export default function ChatScreen() {
     wo,
   ]);
 
+  // Restaure la conversation précédente (secureStorage, comme les
+  // rendez-vous) avant de proposer le message de bienvenue : sans ça,
+  // quitter l'écran (retour, appel entrant, fermeture) effaçait tout
+  // l'historique, y compris les conseils déjà donnés.
   useEffect(() => {
-    if (messages.length === 0) {
+    let cancelled = false;
+    secureStorage
+      .getJSON<Message[]>(CHAT_HISTORY_KEY)
+      .then((stored) => {
+        if (cancelled) return;
+        if (stored && stored.length > 0) {
+          setMessages(stored);
+        }
+      })
+      .catch(() => undefined)
+      .finally(() => {
+        if (!cancelled) setHistoryLoaded(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (historyLoaded && messages.length === 0) {
       setMessages([
         {
           id: 'welcome',
@@ -1343,7 +1371,14 @@ export default function ChatScreen() {
         },
       ]);
     }
-  }, [buildWelcomeText, lifeStage, messages.length, personalization, sensitiveOrientation]);
+  }, [buildWelcomeText, historyLoaded, lifeStage, messages.length, personalization, sensitiveOrientation]);
+
+  useEffect(() => {
+    if (!historyLoaded) return;
+    secureStorage
+      .setJSON(CHAT_HISTORY_KEY, messages.slice(-CHAT_HISTORY_MAX_MESSAGES))
+      .catch(() => undefined);
+  }, [messages, historyLoaded]);
 
   useEffect(() => {
     if (activeChipCat >= chipCategories.length) {
