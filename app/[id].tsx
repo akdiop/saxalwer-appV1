@@ -406,7 +406,7 @@ export default function ArticleDetailScreen() {
 
         <Pressable
           onPress={async () => {
-            await saveMyFiche(article);
+            await saveMyFiche(article, language);
             notify(
               wo ? 'Fiche denc na' : 'Fiche créée',
               wo

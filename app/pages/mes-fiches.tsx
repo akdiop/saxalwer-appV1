@@ -13,6 +13,7 @@ import {
 } from 'react-native';
 
 import { Fonts } from '../../constants/theme';
+import { useApp } from '../../context/appcontext';
 import { confirmAction, notify } from '../../utils/confirm';
 import {
   ficheToHtml,
@@ -35,6 +36,8 @@ const COLORS = {
 
 export default function MesFichesScreen() {
   const router = useRouter();
+  const { language } = useApp();
+  const wo = language === 'wo';
   const [fiches, setFiches] = React.useState<MyFiche[]>([]);
   const [expandedId, setExpandedId] = React.useState<string | null>(null);
 
@@ -48,7 +51,7 @@ export default function MesFichesScreen() {
     try {
       await Share.share({ message: ficheToText(fiche), title: fiche.title });
     } catch {
-      notify('Partage', 'Impossible de partager sur cet appareil.');
+      notify(wo ? 'Séddoo' : 'Partage', wo ? 'Manul a séddoo ci appareil bii.' : 'Impossible de partager sur cet appareil.');
     }
   };
 
@@ -68,9 +71,10 @@ export default function MesFichesScreen() {
 
   const handleDelete = async (fiche: MyFiche) => {
     const confirmed = await confirmAction({
-      title: 'Supprimer cette fiche ?',
+      title: wo ? 'Far fiche bii ?' : 'Supprimer cette fiche ?',
       message: fiche.title,
-      confirmLabel: 'Supprimer',
+      confirmLabel: wo ? 'Far' : 'Supprimer',
+      cancelLabel: wo ? 'Bàyyi' : 'Annuler',
       destructive: true,
     });
     if (confirmed) {
@@ -87,16 +91,17 @@ export default function MesFichesScreen() {
             onPress={() => router.back()}
             style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}
             accessibilityRole="button"
-            accessibilityLabel="Retour"
+            accessibilityLabel={wo ? 'Delluwaat' : 'Retour'}
           >
             <Feather name="arrow-left" size={18} color={COLORS.deepGreen} />
           </Pressable>
           <View style={styles.headerText}>
-            <Text style={styles.eyebrow}>Mon espace</Text>
-            <Text style={styles.title}>Mes fiches</Text>
+            <Text style={styles.eyebrow}>{wo ? 'Sama bérab' : 'Mon espace'}</Text>
+            <Text style={styles.title}>{wo ? 'Sama fiches' : 'Mes fiches'}</Text>
             <Text style={styles.subtitle}>
-              Les fiches synthétiques que tu as créées depuis les articles — à relire, partager ou
-              imprimer avant une consultation.
+              {wo
+                ? 'Fiches yu woyof yi nga sos jóge ci artikal yi — ngir jàngaat, séddoo walla print bala benn consultation.'
+                : 'Les fiches synthétiques que tu as créées depuis les articles — à relire, partager ou imprimer avant une consultation.'}
             </Text>
           </View>
         </View>
@@ -104,16 +109,17 @@ export default function MesFichesScreen() {
         {fiches.length === 0 ? (
           <View style={styles.emptyCard}>
             <MaterialCommunityIcons name="file-star-outline" size={34} color={COLORS.copper} />
-            <Text style={styles.emptyTitle}>Aucune fiche pour l’instant</Text>
+            <Text style={styles.emptyTitle}>{wo ? 'Amul benn fiche fii léegi' : 'Aucune fiche pour l’instant'}</Text>
             <Text style={styles.emptyText}>
-              Ouvre un article de la bibliothèque et appuie sur « Créer ma fiche synthétique » :
-              elle apparaîtra ici.
+              {wo
+                ? 'Ubbi benn artikal ci bibliotheque bi te bësal « Sos sama fiche bu woyof » : dina feeñ fii.'
+                : 'Ouvre un article de la bibliothèque et appuie sur « Créer ma fiche synthétique » : elle apparaîtra ici.'}
             </Text>
             <Pressable
               onPress={() => router.push('/bibliotheque' as never)}
               style={({ pressed }) => [styles.emptyButton, pressed && styles.pressed]}
             >
-              <Text style={styles.emptyButtonText}>Explorer la bibliothèque</Text>
+              <Text style={styles.emptyButtonText}>{wo ? 'Seetlu bibliotheque bi' : 'Explorer la bibliothèque'}</Text>
             </Pressable>
           </View>
         ) : (
@@ -129,7 +135,7 @@ export default function MesFichesScreen() {
                     <Text style={styles.fichePill}>{fiche.pill}</Text>
                     <Text style={styles.ficheTitle}>{fiche.title}</Text>
                     <Text style={styles.ficheDate}>
-                      {new Date(fiche.createdAt).toLocaleDateString('fr-FR')}
+                      {new Date(fiche.createdAt).toLocaleDateString(wo ? 'fr-SN' : 'fr-FR')}
                     </Text>
                   </View>
                   <Feather
@@ -142,7 +148,7 @@ export default function MesFichesScreen() {
                 {expanded ? (
                   <View style={styles.ficheBody}>
                     <Text style={styles.ficheIntro}>{fiche.intro}</Text>
-                    <Text style={styles.ficheSection}>L’ESSENTIEL</Text>
+                    <Text style={styles.ficheSection}>{wo ? 'LU AM SOLO' : 'L’ESSENTIEL'}</Text>
                     {fiche.points.map((point, index) => (
                       <View key={index} style={styles.pointRow}>
                         <Text style={styles.pointBullet}>•</Text>
@@ -151,13 +157,13 @@ export default function MesFichesScreen() {
                     ))}
                     {fiche.retain ? (
                       <View style={styles.retainBox}>
-                        <Text style={styles.retainLabel}>À retenir</Text>
+                        <Text style={styles.retainLabel}>{wo ? 'Bàyyi ci xol' : 'À retenir'}</Text>
                         <Text style={styles.retainText}>{fiche.retain}</Text>
                       </View>
                     ) : null}
                     {fiche.consult ? (
                       <View style={styles.consultBox}>
-                        <Text style={styles.consultLabel}>Quand consulter ?</Text>
+                        <Text style={styles.consultLabel}>{wo ? 'Kañ nga wara wër doktoor ?' : 'Quand consulter ?'}</Text>
                         <Text style={styles.consultText}>{fiche.consult}</Text>
                       </View>
                     ) : null}
@@ -170,7 +176,7 @@ export default function MesFichesScreen() {
                     style={({ pressed }) => [styles.actionButton, pressed && styles.pressed]}
                   >
                     <Feather name="share-2" size={14} color={COLORS.deepGreen} />
-                    <Text style={styles.actionText}>Partager</Text>
+                    <Text style={styles.actionText}>{wo ? 'Séddoo' : 'Partager'}</Text>
                   </Pressable>
                   <Pressable
                     onPress={() => handleExportPdf(fiche)}
@@ -178,7 +184,7 @@ export default function MesFichesScreen() {
                   >
                     <Feather name="printer" size={14} color={COLORS.deepGreen} />
                     <Text style={styles.actionText}>
-                      {Platform.OS === 'web' ? 'PDF / Imprimer' : 'Exporter'}
+                      {Platform.OS === 'web' ? 'PDF / Imprimer' : (wo ? 'Yebal' : 'Exporter')}
                     </Text>
                   </Pressable>
                   <Pressable
@@ -186,7 +192,7 @@ export default function MesFichesScreen() {
                     style={({ pressed }) => [styles.actionButton, pressed && styles.pressed]}
                   >
                     <Feather name="book-open" size={14} color={COLORS.deepGreen} />
-                    <Text style={styles.actionText}>Article</Text>
+                    <Text style={styles.actionText}>{wo ? 'Artikal' : 'Article'}</Text>
                   </Pressable>
                   <Pressable
                     onPress={() => handleDelete(fiche)}
