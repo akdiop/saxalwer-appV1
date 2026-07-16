@@ -416,7 +416,11 @@ function ProfilContent() {
                         : 'Ajoute ton statut et ton terme dans le profil'
                   }
                   onPress={() =>
-                    router.push((userProfile.pregnancyStatus === 'pregnant' ? '/grossesse' : '/edit-profile') as never)
+                    router.push(
+                      (userProfile.pregnancyStatus === 'pregnant' || userProfile.pregnancyStatus === 'postpartum'
+                        ? '/grossesse'
+                        : '/edit-profile') as never
+                    )
                   }
                 />
               </View>
