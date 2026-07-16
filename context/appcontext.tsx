@@ -192,6 +192,8 @@ export interface CycleData {
 export interface PregnancyData {
 	dueDate: string | null;
 	dailyLogs: Record<string, DailyLog>;
+	/** Items cochés par checklist (ex. "monthly", "maternity-bag", "appointments"). */
+	checklists: Record<string, string[]>;
 }
 
 interface AppState {
@@ -385,6 +387,7 @@ const defaultState: AppState = {
 	pregnancyData: {
 		dueDate: null,
 		dailyLogs: {},
+		checklists: {},
 	},
 	personalization: {
 		ageRange: null,

@@ -1,6 +1,6 @@
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Modal,
   Pressable,
@@ -72,6 +72,14 @@ function formatMonthYear(date: Date) {
   return new Intl.DateTimeFormat('fr-FR', {
     month: 'long',
     year: 'numeric',
+  }).format(date);
+}
+
+function formatShortDate(date: Date) {
+  return new Intl.DateTimeFormat('fr-FR', {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'long',
   }).format(date);
 }
 
@@ -219,6 +227,93 @@ export default function TrackerScreen() {
       }) ?? null,
     [cycleDay]
   );
+
+  // Prévision des prochaines règles : on avance par tranches de
+  // cycleLengthValue depuis la dernière date connue jusqu'à dépasser
+  // aujourd'hui, plutôt que de se fier uniquement à cycleDay (qui ne capture
+  // qu'un seul cycle en cours).
+  const nextPeriodDate = useMemo(() => {
+    if (!cd.lastPeriodDate) return null;
+    const lastPeriod = new Date(`${cd.lastPeriodDate}T00:00:00`);
+    let next = new Date(lastPeriod.getTime() + cycleLengthValue * 86400000);
+    while (next.getTime() < today.getTime()) {
+      next = new Date(next.getTime() + cycleLengthValue * 86400000);
+    }
+    return next;
+  }, [cd.lastPeriodDate, cycleLengthValue, today]);
+
+  const daysUntilNextPeriod = useMemo(() => {
+    if (!nextPeriodDate) return null;
+    return Math.round((nextPeriodDate.getTime() - today.getTime()) / 86400000);
+  }, [nextPeriodDate, today]);
+
+  const isOvulationDay = useCallback(
+    (date: Date) => {
+      if (!cd.lastPeriodDate) return false;
+      const lastPeriod = new Date(`${cd.lastPeriodDate}T00:00:00`);
+      const daysSince = Math.floor((date.getTime() - lastPeriod.getTime()) / 86400000);
+      if (daysSince < 0) return false;
+      const dayInCycle = (daysSince % cycleLengthValue) + 1;
+      const range = PHASE_DAY_RANGES.ovulation;
+      return dayInCycle >= range[0] && dayInCycle <= range[1];
+    },
+    [cd.lastPeriodDate, cycleLengthValue]
+  );
+
+  // "Jour le plus fertile" prévu = milieu de la fenêtre d'ovulation (env. 14
+  // jours avant les prochaines règles), utilisé pour la légende sous le
+  // calendrier plutôt qu'une bulle interactive.
+  const predictedOvulationDateKey = useMemo(() => {
+    if (!nextPeriodDate) return null;
+    const [start, end] = PHASE_DAY_RANGES.ovulation;
+    const midDayInCycle = Math.round((start + end) / 2);
+    const daysBeforeNextPeriod = cycleLengthValue - (midDayInCycle - 1);
+    const ovulationDate = new Date(nextPeriodDate.getTime() - daysBeforeNextPeriod * 86400000);
+    return toDateKey(ovulationDate);
+  }, [nextPeriodDate, cycleLengthValue]);
+
+  // Historique de régularité (façon "Mon cycle" de Flo) : dérivé des jours de
+  // règles déjà enregistrés (cd.periodDates), regroupés en "runs" consécutifs
+  // représentant chaque période.
+  const cycleStats = useMemo(() => {
+    const sorted = [...(cd.periodDates || [])].sort();
+    const runs: string[][] = [];
+    for (const dateKey of sorted) {
+      const lastRun = runs[runs.length - 1];
+      if (lastRun) {
+        const prevDate = new Date(`${lastRun[lastRun.length - 1]}T00:00:00`);
+        const currDate = new Date(`${dateKey}T00:00:00`);
+        const diffDays = Math.round((currDate.getTime() - prevDate.getTime()) / 86400000);
+        if (diffDays <= 1) {
+          lastRun.push(dateKey);
+          continue;
+        }
+      }
+      runs.push([dateKey]);
+    }
+
+    if (runs.length === 0) return null;
+
+    const periodLengths = runs.map((run) => run.length);
+    const lastPeriodLength = periodLengths[periodLengths.length - 1];
+
+    const cycleLengths: number[] = [];
+    for (let i = 1; i < runs.length; i += 1) {
+      const prevStart = new Date(`${runs[i - 1][0]}T00:00:00`);
+      const currStart = new Date(`${runs[i][0]}T00:00:00`);
+      cycleLengths.push(Math.round((currStart.getTime() - prevStart.getTime()) / 86400000));
+    }
+
+    if (cycleLengths.length === 0) {
+      return { lastPeriodLength, lastCycleLength: null, cycleVariation: null };
+    }
+
+    const recentCycleLengths = cycleLengths.slice(-6);
+    const lastCycleLength = recentCycleLengths[recentCycleLengths.length - 1];
+    const cycleVariation = Math.max(...recentCycleLengths) - Math.min(...recentCycleLengths);
+
+    return { lastPeriodLength, lastCycleLength, cycleVariation };
+  }, [cd.periodDates]);
 
   const handleSelectJournalDate = (key: string) => {
     setSelectedDateKey(key);
@@ -471,6 +566,31 @@ export default function TrackerScreen() {
               </Pressable>
             </View>
 
+            {isCycleConfigured && nextPeriodDate && daysUntilNextPeriod !== null ? (
+              <View style={[styles.countdownCard, discreteMode && styles.blurred]}>
+                <View style={styles.countdownIconWrap}>
+                  <Feather name="droplet" size={20} color={BASE.terracotta} />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.countdownLabel}>{wo ? 'Règles yu ëllëg yi' : 'Prochaines règles'}</Text>
+                  <Text style={styles.countdownValue}>
+                    {daysUntilNextPeriod <= 0
+                      ? wo
+                        ? "Tey"
+                        : "Aujourd'hui"
+                      : daysUntilNextPeriod === 1
+                        ? wo
+                          ? 'Suba'
+                          : 'Demain'
+                        : wo
+                          ? `Ci ${daysUntilNextPeriod} fan`
+                          : `Dans ${daysUntilNextPeriod} jours`}
+                  </Text>
+                  <Text style={styles.countdownDate}>{formatShortDate(nextPeriodDate)}</Text>
+                </View>
+              </View>
+            ) : null}
+
             <View style={[styles.card, discreteMode && styles.blurred]}>
               <View style={styles.monthPickerHeader}>
                 <Text style={styles.monthPickerTitle}>{formatMonthYear(viewMonth)}</Text>
@@ -511,6 +631,8 @@ export default function TrackerScreen() {
                   const key = toDateKey(day);
                   const isToday = key === toDateKey(today);
                   const isPeriodDay = periodDatesSet.has(key);
+                  const isPredictedOvulation = key === predictedOvulationDateKey;
+                  const isFertileDay = !isPeriodDay && (isPredictedOvulation || isOvulationDay(day));
 
                   return (
                     <Pressable
@@ -519,19 +641,26 @@ export default function TrackerScreen() {
                       style={[
                         styles.periodDayCell,
                         isToday && !isPeriodDay && styles.periodDayCellToday,
+                        isFertileDay && styles.periodDayCellFertile,
+                        isPredictedOvulation && styles.periodDayCellOvulation,
                         isPeriodDay && styles.periodDayCellPeriod,
                       ]}
                       accessibilityRole="button"
                       accessibilityLabel={
                         isPeriodDay
                           ? `Retirer le ${day.getDate()} des jours de règles`
-                          : `Marquer le ${day.getDate()} comme jour de règles`
+                          : isPredictedOvulation
+                            ? `${day.getDate()} : prévision du jour de l'ovulation`
+                            : isFertileDay
+                              ? `${day.getDate()} : jour prévu dans la fenêtre fertile`
+                              : `Marquer le ${day.getDate()} comme jour de règles`
                       }
                     >
                       <Text
                         style={[
                           styles.periodDayText,
                           isToday && !isPeriodDay && styles.periodDayTextToday,
+                          isFertileDay && styles.periodDayTextFertile,
                           isPeriodDay && styles.periodDayTextSelected,
                         ]}
                       >
@@ -546,7 +675,111 @@ export default function TrackerScreen() {
                   ? 'Bësal benn bés ngir won walla wàññi bés yu sonn.'
                   : 'Touche un jour pour le marquer (ou le retirer) comme jour de règles.'}
               </Text>
+              {isCycleConfigured && predictedOvulationDateKey ? (
+                <View style={styles.ovulationLegendRow}>
+                  <View style={styles.ovulationLegendDot} />
+                  <Text style={styles.ovulationLegendText}>
+                    {wo
+                      ? `Waxtu bu gën a fertile, prévision ci ovulation bés bu ${formatShortDate(new Date(`${predictedOvulationDateKey}T00:00:00`))}`
+                      : `Fenêtre fertile — prévision du jour de l'ovulation le ${formatShortDate(new Date(`${predictedOvulationDateKey}T00:00:00`))}`}
+                  </Text>
+                </View>
+              ) : null}
             </View>
+
+            {cycleStats ? (
+              <View style={[styles.card, discreteMode && styles.blurred]}>
+                <Text style={styles.cardTitle}>{wo ? 'Résumé bu sa cycle' : 'Résumé de ton cycle'}</Text>
+                <View style={styles.statsList}>
+                  <View style={styles.statsRow}>
+                    <Text style={styles.statsLabel}>{wo ? 'Diirub règles yu mujj' : 'Durée des dernières règles'}</Text>
+                    <View style={styles.statsValueWrap}>
+                      <Text style={styles.statsValue}>
+                        {wo ? `${cycleStats.lastPeriodLength} bés` : `${cycleStats.lastPeriodLength} jours`}
+                      </Text>
+                      <View
+                        style={[
+                          styles.statsBadge,
+                          cycleStats.lastPeriodLength >= 2 && cycleStats.lastPeriodLength <= 8
+                            ? styles.statsBadgeGood
+                            : styles.statsBadgeWarn,
+                        ]}
+                      >
+                        <Text style={styles.statsBadgeText}>
+                          {cycleStats.lastPeriodLength >= 2 && cycleStats.lastPeriodLength <= 8
+                            ? wo
+                              ? 'NORMAL'
+                              : 'NORMAL'
+                            : wo
+                              ? 'XOOL KO'
+                              : 'À SURVEILLER'}
+                        </Text>
+                      </View>
+                    </View>
+                  </View>
+
+                  {cycleStats.lastCycleLength !== null ? (
+                    <View style={styles.statsRow}>
+                      <Text style={styles.statsLabel}>{wo ? 'Diirub cycle bu mujj' : 'Durée du dernier cycle'}</Text>
+                      <View style={styles.statsValueWrap}>
+                        <Text style={styles.statsValue}>
+                          {wo ? `${cycleStats.lastCycleLength} bés` : `${cycleStats.lastCycleLength} jours`}
+                        </Text>
+                        <View
+                          style={[
+                            styles.statsBadge,
+                            cycleStats.lastCycleLength >= 21 && cycleStats.lastCycleLength <= 35
+                              ? styles.statsBadgeGood
+                              : styles.statsBadgeWarn,
+                          ]}
+                        >
+                          <Text style={styles.statsBadgeText}>
+                            {cycleStats.lastCycleLength >= 21 && cycleStats.lastCycleLength <= 35
+                              ? 'NORMAL'
+                              : wo
+                                ? 'XOOL KO'
+                                : 'À SURVEILLER'}
+                          </Text>
+                        </View>
+                      </View>
+                    </View>
+                  ) : null}
+
+                  {cycleStats.cycleVariation !== null ? (
+                    <View style={styles.statsRow}>
+                      <Text style={styles.statsLabel}>{wo ? 'Régularité' : 'Régularité'}</Text>
+                      <View style={styles.statsValueWrap}>
+                        <Text style={styles.statsValue}>
+                          {wo ? `+/- ${cycleStats.cycleVariation} bés` : `+/- ${cycleStats.cycleVariation} jours`}
+                        </Text>
+                        <View
+                          style={[
+                            styles.statsBadge,
+                            cycleStats.cycleVariation <= 7 ? styles.statsBadgeGood : styles.statsBadgeWarn,
+                          ]}
+                        >
+                          <Text style={styles.statsBadgeText}>
+                            {cycleStats.cycleVariation <= 7
+                              ? wo
+                                ? 'RÉGULER'
+                                : 'RÉGULIER'
+                              : wo
+                                ? 'IRRÉGULIER'
+                                : 'IRRÉGULIER'}
+                          </Text>
+                        </View>
+                      </View>
+                    </View>
+                  ) : (
+                    <Text style={styles.statsHint}>
+                      {wo
+                        ? 'Bindal ay règles yu ëpp ngir xam régularité bu sa cycle.'
+                        : 'Enregistre encore quelques cycles pour connaître ta régularité.'}
+                    </Text>
+                  )}
+                </View>
+              </View>
+            ) : null}
 
             <View style={{ gap: 10 }}>
               <Text style={styles.sectionHeading}>{wo ? 'Waxtu yu sa cycle' : 'Les saisons de ton cycle'}</Text>
@@ -979,6 +1212,13 @@ const styles = StyleSheet.create({
     borderColor: BASE.deepGreen,
     backgroundColor: '#fff',
   },
+  periodDayCellFertile: {
+    backgroundColor: `${BASE.gold}33`,
+  },
+  periodDayCellOvulation: {
+    borderWidth: 2,
+    borderColor: BASE.gold,
+  },
   periodDayText: {
     color: BASE.cocoa,
     fontSize: 13,
@@ -990,6 +1230,110 @@ const styles = StyleSheet.create({
   periodDayTextToday: {
     color: BASE.deepGreen,
     fontWeight: '800',
+  },
+  periodDayTextFertile: {
+    color: '#7A5E12',
+    fontWeight: '700',
+  },
+  ovulationLegendRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginTop: 10,
+  },
+  ovulationLegendDot: {
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+    backgroundColor: `${BASE.gold}55`,
+    borderWidth: 1.5,
+    borderColor: BASE.gold,
+  },
+  ovulationLegendText: {
+    flex: 1,
+    fontSize: 11,
+    color: `${BASE.cocoa}88`,
+    lineHeight: 16,
+  },
+  countdownCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    backgroundColor: '#fff',
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: `${BASE.terracotta}30`,
+    padding: 14,
+  },
+  countdownIconWrap: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: `${BASE.terracotta}18`,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  countdownLabel: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: `${BASE.cocoa}88`,
+    textTransform: 'uppercase',
+    letterSpacing: 0.6,
+    marginBottom: 2,
+  },
+  countdownValue: {
+    fontSize: 20,
+    fontWeight: '800',
+    color: BASE.deepGreen,
+    fontFamily: Fonts.serif,
+  },
+  countdownDate: {
+    fontSize: 12,
+    color: `${BASE.cocoa}88`,
+    marginTop: 2,
+    textTransform: 'capitalize',
+  },
+  statsList: {
+    gap: 12,
+  },
+  statsRow: {
+    gap: 4,
+  },
+  statsLabel: {
+    fontSize: 12,
+    color: `${BASE.cocoa}99`,
+  },
+  statsValueWrap: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  statsValue: {
+    fontSize: 15,
+    fontWeight: '700',
+    color: BASE.deepGreen,
+  },
+  statsBadge: {
+    borderRadius: 999,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+  },
+  statsBadgeGood: {
+    backgroundColor: `${BASE.deepGreen}12`,
+  },
+  statsBadgeWarn: {
+    backgroundColor: `${BASE.terracotta}18`,
+  },
+  statsBadgeText: {
+    fontSize: 10,
+    fontWeight: '700',
+    color: BASE.deepGreen,
+    letterSpacing: 0.4,
+  },
+  statsHint: {
+    fontSize: 12,
+    color: `${BASE.cocoa}88`,
+    lineHeight: 18,
   },
   promptCard: {
     flexDirection: 'row',
