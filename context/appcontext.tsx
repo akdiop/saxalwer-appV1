@@ -750,9 +750,24 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			return now - (lastSent[category] || 0) >= interval;
 		};
 
+		// Un toggle de préférence activé ne veut pas dire qu'une catégorie a
+		// du sens pour cette utilisatrice précise : des rappels contraception
+		// ne devraient jamais tomber sur un profil ménopause/enceinte, par
+		// exemple, même si la préférence "contraception" est restée à true
+		// par défaut.
+		const isCategoryRelevant = (category: NotifCategory): boolean => {
+			if (category === 'contraception') {
+				return state.lifeSituation !== 'pregnant' && state.lifeSituation !== 'menopause';
+			}
+			if (category === 'cycles') {
+				return state.lifeSituation !== 'menopause';
+			}
+			return true;
+		};
+
 		const newNotifs: CycleNotification[] = [];
 
-		if (prefs.cycles && isDue('cycles')) {
+		if (prefs.cycles && isDue('cycles') && isCategoryRelevant('cycles')) {
 			const cyclePool = [
 				{ msg: "Ton cycle approche d'un nouveau chapitre", metaphor: 'La lune change de visage' },
 				{ msg: 'Écoute les signes de ton corps', metaphor: 'Le baobab murmure au vent' },
@@ -770,7 +785,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			});
 		}
 
-		if (prefs.contraception && isDue('contraception')) {
+		if (prefs.contraception && isDue('contraception') && isCategoryRelevant('contraception')) {
 			const contraPool = [
 				{
 					msg: 'As-tu pensé à ton rendez-vous contraception ?',
@@ -896,6 +911,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		isLoaded,
 		state.isOnboarded,
 		state.sensitiveOrientation?.completedAt,
+		state.lifeSituation,
 	]);
 
 	const setAge = (age: string) => setState((prev) => ({ ...prev, selectedAge: age }));
