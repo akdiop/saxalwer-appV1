@@ -13,30 +13,34 @@ type Props = {
 	total: number;
 	onNext: () => void;
 	onAnswer?: () => void;
+	language?: 'fr' | 'wo';
 };
 
-export default function MythOrReality({ card, index, total, onNext, onAnswer }: Props) {
+export default function MythOrReality({ card, index, total, onNext, onAnswer, language = 'fr' }: Props) {
 	const [guess, setGuess] = useState<'mythe' | 'realite' | null>(null);
+	const wo = language === 'wo';
 
 	const revealed = guess !== null;
 	const isRealite = card.verdict === 'realite';
 	const verdictColor = isRealite ? colors.deepGreen : colors.terracotta;
+	const mytheLabel = wo ? 'Njaaxum' : 'Mythe';
+	const realiteLabel = wo ? 'Dëgg' : 'Réalité';
 
 	return (
 		<View style={styles.card}>
 			<View style={styles.headRow}>
-				<Text style={styles.kicker}>Mythe ou réalité</Text>
+				<Text style={styles.kicker}>{wo ? 'Njaaxum walla dëgg' : 'Mythe ou réalité'}</Text>
 				<Text style={styles.progress}>
 					{index + 1} / {total}
 				</Text>
 			</View>
 
-			<Text style={styles.category}>{card.category}</Text>
+			<Text style={styles.category}>{(wo && card.categoryWo) || card.category}</Text>
 
 			{!revealed ? (
 				<>
 					<Text style={styles.quote}>“</Text>
-					<Text style={styles.statement}>{card.statementFr}</Text>
+					<Text style={styles.statement}>{(wo && card.statementWo) || card.statementFr}</Text>
 					<View style={styles.guessRow}>
 						<Pressable
 							style={({ pressed }) => [styles.guessButton, styles.guessMythe, pressed && styles.pressed]}
@@ -47,7 +51,7 @@ export default function MythOrReality({ card, index, total, onNext, onAnswer }: 
 							accessibilityRole="button"
 						>
 							<Feather name="x" size={18} color={colors.white} />
-							<Text style={styles.guessButtonText}>Mythe</Text>
+							<Text style={styles.guessButtonText}>{mytheLabel}</Text>
 						</Pressable>
 						<Pressable
 							style={({ pressed }) => [styles.guessButton, styles.guessRealite, pressed && styles.pressed]}
@@ -58,7 +62,7 @@ export default function MythOrReality({ card, index, total, onNext, onAnswer }: 
 							accessibilityRole="button"
 						>
 							<Feather name="check" size={18} color={colors.white} />
-							<Text style={styles.guessButtonText}>Réalité</Text>
+							<Text style={styles.guessButtonText}>{realiteLabel}</Text>
 						</Pressable>
 					</View>
 				</>
@@ -67,20 +71,24 @@ export default function MythOrReality({ card, index, total, onNext, onAnswer }: 
 					<View style={[styles.stamp, { borderColor: verdictColor }]}>
 						<Feather name={isRealite ? 'check' : 'x'} size={28} color={verdictColor} />
 						<Text style={[styles.stampLabel, { color: verdictColor }]}>
-							{isRealite ? 'Réalité' : 'Mythe'}
+							{isRealite ? realiteLabel : mytheLabel}
 						</Text>
 					</View>
 
 					{guess !== card.verdict ? (
 						<Text style={styles.guessFeedback}>
-							Tu avais répondu « {guess === 'mythe' ? 'Mythe' : 'Réalité'} ».
+							{wo
+								? `Nga tontu woon « ${guess === 'mythe' ? mytheLabel : realiteLabel} ».`
+								: `Tu avais répondu « ${guess === 'mythe' ? 'Mythe' : 'Réalité'} ».`}
 						</Text>
 					) : (
-						<Text style={[styles.guessFeedback, { color: colors.deepGreen }]}>Bonne réponse !</Text>
+						<Text style={[styles.guessFeedback, { color: colors.deepGreen }]}>
+							{wo ? 'Tontu bu baax !' : 'Bonne réponse !'}
+						</Text>
 					)}
 
-					<Text style={styles.statement2}>« {card.statementFr} »</Text>
-					<Text style={styles.explanation}>{card.explanationFr}</Text>
+					<Text style={styles.statement2}>« {(wo && card.statementWo) || card.statementFr} »</Text>
+					<Text style={styles.explanation}>{(wo && card.explanationWo) || card.explanationFr}</Text>
 
 					<Pressable
 						style={({ pressed }) => [styles.nextButton, pressed && styles.pressed]}
@@ -91,14 +99,16 @@ export default function MythOrReality({ card, index, total, onNext, onAnswer }: 
 						accessibilityRole="button"
 					>
 						<Text style={styles.nextButtonText}>
-							{index + 1 >= total ? 'Recommencer' : 'Suivant'}
+							{index + 1 >= total ? (wo ? 'Tàmbali' : 'Recommencer') : (wo ? 'Ci kanam' : 'Suivant')}
 						</Text>
 						<Feather name="arrow-right" size={18} color={colors.white} />
 					</Pressable>
 				</>
 			)}
 
-			<Text style={styles.source}>Information éducative · ne remplace pas un avis médical.</Text>
+			<Text style={styles.source}>
+				{wo ? 'Xibaar ngir jàng · wuutewul benn digal doktoor.' : 'Information éducative · ne remplace pas un avis médical.'}
+			</Text>
 		</View>
 	);
 }
