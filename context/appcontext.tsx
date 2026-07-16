@@ -2,11 +2,9 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import React from 'react';
 import { Platform, AppState as RNAppState } from 'react-native';
 
-import { mapPersonalizationToProfile } from '@/utils/personalizationMapper';
 import { notify } from '@/utils/confirm';
+import { mapPersonalizationToProfile } from '@/utils/personalizationMapper';
 import { secureStorage } from '@/utils/secureStorage';
-
-const APP_LOCK_STORAGE_KEY = 'saxalwer_app_lock_code';
 
 export type GoalId = 'cycle' | 'grossesse' | 'menopause' | 'bienetre';
 export type Language = 'fr' | 'wo';
@@ -224,10 +222,12 @@ interface AppState {
 	discreteModeManual: boolean | null; // null = auto, true/false = manuel
 	quickHideActive: boolean;
 	quickHideRequireCode: boolean;
+	biometricUnlockEnabled: boolean;
 	mythsAnswered: number[];
 	fichesRead: number[];
 	followedRooms: string[];
 	roomLastSeen: Record<string, number>;
+	dismissedSuggestionCards: string[];
 }
 
 export interface AppContextType extends AppState {
@@ -251,6 +251,7 @@ export interface AppContextType extends AppState {
 	knowledgeScore: number;
 	toggleFollowRoom: (roomId: string) => void;
 	markRoomSeen: (roomId: string, timestamp: number) => void;
+	dismissSuggestionCard: (id: string) => void;
 	completeOnboarding: () => void;
 	resetOnboarding: () => void;
 	completeTutorial: () => void;
@@ -287,11 +288,14 @@ export interface AppContextType extends AppState {
 	isAppLocked: boolean;
 	lockApp: () => Promise<boolean>;
 	unlockApp: (code: string) => Promise<boolean>;
+	unlockAppWithBiometrics: () => void;
 	setAppLockCode: (code: string) => Promise<boolean>;
 	disableAppLock: (code: string) => Promise<boolean>;
+	toggleBiometricUnlock: () => void;
 }
 
 const STORAGE_KEY = 'samawer_state';
+const APP_LOCK_CODE_KEY = 'saxalwer_app_lock_code';
 
 const defaultState: AppState = {
 	selectedAge: null,
@@ -399,10 +403,12 @@ const defaultState: AppState = {
 	discreteModeManual: null, // null = auto, true/false = manuel
 	quickHideActive: false,
 	quickHideRequireCode: false,
+	biometricUnlockEnabled: false,
 	mythsAnswered: [],
 	fichesRead: [],
 	followedRooms: [],
 	roomLastSeen: {},
+	dismissedSuggestionCards: [],
 };
 
 const AppContext = React.createContext<AppContextType | undefined>(undefined);
@@ -561,6 +567,72 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		};
 	}, []);
 
+	// appLockCode vivait uniquement en useState : fermer l'app le réinitialisait
+	// à chaque fois, donc le code secret ne survivait jamais à un redémarrage.
+	// Chargé depuis secureStorage (Keychain/Keystore côté natif) plutôt que
+	// AsyncStorage, vu qu'il s'agit d'un secret d'accès.
+	React.useEffect(() => {
+		let active = true;
+
+		(async () => {
+			try {
+				const savedCode = await secureStorage.getItem(APP_LOCK_CODE_KEY);
+
+				if (!active) {
+					return;
+				}
+
+				if (savedCode) {
+					setAppLockCodeState(savedCode);
+					setIsAppLocked(true);
+				}
+			} catch (error) {
+				console.error('Failed to load app lock code', error);
+			} finally {
+				if (active) {
+					setAppLockReady(true);
+				}
+			}
+		})();
+
+		return () => {
+			active = false;
+		};
+	}, []);
+
+	// Un code d'application n'a de valeur que si quitter l'app la reverrouille
+	// vraiment : sans ça, appLockEnabled/isAppLocked ne faisaient que changer
+	// un état jamais lu par aucun écran.
+	React.useEffect(() => {
+		if (!appLockEnabled) {
+			return;
+		}
+
+		const appStateSubscription = RNAppState.addEventListener('change', (nextState) => {
+			if (nextState !== 'active') {
+				setIsAppLocked(true);
+			}
+		});
+
+		const handleVisibilityChange = () => {
+			if (typeof document !== 'undefined' && document.hidden) {
+				setIsAppLocked(true);
+			}
+		};
+
+		if (Platform.OS === 'web' && typeof document !== 'undefined') {
+			document.addEventListener('visibilitychange', handleVisibilityChange);
+		}
+
+		return () => {
+			appStateSubscription.remove();
+
+			if (Platform.OS === 'web' && typeof document !== 'undefined') {
+				document.removeEventListener('visibilitychange', handleVisibilityChange);
+			}
+		};
+	}, [appLockEnabled]);
+
 	React.useEffect(() => {
 		const loadState = async () => {
 			try {
@@ -577,27 +649,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		};
 
 		loadState();
-	}, []);
-
-	React.useEffect(() => {
-		// Sans ça, le code de verrouillage vivait uniquement en mémoire : il
-		// disparaissait à chaque redémarrage et l'app ne se relançait jamais
-		// verrouillée, même quand un code avait été défini.
-		const loadAppLockCode = async () => {
-			try {
-				const saved = await secureStorage.getItem(APP_LOCK_STORAGE_KEY);
-				if (saved) {
-					setAppLockCodeState(saved);
-					setIsAppLocked(true);
-				}
-			} catch (error) {
-				console.error('Failed to load app lock code', error);
-			} finally {
-				setAppLockReady(true);
-			}
-		};
-
-		loadAppLockCode();
 	}, []);
 
 	React.useEffect(() => {
@@ -715,14 +766,29 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			return now - (lastSent[category] || 0) >= interval;
 		};
 
+		// Un toggle de préférence activé ne veut pas dire qu'une catégorie a
+		// du sens pour cette utilisatrice précise : des rappels contraception
+		// ne devraient jamais tomber sur un profil ménopause/enceinte, par
+		// exemple, même si la préférence "contraception" est restée à true
+		// par défaut.
+		const isCategoryRelevant = (category: NotifCategory): boolean => {
+			if (category === 'contraception') {
+				return state.lifeSituation !== 'pregnant' && state.lifeSituation !== 'menopause';
+			}
+			if (category === 'cycles') {
+				return state.lifeSituation !== 'menopause';
+			}
+			return true;
+		};
+
 		const newNotifs: CycleNotification[] = [];
 
-		if (prefs.cycles && isDue('cycles')) {
+		if (prefs.cycles && isDue('cycles') && isCategoryRelevant('cycles')) {
 			const cyclePool = [
 				{ msg: "Ton cycle approche d'un nouveau chapitre", metaphor: 'La lune change de visage' },
-				{ msg: 'Ecoute les signes de ton corps', metaphor: 'Le baobab murmure au vent' },
+				{ msg: 'Écoute les signes de ton corps', metaphor: 'Le baobab murmure au vent' },
 				{ msg: 'Prends un moment pour toi', metaphor: "La terre se repose avant l'aube" },
-				{ msg: 'Ta sagesse interieure grandit', metaphor: 'Les etoiles guident en silence' },
+				{ msg: 'Ta sagesse intérieure grandit', metaphor: 'Les étoiles guident en silence' },
 			];
 			const pick = cyclePool[Math.floor(Math.random() * cyclePool.length)];
 			newNotifs.push({
@@ -735,13 +801,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			});
 		}
 
-		if (prefs.contraception && isDue('contraception')) {
+		if (prefs.contraception && isDue('contraception') && isCategoryRelevant('contraception')) {
 			const contraPool = [
 				{
-					msg: 'As-tu pense a ton rendez-vous contraception ?',
+					msg: 'As-tu pensé à ton rendez-vous contraception ?',
 					metaphor: 'Le fleuve suit son cours',
 				},
-				{ msg: 'Ta methode te convient-elle toujours ?', metaphor: 'Chaque saison porte ses choix' },
+				{ msg: 'Ta méthode te convient-elle toujours ?', metaphor: 'Chaque saison porte ses choix' },
 			];
 			const pick = contraPool[Math.floor(Math.random() * contraPool.length)];
 			newNotifs.push({
@@ -760,7 +826,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 					msg: "Un article t'attend dans la bibliothèque",
 					metaphor: "Le savoir nourrit l'esprit",
 				},
-				{ msg: 'Decouvre la lecture du jour', metaphor: 'Chaque page ouvre un chemin' },
+				{ msg: 'Découvre la lecture du jour', metaphor: 'Chaque page ouvre un chemin' },
 			];
 			const pick = articlePool[Math.floor(Math.random() * articlePool.length)];
 			newNotifs.push({
@@ -776,13 +842,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		if (prefs.dailyTip && isDue('dailyTip')) {
 			const tipPool = [
 				{
-					msg: "Boire de l'eau tiede le matin aide ton corps a s'eveiller",
-					metaphor: 'La rosee nourrit la terre',
+					msg: "Boire de l'eau tiède le matin aide ton corps à s'éveiller",
+					metaphor: 'La rosée nourrit la terre',
 				},
-				{ msg: 'Respire profondement, ton corps te remercie', metaphor: 'Le vent porte la serenite' },
+				{ msg: 'Respire profondément, ton corps te remercie', metaphor: 'Le vent porte la sérénité' },
 				{
 					msg: "Prends 5 minutes pour toi aujourd'hui",
-					metaphor: "L'ombre du baobab accueille qui s'arrete",
+					metaphor: "L'ombre du baobab accueille qui s'arrête",
 				},
 			];
 			const pick = tipPool[Math.floor(Math.random() * tipPool.length)];
@@ -800,11 +866,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			const logPool = [
 				{
 					msg: "Comment te sens-tu aujourd'hui ? Note-le dans ton journal",
-					metaphor: 'Les mots liberent le coeur',
+					metaphor: 'Les mots libèrent le cœur',
 				},
 				{
-					msg: 'Enregistrer tes symptomes aide a mieux te connaitre',
-					metaphor: 'La memoire du corps est precieuse',
+					msg: 'Enregistrer tes symptômes aide à mieux te connaître',
+					metaphor: 'La mémoire du corps est précieuse',
 				},
 			];
 			const pick = logPool[Math.floor(Math.random() * logPool.length)];
@@ -822,10 +888,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			const oriPool = [
 				{
 					msg: 'Pense à réévaluer ton orientation santé',
-					metaphor: 'Le chemin se redessine a chaque pas',
+					metaphor: 'Le chemin se redessine à chaque pas',
 				},
 				{
-					msg: 'Ton bien-etre evolue, ton orientation aussi',
+					msg: 'Ton bien-être évolue, ton orientation aussi',
 					metaphor: 'Les saisons changent, toi aussi',
 				},
 			];
@@ -861,6 +927,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		isLoaded,
 		state.isOnboarded,
 		state.sensitiveOrientation?.completedAt,
+		state.lifeSituation,
 	]);
 
 	const setAge = (age: string) => setState((prev) => ({ ...prev, selectedAge: age }));
@@ -906,6 +973,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			...prev,
 			roomLastSeen: { ...prev.roomLastSeen, [roomId]: timestamp },
 		}));
+	const dismissSuggestionCard = (id: string) =>
+		setState((prev) =>
+			prev.dismissedSuggestionCards.includes(id)
+				? prev
+				: { ...prev, dismissedSuggestionCards: [...prev.dismissedSuggestionCards, id] }
+		);
 	const completeOnboarding = () => setState((prev) => ({ ...prev, isOnboarded: true }));
 	const resetOnboarding = () =>
 		setState((prev) => ({
@@ -988,7 +1061,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 					tags,
 					photos,
 				},
-				...prev.journalEntries.slice(0, 9),
+				// Un journal intime est fait pour s'accumuler dans la durée : pas de
+				// petite limite arbitraire comme pour les notifications éphémères.
+				...prev.journalEntries.slice(0, 299),
 			],
 		}));
 	};
@@ -1147,14 +1222,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			'saxalwer_glossary_suggestions_pending',
 			'saxalwer_my_fiches',
 		]);
-		// Ces données passent par secureStorage (SecureStore), pas AsyncStorage :
-		// sans ce nettoyage séparé, le code de verrouillage, les rendez-vous et
-		// l'historique de chat survivraient à un "Effacer mes données".
-		await Promise.all([
-			secureStorage.removeItem(APP_LOCK_STORAGE_KEY),
-			secureStorage.removeItem('saxalwer_appointments'),
-			secureStorage.removeItem('saxalwer_chat_history'),
-		]);
+		await secureStorage.removeItem(APP_LOCK_CODE_KEY);
+		setAppLockCodeState(null);
+		setIsAppLocked(false);
 		setState(defaultState);
 		setAppLockCodeState(null);
 		setIsAppLocked(false);
@@ -1220,31 +1290,34 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 				}
 				return false;
 			},
+			unlockAppWithBiometrics: () => {
+				setIsAppLocked(false);
+			},
 			setAppLockCode: async (code: string) => {
 				try {
-					await secureStorage.setItem(APP_LOCK_STORAGE_KEY, code);
+					await secureStorage.setItem(APP_LOCK_CODE_KEY, code);
 				} catch (error) {
 					console.error('Failed to save app lock code', error);
 					return false;
 				}
 				setAppLockCodeState(code);
-				setAppLockReady(true);
 				return true;
 			},
 			disableAppLock: async (code: string) => {
 				if (code === appLockCode) {
 					try {
-						await secureStorage.removeItem(APP_LOCK_STORAGE_KEY);
+						await secureStorage.removeItem(APP_LOCK_CODE_KEY);
 					} catch (error) {
 						console.error('Failed to remove app lock code', error);
 					}
 					setAppLockCodeState(null);
 					setIsAppLocked(false);
-					setAppLockReady(true);
 					return true;
 				}
 				return false;
 			},
+			toggleBiometricUnlock: () =>
+				setState((prev) => ({ ...prev, biometricUnlockEnabled: !prev.biometricUnlockEnabled })),
 			setQuickHideActive,
 			setQuickHideRequireCode,
 			verifyAppLockCode: (code: string) => appLockCode !== null && code === appLockCode,
@@ -1253,6 +1326,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			knowledgeScore,
 			toggleFollowRoom,
 			markRoomSeen,
+			dismissSuggestionCard,
 		}),
 		[state, unreadCount, isFavorite, resetAppState, networkStatus, refreshNetworkStatus, appLockEnabled, appLockReady, isAppLocked, appLockCode, knowledgeScore]
 	);

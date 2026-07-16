@@ -217,7 +217,7 @@ export default function CalendrierScreen() {
     );
 
     if (diffDays >= 0 && diffDays < cycleData.periodLength) {
-      return { type: 'period' as const, label: 'Regles' };
+      return { type: 'period' as const, label: 'Règles' };
     }
 
     if (diffDays >= 12 && diffDays <= 16) {
@@ -225,7 +225,7 @@ export default function CalendrierScreen() {
     }
 
     if (diffDays === cycleData.cycleLength) {
-      return { type: 'expected' as const, label: 'Regles prevues' };
+      return { type: 'expected' as const, label: 'Règles prévues' };
     }
 
     return null;
@@ -288,7 +288,7 @@ export default function CalendrierScreen() {
             subtitle={
               wo
                 ? 'Samm sa rendez-vous yi, xam sa weer ak jox sa bopp benn taxawaay bu dal.'
-                : 'Le calendrier garde maintenant le meme souffle que le site: plus calme, plus doux et plus intentionnel.'
+                : 'Le calendrier garde maintenant le même souffle que le site : plus calme, plus doux et plus intentionnel.'
             }
             onBack={() => router.back()}
             rightSlot={
@@ -430,22 +430,22 @@ export default function CalendrierScreen() {
               </View>
 
               <View style={styles.legendCard}>
-                <Text style={styles.legendTitle}>Legende</Text>
+                <Text style={styles.legendTitle}>Légende</Text>
 
                 <View style={styles.legendList}>
                   <View style={styles.legendItem}>
                     <View style={[styles.legendDot, { backgroundColor: colors.terracotta }]} />
-                    <Text style={styles.legendText}>Periode de regles</Text>
+                    <Text style={styles.legendText}>Période de règles</Text>
                   </View>
 
                   <View style={styles.legendItem}>
                     <View style={[styles.legendDot, { backgroundColor: colors.gold }]} />
-                    <Text style={styles.legendText}>Periode d&apos;ovulation</Text>
+                    <Text style={styles.legendText}>Période d&apos;ovulation</Text>
                   </View>
 
                   <View style={styles.legendItem}>
                     <View style={[styles.legendDot, { backgroundColor: colors.copper }]} />
-                    <Text style={styles.legendText}>Rendez-vous planifie</Text>
+                    <Text style={styles.legendText}>Rendez-vous planifié</Text>
                   </View>
                 </View>
               </View>
@@ -621,7 +621,7 @@ export default function CalendrierScreen() {
 
                 <View style={styles.typeGrid}>
                   {[
-                    { value: 'medical' as const, labelFr: 'Medical', labelWo: 'Medical' },
+                    { value: 'medical' as const, labelFr: 'Médical', labelWo: 'Medical' },
                     { value: 'contraception' as const, labelFr: 'Contraception', labelWo: 'Contraception' },
                     { value: 'cycle' as const, labelFr: 'Cycle', labelWo: 'Weer' },
                     { value: 'other' as const, labelFr: 'Autre', labelWo: 'Beneen' },
@@ -682,7 +682,7 @@ export default function CalendrierScreen() {
               </View>
 
               <View style={styles.formSection}>
-                <Text style={styles.fieldLabel}>{wo ? 'Doxtooru' : 'Medecin / Praticien'}</Text>
+                <Text style={styles.fieldLabel}>{wo ? 'Doxtooru' : 'Médecin / Praticien'}</Text>
                 <TextInput
                   value={draft.doctor}
                   onChangeText={(value) => setDraft((previousDraft) => ({ ...previousDraft, doctor: value }))}

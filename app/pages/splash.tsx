@@ -11,16 +11,17 @@ import {
     View,
 } from 'react-native';
 
+import { useApp } from '../../context/appcontext';
 import { getPostSplashRoute } from '../../utils/splashUtils';
 
 const LOGO_SOURCE = require('../../assets/brand/SAXALWER_Logo_fond-transparent.png');
 
 const COLORS = {
-  cocoaDeep: '#2E1D16',
+  creamLight: '#FBF3E7',
+  cream: '#F5EFE0',
+  beige: '#EEE0C4',
   cocoa: '#4A2F27',
   terracotta: '#C26A3D',
-  copper: '#A65D40',
-  cream: '#F5EFE0',
 };
 
 const RAY_ANGLES = [0, 30, -30, 60, -60, 90, -90];
@@ -33,6 +34,8 @@ type SplashScreenProps = {
 
 export default function SplashScreen({ onFinish, durationMs = 2100 }: SplashScreenProps) {
   const router = useRouter();
+  const { language } = useApp();
+  const wo = language === 'wo';
 
   const contentOpacity = useRef(new Animated.Value(0)).current;
   const contentTranslateY = useRef(new Animated.Value(14)).current;
@@ -126,7 +129,7 @@ export default function SplashScreen({ onFinish, durationMs = 2100 }: SplashScre
     <Animated.View style={[styles.root, { opacity: screenOpacity }]}>
       <SafeAreaView style={styles.safeArea}>
         <LinearGradient
-          colors={[COLORS.cocoaDeep, COLORS.cocoa, '#22140F']}
+          colors={[COLORS.creamLight, COLORS.cream, COLORS.beige]}
           start={{ x: 0.5, y: 0 }}
           end={{ x: 0.5, y: 1 }}
           style={styles.container}
@@ -160,7 +163,7 @@ export default function SplashScreen({ onFinish, durationMs = 2100 }: SplashScre
             </Animated.View>
 
             <Text style={styles.title}>SAXALWÉR</Text>
-            <Text style={styles.tagline}>Un espace discret pour comprendre ton corps.</Text>
+            <Text style={styles.tagline}>{wo ? 'Benn bérab bu sutura ngir dégg sa yaram.' : 'Un espace discret pour comprendre ton corps.'}</Text>
           </Animated.View>
 
           <View style={styles.barTrack}>
@@ -185,7 +188,7 @@ const styles = StyleSheet.create({
   },
   safeArea: {
     flex: 1,
-    backgroundColor: COLORS.cocoaDeep,
+    backgroundColor: COLORS.creamLight,
   },
   container: {
     flex: 1,
@@ -214,22 +217,18 @@ const styles = StyleSheet.create({
   medallion: {
     width: 132,
     height: 132,
-    borderRadius: 66,
-    borderWidth: 1,
-    borderColor: 'rgba(194,106,61,0.4)',
-    backgroundColor: 'rgba(194,106,61,0.08)',
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 22,
   },
   logo: {
-    width: 84,
-    height: 84,
+    width: 140,
+    height: 140,
   },
   title: {
     fontSize: 32,
     lineHeight: 38,
-    color: COLORS.cream,
+    color: COLORS.cocoa,
     letterSpacing: 3,
     textAlign: 'center',
     fontWeight: '700',
@@ -238,7 +237,7 @@ const styles = StyleSheet.create({
     marginTop: 14,
     maxWidth: 260,
     textAlign: 'center',
-    color: 'rgba(245,239,224,0.75)',
+    color: 'rgba(74,47,39,0.72)',
     fontSize: 14,
     lineHeight: 21,
   },
@@ -248,7 +247,7 @@ const styles = StyleSheet.create({
     width: 130,
     height: 2,
     borderRadius: 1,
-    backgroundColor: 'rgba(245,239,224,0.14)',
+    backgroundColor: 'rgba(74,47,39,0.14)',
     overflow: 'hidden',
   },
   barFill: {

@@ -462,8 +462,8 @@ function ProfilContent() {
               <ProfileStatCard
                 icon="gift-outline"
                 title={wo ? 'Njariñ yi' : 'Récompenses'}
-                value={wo ? 'Ci kanam' : 'Bientôt'}
-                subtitle={wo ? 'Kits hygiène ñuy indi' : "Kits d'hygiène à venir"}
+                value={wo ? 'Bant bu ñuy defe' : 'Tirage au sort'}
+                subtitle={wo ? 'Kits, consultations, invitations' : "Kits, consultations, invitations"}
                 onPress={() => router.push('/fiches-educatives' as never)}
               />
             </View>
@@ -881,10 +881,10 @@ function ProfilContent() {
                 {appLockEnabled
                   ? (wo
                       ? 'Bindal sa code bu léegi ngir dindi sarr bi, walla sarru app bi léegi.'
-                      : 'Entre ton code actuel pour retirer le verrou, ou verrouille immediatement l application.')
+                      : "Entre ton code actuel pour retirer le verrou, ou verrouille immédiatement l'application.")
                   : (wo
                       ? "Tànnal benn code bu nëbbu, 4 chiffre, ngir aar ubbite app bi ci sa telefon."
-                      : "Choisis un code secret a 4 chiffres pour proteger l'ouverture de l'app sur cet appareil.")}
+                      : "Choisis un code secret à 4 chiffres pour protéger l'ouverture de l'app sur cet appareil.")}
               </Text>
 
               <View style={styles.lockInputGroup}>

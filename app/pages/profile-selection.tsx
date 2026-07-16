@@ -10,27 +10,36 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import BackButton from '../../components/BackButton';
 import { Fonts } from '../../constants/theme';
+import { useApp } from '../../context/appcontext';
 
 const PROFILES = [
   {
     id: 'adolescente',
     label: 'Adolescente',
+    labelWo: 'Ndaw',
     description: 'Un espace clair et rassurant pour comprendre ton corps.',
+    descriptionWo: 'Benn bérab bu leer te dal ngir dégg sa yaram.',
   },
   {
     id: 'jeune-femme',
     label: 'Jeune femme',
+    labelWo: 'Jigéen bu ndaw',
     description: 'Des ressources adaptées à ton cycle, ta santé et tes besoins.',
+    descriptionWo: 'Xibaar yu jubluji sa weer, sa wér-gu-yaram ak sa soxla yi.',
   },
   {
     id: 'maman',
     label: 'Maman / future maman',
+    labelWo: 'Yaay / yaay bu ñëw',
     description: 'Un accompagnement doux pour ta santé et ton bien-être.',
+    descriptionWo: 'Ndimbal bu dal ngir sa wér-gu-yaram ak sa noflaay.',
   },
 ];
 
 export default function ProfileSelectionScreen() {
   const router = useRouter();
+  const { language } = useApp();
+  const wo = language === 'wo';
   const [selected, setSelected] = useState<string | null>(null);
 
   return (
@@ -42,9 +51,11 @@ export default function ProfileSelectionScreen() {
         <BackButton />
 
         <View style={styles.header}>
-          <Text style={styles.title}>Choisis ton espace</Text>
+          <Text style={styles.title}>{wo ? 'Tànnal sa bérab' : 'Choisis ton espace'}</Text>
           <Text style={styles.subtitle}>
-            SaxalWér s&apos;adapte à ton profil pour t&apos;offrir une expérience plus adaptée, plus douce et plus utile.
+            {wo
+              ? "SaxalWér dafay adapter ci sa profil ngir jox la benn jëfandiku bu gën a jubluji, bu dal te am solo."
+              : "SaxalWér s'adapte à ton profil pour t'offrir une expérience plus adaptée, plus douce et plus utile."}
           </Text>
         </View>
 
@@ -61,10 +72,10 @@ export default function ProfileSelectionScreen() {
                 <View style={[styles.indicator, isSelected && styles.indicatorSelected]} />
                 <View style={styles.cardContent}>
                   <Text style={[styles.cardLabel, isSelected && styles.cardLabelSelected]}>
-                    {profile.label}
+                    {wo ? profile.labelWo : profile.label}
                   </Text>
                   <Text style={[styles.cardDescription, isSelected && styles.cardDescriptionSelected]}>
-                    {profile.description}
+                    {wo ? profile.descriptionWo : profile.description}
                   </Text>
                 </View>
               </Pressable>
@@ -85,7 +96,7 @@ export default function ProfileSelectionScreen() {
           accessibilityRole="button"
         >
           <Text style={[styles.primaryBtnText, !selected && styles.primaryBtnTextDisabled]}>
-            Continuer
+            {wo ? 'Kontinuwe' : 'Continuer'}
           </Text>
         </Pressable>
       </ScrollView>

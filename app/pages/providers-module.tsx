@@ -137,7 +137,7 @@ const DOCTORS: Doctor[] = [
   {
     id: 5,
     name: 'Dr. Aminata Toure',
-    specialty: 'Medecine generale',
+    specialty: 'Médecine générale',
     location: 'Dakar - Ouakam',
     phone: '+221339456781',
     schedule: 'Lun-Ven: 8h-16h',
@@ -251,6 +251,7 @@ function ProvidersModuleContent() {
       'Règles & Cycle': 'cycle',
       'Grossesse & Maternite': 'grossesse',
       'Grossesse & Maternité': 'grossesse',
+      'Suivi de grossesse': 'grossesse',
       Contraception: 'contraception',
       Menopause: 'menopause',
       'Ménopause': 'menopause',
@@ -278,7 +279,8 @@ function ProvidersModuleContent() {
 
     if (
       selectedNeeds.includes('Grossesse & Maternite') ||
-      selectedNeeds.includes('Grossesse & Maternité')
+      selectedNeeds.includes('Grossesse & Maternité') ||
+      selectedNeeds.includes('Suivi de grossesse')
     ) {
       return 'Sage-femme';
     }
@@ -426,10 +428,10 @@ function ProvidersModuleContent() {
             <View style={styles.titleWrap}>
               <View style={styles.accentBar} />
               <Text style={styles.title}>
-                {isWo ? 'Medecins bi yegg' : 'Professionnels de Sante'}
+                {isWo ? 'Medecins bi yegg' : 'Professionnels de Santé'}
               </Text>
               <Text style={styles.subtitle}>
-                {isWo ? 'Gis ni nga man a wool' : 'Trouvez le soutien adapte'}
+                {isWo ? 'Gis ni nga man a wool' : 'Trouvez le soutien adapté'}
               </Text>
             </View>
 
@@ -636,10 +638,10 @@ function ProvidersModuleContent() {
                   color="rgba(74, 47, 39, 0.25)"
                 />
                 <Text style={styles.emptyTitle}>
-                  {isWo ? 'Amul medecin bu mel nii' : 'Aucun professionnel trouve'}
+                  {isWo ? 'Amul medecin bu mel nii' : 'Aucun professionnel trouvé'}
                 </Text>
                 <Text style={styles.emptySubtitle}>
-                  {isWo ? 'Essaye filtres yeneen' : 'Essayez avec d autres filtres'}
+                  {isWo ? 'Essaye filtres yeneen' : "Essayez avec d'autres filtres"}
                 </Text>
                 <Pressable style={styles.emptyResetBtn} onPress={resetFilters}>
                   <Text style={styles.emptyResetText}>

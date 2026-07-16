@@ -16,6 +16,7 @@ import {
 import BackButton from '../../components/BackButton';
 import NoticeCard from '../../components/NoticeCard';
 import { Fonts } from '../../constants/theme';
+import { useApp } from '../../context/appcontext';
 import { DEFAULT_COMMUNITY_PROFILE } from '../../data/community';
 import {
   ensureCommunityProfile,
@@ -25,6 +26,8 @@ import {
 
 export default function LoginScreen() {
   const router = useRouter();
+  const { language } = useApp();
+  const wo = language === 'wo';
   const [communityProfile, setCommunityProfile] = useState(DEFAULT_COMMUNITY_PROFILE);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -42,7 +45,7 @@ export default function LoginScreen() {
       .catch(() => {
         if (active) {
           setCommunityProfile(DEFAULT_COMMUNITY_PROFILE);
-          setErrorMessage('Impossible de charger ton pseudonyme pour le moment.');
+          setErrorMessage(wo ? 'Manul a yebal sa pseudo léegi.' : 'Impossible de charger ton pseudonyme pour le moment.');
         }
       })
       .finally(() => {
@@ -54,7 +57,7 @@ export default function LoginScreen() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [wo]);
 
   const handleGenerate = () => {
     setCommunityProfile((prev) => ({
@@ -85,7 +88,7 @@ export default function LoginScreen() {
         router.replace('/communaute' as never);
       }
     } catch {
-      setErrorMessage("Impossible d'enregistrer ton pseudonyme pour le moment.");
+      setErrorMessage(wo ? "Manul a denc sa pseudo léegi." : "Impossible d'enregistrer ton pseudonyme pour le moment.");
     } finally {
       setIsSaving(false);
     }
@@ -105,16 +108,17 @@ export default function LoginScreen() {
           <BackButton />
 
           <View style={styles.header}>
-            <Text style={styles.title}>Pseudonyme</Text>
+            <Text style={styles.title}>{wo ? 'Pseudo' : 'Pseudonyme'}</Text>
             <Text style={styles.subtitle}>
-              Aucun compte, aucun email. Choisis simplement le pseudo que tu veux
-              utiliser dans la communauté.
+              {wo
+                ? "Amul compte, amul email. Tànnal rekk pseudo bi nga bëgg jëfandikoo ci mbokk yi."
+                : "Aucun compte, aucun email. Choisis simplement le pseudo que tu veux utiliser dans la communauté."}
             </Text>
           </View>
 
           <View style={styles.form}>
             <View style={styles.field}>
-              <Text style={styles.label}>Ton pseudonyme</Text>
+              <Text style={styles.label}>{wo ? 'Sa pseudo' : 'Ton pseudonyme'}</Text>
               <TextInput
                 style={styles.input}
                 value={communityProfile.pseudonym}
@@ -134,13 +138,13 @@ export default function LoginScreen() {
             {isLoading ? (
               <View style={styles.feedbackRow}>
                 <ActivityIndicator size="small" color="#1A3C34" />
-                <Text style={styles.feedbackInfo}>Chargement du pseudonyme...</Text>
+                <Text style={styles.feedbackInfo}>{wo ? 'Mu ngi yebal pseudo bi...' : 'Chargement du pseudonyme...'}</Text>
               </View>
             ) : null}
 
             <NoticeCard
-              title="Confidentialité locale"
-              description="Ton pseudo est conservé sur cet appareil et sert uniquement à t'identifier dans la communauté."
+              title={wo ? 'Sutura ci appareil' : 'Confidentialité locale'}
+              description={wo ? "Sa pseudo mu ngi denc ci sa appareil rekk, ngir xàmmi la ci mbokk yi." : "Ton pseudo est conservé sur cet appareil et sert uniquement à t'identifier dans la communauté."}
               iconName="shield-checkmark-outline"
               style={styles.noticeCard}
             />
@@ -165,7 +169,7 @@ export default function LoginScreen() {
                   isSaving && styles.primaryBtnTextDisabled,
                 ]}
               >
-                {isSaving ? 'Enregistrement...' : 'Continuer'}
+                {isSaving ? (wo ? 'Mu ngi denc...' : 'Enregistrement...') : (wo ? 'Kontinuwe' : 'Continuer')}
               </Text>
             </Pressable>
 
@@ -178,7 +182,7 @@ export default function LoginScreen() {
               disabled={isSaving}
               accessibilityRole="button"
             >
-              <Text style={styles.secondaryBtnText}>Générer un autre pseudo</Text>
+              <Text style={styles.secondaryBtnText}>{wo ? 'Sos yeneen pseudo' : 'Générer un autre pseudo'}</Text>
             </Pressable>
           </View>
         </ScrollView>

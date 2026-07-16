@@ -28,7 +28,7 @@ export default function InitialFlowGate({ children }: { children: React.ReactNod
 
   // Le profilage minimal (âge, objectifs...) doit se faire au premier
   // lancement, une fois le consentement + l'écran de bienvenue passés.
-  // "Refaire l'onboarding" depuis le profil (app/profil.tsx) navigue
+  // "Refaire l'onboarding" depuis SamaWér (components/MonEspace.tsx) navigue
   // directement vers /onboarding/age sans repasser par ici, et isOnboarded
   // reste vrai pendant ce parcours donc cet effet ne s'y déclenche pas.
   React.useEffect(() => {

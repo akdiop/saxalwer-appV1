@@ -72,7 +72,10 @@ const GOAL_OPTIONS: GoalOption[] = [
     taglineWo: 'Jaar ci etap bii ak jàmm',
     icon: 'sunrise',
     tint: 'rose',
-    hiddenForAges: ['15-17', '18-24', '25-34'],
+    // La ménopause précoce existe, mais reste rare avant 50 ans : ne pas la
+    // proposer par défaut à 35-49 ans (reste accessible via « Voir toutes
+    // les options » pour qui veut l'auto-identifier).
+    hiddenForAges: ['15-17', '18-24', '25-34', '35-49'],
   },
   {
     key: 'Bien-être général',

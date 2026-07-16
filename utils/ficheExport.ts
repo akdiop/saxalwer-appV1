@@ -11,13 +11,18 @@ function escapeHtml(value: string): string {
     .replace(/>/g, '&gt;');
 }
 
-function buildFicheHtml(fiche: FicheHighlight, articleTitle: string): string {
+function buildFicheHtml(fiche: FicheHighlight, articleTitle: string, wo: boolean): string {
   const pointsHtml = fiche.points
-    .map((point) => `<li>${escapeHtml(point.text)}</li>`)
+    .map((point) => `<li>${escapeHtml(wo ? point.textWo || point.text : point.text)}</li>`)
     .join('');
+  const pill = wo ? fiche.pillWo || fiche.pill : fiche.pill;
+  const subtitle = wo ? fiche.subtitleWo || fiche.subtitle : fiche.subtitle;
+  const intro = wo ? fiche.introWo || fiche.intro : fiche.intro;
+  const retain = wo ? fiche.retainWo || fiche.retain : fiche.retain;
+  const consult = wo ? fiche.consultWo || fiche.consult : fiche.consult;
 
   return `<!doctype html>
-<html lang="fr">
+<html lang="${wo ? 'wo' : 'fr'}">
   <head>
     <meta charset="utf-8" />
     <title>${escapeHtml(articleTitle)}</title>
@@ -81,25 +86,25 @@ function buildFicheHtml(fiche: FicheHighlight, articleTitle: string): string {
     </style>
   </head>
   <body>
-    <div class="brand">SaxalWér — Fiche éducative</div>
-    <div class="pill">${escapeHtml(fiche.pill)}</div>
+    <div class="brand">${wo ? 'SaxalWér — Fiche jàng' : 'SaxalWér — Fiche éducative'}</div>
+    <div class="pill">${escapeHtml(pill)}</div>
     <h1>${escapeHtml(articleTitle)}</h1>
-    <div class="subtitle">${escapeHtml(fiche.subtitle)}</div>
-    <p class="intro">${escapeHtml(fiche.intro)}</p>
-    <h2>L'essentiel</h2>
+    <div class="subtitle">${escapeHtml(subtitle)}</div>
+    <p class="intro">${escapeHtml(intro)}</p>
+    <h2>${wo ? 'Lu am solo' : "L'essentiel"}</h2>
     <ul>${pointsHtml}</ul>
-    <div class="retain"><strong>À retenir.</strong> ${escapeHtml(fiche.retain)}</div>
+    <div class="retain"><strong>${wo ? 'Bàyyi ci xol.' : 'À retenir.'}</strong> ${escapeHtml(retain)}</div>
     <div class="consult">
-      <h2>Quand consulter ?</h2>
-      <p>${escapeHtml(fiche.consult)}</p>
+      <h2>${wo ? 'Kañ nga wara wër doktoor ?' : 'Quand consulter ?'}</h2>
+      <p>${escapeHtml(consult)}</p>
     </div>
-    <p class="disclaimer">Information à visée éducative. Ne remplace pas une consultation médicale.</p>
+    <p class="disclaimer">${wo ? 'Xibaar jàng. Waxul ne dafa wuutu benn consultation médical.' : 'Information à visée éducative. Ne remplace pas une consultation médicale.'}</p>
   </body>
 </html>`;
 }
 
-export async function shareFicheAsPdf(fiche: FicheHighlight, articleTitle: string): Promise<void> {
-  const html = buildFicheHtml(fiche, articleTitle);
+export async function shareFicheAsPdf(fiche: FicheHighlight, articleTitle: string, wo = false): Promise<void> {
+  const html = buildFicheHtml(fiche, articleTitle, wo);
 
   if (Platform.OS === 'web') {
     if (typeof window === 'undefined') {
