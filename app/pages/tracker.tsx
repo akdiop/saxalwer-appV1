@@ -1,6 +1,6 @@
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Modal,
   Pressable,
@@ -216,6 +216,33 @@ export default function TrackerScreen() {
     setSelectedMood(existing?.mood ?? null);
     setSelectedFlow(existing?.flow ?? null);
   };
+
+  // Sauvegarde l'humeur/le flux dès qu'ils sont choisis, plutôt que
+  // d'attendre la fermeture du modal symptômes : sinon quitter/changer
+  // d'onglet avant d'avoir terminé le symptomLogger perdait silencieusement
+  // la sélection déjà faite.
+  useEffect(() => {
+    const existing = cd.dailyLogs?.[selectedDateKey];
+    const nextMood = selectedMood || undefined;
+    if (existing?.mood === nextMood && (existing?.flow ?? null) === selectedFlow) {
+      return;
+    }
+    if (nextMood === undefined && selectedFlow === null && !existing) {
+      return;
+    }
+
+    updateCycleData({
+      dailyLogs: {
+        ...(cd.dailyLogs || {}),
+        [selectedDateKey]: {
+          ...existing,
+          mood: nextMood,
+          flow: selectedFlow,
+        },
+      },
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedMood, selectedFlow, selectedDateKey]);
 
   const togglePeriodDate = (key: string) => {
     const nextDates = new Set(cd.periodDates || []);

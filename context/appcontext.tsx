@@ -4,6 +4,9 @@ import { Platform, AppState as RNAppState } from 'react-native';
 
 import { mapPersonalizationToProfile } from '@/utils/personalizationMapper';
 import { notify } from '@/utils/confirm';
+import { secureStorage } from '@/utils/secureStorage';
+
+const APP_LOCK_STORAGE_KEY = 'saxalwer_app_lock_code';
 
 export type GoalId = 'cycle' | 'grossesse' | 'menopause' | 'bienetre';
 export type Language = 'fr' | 'wo';
@@ -561,6 +564,27 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 	}, []);
 
 	React.useEffect(() => {
+		// Sans ça, le code de verrouillage vivait uniquement en mémoire : il
+		// disparaissait à chaque redémarrage et l'app ne se relançait jamais
+		// verrouillée, même quand un code avait été défini.
+		const loadAppLockCode = async () => {
+			try {
+				const saved = await secureStorage.getItem(APP_LOCK_STORAGE_KEY);
+				if (saved) {
+					setAppLockCodeState(saved);
+					setIsAppLocked(true);
+				}
+			} catch (error) {
+				console.error('Failed to load app lock code', error);
+			} finally {
+				setAppLockReady(true);
+			}
+		};
+
+		loadAppLockCode();
+	}, []);
+
+	React.useEffect(() => {
 		if (!isLoaded) {
 			return;
 		}
@@ -1097,7 +1121,18 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			'saxalwer_glossary_suggestions_pending',
 			'saxalwer_my_fiches',
 		]);
+		// Ces données passent par secureStorage (SecureStore), pas AsyncStorage :
+		// sans ce nettoyage séparé, le code de verrouillage, les rendez-vous et
+		// l'historique de chat survivraient à un "Effacer mes données".
+		await Promise.all([
+			secureStorage.removeItem(APP_LOCK_STORAGE_KEY),
+			secureStorage.removeItem('saxalwer_appointments'),
+			secureStorage.removeItem('saxalwer_chat_history'),
+		]);
 		setState(defaultState);
+		setAppLockCodeState(null);
+		setIsAppLocked(false);
+		setAppLockReady(true);
 	}, []);
 
 	const value = React.useMemo<AppContextType>(
@@ -1159,15 +1194,26 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 				return false;
 			},
 			setAppLockCode: async (code: string) => {
+				try {
+					await secureStorage.setItem(APP_LOCK_STORAGE_KEY, code);
+				} catch (error) {
+					console.error('Failed to save app lock code', error);
+					return false;
+				}
 				setAppLockCodeState(code);
 				setAppLockReady(true);
 				return true;
 			},
 			disableAppLock: async (code: string) => {
 				if (code === appLockCode) {
+					try {
+						await secureStorage.removeItem(APP_LOCK_STORAGE_KEY);
+					} catch (error) {
+						console.error('Failed to remove app lock code', error);
+					}
 					setAppLockCodeState(null);
 					setIsAppLocked(false);
-					setAppLockReady(false);
+					setAppLockReady(true);
 					return true;
 				}
 				return false;
