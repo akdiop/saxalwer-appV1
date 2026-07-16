@@ -16,6 +16,8 @@ type HamburgerMenuProps = {
   /** Mode Simplifié masque les fonctionnalités avancées (feuille 11_Experience_Utilisatrice). */
   experienceMode?: 'guide' | 'complet';
   language?: 'fr' | 'wo';
+  /** Adapte l'entrée "Suivi du Cycle" vers le suivi de grossesse dédié. */
+  lifeSituation?: string | null;
 };
 
 // Routes réservées au Mode Complet, d'après la matrice mode_guide=Non de
@@ -23,7 +25,7 @@ type HamburgerMenuProps = {
 // (Calendrier santé et Statistiques santé n'ont pas d'entrée dédiée dans ce
 // menu ; Paramètres avancés reste visible car c'est aussi le seul endroit
 // pour revenir en Mode Complet.)
-const COMPLET_ONLY_ROUTES = new Set(['/suivi', '/journal', '/communaute']);
+const COMPLET_ONLY_ROUTES = new Set(['/suivi', '/grossesse', '/journal', '/communaute']);
 
 const C = {
   deepGreen: '#0F3D2E',
@@ -38,7 +40,7 @@ const C = {
   sage: '#7A8C5A',
 };
 
-function getMenuSections(wo: boolean) {
+function getMenuSections(wo: boolean, isPregnant: boolean) {
   return [
     {
       title: wo ? 'BOPP BI' : 'PRINCIPAL',
@@ -57,7 +59,9 @@ function getMenuSections(wo: boolean) {
     {
       title: wo ? 'SAMA WEER & WER-GU-YARAM' : 'MON CYCLE & SANTÉ',
       items: [
-        { icon: <Feather name="activity" size={22} color={C.terracotta} />, label: wo ? 'Wottu Weer gi' : 'Suivi du Cycle', subtitle: wo ? 'Kalandar, xët yi & journal' : 'Calendrier, phases & journal', route: '/suivi' },
+        isPregnant
+          ? { icon: <Feather name="heart" size={22} color={C.terracotta} />, label: wo ? 'Wottu Gatt gi' : 'Suivi de Grossesse', subtitle: wo ? 'Semaine, bés bu muñ & journal' : 'Semaines, terme & journal', route: '/grossesse' }
+          : { icon: <Feather name="activity" size={22} color={C.terracotta} />, label: wo ? 'Wottu Weer gi' : 'Suivi du Cycle', subtitle: wo ? 'Kalandar, xët yi & journal' : 'Calendrier, phases & journal', route: '/suivi' },
         { icon: <Feather name="target" size={22} color={C.gold} />, label: wo ? 'Jubluwaay Wér-gu-yaram' : 'Orientation Santé', subtitle: wo ? 'Yenn laaj, bilan bu jubluji la' : 'Quelques questions, bilan personnalisé', route: '/orientation' },
         { icon: <Feather name="shield" size={22} color={C.sage} />, label: wo ? 'Jubluwaay bu nëbbu' : 'Orientation Sensible', subtitle: wo ? 'Xayma bu nëbbu' : 'Évaluation confidentielle', route: '/orientation-sensible' },
         { icon: <Feather name="alert-triangle" size={22} color={C.red} />, label: wo ? "Limu jamp" : "Numéros d'urgence", subtitle: wo ? 'Ndimbal léegi léegi' : 'Aide immédiate', route: '/urgence' },
@@ -120,11 +124,12 @@ export default function HamburgerMenu({
   onToggleOral,
   experienceMode = 'complet',
   language = 'fr',
+  lifeSituation = null,
 }: HamburgerMenuProps) {
   if (!isOpen) return null;
 
   const wo = language === 'wo';
-  const menuSections = getMenuSections(wo);
+  const menuSections = getMenuSections(wo, lifeSituation === 'pregnant');
 
   const visibleSections =
     experienceMode === 'guide'

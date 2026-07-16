@@ -16,6 +16,7 @@ import { SymptomLogger } from '../../components/SymptomLogger';
 import { Fonts } from '../../constants/theme';
 import type { SymptomEntry } from '../../context/appcontext';
 import { useApp } from '../../context/appcontext';
+import { countChecklistItems, PREGNANCY_CHECKLISTS, type ChecklistDef } from '../../data/pregnancyChecklists';
 
 const BASE = {
   beige: '#F5F1E6',
@@ -26,7 +27,7 @@ const BASE = {
   gold: '#D4AF37',
 };
 
-type PregnancyView = 'grossesse' | 'journal';
+type PregnancyView = 'grossesse' | 'journal' | 'checklists';
 
 const MOODS = [
   { id: 'joyful', label: 'Joyeuse', labelWo: 'Neex', icon: 'sun', color: BASE.gold },
@@ -233,6 +234,7 @@ export default function GrossesseScreen() {
   const [showDueDateModal, setShowDueDateModal] = useState(false);
   const [dueDatePickerMonth, setDueDatePickerMonth] = useState(new Date(today.getFullYear(), today.getMonth(), 1));
   const [dueDatePickerSelected, setDueDatePickerSelected] = useState<string | null>(null);
+  const [activeChecklistId, setActiveChecklistId] = useState<ChecklistDef['id'] | null>(null);
 
   const dueDate = userProfile.pregnancyDueDate || pregnancyData.dueDate;
   const isConfigured = Boolean(dueDate);
@@ -317,6 +319,19 @@ export default function GrossesseScreen() {
     setShowDueDateModal(false);
   };
 
+  const toggleChecklistItem = (checklistId: string, itemId: string) => {
+    const current = pregnancyData.checklists?.[checklistId] || [];
+    const next = current.includes(itemId) ? current.filter((id) => id !== itemId) : [...current, itemId];
+    updatePregnancyData({
+      checklists: {
+        ...(pregnancyData.checklists || {}),
+        [checklistId]: next,
+      },
+    });
+  };
+
+  const activeChecklist = PREGNANCY_CHECKLISTS.find((def) => def.id === activeChecklistId) ?? null;
+
   return (
     <SafeAreaView style={styles.safe}>
       <ScrollView contentContainerStyle={styles.scroll}>
@@ -344,14 +359,14 @@ export default function GrossesseScreen() {
         </View>
 
         <View style={styles.segment}>
-          {(['grossesse', 'journal'] as PregnancyView[]).map((v) => (
+          {(['grossesse', 'journal', 'checklists'] as PregnancyView[]).map((v) => (
             <Pressable
               key={v}
               onPress={() => setView(v)}
               style={[styles.segmentBtn, view === v && styles.segmentBtnActive]}
             >
               <Text style={[styles.segmentText, view === v && styles.segmentTextActive]}>
-                {v === 'grossesse' ? (wo ? 'Sama gatt' : 'Ma grossesse') : 'Journal'}
+                {v === 'grossesse' ? (wo ? 'Sama gatt' : 'Ma grossesse') : v === 'journal' ? 'Journal' : wo ? 'Lëndëm' : 'Checklists'}
               </Text>
             </Pressable>
           ))}
@@ -474,6 +489,44 @@ export default function GrossesseScreen() {
             </Pressable>
           </View>
         ) : null}
+
+        {view === 'checklists' ? (
+          <View style={{ gap: 12 }}>
+            {PREGNANCY_CHECKLISTS.map((def) => {
+              const total = countChecklistItems(def);
+              const checked = (pregnancyData.checklists?.[def.id] || []).length;
+              return (
+                <Pressable
+                  key={def.id}
+                  style={[styles.card, discreteMode && styles.blurred]}
+                  onPress={() => setActiveChecklistId(def.id)}
+                >
+                  <View style={styles.checklistCardRow}>
+                    <View style={styles.checklistIconWrap}>
+                      <Feather name={def.icon as never} size={20} color={BASE.copper} />
+                    </View>
+                    <View style={{ flex: 1 }}>
+                      <Text style={styles.cardTitle}>{wo ? def.titleWo : def.titleFr}</Text>
+                      <Text style={styles.checklistSubtitle}>{wo ? def.subtitleWo : def.subtitleFr}</Text>
+                    </View>
+                    <Feather name="chevron-right" size={18} color={`${BASE.cocoa}55`} />
+                  </View>
+                  <View style={styles.checklistProgressTrack}>
+                    <View
+                      style={[
+                        styles.checklistProgressFill,
+                        { width: total > 0 ? `${Math.round((checked / total) * 100)}%` : '0%' },
+                      ]}
+                    />
+                  </View>
+                  <Text style={styles.checklistProgressLabel}>
+                    {wo ? `${checked}/${total} jeexal` : `${checked}/${total} complétés`}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
+        ) : null}
       </ScrollView>
 
       <Modal visible={showSymptomLogger} transparent animationType="slide" onRequestClose={() => setShowSymptomLogger(false)}>
@@ -547,6 +600,56 @@ export default function GrossesseScreen() {
             <Pressable style={styles.ghostBtn} onPress={() => setShowDueDateModal(false)}>
               <Text style={styles.ghostText}>{wo ? 'Annuler' : 'Annuler'}</Text>
             </Pressable>
+          </View>
+        </View>
+      </Modal>
+
+      <Modal
+        visible={Boolean(activeChecklist)}
+        transparent
+        animationType="slide"
+        onRequestClose={() => setActiveChecklistId(null)}
+      >
+        <View style={styles.modalBg}>
+          <View style={styles.checklistModalCard}>
+            <View style={styles.checklistModalHeader}>
+              <Text style={styles.cardTitle}>{activeChecklist ? (wo ? activeChecklist.titleWo : activeChecklist.titleFr) : ''}</Text>
+              <Pressable
+                onPress={() => setActiveChecklistId(null)}
+                accessibilityRole="button"
+                accessibilityLabel={wo ? 'Fermal' : 'Fermer'}
+              >
+                <Feather name="x" size={20} color={BASE.cocoa} />
+              </Pressable>
+            </View>
+            <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 12 }}>
+              {activeChecklist?.groups.map((group) => (
+                <View key={group.id} style={{ marginBottom: 16 }}>
+                  <Text style={styles.checklistGroupTitle}>{wo ? group.titleWo : group.titleFr}</Text>
+                  <View style={{ gap: 8 }}>
+                    {group.items.map((item) => {
+                      const isChecked = (pregnancyData.checklists?.[activeChecklist.id] || []).includes(item.id);
+                      return (
+                        <Pressable
+                          key={item.id}
+                          style={styles.checklistItemRow}
+                          onPress={() => toggleChecklistItem(activeChecklist.id, item.id)}
+                        >
+                          <Feather
+                            name={isChecked ? 'check-square' : 'square'}
+                            size={18}
+                            color={isChecked ? BASE.deepGreen : `${BASE.cocoa}55`}
+                          />
+                          <Text style={[styles.checklistItemText, isChecked && styles.checklistItemTextChecked]}>
+                            {wo ? item.wo : item.fr}
+                          </Text>
+                        </Pressable>
+                      );
+                    })}
+                  </View>
+                </View>
+              ))}
+            </ScrollView>
           </View>
         </View>
       </Modal>
@@ -676,6 +779,80 @@ const styles = StyleSheet.create({
     padding: 16,
   },
   modalCard: { width: '100%', maxHeight: '90%' },
+  checklistCardRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+  checklistIconWrap: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: `${BASE.copper}18`,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  checklistSubtitle: {
+    fontSize: 12,
+    color: `${BASE.cocoa}88`,
+    marginTop: 2,
+    lineHeight: 17,
+  },
+  checklistProgressTrack: {
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: `${BASE.cocoa}12`,
+    marginTop: 12,
+    overflow: 'hidden',
+  },
+  checklistProgressFill: {
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: BASE.deepGreen,
+  },
+  checklistProgressLabel: {
+    fontSize: 11,
+    color: `${BASE.cocoa}88`,
+    marginTop: 6,
+    fontWeight: '600',
+  },
+  checklistModalCard: {
+    width: '100%',
+    maxHeight: '85%',
+    backgroundColor: '#fff',
+    borderRadius: 20,
+    padding: 18,
+  },
+  checklistModalHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 14,
+  },
+  checklistGroupTitle: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: BASE.copper,
+    textTransform: 'uppercase',
+    letterSpacing: 0.6,
+    marginBottom: 8,
+  },
+  checklistItemRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    paddingVertical: 4,
+  },
+  checklistItemText: {
+    flex: 1,
+    fontSize: 13,
+    lineHeight: 19,
+    color: BASE.cocoa,
+  },
+  checklistItemTextChecked: {
+    color: `${BASE.cocoa}66`,
+    textDecorationLine: 'line-through',
+  },
   periodCard: {
     width: '100%',
     backgroundColor: '#fff',

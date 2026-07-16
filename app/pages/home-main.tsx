@@ -54,6 +54,19 @@ const QUICK_ACCESS_CATALOG: QuickAccessDef[] = [
   { id: 'calendrier', fr: 'Calendrier', wo: 'Kalendriye', route: '/calendrier', icon: 'calendar-month-outline' },
 ];
 
+// Les tuiles pointant vers le suivi du cycle doivent renvoyer vers le suivi
+// de grossesse dédié une fois enceinte : suivre ses règles n'a plus de sens
+// à ce stade du parcours.
+function resolveQuickAccessDisplay(item: QuickAccessDef, lifeSituation: string | null, wo: boolean) {
+  if ((item.id === 'suivi' || item.id === 'stats-sante') && lifeSituation === 'pregnant') {
+    return {
+      route: '/grossesse',
+      label: item.id === 'suivi' ? (wo ? 'Wottu Gatt gi' : 'Suivi grossesse') : wo ? item.wo : item.fr,
+    };
+  }
+  return { route: item.route, label: wo ? item.wo : item.fr };
+}
+
 const DEFAULT_QUICK_ACCESS: QuickAccessId[] = [
   'bibliotheque',
   'suivi',
@@ -708,14 +721,16 @@ export default function HomeMainScreen() {
           <ModeToggle />
         </View>
 
-        <NextStep onPress={() => router.push('/suivi' as never)} />
+        <NextStep onPress={() => router.push((lifeSituation === 'pregnant' ? '/grossesse' : '/suivi') as never)} />
 
         <Text style={styles.sectionTitle}>Suggestions pour aujourd’hui</Text>
         <HorizontalScroll itemMinWidth={270} gap={14}>
           {personalizedSuggestions.map((item) => (
             <Pressable
-              key={item.key}
-              onPress={() => router.push(item.route as never)}
+              key={item.title}
+              onPress={() =>
+                router.push((item.route === '/suivi' && lifeSituation === 'pregnant' ? '/grossesse' : item.route) as never)
+              }
               style={({ pressed }) => [
                 styles.suggestionCard,
                 { backgroundColor: item.tone },
@@ -777,26 +792,29 @@ export default function HomeMainScreen() {
           {visibleQuickAccess
             .map((id) => QUICK_ACCESS_CATALOG.find((item) => item.id === id))
             .filter((item): item is QuickAccessDef => Boolean(item))
-            .map((item) => (
-              <Pressable
-                key={item.id}
-                onPress={() => router.push(item.route as never)}
-                onLongPress={openQuickAccessSettings}
-                delayLongPress={420}
-                style={({ pressed }) => [
-                  styles.quickCard,
-                  pressed && styles.cardPressed,
-                  (discreteMode && item.id === 'journal') || item.id === 'orientation-sensible'
-                    ? styles.discreteMask
-                    : null,
-                ]}
-              >
-                <View style={styles.quickCardIconWrap}>
-                  <MaterialCommunityIcons name={item.icon} size={20} color={BASE.deepGreen} />
-                </View>
-                <Text style={styles.quickCardLabel}>{language === 'wo' ? item.wo : item.fr}</Text>
-              </Pressable>
-            ))}
+            .map((item) => {
+              const display = resolveQuickAccessDisplay(item, lifeSituation, language === 'wo');
+              return (
+                <Pressable
+                  key={item.id}
+                  onPress={() => router.push(display.route as never)}
+                  onLongPress={openQuickAccessSettings}
+                  delayLongPress={420}
+                  style={({ pressed }) => [
+                    styles.quickCard,
+                    pressed && styles.cardPressed,
+                    (discreteMode && item.id === 'journal') || item.id === 'orientation-sensible'
+                      ? styles.discreteMask
+                      : null,
+                  ]}
+                >
+                  <View style={styles.quickCardIconWrap}>
+                    <MaterialCommunityIcons name={item.icon} size={20} color={BASE.deepGreen} />
+                  </View>
+                  <Text style={styles.quickCardLabel}>{display.label}</Text>
+                </Pressable>
+              );
+            })}
         </View>
 
         <Text style={styles.sectionTitle}>Parcours & ressources</Text>
@@ -971,6 +989,7 @@ export default function HomeMainScreen() {
           onToggleOral={toggleOralMode}
           experienceMode={experienceMode}
           language={language}
+          lifeSituation={lifeSituation}
         />
       </Modal>
     </SafeAreaView>

@@ -12,11 +12,12 @@ export default function InitialFlowGate({ children }: { children: React.ReactNod
   const router = useRouter();
   const segments = useSegments();
   const isOnOnboardingRoute = segments[0] === 'onboarding';
-  // Les liens "conditions d'utilisation" / "politique de confidentialité"
-  // affichés SUR l'écran de bienvenue doivent rester lisibles avant même
-  // d'avoir consenti — sinon ils changent l'URL sans jamais afficher le
-  // contenu, puisque ce garde renvoyait vers WelcomeScreen quel que soit
-  // l'écran demandé tant que hasConsented était faux.
+  // Les pages légales restent accessibles depuis l'onboarding (une fois le
+  // consentement donné) sans être renvoyées vers /onboarding/age. Avant le
+  // consentement en revanche, ces liens pointent vers le site public
+  // (WelcomeScreen ouvre canonicalUrl via Linking) : tant que hasConsented
+  // est faux, ce garde doit continuer à n'afficher que WelcomeScreen, y
+  // compris pour un accès direct/deep-link à /cgu ou /confidentialite.
   const isOnLegalRoute = LEGAL_ROUTES.includes(`/${segments.join('/')}` as (typeof LEGAL_ROUTES)[number]);
 
   const enterApp = () => {
@@ -47,7 +48,7 @@ export default function InitialFlowGate({ children }: { children: React.ReactNod
     );
   }
 
-  if ((!hasConsented || !hasSeenWelcome) && !isOnLegalRoute) {
+  if (!hasConsented || !hasSeenWelcome) {
     return <WelcomeScreen onEnter={enterApp} />;
   }
 

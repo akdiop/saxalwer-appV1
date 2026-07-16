@@ -74,14 +74,13 @@ export function SymptomLogger({
     emotional: { fr: "Emotionnels", wo: "Xel" },
   };
 
+  // Une fois un symptôme sélectionné, retaper sur sa ligne doit seulement
+  // déplier/replier son panneau d'intensité (comme un menu déroulant), pas
+  // le désélectionner : sinon on perd la sélection en essayant juste de la
+  // refermer.
   const toggleSymptom = (id: SymptomId) => {
     if (selectedSymptoms[id]) {
-      const copy = { ...selectedSymptoms };
-      delete copy[id];
-      setSelectedSymptoms(copy);
-      if (expandedSymptom === id) {
-        setExpandedSymptom(null);
-      }
+      setExpandedSymptom((prev) => (prev === id ? null : id));
       return;
     }
 
@@ -90,6 +89,15 @@ export function SymptomLogger({
       [id]: { intensity: 2 },
     });
     setExpandedSymptom(id);
+  };
+
+  const removeSymptom = (id: SymptomId) => {
+    const copy = { ...selectedSymptoms };
+    delete copy[id];
+    setSelectedSymptoms(copy);
+    if (expandedSymptom === id) {
+      setExpandedSymptom(null);
+    }
   };
 
   const setIntensity = (id: SymptomId, intensity: 1 | 2 | 3) => {
@@ -227,6 +235,14 @@ export function SymptomLogger({
                             multiline
                             style={styles.notesInput}
                           />
+
+                          <Pressable
+                            onPress={() => removeSymptom(symptom.id)}
+                            style={({ pressed }) => [styles.removeBtn, pressed && styles.pressed]}
+                          >
+                            <Feather name="x" size={12} color={C.copper} />
+                            <Text style={styles.removeBtnText}>{wo ? "Wàññi symptôme bi" : "Retirer ce symptôme"}</Text>
+                          </Pressable>
                         </View>
                       ) : null}
                     </View>
@@ -446,6 +462,19 @@ const styles = StyleSheet.create({
     textAlignVertical: "top",
     paddingHorizontal: 10,
     paddingVertical: 9,
+  },
+  removeBtn: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+    alignSelf: "flex-start",
+    paddingVertical: 4,
+    paddingHorizontal: 2,
+  },
+  removeBtnText: {
+    fontSize: 11,
+    color: C.copper,
+    fontWeight: "500",
   },
   generalLabel: {
     marginBottom: 8,
