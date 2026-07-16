@@ -250,8 +250,8 @@ export default function FeedbackScreen() {
           <Feather name="lock" size={13} color={BASE.cocoa} style={{ marginTop: 2 }} />
           <Text style={styles.privacyText}>
             {wo
-              ? 'Sa feedback bi denc na lokalement ngir sutura. Bientot, envoi securise dina am.'
-              : "Votre retour est stocké localement pour le moment. Bientôt, un système d'envoi sécurisé sera disponible."}
+              ? 'Sa feedback bi denc na ci sa telefon te yónnee ci sutura ci kilifa yi, ci lu leer (amul tur si dul nga bëgg).'
+              : "Votre retour est conservé sur votre téléphone et envoyé de façon sécurisée et anonyme à notre équipe (aucun nom, sauf si vous en indiquez un)."}
           </Text>
         </View>
 
