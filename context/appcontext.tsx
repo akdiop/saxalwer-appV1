@@ -189,6 +189,11 @@ export interface CycleData {
 	periodDates: string[];
 }
 
+export interface PregnancyData {
+	dueDate: string | null;
+	dailyLogs: Record<string, DailyLog>;
+}
+
 interface AppState {
 	selectedAge: string | null;
 	selectedNeeds: string[];
@@ -214,6 +219,7 @@ interface AppState {
 	quickAccessItems: QuickAccessId[];
 	glossaryViews: Record<string, number>;
 	cycleData: CycleData;
+	pregnancyData: PregnancyData;
 	personalization: PersonalizationContext;
 	discreteModeManual: boolean | null; // null = auto, true/false = manuel
 	quickHideActive: boolean;
@@ -273,6 +279,7 @@ export interface AppContextType extends AppState {
 	setQuickAccessItems: (items: QuickAccessId[]) => void;
 	trackGlossaryView: (term: string) => void;
 	updateCycleData: (data: Partial<CycleData>) => void;
+	updatePregnancyData: (data: Partial<PregnancyData>) => void;
 	setPersonalization: (context: PersonalizationContext) => void;
 	resetAppState: () => Promise<void>;
 	appLockEnabled: boolean;
@@ -375,6 +382,10 @@ const defaultState: AppState = {
 		dailyLogs: {},
 		periodDates: [],
 	},
+	pregnancyData: {
+		dueDate: null,
+		dailyLogs: {},
+	},
 	personalization: {
 		ageRange: null,
 		livingContext: null,
@@ -440,6 +451,7 @@ const probeNetworkStatus = async (): Promise<NetworkStatus> => {
 const mergeLoadedState = (loadedState: Partial<AppState>): AppState => {
 	const loadedNotificationPreferences = loadedState.notificationPreferences;
 	const loadedCycleData = loadedState.cycleData;
+	const loadedPregnancyData = loadedState.pregnancyData;
 	const loadedUserProfile = loadedState.userProfile;
 	const loadedOrientationSession = loadedState.orientationSession;
 	const loadedSensitiveOrientation = loadedState.sensitiveOrientation;
@@ -471,6 +483,10 @@ const mergeLoadedState = (loadedState: Partial<AppState>): AppState => {
 		cycleData: {
 			...defaultState.cycleData,
 			...(loadedCycleData || {}),
+		},
+		pregnancyData: {
+			...defaultState.pregnancyData,
+			...(loadedPregnancyData || {}),
 		},
 		userProfile: {
 			...defaultState.userProfile,
@@ -1093,6 +1109,16 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		}));
 	};
 
+	const updatePregnancyData = (data: Partial<PregnancyData>) => {
+		setState((prev) => ({
+			...prev,
+			pregnancyData: {
+				...prev.pregnancyData,
+				...data,
+			},
+		}));
+	};
+
 	const setPersonalization = (context: PersonalizationContext) => {
 		setState((prev) => {
 			const profileUpdates = mapPersonalizationToProfile(context, prev.userProfile);
@@ -1177,6 +1203,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			setQuickAccessItems,
 			trackGlossaryView,
 			updateCycleData,
+			updatePregnancyData,
 			setPersonalization,
 			resetAppState,
 			appLockEnabled,

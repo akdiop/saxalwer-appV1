@@ -378,7 +378,8 @@ function ProfilContent() {
             </View>
           </View>
 
-          {(selectedGoals.includes('grossesse') || userProfile.pregnancyStatus === 'pregnant') && (
+          {(selectedGoals.includes('grossesse') ||
+            ['pregnant', 'trying', 'difficulty'].includes(userProfile.pregnancyStatus)) && (
             <View style={styles.section}>
               <View style={styles.singleCardWrap}>
                 <ProfileStatCard
@@ -393,24 +394,30 @@ function ProfilContent() {
                         ? wo
                           ? 'Dama seet doom'
                           : 'Projet de grossesse'
-                        : userProfile.pregnancyStatus === 'postpartum'
+                        : userProfile.pregnancyStatus === 'difficulty'
                           ? wo
-                            ? 'Ginnaaw wasin'
-                            : 'Post-partum'
-                          : wo
-                            ? 'Feesalu ko'
-                            : 'À renseigner'
+                            ? 'Jafe-jafe ci am doom'
+                            : 'Parcours fertilité'
+                          : userProfile.pregnancyStatus === 'postpartum'
+                            ? wo
+                              ? 'Ginnaaw wasin'
+                              : 'Post-partum'
+                            : wo
+                              ? 'Feesalu ko'
+                              : 'À renseigner'
                   }
                   subtitle={
-                    userProfile.pregnancyStatus === 'pregnant' && userProfile.pregnancyDueDate
+                    userProfile.pregnancyStatus === 'pregnant'
                       ? wo
-                        ? `Bés bu muñ : ${userProfile.pregnancyDueDate}`
-                        : `Terme prévu : ${userProfile.pregnancyDueDate}`
+                        ? 'Xool sa wottu gatt gi, semaine ci semaine'
+                        : 'Suis ta grossesse, semaine après semaine'
                       : wo
                         ? 'Bindal sa statut ak sa bés ci profil bi'
                         : 'Ajoute ton statut et ton terme dans le profil'
                   }
-                  onPress={() => router.push('/edit-profile' as never)}
+                  onPress={() =>
+                    router.push((userProfile.pregnancyStatus === 'pregnant' ? '/grossesse' : '/edit-profile') as never)
+                  }
                 />
               </View>
             </View>
