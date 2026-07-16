@@ -170,7 +170,7 @@ function PhaseIcon({ icon, iconSet, color, size = 20 }: { icon: string; iconSet:
 
 export default function TrackerScreen() {
   const router = useRouter();
-  const { cycleData, updateCycleData, language, discreteMode } = useApp();
+  const { cycleData, updateCycleData, language, discreteMode, lifeSituation } = useApp();
   usePredictiveNotifications();
 
   const wo = language === 'wo';
@@ -180,7 +180,17 @@ export default function TrackerScreen() {
     return next;
   }, []);
 
-  const [view, setView] = useState<TrackerView>('cycle');
+  // Le suivi du cycle ne correspond pas au parcours d'une utilisatrice
+  // enceinte, qui a son propre module dédié (semaines, terme, symptômes de
+  // grossesse) : on la redirige plutôt que de lui montrer un calendrier de
+  // règles hors-sujet.
+  useEffect(() => {
+    if (lifeSituation === 'pregnant') {
+      router.replace('/grossesse' as never);
+    }
+  }, [lifeSituation, router]);
+
+  const [view, setView] = useState<TrackerView>(() => (lifeSituation === 'contraception' ? 'pilule' : 'cycle'));
   const [selectedDateKey, setSelectedDateKey] = useState(() => toDateKey(today));
   const [selectedMood, setSelectedMood] = useState<string | null>(null);
   const [selectedFlow, setSelectedFlow] = useState<number | null>(null);
@@ -310,7 +320,58 @@ export default function TrackerScreen() {
   const viewMonthDays = useMemo(() => getDaysForMonthMondayFirst(viewMonth), [viewMonth]);
   const periodDatesSet = useMemo(() => new Set(cd.periodDates || []), [cd.periodDates]);
 
-  const views: TrackerView[] = cd.pillTracking ? ['cycle', 'journal', 'pilule'] : ['cycle', 'journal'];
+  const views: TrackerView[] =
+    cd.pillTracking || lifeSituation === 'contraception' ? ['cycle', 'journal', 'pilule'] : ['cycle', 'journal'];
+
+  // Message chaleureux et contextuel selon le parcours, affiché sous la
+  // carte principale plutôt que de réécrire tout le texte du prompt : les
+  // situations où le cycle seul ne raconte pas toute l'histoire (essai de
+  // conception, contraception, ménopause, post-partum) méritent un repère
+  // en plus, pas un écran différent.
+  const situationNote = useMemo(() => {
+    if (!isCycleConfigured) return null;
+
+    if (lifeSituation === 'trying') {
+      if (currentPhase?.id === 'ovulation') {
+        return wo
+          ? '🌸 Yaw nga nekk ci sa waxtu bu gën a fertile — jamono bu baax ngir seet am doom.'
+          : '🌸 Tu es dans ta fenêtre fertile — le moment le plus propice pour essayer de concevoir.';
+      }
+      return wo
+        ? 'Toppatoo sa cycle ngir gën a xam kañ dina dellusi sa waxtu bu fertile.'
+        : 'Continue à suivre ton cycle pour mieux repérer ta prochaine fenêtre fertile.';
+    }
+
+    if (lifeSituation === 'contraception') {
+      return wo
+        ? 'Wottu bii dinaa la dimbali ngir seetlu effets segondaire yu sa méthode contraceptive.'
+        : 'Ce suivi t’aide à repérer d’éventuels effets secondaires de ta méthode contraceptive.';
+    }
+
+    if (lifeSituation === 'menopause') {
+      return wo
+        ? 'Ci ménopause, weer gi mën na soppeeku walla taxaw : normal la. Wottu bi dina la gën a dimbali ci xam say jangoro.'
+        : 'En ménopause, les cycles peuvent devenir irréguliers ou s’arrêter : c’est normal. Ce suivi t’aide surtout à repérer tes symptômes.';
+    }
+
+    if (lifeSituation === 'postpartum') {
+      return wo
+        ? 'Ginnaaw wasin, sa règles mën naa yàgg ba dellusi. Topp lu jëkk ni nga yëg.'
+        : 'Après l’accouchement, tes règles peuvent mettre plusieurs mois à revenir. Suis surtout comment tu te sens.';
+    }
+
+    return null;
+  }, [lifeSituation, currentPhase, isCycleConfigured, wo]);
+
+  if (lifeSituation === 'pregnant') {
+    return (
+      <SafeAreaView style={styles.safe}>
+        <View style={styles.redirectingWrap}>
+          <Text style={styles.redirectingText}>{wo ? 'Dellu ci wottu gatt gi…' : 'Direction ton suivi de grossesse…'}</Text>
+        </View>
+      </SafeAreaView>
+    );
+  }
 
   return (
     <SafeAreaView style={styles.safe}>
@@ -355,6 +416,12 @@ export default function TrackerScreen() {
             </Pressable>
           ))}
         </View>
+
+        {situationNote ? (
+          <View style={styles.situationNoteCard}>
+            <Text style={styles.situationNoteText}>{situationNote}</Text>
+          </View>
+        ) : null}
 
         {view === 'cycle' ? (
           <View style={{ gap: 14 }}>
@@ -966,6 +1033,28 @@ const styles = StyleSheet.create({
     color: '#fff',
     fontSize: 13,
     fontWeight: '700',
+  },
+  situationNoteCard: {
+    borderRadius: 16,
+    backgroundColor: `${BASE.deepGreen}0C`,
+    borderWidth: 1,
+    borderColor: `${BASE.deepGreen}20`,
+    padding: 12,
+  },
+  situationNoteText: {
+    fontSize: 13,
+    lineHeight: 19,
+    color: BASE.deepGreen,
+  },
+  redirectingWrap: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 24,
+  },
+  redirectingText: {
+    fontSize: 14,
+    color: `${BASE.cocoa}99`,
   },
   sectionHeading: {
     fontSize: 18,
