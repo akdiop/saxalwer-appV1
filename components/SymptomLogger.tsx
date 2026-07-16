@@ -201,11 +201,11 @@ export function SymptomLogger({
 
                       {isSelected && isExpanded ? (
                         <View style={styles.expandedWrap}>
-                          <Text style={styles.intensityLabel}>{wo ? "Intensite :" : "Intensite :"}</Text>
+                          <Text style={styles.intensityLabel}>{wo ? "Intensité :" : "Intensité :"}</Text>
                           <View style={styles.intensityRow}>
                             {[
-                              { level: 1, labelFr: "Leger", labelWo: "Ndaw" },
-                              { level: 2, labelFr: "Modere", labelWo: "Taxaw" },
+                              { level: 1, labelFr: "Léger", labelWo: "Ndaw" },
+                              { level: 2, labelFr: "Modéré", labelWo: "Taxaw" },
                               { level: 3, labelFr: "Intense", labelWo: "Gatt" },
                             ].map(({ level, labelFr, labelWo }) => {
                               const isActive = selectedSymptoms[symptom.id]?.intensity === level;
@@ -254,7 +254,7 @@ export function SymptomLogger({
         </View>
 
         <View style={{ marginBottom: 18 }}>
-          <Text style={styles.generalLabel}>{wo ? "Notes generales (optionnel)" : "Notes generales (optionnel)"}</Text>
+          <Text style={styles.generalLabel}>{wo ? "Notes générales (optionnel)" : "Notes générales (optionnel)"}</Text>
           <TextInput
             value={generalNotes}
             onChangeText={setGeneralNotes}
@@ -284,8 +284,8 @@ export function SymptomLogger({
 
         <Text style={styles.reassurance}>
           {wo
-            ? "Tes donnees restent privees et securisees sur ton telephone."
-            : "Tes donnees restent privees et securisees sur ton telephone."}
+            ? "Tes données restent privées et sécurisées sur ton téléphone."
+            : "Tes données restent privées et sécurisées sur ton téléphone."}
         </Text>
       </ScrollView>
     </View>

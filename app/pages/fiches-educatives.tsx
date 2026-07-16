@@ -13,7 +13,8 @@ import { shareFicheAsPdf } from '../../utils/ficheExport';
 
 export default function FichesEducativesScreen() {
 	const router = useRouter();
-	const { recordFicheRead, fichesRead, knowledgeScore } = useApp();
+	const { recordFicheRead, fichesRead, knowledgeScore, language } = useApp();
+	const wo = language === 'wo';
 	const [sharingId, setSharingId] = useState<number | null>(null);
 
 	const handleShare = async (articleId: number, title: string) => {
@@ -22,12 +23,12 @@ export default function FichesEducativesScreen() {
 		const fiche = FICHE_HIGHLIGHTS.find((item) => item.articleId === articleId);
 		try {
 			if (fiche) {
-				await shareFicheAsPdf(fiche, title);
+				await shareFicheAsPdf(fiche, title, wo);
 				recordFicheRead(articleId);
 			}
 		} catch (error) {
 			console.error('Failed to export fiche as PDF', error);
-			notify('SaxalWér', "Impossible de générer le PDF pour le moment. Réessaie plus tard.");
+			notify('SaxalWér', wo ? "Manul a sos PDF bi léegi. Jéemaatal ci kanam." : "Impossible de générer le PDF pour le moment. Réessaie plus tard.");
 		} finally {
 			setSharingId(null);
 		}
@@ -37,25 +38,32 @@ export default function FichesEducativesScreen() {
 		<SafeAreaView style={styles.safeArea}>
 			<ScrollView contentContainerStyle={styles.content}>
 				<BackButton />
-				<Text style={styles.title}>Fiches éducatives</Text>
+				<Text style={styles.title}>{wo ? 'Fiches jàng' : 'Fiches éducatives'}</Text>
 				<Text style={styles.subtitle}>
-					L&apos;essentiel à retenir sur un sujet, en un coup d&apos;œil : les repères, ce qu&apos;il faut surveiller,
-					et quand consulter. Des fiches à partager, à imprimer ou à garder pour toi, en PDF.
+					{wo
+						? "Lu am solo ci benn sujet, ci benn xool : njariñ yi, lu war a topp, ak kañ nga wara wër doktoor. Fiches yu mën a séddoo, print walla denc, ci PDF."
+						: "L'essentiel à retenir sur un sujet, en un coup d'œil : les repères, ce qu'il faut surveiller, et quand consulter. Des fiches à partager, à imprimer ou à garder pour toi, en PDF."}
 				</Text>
 
 				<View style={styles.scoreBanner}>
 					<Text style={styles.scoreBannerText}>
-						{fichesRead.length} / {FICHE_HIGHLIGHTS.length} fiches lues · {knowledgeScore} points de
-						connaissance
+						{wo
+							? `${fichesRead.length} / ${FICHE_HIGHLIGHTS.length} fiches jàng · ${knowledgeScore} point xam-xam`
+							: `${fichesRead.length} / ${FICHE_HIGHLIGHTS.length} fiches lues · ${knowledgeScore} points de connaissance`}
 					</Text>
 					<Text style={styles.scoreBannerHint}>
-						Chaque point te rapproche de futures récompenses (kits d&apos;hygiène, etc.).
+						{wo
+							? "Point yi dinañu la may cëslaay ci bant bu ñuy defe (tirage au sort) : kits d'hygiène, consultations yu amul njëg, invitations, ak yeneen."
+							: "Tes points te donnent des chances au tirage au sort : kits d'hygiène, consultations gratuites, invitations, etc."}
 					</Text>
 				</View>
 
 				{FICHE_HIGHLIGHTS.map((fiche) => {
 					const article = ARTICLES.find((item) => item.id === fiche.articleId);
 					const alreadyRead = fichesRead.includes(fiche.articleId);
+					const pill = wo ? fiche.pillWo || fiche.pill : fiche.pill;
+					const subtitle = wo ? fiche.subtitleWo || fiche.subtitle : fiche.subtitle;
+					const articleTitle = wo ? article?.titleWo || article?.title : article?.title;
 
 					return (
 						<Pressable
@@ -67,30 +75,30 @@ export default function FichesEducativesScreen() {
 							}}
 						>
 							<View style={styles.cardHeaderRow}>
-								<Text style={styles.pill}>{fiche.pill}</Text>
+								<Text style={styles.pill}>{pill}</Text>
 								{alreadyRead ? (
 									<View style={styles.readBadge}>
 										<Feather name="check" size={11} color={colors.deepGreen} />
-										<Text style={styles.readBadgeText}>Lue</Text>
+										<Text style={styles.readBadgeText}>{wo ? 'Jàng na' : 'Lue'}</Text>
 									</View>
 								) : null}
 							</View>
-							<Text style={styles.cardTitle}>{article?.title ?? fiche.subtitle}</Text>
-							<Text style={styles.cardSubtitle}>{fiche.subtitle}</Text>
+							<Text style={styles.cardTitle}>{articleTitle ?? subtitle}</Text>
+							<Text style={styles.cardSubtitle}>{subtitle}</Text>
 							<View style={styles.cardFooter}>
 								<View style={styles.cardCtaRow}>
-									<Text style={styles.cardCta}>Consulter la fiche</Text>
+									<Text style={styles.cardCta}>{wo ? 'Xool fiche bi' : 'Consulter la fiche'}</Text>
 									<Feather name="arrow-right" size={16} color={colors.copper} />
 								</View>
 								<Pressable
 									onPress={(event) => {
 										event.stopPropagation();
-										void handleShare(fiche.articleId, article?.title ?? fiche.subtitle);
+										void handleShare(fiche.articleId, articleTitle ?? subtitle);
 									}}
 									disabled={sharingId === fiche.articleId}
 									style={({ pressed }) => [styles.shareButton, pressed && styles.shareButtonPressed]}
 									accessibilityRole="button"
-									accessibilityLabel="Partager cette fiche en PDF"
+									accessibilityLabel={wo ? 'Séddoo fiche bii ci PDF' : 'Partager cette fiche en PDF'}
 								>
 									<Feather name="share-2" size={13} color={colors.deepGreen} />
 									<Text style={styles.shareButtonText}>
@@ -103,7 +111,7 @@ export default function FichesEducativesScreen() {
 				})}
 
 				<Text style={styles.disclaimer}>
-					Information à visée éducative. Ne remplace pas une consultation médicale.
+					{wo ? 'Xibaar jàng. Waxul ne dafa wuutu benn consultation médical.' : 'Information à visée éducative. Ne remplace pas une consultation médicale.'}
 				</Text>
 			</ScrollView>
 		</SafeAreaView>

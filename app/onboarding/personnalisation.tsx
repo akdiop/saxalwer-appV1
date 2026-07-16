@@ -323,7 +323,7 @@ export default function PersonnalisationScreen() {
 
   const continueLabel = useMemo(() => {
     if (isLastQuestion) {
-      return wo ? 'Xool sama bérab' : 'Decouvrir mon espace';
+      return wo ? 'Xool sama bérab' : 'Découvrir mon espace';
     }
     return wo ? 'Jokkoo' : 'Continuer';
   }, [isLastQuestion, wo]);

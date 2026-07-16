@@ -20,11 +20,12 @@ const COLORS = {
  * Lit/écrit `experienceMode` dans le contexte (persisté en local).
  */
 export default function ExperienceModeToggle() {
-  const { experienceMode, setExperienceMode } = useApp();
+  const { experienceMode, setExperienceMode, language } = useApp();
+  const wo = language === 'wo';
 
   const options: { value: 'guide' | 'complet'; label: string; icon: 'compass' | 'grid'; hint: string }[] = [
-    { value: 'guide', label: 'Mode Simplifié', icon: 'compass', hint: 'Pas à pas, gros boutons, audio' },
-    { value: 'complet', label: 'Mode Complet', icon: 'grid', hint: 'Toutes les rubriques et filtres' },
+    { value: 'guide', label: wo ? 'Mode Woyof' : 'Mode Simplifié', icon: 'compass', hint: wo ? 'Fann-fann, bouton yu réy, audio' : 'Pas à pas, gros boutons, audio' },
+    { value: 'complet', label: wo ? 'Mode Mat' : 'Mode Complet', icon: 'grid', hint: wo ? 'Rubrik ak filtres yépp' : 'Toutes les rubriques et filtres' },
   ];
 
   return (

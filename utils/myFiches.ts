@@ -16,42 +16,55 @@ export interface MyFiche {
   retain?: string;
   consult?: string;
   createdAt: number;
+  language?: 'fr' | 'wo';
 }
 
 /**
  * Construit la fiche synthétique d'un article : à partir de la fiche
  * éditoriale (ficheHighlights) quand elle existe, sinon automatiquement
- * depuis le contenu (description, première liste, encadrés).
+ * depuis le contenu (description, première liste, encadrés). Respecte la
+ * langue de l'appli au moment de la création, sinon une utilisatrice en
+ * wolof se retrouverait avec une fiche en français.
  */
-export const buildFicheFromArticle = (article: Article): Omit<MyFiche, 'id' | 'createdAt'> => {
+export const buildFicheFromArticle = (
+  article: Article,
+  wo = false
+): Omit<MyFiche, 'id' | 'createdAt'> => {
   const highlight = getFicheHighlight(article.id);
 
   if (highlight) {
     return {
       articleId: article.id,
-      title: article.title,
-      pill: highlight.pill,
-      intro: highlight.intro,
-      points: highlight.points.map((point) => point.text),
-      retain: highlight.retain,
-      consult: highlight.consult,
+      title: wo ? article.titleWo || article.title : article.title,
+      pill: wo ? highlight.pillWo || highlight.pill : highlight.pill,
+      intro: wo ? highlight.introWo || highlight.intro : highlight.intro,
+      points: highlight.points.map((point) => (wo ? point.textWo || point.text : point.text)),
+      retain: wo ? highlight.retainWo || highlight.retain : highlight.retain,
+      consult: wo ? highlight.consultWo || highlight.consult : highlight.consult,
+      language: wo ? 'wo' : 'fr',
     };
   }
 
   const firstList = article.content.find(
-    (section) => section.type === 'list' && (section.itemsFr?.length || section.items?.length)
+    (section) => section.type === 'list' && (section.itemsFr?.length || section.itemsWo?.length || section.items?.length)
   );
   const firstWarning = article.content.find((section) => section.type === 'warning');
   const firstTip = article.content.find((section) => section.type === 'tip');
 
   return {
     articleId: article.id,
-    title: article.title,
-    pill: article.category,
-    intro: article.description,
-    points: (firstList?.itemsFr ?? firstList?.items ?? []).slice(0, 5),
-    retain: firstTip?.fr ?? firstTip?.content,
-    consult: firstWarning?.fr ?? firstWarning?.content,
+    title: wo ? article.titleWo || article.title : article.title,
+    pill: wo ? article.categoryWo || article.category : article.category,
+    intro: wo ? article.descriptionWo || article.description : article.description,
+    points: (wo
+      ? firstList?.itemsWo ?? firstList?.itemsFr ?? firstList?.items
+      : firstList?.itemsFr ?? firstList?.items ?? []
+    )?.slice(0, 5) ?? [],
+    retain: wo ? firstTip?.wo || firstTip?.fr || firstTip?.content : firstTip?.fr ?? firstTip?.content,
+    consult: wo
+      ? firstWarning?.wo || firstWarning?.fr || firstWarning?.content
+      : firstWarning?.fr ?? firstWarning?.content,
+    language: wo ? 'wo' : 'fr',
   };
 };
 
@@ -65,7 +78,7 @@ export const listMyFiches = async (): Promise<MyFiche[]> => {
   }
 };
 
-export const saveMyFiche = async (article: Article): Promise<MyFiche> => {
+export const saveMyFiche = async (article: Article, language: 'fr' | 'wo' = 'fr'): Promise<MyFiche> => {
   const fiches = await listMyFiches();
   const existing = fiches.find((fiche) => fiche.articleId === article.id);
   if (existing) {
@@ -73,7 +86,7 @@ export const saveMyFiche = async (article: Article): Promise<MyFiche> => {
   }
 
   const fiche: MyFiche = {
-    ...buildFicheFromArticle(article),
+    ...buildFicheFromArticle(article, language === 'wo'),
     id: `fiche_${Date.now()}`,
     createdAt: Date.now(),
   };
@@ -91,28 +104,37 @@ export const removeMyFiche = async (id: string): Promise<void> => {
 };
 
 export const ficheToText = (fiche: MyFiche): string => {
+  const wo = fiche.language === 'wo';
   const lines = [
     `FICHE SAXALWÉR — ${fiche.pill.toUpperCase()}`,
     fiche.title,
     '',
     fiche.intro,
     '',
-    "L'ESSENTIEL",
+    wo ? 'LU AM SOLO' : "L'ESSENTIEL",
     ...fiche.points.map((point) => `• ${point}`),
   ];
   if (fiche.retain) {
-    lines.push('', 'À RETENIR', fiche.retain);
+    lines.push('', wo ? 'BÀYYI CI XOL' : 'À RETENIR', fiche.retain);
   }
   if (fiche.consult) {
-    lines.push('', 'QUAND CONSULTER ?', fiche.consult);
+    lines.push('', wo ? 'KAÑ NGA WARA WËR DOKTOOR ?' : 'QUAND CONSULTER ?', fiche.consult);
   }
-  lines.push('', 'Information éducative — ne remplace pas une consultation médicale.', 'www.saxalwer.com');
+  lines.push(
+    '',
+    wo
+      ? 'Xibaar jàng — waxul ne dafa wuutu benn consultation médical.'
+      : 'Information éducative — ne remplace pas une consultation médicale.',
+    'www.saxalwer.com'
+  );
   return lines.join('\n');
 };
 
 /** HTML imprimable (export PDF via la boîte d'impression du navigateur). */
-export const ficheToHtml = (fiche: MyFiche): string => `<!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><title>${fiche.title}</title>
+export const ficheToHtml = (fiche: MyFiche): string => {
+  const wo = fiche.language === 'wo';
+  return `<!DOCTYPE html>
+<html lang="${wo ? 'wo' : 'fr'}"><head><meta charset="utf-8"><title>${fiche.title}</title>
 <style>
   body { font-family: Georgia, serif; color: #4A2F27; background: #F5F1E6; margin: 0; padding: 32px; }
   .card { background: #FFF9F1; border: 1px solid #E8DCCB; border-radius: 16px; padding: 28px; max-width: 640px; margin: 0 auto; }
@@ -128,9 +150,10 @@ export const ficheToHtml = (fiche: MyFiche): string => `<!DOCTYPE html>
 <span class="pill">${fiche.pill}</span>
 <h1>${fiche.title}</h1>
 <p class="intro">${fiche.intro}</p>
-<h2>L'essentiel</h2>
+<h2>${wo ? 'Lu am solo' : "L'essentiel"}</h2>
 <ul>${fiche.points.map((point) => `<li>${point}</li>`).join('')}</ul>
-${fiche.retain ? `<div class="retain"><strong>À retenir —</strong> ${fiche.retain}</div>` : ''}
-${fiche.consult ? `<div class="consult"><strong>Quand consulter ?</strong> ${fiche.consult}</div>` : ''}
-<p class="footer">Fiche SaxalWér — information éducative, ne remplace pas une consultation médicale. www.saxalwer.com</p>
+${fiche.retain ? `<div class="retain"><strong>${wo ? 'Bàyyi ci xol —' : 'À retenir —'}</strong> ${fiche.retain}</div>` : ''}
+${fiche.consult ? `<div class="consult"><strong>${wo ? 'Kañ nga wara wër doktoor ?' : 'Quand consulter ?'}</strong> ${fiche.consult}</div>` : ''}
+<p class="footer">${wo ? 'Fiche SaxalWér — xibaar jàng, waxul ne dafa wuutu benn consultation médical. www.saxalwer.com' : 'Fiche SaxalWér — information éducative, ne remplace pas une consultation médicale. www.saxalwer.com'}</p>
 </div><script>window.onload = () => window.print();</script></body></html>`;
+};

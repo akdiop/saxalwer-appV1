@@ -75,7 +75,13 @@ function formatMonthYear(date: Date) {
   }).format(date);
 }
 
-function formatShortDate(date: Date) {
+function addDays(date: Date, days: number): Date {
+  const result = new Date(date);
+  result.setDate(result.getDate() + days);
+  return result;
+}
+
+function formatShortDate(date: Date): string {
   return new Intl.DateTimeFormat('fr-FR', {
     weekday: 'short',
     day: 'numeric',
@@ -314,6 +320,27 @@ export default function TrackerScreen() {
 
     return { lastPeriodLength, lastCycleLength, cycleVariation };
   }, [cd.periodDates]);
+
+  // Clue/Flo montrent un vrai calendrier de phases à venir avec des dates,
+  // pas seulement la phase du jour : on projette chaque phase du cycle en
+  // cours sur des dates réelles à partir du dernier premier jour de règles.
+  const upcomingPhases = useMemo(() => {
+    if (!cd.lastPeriodDate) return [];
+    const lastPeriod = new Date(`${cd.lastPeriodDate}T00:00:00`);
+    return CYCLE_PHASES.map((phase) => {
+      const range = PHASE_DAY_RANGES[phase.id];
+      if (!range) return null;
+      const start = addDays(lastPeriod, range[0] - 1);
+      const end = addDays(lastPeriod, range[1] - 1);
+      return {
+        phase,
+        start,
+        end,
+        isPast: end.getTime() < today.getTime(),
+        isCurrent: today.getTime() >= start.getTime() && today.getTime() <= end.getTime(),
+      };
+    }).filter((entry): entry is NonNullable<typeof entry> => entry !== null);
+  }, [cd.lastPeriodDate, today]);
 
   const handleSelectJournalDate = (key: string) => {
     setSelectedDateKey(key);
@@ -777,6 +804,41 @@ export default function TrackerScreen() {
                         : 'Enregistre encore quelques cycles pour connaître ta régularité.'}
                     </Text>
                   )}
+                </View>
+              </View>
+            ) : null}
+
+            {isCycleConfigured && upcomingPhases.length > 0 ? (
+              <View style={{ gap: 10 }}>
+                <Text style={styles.sectionHeading}>{wo ? 'Yoon yi ñuy ñëw' : 'Tes prochaines phases'}</Text>
+                <View style={[styles.card, discreteMode && styles.blurred]}>
+                  {upcomingPhases.map((entry, index) => (
+                    <View
+                      key={entry.phase.id}
+                      style={[styles.timelineRow, index < upcomingPhases.length - 1 && styles.timelineRowBorder]}
+                    >
+                      <View style={[styles.timelineDot, { backgroundColor: entry.phase.color }]} />
+                      <View style={{ flex: 1 }}>
+                        <Text style={styles.timelineLabel}>
+                          {wo ? entry.phase.labelWo : entry.phase.label}
+                          {entry.isCurrent ? (wo ? ' · Tey' : ' · En cours') : entry.isPast ? (wo ? ' · Jeex' : ' · Passée') : ''}
+                        </Text>
+                        <Text style={styles.timelineDates}>
+                          {formatShortDate(entry.start)} – {formatShortDate(entry.end)}
+                        </Text>
+                      </View>
+                    </View>
+                  ))}
+                  {nextPeriodDate ? (
+                    <View style={styles.timelineNextRow}>
+                      <Feather name="calendar" size={14} color={BASE.terracotta} />
+                      <Text style={styles.timelineNextText}>
+                        {wo
+                          ? `Règles yu ñëw : ${formatShortDate(nextPeriodDate)}`
+                          : `Prochaines règles prévues : ${formatShortDate(nextPeriodDate)}`}
+                      </Text>
+                    </View>
+                  ) : null}
                 </View>
               </View>
             ) : null}
@@ -1436,6 +1498,45 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: `${BASE.cocoa}99`,
     lineHeight: 17,
+  },
+  timelineRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    paddingVertical: 10,
+  },
+  timelineRowBorder: {
+    borderBottomWidth: 1,
+    borderBottomColor: `${BASE.cocoa}10`,
+  },
+  timelineDot: {
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+  },
+  timelineLabel: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: BASE.deepGreen,
+  },
+  timelineDates: {
+    fontSize: 12,
+    color: `${BASE.cocoa}80`,
+    marginTop: 2,
+  },
+  timelineNextRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginTop: 10,
+    paddingTop: 10,
+    borderTopWidth: 1,
+    borderTopColor: `${BASE.cocoa}10`,
+  },
+  timelineNextText: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: BASE.terracotta,
   },
   ghostBtn: {
     marginTop: 4,

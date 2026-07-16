@@ -73,7 +73,6 @@ function getMenuSections(wo: boolean, isPregnant: boolean) {
         { icon: <Feather name="book-open" size={22} color={C.deepGreen} />, label: wo ? 'Bibliotheque' : 'Bibliothèque', subtitle: wo ? `${ARTICLES.length} xibaar ci ñaari làkk` : `${ARTICLES.length} articles bilingues`, route: '/bibliotheque' },
         { icon: <Feather name="file-text" size={22} color={C.cocoa} />, label: wo ? 'Baatujaŋ doktoor' : 'Glossaire médical', subtitle: wo ? `${SORTED_TERMS.length} baat yu leer` : `${SORTED_TERMS.length} termes expliqués`, route: '/glossaire' },
         { icon: <Feather name="help-circle" size={22} color={C.terracotta} />, label: wo ? 'Laaj yu bare' : 'Questions fréquentes', subtitle: wo ? 'Tontu ci laaj yu bare' : 'Réponses aux questions courantes', route: '/faq' },
-        { icon: <Feather name="star" size={22} color={C.gold} />, label: wo ? 'Hub Xibaar yi' : 'Hub Ressources', subtitle: wo ? 'Lépp ci benn bérab' : 'Tout au même endroit', route: '/ressources' },
         { icon: <Feather name="book-open" size={22} color={C.copper} />, label: wo ? 'Tutoriel' : 'Tutoriel', subtitle: wo ? "Xam nan ñuy jëfandikoo app bi" : "Découvre comment utiliser l'app", route: '/tutoriel' },
         { icon: <Feather name="headphones" size={22} color={C.copper} />, label: wo ? 'Déglu (audio)' : 'Écouter (audio)', subtitle: wo ? 'Jataay audio yu jàng' : 'Contenus audio éducatifs', route: '/audio' },
         { icon: <Feather name="help-circle" size={22} color={C.gold} />, label: wo ? 'Njaaxum walla dëgg' : 'Mythe ou réalité', subtitle: wo ? 'Xayma sa xam-xam' : 'Teste tes connaissances', route: '/mythe-ou-realite' },
@@ -107,14 +106,9 @@ function getMenuSections(wo: boolean, isPregnant: boolean) {
     {
       title: wo ? 'SAMA BÉRAB' : 'MON ESPACE',
       items: [
-        { icon: <Feather name="heart" size={22} color={C.copper} />, label: 'SamaWér', subtitle: wo ? 'Wér-gu-yaram & sama yoon — sama bérab bépp' : 'Bien-être & mon parcours — tout mon espace', route: '/samawer' },
-        { icon: <Feather name="file-text" size={22} color={C.gold} />, label: wo ? 'Sama fiches' : 'Mes fiches', subtitle: wo ? 'Fiches yu woyof ngir séddoo' : 'Fiches synthétiques à partager', route: '/mes-fiches' },
-        { icon: <Feather name="edit-3" size={22} color={C.cocoa} />, label: wo ? 'Journal bu sa bopp' : 'Journal intime', subtitle: wo ? 'Wax say xalaat ci kaaraange' : 'Exprime-toi en toute sécurité', route: '/journal' },
-        { icon: <Feather name="settings" size={22} color={C.cocoa} />, label: wo ? 'Soppi sama profil' : 'Modifier mon profil', subtitle: '', route: '/edit-profile' },
+        { icon: <Feather name="heart" size={22} color={C.copper} />, label: 'SamaWér', subtitle: wo ? 'Wér-gu-yaram, sama yoon & xew-xew — sama bérab bépp' : 'Bien-être, parcours & contexte — tout mon espace', route: '/samawer' },
         { icon: <Feather name="heart" size={22} color={C.terracotta} />, label: wo ? 'Jox sa xalaat' : 'Donner un avis', subtitle: '', route: '/feedback' },
         { icon: <Feather name="info" size={22} color={C.deepGreen} />, label: wo ? 'Ci mbir mi' : 'À propos', subtitle: '', route: '/about' },
-        { icon: <Feather name="sliders" size={22} color={C.cocoa} />, label: wo ? 'Tànneef yi' : 'Préférences', subtitle: wo ? 'Mode woyof/mat, nëbbu' : 'Mode simplifié/complet, discret', route: '/preferences' },
-        { icon: <Feather name="bar-chart-2" size={22} color={C.terracotta} />, label: wo ? 'Profil numerig' : 'Profil numérique', subtitle: wo ? 'Bopp-sa-bopp & xew-xew' : 'Autonomie & contexte', route: '/profil-numerique' },
       ],
     },
   ];

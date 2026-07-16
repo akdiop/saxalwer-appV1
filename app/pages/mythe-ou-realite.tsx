@@ -48,8 +48,8 @@ export default function MytheOuRealiteScreen() {
 					</Text>
 					<Text style={styles.scoreBannerHint}>
 						{wo
-							? 'Point bu ne dafay la jege njariñ yu ci kanam (kits hygiène, jsts.).'
-							: "Chaque point te rapproche de futures récompenses (kits d'hygiène, etc.)."}
+							? "Point yi dinañu la may cëslaay ci bant bu ñuy defe (tirage au sort) : kits d'hygiène, consultations yu amul njëg, invitations, ak yeneen."
+							: "Tes points te donnent des chances au tirage au sort : kits d'hygiène, consultations gratuites, invitations, etc."}
 					</Text>
 				</View>
 

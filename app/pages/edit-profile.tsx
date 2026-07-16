@@ -525,7 +525,7 @@ function EditProfileContent() {
 
             {contraceptionActive ? (
               <View>
-                <Text style={styles.chipsTitle}>{wo ? 'Sa methode' : 'Ta methode'}</Text>
+                <Text style={styles.chipsTitle}>{wo ? 'Sa methode' : 'Ta méthode'}</Text>
                 <View style={styles.chipsWrap}>
                   {CONTRACEPTION_METHODS.map((item) => {
                     const selected = contraceptionMethod === item.id;

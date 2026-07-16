@@ -35,8 +35,8 @@ const TEXT = {
     anonymous: 'Anonyme',
     visible: 'Visible',
     messagesCount: 'messages',
-    firstMessage: 'Sois la premiere a partager dans cet espace.',
-    inputPlaceholder: 'Ecris ton message...',
+    firstMessage: 'Sois la première à partager dans cet espace.',
+    inputPlaceholder: 'Écris ton message...',
     send: 'Envoyer',
     reportTitle: 'Signaler ce message ?',
     reportDesc:

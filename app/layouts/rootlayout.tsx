@@ -17,14 +17,15 @@ export function RootLayout() {
 
   return (
     <InitialFlowGate>
-      <View style={styles.root}>
-        <View style={styles.content}>
-          <Slot />
+      <AppLockGate>
+        <View style={styles.root}>
+          <View style={styles.content}>
+            <Slot />
+          </View>
+          <BottomNav />
+          <QuickHideOverlay />
         </View>
-        <BottomNav />
-        <QuickHideOverlay />
-        <AppLockGate />
-      </View>
+      </AppLockGate>
     </InitialFlowGate>
   );
 }

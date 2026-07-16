@@ -51,7 +51,7 @@ const CATEGORIES: {
   { id: 'contraception', icon: 'shield', iconSet: 'feather', color: C.deepGreen, labelFr: 'Contraception', labelWo: 'Contraception' },
   { id: 'articleOfDay', icon: 'book-open', iconSet: 'feather', color: C.copper, labelFr: 'Articles', labelWo: 'Jangale' },
   { id: 'dailyTip', icon: 'lightbulb-outline', iconSet: 'mci', color: C.terracotta, labelFr: 'Conseils', labelWo: 'Digalante' },
-  { id: 'symptomLog', icon: 'clipboard', iconSet: 'feather', color: C.sage, labelFr: 'Symptomes', labelWo: 'Metit' },
+  { id: 'symptomLog', icon: 'clipboard', iconSet: 'feather', color: C.sage, labelFr: 'Symptômes', labelWo: 'Metit' },
   { id: 'orientation', icon: 'compass', iconSet: 'feather', color: C.cocoa, labelFr: 'Orientation', labelWo: 'Orientation' },
   { id: 'predictive', icon: 'zap', iconSet: 'feather', color: C.terracotta, labelFr: 'Prédictions', labelWo: 'Jubluwaay yu jëkk' },
 ];
@@ -334,7 +334,7 @@ export default function NotificationCenterPage() {
           <View style={styles.prefsPanel}>
             <View style={styles.sectionHead}>
               <Feather name="clock" size={13} color={C.deepGreen} />
-              <Text style={styles.sectionHeadText}>{wo ? 'Frequence par categorie' : 'Frequence par categorie'}</Text>
+              <Text style={styles.sectionHeadText}>{wo ? 'Fréquence par catégorie' : 'Fréquence par catégorie'}</Text>
             </View>
 
             {CATEGORIES.map((cat, i) => {

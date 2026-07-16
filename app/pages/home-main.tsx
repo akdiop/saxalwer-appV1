@@ -78,8 +78,18 @@ const DEFAULT_QUICK_ACCESS: QuickAccessId[] = [
   'urgence',
 ];
 
-const SUGGESTIONS = [
+type SuggestionItem = {
+  key: string;
+  title: string;
+  subtitle: string;
+  route: string;
+  icon: React.ComponentProps<typeof MaterialCommunityIcons>['name'];
+  tone: string;
+};
+
+const FALLBACK_SUGGESTIONS: SuggestionItem[] = [
   {
+    key: 'fallback-cycle',
     title: 'Comprendre mon cycle',
     subtitle: 'Un guide clair pour relier symptômes et périodes du cycle.',
     route: '/bibliotheque/25',
@@ -87,6 +97,7 @@ const SUGGESTIONS = [
     tone: '#E9D4C5',
   },
   {
+    key: 'fallback-consultation',
     title: 'Parler sans gêne en consultation',
     subtitle: 'Prépare tes mots-clés avant de voir un professionnel.',
     route: '/ressources?focus=consultation',
@@ -94,6 +105,7 @@ const SUGGESTIONS = [
     tone: '#DCE8DF',
   },
   {
+    key: 'fallback-suivi',
     title: 'Suivi rapide aujourd’hui',
     subtitle: 'Enregistre humeur, douleurs et énergie en moins d’une minute.',
     route: '/suivi',
@@ -101,6 +113,82 @@ const SUGGESTIONS = [
     tone: '#F0E8CB',
   },
 ];
+
+// « Suggestions pour aujourd'hui » doit vraiment suivre le profil : ces cartes
+// s'appuyaient jusqu'ici sur un contenu identique pour tout le monde. On
+// combine maintenant la situation de vie, les besoins choisis à l'onboarding,
+// et — quand elle existe — la réponse "objectif" de l'orientation santé
+// (jusque-là enregistrée mais jamais relue nulle part).
+function getPersonalizedSuggestions(
+  lifeSituation: string | null,
+  selectedNeeds: string[],
+  orientationGoal: string | null | undefined,
+): SuggestionItem[] {
+  const suggestions: SuggestionItem[] = [];
+
+  if (orientationGoal === 'consult') {
+    suggestions.push({
+      key: 'goal-consult',
+      title: 'Trouver un centre près de toi',
+      subtitle: 'Localise les structures de santé les plus proches, avec filtres utiles.',
+      route: '/carte',
+      icon: 'map-marker-radius-outline',
+      tone: '#DCE8DF',
+    });
+  } else if (orientationGoal === 'prevent') {
+    suggestions.push({
+      key: 'goal-prevent',
+      title: 'Mieux te prémunir',
+      subtitle: 'Dépistage, contraception et gestes de prévention essentiels.',
+      route: '/bibliotheque?tag=Prévention',
+      icon: 'shield-check-outline',
+      tone: '#E9D4C5',
+    });
+  } else if (lifeSituation === 'trying') {
+    suggestions.push({
+      key: 'life-trying',
+      title: 'Optimiser tes chances de conception',
+      subtitle: 'Repères sur la fenêtre fertile et le suivi de l’ovulation.',
+      route: '/bibliotheque?tag=Fertilité',
+      icon: 'creation',
+      tone: '#E9D4C5',
+    });
+  } else if (lifeSituation === 'pregnant' || selectedNeeds.includes('Suivi de grossesse')) {
+    suggestions.push({
+      key: 'life-pregnant',
+      title: 'Suivre ma grossesse semaine après semaine',
+      subtitle: 'Étapes clés, rendez-vous à prévoir, signes à surveiller.',
+      route: '/bibliotheque?tag=Grossesse',
+      icon: 'baby-face-outline',
+      tone: '#E9D4C5',
+    });
+  } else if (lifeSituation === 'menopause') {
+    suggestions.push({
+      key: 'life-menopause',
+      title: 'Vivre sereinement la ménopause',
+      subtitle: 'Bouffées de chaleur, sommeil, humeur : ce qui aide vraiment.',
+      route: '/bibliotheque?tag=Ménopause',
+      icon: 'white-balance-sunny',
+      tone: '#E9D4C5',
+    });
+  } else if (lifeSituation === 'contraception') {
+    suggestions.push({
+      key: 'life-contraception',
+      title: 'Comparer les méthodes de contraception',
+      subtitle: 'Efficacité, effets secondaires, ce qui convient à ta situation.',
+      route: '/bibliotheque?tag=Contraception',
+      icon: 'shield-outline',
+      tone: '#E9D4C5',
+    });
+  } else {
+    suggestions.push(FALLBACK_SUGGESTIONS[0]);
+  }
+
+  suggestions.push(FALLBACK_SUGGESTIONS[1]);
+  suggestions.push(FALLBACK_SUGGESTIONS[2]);
+
+  return suggestions.slice(0, 3);
+}
 
 const TESTIMONIALS = [
   {
@@ -272,6 +360,7 @@ export default function HomeMainScreen() {
     userProfile,
     selectedAge,
     lifeSituation,
+    selectedNeeds,
     language,
     setLanguage,
     unreadCount,
@@ -282,6 +371,10 @@ export default function HomeMainScreen() {
     toggleOralMode,
     toggleDiscreteMode,
     experienceMode,
+    orientationSession,
+    sensitiveOrientation,
+    dismissedSuggestionCards,
+    dismissSuggestionCard,
   } = useApp();
 
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -319,6 +412,69 @@ export default function HomeMainScreen() {
     [selectedAge, lifeSituation],
   );
   const lifeStageLabel = LIFE_STAGE_LABELS[lifeStage];
+
+  // Suggestions volontaires : jamais bloquantes, jamais répétées une fois
+  // fermées. On ne les propose que si l'étape correspondante n'est ni
+  // faite ni déjà écartée par l'utilisatrice.
+  const isProfileEmpty =
+    !userProfile.name &&
+    !userProfile.religiousFaith &&
+    !userProfile.aboutMe &&
+    userProfile.healthConditions.length === 0;
+
+  const profileHints = useMemo(() => {
+    const hints: {
+      id: string;
+      icon: React.ComponentProps<typeof MaterialCommunityIcons>['name'];
+      title: string;
+      titleWo: string;
+      subtitle: string;
+      subtitleWo: string;
+      route: string;
+    }[] = [];
+
+    if (isProfileEmpty) {
+      hints.push({
+        id: 'fill-profile',
+        icon: 'account-edit-outline',
+        title: 'Souhaites-tu remplir ton profil ?',
+        titleWo: 'Bëgg nga feesal sa profil ?',
+        subtitle: 'Pour des suggestions plus adaptées à ta situation. Optionnel.',
+        subtitleWo: 'Ngir am njariñ yu gëna jëm ci yow. Du fardo.',
+        route: '/edit-profile',
+      });
+    }
+    if (!orientationSession?.completedAt) {
+      hints.push({
+        id: 'orientation-sante',
+        icon: 'compass-outline',
+        title: "Souhaites-tu faire ton orientation santé ?",
+        titleWo: 'Bëgg nga def sa orientation wér ?',
+        subtitle: '5 questions rapides pour un bilan personnalisé. Optionnel.',
+        subtitleWo: '5 laaj yu gaaw ngir am bilan bu jëm ci yow. Du fardo.',
+        route: '/orientation',
+      });
+    }
+    if (!sensitiveOrientation?.completedAt) {
+      hints.push({
+        id: 'orientation-sensible',
+        icon: 'shield-outline',
+        title: 'Souhaites-tu compléter ton orientation sensible ?',
+        titleWo: 'Bëgg nga jeexal sa orientation bu sell ?',
+        subtitle: 'Pour des recommandations plus discrètes si besoin. Optionnel.',
+        subtitleWo: 'Ngir njëriñ yu gëna sutura su ko soxlaa. Du fardo.',
+        route: '/orientation-sensible',
+      });
+    }
+
+    return hints.filter((hint) => !dismissedSuggestionCards.includes(hint.id));
+  }, [isProfileEmpty, orientationSession?.completedAt, sensitiveOrientation?.completedAt, dismissedSuggestionCards]);
+
+  const orientationGoal = orientationSession?.completedAt ? orientationSession.answers?.['goal'] : null;
+  const personalizedSuggestions = useMemo(
+    () => getPersonalizedSuggestions(lifeSituation, selectedNeeds, orientationGoal),
+    [lifeSituation, selectedNeeds, orientationGoal],
+  );
 
   const addQuickAccess = (id: QuickAccessId) => {
     setEditingQuickAccess((prev) => (prev.includes(id) ? prev : [...prev, id]));
@@ -508,6 +664,43 @@ export default function HomeMainScreen() {
           </View>
         </SensitiveContent>
 
+        {profileHints.length > 0 ? (
+          <View style={{ gap: 10 }}>
+            {profileHints.map((hint) => (
+              <View key={hint.id} style={styles.hintCard}>
+                <View style={styles.hintCardIcon}>
+                  <MaterialCommunityIcons name={hint.icon} size={20} color={BASE.copper} />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.hintCardTitle}>
+                    {language === 'wo' ? hint.titleWo : hint.title}
+                  </Text>
+                  <Text style={styles.hintCardSubtitle}>
+                    {language === 'wo' ? hint.subtitleWo : hint.subtitle}
+                  </Text>
+                  <Pressable
+                    onPress={() => router.push(hint.route as never)}
+                    style={styles.hintCardCta}
+                  >
+                    <Text style={styles.hintCardCtaText}>
+                      {language === 'wo' ? 'Waaw, dem foofu' : 'Oui, allons-y'}
+                    </Text>
+                    <MaterialCommunityIcons name="arrow-right" size={14} color={BASE.copper} />
+                  </Pressable>
+                </View>
+                <Pressable
+                  onPress={() => dismissSuggestionCard(hint.id)}
+                  style={styles.hintCardClose}
+                  accessibilityRole="button"
+                  accessibilityLabel={language === 'wo' ? 'Tëj' : 'Fermer'}
+                >
+                  <MaterialCommunityIcons name="close" size={16} color={BASE.muted} />
+                </Pressable>
+              </View>
+            ))}
+          </View>
+        ) : null}
+
         <Text style={styles.sectionTitle}>Adapté à tes besoins</Text>
         <View style={styles.needsPillRow}>
           {getNeedsShortcuts(lifeSituation).map((item) => (
@@ -532,7 +725,7 @@ export default function HomeMainScreen() {
 
         <Text style={styles.sectionTitle}>Suggestions pour aujourd’hui</Text>
         <HorizontalScroll itemMinWidth={270} gap={14}>
-          {SUGGESTIONS.map((item) => (
+          {personalizedSuggestions.map((item) => (
             <Pressable
               key={item.title}
               onPress={() =>
@@ -1031,6 +1224,54 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     letterSpacing: 0.4,
     color: BASE.deepGreen,
+  },
+  hintCard: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 12,
+    borderRadius: 20,
+    padding: 16,
+    backgroundColor: BASE.card,
+    borderWidth: 1,
+    borderColor: BASE.border,
+  },
+  hintCardIcon: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    backgroundColor: 'rgba(181,98,42,0.1)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  hintCardTitle: {
+    color: BASE.deepGreen,
+    fontSize: 14,
+    fontWeight: '700',
+    marginBottom: 4,
+  },
+  hintCardSubtitle: {
+    color: BASE.muted,
+    fontSize: 12,
+    lineHeight: 17,
+    marginBottom: 10,
+  },
+  hintCardCta: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'flex-start',
+    gap: 4,
+  },
+  hintCardCtaText: {
+    color: BASE.copper,
+    fontSize: 13,
+    fontWeight: '700',
+  },
+  hintCardClose: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   communityBanner: {
     flexDirection: 'row',
