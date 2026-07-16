@@ -621,7 +621,7 @@ export default function CalendrierScreen() {
 
                 <View style={styles.typeGrid}>
                   {[
-                    { value: 'medical' as const, labelFr: 'Medical', labelWo: 'Medical' },
+                    { value: 'medical' as const, labelFr: 'Médical', labelWo: 'Medical' },
                     { value: 'contraception' as const, labelFr: 'Contraception', labelWo: 'Contraception' },
                     { value: 'cycle' as const, labelFr: 'Cycle', labelWo: 'Weer' },
                     { value: 'other' as const, labelFr: 'Autre', labelWo: 'Beneen' },
@@ -682,7 +682,7 @@ export default function CalendrierScreen() {
               </View>
 
               <View style={styles.formSection}>
-                <Text style={styles.fieldLabel}>{wo ? 'Doxtooru' : 'Medecin / Praticien'}</Text>
+                <Text style={styles.fieldLabel}>{wo ? 'Doxtooru' : 'Médecin / Praticien'}</Text>
                 <TextInput
                   value={draft.doctor}
                   onChangeText={(value) => setDraft((previousDraft) => ({ ...previousDraft, doctor: value }))}
