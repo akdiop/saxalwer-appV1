@@ -8,7 +8,7 @@ import { Fonts } from '../../constants/theme';
 import { useApp, type SensitiveOrientationLevel } from '../../context/appcontext';
 import { submitOrientationStat } from '../../utils/orientationStats';
 
-type Step = 1 | 2 | 3 | 4;
+type Step = 1 | 2 | 3 | 4 | 5;
 
 type Choice = {
   id: string;
@@ -354,7 +354,10 @@ export default function OrientationSensiblePage() {
       });
     }
 
-    router.push('/' as never);
+    // Avant : on repartait direct sur l'accueil, sans jamais montrer à
+    // l'utilisatrice ce qu'on avait compris de sa situation. On affiche
+    // maintenant un aperçu bienveillant (étape 5) avant de continuer.
+    setStep(5);
   }
 
   const canStep1 = !!mood;
@@ -366,15 +369,21 @@ export default function OrientationSensiblePage() {
     <SafeAreaView style={styles.safe}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
-          <Pressable onPress={() => (step === 1 ? router.back() : setStep((step - 1) as Step))} style={styles.backBtn}>
-            <Feather name="chevron-left" size={20} color={COLORS.deepGreen} />
-          </Pressable>
+          {step < 5 ? (
+            <Pressable onPress={() => (step === 1 ? router.back() : setStep((step - 1) as Step))} style={styles.backBtn}>
+              <Feather name="chevron-left" size={20} color={COLORS.deepGreen} />
+            </Pressable>
+          ) : null}
           <View style={{ flex: 1 }}>
             <Text style={styles.title}>{wo ? 'Orientation sensible' : 'Orientation sensible'}</Text>
-            <Text style={styles.subtitle}>{wo ? `Etape ${step}/4` : `Étape ${step}/4`}</Text>
+            <Text style={styles.subtitle}>
+              {step < 5 ? (wo ? `Etape ${step}/4` : `Étape ${step}/4`) : (wo ? 'Jeexal' : 'Terminé')}
+            </Text>
           </View>
         </View>
 
+        {step < 5 ? (
+        <>
         <View style={styles.progressWrap}>
           {[1, 2, 3, 4].map((v) => (
             <View key={v} style={[styles.progressBar, step >= v && styles.progressBarActive]} />
@@ -391,6 +400,8 @@ export default function OrientationSensiblePage() {
               : 'Il explore plus finement les tabous, les normes sociales, la façon dont les décisions se gèrent dans le foyer, les autorisations implicites ou explicites, l’argent, le déplacement et la possibilité de parler librement en consultation.'}
           </Text>
         </View>
+        </>
+        ) : null}
 
         {step === 1 ? (
           <View style={styles.section}>
@@ -577,23 +588,62 @@ export default function OrientationSensiblePage() {
               wo={wo}
             />
 
-            <View style={styles.summaryCard}>
-              <Text style={styles.summaryTitle}>{wo ? 'Njiitu biñuy xool' : 'Première lecture du contexte'}</Text>
-              <Text style={styles.summaryLine}>
-                {wo ? 'Niveau :' : 'Niveau :'}{' '}
-                {level === 'priority' ? (wo ? 'Lu jëkk' : 'Prioritaire') : level === 'recommended' ? (wo ? 'Digal nañu ko' : 'Recommandé') : (wo ? 'Surveillance' : 'Surveillance')}
-              </Text>
-              <Text style={styles.summaryLine}>
-                {wo ? 'Risku sutura :' : 'Risque de confidentialité :'} {privacyRisk ? (wo ? 'Waaw' : 'Oui') : (wo ? 'Déedéet' : 'Non')}
-              </Text>
-              <Text style={styles.summaryLine}>
-                {wo ? 'Wàll yi ñuy topp :' : 'Dimensions suivies :'} {riskDimensions.length > 0 ? riskDimensions.join(wo ? ' • ' : ', ') : (wo ? 'Amul' : 'Aucune')}
-              </Text>
-            </View>
-
             <Pressable style={[styles.nextBtn, !canSubmit && styles.nextBtnDisabled]} onPress={submit}>
               <Text style={styles.nextText}>{wo ? 'Jeexal' : 'Terminer'}</Text>
               <Feather name="check" size={16} color="#fff" />
+            </Pressable>
+          </View>
+        ) : null}
+
+        {step === 5 ? (
+          <View style={styles.section}>
+            <View style={styles.resultCard}>
+              <View style={styles.resultIconWrap}>
+                <Feather name="heart" size={22} color={COLORS.deepGreen} />
+              </View>
+              <Text style={styles.resultTitle}>
+                {wo ? 'Jërejef ci sa woote' : 'Merci pour ta confiance'}
+              </Text>
+              <Text style={styles.resultLead}>
+                {level === 'priority'
+                  ? (wo
+                      ? 'Xam nanu bu baax sa mbir : dafa soxla nga jariñu ay taxawaay yu sutura te yu wóor ci bépp étape.'
+                      : "On a bien compris ta situation : elle mérite une attention particulière. On va te proposer des options plus prudentes, discrètes et confidentielles à chaque étape.")
+                  : level === 'recommended'
+                    ? (wo
+                        ? 'Xam nanu bu baax sa mbir. Dinanu jubluji sa waxtu ak seetaan li la gëna dëppook.'
+                        : 'On a bien compris ta situation. On va adapter nos suggestions et rester à l’écoute de ce qui te convient.')
+                    : (wo
+                        ? 'Sa mbir dafa gën a jàmm tey. Nu ngi fi bu nga soxlaa ndimbal.'
+                        : 'Ta situation semble plus sereine pour l’instant. On reste disponible dès que tu en as besoin.')}
+              </Text>
+
+              {riskDimensions.length > 0 ? (
+                <View style={styles.resultDimensionsWrap}>
+                  <Text style={styles.resultDimensionsTitle}>
+                    {wo ? 'Dinanu gëna xool wàll yii ak yaw :' : 'On sera particulièrement attentifs à :'}
+                  </Text>
+                  {riskDimensions.map((dimension) => (
+                    <View key={dimension} style={styles.resultDimensionRow}>
+                      <Feather name="check-circle" size={14} color={COLORS.copper} />
+                      <Text style={styles.resultDimensionText}>{dimension}</Text>
+                    </View>
+                  ))}
+                </View>
+              ) : null}
+
+              {privacyRisk ? (
+                <Text style={styles.resultPrivacyNote}>
+                  {wo
+                    ? 'Dinanu jariñu doole yu gëna sutura ci sa mbir yépp, ci carte bi ak ci chatbot bi.'
+                    : 'On va privilégier des options plus discrètes dans tes recommandations, sur la carte et dans le chatbot.'}
+                </Text>
+              ) : null}
+            </View>
+
+            <Pressable style={styles.nextBtn} onPress={() => router.push('/' as never)}>
+              <Text style={styles.nextText}>{wo ? 'Xool sama espace' : 'Découvrir mon espace'}</Text>
+              <Feather name="arrow-right" size={16} color="#fff" />
             </Pressable>
           </View>
         ) : null}
@@ -661,17 +711,67 @@ const styles = StyleSheet.create({
   },
   choiceText: { flex: 1, fontSize: 14, lineHeight: 20, color: COLORS.deepGreen, fontWeight: '600' },
   choiceTextActive: { color: COLORS.copper },
-  summaryCard: {
-    marginTop: 2,
-    borderRadius: 14,
+  resultCard: {
+    borderRadius: 18,
     backgroundColor: '#F8F4ED',
     borderWidth: 1,
     borderColor: 'rgba(74,47,39,0.08)',
-    padding: 12,
+    padding: 20,
+    gap: 10,
+    alignItems: 'center',
+  },
+  resultIconWrap: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: 'rgba(26,60,52,0.1)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 4,
+  },
+  resultTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: COLORS.deepGreen,
+    fontFamily: Fonts.serif,
+    textAlign: 'center',
+  },
+  resultLead: {
+    fontSize: 14,
+    lineHeight: 21,
+    color: COLORS.cocoa,
+    textAlign: 'center',
+  },
+  resultDimensionsWrap: {
+    alignSelf: 'stretch',
+    marginTop: 6,
     gap: 6,
   },
-  summaryTitle: { fontSize: 13, fontWeight: '700', color: COLORS.deepGreen },
-  summaryLine: { fontSize: 13, lineHeight: 19, color: COLORS.cocoa },
+  resultDimensionsTitle: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: COLORS.deepGreen,
+    marginBottom: 2,
+  },
+  resultDimensionRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  resultDimensionText: {
+    flex: 1,
+    fontSize: 13,
+    lineHeight: 19,
+    color: COLORS.cocoa,
+  },
+  resultPrivacyNote: {
+    marginTop: 6,
+    fontSize: 12,
+    lineHeight: 18,
+    color: COLORS.cocoa,
+    fontStyle: 'italic',
+    textAlign: 'center',
+  },
   nextBtn: {
     marginTop: 2,
     borderRadius: 12,
