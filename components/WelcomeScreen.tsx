@@ -1,9 +1,9 @@
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import {
     Animated,
     Image,
+    Linking,
     Pressable,
     SafeAreaView,
     ScrollView,
@@ -14,6 +14,14 @@ import {
 
 import { Fonts, Palette } from '../constants/theme';
 import { useApp } from '../context/appcontext';
+import { LEGAL_DOCUMENTS } from '../data/legalContent';
+
+// Avant le consentement, ces liens doivent ouvrir les pages légales du site
+// public plutôt que les écrans internes de l'app : tant que hasConsented est
+// faux, l'app ne doit rien afficher d'autre que l'écran de bienvenue.
+const CGU_URL = LEGAL_DOCUMENTS.find((doc) => doc.slug === 'cgu')?.canonicalUrl ?? 'https://www.saxalwer.com/conditions-utilisation';
+const CONFIDENTIALITE_URL =
+  LEGAL_DOCUMENTS.find((doc) => doc.slug === 'confidentialite')?.canonicalUrl ?? 'https://www.saxalwer.com/confidentialite';
 
 const COLORS = {
   deepGreen: Palette.deepGreen,
@@ -69,7 +77,6 @@ type WelcomeScreenProps = {
 };
 
 export default function WelcomeScreen({ onEnter }: WelcomeScreenProps) {
-  const router = useRouter();
   const { language, setLanguage } = useApp();
   const [selectedLang, setSelectedLang] = useState<'fr' | 'wo'>(language);
   const [hasConsented, setHasConsented] = useState(false);
@@ -204,13 +211,13 @@ export default function WelcomeScreen({ onEnter }: WelcomeScreenProps) {
               </Text>
               <Text style={styles.legalInlineText}>
                 {wo ? 'Ci nga gëm, nga nangu sunuy ' : 'En continuant, tu acceptes nos '}
-                <Text style={styles.legalInlineLink} onPress={() => router.push('/cgu' as never)}>
+                <Text style={styles.legalInlineLink} onPress={() => Linking.openURL(CGU_URL)}>
                   {wo ? "yoon yu jëfandikoo" : "conditions d'utilisation"}
                 </Text>
                 {wo ? ' ak sunu ' : ' et notre '}
                 <Text
                   style={styles.legalInlineLink}
-                  onPress={() => router.push('/confidentialite' as never)}
+                  onPress={() => Linking.openURL(CONFIDENTIALITE_URL)}
                 >
                   {wo ? 'politig sutura' : 'politique de confidentialité'}
                 </Text>
