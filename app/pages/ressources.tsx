@@ -7,6 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useApp } from '../../context/appcontext';
 import { ARTICLES } from '../../data/articles';
 import { GLOSSARY } from '../../data/glossary';
+import { fetchArticleReadCounts } from '../../utils/articleReads';
 
 const COLORS = {
   bg: '#FDFAF5',
@@ -91,7 +92,45 @@ export default function RessourcesPage() {
     []
   );
 
-  const quickTags = isConsultationFocus ? CONSULTATION_TAGS : DEFAULT_QUICK_TAGS;
+  // "Sujets populaires" doit refléter un usage réel plutôt qu'un ordre figé :
+  // dès que les compteurs de lecture agrégés sont disponibles, on trie les
+  // tags par lectures cumulées sur les articles concernés. Sans données
+  // (hors ligne, Supabase non configuré), on garde l'ordre curé par défaut
+  // plutôt que d'inventer un classement.
+  const [readCounts, setReadCounts] = React.useState<Record<number, number> | null>(null);
+  React.useEffect(() => {
+    let cancelled = false;
+    void fetchArticleReadCounts().then((counts) => {
+      if (!cancelled && counts) {
+        setReadCounts(counts);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const quickTags = React.useMemo(() => {
+    const base = isConsultationFocus ? CONSULTATION_TAGS : DEFAULT_QUICK_TAGS;
+    if (isConsultationFocus || !readCounts) {
+      return base;
+    }
+
+    const readsByTag = new Map(
+      base.map((tag) => {
+        const tagLower = tag.toLowerCase();
+        const total = ARTICLES.reduce((sum, article) => {
+          const matches =
+            article.category.toLowerCase().includes(tagLower) ||
+            article.tags.some((t) => t.toLowerCase().includes(tagLower));
+          return matches ? sum + (readCounts[article.id] || 0) : sum;
+        }, 0);
+        return [tag, total] as const;
+      })
+    );
+
+    return [...base].sort((a, b) => (readsByTag.get(b) ?? 0) - (readsByTag.get(a) ?? 0));
+  }, [isConsultationFocus, readCounts]);
 
   function onOpenTag(tag: string) {
     router.push({ pathname: '/bibliotheque', params: { tag } } as any);
@@ -189,10 +228,10 @@ export default function RessourcesPage() {
         <Text style={styles.sectionLabel}>
           {isConsultationFocus
             ? wo
-              ? 'Sujets à préparer'
+              ? 'Sujet yi war a waajal'
               : 'Sujets à préparer'
             : wo
-              ? 'Sujets populaires'
+              ? 'Sujet yu bare ñuy laaj'
               : 'Sujets populaires'}
         </Text>
         <View style={styles.tagsWrap}>

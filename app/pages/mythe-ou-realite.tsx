@@ -9,8 +9,19 @@ import { useApp } from '../../context/appcontext';
 import { MYTHS_REALITIES } from '../../data/mythsRealities';
 
 export default function MytheOuRealiteScreen() {
-	const [index, setIndex] = useState(0);
 	const { recordMythAnswer, mythsAnswered, knowledgeScore, language } = useApp();
+
+	// Sans ça, l'écran rouvre toujours sur la carte n°1 : on tire au hasard
+	// une carte pas encore explorée (pour privilégier la découverte), ou une
+	// carte au hasard dans tout le lot une fois qu'il est entièrement exploré.
+	const [index, setIndex] = useState(() => {
+		const unexploredIndexes = MYTHS_REALITIES.reduce<number[]>((acc, m, i) => {
+			if (!mythsAnswered.includes(m.id)) acc.push(i);
+			return acc;
+		}, []);
+		const pool = unexploredIndexes.length > 0 ? unexploredIndexes : MYTHS_REALITIES.map((_, i) => i);
+		return pool[Math.floor(Math.random() * pool.length)];
+	});
 	const wo = language === 'wo';
 	const card = MYTHS_REALITIES[index];
 
