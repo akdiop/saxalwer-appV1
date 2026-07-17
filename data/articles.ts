@@ -2609,7 +2609,7 @@ const BASE_ARTICLES: Article[] = [
 		descriptionWo: 'Contraception, planification familiale ak soins wér yi selon enseignements islamiques.',
 		stage: 'young',
 		audio: true,
-		readTime: '12 min',
+		readTime: '15 min',
 		author: 'Aïcha Ndiaye, Conseillère',
 		authorWo: 'Aïcha Ndiaye, Conseillère',
 		rating: 4.8,
@@ -2669,6 +2669,26 @@ const BASE_ARTICLES: Article[] = [
 				wo: "Fi ñàkk doom, wut faju lu ñu digal la. FIV ak insémination, kilifa yu lislaam dañu leen gën a nangu su jëfandikoo gamètes yu jëkkër ak jabar yu takk, te kenn du ci dugal boppam. Ñàkk doom du musiba te du tooñu jigéen ji mukk : feebar bu sëy bi la, buy gis te di faju.",
 			},
 			{
+				type: 'heading',
+				fr: 'Idées reçues : mythe ou réalité ?',
+				wo: 'Xalaat yu bawoo fen : fen walla dëgg ?',
+			},
+			{
+				type: 'text',
+				fr: "❌ Idée reçue : « L'islam interdit toute contraception. »\n✅ Réalité : L'espacement des naissances est largement admis par les savants, et les méthodes réversibles sont généralement acceptées quand le couple en décide ensemble. Le retrait (al-'azl) était d'ailleurs pratiqué du temps du Prophète sans être interdit.\n\n❌ Idée reçue : « Une femme qui a ses règles est impure et doit s'isoler. »\n✅ Réalité : La dispense de prière et de jeûne est un allègement accordé à la femme, pas un jugement sur sa personne. Elle garde toute sa dignité, sa place dans la famille et sa proximité avec Dieu.\n\n❌ Idée reçue : « L'infertilité est une punition divine ou le signe d'un manque de foi. »\n✅ Réalité : L'infertilité est une condition médicale du couple, qui se diagnostique et se traite. Chercher un traitement est encouragé par la tradition (« À chaque maladie son remède »).",
+				wo: "❌ Xalaat bu bawoo fen : « Islam dafa tere contraception yépp. »\n✅ Dëgg : Diggante juddu yi, sëriñ yi gën nañu ko nangu, te méthodes yi mën a delluwaat dañu leen gën a nangu su sëy bi àndee ci dogal bi. Al-'azl dañu ko doon def ci jamonoy Yonent bi te terewu ñu ko.\n\n❌ Xalaat bu bawoo fen : « Jigéen ju am règles dafa sobe te war na beru. »\n✅ Dëgg : Bàyyi julli ak woor, yombal la ñu jox jigéen ji, du àtte ci boppam. Dafa des ak teraangam, palaasam ci njaboot gi ak jegeñaalem ak Yàlla.\n\n❌ Xalaat bu bawoo fen : « Ñàkk doom, mbugal mu Yàlla la walla siin ci ñàkk ngëm. »\n✅ Dëgg : Ñàkk doom, feebar bu sëy bi la, buy gis te di faju. Wut faju, sunna si dafa ko digal (« Feebar bu nekk ak garabam »).",
+			},
+			{
+				type: 'heading',
+				fr: 'Où se tourner pour en parler',
+				wo: 'Fu nga war jëm ngir wax ko',
+			},
+			{
+				type: 'text',
+				fr: "Pour concilier repères religieux et décisions de santé, deux interlocuteurs se complètent : un guide religieux de confiance (imam, personne ressource de la communauté) pour la dimension spirituelle, et un professionnel de santé (sage-femme, médecin, centre de planning familial) pour la dimension médicale. Beaucoup de soignants au Sénégal connaissent bien ces questions et savent en discuter avec respect. La carte des centres de santé et le répertoire de médecins de l'application peuvent t'aider à trouver une consultation où tu te sentiras à l'aise.",
+				wo: "Ngir méngale diine ak dogal wér, ñaari moroom ñoo koy mottali : kilifa diine bu la wóor (imam, nit ku am xam-xam ci communauté bi) ngir wàllu diine, ak professionnel santé (sage-femme, dokkeer, centre planning familial) ngir wàllu médical. Soignants yu bari ci Senegaal xam nañu bu baax laaj yii te mën nañu leen waxtaane ak teraanga. Carte des centres de santé ak répertoire des médecins ci application bi mën nañu la dimbali gis consultation fu ngay yëg jàmm.",
+			},
+			{
 				type: 'warning',
 				fr: "Les positions religieuses peuvent varier selon les écoles et les savants. Cette page donne des repères généraux, en cours de vérification avec des personnes ressources religieuses : pour une situation précise, rapproche-toi d'un guide religieux de confiance ET d'un professionnel de santé.",
 				wo: 'Positions yu diine mën nañu wuute ci écoles ak sëriñ yi. Xët wii ay repères yu yaatu la joxe, ñu ngi leen di seetaat ak kilifa diine : ngir sa mbir bu wóor, jegeñal kilifa diine bu la wóor AK professionnel de santé.',
@@ -2694,7 +2714,7 @@ const BASE_ARTICLES: Article[] = [
 		descriptionWo: 'Perspectives chrétiennes ci planification familiale ak respect yaram bi.',
 		stage: 'young',
 		audio: true,
-		readTime: '11 min',
+		readTime: '14 min',
 		author: 'Marie-Claire Sène',
 		authorWo: 'Marie-Claire Sène',
 		rating: 4.7,
@@ -2752,6 +2772,26 @@ const BASE_ARTICLES: Article[] = [
 				type: 'text',
 				fr: "Face à l'infertilité, les positions varient : l'Église catholique exprime des réserves sur la FIV tout en encourageant le soin médical de l'infertilité, tandis que beaucoup d'Églises protestantes acceptent la PMA au sein du couple. Quelle que soit la sensibilité, le couple qui traverse cette épreuve mérite écoute et soutien, jamais le jugement.",
 				wo: "Fi ñàkk doom, positions yi dañuy wuute : Église catholique am na ay réserves ci FIV waaye dafay jàppale faju ñàkk doom, te ëpp ci Églises protestantes dañuy nangu PMA ci biir sëy bi. Lu mu mën a doon, sëy biy jaar ci nattu boobu yelloo na déglu ak ndimbal, du àtte mukk.",
+			},
+			{
+				type: 'heading',
+				fr: 'Idées reçues : mythe ou réalité ?',
+				wo: 'Xalaat yu bawoo fen : fen walla dëgg ?',
+			},
+			{
+				type: 'text',
+				fr: "❌ Idée reçue : « Utiliser une contraception, c'est manquer de confiance en Dieu. »\n✅ Réalité : La plupart des Églises considèrent la régulation des naissances comme un exercice de responsabilité du couple. Même l'Église catholique, qui privilégie les méthodes naturelles, reconnaît la légitimité d'espacer les naissances.\n\n❌ Idée reçue : « La maladie gynécologique ou l'infertilité est une épreuve envoyée pour punir un péché. »\n✅ Réalité : Les Églises enseignent que la maladie n'est pas une punition individuelle. Se soigner est un acte de responsabilité encouragé, et la communauté est appelée à soutenir, pas à juger.\n\n❌ Idée reçue : « Prier suffit, consulter un médecin est superflu si on a la foi. »\n✅ Réalité : La prière et le soin médical se complètent. Aucune tradition chrétienne n'enseigne de renoncer aux soins — au contraire, les Églises ont historiquement fondé hôpitaux et dispensaires.",
+				wo: "❌ Xalaat bu bawoo fen : « Jëfandikoo contraception, ñàkk kóolute ci Yàlla la. »\n✅ Dëgg : Ëpp ci Églises yi dañuy jàppe diggante juddu yi ni jëf bu responsabilité bu sëy bi. Église catholique sax, biy gën a bëgg méthodes naturelles, nangu na diggante juddu yi.\n\n❌ Xalaat bu bawoo fen : « Feebar gynécologique walla ñàkk doom, mbugal la ngir bàkkaar. »\n✅ Dëgg : Églises yi dañuy jàngale ne feebar du mbugal bu kenn. Faju, jëf bu responsabilité la lu ñu jàppale, te communauté bi war na taxawu, du àtte.\n\n❌ Xalaat bu bawoo fen : « Julli doy na, seeti dokkeer amul solo su nga am ngëm. »\n✅ Dëgg : Julli ak faju dañuy àndandoo. Benn tradition chrétienne du jàngale bàyyi faju — safaan la, Églises yi ñoo sos hôpitaux ak dispensaires yu bari.",
+			},
+			{
+				type: 'heading',
+				fr: 'Où se tourner pour en parler',
+				wo: 'Fu nga war jëm ngir wax ko',
+			},
+			{
+				type: 'text',
+				fr: "Pour avancer sereinement, appuie-toi sur deux ressources complémentaires : un accompagnateur spirituel de confiance (prêtre, pasteur, aînée de la communauté) pour la dimension de foi, et un professionnel de santé (sage-femme, médecin, centre de planning familial) pour la dimension médicale. Les communautés paroissiales sont aussi un réseau de soutien précieux dans les moments difficiles. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver une consultation près de chez toi.",
+				wo: "Ngir dox ci jàmm, wéerul ci ñaari ressources yuy àndandoo : accompagnateur spirituel bu la wóor (prêtre, pasteur, mag ju jigéen ci communauté bi) ngir wàllu ngëm, ak professionnel santé (sage-femme, dokkeer, centre planning familial) ngir wàllu médical. Communautés yu paroisse itam ay réseau ndimbal yu am solo lañu ci jamono yu jafe. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis consultation jege sa kër.",
 			},
 			{
 				type: 'warning',
