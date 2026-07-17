@@ -1637,7 +1637,7 @@ const BASE_ARTICLES: Article[] = [
 			'Cancer gynécologique bu njëkk ci Afrique de l\'Ouest. HPV, vaccination, dépistage frottis ak IVA, ak traitements yi am.',
 		stage: 'young',
 		audio: true,
-		readTime: '14 min',
+		readTime: '18 min',
 		author: 'Dr. Awa Cissé, Oncologue gynécologue',
 		authorWo: 'Dr. Awa Cissé, Oncologue gynécologue',
 		rating: 4.9,
@@ -1828,6 +1828,26 @@ const BASE_ARTICLES: Article[] = [
 				],
 			},
 			{
+				type: 'heading',
+				fr: 'Idées reçues : mythe ou réalité ?',
+				wo: 'Xalaat yu bawoo fen : fen walla dëgg ?',
+			},
+			{
+				type: 'text',
+				fr: "❌ Mythe : « Avoir le HPV signifie qu'on a été infidèle ou qu'on aura forcément un cancer. »\n✅ Réalité : Le HPV est extrêmement courant (70-80% des femmes le rencontrent) et un seul partenaire suffit pour l'attraper. Dans la grande majorité des cas, le corps l'élimine seul sans aucune conséquence.\n\n❌ Mythe : « Le frottis ou l'IVA, c'est douloureux et humiliant. »\n✅ Réalité : L'examen dure quelques minutes, il est inconfortable mais pas douloureux, et il est pratiqué par des professionnelles habituées. Quelques minutes de gêne contre des années de tranquillité.\n\n❌ Mythe : « Le vaccin HPV rend stérile ou incite à la sexualité précoce. »\n✅ Réalité : Aucune étude n'a jamais montré d'effet sur la fertilité ni sur le comportement. Le vaccin protège simplement contre un virus responsable de cancers.\n\n❌ Mythe : « Si j'ai un résultat de dépistage anormal, c'est que j'ai un cancer. »\n✅ Réalité : Un résultat anormal signale le plus souvent des lésions précancéreuses, qui se traitent simplement avec près de 100% de guérison. C'est exactement le but du dépistage : agir AVANT le cancer.",
+				wo: "❌ Fen : « Am HPV day wone ne dangaa def njaaloo walla dangay am cancer bu wóor. »\n✅ Dëgg : HPV dafa bari lool (70-80% jigéen yi dañu koy gis) te benn àndandoo doy na ngir ko am. Ci li ëpp, yaram bi day génne ko boppam bu ñàkk benn njeexit.\n\n❌ Fen : « Frottis walla IVA, dafay metti te dafay ruslu. »\n✅ Dëgg : Seetukaay bi ay minutes rekk la, dafa jafe tuuti waaye du metti, te ay professionnelles yu ko miin ñoo koy def. Ay minutes yu jafe ci kanam ay at yu jàmm.\n\n❌ Fen : « Vaccin HPV dafay tere am doom walla xiir ci jaxaan bu jëkk. »\n✅ Dëgg : Benn étude musul wone effet ci fertilité walla ci jikko. Vaccin bi dafay aar rekk ci virus buy jur cancers.\n\n❌ Fen : « Su sama résultat dépistage bon, cancer laa am. »\n✅ Dëgg : Résultat bu bon dafay wone li ëpp lésions précancéreuses, yu ñuy faj bu yomb ak lu jege 100% wér. Loolu mooy bëgg-bëggu dépistage : jëf BALAA cancer bi.",
+			},
+			{
+				type: 'heading',
+				fr: 'Où se tourner et qui consulter',
+				wo: 'Fu nga war jëm ak kan nga war di woolu',
+			},
+			{
+				type: 'text',
+				fr: "Pour le dépistage (frottis, IVA), rends-toi dans un centre de santé, une maternité ou chez un(e) gynécologue — l'IVA est disponible dans de nombreux centres de base et donne un résultat immédiat. Pour la vaccination des filles de 9 à 14 ans, renseigne-toi auprès du centre de santé de quartier ou du programme national de vaccination. En cas de résultat anormal ou de signe d'alerte, ne tarde pas : demande une orientation vers une structure équipée pour la colposcopie ou le traitement des lésions. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour localiser rapidement une structure proche.",
+				wo: "Ngir dépistage (frottis, IVA), jëm ci centre de santé, maternité walla gynécologue — IVA am na ci centres yu bari te dafay jox résultat ci saa si. Ngir vaccination doom yu jigéen yu 9 ba 14 at, laajal ci centre de santé bu quartier bi walla programme national vaccination. Su résultat bu bon walla siin alerte amee, bul yeex : laajal ndimbal jëm ci structure bu am colposcopie walla faj lésions yi. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis gaaw structure bu jege.",
+			},
+			{
 				type: 'tip',
 				fr: 'Conseil pratique : Tu peux te faire dépister gratuitement lors des campagnes nationales de dépistage (Octobre Rose, Journée de la Femme). Renseigne-toi auprès de ton centre de santé.',
 				wo: 'Conseil pratique : Mën nga dépistage gratuit ci campagnes nationales (Octobre Rose, Journée Femme). Laaj ci sa centre de santé.',
@@ -1855,7 +1875,7 @@ const BASE_ARTICLES: Article[] = [
 			"Jàng autopalpation, xam facteurs risque, dépistage bu gàw ak options traitement ci Afrique de l'Ouest.",
 		stage: 'mature',
 		audio: true,
-		readTime: '15 min',
+		readTime: '19 min',
 		author: 'Dr. Ndèye Fatou Kane, Oncologue sénologue',
 		authorWo: 'Dr. Ndèye Fatou Kane, Oncologue sénologue',
 		rating: 4.9,
@@ -2092,6 +2112,26 @@ const BASE_ARTICLES: Article[] = [
 				],
 			},
 			{
+				type: 'heading',
+				fr: 'Idées reçues : mythe ou réalité ?',
+				wo: 'Xalaat yu bawoo fen : fen walla dëgg ?',
+			},
+			{
+				type: 'text',
+				fr: "❌ Mythe : « Trouver une boule dans le sein signifie forcément un cancer. »\n✅ Réalité : La grande majorité des boules détectées sont bénignes (kystes, fibroadénomes). Mais seul un examen médical peut le confirmer — d'où l'importance de consulter sans paniquer ni attendre.\n\n❌ Mythe : « Le cancer du sein ne touche que les femmes âgées ou celles qui ont des antécédents familiaux. »\n✅ Réalité : En Afrique de l'Ouest, il touche souvent des femmes de 40-49 ans, et la plupart des femmes diagnostiquées n'ont aucun antécédent familial.\n\n❌ Mythe : « Une mastectomie signifie la fin de la féminité. »\n✅ Réalité : La reconstruction mammaire existe, et de nombreuses femmes témoignent d'une vie pleine après le traitement. La féminité ne se résume pas à un organe.\n\n❌ Mythe : « Les traitements traditionnels peuvent guérir le cancer du sein si on y croit. »\n✅ Réalité : Aucun remède traditionnel n'a démontré d'efficacité contre le cancer. Les retards de traitement liés à ces recours sont l'une des premières causes de diagnostic tardif en Afrique de l'Ouest — chaque mois compte.",
+				wo: "❌ Fen : « Gis boyoyoy ci wéñ day tekki cancer bu wóor. »\n✅ Dëgg : Lu bari lool ci boyoyoy yi ñuy gis du dara (kystes, fibroadénomes). Waaye seetukaay médical rekk moo mëna wóoral — moo tax woolu bu ñàkk tiit te bu ñàkk yaakaar am solo.\n\n❌ Fen : « Cancer wéñ dafay laal rekk jigéen yu mag walla yu am antécédents famille. »\n✅ Dëgg : Ci Afrik sowu jant, dafay laal lu bari jigéen yu 40-49 at, te lu ëpp ci jigéen ñi ñu diagnostiqué amuñu benn antécédent famille.\n\n❌ Fen : « Mastectomie day tekki jeexitalu jigéenu. »\n✅ Dëgg : Reconstruction wéñ am na, te jigéen yu bari dañuy seede dund gu mat ginnaaw traitement bi. Jigéenu du benn cér rekk.\n\n❌ Fen : « Garab yu cosaan mën nañu faj cancer wéñ su nga ci gëmee. »\n✅ Dëgg : Benn garab cosaan musul wone njariñ ci cancer. Yeex traitement yu aju ci yoon yooyu ñoo bokk ci siin yu njëkk yu diagnostic bu yeex ci Afrik sowu jant — weer wu nekk am na solo.",
+			},
+			{
+				type: 'heading',
+				fr: 'Où se tourner et qui consulter',
+				wo: 'Fu nga war jëm ak kan nga war di woolu',
+			},
+			{
+				type: 'text',
+				fr: "Si tu détectes un changement à l'autopalpation, consulte d'abord une sage-femme, un médecin généraliste ou un centre de santé, qui t'orientera si besoin vers un service spécialisé pour échographie ou mammographie. En cas de diagnostic confirmé, les centres de référence listés plus haut assurent la prise en charge complète, et des associations de patientes offrent soutien moral et accompagnement pratique — tu n'as pas à traverser cela seule. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour localiser une structure proche, et n'attends jamais qu'une boule « disparaisse toute seule ».",
+				wo: "Su nga gisee coppite ci autopalpation, woolu njëkk sage-femme, médecin généraliste walla centre de santé, ñu yóbbu la su soxla ci service spécialisé ngir échographie walla mammographie. Su diagnostic bi wóoree, centres référence yi ñu lim ci kaw dañuy yor topptoo bu mat, te associations jigéen ñu am cancer dañuy jox ndimbal xel ak jàppale — warula jaar ci loolu yaw rekk. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis structure bu jege, te bul xaar mukk boyoyoy « jóge boppam ».",
+			},
+			{
 				type: 'tip',
 				fr: 'Octobre Rose : Chaque octobre, des dépistages gratuits sont organisés dans de nombreuses villes d\'Afrique de l\'Ouest. Profites-en pour toi et tes proches !',
 				wo: 'Octobre Rose : Bépp octobre, dépistages gratuit dañu organiser ci villes Afrique de l\'Ouest yu bari. Jëfandiku ngir yaw ak sa waa kër !',
@@ -2119,7 +2159,7 @@ const BASE_ARTICLES: Article[] = [
 			'Symptômes yu gën a nëbb, facteurs risque ak prise en charge cancers ovaire, endomètre ak vulve.',
 		stage: 'mature',
 		audio: true,
-		readTime: '16 min',
+		readTime: '19 min',
 		author: 'Dr. Awa Cissé, Oncologue gynécologue',
 		authorWo: 'Dr. Awa Cissé, Oncologue gynécologue',
 		rating: 4.8,
@@ -2522,6 +2562,26 @@ const BASE_ARTICLES: Article[] = [
 					'Pertes vaginales bu am benn',
 					'Perte poids bu amul explication',
 				],
+			},
+			{
+				type: 'heading',
+				fr: 'Idées reçues : mythe ou réalité ?',
+				wo: 'Xalaat yu bawoo fen : fen walla dëgg ?',
+			},
+			{
+				type: 'text',
+				fr: "❌ Mythe : « Les ballonnements et douleurs de ventre, c'est toujours digestif, pas gynécologique. »\n✅ Réalité : Des ballonnements persistants au-delà de 3 semaines peuvent être le premier signe d'un cancer de l'ovaire. Une échographie pelvienne permet de faire la différence — demande-la si les symptômes durent.\n\n❌ Mythe : « Un saignement après la ménopause, ce sont juste des règles qui reviennent. »\n✅ Réalité : Les règles ne reviennent jamais après une ménopause confirmée. Tout saignement post-ménopause doit être exploré rapidement : c'est le signe d'alerte principal du cancer de l'endomètre, très guérissable quand il est pris tôt.\n\n❌ Mythe : « Parler de démangeaisons ou de lésions de la vulve à un médecin, c'est honteux. »\n✅ Réalité : Ce sont des motifs de consultation médicale ordinaires. Le retard de diagnostic par pudeur est l'une des principales causes de gravité du cancer de la vulve — les soignants examinent ces zones tous les jours, sans jugement.",
+				wo: "❌ Fen : « Biir buy fees ak mettit biir, lu digestif la saa su nekk, du gynécologique. »\n✅ Dëgg : Biir buy fees lu weesu 3 ayubés mën na doon siin bu njëkk bu cancer ovaire. Échographie pelvienne mën na leeral — laajal ko su siin yi dëkkee.\n\n❌ Fen : « Deret ginnaaw ménopause, ay règles yuy delluwaat rekk la. »\n✅ Dëgg : Règles duñu delluwaat mukk ginnaaw ménopause bu wóor. Deret ju ne ginnaaw ménopause war nañu ko saytu bu gaaw : mooy siin alerte bu njëkk bu cancer endomètre, buy wér bu baax su ñu ko jàppee gaaw.\n\n❌ Fen : « Wax dokkeer ci ñaxtu walla lésions vulve, lu ruslu la. »\n✅ Dëgg : Ay siin consultation médicale yu siiw lañu. Yeex diagnostic ndax kersa mooy benn ci siin yi gëna réy ci cancer vulve — dokkeer yi dañuy seetu béréb yooyu bés bu nekk, bu ñàkk atte.",
+			},
+			{
+				type: 'heading',
+				fr: 'Où se tourner et qui consulter',
+				wo: 'Fu nga war jëm ak kan nga war di woolu',
+			},
+			{
+				type: 'text',
+				fr: "Devant l'un des signes listés plus haut, commence par ton médecin généraliste, ta sage-femme ou un centre de santé : un examen clinique et une échographie orientent le diagnostic. Si une suspicion se confirme, tu seras orientée vers un service de gynécologie ou d'oncologie (Institut Joliot-Curie et Hôpital Dalal Jamm à Dakar notamment). N'y va pas seule si tu redoutes le résultat : être accompagnée d'une personne de confiance aide à poser les bonnes questions. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver rapidement une consultation.",
+				wo: "Su nga gisee benn ci siin yi ñu lim ci kaw, tàmbalil ak sa médecin généraliste, sa sage-femme walla centre de santé : seetukaay clinique ak échographie dañuy jubbanti diagnostic bi. Su njort bi wóoree, dañu lay yóbbu ci service gynécologie walla oncologie (Institut Joliot-Curie ak Hôpital Dalal Jamm ci Ndakaaru). Bul fa dem yaw rekk su nga ragalee résultat bi : ànd ak ku la wóolu dafay dimbali laaj laaj yu baax. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis gaaw consultation.",
 			},
 			{
 				type: 'tip',
