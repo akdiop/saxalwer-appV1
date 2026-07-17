@@ -4459,12 +4459,12 @@ const BASE_ARTICLES: Article[] = [
 		title: 'Sexualité : confort, consentement et santé',
 		titleWo: 'Séy : neexal, ndigal ak wér-gi-yaram',
 		description:
-			"Consentement, confort et protection : les bases d\u2019une sexualité vécue sereinement et en bonne santé.",
+			"Consentement, confort et protection : les bases d’une sexualité vécue sereinement et en bonne santé.",
 		descriptionWo:
 			"Ndigal, neexal ak aar : pexe yu mag ci séy bu jàmm ak wér-gi-yaram.",
 		stage: 'young',
 		audio: false,
-		readTime: '6 min',
+		readTime: '15 min',
 		author: 'Équipe SaxalWér — revu par une professionnelle de santé',
 		authorWo: 'Ekib SaxalWér — jiganaaw wér-gi-yaram moo ko seetlu',
 		rating: 4.8,
@@ -4473,7 +4473,7 @@ const BASE_ARTICLES: Article[] = [
 		tags: ['Sexualité', 'Consentement', 'Protection', 'IST'],
 		tagsWo: ['Séy', 'Ndigal', 'Aar', 'IST'],
 		content: [
-			{ type: 'heading', fr: 'Le consentement d\u2019abord', wo: 'Ndigal ci njëkk' },
+			{ type: 'heading', fr: 'Le consentement d’abord', wo: 'Ndigal ci njëkk' },
 			{
 				type: 'text',
 				fr: "Une relation se vit librement, sans contrainte ni pression. Tu as le droit de dire non à tout moment. Le consentement se donne, se retire, et se respecte des deux côtés.",
@@ -4481,8 +4481,55 @@ const BASE_ARTICLES: Article[] = [
 			},
 			{
 				type: 'text',
-				fr: "La douleur pendant les rapports n\u2019est pas normale : sécheresse, infection ou autre cause peuvent l\u2019expliquer, et une professionnelle peut aider. Le préservatif reste le seul moyen de se protéger à la fois d\u2019une grossesse non désirée et des IST.",
+				fr: "La douleur pendant les rapports n’est pas normale : sécheresse, infection ou autre cause peuvent l’expliquer, et une professionnelle peut aider. Le préservatif reste le seul moyen de se protéger à la fois d’une grossesse non désirée et des IST.",
 				wo: "Metit ci jëkkër dafa baaxul : wow, feebar walla leneen mën koo waral, te jiganaaw mën na dimbali. Préservatif mooy rekk doole bu lay aar ci ëmb bu nga bëggul ak IST yi.",
+			},
+			{
+				type: 'heading',
+				fr: 'Communication et plaisir partagé',
+				wo: 'Waxtaan ak neex bu ñu bokk',
+			},
+			{
+				type: 'text',
+				fr: "Une sexualité épanouie repose sur la communication : exprimer ce qui plaît, ce qui gêne, et écouter l'autre sans jugement. Il n'y a pas de « norme » à atteindre — chaque personne et chaque couple a son propre rythme et ses propres préférences. Prendre le temps des préliminaires, oser parler de ses envies et de ses limites, et accepter qu'un désir puisse varier d'un jour à l'autre (fatigue, stress, hormones) fait partie d'une vie intime saine.",
+				wo: "Séy bu neex dafa tegu ci waxtaan : wax li neex, li jafe, te déglu keneen ki bu ñàkk atte. Amul « norme » bu war a àgg — nit ku nekk ak sëy gu nekk am na seen rythme ak seen mbëggeel. Jël jamono préliminaires, ñeme wax say bëgg-bëgg ak say limite, ak nangu ne bëgg-bëgg mën na wuute bés ci bés (sonn, stress, hormones) bokk na ci dund gu intime bu wér.",
+			},
+			{
+				type: 'heading',
+				fr: 'Astuces pour une vie intime sereine',
+				wo: 'Ay digal ngir dund gu intime bu jàmm',
+			},
+			{
+				type: 'list',
+				itemsFr: [
+					'Parle de contraception et de protection contre les IST avant le premier rapport avec un(e) nouveau/nouvelle partenaire',
+					'Utilise un lubrifiant à base d\'eau si tu ressens une gêne liée à la sécheresse : c\'est simple et efficace',
+					'Fais-toi dépister régulièrement, surtout en cas de changement de partenaire',
+					'N\'hésite jamais à dire stop, même en plein rapport, si quelque chose ne te convient pas',
+					'Si le désir baisse durablement ou que la sexualité devient source de mal-être, il existe des professionnels (sexologues) formés pour en parler sans tabou',
+				],
+				itemsWo: [
+					'Wax contraception ak aar ci IST balaa jaxaan bu njëkk ak àndandoo bu bees',
+					'Jëfandikoo lubrifiant bu ndox su nga yëgee jafe-jafe aju ci noyy : dafa yomb te am solo',
+					'Seet sa bopp bu sax, rawatina su nga soppee àndandoo',
+					'Bul werante mukk wax stop, doonte ci diggu jaxaan, su lu ñàkk la yeggi',
+					'Su bëgg-bëgg wàccee bu yàgg walla séy di doon siin njàqare, professionnels am nañu (sexologues) yu jàng waxtaan bu ñàkk kersa',
+				],
+			},
+			{
+				type: 'text',
+				fr: "❌ Mythe : « Dans un couple stable ou marié, le consentement est automatique. »\n✅ Réalité : Le consentement se donne à chaque fois, quelle que soit la durée ou le statut de la relation. Le respect du refus fait partie du respect du partenaire.\n\n❌ Mythe : « Le plaisir féminin est secondaire, l'essentiel est la pénétration. »\n✅ Réalité : Le plaisir se construit à deux, et les préliminaires ainsi que la communication y jouent un rôle central pour les deux partenaires.\n\n❌ Mythe : « Parler de ses envies ou de ses limites gâche le moment. »\n✅ Réalité : La communication renforce la confiance et le plaisir partagé — le silence, lui, mène souvent à la frustration ou à l'inconfort.",
+				wo: "❌ Fen : « Ci sëy bu sax walla bu takk, ndigal automatique la. »\n✅ Dëgg : Ndigal, saa su ne lañu koy joxe, du feetal jamono walla statut relation bi. Weg déet bokk na ci weg sa àndandoo.\n\n❌ Fen : « Neex jigéen, du lu am solo, lu am solo mooy pénétration. »\n✅ Dëgg : Neex dafay sos ci ñaar, te préliminaires ak waxtaan am nañu wàll bu am solo ngir ñaar ñi.\n\n❌ Fen : « Wax say bëgg-bëgg walla say limite dafay yàq waxtu wi. »\n✅ Dëgg : Waxtaan dafay dooleel kóolute ak neex bu ñu bokk — teey, moom, dafay faral yóbbu ci njàqare walla jafe-jafe.",
+			},
+			{
+				type: 'heading',
+				fr: 'Où se tourner et qui consulter',
+				wo: 'Fu nga war jëm ak kan nga war di woolu',
+			},
+			{
+				type: 'text',
+				fr: "Pour toute question sur la contraception, les IST ou une douleur pendant les rapports, une sage-femme, un médecin généraliste ou un(e) gynécologue peut t'aider. Pour des difficultés plus spécifiques (désir, plaisir, vaginisme), un(e) sexologue ou une conseillère conjugale est formé(e) pour en discuter sans tabou. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver la bonne personne près de chez toi.",
+				wo: "Ngir laaj yu ci aju contraception, IST walla metit ci jaxaan, sage-femme, médecin généraliste walla gynécologue mën na la dimbali. Ngir jafe-jafe yu gëna wóor (bëgg-bëgg, neex, vaginisme), sexologue walla conseillère conjugale dañu leen jàng ngir waxtaane bu ñàkk kersa. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis moroom bu jub jege sa kër.",
 			},
 		],
 	},
@@ -5282,7 +5329,7 @@ const BASE_ARTICLES: Article[] = [
       "Vaginisme mooy jaŋ gu yaram bu ñu koy jariñ boppam. Nekkul ci bopp rekk, te du dogal : mën nañu ko leeral te faj ko bu baax.",
     stage: 'young',
     audio: false,
-    readTime: '6 min',
+    readTime: '15 min',
     author: 'Équipe SaxalWér',
     authorWo: 'Ekib SaxalWér',
     rating: 4.8,
@@ -5308,6 +5355,43 @@ const BASE_ARTICLES: Article[] = [
         type: 'text',
         fr: "Le vaginisme se traite très bien, souvent sans médicament. Des exercices de relâchement du plancher pelvien, une progression douce à ton rythme, parfois l'aide d'une sage-femme, d'une kinésithérapeute spécialisée ou d'une psychologue, permettent à la grande majorité des femmes de retrouver une vie intime sereine.",
         wo: "Vaginisme mën nañu ko faj bu baax, te du garab ci ëpp. Ay tàggat ngir jaŋ yi noflaay, dox ndànk ci sa yoon, léegi-léegi ndimbalu jiganaaw, kiné bu ci jàng walla psychologue, dañuy tax jigéen yu bare delloosi séy bu jàmm.",
+      },
+      {
+        type: 'heading',
+        fr: 'Astuces pour avancer à ton rythme',
+        wo: 'Ay digal ngir dox ci sa rythme',
+      },
+      {
+        type: 'list',
+        itemsFr: [
+          'Commence par des exercices de relâchement seule, sans pression de performance ni d\'objectif de pénétration immédiate',
+          'Des dilatateurs vaginaux de tailles progressives, utilisés en douceur et à ton rythme, aident beaucoup de femmes à désensibiliser la zone',
+          'La respiration profonde et la détente du corps en général (pas seulement de la zone pelvienne) font partie du traitement',
+          'Implique ton/ta partenaire dans la compréhension du vaginisme : son soutien sans pression change beaucoup de choses',
+          'Célèbre chaque petit progrès, même minime : la guérison du vaginisme est un chemin progressif, pas un interrupteur',
+        ],
+        itemsWo: [
+          'Tàmbalil ak tàggat noflaay yaw rekk, bu ñàkk pression performance walla objectif dugg-dugg gaaw',
+          'Dilatateurs vaginaux yu taille yuy yokku, jëfandikoo leen ndànk ci sa rythme, dañuy dimbali jigéen yu bare désensibiliser bérab bi',
+          'Noyyi bu xóot ak noflaay yaram bi yépp (du rekk bérab pelvien) bokk nañu ci garab bi',
+          'Boole sa àndandoo ci xam-xam vaginisme : ndimbalam bu ñàkk pression dafay soppi lu bare',
+          'Màggal jéego bu nekk, doonte bu ndaw : faj vaginisme ab yoon la buy dox ndànk, du benn interrupteur',
+        ],
+      },
+      {
+        type: 'text',
+        fr: "❌ Mythe : « Le vaginisme, c'est psychologique, il suffit de se détendre. »\n✅ Réalité : C'est une réaction musculaire involontaire, pas un choix ni un manque de volonté. Elle se traite par une approche progressive, pas par la seule volonté.\n\n❌ Mythe : « Si on force un peu, ça finira par passer. »\n✅ Réalité : Forcer aggrave presque toujours la contraction musculaire et renforce la peur. La douceur et la progression sont les seules approches efficaces.\n\n❌ Mythe : « Une femme avec un vaginisme ne peut jamais avoir une vie intime épanouie. »\n✅ Réalité : La grande majorité des femmes accompagnées (sage-femme, kinésithérapeute, psychologue) retrouvent une sexualité sereine.",
+        wo: "❌ Fen : « Vaginisme, lu xel la, doy na noflaay. »\n✅ Dëgg : Ab réaction muscle bu ñu koy jariñ boppam la, du benn tànn walla ñàkk volonté. Dañu koy faj ak approche buy dox ndànk, du volonté rekk.\n\n❌ Fen : « Su ñu forcee tuuti, dana jeex. »\n✅ Dëgg : Force dafay faral soxorlu contraction muscle bi te dooleel ragal bi. Noflaay ak dox ndànk ñoo rekk approche yu am solo.\n\n❌ Fen : « Jigéen ju am vaginisme mënul mukk am séy bu neex. »\n✅ Dëgg : Lu bari lool ci jigéen ñu ñu ànd (sage-femme, kinésithérapeute, psychologue) dañuy delloosi séy bu jàmm.",
+      },
+      {
+        type: 'heading',
+        fr: 'Où se tourner et qui consulter',
+        wo: 'Fu nga war jëm ak kan nga war di woolu',
+      },
+      {
+        type: 'text',
+        fr: "Une sage-femme ou un médecin généraliste est un bon point de départ pour écarter une cause médicale et t'orienter. Une kinésithérapeute spécialisée en rééducation périnéale peut t'accompagner dans les exercices de relâchement, et une psychologue ou sexologue peut travailler sur la peur associée si elle est présente. Le combiné des deux approches donne souvent les meilleurs résultats. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver ces professionnels près de chez toi.",
+        wo: "Sage-femme walla médecin généraliste ab bon point départ la ngir seetal siin médical te yóbbu la. Kinésithérapeute spécialisé rééducation périnéale mën na la ànd ci tàggat noflaay, te psychologue walla sexologue mën na liggéey ci ragal bi su amee. Boole ñaari approches yi dafay faral joxe résultats yu gëna baax. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis professionnels yii jege sa kër.",
       },
       {
         type: 'tip',
@@ -5469,7 +5553,7 @@ const BASE_ARTICLES: Article[] = [
       "Bëgg-bëg dafay soppiku ak dund, tàyyeel, xel ak jokkoo. Xam li koy laal dafay dimbali delloosi natt.",
     stage: 'mature',
     audio: false,
-    readTime: '5 min',
+    readTime: '14 min',
     author: 'Équipe SaxalWér',
     authorWo: 'Ekib SaxalWér',
     rating: 4.6,
@@ -5489,6 +5573,43 @@ const BASE_ARTICLES: Article[] = [
         type: 'text',
         fr: "Si la baisse dure, te pèse, ou s'accompagne de douleurs, de sécheresse, d'une grande fatigue ou d'une tristesse, il vaut la peine d'en chercher la cause : parfois hormonale (thyroïde par exemple), parfois liée au stress ou à la relation.",
         wo: "Su wàññiku bi yàggee, di la sonal, walla ànd ak metit, noyy, tàyyeel bu réy walla naqar, war nga seet li ko waral : léegi-léegi hormones (thyroïde ci misaal), léegi-léegi tiis walla jokkoo.",
+      },
+      {
+        type: 'heading',
+        fr: 'Astuces pour retrouver un équilibre',
+        wo: 'Ay digal ngir delloosi natt',
+      },
+      {
+        type: 'list',
+        itemsFr: [
+          'Priorise le sommeil et le repos : la fatigue chronique est l\'un des premiers freins au désir',
+          'Réduis la charge mentale quand c\'est possible et partage les tâches avec ton entourage',
+          'Cultive la complicité en dehors des moments intimes : gestes tendres, conversations, temps partagé sans attente',
+          'Ne te compare pas à une « norme » de fréquence : le bon rythme est celui qui convient à toi et ton/ta partenaire',
+          'Si la baisse coïncide avec une contraception hormonale, une grossesse ou une ménopause, sache que des solutions existent — n\'hésite pas à en parler',
+        ],
+        itemsWo: [
+          'Jox solo nelaw ak noflaay : tàyyeel bu sax benn la ci siin bu njëkk buy tere bëgg-bëgg',
+          'Wàññi coono xel su mënee te séddoo liggéey ak sa waa kër',
+          'Yokk xariteef ci biti waxtu intime : jëf yu neex, waxtaan, jamono bu ñu bokk bu ñàkk yaakaar',
+          'Bul comparé sa bopp ak « norme » ci ñaata yoon : rythme bu baax mooy bi la yeggi yaw ak sa àndandoo',
+          'Su wàññiku bi àndee ak contraception hormonale, gàtt walla ménopause, xam ne wàll am nañu — bul werante ci wax ko',
+        ],
+      },
+      {
+        type: 'text',
+        fr: "❌ Mythe : « Une baisse de désir signifie que le couple ne fonctionne plus. »\n✅ Réalité : Le désir fluctue naturellement dans toute relation durable, sous l'effet de la fatigue, des hormones ou du quotidien. Cela ne remet pas en cause l'amour ou l'attirance.\n\n❌ Mythe : « Le manque de désir est toujours d'origine psychologique. »\n✅ Réalité : Des causes physiques (thyroïde, contraception, ménopause, certains médicaments) sont fréquentes et méritent d'être recherchées avant de conclure à une cause uniquement psychologique.\n\n❌ Mythe : « Si on s'aime, le désir devrait rester constant avec le temps. »\n✅ Réalité : Le désir évolue avec les étapes de la vie (parentalité, âge, stress). Ces variations sont normales et se travaillent, elles ne signifient pas une fin de l'amour.",
+        wo: "❌ Fen : « Wàññiku bëgg-bëg day tekki sëy bi liggéeyu ci. »\n✅ Dëgg : Bëgg-bëg dafay soppiku naturellement ci relation bu ne bu sax, ci effet tàyyeel, hormones walla dund gu bés bu nekk. Loolu du feetal mbëggeel walla yaram.\n\n❌ Fen : « Ñàkk bëgg-bëg, dafay bawoo ci xel rekk. »\n✅ Dëgg : Siin yu yaram (thyroïde, contraception, ménopause, yenn garab) dañu bari te yelloo nañu ñu leen wut balaa ñu wax lu xel rekk.\n\n❌ Fen : « Su nu bëggante, bëgg-bëgg war na des ci lu ne ak jamono. »\n✅ Dëgg : Bëgg-bëgg dafay soppiku ak étapes dund (yaay/baay, at, stress). Coppite yii normal lañu te dañu leen mëna liggéey, duñu tekki jeexitalu mbëggeel.",
+      },
+      {
+        type: 'heading',
+        fr: 'Où se tourner et qui consulter',
+        wo: 'Fu nga war jëm ak kan nga war di woolu',
+      },
+      {
+        type: 'text',
+        fr: "Un médecin généraliste ou une sage-femme peut vérifier une cause hormonale (thyroïde, contraception) par une simple prise de sang. Si la baisse de désir est liée à la relation, une conseillère conjugale ou un(e) sexologue peut aider le couple à en discuter. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver la bonne personne près de chez toi.",
+        wo: "Médecin généraliste walla sage-femme mën na seetal siin hormonal (thyroïde, contraception) ak benn jël deret bu yomb. Su wàññiku bëgg-bëgg aju ci relation bi, conseillère conjugale walla sexologue mën na dimbali sëy bi waxtaane ko. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis moroom bu jub jege sa kër.",
       },
       {
         type: 'tip',
