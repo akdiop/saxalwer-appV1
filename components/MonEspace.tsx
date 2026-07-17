@@ -311,7 +311,7 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
         ) : (
         <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
           <Section title={wo ? "Sama journal" : "Journal personnel"} icon="edit-3" color={C.terracotta}>
-            <Text style={styles.bodyText}>{modeDiscret ? "██████ ██████████ ████..." : (wo ? "Tey mangi gëna dégglu sama yaram." : "Aujourd&apos;hui, je me sens plus à l&apos;écoute de mon corps.")}</Text>
+            <Text style={styles.bodyText}>{modeDiscret ? "██████ ██████████ ████..." : (wo ? "Tey mangi gëna dégglu sama yaram." : "Aujourd'hui, je me sens plus à l'écoute de mon corps.")}</Text>
             <Pressable onPress={() => router.push('/journal')} style={styles.primaryAction}>
               <Feather name="edit-3" size={14} color={C.beige} />
               <Text style={styles.primaryActionText}>{wo ? "Bind tey" : "Écrire aujourd'hui"}</Text>
