@@ -6780,7 +6780,7 @@ const BASE_ARTICLES: Article[] = [
       'Kenkeliba, jinjeer, karite, nebedaay... Xool bu am yërmande ci garab yu cosaan ci wàllu wér, ak li nu xam ci seen jëfandikoo ak pexe yi war a bàyyi.',
     stage: 'young',
     audio: true,
-    readTime: '11 min',
+    readTime: '16 min',
     author: 'Équipe SaxalWér',
     authorWo: 'Ekibu SaxalWér',
     rating: 4.7,
@@ -6900,6 +6900,16 @@ const BASE_ARTICLES: Article[] = [
           'Mettit wuy tere nelaw, liggéey walla jàng',
           'Bépp symptôme ci diirub gàtt',
         ],
+      },
+      {
+        type: 'heading',
+        fr: 'Idées reçues : mythe ou réalité ?',
+        wo: 'Xalaat yu bawoo fen : fen walla dëgg ?',
+      },
+      {
+        type: 'text',
+        fr: "❌ Mythe : « Ce qui est naturel ne peut jamais être dangereux. »\n✅ Réalité : Certaines plantes puissantes peuvent provoquer des contractions, des interactions avec des médicaments, ou des effets indésirables — « naturel » ne veut pas dire « sans risque », surtout pendant la grossesse.\n\n❌ Mythe : « Si un remède traditionnel ne fait pas d'effet immédiat, c'est qu'il n'est pas assez fort, il faut en prendre plus. »\n✅ Réalité : Augmenter les doses de son propre chef, notamment pour des décoctions concentrées, peut être dangereux. Si un remède ne suffit pas, c'est le signal d'aller consulter, pas d'augmenter les quantités.\n\n❌ Mythe : « Parler de ses remèdes traditionnels à un soignant va le vexer ou le faire douter de sa confiance en la médecine. »\n✅ Réalité : Un bon soignant préfère savoir ce que tu utilises, pour vérifier qu'il n'y a pas d'interaction dangereuse avec un traitement — c'est une information utile, pas un aveu embarrassant.",
+        wo: "❌ Fen : « Li naturel du am doole mukk. »\n✅ Dëgg : Yenn garab yu doole mën nañu jur contractions, interactions ak garab, walla effets yu bon — « naturel » du tekki « bu ñàkk risque », rawatina ci gàtt.\n\n❌ Fen : « Su garab cosaan bi amul effet ci saa si, dafa néew doole, war nga yokk lim bi. »\n✅ Dëgg : Yokk doses sa bopp, rawatina décoctions yu dëgër, mën na am lor. Su garab bi doyul, siin la ngir woolu, du yokk lim bi.\n\n❌ Fen : « Wax sa garab cosaan ci soignant dana ko mer walla dañu la weddi kóolute ci médecine. »\n✅ Dëgg : Soignant bu baax dafay gën a bëgg xam li ngay jëfandikoo, ngir seet ndax amul interaction bu bon ak garab — ab xibaar bu jariñ la, du benn aveu bu ruslu.",
       },
       {
         type: 'tip',
