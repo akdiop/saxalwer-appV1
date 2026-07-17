@@ -6160,7 +6160,7 @@ const BASE_ARTICLES: Article[] = [
       "Xasan, pertes yu weex yu diis… Mycose dafa bare lool. Nan ngay ko xàmmee, dalal ko te fañ mu dellusi.",
     stage: 'young',
     audio: false,
-    readTime: '5 min',
+    readTime: '14 min',
     author: 'Équipe SaxalWér',
     authorWo: 'Ekib SaxalWér',
     rating: 4.6,
@@ -6186,6 +6186,43 @@ const BASE_ARTICLES: Article[] = [
         type: 'text',
         fr: "Un traitement antifongique (ovule ou crème) soulage vite. Éviter les savons parfumés, les douches internes et les sous-vêtements synthétiques aide à prévenir les récidives. Si les épisodes se répètent souvent, parles-en à une professionnelle.",
         wo: "Garab antifongique (ovule walla crème) dafay dalal gaaw. Bàyyi saabu yu am xet, raxasu biir ak yère synthétique dafay dimbali fañ mu dellusi. Su di dellusi bu bare, wax ko jiganaaw.",
+      },
+      {
+        type: 'heading',
+        fr: 'Astuces pour éviter les récidives',
+        wo: 'Ay digal ngir fañ mu dellusi',
+      },
+      {
+        type: 'list',
+        itemsFr: [
+          'Porte des sous-vêtements en coton et évite les matières synthétiques trop serrées',
+          'Change de sous-vêtement rapidement après une baignade ou une transpiration importante',
+          'Évite le sucre en excès si les mycoses sont fréquentes : il peut favoriser leur développement',
+          'N\'utilise jamais de savon parfumé ou de douche vaginale, même « pour prévenir » les mycoses',
+          'Si un traitement antibiotique t\'est prescrit, demande si un traitement antifongique préventif est nécessaire en parallèle, surtout si tu as des antécédents de mycoses récidivantes',
+        ],
+        itemsWo: [
+          'Sol sous-vêtements coton te moytul matières synthétiques yu wex lool',
+          'Soppi sous-vêtement gaaw ginnaaw féey walla sey bu bari',
+          'Moytul sucre bu ëpp su mycoses yi barewoon : mën na yombal seen sax',
+          'Bul jëfandikoo mukk saabu bu am xeeñ walla douche vaginale, doonte « ngir fagaru » mycoses yi',
+          'Su ñu la digal antibiotique, laajal ndax garab antifongique préventif soxla na ci kanam, rawatina su nga am antécédents mycoses yuy delluwaat',
+        ],
+      },
+      {
+        type: 'text',
+        fr: "❌ Mythe : « La mycose est une IST attrapée avec un partenaire. »\n✅ Réalité : La mycose n'est pas une infection sexuellement transmissible — elle vient d'un déséquilibre de la flore vaginale et peut survenir sans aucun rapport sexuel.\n\n❌ Mythe : « Se laver plus souvent élimine la mycose plus vite. »\n✅ Réalité : Se laver davantage, surtout avec des produits agressifs, aggrave le déséquilibre et peut prolonger l'épisode.\n\n❌ Mythe : « Une mycose qui revient souvent est juste « de malchance », rien à faire. »\n✅ Réalité : Des mycoses récidivantes (plus de 4 par an) méritent une consultation pour en chercher la cause (diabète non contrôlé, immunité affaiblie, contraception) et adapter le traitement.",
+        wo: "❌ Fen : « Mycose ab IST la buñ am ci àndandoo. »\n✅ Dëgg : Mycose du IST — dafay bawoo ci jubadi flore vaginale te mën na am bu ñàkk benn jaxaan.\n\n❌ Fen : « Raxas ëpp dafay dindi mycose gaaw. »\n✅ Dëgg : Raxas ëpp, rawatina ak produits yu metti, dafay soxorlu jubadi bi te mën na yàgg jamono mycose bi.\n\n❌ Fen : « Mycose buy delluwaat bu bari, ay malchance rekk, amul lu ñu mëna def. »\n✅ Dëgg : Mycoses yuy delluwaat (ëpp 4 ci at) yelloo nañu consultation ngir wut siin bi (diabète bu ñu toppul, immunité bu néew, contraception) te jubbanti garab bi.",
+      },
+      {
+        type: 'heading',
+        fr: 'Où se tourner et qui consulter',
+        wo: 'Fu nga war jëm ak kan nga war di woolu',
+      },
+      {
+        type: 'text',
+        fr: "Une sage-femme, un médecin généraliste ou un(e) gynécologue peut confirmer le diagnostic et prescrire un traitement antifongique adapté. En cas de mycoses très fréquentes, une consultation permet de chercher une cause sous-jacente. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver une consultation près de chez toi.",
+        wo: "Sage-femme, médecin généraliste walla gynécologue mën na wóoral diagnostic bi te digal garab antifongique bu jub. Su mycoses yi barewoon lool, consultation mën na wut siin bu ci ëmb. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis consultation jege sa kër.",
       },
       {
         type: 'warning',
