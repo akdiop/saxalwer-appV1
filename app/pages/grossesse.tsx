@@ -176,6 +176,22 @@ function getDaysForMonth(currentDate: Date) {
   return days;
 }
 
+// Regroupe la grille en semaines de 7 cases exactement : un flexWrap avec des
+// largeurs en % et un gap dépasse 100% de conteneur (7 * 13.2% + 6 gaps), ce
+// qui fait passer certaines lignes à 6 colonnes au lieu de 7 et désaligne le
+// calendrier vis-à-vis de l'entête des jours de la semaine.
+function chunkIntoWeeks(days: (Date | null)[]): (Date | null)[][] {
+  const weeks: (Date | null)[][] = [];
+  for (let i = 0; i < days.length; i += 7) {
+    weeks.push(days.slice(i, i + 7));
+  }
+  const lastWeek = weeks[weeks.length - 1];
+  while (lastWeek && lastWeek.length < 7) {
+    lastWeek.push(null);
+  }
+  return weeks;
+}
+
 function formatMonthYear(date: Date) {
   return new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' }).format(date);
 }
@@ -254,7 +270,10 @@ export default function GrossesseScreen() {
   const milestone = currentWeek !== null ? getMilestoneForWeek(currentWeek) : null;
   const trimester = currentWeek !== null ? getTrimester(currentWeek) : null;
 
-  const dueDatePickerDays = useMemo(() => getDaysForMonth(dueDatePickerMonth), [dueDatePickerMonth]);
+  const dueDatePickerWeeks = useMemo(
+    () => chunkIntoWeeks(getDaysForMonth(dueDatePickerMonth)),
+    [dueDatePickerMonth],
+  );
 
   const weekPills = useMemo(() => {
     const rows: { key: string; label: string; day: number }[] = [];
@@ -574,24 +593,28 @@ export default function GrossesseScreen() {
               ))}
             </View>
             <View style={styles.periodDaysWrap}>
-              {dueDatePickerDays.map((day, index) => {
-                if (!day) {
-                  return <View key={`empty-${index}`} style={styles.periodEmptyCell} />;
-                }
+              {dueDatePickerWeeks.map((week, weekIndex) => (
+                <View key={`week-${weekIndex}`} style={styles.periodWeekDataRow}>
+                  {week.map((day, dayIndex) => {
+                    if (!day) {
+                      return <View key={`empty-${weekIndex}-${dayIndex}`} style={styles.periodEmptyCell} />;
+                    }
 
-                const key = toDateKey(day);
-                const isSelected = key === dueDatePickerSelected;
+                    const key = toDateKey(day);
+                    const isSelected = key === dueDatePickerSelected;
 
-                return (
-                  <Pressable
-                    key={key}
-                    style={[styles.periodDayCell, isSelected && styles.periodDayCellSelected]}
-                    onPress={() => setDueDatePickerSelected(key)}
-                  >
-                    <Text style={[styles.periodDayText, isSelected && styles.periodDayTextSelected]}>{day.getDate()}</Text>
-                  </Pressable>
-                );
-              })}
+                    return (
+                      <Pressable
+                        key={key}
+                        style={[styles.periodDayCell, isSelected && styles.periodDayCellSelected]}
+                        onPress={() => setDueDatePickerSelected(key)}
+                      >
+                        <Text style={[styles.periodDayText, isSelected && styles.periodDayTextSelected]}>{day.getDate()}</Text>
+                      </Pressable>
+                    );
+                  })}
+                </View>
+              ))}
             </View>
             <Text style={styles.dateLabel}>{dueDatePickerSelected ?? (wo ? 'Tannal bés bi' : 'Choisis une date')}</Text>
             <Pressable style={styles.primaryBtn} onPress={saveDueDate}>
@@ -894,16 +917,18 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   periodDaysWrap: {
+    gap: 6,
+  },
+  periodWeekDataRow: {
     flexDirection: 'row',
-    flexWrap: 'wrap',
     gap: 6,
   },
   periodEmptyCell: {
-    width: '13.2%',
+    flex: 1,
     aspectRatio: 1,
   },
   periodDayCell: {
-    width: '13.2%',
+    flex: 1,
     aspectRatio: 1,
     borderRadius: 12,
     alignItems: 'center',
