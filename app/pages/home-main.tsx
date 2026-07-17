@@ -282,6 +282,7 @@ function getNeedsShortcuts(lifeSituation: string | null) {
     case 'pregnant':
       return [
         { key: 'grossesse', label: 'Suivre ma grossesse', icon: 'baby-face-outline' as const, route: '/grossesse' },
+        { key: 'journal-grossesse', label: 'Écrire dans mon journal', icon: 'notebook-edit-outline' as const, route: '/grossesse?view=journal' },
         { key: 'plan', label: 'Mon plan de naissance', icon: 'clipboard-text-outline' as const, route: '/bibliotheque/132' },
       ];
     case 'postpartum':

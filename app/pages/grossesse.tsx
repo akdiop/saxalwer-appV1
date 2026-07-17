@@ -1,5 +1,5 @@
 import { Feather } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import {
   Modal,
@@ -232,8 +232,189 @@ const TRIMESTER_OVERVIEW = [
   },
 ];
 
+type CalendarMonth = {
+  id: number | 'naissance' | 'postpartum';
+  labelFr: string;
+  labelWo: string;
+  icon: 'gift' | 'heart';
+  itemsFr: string[];
+  itemsWo: string[];
+};
+
+// Calendrier mois par mois inspiré des calendriers de grossesse classiques,
+// adapté au contexte ouest-africain : consultations prénatales (CPN,
+// terminologie courante en Afrique francophone) plutôt que les démarches
+// administratives françaises (CPAM/CAF), en lien avec les checklists déjà
+// présentes dans data/pregnancyChecklists.ts.
+const PREGNANCY_CALENDAR: CalendarMonth[] = [
+  {
+    id: 1,
+    labelFr: 'Mois 1',
+    labelWo: 'Weer 1',
+    icon: 'gift',
+    itemsFr: [
+      '1er rendez-vous de suivi de grossesse',
+      '1ère échographie (11 à 13 semaines)',
+      "Démarrer l'acide folique si pas déjà commencé",
+    ],
+    itemsWo: [
+      'Rendez-vous bu njëkk ci topptoo gàtt',
+      'Échographie bu njëkk (11 ba 13 weer)',
+      "Tàmbali acide folique su nga ko tàmbaliwul",
+    ],
+  },
+  {
+    id: 2,
+    labelFr: 'Mois 2',
+    labelWo: 'Weer 2',
+    icon: 'gift',
+    itemsFr: [
+      '2e consultation prénatale (CPN2)',
+      'Vaccin antitétanique si nécessaire',
+      'Bilan sanguin (groupe sanguin, VIH, syphilis, hépatite)',
+    ],
+    itemsWo: [
+      'Ñaareelu consultation prénatale (CPN2)',
+      'Vaccin antitétanique su soxla',
+      'Bilan deret (groupe sanguin, VIH, syphilis, hépatite)',
+    ],
+  },
+  {
+    id: 3,
+    labelFr: 'Mois 3',
+    labelWo: 'Weer 3',
+    icon: 'gift',
+    itemsFr: [
+      '3e consultation prénatale (CPN3)',
+      'Fin du premier trimestre : le risque de fausse couche diminue',
+    ],
+    itemsWo: [
+      'Ñettelu consultation prénatale (CPN3)',
+      'Mujj njëkk trimestre : risque fausse couche dafay wàññi',
+    ],
+  },
+  {
+    id: 4,
+    labelFr: 'Mois 4',
+    labelWo: 'Weer 4',
+    icon: 'gift',
+    itemsFr: [
+      '4e consultation prénatale (CPN4)',
+      'Suivi du poids et de la tension artérielle',
+    ],
+    itemsWo: [
+      'Ñeenteelu consultation prénatale (CPN4)',
+      'Topptoo peesu ak tension',
+    ],
+  },
+  {
+    id: 5,
+    labelFr: 'Mois 5',
+    labelWo: 'Weer 5',
+    icon: 'gift',
+    itemsFr: [
+      'Échographie du 2e trimestre (autour de 22 semaines)',
+      'Premiers mouvements du bébé souvent ressentis',
+    ],
+    itemsWo: [
+      'Échographie ñaareelu trimestre (li tollu 22 weer)',
+      'Jëkk yëngu-yëngu yu sa doom, lu bari yëg nañu ko',
+    ],
+  },
+  {
+    id: 6,
+    labelFr: 'Mois 6',
+    labelWo: 'Weer 6',
+    icon: 'gift',
+    itemsFr: [
+      'Consultation avec ta sage-femme ou ton gynécologue-obstétricien',
+      'Test de dépistage du diabète gestationnel si recommandé',
+    ],
+    itemsWo: [
+      'Consultation ak sa sage-femme walla sa gynécologue-obstétricien',
+      'Test diabète gestationnel su ñu ko digal',
+    ],
+  },
+  {
+    id: 7,
+    labelFr: 'Mois 7',
+    labelWo: 'Weer 7',
+    icon: 'gift',
+    itemsFr: [
+      'Consultation + échographie de contrôle',
+      'Bon moment pour préparer ta valise de maternité (voir Checklists)',
+    ],
+    itemsWo: [
+      'Consultation + échographie contrôle',
+      'Waxtu bu baax ngir waajal sa valise maternité (xool Checklists)',
+    ],
+  },
+  {
+    id: 8,
+    labelFr: 'Mois 8',
+    labelWo: 'Weer 8',
+    icon: 'gift',
+    itemsFr: [
+      'Consultations plus rapprochées',
+      'Discuter de ton plan de naissance avec ton équipe soignante',
+    ],
+    itemsWo: [
+      'Consultations yu gën a jege',
+      'Waxtaane sa plan de naissance ak sa équipe soignante',
+    ],
+  },
+  {
+    id: 9,
+    labelFr: 'Mois 9',
+    labelWo: 'Weer 9',
+    icon: 'gift',
+    itemsFr: [
+      'Dernière consultation avant l\'accouchement',
+      'Repérer les signes du travail, prête à partir pour la maternité',
+    ],
+    itemsWo: [
+      'Mujj consultation balaa fànnaan',
+      'Xàmmee siin sori, waajal dem maternité',
+    ],
+  },
+  {
+    id: 'naissance',
+    labelFr: 'Naissance',
+    labelWo: 'Fànnaan',
+    icon: 'gift',
+    itemsFr: [
+      'Déclaration de naissance à faire dans les jours suivant l\'accouchement',
+      'Premier examen du nouveau-né',
+    ],
+    itemsWo: [
+      'Déclaration fànnaan bu war a def ci bés yi topp wàll bi',
+      'Seetukaay bu njëkk bu xale bu bees juddu',
+    ],
+  },
+  {
+    id: 'postpartum',
+    labelFr: 'Post-accouchement',
+    labelWo: 'Ginnaaw wàll',
+    icon: 'heart',
+    itemsFr: [
+      'Visite post-natale 6 à 8 semaines après l\'accouchement',
+      'Discuter de la contraception avec ta sage-femme',
+    ],
+    itemsWo: [
+      'Seetu post-natale 6 ba 8 weer ginnaaw wàll',
+      'Waxtaane contraception ak sa sage-femme',
+    ],
+  },
+];
+
+function getCurrentCalendarMonthId(week: number): CalendarMonth['id'] {
+  const monthNumber = Math.min(9, Math.max(1, Math.ceil(week / (40 / 9))));
+  return monthNumber;
+}
+
 export default function GrossesseScreen() {
   const router = useRouter();
+  const params = useLocalSearchParams<{ view?: string }>();
   const { userProfile, updateUserProfile, pregnancyData, updatePregnancyData, language, discreteMode } = useApp();
   const wo = language === 'wo';
 
@@ -243,7 +424,15 @@ export default function GrossesseScreen() {
     return next;
   }, []);
 
-  const [view, setView] = useState<PregnancyView>('grossesse');
+  const initialView: PregnancyView =
+    params.view === 'journal' || params.view === 'checklists' ? params.view : 'grossesse';
+  const [view, setView] = useState<PregnancyView>(initialView);
+
+  useEffect(() => {
+    if (params.view === 'journal' || params.view === 'checklists' || params.view === 'grossesse') {
+      setView(params.view);
+    }
+  }, [params.view]);
   const [selectedDateKey, setSelectedDateKey] = useState(() => toDateKey(today));
   const [selectedMood, setSelectedMood] = useState<string | null>(null);
   const [showSymptomLogger, setShowSymptomLogger] = useState(false);
@@ -269,6 +458,7 @@ export default function GrossesseScreen() {
 
   const milestone = currentWeek !== null ? getMilestoneForWeek(currentWeek) : null;
   const trimester = currentWeek !== null ? getTrimester(currentWeek) : null;
+  const currentCalendarMonthId = currentWeek !== null ? getCurrentCalendarMonthId(currentWeek) : null;
 
   const dueDatePickerWeeks = useMemo(
     () => chunkIntoWeeks(getDaysForMonth(dueDatePickerMonth)),
@@ -447,6 +637,19 @@ export default function GrossesseScreen() {
               </View>
             ) : null}
 
+            <Pressable style={styles.journalShortcut} onPress={() => setView('journal')}>
+              <View style={styles.journalShortcutIconWrap}>
+                <Feather name="edit-3" size={18} color={BASE.deepGreen} />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.journalShortcutTitle}>{wo ? 'Bind ci sa journal' : 'Écrire dans mon journal'}</Text>
+                <Text style={styles.journalShortcutDesc}>
+                  {wo ? 'Humeur ak jangoro yu bés bi' : "Humeur et symptômes du jour"}
+                </Text>
+              </View>
+              <Feather name="chevron-right" size={18} color={`${BASE.cocoa}55`} />
+            </Pressable>
+
             <View style={{ gap: 10 }}>
               <Text style={styles.sectionHeading}>{wo ? 'Ñetti trimestre yi' : 'Les trois trimestres'}</Text>
               <HorizontalScroll itemMinWidth={230} gap={12}>
@@ -460,6 +663,35 @@ export default function GrossesseScreen() {
                     <Text style={styles.phaseDesc}>{wo ? t.descWo : t.desc}</Text>
                   </View>
                 ))}
+              </HorizontalScroll>
+            </View>
+
+            <View style={{ gap: 10 }}>
+              <Text style={styles.sectionHeading}>{wo ? 'Calendrier bu Gàtt' : 'Calendrier de Grossesse'}</Text>
+              <HorizontalScroll itemMinWidth={190} gap={10}>
+                {PREGNANCY_CALENDAR.map((m) => {
+                  const isActive = currentCalendarMonthId === m.id;
+                  return (
+                    <View key={m.id} style={[styles.calendarMonthCard, isActive && styles.calendarMonthCardActive]}>
+                      <View style={[styles.calendarMonthIconWrap, isActive && styles.calendarMonthIconWrapActive]}>
+                        {typeof m.id === 'number' ? (
+                          <Text style={[styles.calendarMonthNumber, isActive && styles.calendarMonthNumberActive]}>{m.id}</Text>
+                        ) : (
+                          <Feather name={m.icon} size={16} color={isActive ? '#fff' : BASE.copper} />
+                        )}
+                      </View>
+                      <Text style={styles.calendarMonthLabel}>{wo ? m.labelWo : m.labelFr}</Text>
+                      <View style={{ gap: 4 }}>
+                        {(wo ? m.itemsWo : m.itemsFr).map((item, idx) => (
+                          <View key={idx} style={styles.calendarMonthBulletRow}>
+                            <View style={styles.calendarMonthBulletDot} />
+                            <Text style={styles.calendarMonthBulletText}>{item}</Text>
+                          </View>
+                        ))}
+                      </View>
+                    </View>
+                  );
+                })}
               </HorizontalScroll>
             </View>
           </View>
@@ -1029,6 +1261,89 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: `${BASE.cocoa}99`,
     lineHeight: 17,
+  },
+  journalShortcut: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    backgroundColor: '#fff',
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: `${BASE.cocoa}10`,
+    padding: 14,
+  },
+  journalShortcutIconWrap: {
+    width: 38,
+    height: 38,
+    borderRadius: 19,
+    backgroundColor: `${BASE.deepGreen}12`,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  journalShortcutTitle: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: BASE.deepGreen,
+  },
+  journalShortcutDesc: {
+    fontSize: 12,
+    color: `${BASE.cocoa}88`,
+    marginTop: 2,
+  },
+  calendarMonthCard: {
+    backgroundColor: '#fff',
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: `${BASE.cocoa}10`,
+    padding: 12,
+    gap: 8,
+  },
+  calendarMonthCardActive: {
+    borderColor: BASE.copper,
+    borderWidth: 1.5,
+    backgroundColor: '#FBF3E8',
+  },
+  calendarMonthIconWrap: {
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    backgroundColor: `${BASE.copper}18`,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  calendarMonthIconWrapActive: {
+    backgroundColor: BASE.copper,
+  },
+  calendarMonthNumber: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: BASE.copper,
+  },
+  calendarMonthNumberActive: {
+    color: '#fff',
+  },
+  calendarMonthLabel: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: BASE.deepGreen,
+  },
+  calendarMonthBulletRow: {
+    flexDirection: 'row',
+    gap: 6,
+    alignItems: 'flex-start',
+  },
+  calendarMonthBulletDot: {
+    width: 4,
+    height: 4,
+    borderRadius: 2,
+    backgroundColor: BASE.copper,
+    marginTop: 6,
+  },
+  calendarMonthBulletText: {
+    flex: 1,
+    fontSize: 11,
+    lineHeight: 16,
+    color: `${BASE.cocoa}99`,
   },
   ghostBtn: {
     marginTop: 4,
