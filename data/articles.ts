@@ -5810,7 +5810,7 @@ const BASE_ARTICLES: Article[] = [
       "Metitu weer bu tar lool du 'lu jub'. Endométriose dafa bare, ñu daa ko xamul lu yàgg, te yelloo na déglu.",
     stage: 'young',
     audio: false,
-    readTime: '6 min',
+    readTime: '14 min',
     author: 'Équipe SaxalWér',
     authorWo: 'Ekib SaxalWér',
     rating: 4.7,
@@ -5836,6 +5836,43 @@ const BASE_ARTICLES: Article[] = [
         type: 'text',
         fr: "Le diagnostic prend parfois du temps, alors il est important d'insister si tu n'es pas écoutée. Il existe des traitements pour soulager la douleur et un accompagnement pour la fertilité. Tu as le droit d'être prise au sérieux.",
         wo: "Xam feebar bi léegi-léegi dafay yàgg, kon am na solo nga sax ci su ñu la déglul. Am na garab ngir dalal metit ak ndimbal ngir xàjjeeti. Am nga sañ-sañ ñu jàppe la bu wóor.",
+      },
+      {
+        type: 'heading',
+        fr: 'Astuces pour être prise au sérieux et faire avancer le diagnostic',
+        wo: 'Ay digal ngir ñu jàppe la bu wóor te faj diagnostic bi',
+      },
+      {
+        type: 'list',
+        itemsFr: [
+          'Note dans un carnet ou l\'application chaque épisode de douleur : date, intensité, ce qui la déclenche, son impact (jours d\'école ou de travail manqués, antidouleurs pris)',
+          'Si un premier soignant minimise ta douleur, tu as le droit de demander un deuxième avis — cela n\'est pas un manque de respect envers lui',
+          'Viens accompagnée en consultation si cela t\'aide à te sentir plus confiante pour exprimer ce que tu vis',
+          'Demande explicitement une échographie pelvienne si elle n\'est pas proposée spontanément après plusieurs consultations pour douleurs',
+          'Rejoins une communauté de femmes concernées par l\'endométriose : constater que d\'autres vivent la même chose est souvent un vrai soulagement',
+        ],
+        itemsWo: [
+          'Bindal ci carnet walla application bi jamono mettit yu nekk : bés, dooleem, li koy jur, impact bi (bés daara walla liggéey yu nga ñàkk, garab yu nga jël)',
+          'Su soignant bu njëkk wàññee solo sa metit, am nga droit laaj beneen xalaat — du ñàkk teraanga ci moom',
+          'Ñëwal ak ku la wóolu ci consultation su loolu lay dimbali nga am kóolute ngir wax li ngay dund',
+          'Laajal bu leer échographie pelvienne su ñu la ko digalul boppam ginnaaw bare consultations pour mettit',
+          'Duggal ci communauté jigéen ñu am endométriose : gis ne ñeneen dañu ko dund itam, dafay faral soulager lool',
+        ],
+      },
+      {
+        type: 'text',
+        fr: "❌ Mythe : « Si les examens de base (échographie simple) sont normaux, c'est que la douleur n'a pas de cause réelle. »\n✅ Réalité : L'endométriose est parfois invisible à l'échographie standard et nécessite une échographie spécialisée ou une IRM pour être détectée. Un premier examen normal ne clôt pas la recherche.\n\n❌ Mythe : « On ne peut rien faire avant d'avoir un diagnostic confirmé par chirurgie. »\n✅ Réalité : Un traitement (hormonal, antalgique) peut souvent être proposé dès la forte suspicion clinique, sans attendre une confirmation chirurgicale systématique.\n\n❌ Mythe : « Puisque c'est fréquent, ce n'est pas si grave. »\n✅ Réalité : La fréquence de l'endométriose ne diminue en rien la légitimité de la souffrance qu'elle cause — fréquent ne veut pas dire anodin.",
+        wo: "❌ Fen : « Su seetukaay yu njëkk (échographie bu yomb) baaxee, day tekki metit bi amul siin bu wóor. »\n✅ Dëgg : Endométriose léegi-léegi mënul feeñ ci échographie standard te laaj echographie spécialisé walla IRM ngir ko gis. Benn seetukaay bu baax du jeexal wut bi.\n\n❌ Fen : « Amul lu ñu mëna def balaa diagnostic wóoral ci opération. »\n✅ Dëgg : Garab (hormonal, antalgique) mën na ñu ko digal ci njort bu tar, du xaar wóoral opération bu wóor.\n\n❌ Fen : « Ndax dafa bare, du lu réy. »\n✅ Dëgg : Bari bu endométriose du wàññi solo mettit bi mu jur — bari du tekki lu néew.",
+      },
+      {
+        type: 'heading',
+        fr: 'Où se tourner et qui consulter',
+        wo: 'Fu nga war jëm ak kan nga war di woolu',
+      },
+      {
+        type: 'text',
+        fr: "Commence par une sage-femme ou un médecin généraliste avec ton carnet de douleurs. Si l'endométriose est suspectée ou si tu sens que tu n'es pas prise au sérieux, demande une orientation vers un(e) gynécologue, idéalement sensibilisé(e) à cette maladie. Des centres de référence spécialisés en endométriose existent également pour les cas complexes. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver une consultation près de chez toi.",
+        wo: "Tàmbalil ak sage-femme walla médecin généraliste ak sa carnet mettit. Su ñu njortee endométriose walla nga yëgee ñu jàppewu la bu wóor, laajal ndimbal jëm ci gynécologue, li gëna baax ku xam feebar bi. Centres référence yu spécialisé ci endométriose am nañu itam ngir cas yu jafe. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis consultation jege sa kër.",
       },
       {
         type: 'tip',
