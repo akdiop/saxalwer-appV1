@@ -123,7 +123,7 @@ function getSensitivityLabel(personalization: PersonalizationContext, language: 
 
 export default function ArticleDetailScreen() {
   const router = useRouter();
-  const params = useLocalSearchParams<{ id?: string }>();
+  const params = useLocalSearchParams<{ id?: string; focus?: string }>();
   const {
     language,
     setLanguage,
@@ -164,6 +164,24 @@ export default function ArticleDetailScreen() {
   const articleId = Number(params.id);
   const article = ARTICLES.find((a) => a.id === articleId);
   const wo = language === 'wo';
+
+  // Deep-link depuis « Votre prochain pas » (ex. ?focus=consultationPrep) :
+  // fait défiler jusqu'à la section annoncée par la carte, au lieu de
+  // rouvrir l'article en haut de page. Le délai laisse le temps aux
+  // sections de se mesurer via onLayout avant de calculer le défilement.
+  useEffect(() => {
+    if (params.focus !== 'consultationPrep' && params.focus !== 'savedQuestions') {
+      return;
+    }
+    const focusKey = params.focus;
+    const timer = setTimeout(() => {
+      const y = sectionOffsets.current[focusKey];
+      if (y !== undefined) {
+        scrollViewRef.current?.scrollTo({ y: Math.max(0, y - 16), animated: true });
+      }
+    }, 500);
+    return () => clearTimeout(timer);
+  }, [params.focus, article]);
 
   // Compteur de lectrices réel : incrément (une fois par installation) puis
   // lecture du total agrégé ; sans donnée réelle, le chiffre est masqué.

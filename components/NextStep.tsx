@@ -57,9 +57,20 @@ export default function NextStep({ onPress }: NextStepProps) {
       if (confirmed) {
         completeOrientation(nextStep.id);
       }
+    } else if (action?.actionId === 'continue_learning') {
+      router.push('/bibliotheque' as never);
+    } else if (action?.actionId === 'schedule_appointment') {
+      router.push('/carte' as never);
+    } else if (action?.actionId === 'prepare_consultation' && action.subjectId) {
+      // Renvoie directement sur la section "Préparer ma consultation" de
+      // l'article d'origine, pas seulement en haut de la page.
+      router.push(`/bibliotheque/${action.subjectId}?focus=consultationPrep` as never);
+    } else if (action?.actionId === 'prepare_questions' && action.subjectId) {
+      router.push(`/bibliotheque/${action.subjectId}?focus=savedQuestions` as never);
     } else if (action?.subjectId) {
-      // Retourne au sujet d'origine de l'action ("Préparer mes questions"
-      // sur un article ramène à cet article, pas au suivi du cycle).
+      // Action sans destination dédiée (ex. "Enregistrer mon intention") ou
+      // donnée existante enregistrée avant l'ajout d'actionId : retourne au
+      // sujet d'origine.
       router.push(`/bibliotheque/${action.subjectId}` as never);
     } else {
       onPress?.();

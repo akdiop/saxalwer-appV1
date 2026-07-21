@@ -11,6 +11,11 @@ export interface TrackedAction {
   urgencyLevel?: UrgencyLevel;
   details?: string;
   completed?: boolean;
+  // Identifie précisément l'étape choisie dans l'ActionPicker (ex.
+  // 'prepare_consultation', 'schedule_appointment'...), pour que « Votre
+  // prochain pas » puisse renvoyer vers la bonne destination plutôt que de
+  // toujours retomber sur l'article d'origine.
+  actionId?: string;
 }
 
 export interface Orientation {
