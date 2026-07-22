@@ -83,7 +83,24 @@ type Message = {
 };
 
 type SymptomFlow = {
+  /** Identifiant stable, utilisé pour le préremplissage profil et la détection de changement de sujet. */
+  id: string;
+  /** Nom court du sujet, affiché dans la proposition de changement de sujet (« Parler de la fièvre »). */
+  labelFr: string;
+  labelWo: string;
   trigger: RegExp;
+  /**
+   * Intention informative (« c'est quoi... », « quelles méthodes... ») : le
+   * questionnaire symptôme ne se déclenche pas, la demande retombe sur les
+   * définitions/articles. Une question d'information n'est pas un symptôme.
+   */
+  informationalGuard?: RegExp;
+  /**
+   * Signaux de problème qui priment sur informationalGuard : « j'ai oublié ma
+   * pilule, quelles sont mes options ? » reste un problème à trier même si la
+   * tournure est interrogative.
+   */
+  problemSignal?: RegExp;
   questionsFr: string[];
   questionsWo: string[];
   /**
@@ -94,12 +111,23 @@ type SymptomFlow = {
    * données spontanément dans le premier message.
    */
   detectors: RegExp[];
-  severityKeywords: string[];
+  /**
+   * Réponses rapides proposées sous certaines questions (même index ;
+   * null = saisie libre uniquement). Taper une puce envoie son texte comme
+   * une réponse normale.
+   */
+  quickReplies?: ({ fr: string; wo: string }[] | null)[];
+  /**
+   * Signal de gravité cherché dans l'ensemble des réponses. Regex avec \b
+   * plutôt qu'une liste de sous-chaînes : l'ancien includes('4') marquait
+   * « depuis 4 jours » ou « 24 heures » comme grave.
+   */
+  severePattern: RegExp;
   articleIds: number[];
   locationTags: string[];
   /** Pathologie de référence (data/pathologyTriggers.ts) utilisée pour graduer la sévérité en 5 paliers. */
   pathologyId: number;
-  /** Pathologie plus grave à utiliser quand severityKeywords matche (même rubrique). */
+  /** Pathologie plus grave à utiliser quand severePattern matche (même rubrique). */
   severePathologyId: number;
 };
 
@@ -141,6 +169,53 @@ function advanceSymptomFlow(
       ? answers
       : answers.map((existing, index) => (index === pendingIndex ? userText : existing));
   return applyDetectors(flow, userText, withReply);
+}
+
+/**
+ * L'utilisatrice veut sortir du questionnaire (« stop », « non merci »,
+ * « laisse tomber »). Match sur le message entier pour ne pas confondre avec
+ * une vraie réponse qui contiendrait ces mots (« non merci pas de fièvre »).
+ */
+const FLOW_CANCEL_PATTERN =
+  /^\s*(stop|annuler?|laisse\s*tomber|non\s*merci|rien|c'est\s*bon|ça\s*va|autre\s*chose|bàyyi(\s*ko)?)\s*[.!]?\s*$/i;
+
+/**
+ * Résout le flux de triage applicable à un message, en écartant les demandes
+ * purement informatives : « quelles sont les méthodes de contraception ? »
+ * mérite une réponse documentaire, pas un questionnaire de symptômes.
+ */
+function matchSymptomFlow(text: string): SymptomFlow | null {
+  const flow = SYMPTOM_FLOWS.find((candidate) => candidate.trigger.test(text));
+  if (!flow) {
+    return null;
+  }
+  if (flow.informationalGuard?.test(text) && !flow.problemSignal?.test(text)) {
+    return null;
+  }
+  return flow;
+}
+
+/**
+ * Détecte un changement de sujet en plein questionnaire : le message évoque
+ * un AUTRE symptôme (« en fait j'ai aussi de la fièvre » pendant les
+ * questions sur les pertes) et ne ressemble pas à une réponse à la question
+ * en attente (son détecteur ne matche pas). Dans ce cas on ne doit pas
+ * l'avaler comme réponse — on propose de changer de sujet ou de continuer.
+ */
+function detectTopicSwitch(
+  current: SymptomFlow,
+  answers: (string | null)[],
+  text: string
+): SymptomFlow | null {
+  const pendingIndex = nextPendingQuestionIndex(answers);
+  if (pendingIndex !== -1 && current.detectors[pendingIndex]?.test(text)) {
+    return null;
+  }
+  if (current.trigger.test(text)) {
+    return null;
+  }
+  const other = matchSymptomFlow(text);
+  return other && other.id !== current.id ? other : null;
 }
 
 type Definition = {
@@ -342,6 +417,9 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
   // contient souvent "douleur") : SYMPTOM_FLOWS.find() retient le premier
   // flux qui matche, donc le cas le plus spécifique doit passer en premier.
   {
+    id: 'fievre',
+    labelFr: 'la fièvre',
+    labelWo: 'fièvre bi',
     trigger: /\b(fièvre|fievre|frissons?)\b/i,
     questionsFr: [
       'As-tu mesuré ta température ? Est-elle élevée (38°C ou plus) ?',
@@ -358,13 +436,25 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
       /\b(bas-ventre|ventre|pertes?|douleurs?)\b/i,
       /\b(\d+\s*(jour|jours|heure|heures)|depuis|hier|aujourd'hui)\b/i,
     ],
-    severityKeywords: ['confuse', 'très faible', 'somnolente', 'frissons intenses', '39', '40', 'malaise'],
+    quickReplies: [
+      [
+        { fr: 'Oui, 38°C ou plus', wo: 'Waaw, 38°C walla ëpp' },
+        { fr: 'Non, moins de 38°C', wo: 'Déedéet, dees 38°C' },
+        { fr: "Je n'ai pas mesuré", wo: 'Nattuma ko' },
+      ],
+      null,
+      null,
+    ],
+    severePattern: /\b(confuse|somnolente|malaise|39|40)\b|très\s*faible|frissons\s*intenses/i,
     articleIds: [101, 106],
     locationTags: ['Urgences', 'Gynecologie'],
     pathologyId: 19,
     severePathologyId: 39,
   },
   {
+    id: 'dyspareunie',
+    labelFr: 'les douleurs pendant les rapports',
+    labelWo: 'metit ci jëkkër',
     trigger: /\b(dyspareunie|pénétration|penetration|rapports?.*douleur|douleur.*rapports?|mal.*pendant.*rapports?)\b/i,
     questionsFr: [
       "La douleur est-elle plutôt à l'entrée (brûlure) ou plus profonde ?",
@@ -381,14 +471,30 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
       /\b(pertes?|odeurs?|démangeaisons?)\b/i,
       /\b(sang|saign\w*)\s*(après|apres)|pas\s*de\s*saignement|aucun\s*saignement/i,
     ],
-    severityKeywords: ['saignement après', 'saigne après', 'sang après', 'fièvre'],
+    quickReplies: [
+      [
+        { fr: "À l'entrée (brûlure)", wo: 'Ci ubbeeku (tàng)' },
+        { fr: 'Plus profonde', wo: 'Ci biir bu xóot' },
+      ],
+      null,
+      null,
+    ],
+    severePattern: /(saign\w*|sang)\s*(après|apres)|\bfièvre\b/i,
     articleIds: [118],
     locationTags: ['Gynecologie'],
     pathologyId: 10,
     severePathologyId: 10,
   },
   {
+    id: 'contraception',
+    labelFr: 'la contraception',
+    labelWo: 'contraception bi',
     trigger: /\b(pilule|contraceptifs?|contraception)\b/i,
+    // « Quelles sont les méthodes de contraception ? » est une demande
+    // d'information, pas un problème à trier : sans signal de problème
+    // (oubli, effets, douleur...), on laisse la bibliothèque répondre.
+    informationalGuard: /\b(quelles?|options?|méthodes?|choisir|comparer|comment\s*(ça\s*marche|choisir)|c'est\s*quoi|qu'est[- ]ce)\b/i,
+    problemSignal: /\b(oubli\w*|fàtte|effets?|douleurs?|mal|saign\w*|vomi\w*|poitrine|jambe|retard|nausées?)\b/i,
     questionsFr: [
       'As-tu oublié ta pilule, ou ressens-tu des effets depuis que tu la prends ?',
       "Si c'est un oubli : combien d'heures ou de jours de retard, et as-tu eu un rapport non protégé depuis ?",
@@ -404,13 +510,29 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
       /\b(\d+\s*(heure|heures|jour|jours)|protégé|non\s*protégé|sans\s*protection)\b/i,
       /\b(poitrine|essoufflement|jambe|gonflement)\b|\b(aucun|rien\s*de\s*(tout\s*)?(ça|cela))\b/i,
     ],
-    severityKeywords: ['poitrine', 'essoufflement', 'jambe', 'gonflement', 'rapport non protégé', 'sans protection'],
+    quickReplies: [
+      [
+        { fr: "J'ai oublié ma pilule", wo: 'Fàtte naa sama pilule' },
+        { fr: 'Je ressens des effets', wo: 'Am naa ay effets' },
+      ],
+      null,
+      [
+        // Le libellé « poitrine » fait exprès partie du texte : c'est lui que
+        // severePattern détecte pour escalader vers la pathologie grave.
+        { fr: 'Oui (poitrine, souffle ou jambe)', wo: 'Waaw (dënn, souffle walla tànk)' },
+        { fr: 'Non, aucun de ces signes', wo: 'Déedéet, kenn ci yii' },
+      ],
+    ],
+    severePattern: /\b(poitrine|essoufflement|jambe|gonflement)\b|non\s*protégé|sans\s*protection/i,
     articleIds: [1, 17],
     locationTags: ['Planning familial', 'Gynecologie'],
     pathologyId: 21,
     severePathologyId: 20,
   },
   {
+    id: 'douleurs',
+    labelFr: 'les douleurs',
+    labelWo: 'metit yi',
     // \b...\b avec "s?" : sans le pluriel, "douleurs"/"crampes" (formes les
     // plus courantes à l'écrit) ne matchaient pas le mot singulier et le
     // message sautait tout le questionnaire de triage.
@@ -427,16 +549,42 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     ],
     detectors: [
       /\b(bas-ventre|ventre|poitrine|dos|tête|ovaire|pelvis|bassin)\b/i,
-      /\b(\d+\s*(jour|jours|semaine|semaines|mois|heure|heures|an|ans)|depuis)\b/i,
+      /\b(\d+\s*(jour|jours|semaine|semaines|mois|heure|heures|an|ans)|depuis|aujourd'hui)\b/i,
       /\b([1-5])\s*(\/|sur)\s*5\b|intense|insupportable|léger|légère|supportable|forte?|faible|modérée?/i,
     ],
-    severityKeywords: ['intense', 'insupportable', 'très', 'fort', 'forte', 'saigne', 'sang', '4', '5', 'urgence', 'epp', 'bu metti'],
+    quickReplies: [
+      [
+        { fr: 'Bas-ventre', wo: 'Suufu biir' },
+        { fr: 'Poitrine', wo: 'Dënn' },
+        { fr: 'Dos', wo: 'Ginnaaw' },
+        { fr: 'Tête', wo: 'Bopp' },
+      ],
+      [
+        { fr: "Depuis aujourd'hui", wo: 'Tey la tàmbali' },
+        { fr: 'Depuis quelques jours', wo: 'Ay fan la' },
+        { fr: "Depuis plus d'une semaine", wo: 'Lu ëpp ayubés' },
+        { fr: "Depuis plus d'un mois", wo: 'Lu ëpp weer' },
+      ],
+      [
+        { fr: '1 sur 5 (légère)', wo: '1 ci 5 (woyof)' },
+        { fr: '2 sur 5', wo: '2 ci 5' },
+        { fr: '3 sur 5', wo: '3 ci 5' },
+        { fr: '4 sur 5', wo: '4 ci 5' },
+        { fr: '5 sur 5 (insupportable)', wo: '5 ci 5 (metti lool)' },
+      ],
+    ],
+    // L'échelle n'escalade que sur 4/5 ou 5/5 explicites — l'ancien
+    // includes('4') marquait « depuis 4 jours » comme une douleur grave.
+    severePattern: /\b(intense|insupportable|forte?|urgence|epp)\b|très\s*mal|\b(saigne|sang)\b|\b[45]\s*(\/|sur|ci)\s*5\b|bu\s*metti/i,
     articleIds: [5, 6],
     locationTags: ['Gynecologie', 'Urgences'],
     pathologyId: 1,
     severePathologyId: 6,
   },
   {
+    id: 'saignements',
+    labelFr: 'les saignements',
+    labelWo: 'saignement yi',
     // "perte(s)" retiré volontairement : seul, ce mot désigne le plus souvent
     // des pertes vaginales (démangeaison/odeur), pas un saignement — le flux
     // démangeaison/pertes plus bas le couvre déjà. Le garder ici faisait
@@ -458,13 +606,28 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
       /\b(rouge\s*vif|brun|marron|rose|noir|clair)\b/i,
       /\b(\d+\s*(jour|jours|semaine|semaines|heure|heures)|depuis)\b/i,
     ],
-    severityKeywords: ['abondant', 'beaucoup', 'caillot', 'rouge vif', "ne s'arrête", '3 jours', 'semaine', 'epp'],
+    quickReplies: [
+      [
+        { fr: 'Pendant mes règles', wo: 'Ci sama règles' },
+        { fr: 'En dehors de mes règles', wo: 'Ci biti sama règles' },
+      ],
+      [
+        { fr: 'Rouge vif', wo: 'Xonq bu leer' },
+        { fr: 'Brun', wo: 'Socolaat' },
+        { fr: 'Rose', wo: 'Rose' },
+      ],
+      null,
+    ],
+    severePattern: /\b(abondant|beaucoup|caillots?)\b|rouge\s*vif|ne\s*s'arrête|3\s*jours|\bsemaines?\b|\bepp\b/i,
     articleIds: [5, 11],
     locationTags: ['Gynecologie', 'Urgences'],
     pathologyId: 3,
     severePathologyId: 36,
   },
   {
+    id: 'pertes',
+    labelFr: 'les pertes ou démangeaisons',
+    labelWo: 'pertes walla yiir',
     trigger: /\b(démangeaisons?|brûlures?|pertes?|odeurs?|gratte|irritations?|mycoses?)\b/i,
     questionsFr: [
       'Où exactement ? (zone intime, vulve, vagin)',
@@ -481,13 +644,16 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
       /\b(couleur|odeurs?|blanche?s?|jaunes?|vert|grises?|malodorant)\b/i,
       /\b(\d+\s*(jour|jours|semaine|semaines|mois)|depuis)\b/i,
     ],
-    severityKeywords: ['fièvre', 'douleur', 'pus', 'verdâtre', 'fort', 'insupportable'],
+    severePattern: /\b(fièvre|douleurs?|pus|verdâtres?|insupportable)\b|très\s*fort/i,
     articleIds: [4],
     locationTags: ['IST', 'Gynecologie', 'Depistage'],
     pathologyId: 11,
     severePathologyId: 19,
   },
   {
+    id: 'retard-regles',
+    labelFr: 'le retard de règles',
+    labelWo: 'retard u règles',
     trigger: /\b(retards?|règles.*pas|ñàkk.*règles|pas.*règles|absences?|aménorrhée)\b/i,
     questionsFr: [
       'Depuis combien de temps as-tu ce retard de règles ?',
@@ -504,13 +670,16 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
       /\b(protégé|non\s*protégé|sans\s*protection|préservatif|capote)\b/i,
       /\b(nausées?|fatigue|seins?\s*sensibles?|vomi\w*|aucun\s*autre|pas\s*d['e]autre)\b/i,
     ],
-    severityKeywords: ['3 mois', 'plusieurs mois', 'test positif', 'enceinte'],
+    severePattern: /3\s*mois|plusieurs\s*mois|test\s*positif|\benceinte\b/i,
     articleIds: [2, 3, 6],
     locationTags: ['Gynecologie', 'Maternite'],
     pathologyId: 2,
     severePathologyId: 25,
   },
   {
+    id: 'conception',
+    labelFr: 'le projet de grossesse',
+    labelWo: 'xalaat u ëmb',
     trigger: /\b(infertilité|infertile|essa(?:ie|ye)r?.*enceinte|arrive pas.*enceinte)\b/i,
     questionsFr: [
       "Depuis combien de mois essayez-vous d'avoir un bébé ?",
@@ -527,13 +696,24 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
       /\b(réguliers?|irréguliers?|reguliers?|irreguliers?)\b/i,
       /\b(ist|douleurs?\s*pelvienne|jamais|aucun)\b/i,
     ],
-    severityKeywords: ['12 mois', 'un an', '2 ans', 'plusieurs années', 'ist', 'douleur pelvienne'],
+    quickReplies: [
+      null,
+      [
+        { fr: 'Cycles réguliers', wo: 'Cycles yu regular' },
+        { fr: 'Cycles irréguliers', wo: 'Cycles yu dul regular' },
+      ],
+      null,
+    ],
+    severePattern: /12\s*mois|un\s*an|2\s*ans|plusieurs\s*années|\bist\b|douleurs?\s*pelviennes?/i,
     articleIds: [9],
     locationTags: ['Gynecologie'],
     pathologyId: 24,
     severePathologyId: 24,
   },
   {
+    id: 'nausees',
+    labelFr: 'les nausées',
+    labelWo: 'nausées yi',
     trigger: /\b(nausées?|vomissements?|vomis|vomir)\b/i,
     questionsFr: [
       "Penses-tu être enceinte, ou sais-tu que tu l'es ?",
@@ -550,7 +730,15 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
       /\b(boire|garder|vomis\s*tout|rien\s*ne\s*reste|arrive\s*à)\b/i,
       /\b(poids|urines?|pisse|peu)\b/i,
     ],
-    severityKeywords: ['vomis tout', 'rien ne reste', 'perdu du poids', 'très peu', 'faible', 'étourdie'],
+    quickReplies: [
+      null,
+      [
+        { fr: "J'arrive à garder l'eau", wo: 'Mën naa dëkk ndox mi' },
+        { fr: 'Je vomis tout', wo: 'Dama tuuru lépp' },
+      ],
+      null,
+    ],
+    severePattern: /vomis\s*tout|rien\s*ne\s*reste|perdu\s*du\s*poids|très\s*peu|\b(faible|étourdie)\b|tuuru\s*lépp/i,
     articleIds: [128],
     locationTags: ['Maternite', 'Gynecologie'],
     // Pas de pathologie nommée pour une nausée de grossesse ordinaire (id
@@ -561,7 +749,14 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     severePathologyId: 28,
   },
   {
+    id: 'menopause',
+    labelFr: 'la ménopause',
+    labelWo: 'ménopause bi',
     trigger: /\b(bouffées?|chaleurs?|sueurs?|insomnies?|sécheresses?|ménopause|50|45)\b/i,
+    // « C'est quoi la ménopause ? » doit tomber sur la définition/fiche,
+    // pas dérouler un questionnaire de symptômes qu'elle ne décrit pas.
+    informationalGuard: /c'est\s*quoi|qu'est[- ]ce|expli(que|cation)|\blan\s*mooy\b/i,
+    problemSignal: /\b(bouffées?|sueurs?|insomnies?|saign\w*|douleurs?|sécheresses?)\b/i,
     questionsFr: [
       'Quel âge as-tu ? Ces symptômes sont-ils récents ?',
       'Combien de bouffées de chaleur as-tu par jour environ ?',
@@ -577,7 +772,7 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
       /\b(\d+)\s*(fois|par\s*jour)\b|aucune|jamais/i,
       /\b(sommeil|humeur|énergie|dort|dors|fatigue)\b/i,
     ],
-    severityKeywords: ['beaucoup', 'ne dort plus', 'dépression', 'anxiété', 'tous les jours', 'epp'],
+    severePattern: /\b(beaucoup|dépression|anxiété|epp)\b|ne\s*dort\s*plus|tous\s*les\s*jours/i,
     articleIds: [8],
     locationTags: ['Gynecologie'],
     pathologyId: 34,
@@ -1438,6 +1633,14 @@ export default function ChatScreen() {
   const recordingRef = useRef<Audio.Recording | null>(null);
   const recordingTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const symptomFlowRef = useRef<{ flow: SymptomFlow; answers: (string | null)[] } | null>(null);
+  // Changement de sujet détecté en plein questionnaire : on garde l'état du
+  // flux en cours ET le message qui a évoqué le nouveau sujet, le temps que
+  // l'utilisatrice choisisse (via les puces) lequel traiter en premier.
+  const pendingSwitchRef = useRef<{
+    newFlow: SymptomFlow;
+    sourceText: string;
+    saved: { flow: SymptomFlow; answers: (string | null)[] };
+  } | null>(null);
   const pendingTopicRef = useRef<string | null>(null);
   const getFirstName = useCallback(() => {
     const fullName = userProfile.name?.trim();
@@ -1623,8 +1826,7 @@ export default function ChatScreen() {
   }, []);
 
   const isSevere = useCallback((answers: string[], flow: SymptomFlow) => {
-    const combined = answers.join(' ').toLowerCase();
-    return flow.severityKeywords.some((keyword) => combined.includes(keyword));
+    return flow.severePattern.test(answers.join(' '));
   }, []);
 
   // Graduation en 5 paliers (data/pathologyTriggers.ts) plutôt qu'un simple
@@ -1634,6 +1836,34 @@ export default function ChatScreen() {
     const pathologyId = severe ? flow.severePathologyId : flow.pathologyId;
     return PATHOLOGY_TRIGGERS.find((item) => item.id === pathologyId) ?? null;
   }, []);
+
+  // Ce que le profil sait déjà, avec certitude, n'a pas à être redemandé :
+  // une utilisatrice dont le parcours dit « enceinte » ne doit pas se voir
+  // demander si elle pense l'être. Le texte injecté mentionne le profil pour
+  // que la synthèse finale reste transparente sur la provenance de l'info.
+  //
+  // Volontairement PAS de préremplissage par tranche d'âge pour le flux
+  // ménopause : selectedAge est une fourchette large choisie une fois à
+  // l'onboarding (ex. « 45+ »), commune à toutes les utilisatrices — s'en
+  // servir aurait fait sauter la question d'âge pour absolument tout le
+  // monde, alors que cette question demande aussi si les symptômes sont
+  // récents, ce que la fourchette seule ne dit pas. Le prérempli doit
+  // rester réservé aux signaux fiables et propres à un seul parcours.
+  const getProfilePrefill = useCallback(
+    (flow: SymptomFlow): (string | null)[] => {
+      const base = flow.questionsFr.map(() => null as string | null);
+      if (flow.id === 'nausees') {
+        const pregnant =
+          lifeSituation === 'pregnant' ||
+          (userProfile.pregnancyStatus ?? '').toLowerCase().includes('enceinte');
+        if (pregnant) {
+          base[0] = wo ? 'Ëmb naa (ci sama profil)' : "Je suis enceinte (d'après mon profil)";
+        }
+      }
+      return base;
+    },
+    [lifeSituation, userProfile.pregnancyStatus, wo]
+  );
 
   // Toujours expliquer avant d'orienter : nommer ce que ça peut être, les
   // symptômes fréquents et les signaux à surveiller, avant d'inviter à
@@ -1722,6 +1952,11 @@ export default function ChatScreen() {
         getSensitiveLocationTags(sensitiveOrientation, tags ?? []);
 
       if (hasUrgentSignal(userText)) {
+        // L'escalade urgente interrompt tout questionnaire en cours : sans ce
+        // nettoyage, le prochain message (même sans rapport) serait avalé
+        // comme réponse d'un flux devenu obsolète.
+        symptomFlowRef.current = null;
+        pendingSwitchRef.current = null;
         return {
           id: `bot-${Date.now()}`,
           role: 'bot',
@@ -1904,23 +2139,100 @@ export default function ChatScreen() {
         };
       };
 
+      // Pose une question du questionnaire, avec ses puces de réponse rapide
+      // le cas échéant (index-aligné sur flow.quickReplies).
+      const askFlowQuestion = (flow: SymptomFlow, pendingIndex: number, introFr: string, introWo: string): Message => ({
+        id: `bot-${Date.now()}`,
+        role: 'bot',
+        text: adaptText(wo ? introWo : introFr, { topic: 'symptom' }),
+        followUpOptions: flow.quickReplies?.[pendingIndex] ?? undefined,
+      });
+
+      // 0. Résolution d'un choix de changement de sujet proposé au tour
+      // précédent (« Parler de la fièvre maintenant » / « Continuer sur... »).
+      if (pendingSwitchRef.current) {
+        const { newFlow, sourceText, saved } = pendingSwitchRef.current;
+        pendingSwitchRef.current = null;
+        const switchLabel = (wo ? newFlow.labelWo : newFlow.labelFr).toLowerCase();
+        const wantsSwitch =
+          userText.toLowerCase().includes(switchLabel) || /\b(oui|nouveau|changer|switch|waaw|jëm)\b/i.test(userText);
+
+        if (wantsSwitch) {
+          const initialAnswers = applyDetectors(newFlow, sourceText, getProfilePrefill(newFlow));
+          const pendingIndex = nextPendingQuestionIndex(initialAnswers);
+          if (pendingIndex === -1) {
+            return finalizeSymptomFlow(newFlow, initialAnswers);
+          }
+          symptomFlowRef.current = { flow: newFlow, answers: initialAnswers };
+          return askFlowQuestion(
+            newFlow,
+            pendingIndex,
+            `D'accord, parlons plutôt de ${newFlow.labelFr}.\n\n${newFlow.questionsFr[pendingIndex]}`,
+            `Baax na, wax nanu ci ${newFlow.labelWo}.\n\n${newFlow.questionsWo[pendingIndex]}`
+          );
+        }
+
+        symptomFlowRef.current = saved;
+        const resumeIndex = nextPendingQuestionIndex(saved.answers);
+        return askFlowQuestion(
+          saved.flow,
+          resumeIndex,
+          `D'accord, on continue. ${saved.flow.questionsFr[resumeIndex]}`,
+          `Baax na, dañuy sax. ${saved.flow.questionsWo[resumeIndex]}`
+        );
+      }
+
       if (symptomFlowRef.current) {
         const { flow, answers } = symptomFlowRef.current;
-        const updatedAnswers = advanceSymptomFlow(flow, answers, userText);
-        const pendingIndex = nextPendingQuestionIndex(updatedAnswers);
 
-        if (pendingIndex !== -1) {
-          symptomFlowRef.current = { flow, answers: updatedAnswers };
+        // 1. Sortie volontaire du questionnaire (« stop », « non merci »...).
+        if (FLOW_CANCEL_PATTERN.test(userText)) {
+          symptomFlowRef.current = null;
           return {
             id: `bot-${Date.now()}`,
             role: 'bot',
             text: adaptText(
               wo
-                ? `Jerejef ci sa tontu. ${flow.questionsWo[pendingIndex]}`
-                : `Merci pour ta réponse. ${flow.questionsFr[pendingIndex]}`,
+                ? 'Baax na, dinaa bàyyi laaj yi. Wax ma lu la soxal, ci sa baat.'
+                : "D'accord, j'arrête ces questions. Dis-moi ce qui te préoccupe, avec tes mots.",
               { topic: 'symptom' }
             ),
           };
+        }
+
+        // 2. Changement de sujet en plein questionnaire : la réponse ne
+        // couvre pas la question en attente mais évoque un AUTRE symptôme.
+        const switchFlow = detectTopicSwitch(flow, answers, userText);
+        if (switchFlow) {
+          pendingSwitchRef.current = { newFlow: switchFlow, sourceText: userText, saved: { flow, answers } };
+          return {
+            id: `bot-${Date.now()}`,
+            role: 'bot',
+            text: adaptText(
+              wo
+                ? `Foog naa ne dangay wax itam ci ${switchFlow.labelWo}. Lan nga bëgg ?`
+                : `On dirait que tu évoques aussi ${switchFlow.labelFr}. Tu préfères qu'on en parle maintenant, ou qu'on termine sur ${flow.labelFr} ?`,
+              { topic: 'symptom' }
+            ),
+            followUpOptions: [
+              { fr: `Parler de ${switchFlow.labelFr} maintenant`, wo: `Wax ci ${switchFlow.labelWo} tey` },
+              { fr: `Continuer sur ${flow.labelFr}`, wo: `Sax ci ${flow.labelWo}` },
+            ],
+          };
+        }
+
+        // 3. Continuation normale.
+        const updatedAnswers = advanceSymptomFlow(flow, answers, userText);
+        const pendingIndex = nextPendingQuestionIndex(updatedAnswers);
+
+        if (pendingIndex !== -1) {
+          symptomFlowRef.current = { flow, answers: updatedAnswers };
+          return askFlowQuestion(
+            flow,
+            pendingIndex,
+            `Merci pour ta réponse. ${flow.questionsFr[pendingIndex]}`,
+            `Jerejef ci sa tontu. ${flow.questionsWo[pendingIndex]}`
+          );
         }
 
         symptomFlowRef.current = null;
@@ -1978,13 +2290,9 @@ export default function ChatScreen() {
         }
       }
 
-      const matchedFlow = SYMPTOM_FLOWS.find((flow) => flow.trigger.test(userText));
+      const matchedFlow = matchSymptomFlow(userText);
       if (matchedFlow) {
-        const initialAnswers = applyDetectors(
-          matchedFlow,
-          userText,
-          matchedFlow.questionsFr.map(() => null)
-        );
+        const initialAnswers = applyDetectors(matchedFlow, userText, getProfilePrefill(matchedFlow));
         const pendingIndex = nextPendingQuestionIndex(initialAnswers);
 
         if (pendingIndex === -1) {
@@ -1996,20 +2304,16 @@ export default function ChatScreen() {
 
         symptomFlowRef.current = { flow: matchedFlow, answers: initialAnswers };
         const questions = wo ? matchedFlow.questionsWo : matchedFlow.questionsFr;
-        return {
-          id: `bot-${Date.now()}`,
-          role: 'bot',
-          text: adaptText(
-            pendingIndex === 0
-              ? wo
-                ? `Ngir ma gena xam, men naa la laaj nyaari laaj?\n\n${questions[0]}`
-                : `Pour mieux t'aider, j'aimerais te poser quelques questions :\n\n${questions[0]}`
-              : wo
-                ? `Jerejef ci sa xibaar. ${questions[pendingIndex]}`
-                : `Merci pour ces précisions. ${questions[pendingIndex]}`,
-            { topic: 'symptom' }
-          ),
-        };
+        return askFlowQuestion(
+          matchedFlow,
+          pendingIndex,
+          pendingIndex === 0
+            ? `Pour mieux t'aider, j'aimerais te poser quelques questions :\n\n${questions[0]}`
+            : `Merci pour ces précisions. ${questions[pendingIndex]}`,
+          pendingIndex === 0
+            ? `Ngir ma gena xam, men naa la laaj nyaari laaj?\n\n${questions[0]}`
+            : `Jerejef ci sa xibaar. ${questions[pendingIndex]}`
+        );
       }
 
       if (imageUri) {
@@ -2141,6 +2445,7 @@ export default function ChatScreen() {
     [
       discreteMode,
       findRelevantArticles,
+      getProfilePrefill,
       isSevere,
       getMatchedPathology,
       buildExplanationText,
@@ -2299,7 +2604,7 @@ export default function ChatScreen() {
   const generateResponse = useCallback(
     async (userText: string, imageUri?: string): Promise<Message> => {
       const sensitiveIntent = detectSensitiveChatIntent(userText);
-      const matchedFlow = SYMPTOM_FLOWS.find((flow) => flow.trigger.test(userText));
+      const matchedFlow = matchSymptomFlow(userText);
       const definition = findDefinition(userText);
       const isDirectLocationRequest =
         /\b(trouver.*professionnel|centre.*santé|tabax|médecin|gynéco|hôpital|seet.*kër|seet.*tabax)\b/i.test(
@@ -2311,13 +2616,20 @@ export default function ChatScreen() {
         hasUrgentSignal(userText) ||
         Boolean(sensitiveIntent) ||
         Boolean(pendingTopicRef.current) ||
+        Boolean(pendingSwitchRef.current) ||
         Boolean(definition) ||
-        isDirectLocationRequest
+        isDirectLocationRequest ||
+        (symptomFlowRef.current && FLOW_CANCEL_PATTERN.test(userText))
       ) {
         return generateLocalResponse(userText, imageUri);
       }
 
       const activeFlow = symptomFlowRef.current;
+      if (activeFlow && detectTopicSwitch(activeFlow.flow, activeFlow.answers, userText)) {
+        // Changement de sujet : generateLocalResponse est seul dépositaire de
+        // cette logique (offre de switch, état pendingSwitchRef).
+        return generateLocalResponse(userText, imageUri);
+      }
       if (activeFlow) {
         const updatedAnswers = advanceSymptomFlow(activeFlow.flow, activeFlow.answers, userText);
         if (nextPendingQuestionIndex(updatedAnswers) !== -1) {
