@@ -7,6 +7,53 @@ import { checkRateLimit, getClientIp } from '../_shared/rateLimit.ts';
 const CHAT_RATE_LIMIT = 20;
 const CHAT_RATE_WINDOW_MS = 10 * 60 * 1000;
 
+// Fournisseur IA configurable par variables d'environnement, sans toucher au
+// code. Par défaut : l'endpoint compatible OpenAI de Gemini, dont le palier
+// gratuit (clé AI Studio, sans carte bancaire) suffit pour la phase de test.
+// - AI_API_KEY / GEMINI_API_KEY / OPENAI_API_KEY : clé API (premier défini).
+// - AI_BASE_URL : base d'une API compatible OpenAI (Groq, Mistral...).
+// - AI_MODEL : modèle à utiliser.
+// - AI_REASONING_EFFORT : optionnel ('low'...), transmis seulement si défini
+//   car certains fournisseurs rejettent les paramètres inconnus.
+// Compatibilité ascendante : un déploiement existant qui ne définit que
+// OPENAI_API_KEY continue de parler à OpenAI (gpt-5.5) comme avant.
+// ⚠ Palier gratuit Gemini : les données envoyées peuvent être utilisées pour
+// l'entraînement — réservé à la phase de test avec des données fictives.
+const OPENAI_BASE_URL = 'https://api.openai.com/v1';
+const GEMINI_BASE_URL = 'https://generativelanguage.googleapis.com/v1beta/openai';
+
+const resolveAiConfig = () => {
+  const explicitKey = Deno.env.get('AI_API_KEY')?.trim();
+  const geminiKey = Deno.env.get('GEMINI_API_KEY')?.trim();
+  const openAiKey = Deno.env.get('OPENAI_API_KEY')?.trim();
+  const apiKey = explicitKey || geminiKey || openAiKey || null;
+  const openAiFallback = !explicitKey && !geminiKey && Boolean(openAiKey);
+
+  const baseUrl = (
+    Deno.env.get('AI_BASE_URL')?.trim() || (openAiFallback ? OPENAI_BASE_URL : GEMINI_BASE_URL)
+  ).replace(/\/+$/, '');
+  const model =
+    Deno.env.get('AI_MODEL')?.trim() || (openAiFallback ? 'gpt-5.5' : 'gemini-2.5-flash');
+  const reasoningEffort = Deno.env.get('AI_REASONING_EFFORT')?.trim() || null;
+
+  return { apiKey, baseUrl, model, reasoningEffort };
+};
+
+// Certains fournisseurs enveloppent le JSON dans des clôtures markdown malgré
+// response_format : on les retire avant de parser plutôt que d'échouer.
+const parseModelJson = (content: string): unknown => {
+  const trimmed = content
+    .trim()
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/\s*```$/, '');
+
+  try {
+    return JSON.parse(trimmed);
+  } catch {
+    return null;
+  }
+};
+
 type ChatAssistantRequest = {
   message?: string;
   language?: 'fr' | 'wo';
@@ -289,8 +336,7 @@ Deno.serve(async (request) => {
 
     const payload = (await request.json()) as ChatAssistantRequest;
     const message = payload.message?.trim();
-    const openAiApiKey = Deno.env.get('OPENAI_API_KEY');
-    const model = Deno.env.get('OPENAI_MODEL')?.trim() || 'gpt-5.5';
+    const { apiKey, baseUrl, model, reasoningEffort } = resolveAiConfig();
 
     if (!message) {
       return new Response(JSON.stringify({ error: 'Missing message' }), {
@@ -302,30 +348,36 @@ Deno.serve(async (request) => {
       });
     }
 
-    if (!openAiApiKey) {
-      return new Response(JSON.stringify({ error: 'OPENAI_API_KEY is not configured' }), {
-        status: 500,
-        headers: {
-          ...corsHeaders,
-          'Content-Type': 'application/json',
-        },
-      });
+    if (!apiKey) {
+      return new Response(
+        JSON.stringify({ error: 'AI API key is not configured (set GEMINI_API_KEY, OPENAI_API_KEY or AI_API_KEY)' }),
+        {
+          status: 500,
+          headers: {
+            ...corsHeaders,
+            'Content-Type': 'application/json',
+          },
+        }
+      );
     }
 
     const articleIds = new Set((payload.articleCandidates ?? []).map((article) => article.id));
 
-    const openAiResponse = await fetch('https://api.openai.com/v1/responses', {
+    // /chat/completions plutôt que /responses : c'est le format que les
+    // couches de compatibilité OpenAI (Gemini, Groq, Mistral...) implémentent
+    // toutes, ce qui rend le fournisseur réellement interchangeable.
+    const aiResponse = await fetch(`${baseUrl}/chat/completions`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        Authorization: `Bearer ${openAiApiKey}`,
+        Authorization: `Bearer ${apiKey}`,
       },
       body: JSON.stringify({
         model,
-        reasoning: { effort: 'low' },
-        input: [
+        ...(reasoningEffort ? { reasoning_effort: reasoningEffort } : {}),
+        messages: [
           {
-            role: 'developer',
+            role: 'system',
             content: buildDeveloperPrompt(),
           },
           {
@@ -333,10 +385,11 @@ Deno.serve(async (request) => {
             content: buildUserPayload(payload),
           },
         ],
-        text: {
-          format: {
-            type: 'json_schema',
+        response_format: {
+          type: 'json_schema',
+          json_schema: {
             name: 'chat_assistant_response',
+            strict: true,
             schema: {
               type: 'object',
               additionalProperties: false,
@@ -384,15 +437,14 @@ Deno.serve(async (request) => {
                 'followUpOptions',
               ],
             },
-            strict: true,
           },
         },
       }),
     });
 
-    if (!openAiResponse.ok) {
-      const errorText = await openAiResponse.text();
-      return new Response(JSON.stringify({ error: 'OpenAI request failed', details: errorText }), {
+    if (!aiResponse.ok) {
+      const errorText = await aiResponse.text();
+      return new Response(JSON.stringify({ error: 'AI request failed', details: errorText }), {
         status: 502,
         headers: {
           ...corsHeaders,
@@ -401,9 +453,12 @@ Deno.serve(async (request) => {
       });
     }
 
-    const result = (await openAiResponse.json()) as { output_text?: string };
-    const parsed = result.output_text ? JSON.parse(result.output_text) : DEFAULT_REPLY;
-    const reply = normalizeReply(parsed, articleIds);
+    const result = (await aiResponse.json()) as {
+      choices?: Array<{ message?: { content?: unknown } }>;
+    };
+    const content = result.choices?.[0]?.message?.content;
+    const parsed = typeof content === 'string' ? parseModelJson(content) : null;
+    const reply = normalizeReply(parsed ?? DEFAULT_REPLY, articleIds);
 
     return new Response(JSON.stringify({ reply }), {
       status: 200,
