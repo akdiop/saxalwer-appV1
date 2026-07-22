@@ -21,7 +21,7 @@ import { useApp } from '../../context/appcontext';
 import { ARTICLES, type Article } from '../../data/articles';
 import { useSpeak } from '../../hooks/usespeak';
 
-type StageKey = 'young' | 'autonomie' | 'pregnant' | 'mature';
+type StageKey = 'young' | 'autonomie' | 'fertilite' | 'pregnant' | 'postpartum' | 'mature';
 
 const BASE = {
   deepGreen: '#1A3C34',
@@ -97,6 +97,31 @@ const STAGE_DATA: Record<
       { icon: 'shield', iconSet: 'feather', title: 'Dépistage IST', titleWo: 'Dépistage IST', desc: 'À renouveler à chaque nouveau partenaire.', descWo: 'Def ko ci bépp partenaire bu bees.' },
     ],
   },
+  fertilite: {
+    label: 'Projet bébé',
+    labelWo: 'Xalaat u doom',
+    sub: 'Comprendre sa fertilité et avancer à son rythme',
+    subWo: 'Xam sa fertilité te dox ci sa yoon',
+    color: '#4E7C6B',
+    activities: [
+      { icon: 'sun', iconSet: 'feather', title: 'Comprendre ma fertilité', titleWo: 'Xam sama fertilité', desc: 'Fenêtre fertile, ovulation et facteurs qui comptent vraiment.', descWo: 'Waxtu fertile, ovulation ak li am solo.', route: '/bibliotheque/3' },
+      { icon: 'help-circle', iconSet: 'feather', title: 'Quand consulter pour la fertilité', titleWo: 'Kañ nga war a woolu', desc: 'Après combien de temps, quels examens, et ce qui peut aider — sans culpabiliser.', descWo: 'Ginnaaw ñaata waxtu, ban seetu, ak li mën a dimbali — bu ñu ci àtte.', route: '/bibliotheque/9' },
+      { icon: 'activity', iconSet: 'feather', title: 'PMA & options médicales', titleWo: 'PMA ak yoon yu médical', desc: 'Insémination, FIV et cadre légal au Sénégal.', descWo: 'Insémination, FIV ak yoon ci Senegaal.', route: '/bibliotheque/130' },
+    ],
+    sports: [
+      { name: 'Marche régulière', nameWo: 'Dox bu dëgëër', icon: 'compass', iconSet: 'feather', note: 'Doux pour le corps et le moral', noteWo: 'Baax na ci yaram ak xol' },
+      { name: 'Yoga & respiration', nameWo: 'Yoga ak noyyi', icon: 'wind', iconSet: 'feather', note: 'Aide à gérer le stress lié à l\'attente', noteWo: 'Dimbali ci xarañ stress bi' },
+      { name: 'Natation', nameWo: 'Daaw', icon: 'droplets', iconSet: 'feather', note: 'Endurance douce, faible impact', noteWo: 'Yaram bu woyof, du metti' },
+    ],
+    myths: [
+      { myth: 'Si ça ne marche pas au bout de quelques mois, c\'est qu\'il y a un problème.', mythWo: 'Su baaxul ci ay weer, am na problème.', truth: 'Jusqu\'à 12 mois d\'essais réguliers (6 mois après 35 ans) est considéré comme normal avant un bilan.', truthWo: 'Ba 12 weer di jéem (6 weer su weesu 35 at) lu normal la balaa bilan.' },
+      { myth: 'L\'infertilité est toujours un problème féminin.', mythWo: 'Infertilité jigéen rekk moo ko yor.', truth: 'Dans environ la moitié des cas, un facteur masculin est en cause : le bilan concerne les deux partenaires.', truthWo: 'Ci genn-wàll ci yaakaar, góor moo ci am wàll : bilan bi ñaar ñoo ko war.' },
+    ],
+    tips: [
+      { icon: 'moon', iconSet: 'feather', title: 'Suivre mon ovulation', titleWo: 'Topp sama ovulation', desc: 'Repérer ta fenêtre fertile aide à cibler les bons moments.', descWo: 'Xam sa waxtu fertile dana la dimbali.', route: '/suivi' },
+      { icon: 'heart', iconSet: 'feather', title: 'Prendre soin de son moral', titleWo: 'Topp sa xol', desc: 'Demander du soutien n\'est pas un échec : le vécu émotionnel compte autant que le médical.', descWo: 'Laaj ndimbal du ñàkk : sa xol am na solo ni sa yaram.', route: '/soutien' },
+    ],
+  },
   pregnant: {
     label: 'Maternité',
     labelWo: 'Yaay',
@@ -120,6 +145,31 @@ const STAGE_DATA: Record<
     tips: [
       { icon: 'book-open', iconSet: 'feather', title: 'Plan de naissance', titleWo: 'Plan wuute', desc: 'Préparez vos souhaits pour l\'accouchement avec votre équipe médicale.', descWo: 'Dëggël sa bëgg ci wuute ak dokteur yi.', route: '/bibliotheque/132' },
       { icon: 'heart', iconSet: 'feather', title: 'Soutien post-partum', titleWo: 'Ndimbal ginnaaw doom', desc: 'Ressources pour le baby-blues et la dépression post-partum.', descWo: 'Ndimbal ci baby-blues ak dépression ginnaaw doom.', route: '/bibliotheque/133' },
+    ],
+  },
+  postpartum: {
+    label: 'Post-partum',
+    labelWo: 'Ginnaaw wàsin',
+    sub: 'Récupérer, s\'apprivoiser et prendre soin de soi',
+    subWo: 'Noppalu, jàppoo sa bopp te topp sa yaram',
+    color: '#9C6B5B',
+    activities: [
+      { icon: 'heart', iconSet: 'feather', title: 'Prendre soin de soi après l\'accouchement', titleWo: 'Topp sa bopp ginnaaw wàsin', desc: 'Récupération du corps, saignements, fatigue et signes à surveiller.', descWo: 'Noppalu yaram, deret, tàyyeel ak firnde yi.', route: '/bibliotheque/7' },
+      { icon: 'droplet', iconSet: 'feather', title: 'Allaitement', titleWo: 'Nàmpal', desc: 'Bien démarrer, gérer les douleurs et les difficultés fréquentes.', descWo: 'Tàmbali bu baax, xarañ metit ak jafe-jafe yi.', route: '/bibliotheque/23' },
+      { icon: 'sun', iconSet: 'feather', title: 'Baby blues & humeur', titleWo: 'Baby blues ak xol', desc: 'Ce qui est normal, ce qui doit alerter, et où trouver du soutien.', descWo: 'Li normal, li war a jaaxal, ak fu nga jële ndimbal.', route: '/bibliotheque/133' },
+    ],
+    sports: [
+      { name: 'Marche douce', nameWo: 'Dox bu woyof', icon: 'compass', iconSet: 'feather', note: 'Reprise progressive, à ton rythme', noteWo: 'Tàmbali ndànk-ndànk, ci sa yoon' },
+      { name: 'Rééducation du périnée', nameWo: 'Rééducation périnée', icon: 'activity', iconSet: 'feather', note: 'Essentielle avant tout sport intense', noteWo: 'Am solo balaa spor bu tar' },
+      { name: 'Étirements doux', nameWo: 'Étirements yu woyof', icon: 'wind', iconSet: 'feather', note: 'Soulage le dos et les tensions', noteWo: 'Dindi metitu giñ ak tension' },
+    ],
+    myths: [
+      { myth: 'Le baby blues, c\'est juste être fragile.', mythWo: 'Baby blues, néew-doole rekk la.', truth: 'C\'est très fréquent et lié aux changements hormonaux ; s\'il dure ou s\'aggrave, ce n\'est pas de la faiblesse et il faut en parler.', truthWo: 'Dafa bare te bawoo ci hormones ; su yàggee walla gën a metti, du néew-doole, waxal ko.' },
+      { myth: 'On peut reprendre le sport intense tout de suite.', mythWo: 'Mën nga tàmbaliwaat spor bu tar léegi.', truth: 'Le corps a besoin de récupérer ; on commence en douceur, après avis médical et rééducation du périnée.', truthWo: 'Yaram bi soxla na noppalu ; tàmbali ndànk, ginnaaw avis médical.' },
+    ],
+    tips: [
+      { icon: 'shield', iconSet: 'feather', title: 'Contraception post-partum', titleWo: 'Contraception ginnaaw wàsin', desc: 'Le retour de couches peut surprendre : parle contraception dès la visite post-natale.', descWo: 'Règles yi mën dellusi bu gaaw : waxal contraception ci visite post-natale.', route: '/bibliotheque/1' },
+      { icon: 'phone', iconSet: 'feather', title: 'Où trouver du soutien', titleWo: 'Fu nga jëlee ndimbal', desc: 'Sage-femme, bajenu gox ou proche de confiance : tu n\'as pas à tout porter seule.', descWo: 'Sage-femme, bajenu gox walla ku nga wóolu : doo ko yenu sa bopp.', route: '/soutien' },
     ],
   },
   mature: {
@@ -161,7 +211,7 @@ export default function LifeStageDetailScreen() {
   const router = useRouter();
   const rawParams = useLocalSearchParams();
   const stageParam = typeof rawParams.stage === 'string' ? rawParams.stage : 'young';
-  const stage: StageKey = ['young', 'autonomie', 'pregnant', 'mature'].includes(stageParam)
+  const stage: StageKey = ['young', 'autonomie', 'fertilite', 'pregnant', 'postpartum', 'mature'].includes(stageParam)
     ? (stageParam as StageKey)
     : 'young';
 
@@ -170,12 +220,13 @@ export default function LifeStageDetailScreen() {
   const wo = language === 'wo';
   const data = STAGE_DATA[stage];
 
-  // Le stage "autonomie" (18-49 ans) n'a pas encore son propre lot d'articles
-  // dédiés : il reprend le fonds "young", qui couvre déjà la contraception,
-  // les IST et le suivi de cycle, pertinents pour cette tranche d'âge.
-  const stageArticles: Article[] = ARTICLES.filter(
-    (a) => a.stage === stage || (stage === 'autonomie' && a.stage === 'young'),
-  ).slice(0, 4);
+  // Les articles sont catégorisés en 3 fonds seulement (young/pregnant/mature).
+  // Les stages plus fins reprennent le fonds parent le plus proche : autonomie
+  // → young (contraception, IST, cycle) ; fertilité et post-partum → pregnant
+  // (fertilité, grossesse, allaitement, post-partum sont tous taggés 'pregnant').
+  const articleStageSource: Article['stage'] =
+    stage === 'autonomie' ? 'young' : stage === 'fertilite' || stage === 'postpartum' ? 'pregnant' : (stage as Article['stage']);
+  const stageArticles: Article[] = ARTICLES.filter((a) => a.stage === articleStageSource).slice(0, 4);
 
   const stageSummary = React.useMemo(() => {
     const topActivities = (wo ? data.activities.map((item) => item.titleWo) : data.activities.map((item) => item.title))

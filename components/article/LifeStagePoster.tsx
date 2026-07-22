@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 
-export type ArticleStage = 'young' | 'autonomie' | 'pregnant' | 'mature';
+export type ArticleStage = 'young' | 'autonomie' | 'fertilite' | 'pregnant' | 'postpartum' | 'mature';
 
 type LifeStagePosterProps = {
   title?: string;
@@ -13,14 +13,18 @@ type LifeStagePosterProps = {
 const STAGE_COLORS: Record<ArticleStage, { bg: string; accent: string }> = {
   young: { bg: '#2F6350', accent: '#E8C574' },
   autonomie: { bg: '#1A3C34', accent: '#D9C27E' },
+  fertilite: { bg: '#4E7C6B', accent: '#F0DDA8' },
   pregnant: { bg: '#C17A4F', accent: '#F6DFAE' },
+  postpartum: { bg: '#9C6B5B', accent: '#F2D9C4' },
   mature: { bg: '#7A5138', accent: '#E8C574' },
 };
 
 const STAGE_LABEL: Record<ArticleStage, string> = {
   young: 'Découverte',
   autonomie: 'Autonomie',
+  fertilite: 'Projet bébé',
   pregnant: 'Maternité',
+  postpartum: 'Post-partum',
   mature: 'Plénitude',
 };
 
