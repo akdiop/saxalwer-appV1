@@ -218,6 +218,57 @@ function detectTopicSwitch(
   return other && other.id !== current.id ? other : null;
 }
 
+/** Nombre de mois d'essai extrait des réponses (« 3 mois », « 1 an », « 2 ans »), ou null si absent. */
+function parseTryingMonths(answers: (string | null)[]): number | null {
+  const joined = answers.filter(Boolean).join(' ').toLowerCase();
+  const m = joined.match(/(\d+)\s*(mois|ans?)/);
+  if (!m) {
+    return null;
+  }
+  const value = parseInt(m[1], 10);
+  return /an/.test(m[2]) ? value * 12 : value;
+}
+
+/**
+ * Réponse dédiée au parcours conception : volontairement rassurante et graduée
+ * dans le temps. Ne colle JAMAIS l'étiquette « infertilité » sur l'utilisatrice.
+ * - < 12 mois (référence générale ; 6 mois après 35 ans, mentionné dans le
+ *   texte) : rassurer, c'est normal, donner des repères de fenêtre fertile.
+ * - ≥ 12 mois : proposer un bilan (à deux), sans dramatiser ni diagnostiquer.
+ */
+function buildConceptionReply(
+  answers: (string | null)[],
+  wo: boolean
+): { text: string; severity: UrgencyLevel; articleIds: number[]; locationTags: string[] | null; referToProfessional: boolean } {
+  const months = parseTryingMonths(answers);
+  const longTrying = months !== null && months >= 12;
+
+  if (longTrying) {
+    return {
+      text: wo
+        ? "Ngeen di jéem ay weer, te normal la nga bëgg a xam lu ci am — bu la tiital. Loolu du tekki ne am na problème bu sax : ci lu bari, li ko waral dañu koy gis te faj ko, te du jigéen rekk moo ci am wàll, góor itam. Pas bu jub mooy def benn bilan fertilité, gën na bu ngeen ko def ñaar, ngir gis leer ci jàmm. Lii xibaar rekk la, du diagnostic."
+        : "Tu essaies depuis un moment, et c'est légitime de vouloir comprendre — sans t'alarmer. Cela ne veut pas dire qu'il y a un problème définitif : dans beaucoup de cas la cause se trouve et se prend en charge, et elle concerne autant l'homme que la femme. Le bon prochain pas, c'est un bilan de fertilité, idéalement à deux, pour y voir clair sereinement. Ce sont des informations générales, pas un diagnostic.",
+      severity: 'consultation',
+      // On mène avec la fiche fertilité (3, cadrage positif « comprendre et
+      // optimiser ») avant celle sur les causes/examens (9), pour que la
+      // ressource mise en avant ne soit pas d'emblée titrée « Infertilité ».
+      articleIds: [3, 9],
+      locationTags: ['Gynecologie'],
+      referToProfessional: true,
+    };
+  }
+
+  return {
+    text: wo
+      ? "Dalal sa xol : normal la ëmb di yàgg tuuti balaa mu ñëw. Ba 12 weer di jéem (walla 6 weer su weesu 35 at), amul lu ngay ragal — yaram am na sa jamono. Ci diggante bi, xam sa waxtu fertile ak topp sa ovulation dana la dimbali lool. Su weesoo at te àntuwul, benn bilan bu yomb dana la dimbali gis leer. Lii xibaar rekk la, du diagnostic."
+      : "Rassure-toi : il est tout à fait normal qu'une grossesse mette du temps à venir. Jusqu'à 12 mois d'essais réguliers (ou 6 mois après 35 ans), il n'y a aucune raison de s'inquiéter — le corps a son rythme. En attendant, repérer ta fenêtre fertile et suivre ton ovulation met toutes les chances de ton côté. Si après un an cela n'a pas encore marché, un simple bilan pourra t'aider à y voir clair. Ce sont des informations générales, pas un diagnostic.",
+    severity: 'information',
+    articleIds: [3],
+    locationTags: null,
+    referToProfessional: false,
+  };
+}
+
 type Definition = {
   keywords: string[];
   fr: string;
@@ -707,7 +758,12 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     severePattern: /12\s*mois|un\s*an|2\s*ans|plusieurs\s*années|\bist\b|douleurs?\s*pelviennes?/i,
     articleIds: [9],
     locationTags: ['Gynecologie'],
-    pathologyId: 24,
+    // pathologyId 0 (aucune pathologie) : pour un projet récent, le plancher
+    // de sévérité du chemin distant reste "information" plutôt que de forcer
+    // une orientation. severePathologyId 24 ne s'applique qu'après 12 mois
+    // (severePattern). La synthèse locale, elle, est gérée par
+    // buildConceptionReply, qui ne dit jamais « infertilité ».
+    pathologyId: 0,
     severePathologyId: 24,
   },
   {
@@ -2099,6 +2155,38 @@ export default function ChatScreen() {
       // soit après les avoir posées une à une, ou immédiatement si le
       // premier message les couvrait déjà toutes.
       const finalizeSymptomFlow = (flow: SymptomFlow, answers: (string | null)[]): Message => {
+        // Le parcours conception a sa propre synthèse, rassurante et graduée
+        // dans le temps : la formule générique collerait « ressemble à
+        // infertilité » même après 3 mois d'essais, ce qui est alarmiste et
+        // faux. On ne passe donc jamais par getMatchedPathology ici.
+        if (flow.id === 'conception') {
+          const reply = buildConceptionReply(answers, wo);
+          const conceptionArticles = ARTICLES.filter((article) => reply.articleIds.includes(article.id)).slice(0, 2);
+          if (reply.referToProfessional) {
+            return {
+              id: `bot-${Date.now()}`,
+              role: 'bot',
+              text: adaptText(
+                `${reply.text}\n\n${wo ? 'Men naa la wone ker wu jamm wu jege ci yow :' : 'Je peux te localiser un centre de santé près de toi :'}`,
+                { topic: 'orientation' }
+              ),
+              showLocation: true,
+              locationTags: resolvedLocationTags(reply.locationTags ?? ['Gynecologie']),
+              articles: conceptionArticles,
+              referToProfessional: true,
+              urgencyLevel: reply.severity,
+            };
+          }
+          return {
+            id: `bot-${Date.now()}`,
+            role: 'bot',
+            text: adaptText(reply.text, { topic: 'symptom' }),
+            articles: conceptionArticles,
+            urgencyLevel: reply.severity,
+            followUpOptions: getAdaptiveFollowUpOptions('symptom', personalization, lifeStage, sensitiveOrientation),
+          };
+        }
+
         const completeAnswers = answers.filter((answer): answer is string => answer !== null);
         const severe = isSevere(completeAnswers, flow);
         const matchedPathology = getMatchedPathology(flow, severe);

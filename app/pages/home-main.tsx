@@ -123,8 +123,29 @@ function getPersonalizedSuggestions(
   lifeSituation: string | null,
   selectedNeeds: string[],
   orientationGoal: string | null | undefined,
+  pregnancyStatus?: string | null,
 ): SuggestionItem[] {
   const suggestions: SuggestionItem[] = [];
+
+  // "Difficultés à concevoir" est enregistré dans pregnancyStatus mais retombe
+  // sur lifeSituation 'trying' : après (parfois) longtemps à essayer, la carte
+  // enjouée "Optimiser tes chances" peut blesser. On propose plutôt un pas
+  // concret et déculpabilisant (causes, examens, bilan à deux).
+  const strugglingToConceive = lifeSituation === 'trying' && pregnancyStatus === 'difficulty';
+
+  if (strugglingToConceive && orientationGoal !== 'consult' && orientationGoal !== 'prevent') {
+    suggestions.push({
+      key: 'life-difficulty',
+      title: 'Comprendre les causes et les examens',
+      subtitle: 'Après un certain temps, un bilan aide à y voir clair — pour toi et pour ton partenaire.',
+      route: '/bibliotheque/9',
+      icon: 'clipboard-search-outline',
+      tone: '#DCE8DF',
+    });
+    suggestions.push(FALLBACK_SUGGESTIONS[1]);
+    suggestions.push(FALLBACK_SUGGESTIONS[2]);
+    return suggestions.slice(0, 3);
+  }
 
   if (orientationGoal === 'consult') {
     suggestions.push({
@@ -242,7 +263,7 @@ function getSerenityMessage() {
   return SERENITY_MESSAGES[dayIndex];
 }
 
-type LifeStageKey = 'young' | 'autonomie' | 'pregnant' | 'mature';
+type LifeStageKey = 'young' | 'autonomie' | 'fertilite' | 'pregnant' | 'postpartum' | 'mature';
 
 // Une situation "ménopause" pour un âge de moins de 35 ans n'est pas
 // plausible par défaut (choix explicite via l'option flexible de
@@ -250,9 +271,32 @@ type LifeStageKey = 'young' | 'autonomie' | 'pregnant' | 'mature';
 // corrobore, pour éviter le badge "Plénitude" sur un profil 25-34 ans.
 const MENOPAUSE_IMPLAUSIBLE_AGES = new Set(['15-17', '18-24', '25-34']);
 
+// Situation de vie "effective" : applique le même garde-fou d'âge que le
+// badge d'accueil (getSituationTheme) et le poster (getLifeStageKey), pour que
+// les raccourcis et suggestions ne montrent pas de contenu ménopause quand le
+// badge et le poster, eux, sont déjà retombés sur le parcours général. Sans
+// ça, un profil "ménopause à 25-34" voyait badge "Bien-être" mais raccourcis
+// "Vivre la ménopause" — des signaux contradictoires.
+function getEffectiveLifeSituation(lifeSituation: string | null, selectedAge: string | null): string | null {
+  if (lifeSituation === 'menopause' && selectedAge && MENOPAUSE_IMPLAUSIBLE_AGES.has(selectedAge)) {
+    return 'general';
+  }
+  return lifeSituation;
+}
+
 function getLifeStageKey(selectedAge: string | null, lifeSituation: string | null): LifeStageKey {
-  if (lifeSituation === 'pregnant' || lifeSituation === 'trying' || lifeSituation === 'postpartum') {
+  // Le parcours "projet bébé" ne doit pas afficher du contenu prénatal : une
+  // femme qui essaie de concevoir (a fortiori depuis longtemps) n'est pas
+  // enceinte, et une femme en post-partum n'a plus besoin de préparation à la
+  // naissance. Chaque étape maternelle a donc son propre poster + détail.
+  if (lifeSituation === 'trying') {
+    return 'fertilite';
+  }
+  if (lifeSituation === 'pregnant') {
     return 'pregnant';
+  }
+  if (lifeSituation === 'postpartum') {
+    return 'postpartum';
   }
   const menopausePlausible = !selectedAge || !MENOPAUSE_IMPLAUSIBLE_AGES.has(selectedAge);
   if ((lifeSituation === 'menopause' && menopausePlausible) || selectedAge === '50+') {
@@ -267,19 +311,32 @@ function getLifeStageKey(selectedAge: string | null, lifeSituation: string | nul
 const LIFE_STAGE_LABELS: Record<LifeStageKey, string> = {
   young: 'Découverte',
   autonomie: 'Autonomie',
+  fertilite: 'Projet bébé',
   pregnant: 'Maternité',
+  postpartum: 'Post-partum',
   mature: 'Plénitude',
 };
 
 // « Adapté à tes besoins » doit l'être vraiment : les raccourcis suivent la
 // situation de vie choisie à l'onboarding (une femme en projet bébé ne doit
 // pas être renvoyée vers la contraception).
-function getNeedsShortcuts(lifeSituation: string | null) {
+function getNeedsShortcuts(lifeSituation: string | null, pregnancyStatus?: string | null) {
   switch (lifeSituation) {
     case 'trying':
+      // Deux personas derrière un même parcours : celle qui commence à essayer
+      // (repères positifs sur la conception) et celle qui a des difficultés
+      // depuis un moment (investigation médicale + soutien, sans injonction à
+      // "préparer son corps" ni promesse d'optimisation).
+      if (pregnancyStatus === 'difficulty') {
+        return [
+          { key: 'infertilite', label: 'Comprendre l’infertilité', icon: 'clipboard-search-outline' as const, route: '/bibliotheque/9' },
+          { key: 'pma', label: 'PMA & options médicales', icon: 'hospital-box-outline' as const, route: '/bibliotheque/130' },
+          { key: 'soutien', label: 'Trouver du soutien', icon: 'hand-heart-outline' as const, route: '/soutien' },
+        ];
+      }
       return [
-        { key: 'preparer', label: 'Préparer mon corps à la grossesse', icon: 'sprout-outline' as const, route: '/bibliotheque/134' },
-        { key: 'fertilite', label: 'Fertilité & ovulation', icon: 'creation' as const, route: '/bibliotheque?tag=Fertilité' },
+        { key: 'fertilite', label: 'Comprendre ma fertilité', icon: 'creation' as const, route: '/bibliotheque/3' },
+        { key: 'ovulation', label: 'Suivre mon ovulation', icon: 'moon-waning-crescent' as const, route: '/suivi' },
         { key: 'pma', label: 'PMA & options médicales', icon: 'hospital-box-outline' as const, route: '/bibliotheque/130' },
       ];
     case 'pregnant':
@@ -311,10 +368,20 @@ function getNeedsShortcuts(lifeSituation: string | null) {
         { key: 'methodes', label: 'Explorer les méthodes', icon: 'shield-outline' as const, route: '/bibliotheque/1' },
         { key: 'urgence', label: "Contraception d'urgence", icon: 'clock-alert-outline' as const, route: '/bibliotheque/17' },
       ];
+    case 'curious':
+      // Découverte : comprendre son corps et son cycle, se protéger — pas de
+      // raccourci "Fertilité & ovulation", hors-sujet pour qui explore.
+      return [
+        { key: 'cycle', label: 'Comprendre mon cycle', icon: 'moon-waning-crescent' as const, route: '/bibliotheque/25' },
+        { key: 'corps', label: 'Écoute de mon corps', icon: 'heart-outline' as const, route: '/bibliotheque/135' },
+        { key: 'prevention', label: 'Prévention & IST', icon: 'shield-outline' as const, route: '/bibliotheque/4' },
+      ];
     default:
       return [
         { key: 'methodes', label: 'Explorer les méthodes', icon: 'shield-outline' as const, route: '/bibliotheque/1' },
-        { key: 'fertilite', label: 'Fertilité & ovulation', icon: 'creation' as const, route: '/bibliotheque?tag=Fertilité' },
+        // Renvoie vers la fiche fertilité dédiée (3) plutôt qu'une recherche
+        // par tag, cohérent avec les autres raccourcis ciblés.
+        { key: 'fertilite', label: 'Comprendre ma fertilité', icon: 'creation' as const, route: '/bibliotheque/3' },
       ];
   }
 }
@@ -390,6 +457,14 @@ export default function HomeMainScreen() {
     quickAccessItems.length ? quickAccessItems : DEFAULT_QUICK_ACCESS,
   );
 
+  // Situation retenue après garde-fou d'âge (ex. ménopause à 25-34 → général) :
+  // sert de source unique pour le badge, le poster, les raccourcis et les
+  // suggestions, afin qu'ils ne se contredisent jamais entre eux.
+  const effectiveLifeSituation = useMemo(
+    () => getEffectiveLifeSituation(lifeSituation, selectedAge),
+    [lifeSituation, selectedAge],
+  );
+
   const situationTheme = useMemo(
     () => getSituationTheme(lifeSituation, selectedAge),
     [lifeSituation, selectedAge],
@@ -415,8 +490,8 @@ export default function HomeMainScreen() {
 
   const serenityMessage = useMemo(() => getSerenityMessage(), []);
   const lifeStage = useMemo(
-    () => getLifeStageKey(selectedAge, lifeSituation),
-    [selectedAge, lifeSituation],
+    () => getLifeStageKey(selectedAge, effectiveLifeSituation),
+    [selectedAge, effectiveLifeSituation],
   );
   const lifeStageLabel = LIFE_STAGE_LABELS[lifeStage];
 
@@ -479,8 +554,8 @@ export default function HomeMainScreen() {
 
   const orientationGoal = orientationSession?.completedAt ? orientationSession.answers?.['goal'] : null;
   const personalizedSuggestions = useMemo(
-    () => getPersonalizedSuggestions(lifeSituation, selectedNeeds, orientationGoal),
-    [lifeSituation, selectedNeeds, orientationGoal],
+    () => getPersonalizedSuggestions(effectiveLifeSituation, selectedNeeds, orientationGoal, userProfile.pregnancyStatus),
+    [effectiveLifeSituation, selectedNeeds, orientationGoal, userProfile.pregnancyStatus],
   );
 
   const addQuickAccess = (id: QuickAccessId) => {
@@ -715,7 +790,7 @@ export default function HomeMainScreen() {
 
         <Text style={styles.sectionTitle}>Adapté à tes besoins</Text>
         <View style={styles.needsPillRow}>
-          {getNeedsShortcuts(lifeSituation).map((item) => (
+          {getNeedsShortcuts(effectiveLifeSituation, userProfile.pregnancyStatus).map((item) => (
             <Pressable
               key={item.key}
               onPress={() => router.push(item.route as never)}

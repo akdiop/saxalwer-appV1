@@ -971,11 +971,17 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 				? prev.followedRooms.filter((id) => id !== roomId)
 				: [...prev.followedRooms, roomId],
 		}));
-	const markRoomSeen = (roomId: string, timestamp: number) =>
+	// Référence stable indispensable : l'écran d'un salon (app/communaute/[roomId])
+	// appelle markRoomSeen dans un useEffect qui l'a aussi en dépendance. Sans
+	// useCallback, chaque appel recrée la fonction (nouveau render du provider),
+	// la dépendance change, l'effet se relance et rappelle markRoomSeen → boucle
+	// de rendu infinie qui gèle l'app à l'ouverture du salon.
+	const markRoomSeen = React.useCallback((roomId: string, timestamp: number) => {
 		setState((prev) => ({
 			...prev,
 			roomLastSeen: { ...prev.roomLastSeen, [roomId]: timestamp },
 		}));
+	}, []);
 	const dismissSuggestionCard = (id: string) =>
 		setState((prev) =>
 			prev.dismissedSuggestionCards.includes(id)
@@ -1143,7 +1149,30 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 	};
 
 	const saveSensitiveOrientation = (session: SensitiveOrientationSession) => {
-		setState((prev) => ({ ...prev, sensitiveOrientation: session }));
+		setState((prev) => {
+			// « Mon contexte » doit se remplir après l'orientation sensible, pas
+			// seulement après l'onboarding : on en déduit les champs que ce
+			// questionnaire détermine réellement, SANS écraser un choix déjà fait
+			// par l'utilisatrice (on ne remplit que si le champ est encore vide).
+			const derivedPrivacy: AppState['personalization']['privacyLevel'] =
+				prev.personalization.privacyLevel ??
+				(session.level === 'priority' ? 'very-high' : session.privacyRisk ? 'high' : null);
+			const flagsSocialTaboos = session.riskDimensions.some((dimension) =>
+				/tabou|norme/i.test(dimension)
+			);
+			const derivedNorms: AppState['personalization']['socialNorms'] =
+				prev.personalization.socialNorms ?? (flagsSocialTaboos ? 'conservative' : null);
+
+			return {
+				...prev,
+				sensitiveOrientation: session,
+				personalization: {
+					...prev.personalization,
+					privacyLevel: derivedPrivacy,
+					socialNorms: derivedNorms,
+				},
+			};
+		});
 	};
 
 	const clearSensitiveOrientation = () => {
