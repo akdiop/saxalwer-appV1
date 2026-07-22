@@ -50,6 +50,7 @@ const TYPE_LABELS: Record<string, { fr: string; wo: string; color: string; bg: s
   hopital:  { fr: 'Hôpital',  wo: 'Dëkk bu xam',  color: BASE.terracotta,bg: `${BASE.terracotta}12` },
   poste:    { fr: 'Poste',    wo: 'Poste de santé',color: BASE.cocoa,     bg: `${BASE.cocoa}10` },
   pharmacie:{ fr: 'Pharmacie',wo: 'Farmasi',       color: BASE.copper,    bg: `${BASE.copper}14` },
+  laboratoire:{ fr: 'Laboratoire', wo: 'Laboratoire seetu', color: BASE.deepGreen, bg: `${BASE.deepGreen}12` },
 };
 
 const CENTER_TAGS = [
@@ -63,6 +64,7 @@ function typeIcon(type: string) {
     case 'hopital':   return <MaterialCommunityIcons name="hospital-building" size={16} color={BASE.terracotta} />;
     case 'ong':       return <MaterialCommunityIcons name="shield-check-outline" size={16} color={BASE.gold} />;
     case 'pharmacie': return <MaterialCommunityIcons name="pill" size={16} color={BASE.copper} />;
+    case 'laboratoire': return <MaterialCommunityIcons name="test-tube" size={16} color={BASE.deepGreen} />;
     default:          return <MaterialCommunityIcons name="stethoscope" size={16} color={BASE.deepGreen} />;
   }
 }

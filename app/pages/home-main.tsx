@@ -642,9 +642,14 @@ export default function HomeMainScreen() {
               {greetingPrefix} {greetingName}
             </Text>
             <Text style={styles.greetingSubtitle}>{greetingSubtitle}</Text>
-            <View style={[styles.badgePill, { borderColor: situationTheme?.accent ?? BASE.terracotta }]}> 
-              <MaterialCommunityIcons name="star-outline" size={14} color={situationTheme?.accent ?? BASE.terracotta} />
-              <Text style={[styles.badgePillText, { color: situationTheme?.accent ?? BASE.terracotta }]}> 
+            {/* Le badge doit rester lisible sur la carte vert foncé quel que soit
+                le parcours : certains accents de thème (ex. deepGreen pour
+                'cycles'/'general') sont trop proches du fond et deviennent
+                illisibles. On garde donc une teinte blanche fixe ici, comme le
+                titre et le sous-titre juste au-dessus. */}
+            <View style={styles.badgePill}>
+              <MaterialCommunityIcons name="star-outline" size={14} color="#FFFFFF" />
+              <Text style={styles.badgePillText}>
                 {language === 'wo'
                   ? situationTheme?.heroBadge.wo ?? 'Jàmm'
                   : situationTheme?.heroBadge.fr ?? 'Bien-être'}
@@ -1185,6 +1190,7 @@ const styles = StyleSheet.create({
   badgePillText: {
     fontSize: 12,
     fontWeight: '700',
+    color: '#FFFFFF',
   },
   serenityTicker: {
     flexDirection: 'row',

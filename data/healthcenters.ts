@@ -7,7 +7,7 @@ export interface HealthCenter {
 	id: number;
 	name: string;
 	nameWo?: string;
-	type: 'public' | 'prive' | 'ong' | 'hopital' | 'poste' | 'pharmacie';
+	type: 'public' | 'prive' | 'ong' | 'hopital' | 'poste' | 'pharmacie' | 'laboratoire';
 	typeLabel: string;
 	typeLabelWo: string;
 	city: string;
@@ -1082,6 +1082,56 @@ export const HEALTH_CENTERS: HealthCenter[] = [
 		lng: -17.4381,
 		tags: ['Fertilité', 'Gynécologie', 'Bilan hormonal', 'Spermogramme'],
 		tagsWo: ['Fertilité', 'Gynécologie', 'Bilan hormonal', 'Spermogramme'],
+	},
+	// ════════════════════════════════════════════
+	// LABORATOIRES D'ANALYSES MÉDICALES (dépistage IST,
+	// bilans sanguins, bilans hormonaux...)
+	// ════════════════════════════════════════════
+	{
+		id: 73,
+		name: 'Institut Pasteur de Dakar — Laboratoire de Biologie Médicale',
+		type: 'laboratoire',
+		typeLabel: 'Laboratoire d\'analyses',
+		typeLabelWo: 'Laboratoire seetu',
+		city: 'Dakar-Plateau',
+		cityWo: 'Ndakaaru-Plateau',
+		country: 'Sénégal',
+		address: '36 Avenue Pasteur, Dakar-Plateau',
+		lat: 14.6659,
+		lng: -17.4386,
+		phone: '33 839 92 00',
+		tags: ['Dépistage', 'IST', 'Bilan sanguin', 'Analyses médicales'],
+		tagsWo: ['Dépistage', 'IST', 'Bilan sanguin', 'Analyses médicales'],
+	},
+	{
+		id: 74,
+		name: 'Laboratoire Bio 24',
+		type: 'laboratoire',
+		typeLabel: 'Laboratoire d\'analyses',
+		typeLabelWo: 'Laboratoire seetu',
+		city: 'Dakar-Fann',
+		cityWo: 'Ndakaaru-Fann',
+		country: 'Sénégal',
+		address: '13 Bis Rue Saint Michel x Bourgui, Dakar-Fann',
+		lat: 14.6907,
+		lng: -17.4589,
+		phone: '33 889 51 51',
+		tags: ['Dépistage', 'IST', 'Bilan hormonal', 'Analyses médicales', 'Prélèvement à domicile'],
+		tagsWo: ['Dépistage', 'IST', 'Bilan hormonal', 'Analyses médicales', 'Prélèvement kër'],
+	},
+	{
+		id: 75,
+		name: 'Laboratoire d\'Analyses Médicales et Biologiques Longchamp',
+		type: 'laboratoire',
+		typeLabel: 'Laboratoire d\'analyses',
+		typeLabelWo: 'Laboratoire seetu',
+		city: 'Abidjan',
+		country: 'Côte d\'Ivoire',
+		address: 'Angle Avenue Marchand et Boulevard Roume, Le Plateau, Abidjan',
+		lat: 5.3197,
+		lng: -4.0231,
+		tags: ['Dépistage', 'IST', 'Bilan sanguin', 'Analyses médicales'],
+		tagsWo: ['Dépistage', 'IST', 'Bilan sanguin', 'Analyses médicales'],
 	},
 ];
 

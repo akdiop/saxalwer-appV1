@@ -288,7 +288,10 @@ const BRIEF_RESPONSES: Record<number, { fr: string; wo: string }> = {
 
 const SYMPTOM_FLOWS: SymptomFlow[] = [
   {
-    trigger: /\b(douleur|mal|maux|crampe|metti|yoor)\b/i,
+    // \b...\b avec "s?" : sans le pluriel, "douleurs"/"crampes" (formes les
+    // plus courantes à l'écrit) ne matchaient pas le mot singulier et le
+    // message sautait tout le questionnaire de triage.
+    trigger: /\b(douleurs?|mal|maux|crampes?|metti|yoor)\b/i,
     questionsFr: [
       'Où ressens-tu cette douleur ? (bas-ventre, poitrine, dos, tête...)',
       'Depuis combien de temps as-tu ces douleurs ?',
@@ -306,7 +309,7 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     severePathologyId: 6,
   },
   {
-    trigger: /\b(saignement|saigne|saigner|sang|hémorragie|perte|tache|bleeding)\b/i,
+    trigger: /\b(saignements?|saigne|saigner|sang|hémorragies?|pertes?|taches?|bleeding)\b/i,
     questionsFr: [
       'Est-ce que ce saignement est en dehors de tes règles habituelles ?',
       'Quelle est la couleur ? (rouge vif, brun, rose)',
@@ -324,7 +327,7 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     severePathologyId: 36,
   },
   {
-    trigger: /\b(démangeaison|brûlure|pertes|odeur|gratte|irritation|mycose)\b/i,
+    trigger: /\b(démangeaisons?|brûlures?|pertes?|odeurs?|gratte|irritations?|mycoses?)\b/i,
     questionsFr: [
       'Où exactement ? (zone intime, vulve, vagin)',
       "As-tu des pertes inhabituelles (couleur, odeur) ?",
@@ -342,7 +345,7 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     severePathologyId: 19,
   },
   {
-    trigger: /\b(retard|règles.*pas|ñàkk.*règles|pas.*règles|absence|aménorrhée)\b/i,
+    trigger: /\b(retards?|règles.*pas|ñàkk.*règles|pas.*règles|absences?|aménorrhée)\b/i,
     questionsFr: [
       'Depuis combien de temps as-tu ce retard de règles ?',
       'As-tu eu des rapports sexuels non protégés récemment ?',
@@ -360,7 +363,7 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     severePathologyId: 25,
   },
   {
-    trigger: /\b(bouffée|chaleur|sueur|insomnie|sécheresse|ménopause|50|45)\b/i,
+    trigger: /\b(bouffées?|chaleurs?|sueurs?|insomnies?|sécheresses?|ménopause|50|45)\b/i,
     questionsFr: [
       'Quel âge as-tu ? Ces symptômes sont-ils récents ?',
       'Combien de bouffées de chaleur as-tu par jour environ ?',
@@ -2149,29 +2152,13 @@ export default function ChatScreen() {
       }
 
       if (matchedFlow) {
-        const lower = userText.toLowerCase();
-        const hasSeveritySignal = matchedFlow.severityKeywords.some((keyword) =>
-          lower.includes(keyword)
-        );
-        if (hasSeveritySignal) {
-          return generateLocalResponse(userText, imageUri);
-        }
-
-        // Symptôme sans signal de gravité : l'assistant répond directement
-        // (structure "expliquer avant d'orienter"), le questionnaire reste le
-        // repli hors-ligne.
-        const flowArticles = ARTICLES.filter((article) =>
-          matchedFlow.articleIds.includes(article.id)
-        );
-        const candidates = [...findRelevantArticles(userText), ...flowArticles].filter(
-          (article, index, list) =>
-            list.findIndex((item) => item.id === article.id) === index
-        );
-        const reply = await tryAssistantReply(userText, candidates, imageUri);
-        if (reply) {
-          return buildGenerativeMessage(reply, candidates, detectLocationTags(userText));
-        }
-
+        // Qu'un signal de gravité soit présent ou non, un symptôme évoqué
+        // pour la première fois doit d'abord passer par les questions de
+        // calibrage locales (lieu, durée, intensité) avant toute évocation
+        // d'une pathologie précise : laisser l'assistant "répondre
+        // directement" ici revenait à citer des articles ciblés (ex.
+        // endométriose) dès le premier message vague, sans avoir posé une
+        // seule question — l'inverse de ce qu'un triage doit faire.
         return generateLocalResponse(userText, imageUri);
       }
 

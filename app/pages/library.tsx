@@ -2,6 +2,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import React from 'react';
 import {
+    Modal,
+    Platform,
     Pressable,
     SafeAreaView,
     ScrollView,
@@ -130,6 +132,28 @@ export default function LibraryScreen() {
   const [activeTab, setActiveTab] = React.useState('Tout');
   const [activeStage, setActiveStage] = React.useState('all');
   const [searchQuery, setSearchQuery] = React.useState(urlTag);
+  const [searchFocused, setSearchFocused] = React.useState(false);
+  const [categoryPickerOpen, setCategoryPickerOpen] = React.useState(false);
+  const blurTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Sur web, le blur de l'input se déclenche avant le clic sur une suggestion
+  // (mousedown perd le focus avant que le press ne soit traité) : on retarde
+  // la fermeture pour laisser le temps au tap d'être reçu.
+  const handleSearchBlur = () => {
+    blurTimer.current = setTimeout(() => setSearchFocused(false), 150);
+  };
+  const handleSuggestionPress = (articleId: number) => {
+    if (blurTimer.current) {
+      clearTimeout(blurTimer.current);
+    }
+    setSearchFocused(false);
+    router.push(`/bibliotheque/${articleId}` as any);
+  };
+  React.useEffect(() => () => {
+    if (blurTimer.current) {
+      clearTimeout(blurTimer.current);
+    }
+  }, []);
 
   // Compteurs de lecture réels (agrégés côté Supabase) ; le chiffre est
   // masqué tant qu'aucune donnée réelle n'est disponible.
@@ -155,6 +179,22 @@ export default function LibraryScreen() {
     setTagFilter(urlTag);
     setSearchQuery(urlTag);
   }, [urlTag]);
+
+  // Suggestions de saisie automatique : dès 2 lettres, propose les articles
+  // dont le titre ou un tag correspond, pour sauter directement dessus sans
+  // attendre que la liste complète se refiltre plus bas.
+  const searchSuggestions = React.useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (q.length < 2 || q === tagFilter.toLowerCase()) {
+      return [];
+    }
+    return ARTICLES.filter(
+      (a) =>
+        a.title.toLowerCase().includes(q) ||
+        a.titleWo.toLowerCase().includes(q) ||
+        a.tags.some((t) => t.toLowerCase().includes(q))
+    ).slice(0, 5);
+  }, [searchQuery, tagFilter]);
 
   const filteredArticles = React.useMemo(() => {
     return ARTICLES.filter((a) => {
@@ -274,15 +314,35 @@ export default function LibraryScreen() {
           </View>
         )}
 
-        <View style={styles.searchBox}>
+        <View style={[styles.searchBox, searchFocused && styles.searchBoxFocused]}>
+          <Ionicons name="search" size={16} color="rgba(74,47,39,0.5)" />
           <TextInput
             placeholder={wo ? 'Seetlu ci sujet...' : 'Rechercher un sujet...'}
             value={searchQuery}
             onChangeText={setSearchQuery}
-            style={styles.searchInput}
+            onFocus={() => setSearchFocused(true)}
+            onBlur={handleSearchBlur}
+            style={[styles.searchInput, Platform.OS === 'web' && ({ outlineStyle: 'none' } as never)]}
             placeholderTextColor="rgba(74,47,39,0.45)"
           />
         </View>
+
+        {searchFocused && searchSuggestions.length > 0 ? (
+          <View style={styles.suggestionsBox}>
+            {searchSuggestions.map((article) => (
+              <Pressable
+                key={article.id}
+                style={styles.suggestionRow}
+                onPress={() => handleSuggestionPress(article.id)}
+              >
+                <Ionicons name="document-text-outline" size={15} color={BASE.copper} />
+                <Text style={styles.suggestionText} numberOfLines={1}>
+                  {wo ? article.titleWo : article.title}
+                </Text>
+              </Pressable>
+            ))}
+          </View>
+        ) : null}
 
         <Text style={styles.filterLabel}>{wo ? 'Étape de vie' : 'Étape de vie'}</Text>
         <ScrollView
@@ -303,25 +363,46 @@ export default function LibraryScreen() {
           ))}
         </ScrollView>
 
-        <Text style={styles.filterLabel}>{wo ? 'Catégories' : 'Catégories'}</Text>
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.chipsRow}
-          style={styles.categoriesRow}
+        <Text style={styles.filterLabel}>{wo ? 'Catégorie' : 'Catégorie'}</Text>
+        <Pressable style={styles.categoryPicker} onPress={() => setCategoryPickerOpen(true)}>
+          <Text style={styles.categoryPickerText}>
+            {getDiscreetTitle(wo ? (CATEGORIES.find((c) => c.value === activeTab)?.wo ?? activeTab) : (CATEGORIES.find((c) => c.value === activeTab)?.fr ?? activeTab), discreteMode)}
+          </Text>
+          <Ionicons name="chevron-down" size={18} color={BASE.cocoa} />
+        </Pressable>
+
+        <Modal
+          visible={categoryPickerOpen}
+          transparent
+          animationType="fade"
+          onRequestClose={() => setCategoryPickerOpen(false)}
         >
-          {CATEGORIES.map((cat) => (
-            <Pressable
-              key={cat.value}
-              onPress={() => setActiveTab(cat.value)}
-              style={[styles.chip, activeTab === cat.value && styles.chipActive]}
-            >
-              <Text style={[styles.chipText, activeTab === cat.value && styles.chipTextActive]}>
-                {getDiscreetTitle(wo ? cat.wo : cat.fr, discreteMode)}
-              </Text>
-            </Pressable>
-          ))}
-        </ScrollView>
+          <Pressable style={styles.categoryModalOverlay} onPress={() => setCategoryPickerOpen(false)}>
+            <View style={styles.categoryModalCard}>
+              <Text style={styles.categoryModalTitle}>{wo ? 'Tànn catégorie' : 'Choisir une catégorie'}</Text>
+              <ScrollView style={styles.categoryModalList}>
+                {CATEGORIES.map((cat) => {
+                  const selected = activeTab === cat.value;
+                  return (
+                    <Pressable
+                      key={cat.value}
+                      style={[styles.categoryOption, selected && styles.categoryOptionActive]}
+                      onPress={() => {
+                        setActiveTab(cat.value);
+                        setCategoryPickerOpen(false);
+                      }}
+                    >
+                      <Text style={[styles.categoryOptionText, selected && styles.categoryOptionTextActive]}>
+                        {getDiscreetTitle(wo ? cat.wo : cat.fr, discreteMode)}
+                      </Text>
+                      {selected ? <Ionicons name="checkmark" size={18} color={BASE.copper} /> : null}
+                    </Pressable>
+                  );
+                })}
+              </ScrollView>
+            </View>
+          </Pressable>
+        </Modal>
 
         {showFeatured && featuredArticle && (
           <Pressable
@@ -477,15 +558,106 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   searchBox: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
     backgroundColor: BASE.white,
     borderRadius: 18,
     borderWidth: 1,
     borderColor: BASE.softLine,
     paddingHorizontal: 14,
     paddingVertical: 12,
+    marginBottom: 8,
+  },
+  searchBoxFocused: {
+    borderColor: BASE.terracotta,
+    borderWidth: 1.5,
+  },
+  searchInput: { flex: 1, color: BASE.cocoa, fontSize: 14, padding: 0 },
+  suggestionsBox: {
+    backgroundColor: BASE.white,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: BASE.softLine,
+    marginBottom: 18,
+    overflow: 'hidden',
+  },
+  suggestionRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    paddingHorizontal: 14,
+    paddingVertical: 11,
+    borderBottomWidth: 1,
+    borderBottomColor: BASE.softLine,
+  },
+  suggestionText: {
+    flex: 1,
+    fontSize: 13,
+    fontWeight: '600',
+    color: BASE.cocoa,
+  },
+  categoryPicker: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    backgroundColor: BASE.white,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: BASE.softLine,
+    paddingHorizontal: 16,
+    paddingVertical: 13,
     marginBottom: 18,
   },
-  searchInput: { color: BASE.cocoa, fontSize: 14, padding: 0 },
+  categoryPickerText: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: BASE.deepGreen,
+  },
+  categoryModalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(26,60,52,0.4)',
+    justifyContent: 'flex-end',
+  },
+  categoryModalCard: {
+    backgroundColor: BASE.bg,
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    paddingTop: 18,
+    paddingHorizontal: 18,
+    paddingBottom: 28,
+    maxHeight: '75%',
+  },
+  categoryModalTitle: {
+    fontSize: 17,
+    fontWeight: '700',
+    color: BASE.deepGreen,
+    marginBottom: 12,
+  },
+  categoryModalList: {
+    marginBottom: 4,
+  },
+  categoryOption: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: 14,
+    paddingHorizontal: 4,
+    borderBottomWidth: 1,
+    borderBottomColor: BASE.softLine,
+  },
+  categoryOptionActive: {
+    backgroundColor: 'rgba(181,98,42,0.06)',
+  },
+  categoryOptionText: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: BASE.cocoa,
+  },
+  categoryOptionTextActive: {
+    color: BASE.copper,
+    fontWeight: '700',
+  },
   filterLabel: {
     fontSize: 10,
     fontWeight: '700',
@@ -495,7 +667,6 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   chipsRow: { gap: 8, paddingBottom: 6 },
-  categoriesRow: { marginBottom: 18 },
   chip: {
     paddingHorizontal: 14,
     paddingVertical: 8,
