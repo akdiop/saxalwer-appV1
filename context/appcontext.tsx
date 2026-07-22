@@ -6,7 +6,7 @@ import { notify } from '@/utils/confirm';
 import { mapPersonalizationToProfile } from '@/utils/personalizationMapper';
 import { secureStorage } from '@/utils/secureStorage';
 
-export type GoalId = 'cycle' | 'grossesse' | 'menopause' | 'bienetre';
+export type GoalId = 'cycle' | 'contraception' | 'grossesse' | 'menopause' | 'bienetre';
 export type Language = 'fr' | 'wo';
 export type ExperienceMode = 'guide' | 'complet';
 export type NetworkStatus = 'online' | 'offline' | 'unknown';

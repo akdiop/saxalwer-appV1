@@ -97,6 +97,14 @@ function buildQuestions(wo: boolean, primaryGoal: string | null): Question<any>[
                   : "Le chemin est plus long que prévu, et j'aimerais du soutien, sans jugement",
                 icon: 'heart',
               },
+              {
+                value: 'postpartum',
+                label: wo ? 'Sama doom feeñ na' : "Je viens d'accoucher",
+                description: wo
+                  ? 'Maa ngi ci ginnaaw wasin, te bëgg naa ndimbal ci jamono jii bu bees'
+                  : "Je suis en post-partum, et j'aimerais du soutien pour cette nouvelle étape",
+                icon: 'sunrise',
+              },
             ],
           },
         ]
@@ -219,7 +227,7 @@ type Answers = Pick<
   | 'audioPreference'
 > & {
   needsSupportChoice: 'yes' | 'sometimes' | 'no' | null;
-  fertilityStage: 'trying' | 'pregnant' | 'difficulty' | null;
+  fertilityStage: 'trying' | 'pregnant' | 'difficulty' | 'postpartum' | null;
 };
 
 type OptionCardProps = {
@@ -377,13 +385,17 @@ export default function PersonnalisationScreen() {
       const resolvedSituation =
         primaryGoal === 'Cycle & Règles'
           ? 'cycles'
-          : primaryGoal === 'Grossesse & Fertilité'
-            ? answers.fertilityStage === 'pregnant'
-              ? 'pregnant'
-              : 'trying'
-            : primaryGoal === 'Ménopause & Transitions'
-              ? 'menopause'
-              : 'general';
+          : primaryGoal === 'Contraception'
+            ? 'contraception'
+            : primaryGoal === 'Grossesse & Fertilité'
+              ? answers.fertilityStage === 'pregnant'
+                ? 'pregnant'
+                : answers.fertilityStage === 'postpartum'
+                  ? 'postpartum'
+                  : 'trying'
+              : primaryGoal === 'Ménopause & Transitions'
+                ? 'menopause'
+                : 'general';
 
       setPersonalization(nextPersonalization);
       setPrivacyConcern(
@@ -427,6 +439,7 @@ export default function PersonnalisationScreen() {
     const goalMap: Record<string, GoalId> = {
       'Cycle & Regles': 'cycle',
       'Cycle & Règles': 'cycle',
+      'Contraception': 'contraception',
       'Grossesse & Fertilite': 'grossesse',
       'Grossesse & Fertilité': 'grossesse',
       'Menopause & Transitions': 'menopause',
