@@ -176,7 +176,10 @@ function getPersonalizedSuggestions(
       key: 'life-contraception',
       title: 'Comparer les méthodes de contraception',
       subtitle: 'Efficacité, effets secondaires, ce qui convient à ta situation.',
-      route: '/bibliotheque?tag=Contraception',
+      // Route direct vers le guide des méthodes plutôt qu'une recherche par tag :
+      // "Contraception" en tag remonte aussi des fiches Foi & Santé (Islam,
+      // Christianisme), hors-sujet pour qui veut comparer des méthodes.
+      route: '/bibliotheque/1',
       icon: 'shield-outline',
       tone: '#E9D4C5',
     });
@@ -298,16 +301,19 @@ function getNeedsShortcuts(lifeSituation: string | null) {
     case 'cycles':
       return [
         { key: 'cycle', label: 'Comprendre mon cycle', icon: 'moon-waning-crescent' as const, route: '/bibliotheque/25' },
-        { key: 'douleurs', label: 'Douleurs de règles', icon: 'lightning-bolt-outline' as const, route: '/bibliotheque?tag=Douleurs' },
+        // Recherche par tag "Douleurs" trop large (remonte allaitement,
+        // fibromes...) : renvoie directement vers la fiche dédiée aux
+        // douleurs de règles/pelviennes.
+        { key: 'douleurs', label: 'Douleurs de règles', icon: 'lightning-bolt-outline' as const, route: '/bibliotheque/101' },
       ];
     case 'contraception':
       return [
-        { key: 'methodes', label: 'Explorer les méthodes', icon: 'shield-outline' as const, route: '/bibliotheque?tag=Contraception' },
+        { key: 'methodes', label: 'Explorer les méthodes', icon: 'shield-outline' as const, route: '/bibliotheque/1' },
         { key: 'urgence', label: "Contraception d'urgence", icon: 'clock-alert-outline' as const, route: '/bibliotheque/17' },
       ];
     default:
       return [
-        { key: 'methodes', label: 'Explorer les méthodes', icon: 'shield-outline' as const, route: '/bibliotheque?tag=Contraception' },
+        { key: 'methodes', label: 'Explorer les méthodes', icon: 'shield-outline' as const, route: '/bibliotheque/1' },
         { key: 'fertilite', label: 'Fertilité & ovulation', icon: 'creation' as const, route: '/bibliotheque?tag=Fertilité' },
       ];
   }

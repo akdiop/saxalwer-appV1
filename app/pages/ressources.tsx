@@ -84,6 +84,19 @@ const CONSULTATION_PROFILES: Partial<Record<LifeSituation, ConsultationProfile>>
   },
 };
 
+// Certains tags de "Sujets à préparer" sont trop génériques une fois utilisés
+// comme raccourci vers la bibliothèque : la recherche par tag y remonte des
+// articles hors-sujet portant le même mot dans un tout autre contexte (ex.
+// "Douleurs" en contexte cycle remonte aussi l'article allaitement, "Urgence"
+// en contexte contraception remonte des urgences obstétricales générales).
+// On pointe ces tags ambigus directement vers l'article le plus pertinent du
+// profil de consultation plutôt que vers une recherche par tag.
+const AMBIGUOUS_TAG_ARTICLE: Partial<Record<LifeSituation, Record<string, number>>> = {
+  cycles: { Douleurs: 101 },
+  contraception: { Urgence: 17, 'Effets secondaires': 1 },
+  menopause: { Hormones: 8 },
+};
+
 function getConsultationProfile(lifeSituation: LifeSituation | null): ConsultationProfile {
   if (lifeSituation && CONSULTATION_PROFILES[lifeSituation]) {
     return CONSULTATION_PROFILES[lifeSituation] as ConsultationProfile;
@@ -206,6 +219,11 @@ export default function RessourcesPage() {
   }, [isConsultationFocus, readCounts, consultationProfile]);
 
   function onOpenTag(tag: string) {
+    const overrideId = lifeSituation ? AMBIGUOUS_TAG_ARTICLE[lifeSituation]?.[tag] : undefined;
+    if (overrideId) {
+      router.push(`/bibliotheque/${overrideId}` as never);
+      return;
+    }
     router.push({ pathname: '/bibliotheque', params: { tag } } as any);
   }
 
