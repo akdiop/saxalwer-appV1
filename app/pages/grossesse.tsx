@@ -256,18 +256,16 @@ const PREGNANCY_CALENDAR: CalendarMonth[] = [
     icon: 'gift',
     itemsFr: [
       '1er rendez-vous de suivi de grossesse',
-      '1ère échographie (11 à 13 semaines)',
       "Démarrer l'acide folique si pas déjà commencé",
     ],
     itemsWo: [
       'Rendez-vous bu njëkk ci topptoo gàtt',
-      'Échographie bu njëkk (11 ba 13 weer)',
       "Tàmbali acide folique su nga ko tàmbaliwul",
     ],
     detailFr:
-      "Ce premier rendez-vous confirme la grossesse et calcule ton terme prévu. La sage-femme ou le médecin vérifie tes antécédents médicaux, ta tension artérielle, ton poids, et prescrit un bilan sanguin initial (groupe sanguin, recherche d'anémie, VIH, syphilis, hépatite B). La première échographie (11 à 13 semaines) confirme le nombre de bébés, l'âge exact de la grossesse et permet un premier dépistage. C'est aussi le moment de commencer l'acide folique si ce n'est pas déjà fait : il réduit fortement le risque de malformations du système nerveux du bébé. Ce rendez-vous n'est pas une formalité — il pose les bases de tout le suivi qui va suivre.",
+      "Ce premier rendez-vous confirme la grossesse et calcule ton terme prévu. La sage-femme ou le médecin vérifie tes antécédents médicaux, ta tension artérielle, ton poids, et prescrit un bilan sanguin initial (groupe sanguin, recherche d'anémie, VIH, syphilis, hépatite B). C'est aussi le moment de commencer l'acide folique si ce n'est pas déjà fait : il réduit fortement le risque de malformations du système nerveux du bébé. Ce rendez-vous n'est pas une formalité — il pose les bases de tout le suivi qui va suivre. La première échographie, réalisée entre 11 et 13 semaines, arrive un peu plus tard (voir Mois 3).",
     detailWo:
-      "Rendez-vous bii bu njëkk mooy wóoral gàtt bi te lim bésu muñ bi. Sage-femme walla dokkeer dafay seetu say feebar yu jëkk, tension, peesu, te digal bilan deret bu njëkk (groupe sanguin, anémie, VIH, syphilis, hépatite B). Échographie bu njëkk (11 ba 13 weer) dafay wóoral ñaata doom, at bu wóor bu gàtt bi te def dépistage bu njëkk. Waxtu itam ngir tàmbali acide folique su nga ko tàmbaliwul : dafay wàññi lool risque malformations système nerveux doom ji. Rendez-vous bii du rekk formalité — moo di sos base bu topptoo bépp buy topp.",
+      "Rendez-vous bii bu njëkk mooy wóoral gàtt bi te lim bésu muñ bi. Sage-femme walla dokkeer dafay seetu say feebar yu jëkk, tension, peesu, te digal bilan deret bu njëkk (groupe sanguin, anémie, VIH, syphilis, hépatite B). Waxtu itam ngir tàmbali acide folique su nga ko tàmbaliwul : dafay wàññi lool risque malformations système nerveux doom ji. Rendez-vous bii du rekk formalité — moo di sos base bu topptoo bépp buy topp. Échographie bu njëkk, ñu koy def diggante 11 ba 13 weer, dana ñëw léegi (xool Weer 3).",
   },
   {
     id: 2,
@@ -296,16 +294,18 @@ const PREGNANCY_CALENDAR: CalendarMonth[] = [
     icon: 'gift',
     itemsFr: [
       '3e consultation prénatale (CPN3)',
+      '1ère échographie (11 à 13 semaines) : confirme le terme et le nombre de bébés',
       'Fin du premier trimestre : le risque de fausse couche diminue',
     ],
     itemsWo: [
       'Ñettelu consultation prénatale (CPN3)',
+      'Échographie bu njëkk (11 ba 13 weer) : wóoral bésu muñ ak ñaata doom',
       'Mujj njëkk trimestre : risque fausse couche dafay wàññi',
     ],
     detailFr:
-      "À ce stade, le risque de fausse couche a fortement diminué, ce qui rassure beaucoup de femmes. La consultation prénatale poursuit la surveillance de routine : tension, poids, hauteur utérine, et souvent les premiers bruits du cœur du bébé au doppler — un moment souvent très émouvant. C'est aussi un bon moment pour poser toutes tes questions sur l'alimentation, le repos et les signes qui doivent alerter, pendant que le suivi est encore mensuel et que tu as du temps pour digérer les informations.",
+      "La première échographie, réalisée entre 11 et 13 semaines, confirme le nombre de bébés, l'âge exact de la grossesse et permet un premier dépistage. À ce stade, le risque de fausse couche a par ailleurs fortement diminué, ce qui rassure beaucoup de femmes. La consultation prénatale poursuit la surveillance de routine : tension, poids, hauteur utérine, et souvent les premiers bruits du cœur du bébé au doppler — un moment souvent très émouvant. C'est aussi un bon moment pour poser toutes tes questions sur l'alimentation, le repos et les signes qui doivent alerter, pendant que le suivi est encore mensuel et que tu as du temps pour digérer les informations.",
     detailWo:
-      "Ci etap bii, risque fausse couche dafa wàññi lool, loolu dafay dalal jigéen yu bare. Consultation prénatale dafay wéy topptoo bu sax : tension, peesu, hauteur utérine, te lu bari xolu doom bi day feeñ ci doppler bu njëkk — waxtu buy soppeeku xol lool. Waxtu bu baax itam ngir laaj say laaj yépp ci lekk, noflaay ak siin yi war a jagléel, bu topptoo bi di sax mensuel te am nga jamono ngir dégg xibaar yi.",
+      "Échographie bu njëkk, ñu koy def diggante 11 ba 13 weer, dafay wóoral ñaata doom, at bu wóor bu gàtt bi te def dépistage bu njëkk. Ci etap bii, risque fausse couche dafa wàññi lool, loolu dafay dalal jigéen yu bare. Consultation prénatale dafay wéy topptoo bu sax : tension, peesu, hauteur utérine, te lu bari xolu doom bi day feeñ ci doppler bu njëkk — waxtu buy soppeeku xol lool. Waxtu bu baax itam ngir laaj say laaj yépp ci lekk, noflaay ak siin yi war a jagléel, bu topptoo bi di sax mensuel te am nga jamono ngir dégg xibaar yi.",
   },
   {
     id: 4,

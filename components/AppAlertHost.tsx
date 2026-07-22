@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { registerConfirmHandler, registerNotifyHandler } from '../utils/confirm';
@@ -12,7 +12,7 @@ const COLORS = {
   border: '#E8DCCB',
 };
 
-type AlertState =
+type QueueEntry =
   | { mode: 'notify'; title: string; message: string }
   | {
       mode: 'confirm';
@@ -21,32 +21,44 @@ type AlertState =
       confirmLabel: string;
       cancelLabel: string;
       destructive?: boolean;
+      resolve: (value: boolean) => void;
     };
 
 // Mounted once at the app root (see layouts/rootlayout.tsx). Gives notify()
 // and confirmAction() (utils/confirm.ts) an on-brand modal to render into,
 // instead of the browser's native window.alert/window.confirm or the
 // platform Alert — none of which match the app's visual design.
+//
+// Requests are queued rather than replacing each other in place: if a
+// notify() (e.g. a background storage-error toast) fired while a
+// confirmAction() was still on screen, swapping the visible state in place
+// would leave the confirm's resolver dangling — dismissing the newer
+// notification would then resolve the *original* (unrelated, possibly
+// destructive) confirmation as if the user had approved it. Queuing keeps
+// every request's resolution tied only to its own dismissal.
 export default function AppAlertHost() {
-  const [state, setState] = useState<AlertState | null>(null);
-  const resolveRef = useRef<((value: boolean) => void) | null>(null);
+  const [queue, setQueue] = useState<QueueEntry[]>([]);
+  const current = queue[0] ?? null;
 
   useEffect(() => {
     registerNotifyHandler((title, message) => {
-      setState({ mode: 'notify', title, message });
+      setQueue((prev) => [...prev, { mode: 'notify', title, message }]);
     });
     registerConfirmHandler(
       (options) =>
         new Promise((resolve) => {
-          resolveRef.current = resolve;
-          setState({
-            mode: 'confirm',
-            title: options.title,
-            message: options.message,
-            confirmLabel: options.confirmLabel,
-            cancelLabel: options.cancelLabel ?? 'Annuler',
-            destructive: options.destructive,
-          });
+          setQueue((prev) => [
+            ...prev,
+            {
+              mode: 'confirm',
+              title: options.title,
+              message: options.message,
+              confirmLabel: options.confirmLabel,
+              cancelLabel: options.cancelLabel ?? 'Annuler',
+              destructive: options.destructive,
+              resolve,
+            },
+          ]);
         })
     );
     return () => {
@@ -55,37 +67,39 @@ export default function AppAlertHost() {
     };
   }, []);
 
-  const close = (result?: boolean) => {
-    if (resolveRef.current) {
-      resolveRef.current(result ?? false);
-      resolveRef.current = null;
-    }
-    setState(null);
+  const close = (result: boolean) => {
+    setQueue((prev) => {
+      const [first, ...rest] = prev;
+      if (first?.mode === 'confirm') {
+        first.resolve(result);
+      }
+      return rest;
+    });
   };
 
   return (
-    <Modal visible={Boolean(state)} transparent animationType="fade" onRequestClose={() => close(false)}>
+    <Modal visible={Boolean(current)} transparent animationType="fade" onRequestClose={() => close(false)}>
       <View style={styles.overlay}>
         <View style={styles.card}>
-          {state ? (
+          {current ? (
             <>
-              <Text style={styles.title}>{state.title}</Text>
-              {state.message ? <Text style={styles.message}>{state.message}</Text> : null}
+              <Text style={styles.title}>{current.title}</Text>
+              {current.message ? <Text style={styles.message}>{current.message}</Text> : null}
               <View style={styles.actions}>
-                {state.mode === 'confirm' ? (
+                {current.mode === 'confirm' ? (
                   <Pressable style={styles.ghostBtn} onPress={() => close(false)}>
-                    <Text style={styles.ghostText}>{state.cancelLabel}</Text>
+                    <Text style={styles.ghostText}>{current.cancelLabel}</Text>
                   </Pressable>
                 ) : null}
                 <Pressable
                   style={[
                     styles.primaryBtn,
-                    state.mode === 'confirm' && state.destructive && styles.destructiveBtn,
+                    current.mode === 'confirm' && current.destructive && styles.destructiveBtn,
                   ]}
                   onPress={() => close(true)}
                 >
                   <Text style={styles.primaryText}>
-                    {state.mode === 'confirm' ? state.confirmLabel : 'Fermer'}
+                    {current.mode === 'confirm' ? current.confirmLabel : 'Fermer'}
                   </Text>
                 </Pressable>
               </View>
