@@ -86,6 +86,14 @@ type SymptomFlow = {
   trigger: RegExp;
   questionsFr: string[];
   questionsWo: string[];
+  /**
+   * Un détecteur par question (même index) : si le texte déjà fourni par
+   * l'utilisatrice (message déclencheur ou réponse à une autre question)
+   * matche, la question correspondante n'est pas reposée — elle est jugée
+   * déjà répondue. Évite de re-demander une intensité ou une durée déjà
+   * données spontanément dans le premier message.
+   */
+  detectors: RegExp[];
   severityKeywords: string[];
   articleIds: number[];
   locationTags: string[];
@@ -94,6 +102,46 @@ type SymptomFlow = {
   /** Pathologie plus grave à utiliser quand severityKeywords matche (même rubrique). */
   severePathologyId: number;
 };
+
+/** Index de la première question sans réponse connue, ou -1 si tout est déjà couvert. */
+function nextPendingQuestionIndex(answers: (string | null)[]): number {
+  return answers.findIndex((answer) => answer === null);
+}
+
+/**
+ * Marque comme répondues les questions dont le détecteur matche `text`,
+ * sans jamais écraser une réponse déjà connue.
+ */
+function applyDetectors(flow: SymptomFlow, text: string, answers: (string | null)[]): (string | null)[] {
+  return answers.map((existing, index) => {
+    if (existing !== null) {
+      return existing;
+    }
+    return flow.detectors[index]?.test(text) ? text : null;
+  });
+}
+
+/**
+ * Intègre une nouvelle réponse utilisateur dans l'état d'un flux en cours :
+ * remplit la question actuellement en attente avec `userText`, puis relit
+ * `userText` avec applyDetectors pour voir si elle répond aussi, en passant,
+ * à une question pas encore posée (ex. répondre "au bas-ventre depuis 3
+ * jours, c'est insupportable" à la toute première question couvre aussi la
+ * durée et l'intensité). Utilisée à l'identique par generateLocalResponse et
+ * generateResponse pour ne jamais diverger sur l'état d'un même flux.
+ */
+function advanceSymptomFlow(
+  flow: SymptomFlow,
+  answers: (string | null)[],
+  userText: string
+): (string | null)[] {
+  const pendingIndex = nextPendingQuestionIndex(answers);
+  const withReply =
+    pendingIndex === -1
+      ? answers
+      : answers.map((existing, index) => (index === pendingIndex ? userText : existing));
+  return applyDetectors(flow, userText, withReply);
+}
 
 type Definition = {
   keywords: string[];
@@ -305,6 +353,11 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
       'Am nga itam metit ci biir walla pertes yu bees ?',
       'Ndax yagg na fièvre bi ?',
     ],
+    detectors: [
+      /\b(3[7-9]|4[0-2])(?:[.,]\d)?\s*°?c?\b|fièvre\s*(légère|élevée|haute|forte)/i,
+      /\b(bas-ventre|ventre|pertes?|douleurs?)\b/i,
+      /\b(\d+\s*(jour|jours|heure|heures)|depuis|hier|aujourd'hui)\b/i,
+    ],
     severityKeywords: ['confuse', 'très faible', 'somnolente', 'frissons intenses', '39', '40', 'malaise'],
     articleIds: [101, 106],
     locationTags: ['Urgences', 'Gynecologie'],
@@ -323,6 +376,11 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
       'Am nga itam pertes yu am semm bu bees walla yiir ?',
       'Am nga saignement ginnaaw jëkkër ?',
     ],
+    detectors: [
+      /\b(entrée|superficiel(?:le)?|brûlure|profond(?:e)?)\b/i,
+      /\b(pertes?|odeurs?|démangeaisons?)\b/i,
+      /\b(sang|saign\w*)\s*(après|apres)|pas\s*de\s*saignement|aucun\s*saignement/i,
+    ],
     severityKeywords: ['saignement après', 'saigne après', 'sang après', 'fièvre'],
     articleIds: [118],
     locationTags: ['Gynecologie'],
@@ -340,6 +398,11 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
       'Ndax fàtte nga sa pilule, walla am nga effets bu ko jël ?',
       'Su fekkee fàtte : naata waxtu walla bés yagg, te am nga rapport bu amul protection ginnaaw ?',
       'Su fekkee effets : am nga metit ci dënn, ñàkk souffle, walla metit/yokk ci tànk ?',
+    ],
+    detectors: [
+      /\b(oubli|oublié|effets?)\b/i,
+      /\b(\d+\s*(heure|heures|jour|jours)|protégé|non\s*protégé|sans\s*protection)\b/i,
+      /\b(poitrine|essoufflement|jambe|gonflement)\b|\b(aucun|rien\s*de\s*(tout\s*)?(ça|cela))\b/i,
     ],
     severityKeywords: ['poitrine', 'essoufflement', 'jambe', 'gonflement', 'rapport non protégé', 'sans protection'],
     articleIds: [1, 17],
@@ -361,6 +424,11 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
       'Fan la douleur bi nekk ? (biir, poitrine, ginnaaw, bopp...)',
       'Ndax yagg na la ?',
       'Ci 1 ba 5, naka la ?',
+    ],
+    detectors: [
+      /\b(bas-ventre|ventre|poitrine|dos|tête|ovaire|pelvis|bassin)\b/i,
+      /\b(\d+\s*(jour|jours|semaine|semaines|mois|heure|heures|an|ans)|depuis)\b/i,
+      /\b([1-5])\s*(\/|sur)\s*5\b|intense|insupportable|léger|légère|supportable|forte?|faible|modérée?/i,
     ],
     severityKeywords: ['intense', 'insupportable', 'très', 'fort', 'forte', 'saigne', 'sang', '4', '5', 'urgence', 'epp', 'bu metti'],
     articleIds: [5, 6],
@@ -385,6 +453,11 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
       'Ban couleur la ? (xonq, socolaat, rose)',
       'Yagg na naata bes ?',
     ],
+    detectors: [
+      /\b(pendant|hors|en\s*dehors|entre\s*les\s*règles|avant\s*les\s*règles|après\s*les\s*règles|règles)\b/i,
+      /\b(rouge\s*vif|brun|marron|rose|noir|clair)\b/i,
+      /\b(\d+\s*(jour|jours|semaine|semaines|heure|heures)|depuis)\b/i,
+    ],
     severityKeywords: ['abondant', 'beaucoup', 'caillot', 'rouge vif', "ne s'arrête", '3 jours', 'semaine', 'epp'],
     articleIds: [5, 11],
     locationTags: ['Gynecologie', 'Urgences'],
@@ -402,6 +475,11 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
       'Fan la ? (zone intime, vulve, vagin)',
       'Am nga pertes yu bees (couleur, semm) ?',
       'Ndax yagg na la ?',
+    ],
+    detectors: [
+      /\b(vulve|vagin|zone\s*intime|intime)\b/i,
+      /\b(couleur|odeurs?|blanche?s?|jaunes?|vert|grises?|malodorant)\b/i,
+      /\b(\d+\s*(jour|jours|semaine|semaines|mois)|depuis)\b/i,
     ],
     severityKeywords: ['fièvre', 'douleur', 'pus', 'verdâtre', 'fort', 'insupportable'],
     articleIds: [4],
@@ -421,6 +499,11 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
       'Am nga rapports sexuels bu naakk protection ?',
       'Am na lu la di am ? (nausee, nuul, sein buy metti)',
     ],
+    detectors: [
+      /\b(\d+\s*(jour|jours|semaine|semaines|mois)|depuis)\b/i,
+      /\b(protégé|non\s*protégé|sans\s*protection|préservatif|capote)\b/i,
+      /\b(nausées?|fatigue|seins?\s*sensibles?|vomi\w*|aucun\s*autre|pas\s*d['e]autre)\b/i,
+    ],
     severityKeywords: ['3 mois', 'plusieurs mois', 'test positif', 'enceinte'],
     articleIds: [2, 3, 6],
     locationTags: ['Gynecologie', 'Maternite'],
@@ -439,6 +522,11 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
       'Ndax say cycles yi dañuy regular ?',
       'Am nga mas am IST walla metit pelvienne ba tay ?',
     ],
+    detectors: [
+      /\b(\d+\s*(mois|an|ans))\b/i,
+      /\b(réguliers?|irréguliers?|reguliers?|irreguliers?)\b/i,
+      /\b(ist|douleurs?\s*pelvienne|jamais|aucun)\b/i,
+    ],
     severityKeywords: ['12 mois', 'un an', '2 ans', 'plusieurs années', 'ist', 'douleur pelvienne'],
     articleIds: [9],
     locationTags: ['Gynecologie'],
@@ -456,6 +544,11 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
       'Ndax dangay xalaat ne dangaa ëmb, walla xam nga ko ?',
       'Mën nga naan ndox te dëkk ko, walla dangay tuuru lépp ?',
       'Wàññiku nga diggante bii walla ñàkk nga pisu ?',
+    ],
+    detectors: [
+      /\b(enceinte|grossesse|test\s*positif)\b/i,
+      /\b(boire|garder|vomis\s*tout|rien\s*ne\s*reste|arrive\s*à)\b/i,
+      /\b(poids|urines?|pisse|peu)\b/i,
     ],
     severityKeywords: ['vomis tout', 'rien ne reste', 'perdu du poids', 'très peu', 'faible', 'étourdie'],
     articleIds: [128],
@@ -478,6 +571,11 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
       'Naata at ngaa am ? Ndax symptomes yi bees nanu ?',
       'Naata bouffees de chaleur ngay am ci bes bi ?',
       'Naka mu di soppee sa dund ? (nelaw, humeur, doole)',
+    ],
+    detectors: [
+      /\b(\d{2})\s*(ans|an)\b/i,
+      /\b(\d+)\s*(fois|par\s*jour)\b|aucune|jamais/i,
+      /\b(sommeil|humeur|énergie|dort|dors|fatigue)\b/i,
     ],
     severityKeywords: ['beaucoup', 'ne dort plus', 'dépression', 'anxiété', 'tous les jours', 'epp'],
     articleIds: [8],
@@ -1339,7 +1437,7 @@ export default function ChatScreen() {
   const messagesRef = useRef<Message[]>([]);
   const recordingRef = useRef<Audio.Recording | null>(null);
   const recordingTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const symptomFlowRef = useRef<{ flow: SymptomFlow; step: number; answers: string[] } | null>(null);
+  const symptomFlowRef = useRef<{ flow: SymptomFlow; answers: (string | null)[] } | null>(null);
   const pendingTopicRef = useRef<string | null>(null);
   const getFirstName = useCallback(() => {
     const fullName = userProfile.name?.trim();
@@ -1761,32 +1859,19 @@ export default function ChatScreen() {
         };
       }
 
-      if (symptomFlowRef.current) {
-        const { flow, step, answers } = symptomFlowRef.current;
-        const nextAnswers = [...answers, userText];
-
-        if (step < flow.questionsFr.length - 1) {
-          symptomFlowRef.current = { flow, step: step + 1, answers: nextAnswers };
-          return {
-            id: `bot-${Date.now()}`,
-            role: 'bot',
-            text: adaptText(
-              wo
-                ? `Jerejef ci sa tontu. ${flow.questionsWo[step + 1]}`
-                : `Merci pour ta réponse. ${flow.questionsFr[step + 1]}`,
-              { topic: 'symptom' }
-            ),
-          };
-        }
-
-        symptomFlowRef.current = null;
-        const severe = isSevere(nextAnswers, flow);
+      // Construit le message final (explication + orientation éventuelle)
+      // une fois que toutes les questions du flux sont couvertes — que ce
+      // soit après les avoir posées une à une, ou immédiatement si le
+      // premier message les couvrait déjà toutes.
+      const finalizeSymptomFlow = (flow: SymptomFlow, answers: (string | null)[]): Message => {
+        const completeAnswers = answers.filter((answer): answer is string => answer !== null);
+        const severe = isSevere(completeAnswers, flow);
         const matchedPathology = getMatchedPathology(flow, severe);
         const urgencyLevel = matchedPathology?.baseUrgency ?? 'information';
         const explanation = buildExplanationText(matchedPathology, urgencyLevel, wo);
         const articles = ARTICLES.filter((article) => flow.articleIds.includes(article.id)).slice(0, 2);
 
-        if (urgencyLevel === 'urgence' || urgencyLevel === 'prioritaire') {
+        if (urgencyLevel === 'urgence' || urgencyLevel === 'prioritaire' || urgencyLevel === 'consultation') {
           return {
             id: `bot-${Date.now()}`,
             role: 'bot',
@@ -1794,25 +1879,7 @@ export default function ChatScreen() {
               `${explanation}\n\n${
                 wo ? 'Men naa la wone ker wu jamm wu jege ci yow :' : 'Je peux te localiser un centre de santé près de toi :'
               }`,
-              { topic: 'orientation', severity: urgencyLevel }
-            ),
-            showLocation: true,
-            locationTags: resolvedLocationTags(flow.locationTags),
-            articles,
-            referToProfessional: true,
-            urgencyLevel,
-          };
-        }
-
-        if (urgencyLevel === 'consultation') {
-          return {
-            id: `bot-${Date.now()}`,
-            role: 'bot',
-            text: adaptText(
-              `${explanation}\n\n${
-                wo ? 'Men naa la wone ker wu jamm wu jege ci yow :' : 'Je peux te localiser un centre de santé près de toi :'
-              }`,
-              { topic: 'orientation' }
+              { topic: 'orientation', severity: urgencyLevel === 'consultation' ? undefined : urgencyLevel }
             ),
             showLocation: true,
             locationTags: resolvedLocationTags(flow.locationTags),
@@ -1835,6 +1902,29 @@ export default function ChatScreen() {
             sensitiveOrientation
           ),
         };
+      };
+
+      if (symptomFlowRef.current) {
+        const { flow, answers } = symptomFlowRef.current;
+        const updatedAnswers = advanceSymptomFlow(flow, answers, userText);
+        const pendingIndex = nextPendingQuestionIndex(updatedAnswers);
+
+        if (pendingIndex !== -1) {
+          symptomFlowRef.current = { flow, answers: updatedAnswers };
+          return {
+            id: `bot-${Date.now()}`,
+            role: 'bot',
+            text: adaptText(
+              wo
+                ? `Jerejef ci sa tontu. ${flow.questionsWo[pendingIndex]}`
+                : `Merci pour ta réponse. ${flow.questionsFr[pendingIndex]}`,
+              { topic: 'symptom' }
+            ),
+          };
+        }
+
+        symptomFlowRef.current = null;
+        return finalizeSymptomFlow(flow, updatedAnswers);
       }
 
       if (/\b(trouver.*professionnel|centre.*santé|tabax|médecin|gynéco|hôpital|seet.*kër|seet.*tabax)\b/i.test(userText)) {
@@ -1890,14 +1980,33 @@ export default function ChatScreen() {
 
       const matchedFlow = SYMPTOM_FLOWS.find((flow) => flow.trigger.test(userText));
       if (matchedFlow) {
-        symptomFlowRef.current = { flow: matchedFlow, step: 0, answers: [] };
+        const initialAnswers = applyDetectors(
+          matchedFlow,
+          userText,
+          matchedFlow.questionsFr.map(() => null)
+        );
+        const pendingIndex = nextPendingQuestionIndex(initialAnswers);
+
+        if (pendingIndex === -1) {
+          // Le tout premier message couvrait déjà tout ce que le
+          // questionnaire aurait demandé (lieu, durée, intensité...) : pas
+          // besoin de reposer des questions dont on a déjà la réponse.
+          return finalizeSymptomFlow(matchedFlow, initialAnswers);
+        }
+
+        symptomFlowRef.current = { flow: matchedFlow, answers: initialAnswers };
+        const questions = wo ? matchedFlow.questionsWo : matchedFlow.questionsFr;
         return {
           id: `bot-${Date.now()}`,
           role: 'bot',
           text: adaptText(
-            wo
-              ? `Ngir ma gena xam, men naa la laaj nyaari laaj?\n\n${matchedFlow.questionsWo[0]}`
-              : `Pour mieux t'aider, j'aimerais te poser quelques questions :\n\n${matchedFlow.questionsFr[0]}`,
+            pendingIndex === 0
+              ? wo
+                ? `Ngir ma gena xam, men naa la laaj nyaari laaj?\n\n${questions[0]}`
+                : `Pour mieux t'aider, j'aimerais te poser quelques questions :\n\n${questions[0]}`
+              : wo
+                ? `Jerejef ci sa xibaar. ${questions[pendingIndex]}`
+                : `Merci pour ces précisions. ${questions[pendingIndex]}`,
             { topic: 'symptom' }
           ),
         };
@@ -2210,16 +2319,16 @@ export default function ChatScreen() {
 
       const activeFlow = symptomFlowRef.current;
       if (activeFlow) {
-        const isFinalAnswer = activeFlow.step >= activeFlow.flow.questionsFr.length - 1;
-        if (!isFinalAnswer) {
+        const updatedAnswers = advanceSymptomFlow(activeFlow.flow, activeFlow.answers, userText);
+        if (nextPendingQuestionIndex(updatedAnswers) !== -1) {
           return generateLocalResponse(userText, imageUri);
         }
 
-        // Dernière réponse du questionnaire : le palier local (pathologie de
-        // référence + mots-clés de gravité) sert de plancher, l'assistant
+        // Toutes les questions sont couvertes : le palier local (pathologie
+        // de référence + mots-clés de gravité) sert de plancher, l'assistant
         // rédige la synthèse chaleureuse à partir des réponses collectées.
-        const nextAnswers = [...activeFlow.answers, userText];
-        const severe = isSevere(nextAnswers, activeFlow.flow);
+        const completeAnswers = updatedAnswers.filter((answer): answer is string => answer !== null);
+        const severe = isSevere(completeAnswers, activeFlow.flow);
         const matchedPathology = getMatchedPathology(activeFlow.flow, severe);
         const floorUrgency = matchedPathology?.baseUrgency ?? 'information';
         const flowArticles = ARTICLES.filter((article) =>
@@ -2231,7 +2340,7 @@ export default function ChatScreen() {
             ? 'Tontu naa laaj yi ci sama symptômes :'
             : 'Voici mes réponses aux questions sur mes symptômes :',
           ...questions.map(
-            (question, index) => `- ${question} ${nextAnswers[index] ?? ''}`
+            (question, index) => `- ${question} ${updatedAnswers[index] ?? ''}`
           ),
           wo
             ? 'Mën nga ma leeral lu mën a doon ak lu ma war a def ?'
