@@ -17,7 +17,7 @@ import {
 } from 'react-native';
 
 import { colors } from '../../constants/colors';
-import { useApp } from '../../context/appcontext';
+import { useApp, type LifeSituation } from '../../context/appcontext';
 
 if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
   UIManager.setLayoutAnimationEnabledExperimental(true);
@@ -116,6 +116,20 @@ const PREGNANCY_STATUS_OPTIONS: OptionItem[] = [
   { id: 'prefer-not-say', fr: 'Je préfère ne pas dire', wo: 'Begguma wax' },
 ];
 
+// Ce statut a un équivalent direct dans le parcours de vie global : le
+// changer ici doit aussi mettre à jour lifeSituation, sinon le reste de
+// l'app (accueil, suggestions, fiche de consultation...) continue d'afficher
+// l'ancien parcours alors que le profil dit autre chose. Les statuts
+// ambigus ('not-pregnant', 'prefer-not-say', '') ne touchent à rien : on ne
+// veut pas réinitialiser un parcours cycle/ménopause/contraception en cours
+// juste parce que ce champ a été laissé vide ou décliné.
+const PREGNANCY_STATUS_TO_LIFE_SITUATION: Partial<Record<string, LifeSituation>> = {
+  pregnant: 'pregnant',
+  trying: 'trying',
+  difficulty: 'trying',
+  postpartum: 'postpartum',
+};
+
 function SectionTitle({
   icon,
   label,
@@ -200,7 +214,7 @@ function SelectField({
 
 function EditProfileContent() {
   const router = useRouter();
-  const { userProfile, updateUserProfile, language } = useApp();
+  const { userProfile, updateUserProfile, language, lifeSituation, setLifeSituation } = useApp();
   const wo = language === 'wo';
 
   const [name, setName] = useState(userProfile.name);
@@ -271,6 +285,12 @@ function EditProfileContent() {
       pregnancyWeeks,
       pregnancyDueDate,
     });
+
+    const nextLifeSituation = PREGNANCY_STATUS_TO_LIFE_SITUATION[pregnancyStatus];
+    if (nextLifeSituation && nextLifeSituation !== lifeSituation) {
+      setLifeSituation(nextLifeSituation);
+    }
+
     setSaved(true);
     setTimeout(() => {
       if (router.canGoBack()) {

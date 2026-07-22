@@ -54,6 +54,17 @@ const GOAL_OPTIONS: GoalOption[] = [
     tint: 'sage',
   },
   {
+    key: 'Contraception',
+    label: 'Contraception',
+    labelWo: 'Contraception',
+    tagline: 'Choisir et gérer ma contraception',
+    taglineWo: 'Tànn te yor sama contraception',
+    detail: 'Méthodes · Effets · Contraception d’urgence',
+    detailWo: 'Méthodes · Effets · Contraception d’urgence',
+    icon: 'check-circle',
+    tint: 'sage',
+  },
+  {
     key: 'Grossesse & Fertilité',
     label: 'Grossesse & Fertilité',
     labelWo: 'Gatt & Am doom',
