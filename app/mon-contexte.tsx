@@ -213,6 +213,18 @@ const COPY: Record<Language, Copy> = {
 	},
 };
 
+// Libellés lisibles des conditions de santé (stockées en codes par edit-profile).
+const HEALTH_CONDITION_LABELS: Record<string, { fr: string; wo: string }> = {
+	endometriosis: { fr: 'Endométriose', wo: 'Endométriose' },
+	sopk: { fr: 'SOPK', wo: 'SOPK' },
+	fibromes: { fr: 'Fibromes', wo: 'Fibromes' },
+	diabetes: { fr: 'Diabète', wo: 'Diabète' },
+	hypertension: { fr: 'Hypertension', wo: 'Hypertension' },
+	drepanocytose: { fr: 'Drépanocytose', wo: 'Drépanocytose' },
+	thyroid: { fr: 'Trouble thyroïdien', wo: 'Jafe-jafe thyroïde' },
+	anemia: { fr: 'Anémie', wo: 'Anémie' },
+};
+
 const LIFE_FIELD_META = [
 	{ key: 'ageRange', icon: 'calendar-outline', emoji: '🕊️' },
 	{ key: 'livingContext', icon: 'home-outline', emoji: '🏠' },
@@ -286,6 +298,32 @@ function getLocalizedValue(language: Language, key: string, value: unknown, copy
 			always: { fr: 'Toujours', wo: 'Saa su nekk' },
 			sometimes: { fr: 'Parfois', wo: 'Yenn saa' },
 			never: { fr: 'Jamais', wo: 'Mukku' },
+		},
+		// Champs de profil stockés sous forme de codes (SelectField d'edit-profile) :
+		// sans ces libellés, "Profil estimé" affichait le code brut en minuscules
+		// (« single », « yes », « muslim »...) au lieu d'un texte lisible.
+		maritalStatus: {
+			single: { fr: 'Célibataire', wo: 'Jiggeen rekk' },
+			married: { fr: 'Mariée', wo: 'Sey na' },
+			divorced: { fr: 'Divorcée', wo: 'Facce na' },
+			widow: { fr: 'Veuve', wo: 'Neew jekker' },
+			couple: { fr: 'En couple', wo: 'Am na jekker' },
+			'prefer-not-say': { fr: 'Préfère ne pas dire', wo: 'Begguma wax' },
+		},
+		desireChildren: {
+			yes: { fr: "Oui, j'aimerais", wo: 'Waaw, begg naa' },
+			'yes-soon': { fr: 'Oui, bientôt', wo: 'Waaw, ci kanam' },
+			no: { fr: 'Non', wo: 'Deet' },
+			maybe: { fr: 'Peut-être un jour', wo: 'Xam-xamu, benn bes' },
+			'prefer-not-say': { fr: 'Préfère ne pas dire', wo: 'Begguma wax' },
+		},
+		religiousFaith: {
+			muslim: { fr: 'Musulmane', wo: 'Muslim' },
+			christian: { fr: 'Chrétienne', wo: 'Chretien' },
+			traditional: { fr: 'Religion traditionnelle', wo: 'Degg-degg bu mbokk' },
+			spiritual: { fr: 'Spirituelle', wo: 'Spirituel' },
+			none: { fr: 'Aucune', wo: 'Amul' },
+			'prefer-not-say': { fr: 'Préfère ne pas dire', wo: 'Begguma wax' },
 		},
 	};
 
@@ -386,9 +424,9 @@ export function MonContexteBody() {
 		audioPreference: getLocalizedValue(language, 'audioPreference', personalization.audioPreference, copy),
 		needsSupport: getLocalizedValue(language, 'needsSupport', personalization.needsSupport, copy),
 		personality: userProfile.personality || copy.labels.notSet,
-		maritalStatus: userProfile.maritalStatus || copy.labels.notSet,
-		religiousFaith: userProfile.religiousFaith || copy.labels.notSet,
-		desireChildren: userProfile.desireChildren || copy.labels.notSet,
+		maritalStatus: getLocalizedValue(language, 'maritalStatus', userProfile.maritalStatus, copy),
+		religiousFaith: getLocalizedValue(language, 'religiousFaith', userProfile.religiousFaith, copy),
+		desireChildren: getLocalizedValue(language, 'desireChildren', userProfile.desireChildren, copy),
 		contraception: userProfile.contraceptionActive
 			? userProfile.contraceptionMethod || (language === 'fr' ? 'Méthode active' : 'Méthode bi dox na')
 			: language === 'fr'
@@ -396,7 +434,9 @@ export function MonContexteBody() {
 				: 'Amul méthode buy dox',
 		healthConditions:
 			userProfile.healthConditions.length > 0
-				? userProfile.healthConditions.join(language === 'fr' ? ', ' : ' • ')
+				? userProfile.healthConditions
+						.map((code) => HEALTH_CONDITION_LABELS[code]?.[language] ?? code)
+						.join(language === 'fr' ? ', ' : ' • ')
 				: copy.labels.notSet,
 		sensitiveLevel:
 			sensitiveOrientation.level === 'surveillance'
