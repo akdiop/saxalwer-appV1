@@ -131,8 +131,10 @@ const URGENT_KEYWORDS = [
   'évanoui',
   'evanoui',
   'malaise',
-  'fièvre',
-  'fievre',
+  // "fièvre" seule n'est plus ici : elle a désormais son propre flux de
+  // triage (SYMPTOM_FLOWS) qui pose 3 questions de calibrage avant de
+  // conclure, plutôt que de traiter systématiquement toute fièvre — même
+  // légère et isolée — comme une urgence immédiate.
   'je saigne beaucoup',
   'saigne énormément',
   'saigne enormement',
@@ -287,6 +289,64 @@ const BRIEF_RESPONSES: Record<number, { fr: string; wo: string }> = {
 };
 
 const SYMPTOM_FLOWS: SymptomFlow[] = [
+  // Les flux ci-dessous sont volontairement placés avant le flux générique
+  // "douleur" quand ils partagent un mot-clé avec lui (ex. la dyspareunie
+  // contient souvent "douleur") : SYMPTOM_FLOWS.find() retient le premier
+  // flux qui matche, donc le cas le plus spécifique doit passer en premier.
+  {
+    trigger: /\b(fièvre|fievre|frissons?)\b/i,
+    questionsFr: [
+      'As-tu mesuré ta température ? Est-elle élevée (38°C ou plus) ?',
+      'As-tu aussi des douleurs dans le bas-ventre ou des pertes inhabituelles ?',
+      'Depuis combien de temps as-tu cette fièvre ?',
+    ],
+    questionsWo: [
+      'Xam nga sa température ? Ndax dafa xóot (38°C walla ëpp) ?',
+      'Am nga itam metit ci biir walla pertes yu bees ?',
+      'Ndax yagg na fièvre bi ?',
+    ],
+    severityKeywords: ['confuse', 'très faible', 'somnolente', 'frissons intenses', '39', '40', 'malaise'],
+    articleIds: [101, 106],
+    locationTags: ['Urgences', 'Gynecologie'],
+    pathologyId: 19,
+    severePathologyId: 39,
+  },
+  {
+    trigger: /\b(dyspareunie|pénétration|penetration|rapports?.*douleur|douleur.*rapports?|mal.*pendant.*rapports?)\b/i,
+    questionsFr: [
+      "La douleur est-elle plutôt à l'entrée (brûlure) ou plus profonde ?",
+      'As-tu aussi des pertes avec une odeur inhabituelle ou des démangeaisons ?',
+      'As-tu des saignements après les rapports ?',
+    ],
+    questionsWo: [
+      "Metit bi mu nekk ci ubbeeku (tàng) walla ci biir bu xóot ?",
+      'Am nga itam pertes yu am semm bu bees walla yiir ?',
+      'Am nga saignement ginnaaw jëkkër ?',
+    ],
+    severityKeywords: ['saignement après', 'saigne après', 'sang après', 'fièvre'],
+    articleIds: [118],
+    locationTags: ['Gynecologie'],
+    pathologyId: 10,
+    severePathologyId: 10,
+  },
+  {
+    trigger: /\b(pilule|contraceptifs?|contraception)\b/i,
+    questionsFr: [
+      'As-tu oublié ta pilule, ou ressens-tu des effets depuis que tu la prends ?',
+      "Si c'est un oubli : combien d'heures ou de jours de retard, et as-tu eu un rapport non protégé depuis ?",
+      "Si ce sont des effets : as-tu une douleur à la poitrine, un essoufflement, ou une douleur/gonflement d'une jambe ?",
+    ],
+    questionsWo: [
+      'Ndax fàtte nga sa pilule, walla am nga effets bu ko jël ?',
+      'Su fekkee fàtte : naata waxtu walla bés yagg, te am nga rapport bu amul protection ginnaaw ?',
+      'Su fekkee effets : am nga metit ci dënn, ñàkk souffle, walla metit/yokk ci tànk ?',
+    ],
+    severityKeywords: ['poitrine', 'essoufflement', 'jambe', 'gonflement', 'rapport non protégé', 'sans protection'],
+    articleIds: [1, 17],
+    locationTags: ['Planning familial', 'Gynecologie'],
+    pathologyId: 21,
+    severePathologyId: 20,
+  },
   {
     // \b...\b avec "s?" : sans le pluriel, "douleurs"/"crampes" (formes les
     // plus courantes à l'écrit) ne matchaient pas le mot singulier et le
@@ -309,7 +369,12 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     severePathologyId: 6,
   },
   {
-    trigger: /\b(saignements?|saigne|saigner|sang|hémorragies?|pertes?|taches?|bleeding)\b/i,
+    // "perte(s)" retiré volontairement : seul, ce mot désigne le plus souvent
+    // des pertes vaginales (démangeaison/odeur), pas un saignement — le flux
+    // démangeaison/pertes plus bas le couvre déjà. Le garder ici faisait
+    // gagner ce flux-ci sur tout message évoquant des pertes, même sans
+    // aucun mot lié au sang.
+    trigger: /\b(saignements?|saigne|saigner|sang|hémorragies?|taches?|bleeding)\b/i,
     questionsFr: [
       'Est-ce que ce saignement est en dehors de tes règles habituelles ?',
       'Quelle est la couleur ? (rouge vif, brun, rose)',
@@ -361,6 +426,46 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     locationTags: ['Gynecologie', 'Maternite'],
     pathologyId: 2,
     severePathologyId: 25,
+  },
+  {
+    trigger: /\b(infertilité|infertile|essa(?:ie|ye)r?.*enceinte|arrive pas.*enceinte)\b/i,
+    questionsFr: [
+      "Depuis combien de mois essayez-vous d'avoir un bébé ?",
+      'Tes cycles sont-ils réguliers ?',
+      'As-tu déjà eu des IST ou des douleurs pelviennes par le passé ?',
+    ],
+    questionsWo: [
+      'Naata weer ngeen di jéem am doom ?',
+      'Ndax say cycles yi dañuy regular ?',
+      'Am nga mas am IST walla metit pelvienne ba tay ?',
+    ],
+    severityKeywords: ['12 mois', 'un an', '2 ans', 'plusieurs années', 'ist', 'douleur pelvienne'],
+    articleIds: [9],
+    locationTags: ['Gynecologie'],
+    pathologyId: 24,
+    severePathologyId: 24,
+  },
+  {
+    trigger: /\b(nausées?|vomissements?|vomis|vomir)\b/i,
+    questionsFr: [
+      "Penses-tu être enceinte, ou sais-tu que tu l'es ?",
+      "Arrives-tu à boire et garder de l'eau, ou vomis-tu tout ?",
+      'As-tu perdu du poids récemment ou urines-tu très peu ?',
+    ],
+    questionsWo: [
+      'Ndax dangay xalaat ne dangaa ëmb, walla xam nga ko ?',
+      'Mën nga naan ndox te dëkk ko, walla dangay tuuru lépp ?',
+      'Wàññiku nga diggante bii walla ñàkk nga pisu ?',
+    ],
+    severityKeywords: ['vomis tout', 'rien ne reste', 'perdu du poids', 'très peu', 'faible', 'étourdie'],
+    articleIds: [128],
+    locationTags: ['Maternite', 'Gynecologie'],
+    // Pas de pathologie nommée pour une nausée de grossesse ordinaire (id
+    // volontairement absent de data/pathologyTriggers.ts) : getMatchedPathology
+    // renvoie alors null et buildExplanationText utilise sa formule générique
+    // plutôt que de coller le nom d'une pathologie sur un symptôme banal.
+    pathologyId: 0,
+    severePathologyId: 28,
   },
   {
     trigger: /\b(bouffées?|chaleurs?|sueurs?|insomnies?|sécheresses?|ménopause|50|45)\b/i,
