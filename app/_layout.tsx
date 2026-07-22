@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { ActionTrackingProvider } from '../context/ActionTrackingContext';
@@ -14,6 +15,7 @@ export default function Layout() {
           <OnboardingProvider>
             <ActionTrackingProvider>
               <RootLayout />
+              <Analytics />
             </ActionTrackingProvider>
           </OnboardingProvider>
         </AppProvider>
