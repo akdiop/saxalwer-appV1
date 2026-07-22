@@ -176,7 +176,10 @@ function getPersonalizedSuggestions(
       key: 'life-contraception',
       title: 'Comparer les méthodes de contraception',
       subtitle: 'Efficacité, effets secondaires, ce qui convient à ta situation.',
-      route: '/bibliotheque?tag=Contraception',
+      // Route direct vers le guide des méthodes plutôt qu'une recherche par tag :
+      // "Contraception" en tag remonte aussi des fiches Foi & Santé (Islam,
+      // Christianisme), hors-sujet pour qui veut comparer des méthodes.
+      route: '/bibliotheque/1',
       icon: 'shield-outline',
       tone: '#E9D4C5',
     });
@@ -282,6 +285,7 @@ function getNeedsShortcuts(lifeSituation: string | null) {
     case 'pregnant':
       return [
         { key: 'grossesse', label: 'Suivre ma grossesse', icon: 'baby-face-outline' as const, route: '/grossesse' },
+        { key: 'journal-grossesse', label: 'Écrire dans mon journal', icon: 'notebook-edit-outline' as const, route: '/grossesse?view=journal' },
         { key: 'plan', label: 'Mon plan de naissance', icon: 'clipboard-text-outline' as const, route: '/bibliotheque/132' },
       ];
     case 'postpartum':
@@ -297,16 +301,19 @@ function getNeedsShortcuts(lifeSituation: string | null) {
     case 'cycles':
       return [
         { key: 'cycle', label: 'Comprendre mon cycle', icon: 'moon-waning-crescent' as const, route: '/bibliotheque/25' },
-        { key: 'douleurs', label: 'Douleurs de règles', icon: 'lightning-bolt-outline' as const, route: '/bibliotheque?tag=Douleurs' },
+        // Recherche par tag "Douleurs" trop large (remonte allaitement,
+        // fibromes...) : renvoie directement vers la fiche dédiée aux
+        // douleurs de règles/pelviennes.
+        { key: 'douleurs', label: 'Douleurs de règles', icon: 'lightning-bolt-outline' as const, route: '/bibliotheque/101' },
       ];
     case 'contraception':
       return [
-        { key: 'methodes', label: 'Explorer les méthodes', icon: 'shield-outline' as const, route: '/bibliotheque?tag=Contraception' },
+        { key: 'methodes', label: 'Explorer les méthodes', icon: 'shield-outline' as const, route: '/bibliotheque/1' },
         { key: 'urgence', label: "Contraception d'urgence", icon: 'clock-alert-outline' as const, route: '/bibliotheque/17' },
       ];
     default:
       return [
-        { key: 'methodes', label: 'Explorer les méthodes', icon: 'shield-outline' as const, route: '/bibliotheque?tag=Contraception' },
+        { key: 'methodes', label: 'Explorer les méthodes', icon: 'shield-outline' as const, route: '/bibliotheque/1' },
         { key: 'fertilite', label: 'Fertilité & ovulation', icon: 'creation' as const, route: '/bibliotheque?tag=Fertilité' },
       ];
   }
@@ -635,9 +642,14 @@ export default function HomeMainScreen() {
               {greetingPrefix} {greetingName}
             </Text>
             <Text style={styles.greetingSubtitle}>{greetingSubtitle}</Text>
-            <View style={[styles.badgePill, { borderColor: situationTheme?.accent ?? BASE.terracotta }]}> 
-              <MaterialCommunityIcons name="star-outline" size={14} color={situationTheme?.accent ?? BASE.terracotta} />
-              <Text style={[styles.badgePillText, { color: situationTheme?.accent ?? BASE.terracotta }]}> 
+            {/* Le badge doit rester lisible sur la carte vert foncé quel que soit
+                le parcours : certains accents de thème (ex. deepGreen pour
+                'cycles'/'general') sont trop proches du fond et deviennent
+                illisibles. On garde donc une teinte blanche fixe ici, comme le
+                titre et le sous-titre juste au-dessus. */}
+            <View style={styles.badgePill}>
+              <MaterialCommunityIcons name="star-outline" size={14} color="#FFFFFF" />
+              <Text style={styles.badgePillText}>
                 {language === 'wo'
                   ? situationTheme?.heroBadge.wo ?? 'Jàmm'
                   : situationTheme?.heroBadge.fr ?? 'Bien-être'}
@@ -1178,6 +1190,7 @@ const styles = StyleSheet.create({
   badgePillText: {
     fontSize: 12,
     fontWeight: '700',
+    color: '#FFFFFF',
   },
   serenityTicker: {
     flexDirection: 'row',

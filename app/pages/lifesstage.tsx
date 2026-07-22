@@ -41,7 +41,7 @@ const STAGE_DATA: Record<
     label: string; labelWo: string;
     sub: string; subWo: string;
     color: string;
-    activities: { icon: string; iconSet: 'feather' | 'mci'; title: string; titleWo: string; desc: string; descWo: string }[];
+    activities: { icon: string; iconSet: 'feather' | 'mci'; title: string; titleWo: string; desc: string; descWo: string; route: string }[];
     sports: { name: string; nameWo: string; icon: string; iconSet: 'feather' | 'mci'; note: string; noteWo: string }[];
     myths: { myth: string; mythWo: string; truth: string; truthWo: string }[];
     tips: { icon: string; iconSet: 'feather' | 'mci'; title: string; titleWo: string; desc: string; descWo: string; route?: string }[];
@@ -54,9 +54,9 @@ const STAGE_DATA: Record<
     subWo: 'Yëgël sa xam-xam ci yow',
     color: '#C17F3B',
     activities: [
-      { icon: 'heart', iconSet: 'feather', title: 'Écoute de soi', titleWo: 'Dégante sa boppam', desc: 'Apprends à reconnaître les émotions et les signaux de ton corps.', descWo: 'Xam sa yëgëm ak xamnaa sa yaram.' },
-      { icon: 'book-open', iconSet: 'feather', title: 'Éducation sexuelle', titleWo: 'Jàngale ci yëgëm', desc: 'Comprendre la physiologie, le consentement et les relations saines.', descWo: 'Xam réewum yaram, dëggël ak waxataane bu baax.' },
-      { icon: 'shield', iconSet: 'feather', title: 'Prévention IST', titleWo: 'Jiitu IST', desc: 'Méthodes de protection et dépistage régulier.', descWo: 'Yëgël jiitu ak gis-gis ci bi yëgg.' },
+      { icon: 'heart', iconSet: 'feather', title: 'Écoute de soi', titleWo: 'Dégante sa boppam', desc: 'Apprends à reconnaître les émotions et les signaux de ton corps.', descWo: 'Xam sa yëgëm ak xamnaa sa yaram.', route: '/bibliotheque/135' },
+      { icon: 'book-open', iconSet: 'feather', title: 'Éducation sexuelle', titleWo: 'Jàngale ci yëgëm', desc: 'Comprendre la physiologie, le consentement et les relations saines.', descWo: 'Xam réewum yaram, dëggël ak waxataane bu baax.', route: '/bibliotheque/103' },
+      { icon: 'shield', iconSet: 'feather', title: 'Prévention IST', titleWo: 'Jiitu IST', desc: 'Méthodes de protection et dépistage régulier.', descWo: 'Yëgël jiitu ak gis-gis ci bi yëgg.', route: '/bibliotheque/4' },
     ],
     sports: [
       { name: 'Yoga', nameWo: 'Yoga', icon: 'activity', iconSet: 'feather', note: 'Flexibilité et conscience corporelle', noteWo: 'Xam sa yaram ci kanam' },
@@ -79,9 +79,9 @@ const STAGE_DATA: Record<
     subWo: 'Tànn yu leer, jàmm ak dund gu am doole',
     color: '#B5622A',
     activities: [
-      { icon: 'shield', iconSet: 'feather', title: 'Choisir sa contraception', titleWo: 'Tànn sa contraception', desc: 'Comparer les méthodes et trouver celle qui convient à ta vie.', descWo: 'Comparer méthodes yi ak gis bi la gëna nekk.' },
-      { icon: 'activity', iconSet: 'feather', title: 'Suivi du cycle et symptômes', titleWo: 'Topp sa cycle', desc: 'Repérer les irrégularités et mieux dialoguer avec un professionnel.', descWo: 'Xam soppeeku yi te wax ko ak dokteur bi.' },
-      { icon: 'users', iconSet: 'feather', title: 'Santé sexuelle et couple', titleWo: 'Wér ci séy', desc: 'Communication, plaisir et prévention dans une vie intime épanouie.', descWo: 'Waxtaan, neex ak jiitu ci sa dund intime.' },
+      { icon: 'shield', iconSet: 'feather', title: 'Choisir sa contraception', titleWo: 'Tànn sa contraception', desc: 'Comparer les méthodes et trouver celle qui convient à ta vie.', descWo: 'Comparer méthodes yi ak gis bi la gëna nekk.', route: '/bibliotheque/1' },
+      { icon: 'activity', iconSet: 'feather', title: 'Suivi du cycle et symptômes', titleWo: 'Topp sa cycle', desc: 'Repérer les irrégularités et mieux dialoguer avec un professionnel.', descWo: 'Xam soppeeku yi te wax ko ak dokteur bi.', route: '/bibliotheque/25' },
+      { icon: 'users', iconSet: 'feather', title: 'Santé sexuelle et couple', titleWo: 'Wér ci séy', desc: 'Communication, plaisir et prévention dans une vie intime épanouie.', descWo: 'Waxtaan, neex ak jiitu ci sa dund intime.', route: '/bibliotheque/136' },
     ],
     sports: [
       { name: 'Renforcement musculaire', nameWo: 'Dëgg matt', icon: 'activity', iconSet: 'feather', note: 'Énergie et posture au quotidien', noteWo: 'Doole ak position bu baax' },
@@ -104,9 +104,9 @@ const STAGE_DATA: Record<
     subWo: 'Gàtt, wuute ak ginnaaw doom',
     color: '#8B6E6E',
     activities: [
-      { icon: 'heart', iconSet: 'feather', title: 'Suivi prénatal', titleWo: 'Gis-gis ci kanam', desc: 'Consultations régulières et surveillance de la santé maternelle.', descWo: 'Gis-gis yu dëgëër ak control ci wér yaay.' },
-      { icon: 'activity', iconSet: 'feather', title: 'Préparation à la naissance', titleWo: 'Dëggël wuute', desc: 'Techniques de respiration, massage et préparation mentale.', descWo: 'Yëgël émul, pétrissage ak dëggël xol.' },
-      { icon: 'shield', iconSet: 'feather', title: 'Nutrition prénatale', titleWo: 'Lekk bu baax', desc: 'Alimentation équilibrée et suppléments recommandés.', descWo: 'Lekk yu dëgëër ak compléments yu jëm.' },
+      { icon: 'heart', iconSet: 'feather', title: 'Suivi prénatal', titleWo: 'Gis-gis ci kanam', desc: 'Consultations régulières et surveillance de la santé maternelle.', descWo: 'Gis-gis yu dëgëër ak control ci wér yaay.', route: '/bibliotheque/127' },
+      { icon: 'activity', iconSet: 'feather', title: 'Préparation à la naissance', titleWo: 'Dëggël wuute', desc: 'Techniques de respiration, massage et préparation mentale.', descWo: 'Yëgël émul, pétrissage ak dëggël xol.', route: '/bibliotheque/132' },
+      { icon: 'shield', iconSet: 'feather', title: 'Nutrition prénatale', titleWo: 'Lekk bu baax', desc: 'Alimentation équilibrée et suppléments recommandés.', descWo: 'Lekk yu dëgëër ak compléments yu jëm.', route: '/bibliotheque/2' },
     ],
     sports: [
       { name: 'Yoga prénatal', nameWo: 'Yoga ci gàtt', icon: 'activity', iconSet: 'feather', note: 'Adapté aux trimestres', noteWo: 'Dëggël ci kàddu yi' },
@@ -129,9 +129,9 @@ const STAGE_DATA: Record<
     subWo: 'Ménopause, xam-xam ak bàyyeef',
     color: '#5C7C6B',
     activities: [
-      { icon: 'activity', iconSet: 'feather', title: 'Gestion des symptômes', titleWo: 'Xaar xewël yi', desc: 'Bouffées de chaleur, troubles du sommeil et solutions naturelles.', descWo: 'Tangal, wacc nataal ak dëggër yi ci kanam.' },
-      { icon: 'heart', iconSet: 'feather', title: 'Santé osseuse', titleWo: 'Wér si buur yi', desc: 'Prévention de l\'ostéoporose par l\'alimentation et l\'exercice.', descWo: 'Jiitu ostéoporose ak lekk ak jëf.' },
-      { icon: 'shield', iconSet: 'feather', title: 'Santé cardiovasculaire', titleWo: 'Wér jant bi', desc: 'Suivi tensionnel, cholestérol et mode de vie sain.', descWo: 'Gis-gis tension, cholestérol ak wer bu baax.' },
+      { icon: 'activity', iconSet: 'feather', title: 'Gestion des symptômes', titleWo: 'Xaar xewël yi', desc: 'Bouffées de chaleur, troubles du sommeil et solutions naturelles.', descWo: 'Tangal, wacc nataal ak dëggër yi ci kanam.', route: '/bibliotheque/21' },
+      { icon: 'heart', iconSet: 'feather', title: 'Santé osseuse', titleWo: 'Wér si buur yi', desc: 'Prévention de l\'ostéoporose par l\'alimentation et l\'exercice.', descWo: 'Jiitu ostéoporose ak lekk ak jëf.', route: '/bibliotheque/137' },
+      { icon: 'shield', iconSet: 'feather', title: 'Santé cardiovasculaire', titleWo: 'Wér jant bi', desc: 'Suivi tensionnel, cholestérol et mode de vie sain.', descWo: 'Gis-gis tension, cholestérol ak wer bu baax.', route: '/bibliotheque/138' },
     ],
     sports: [
       { name: 'Pilates', nameWo: 'Pilates', icon: 'activity', iconSet: 'feather', note: 'Force, posture et équilibre', noteWo: 'Dëgg, position ak equilibre' },
@@ -248,7 +248,11 @@ export default function LifeStageDetailScreen() {
             }
           >
             {data.activities.map((act, i) => (
-              <View key={i} style={styles.listCard}>
+              <Pressable
+                key={i}
+                style={styles.listCard}
+                onPress={() => router.push(act.route as never)}
+              >
                 <View style={[styles.listCardIcon, { backgroundColor: `${data.color}15` }]}>
                   <SectionIcon icon={act.icon} iconSet={act.iconSet} color={data.color} size={18} />
                 </View>
@@ -256,7 +260,8 @@ export default function LifeStageDetailScreen() {
                   <Text style={styles.listCardTitle}>{wo ? act.titleWo : act.title}</Text>
                   <Text style={styles.listCardDesc}>{wo ? act.descWo : act.desc}</Text>
                 </View>
-              </View>
+                <Feather name="chevron-right" size={16} color={`${BASE.cocoa}40`} />
+              </Pressable>
             ))}
           </Section>
 

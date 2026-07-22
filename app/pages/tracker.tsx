@@ -75,6 +75,22 @@ function formatMonthYear(date: Date) {
   }).format(date);
 }
 
+// Regroupe la grille en semaines de 7 cases exactement : un flexWrap avec des
+// largeurs en % et un gap dépasse 100% de conteneur (7 * 13.2% + 6 gaps), ce
+// qui fait passer certaines lignes à 6 colonnes au lieu de 7 et désaligne le
+// calendrier vis-à-vis de l'entête des jours de la semaine.
+function chunkIntoWeeks(days: (Date | null)[]): (Date | null)[][] {
+  const weeks: (Date | null)[][] = [];
+  for (let i = 0; i < days.length; i += 7) {
+    weeks.push(days.slice(i, i + 7));
+  }
+  const lastWeek = weeks[weeks.length - 1];
+  while (lastWeek && lastWeek.length < 7) {
+    lastWeek.push(null);
+  }
+  return weeks;
+}
+
 function addDays(date: Date, days: number): Date {
   const result = new Date(date);
   result.setDate(result.getDate() + days);
@@ -438,8 +454,14 @@ export default function TrackerScreen() {
     return rows;
   }, [today, wo]);
 
-  const periodPickerDays = useMemo(() => getDaysForMonth(periodPickerMonth), [periodPickerMonth]);
-  const viewMonthDays = useMemo(() => getDaysForMonthMondayFirst(viewMonth), [viewMonth]);
+  const periodPickerWeeks = useMemo(
+    () => chunkIntoWeeks(getDaysForMonth(periodPickerMonth)),
+    [periodPickerMonth],
+  );
+  const viewMonthWeeks = useMemo(
+    () => chunkIntoWeeks(getDaysForMonthMondayFirst(viewMonth)),
+    [viewMonth],
+  );
   const periodDatesSet = useMemo(() => new Set(cd.periodDates || []), [cd.periodDates]);
 
   const views: TrackerView[] =
@@ -650,52 +672,56 @@ export default function TrackerScreen() {
               </View>
 
               <View style={styles.periodDaysWrap}>
-                {viewMonthDays.map((day, index) => {
-                  if (!day) {
-                    return <View key={`empty-${index}`} style={styles.periodEmptyCell} />;
-                  }
-
-                  const key = toDateKey(day);
-                  const isToday = key === toDateKey(today);
-                  const isPeriodDay = periodDatesSet.has(key);
-                  const isPredictedOvulation = key === predictedOvulationDateKey;
-                  const isFertileDay = !isPeriodDay && (isPredictedOvulation || isOvulationDay(day));
-
-                  return (
-                    <Pressable
-                      key={key}
-                      onPress={() => togglePeriodDate(key)}
-                      style={[
-                        styles.periodDayCell,
-                        isToday && !isPeriodDay && styles.periodDayCellToday,
-                        isFertileDay && styles.periodDayCellFertile,
-                        isPredictedOvulation && styles.periodDayCellOvulation,
-                        isPeriodDay && styles.periodDayCellPeriod,
-                      ]}
-                      accessibilityRole="button"
-                      accessibilityLabel={
-                        isPeriodDay
-                          ? `Retirer le ${day.getDate()} des jours de règles`
-                          : isPredictedOvulation
-                            ? `${day.getDate()} : prévision du jour de l'ovulation`
-                            : isFertileDay
-                              ? `${day.getDate()} : jour prévu dans la fenêtre fertile`
-                              : `Marquer le ${day.getDate()} comme jour de règles`
+                {viewMonthWeeks.map((week, weekIndex) => (
+                  <View key={`week-${weekIndex}`} style={styles.periodWeekDataRow}>
+                    {week.map((day, dayIndex) => {
+                      if (!day) {
+                        return <View key={`empty-${weekIndex}-${dayIndex}`} style={styles.periodEmptyCell} />;
                       }
-                    >
-                      <Text
-                        style={[
-                          styles.periodDayText,
-                          isToday && !isPeriodDay && styles.periodDayTextToday,
-                          isFertileDay && styles.periodDayTextFertile,
-                          isPeriodDay && styles.periodDayTextSelected,
-                        ]}
-                      >
-                        {day.getDate()}
-                      </Text>
-                    </Pressable>
-                  );
-                })}
+
+                      const key = toDateKey(day);
+                      const isToday = key === toDateKey(today);
+                      const isPeriodDay = periodDatesSet.has(key);
+                      const isPredictedOvulation = key === predictedOvulationDateKey;
+                      const isFertileDay = !isPeriodDay && (isPredictedOvulation || isOvulationDay(day));
+
+                      return (
+                        <Pressable
+                          key={key}
+                          onPress={() => togglePeriodDate(key)}
+                          style={[
+                            styles.periodDayCell,
+                            isToday && !isPeriodDay && styles.periodDayCellToday,
+                            isFertileDay && styles.periodDayCellFertile,
+                            isPredictedOvulation && styles.periodDayCellOvulation,
+                            isPeriodDay && styles.periodDayCellPeriod,
+                          ]}
+                          accessibilityRole="button"
+                          accessibilityLabel={
+                            isPeriodDay
+                              ? `Retirer le ${day.getDate()} des jours de règles`
+                              : isPredictedOvulation
+                                ? `${day.getDate()} : prévision du jour de l'ovulation`
+                                : isFertileDay
+                                  ? `${day.getDate()} : jour prévu dans la fenêtre fertile`
+                                  : `Marquer le ${day.getDate()} comme jour de règles`
+                          }
+                        >
+                          <Text
+                            style={[
+                              styles.periodDayText,
+                              isToday && !isPeriodDay && styles.periodDayTextToday,
+                              isFertileDay && styles.periodDayTextFertile,
+                              isPeriodDay && styles.periodDayTextSelected,
+                            ]}
+                          >
+                            {day.getDate()}
+                          </Text>
+                        </Pressable>
+                      );
+                    })}
+                  </View>
+                ))}
               </View>
               <Text style={styles.calendarHint}>
                 {wo
@@ -1003,26 +1029,30 @@ export default function TrackerScreen() {
               ))}
             </View>
             <View style={styles.periodDaysWrap}>
-              {periodPickerDays.map((day, index) => {
-                if (!day) {
-                  return <View key={`empty-${index}`} style={styles.periodEmptyCell} />;
-                }
+              {periodPickerWeeks.map((week, weekIndex) => (
+                <View key={`week-${weekIndex}`} style={styles.periodWeekDataRow}>
+                  {week.map((day, dayIndex) => {
+                    if (!day) {
+                      return <View key={`empty-${weekIndex}-${dayIndex}`} style={styles.periodEmptyCell} />;
+                    }
 
-                const key = toDateKey(day);
-                const isSelected = key === periodSelectedDateKey;
+                    const key = toDateKey(day);
+                    const isSelected = key === periodSelectedDateKey;
 
-                return (
-                  <Pressable
-                    key={key}
-                    style={[styles.periodDayCell, isSelected && styles.periodDayCellSelected]}
-                    onPress={() => setPeriodSelectedDateKey(key)}
-                  >
-                    <Text style={[styles.periodDayText, isSelected && styles.periodDayTextSelected]}>
-                      {day.getDate()}
-                    </Text>
-                  </Pressable>
-                );
-              })}
+                    return (
+                      <Pressable
+                        key={key}
+                        style={[styles.periodDayCell, isSelected && styles.periodDayCellSelected]}
+                        onPress={() => setPeriodSelectedDateKey(key)}
+                      >
+                        <Text style={[styles.periodDayText, isSelected && styles.periodDayTextSelected]}>
+                          {day.getDate()}
+                        </Text>
+                      </Pressable>
+                    );
+                  })}
+                </View>
+              ))}
             </View>
             <Text style={styles.dateLabel}>{periodSelectedDateKey ?? selectedDateKey}</Text>
             <Pressable
@@ -1247,16 +1277,18 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   periodDaysWrap: {
+    gap: 6,
+  },
+  periodWeekDataRow: {
     flexDirection: 'row',
-    flexWrap: 'wrap',
     gap: 6,
   },
   periodEmptyCell: {
-    width: '13.2%',
+    flex: 1,
     aspectRatio: 1,
   },
   periodDayCell: {
-    width: '13.2%',
+    flex: 1,
     aspectRatio: 1,
     borderRadius: 12,
     alignItems: 'center',

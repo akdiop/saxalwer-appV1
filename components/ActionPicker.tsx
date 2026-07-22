@@ -101,6 +101,7 @@ export default function ActionPicker({
       subject: articleTitle,
       subjectId: articleId,
       details: action.label,
+      actionId: action.id,
     });
 
     setIsVisible(false);

@@ -1,5 +1,5 @@
 import { Feather } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import {
   Modal,
@@ -176,6 +176,22 @@ function getDaysForMonth(currentDate: Date) {
   return days;
 }
 
+// Regroupe la grille en semaines de 7 cases exactement : un flexWrap avec des
+// largeurs en % et un gap dépasse 100% de conteneur (7 * 13.2% + 6 gaps), ce
+// qui fait passer certaines lignes à 6 colonnes au lieu de 7 et désaligne le
+// calendrier vis-à-vis de l'entête des jours de la semaine.
+function chunkIntoWeeks(days: (Date | null)[]): (Date | null)[][] {
+  const weeks: (Date | null)[][] = [];
+  for (let i = 0; i < days.length; i += 7) {
+    weeks.push(days.slice(i, i + 7));
+  }
+  const lastWeek = weeks[weeks.length - 1];
+  while (lastWeek && lastWeek.length < 7) {
+    lastWeek.push(null);
+  }
+  return weeks;
+}
+
 function formatMonthYear(date: Date) {
   return new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' }).format(date);
 }
@@ -216,8 +232,235 @@ const TRIMESTER_OVERVIEW = [
   },
 ];
 
+type CalendarMonth = {
+  id: number | 'naissance' | 'postpartum';
+  labelFr: string;
+  labelWo: string;
+  icon: 'gift' | 'heart';
+  itemsFr: string[];
+  itemsWo: string[];
+  detailFr: string;
+  detailWo: string;
+};
+
+// Calendrier mois par mois inspiré des calendriers de grossesse classiques,
+// adapté au contexte ouest-africain : consultations prénatales (CPN,
+// terminologie courante en Afrique francophone) plutôt que les démarches
+// administratives françaises (CPAM/CAF), en lien avec les checklists déjà
+// présentes dans data/pregnancyChecklists.ts.
+const PREGNANCY_CALENDAR: CalendarMonth[] = [
+  {
+    id: 1,
+    labelFr: 'Mois 1',
+    labelWo: 'Weer 1',
+    icon: 'gift',
+    itemsFr: [
+      '1er rendez-vous de suivi de grossesse',
+      "Démarrer l'acide folique si pas déjà commencé",
+    ],
+    itemsWo: [
+      'Rendez-vous bu njëkk ci topptoo gàtt',
+      "Tàmbali acide folique su nga ko tàmbaliwul",
+    ],
+    detailFr:
+      "Ce premier rendez-vous confirme la grossesse et calcule ton terme prévu. La sage-femme ou le médecin vérifie tes antécédents médicaux, ta tension artérielle, ton poids, et prescrit un bilan sanguin initial (groupe sanguin, recherche d'anémie, VIH, syphilis, hépatite B). C'est aussi le moment de commencer l'acide folique si ce n'est pas déjà fait : il réduit fortement le risque de malformations du système nerveux du bébé. Ce rendez-vous n'est pas une formalité — il pose les bases de tout le suivi qui va suivre. La première échographie, réalisée entre 11 et 13 semaines, arrive un peu plus tard (voir Mois 3).",
+    detailWo:
+      "Rendez-vous bii bu njëkk mooy wóoral gàtt bi te lim bésu muñ bi. Sage-femme walla dokkeer dafay seetu say feebar yu jëkk, tension, peesu, te digal bilan deret bu njëkk (groupe sanguin, anémie, VIH, syphilis, hépatite B). Waxtu itam ngir tàmbali acide folique su nga ko tàmbaliwul : dafay wàññi lool risque malformations système nerveux doom ji. Rendez-vous bii du rekk formalité — moo di sos base bu topptoo bépp buy topp. Échographie bu njëkk, ñu koy def diggante 11 ba 13 weer, dana ñëw léegi (xool Weer 3).",
+  },
+  {
+    id: 2,
+    labelFr: 'Mois 2',
+    labelWo: 'Weer 2',
+    icon: 'gift',
+    itemsFr: [
+      '2e consultation prénatale (CPN2)',
+      'Vaccin antitétanique si nécessaire',
+      'Bilan sanguin (groupe sanguin, VIH, syphilis, hépatite)',
+    ],
+    itemsWo: [
+      'Ñaareelu consultation prénatale (CPN2)',
+      'Vaccin antitétanique su soxla',
+      'Bilan deret (groupe sanguin, VIH, syphilis, hépatite)',
+    ],
+    detailFr:
+      "Cette consultation vérifie que la grossesse évolue normalement : prise de poids, tension, présence de sucre ou de protéines dans les urines (signes précoces possibles de diabète gestationnel ou de pré-éclampsie). Le vaccin antitétanique protège la mère et le bébé du tétanos néonatal, un risque réel lors de l'accouchement si la mère n'est pas à jour — c'est un geste simple qui sauve des vies. Le bilan sanguin complet permet de dépister et traiter tôt une infection qui pourrait affecter la grossesse si elle passait inaperçue.",
+    detailWo:
+      "Consultation bii dafay seetu ndax gàtt bi di jaar bu jub : yokku peesu, tension, sukër walla protéines ci saw (siin yu njëkk yu mën a wone diabète gestationnel walla pré-éclampsie). Vaccin antitétanique dafay aar ndëy ji ak doom ji ci tétanos néonatal, ab risque bu wóor ci wàll bi su ndëy ji àndul ci vaccin bi — ab jëf bu yomb buy musal dund. Bilan deret bu mat dafay tax ñu gis te faj gaaw feebar bu mën a laal gàtt bi su ñu ko gisul.",
+  },
+  {
+    id: 3,
+    labelFr: 'Mois 3',
+    labelWo: 'Weer 3',
+    icon: 'gift',
+    itemsFr: [
+      '3e consultation prénatale (CPN3)',
+      '1ère échographie (11 à 13 semaines) : confirme le terme et le nombre de bébés',
+      'Fin du premier trimestre : le risque de fausse couche diminue',
+    ],
+    itemsWo: [
+      'Ñettelu consultation prénatale (CPN3)',
+      'Échographie bu njëkk (11 ba 13 weer) : wóoral bésu muñ ak ñaata doom',
+      'Mujj njëkk trimestre : risque fausse couche dafay wàññi',
+    ],
+    detailFr:
+      "La première échographie, réalisée entre 11 et 13 semaines, confirme le nombre de bébés, l'âge exact de la grossesse et permet un premier dépistage. À ce stade, le risque de fausse couche a par ailleurs fortement diminué, ce qui rassure beaucoup de femmes. La consultation prénatale poursuit la surveillance de routine : tension, poids, hauteur utérine, et souvent les premiers bruits du cœur du bébé au doppler — un moment souvent très émouvant. C'est aussi un bon moment pour poser toutes tes questions sur l'alimentation, le repos et les signes qui doivent alerter, pendant que le suivi est encore mensuel et que tu as du temps pour digérer les informations.",
+    detailWo:
+      "Échographie bu njëkk, ñu koy def diggante 11 ba 13 weer, dafay wóoral ñaata doom, at bu wóor bu gàtt bi te def dépistage bu njëkk. Ci etap bii, risque fausse couche dafa wàññi lool, loolu dafay dalal jigéen yu bare. Consultation prénatale dafay wéy topptoo bu sax : tension, peesu, hauteur utérine, te lu bari xolu doom bi day feeñ ci doppler bu njëkk — waxtu buy soppeeku xol lool. Waxtu bu baax itam ngir laaj say laaj yépp ci lekk, noflaay ak siin yi war a jagléel, bu topptoo bi di sax mensuel te am nga jamono ngir dégg xibaar yi.",
+  },
+  {
+    id: 4,
+    labelFr: 'Mois 4',
+    labelWo: 'Weer 4',
+    icon: 'gift',
+    itemsFr: [
+      '4e consultation prénatale (CPN4)',
+      'Suivi du poids et de la tension artérielle',
+    ],
+    itemsWo: [
+      'Ñeenteelu consultation prénatale (CPN4)',
+      'Topptoo peesu ak tension',
+    ],
+    detailFr:
+      "Consultation de routine : la hauteur utérine et le rythme cardiaque fœtal confirment une croissance normale du bébé. La tension artérielle est surveillée de très près, car les premiers signes de pré-éclampsie (tension élevée, gonflements inhabituels) peuvent commencer à apparaître à partir de ce trimestre chez certaines femmes — les repérer tôt permet une prise en charge avant que la situation ne devienne dangereuse pour la mère ou le bébé.",
+    detailWo:
+      "Consultation bu routine : hauteur utérine ak rythme cardiaque fœtal dañuy wóoral ne doom ji dafay yokku bu jub. Tension dañu koy topptoo bu jege lool, ndax siin yu njëkk yu pré-éclampsie (tension buy yokku, newet buy ràññeeku) mën nañu tàmbali feeñ li dale trimestre bii ci yenn jigéen — gis leen gaaw dafay tax topptoo balaa mbir mi soxor ngir ndëy ji walla doom ji.",
+  },
+  {
+    id: 5,
+    labelFr: 'Mois 5',
+    labelWo: 'Weer 5',
+    icon: 'gift',
+    itemsFr: [
+      'Échographie du 2e trimestre (autour de 22 semaines)',
+      'Premiers mouvements du bébé souvent ressentis',
+    ],
+    itemsWo: [
+      'Échographie ñaareelu trimestre (li tollu 22 weer)',
+      'Jëkk yëngu-yëngu yu sa doom, lu bari yëg nañu ko',
+    ],
+    detailFr:
+      "L'échographie du 2e trimestre (autour de 22 semaines) est l'une des plus importantes de toute la grossesse : elle vérifie la morphologie complète du bébé (cœur, cerveau, organes, membres), sa croissance, la position du placenta et la quantité de liquide amniotique. Elle permet de repérer précocement certaines anomalies qui, détectées tôt, peuvent parfois être suivies ou traitées. C'est aussi souvent le moment où l'on peut connaître le sexe du bébé, si tu le souhaites. Les premiers mouvements ressentis à ce stade sont un signe rassurant de bonne vitalité.",
+    detailWo:
+      "Échographie ñaareelu trimestre (li tollu 22 weer) mooy benn ci yi gëna am solo ci gàtt gi yépp : dafay seetu morphologie doom ji bu mat (xol, yuur, organes, loxo-tank), yokkuam, position placenta bi ak lim liquide amniotique bi. Dafay tax ñu gis gaaw yenn anomalies yu, su ñu leen gisee gaaw, mën nañu leen topptoo walla faj. Waxtu itam bu bari ñuy xam sexe doom ji, su nga ko bëggee. Jëkk yëngu-yëngu yu ñu yëg ci etap bii, siin bu dalal la ci vitalité bu baax.",
+  },
+  {
+    id: 6,
+    labelFr: 'Mois 6',
+    labelWo: 'Weer 6',
+    icon: 'gift',
+    itemsFr: [
+      'Consultation avec ta sage-femme ou ton gynécologue-obstétricien',
+      'Test de dépistage du diabète gestationnel si recommandé',
+    ],
+    itemsWo: [
+      'Consultation ak sa sage-femme walla sa gynécologue-obstétricien',
+      'Test diabète gestationnel su ñu ko digal',
+    ],
+    detailFr:
+      "Le test de dépistage du diabète gestationnel est proposé à ce stade car le risque devient plus élevé au 3e trimestre. Un diabète gestationnel non dépisté peut entraîner un bébé anormalement gros à la naissance et des complications à l'accouchement (césarienne, difficultés lors de la sortie du bébé) — mais bien suivi et adapté par l'alimentation ou un traitement simple, il se gère très bien et n'empêche pas d'avoir une grossesse et un accouchement normaux.",
+    detailWo:
+      "Test dépistage diabète gestationnel, ñu koy proposer ci etap bii ndax risque bi dafay yokku ci ñetteelu trimestre. Diabète gestationnel bu ñu gisul mën na jur doom ju réy lool ci fànnaan te jafe-jafe ci wàll bi (césarienne, jafe-jafe ci génn doom ji) — waaye su ñu ko toppee bu baax te jubbanti ko ak lekk walla garab bu yomb, dañu koy yóbbu bu baax te du tere am gàtt ak wàll bu normal.",
+  },
+  {
+    id: 7,
+    labelFr: 'Mois 7',
+    labelWo: 'Weer 7',
+    icon: 'gift',
+    itemsFr: [
+      'Consultation + échographie de contrôle',
+      'Bon moment pour préparer ta valise de maternité (voir Checklists)',
+    ],
+    itemsWo: [
+      'Consultation + échographie contrôle',
+      'Waxtu bu baax ngir waajal sa valise maternité (xool Checklists)',
+    ],
+    detailFr:
+      "La consultation et l'échographie de contrôle vérifient la croissance du bébé, la quantité de liquide amniotique et la position du placenta. C'est un bon moment pour préparer ta valise de maternité (voir la checklist dédiée dans l'onglet Checklists) : mieux vaut l'avoir prête plusieurs semaines à l'avance, car le travail peut parfois commencer plus tôt que prévu. C'est aussi le moment de commencer à réfléchir à ton plan de naissance : tes souhaits, tes craintes, les personnes que tu veux à tes côtés.",
+    detailWo:
+      "Consultation ak échographie contrôle dañuy seetu yokkuam doom ji, lim liquide amniotique ak position placenta bi. Waxtu bu baax ngir waajal sa valise maternité (xool checklist bi ci onglet Checklists) : gën na nga ko waajal ay weer balaa, ndax sori bi mën na tàmbali balaa waxtu bi ñu digal. Waxtu itam ngir tàmbali xalaat ci sa plan de naissance : say bëgg-bëgg, say ragal, ñi nga bëgg ci sa wet.",
+  },
+  {
+    id: 8,
+    labelFr: 'Mois 8',
+    labelWo: 'Weer 8',
+    icon: 'gift',
+    itemsFr: [
+      'Consultations plus rapprochées',
+      'Discuter de ton plan de naissance avec ton équipe soignante',
+    ],
+    itemsWo: [
+      'Consultations yu gën a jege',
+      'Waxtaane sa plan de naissance ak sa équipe soignante',
+    ],
+    detailFr:
+      "Les consultations se rapprochent (souvent toutes les deux semaines) car le risque de complications augmente en fin de grossesse et nécessite une surveillance plus fine : tension, position du bébé, contractions éventuelles. C'est le moment de finaliser ton plan de naissance avec ta sage-femme ou ton gynécologue-obstétricien : qui t'accompagnera, où accoucher, tes souhaits pour l'accouchement (position, gestion de la douleur, présence d'un proche) — en discuter à l'avance évite bien des malentendus le jour J.",
+    detailWo:
+      "Consultations yi dañuy gën a jege (lu bari ci ñaari weer) ndax risque complications dafay yokku ci mujjug gàtt te laaj topptoo bu gën a jub : tension, position doom ji, contractions su amee. Waxtu ngir jeexal sa plan de naissance ak sa sage-femme walla sa gynécologue-obstétricien : ku lay ànd, fu nga wara wàll, say bëgg-bëgg ngir wàll bi (position, yóbbu metit, teewaayu ku la bokk) — waxtaane ko njëkk dafay moytu bare ñàkk-déggoo bés bi.",
+  },
+  {
+    id: 9,
+    labelFr: 'Mois 9',
+    labelWo: 'Weer 9',
+    icon: 'gift',
+    itemsFr: [
+      'Dernière consultation avant l\'accouchement',
+      'Repérer les signes du travail, prête à partir pour la maternité',
+    ],
+    itemsWo: [
+      'Mujj consultation balaa fànnaan',
+      'Xàmmee siin sori, waajal dem maternité',
+    ],
+    detailFr:
+      "La dernière consultation avant l'accouchement vérifie la position du bébé, l'état du col si nécessaire, et confirme que tout est prêt. Apprends à reconnaître les signes du travail : contractions régulières et de plus en plus rapprochées et douloureuses, perte du bouchon muqueux, perte des eaux, ou saignement — et sache dans quels cas partir immédiatement pour la maternité plutôt que d'attendre. Garde le contact de ta sage-femme ou du service de maternité à portée de main.",
+    detailWo:
+      "Mujj consultation balaa fànnaan dafay seetu position doom ji, ëtatu col bi su soxla, te wóoral ne lépp waajal na. Jàngal xàmmee siin sori : contractions yu sax te di gën a jege te gën a metti, génn bouchon muqueux, génn ndox, walla deret — te xam ban jataay nga war a jëm gaaw maternité, du xaar. Denc lëkkalekaayu sa sage-femme walla service maternité bu jege sa loxo.",
+  },
+  {
+    id: 'naissance',
+    labelFr: 'Naissance',
+    labelWo: 'Fànnaan',
+    icon: 'gift',
+    itemsFr: [
+      'Déclaration de naissance à faire dans les jours suivant l\'accouchement',
+      'Premier examen du nouveau-né',
+    ],
+    itemsWo: [
+      'Déclaration fànnaan bu war a def ci bés yi topp wàll bi',
+      'Seetukaay bu njëkk bu xale bu bees juddu',
+    ],
+    detailFr:
+      "Dans les jours qui suivent la naissance, la déclaration de naissance doit être faite auprès de l'état civil pour que ton bébé ait une existence légale (acte de naissance, futur accès à l'école et aux soins) — ne la reporte pas, les démarches sont plus compliquées après le délai légal. Le nouveau-né bénéficie aussi d'un premier examen médical complet (poids, taille, réflexes, dépistages néonatals) avant la sortie de la maternité, pour s'assurer que tout va bien dès les premières heures de vie.",
+    detailWo:
+      "Ci bés yi topp wàll bi, déclaration fànnaan war na ñu ko def ci état civil ngir doom ji am existence légal (acte de naissance, ëllëg àgg jàngu ak faju) — bul ko yeexal, jëf yi dañuy gën a jafe ginnaaw délai légal bi. Xale bu bees juddu dañu koy def itam seetukaay médical bu mat (peesu, taille, réflexes, dépistages néonatals) balaa génn maternité, ngir wóor ne lépp baax na li dale waxtu yu njëkk yu dund.",
+  },
+  {
+    id: 'postpartum',
+    labelFr: 'Post-accouchement',
+    labelWo: 'Ginnaaw wàll',
+    icon: 'heart',
+    itemsFr: [
+      'Visite post-natale 6 à 8 semaines après l\'accouchement',
+      'Discuter de la contraception avec ta sage-femme',
+    ],
+    itemsWo: [
+      'Seetu post-natale 6 ba 8 weer ginnaaw wàll',
+      'Waxtaane contraception ak sa sage-femme',
+    ],
+    detailFr:
+      "La visite postnatale, 6 à 8 semaines après l'accouchement, vérifie ta récupération physique (cicatrisation, saignements, tonus du périnée) et ton état émotionnel (dépistage du baby blues ou d'une éventuelle dépression post-partum, qu'il ne faut jamais banaliser). C'est aussi le moment de discuter de la contraception adaptée à ta situation : la fertilité peut revenir avant le retour des règles, surtout si l'allaitement n'est pas exclusif, donc cette conversation ne doit pas être repoussée.",
+    detailWo:
+      "Seetu post-natale, 6 ba 8 weer ginnaaw wàll, dafay seetu récupération sa yaram (wersal, deret, tonus périnée) ak sa ëtatu xol (dépistage baby blues walla dépression post-partum bu mën a am, buñ waru bàyyi bu ñàkk solo). Waxtu itam ngir waxtaane contraception bu jub ci sa nekkin : fertilité bi mën na dellusi laata weer yi dellusi, rawatina su nàmpal bi doon bu mat, kon waxtaan bii warul yeex.",
+  },
+];
+
+function getCurrentCalendarMonthId(week: number): CalendarMonth['id'] {
+  const monthNumber = Math.min(9, Math.max(1, Math.ceil(week / (40 / 9))));
+  return monthNumber;
+}
+
 export default function GrossesseScreen() {
   const router = useRouter();
+  const params = useLocalSearchParams<{ view?: string }>();
   const { userProfile, updateUserProfile, pregnancyData, updatePregnancyData, language, discreteMode } = useApp();
   const wo = language === 'wo';
 
@@ -227,7 +470,15 @@ export default function GrossesseScreen() {
     return next;
   }, []);
 
-  const [view, setView] = useState<PregnancyView>('grossesse');
+  const initialView: PregnancyView =
+    params.view === 'journal' || params.view === 'checklists' ? params.view : 'grossesse';
+  const [view, setView] = useState<PregnancyView>(initialView);
+
+  useEffect(() => {
+    if (params.view === 'journal' || params.view === 'checklists' || params.view === 'grossesse') {
+      setView(params.view);
+    }
+  }, [params.view]);
   const [selectedDateKey, setSelectedDateKey] = useState(() => toDateKey(today));
   const [selectedMood, setSelectedMood] = useState<string | null>(null);
   const [showSymptomLogger, setShowSymptomLogger] = useState(false);
@@ -235,6 +486,7 @@ export default function GrossesseScreen() {
   const [dueDatePickerMonth, setDueDatePickerMonth] = useState(new Date(today.getFullYear(), today.getMonth(), 1));
   const [dueDatePickerSelected, setDueDatePickerSelected] = useState<string | null>(null);
   const [activeChecklistId, setActiveChecklistId] = useState<ChecklistDef['id'] | null>(null);
+  const [activeCalendarMonthId, setActiveCalendarMonthId] = useState<CalendarMonth['id'] | null>(null);
 
   const dueDate = userProfile.pregnancyDueDate || pregnancyData.dueDate;
   const isConfigured = Boolean(dueDate);
@@ -253,8 +505,12 @@ export default function GrossesseScreen() {
 
   const milestone = currentWeek !== null ? getMilestoneForWeek(currentWeek) : null;
   const trimester = currentWeek !== null ? getTrimester(currentWeek) : null;
+  const currentCalendarMonthId = currentWeek !== null ? getCurrentCalendarMonthId(currentWeek) : null;
 
-  const dueDatePickerDays = useMemo(() => getDaysForMonth(dueDatePickerMonth), [dueDatePickerMonth]);
+  const dueDatePickerWeeks = useMemo(
+    () => chunkIntoWeeks(getDaysForMonth(dueDatePickerMonth)),
+    [dueDatePickerMonth],
+  );
 
   const weekPills = useMemo(() => {
     const rows: { key: string; label: string; day: number }[] = [];
@@ -331,6 +587,7 @@ export default function GrossesseScreen() {
   };
 
   const activeChecklist = PREGNANCY_CHECKLISTS.find((def) => def.id === activeChecklistId) ?? null;
+  const activeCalendarMonth = PREGNANCY_CALENDAR.find((m) => m.id === activeCalendarMonthId) ?? null;
 
   return (
     <SafeAreaView style={styles.safe}>
@@ -428,6 +685,19 @@ export default function GrossesseScreen() {
               </View>
             ) : null}
 
+            <Pressable style={styles.journalShortcut} onPress={() => setView('journal')}>
+              <View style={styles.journalShortcutIconWrap}>
+                <Feather name="edit-3" size={18} color={BASE.deepGreen} />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.journalShortcutTitle}>{wo ? 'Bind ci sa journal' : 'Écrire dans mon journal'}</Text>
+                <Text style={styles.journalShortcutDesc}>
+                  {wo ? 'Humeur ak jangoro yu bés bi' : "Humeur et symptômes du jour"}
+                </Text>
+              </View>
+              <Feather name="chevron-right" size={18} color={`${BASE.cocoa}55`} />
+            </Pressable>
+
             <View style={{ gap: 10 }}>
               <Text style={styles.sectionHeading}>{wo ? 'Ñetti trimestre yi' : 'Les trois trimestres'}</Text>
               <HorizontalScroll itemMinWidth={230} gap={12}>
@@ -441,6 +711,43 @@ export default function GrossesseScreen() {
                     <Text style={styles.phaseDesc}>{wo ? t.descWo : t.desc}</Text>
                   </View>
                 ))}
+              </HorizontalScroll>
+            </View>
+
+            <View style={{ gap: 10 }}>
+              <Text style={styles.sectionHeading}>{wo ? 'Calendrier bu Gàtt' : 'Calendrier de Grossesse'}</Text>
+              <HorizontalScroll itemMinWidth={190} gap={10}>
+                {PREGNANCY_CALENDAR.map((m) => {
+                  const isActive = currentCalendarMonthId === m.id;
+                  return (
+                    <Pressable
+                      key={m.id}
+                      onPress={() => setActiveCalendarMonthId(m.id)}
+                      style={[styles.calendarMonthCard, isActive && styles.calendarMonthCardActive]}
+                    >
+                      <View style={[styles.calendarMonthIconWrap, isActive && styles.calendarMonthIconWrapActive]}>
+                        {typeof m.id === 'number' ? (
+                          <Text style={[styles.calendarMonthNumber, isActive && styles.calendarMonthNumberActive]}>{m.id}</Text>
+                        ) : (
+                          <Feather name={m.icon} size={16} color={isActive ? '#fff' : BASE.copper} />
+                        )}
+                      </View>
+                      <Text style={styles.calendarMonthLabel}>{wo ? m.labelWo : m.labelFr}</Text>
+                      <View style={{ gap: 4 }}>
+                        {(wo ? m.itemsWo : m.itemsFr).map((item, idx) => (
+                          <View key={idx} style={styles.calendarMonthBulletRow}>
+                            <View style={styles.calendarMonthBulletDot} />
+                            <Text style={styles.calendarMonthBulletText}>{item}</Text>
+                          </View>
+                        ))}
+                      </View>
+                      <View style={styles.calendarMonthMoreRow}>
+                        <Text style={styles.calendarMonthMoreText}>{wo ? 'Gën a xam' : 'En savoir plus'}</Text>
+                        <Feather name="chevron-right" size={14} color={BASE.copper} />
+                      </View>
+                    </Pressable>
+                  );
+                })}
               </HorizontalScroll>
             </View>
           </View>
@@ -574,24 +881,28 @@ export default function GrossesseScreen() {
               ))}
             </View>
             <View style={styles.periodDaysWrap}>
-              {dueDatePickerDays.map((day, index) => {
-                if (!day) {
-                  return <View key={`empty-${index}`} style={styles.periodEmptyCell} />;
-                }
+              {dueDatePickerWeeks.map((week, weekIndex) => (
+                <View key={`week-${weekIndex}`} style={styles.periodWeekDataRow}>
+                  {week.map((day, dayIndex) => {
+                    if (!day) {
+                      return <View key={`empty-${weekIndex}-${dayIndex}`} style={styles.periodEmptyCell} />;
+                    }
 
-                const key = toDateKey(day);
-                const isSelected = key === dueDatePickerSelected;
+                    const key = toDateKey(day);
+                    const isSelected = key === dueDatePickerSelected;
 
-                return (
-                  <Pressable
-                    key={key}
-                    style={[styles.periodDayCell, isSelected && styles.periodDayCellSelected]}
-                    onPress={() => setDueDatePickerSelected(key)}
-                  >
-                    <Text style={[styles.periodDayText, isSelected && styles.periodDayTextSelected]}>{day.getDate()}</Text>
-                  </Pressable>
-                );
-              })}
+                    return (
+                      <Pressable
+                        key={key}
+                        style={[styles.periodDayCell, isSelected && styles.periodDayCellSelected]}
+                        onPress={() => setDueDatePickerSelected(key)}
+                      >
+                        <Text style={[styles.periodDayText, isSelected && styles.periodDayTextSelected]}>{day.getDate()}</Text>
+                      </Pressable>
+                    );
+                  })}
+                </View>
+              ))}
             </View>
             <Text style={styles.dateLabel}>{dueDatePickerSelected ?? (wo ? 'Tannal bés bi' : 'Choisis une date')}</Text>
             <Pressable style={styles.primaryBtn} onPress={saveDueDate}>
@@ -649,6 +960,45 @@ export default function GrossesseScreen() {
                   </View>
                 </View>
               ))}
+            </ScrollView>
+          </View>
+        </View>
+      </Modal>
+
+      <Modal
+        visible={Boolean(activeCalendarMonth)}
+        transparent
+        animationType="slide"
+        onRequestClose={() => setActiveCalendarMonthId(null)}
+      >
+        <View style={styles.modalBg}>
+          <View style={styles.calendarDetailCard}>
+            <View style={styles.calendarDetailHeader}>
+              <Text style={styles.cardTitle}>
+                {activeCalendarMonth ? (wo ? activeCalendarMonth.labelWo : activeCalendarMonth.labelFr) : ''}
+              </Text>
+              <Pressable
+                onPress={() => setActiveCalendarMonthId(null)}
+                accessibilityRole="button"
+                accessibilityLabel={wo ? 'Fermal' : 'Fermer'}
+              >
+                <Feather name="x" size={20} color={BASE.cocoa} />
+              </Pressable>
+            </View>
+            <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 12 }}>
+              <Text style={styles.calendarDetailSubheading}>{wo ? 'Lu war a def' : 'Ce qui est prévu'}</Text>
+              <View style={{ gap: 6 }}>
+                {(wo ? activeCalendarMonth?.itemsWo : activeCalendarMonth?.itemsFr)?.map((item, idx) => (
+                  <View key={idx} style={styles.calendarMonthBulletRow}>
+                    <View style={styles.calendarMonthBulletDot} />
+                    <Text style={[styles.calendarMonthBulletText, { fontSize: 13, lineHeight: 19 }]}>{item}</Text>
+                  </View>
+                ))}
+              </View>
+              <Text style={styles.calendarDetailSubheading}>{wo ? 'Lu tax am solo' : 'Pourquoi c\'est important'}</Text>
+              <Text style={styles.calendarDetailText}>
+                {activeCalendarMonth ? (wo ? activeCalendarMonth.detailWo : activeCalendarMonth.detailFr) : ''}
+              </Text>
             </ScrollView>
           </View>
         </View>
@@ -894,16 +1244,18 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   periodDaysWrap: {
+    gap: 6,
+  },
+  periodWeekDataRow: {
     flexDirection: 'row',
-    flexWrap: 'wrap',
     gap: 6,
   },
   periodEmptyCell: {
-    width: '13.2%',
+    flex: 1,
     aspectRatio: 1,
   },
   periodDayCell: {
-    width: '13.2%',
+    flex: 1,
     aspectRatio: 1,
     borderRadius: 12,
     alignItems: 'center',
@@ -1004,6 +1356,127 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: `${BASE.cocoa}99`,
     lineHeight: 17,
+  },
+  journalShortcut: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    backgroundColor: '#fff',
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: `${BASE.cocoa}10`,
+    padding: 14,
+  },
+  journalShortcutIconWrap: {
+    width: 38,
+    height: 38,
+    borderRadius: 19,
+    backgroundColor: `${BASE.deepGreen}12`,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  journalShortcutTitle: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: BASE.deepGreen,
+  },
+  journalShortcutDesc: {
+    fontSize: 12,
+    color: `${BASE.cocoa}88`,
+    marginTop: 2,
+  },
+  calendarMonthCard: {
+    backgroundColor: '#fff',
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: `${BASE.cocoa}10`,
+    padding: 12,
+    gap: 8,
+  },
+  calendarMonthCardActive: {
+    borderColor: BASE.copper,
+    borderWidth: 1.5,
+    backgroundColor: '#FBF3E8',
+  },
+  calendarMonthIconWrap: {
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    backgroundColor: `${BASE.copper}18`,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  calendarMonthIconWrapActive: {
+    backgroundColor: BASE.copper,
+  },
+  calendarMonthNumber: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: BASE.copper,
+  },
+  calendarMonthNumberActive: {
+    color: '#fff',
+  },
+  calendarMonthLabel: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: BASE.deepGreen,
+  },
+  calendarMonthBulletRow: {
+    flexDirection: 'row',
+    gap: 6,
+    alignItems: 'flex-start',
+  },
+  calendarMonthBulletDot: {
+    width: 4,
+    height: 4,
+    borderRadius: 2,
+    backgroundColor: BASE.copper,
+    marginTop: 6,
+  },
+  calendarMonthBulletText: {
+    flex: 1,
+    fontSize: 11,
+    lineHeight: 16,
+    color: `${BASE.cocoa}99`,
+  },
+  calendarMonthMoreRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    marginTop: 2,
+  },
+  calendarMonthMoreText: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: BASE.copper,
+  },
+  calendarDetailCard: {
+    width: '100%',
+    maxHeight: '80%',
+    backgroundColor: '#fff',
+    borderRadius: 20,
+    padding: 18,
+  },
+  calendarDetailHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 12,
+  },
+  calendarDetailText: {
+    fontSize: 14,
+    lineHeight: 21,
+    color: `${BASE.cocoa}CC`,
+  },
+  calendarDetailSubheading: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: BASE.copper,
+    textTransform: 'uppercase',
+    letterSpacing: 0.6,
+    marginTop: 14,
+    marginBottom: 8,
   },
   ghostBtn: {
     marginTop: 4,
