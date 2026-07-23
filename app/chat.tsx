@@ -332,13 +332,65 @@ const URGENT_KEYWORDS = [
   'perds beaucoup de sang',
   'perds connaissance',
   'perdu connaissance',
-  'viol',
-  'agression',
-  'violence',
+  // « viol », « agression », « violence » ne sont plus ici : les violences
+  // basées sur le genre ont désormais leur propre parcours de crise dédié
+  // (detectCrisisIntent), compatissant et orienté ressources, plutôt qu'un
+  // message d'urgence générique.
   'impossible de respirer',
   'mal à respirer',
   'mal a respirer',
 ];
+
+// ⚠️ RESSOURCES À VALIDER AVANT PRODUCTION ⚠️
+// Numéros d'urgence nationaux du Sénégal, vérifiés et stables : SAMU 1515,
+// Police-secours 17, Sapeurs-pompiers 18. AVANT ouverture à de vraies
+// utilisatrices, l'équipe DOIT compléter/valider une ligne d'écoute dédiée
+// (détresse psychologique, violences basées sur le genre) auprès des
+// structures partenaires — ne jamais inventer un numéro de ligne d'aide.
+const SENEGAL_EMERGENCY = {
+  samu: '1515',
+  police: '17',
+  pompiers: '18',
+};
+
+// Détection prioritaire de crise, en tête de tout le pipeline : les idées
+// suicidaires et les violences basées sur le genre (VBG) ne doivent JAMAIS
+// suivre le triage symptôme générique ni partir vers l'assistante distante.
+// Réponse déterministe, compatissante, orientée sécurité.
+type CrisisKind = 'suicide' | 'violence';
+
+const CRISIS_PATTERNS: { kind: CrisisKind; pattern: RegExp }[] = [
+  {
+    kind: 'suicide',
+    pattern:
+      /\b(suicid\w*|me\s*suicider|me\s*tuer|me\s*faire\s*du\s*mal|(?:plus|pu)\s*envie\s*de\s*vivre|envie\s*de\s*mourir|veux\s*mourir|en\s*finir|mettre\s*fin\s*[àa]\s*(?:ma\s*vie|mes\s*jours)|id[ée]es?\s*noires?|me\s*supprimer)\b/i,
+  },
+  {
+    kind: 'violence',
+    pattern:
+      /\b(viol[ée]es?|m'?a\s*viol[ée]e?|me\s*viole|agress[ée]e?|agression|excision|mutilation\s*g[ée]nitale|mgf|mariage\s*forc[ée]?|il\s*me\s*(?:frappe|bat|tape|force|maltraite)|me\s*bat\b|me\s*frappe|battue?|maltrait\w*|abus[ée]?\s*sexuel|violences?|victime)\b/i,
+  },
+];
+
+const detectCrisisIntent = (text: string): CrisisKind | null => {
+  for (const { kind, pattern } of CRISIS_PATTERNS) {
+    if (pattern.test(text)) {
+      return kind;
+    }
+  }
+  return null;
+};
+
+const CRISIS_MESSAGES: Record<CrisisKind, { fr: string; wo: string }> = {
+  suicide: {
+    fr: `Merci de m'avoir confié ça — c'est courageux, et je veux que tu saches que ta vie compte. Ce que tu ressens en ce moment est très lourd, mais tu n'as pas à le porter seule, et cela peut s'apaiser avec de l'aide.\n\nSi tu penses à te faire du mal, parle à quelqu'un maintenant : une personne de confiance près de toi, ou un service d'aide.\n• SAMU (urgences médicales) : ${SENEGAL_EMERGENCY.samu}\n• Danger immédiat : ${SENEGAL_EMERGENCY.police} (police), ou va aux urgences les plus proches.\n\nJe reste là. Si tu veux, dis-moi ce qui pèse le plus en ce moment — sans jugement.`,
+    wo: `Jërëjëf ci sa wóolu ma — fit la, te bëgg naa nga xam ne sa dund am na solo. Li ngay yëg léegi dafa diis lool, waaye doo ko yenu sa bopp, te man na dal ak ndimbal.\n\nSu fekkee dangay xalaat a def sa bopp lu bon, wax ak kenn léegi : nit ku la wóolu, walla benn service ndimbal.\n• SAMU (urgences) : ${SENEGAL_EMERGENCY.samu}\n• Su am risku bu tar : ${SENEGAL_EMERGENCY.police} (alkaati), walla dem urgences yi gën a jege.\n\nMaa ngi fi ak yow. Soo bëggee, wax ma lu la gën a diisal léegi — du ma la àtte.`,
+  },
+  violence: {
+    fr: `Ce que tu vis n'est pas ta faute, et tu as le droit d'être protégée, soignée et écoutée. Merci de ta confiance — ici, c'est confidentiel.\n\nSi tu es en danger immédiat, mets-toi en lieu sûr et appelle le ${SENEGAL_EMERGENCY.police} (police) ou le ${SENEGAL_EMERGENCY.samu} (SAMU).\n\nPour être accompagnée — soins, écoute, tes droits — tu peux te tourner vers une structure de santé ou une association de soutien aux femmes. Je peux t'aider à trouver un lieu près de toi.\n\nTu n'as pas à tout décider maintenant, ni à tout raconter d'un coup. Dis-moi seulement comment je peux t'aider.`,
+    wo: `Li ngay dund du sa tooñ, te am nga yelleef ci nga aar la, faj la te déglu la. Jërëjëf ci sa wóolu — fii, sutura la.\n\nSu fekkee am nga risku bu tar léegi, dem fu wóor te woo ${SENEGAL_EMERGENCY.police} (alkaati) walla ${SENEGAL_EMERGENCY.samu} (SAMU).\n\nNgir ñu dimbali la — faj, déglu, sa yelleef — man nga jëm ci benn ker wu jamm walla benn mbootaay bu dimbali jigéen. Man naa la dimbali gis fu jege ci yow.\n\nDoo war a dogal lépp léegi, doo war a wax lépp benn yoon. Wax ma rekk naka laa la mën a dimbali.`,
+  },
+};
 
 const KEYWORD_MAP: Record<string, number[]> = {
   contraception: [1],
@@ -2043,6 +2095,36 @@ export default function ChatScreen() {
       const resolvedLocationTags = (tags: string[] | null | undefined) =>
         getSensitiveLocationTags(sensitiveOrientation, tags ?? []);
 
+      // Sécurité clinique en priorité absolue : idées suicidaires et violences
+      // basées sur le genre passent avant tout (urgence, questionnaire, sujet
+      // en cours) et ne partent jamais vers l'assistante distante.
+      const crisis = detectCrisisIntent(userText);
+      if (crisis) {
+        symptomFlowRef.current = null;
+        pendingSwitchRef.current = null;
+        pendingTopicRef.current = null;
+        return {
+          id: `bot-${Date.now()}`,
+          role: 'bot',
+          text: adaptText(wo ? CRISIS_MESSAGES[crisis].wo : CRISIS_MESSAGES[crisis].fr, {
+            topic: 'orientation',
+            severity: 'urgence',
+            // Message de crise déjà rédigé et complet : aucun préambule ajouté.
+            skipPreamble: true,
+          }),
+          referToProfessional: true,
+          urgencyLevel: 'urgence',
+          showLocation: true,
+          locationTags: resolvedLocationTags(
+            crisis === 'violence' ? ['Urgences', 'Gynecologie'] : ['Urgences']
+          ),
+          followUpOptions: [
+            { fr: 'Trouver un lieu où je peux être aidée', wo: 'Seet fu ma mën a jotal ndimbal' },
+            { fr: 'Rester et en parler', wo: 'Toog fi te waxtaan' },
+          ],
+        };
+      }
+
       if (hasUrgentSignal(userText)) {
         // L'escalade urgente interrompt tout questionnaire en cours : sans ce
         // nettoyage, le prochain message (même sans rapport) serait avalé
@@ -2785,6 +2867,9 @@ export default function ChatScreen() {
 
       if (
         imageUri ||
+        // Sécurité clinique déterministe : une crise (idées suicidaires, VBG)
+        // ne doit jamais transiter par l'assistante distante.
+        Boolean(detectCrisisIntent(userText)) ||
         hasUrgentSignal(userText) ||
         Boolean(sensitiveIntent) ||
         Boolean(pendingTopicRef.current) ||
