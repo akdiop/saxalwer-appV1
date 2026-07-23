@@ -199,6 +199,38 @@ const FLOW_CANCEL_PATTERN =
   /^\s*(stop|annuler?|laisse\s*tomber|non\s*merci|rien|c'est\s*bon|ça\s*va|autre\s*chose|bàyyi(\s*ko)?)\s*[.!]?\s*$/i;
 
 /**
+ * Marqueur de signalement à la première personne : distingue « j'ai des
+ * bouffées de chaleur » (un vécu réel, à trier) de « quels sont les
+ * traitements pour les bouffées de chaleur » (une question informative qui
+ * MENTIONNE le même mot sans le vivre). Utilisé comme problemSignal pour les
+ * flux dont l'informationalGuard doit rester actif malgré la présence du mot
+ * symptôme dans une question — sinon la simple mention du mot dans une
+ * demande d'information suffit à désactiver le guard et à imposer, à tort, le
+ * questionnaire local plutôt qu'une réponse conversationnelle directe.
+ */
+const FIRST_PERSON_SYMPTOM =
+  /\b(j'ai|j'en\s+ai|je\s+ressens|je\s+souffre|je\s+n'?arrive\s+pas|ça\s+me|ca\s+me|depuis\s+que\s+j'ai|dama|am\s+naa|damay)\b/i;
+
+/**
+ * Tournures informatives génériques (FR + amorce wolof), communes à tous les
+ * sujets : « qu'est-ce que... », « comment soulager... », « que faire si... »,
+ * « existe-t-il... », « pourquoi... », etc. Base commune réutilisée par
+ * l'informationalGuard de chaque flux — cf. buildInfoGuard.
+ */
+const GENERIC_INFO_PATTERNS =
+  "c'est\\s*quoi|qu'est[- ]ce|quel(?:le)?s?\\s+(sont|est)|comment\\s+(soulager|g[ée]rer|faire|traiter|savoir|reconna[iî]tre|[ée]viter|pr[ée]venir)|que(?:l)?\\s*faire|qu[oe]i\\s+faire|existe[- ]t[- ]il|y\\s+a[- ]t[- ]il|peu[tx][- ](on|tu)|combien\\s+de\\s+temps|est[- ]ce\\s+(dangereux|grave|normal)|pourquoi|expli(que|cation)|\\blan\\s*mooy\\b|\\bnaka\\s+la[a]?\\b";
+
+/**
+ * Construit l'informationalGuard d'un flux : la base générique ci-dessus,
+ * plus des tournures propres au sujet (ex. « signes d'ovulation » pour la
+ * fertilité). Toujours combiné à FIRST_PERSON_SYMPTOM comme problemSignal :
+ * un vécu réel à la première personne prime toujours sur la question
+ * informative, même si elle est formulée de façon interrogative.
+ */
+const buildInfoGuard = (extra?: string): RegExp =>
+  new RegExp(extra ? `${GENERIC_INFO_PATTERNS}|${extra}` : GENERIC_INFO_PATTERNS, 'i');
+
+/**
  * Résout le flux de triage applicable à un message, en écartant les demandes
  * purement informatives : « quelles sont les méthodes de contraception ? »
  * mérite une réponse documentaire, pas un questionnaire de symptômes.
@@ -559,6 +591,11 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     leadWo:
       "Dégg naa la. Fièvre man na la jaaxal, waaye ci lu bari yaram wi mooy xeex feebar rekk te du lu réy. Ngir ma gëna la wër, damaa soxla benn repère rekk :",
     trigger: /\b(fièvre|fievre|frissons?)\b/i,
+    // Question purement informative (« à partir de quelle température doit-on
+    // s'inquiéter ? ») → réponse conversationnelle directe, pas le
+    // questionnaire (réservé à un épisode de fièvre vécu maintenant).
+    informationalGuard: buildInfoGuard("temp[ée]rature|s'?inqui[ée]ter|dangereuse?"),
+    problemSignal: FIRST_PERSON_SYMPTOM,
     questionsFr: [
       'As-tu mesuré ta température ? Est-elle élevée (38°C ou plus) ?',
       'As-tu aussi des douleurs dans le bas-ventre ou des pertes inhabituelles ?',
@@ -598,6 +635,8 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     leadWo:
       "Jërëjëf ci sa wax ji, du lu yomb a wax. Metit ci jëkkër dafa bari te ci lu bari am na lu ko waral lu yomb a faj. Ngir ma gëna xam :",
     trigger: /\b(dyspareunie|pénétration|penetration|rapports?.*douleur|douleur.*rapports?|mal.*pendant.*rapports?)\b/i,
+    informationalGuard: buildInfoGuard("causes?\\s+d[eu']"),
+    problemSignal: FIRST_PERSON_SYMPTOM,
     questionsFr: [
       "La douleur est-elle plutôt à l'entrée (brûlure) ou plus profonde ?",
       'As-tu aussi des pertes avec une odeur inhabituelle ou des démangeaisons ?',
@@ -639,7 +678,9 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     // « Quelles sont les méthodes de contraception ? » est une demande
     // d'information, pas un problème à trier : sans signal de problème
     // (oubli, effets, douleur...), on laisse la bibliothèque répondre.
-    informationalGuard: /\b(quelles?|options?|méthodes?|choisir|comparer|comment\s*(ça\s*marche|choisir)|c'est\s*quoi|qu'est[- ]ce)\b/i,
+    // « quels? » (masculin) manquait à côté de « quelles? » (féminin) : une
+    // question au masculin ("quels sont les moyens...") ne matchait pas.
+    informationalGuard: /\b(quel(?:le)?s?|options?|méthodes?|choisir|comparer|comment\s*(ça\s*marche|choisir)|c'est\s*quoi|qu'est[- ]ce)\b/i,
     problemSignal: /\b(oubli\w*|fàtte|effets?|douleurs?|mal|saign\w*|vomi\w*|poitrine|jambe|retard|nausées?)\b/i,
     questionsFr: [
       'As-tu oublié ta pilule, ou ressens-tu des effets depuis que tu la prends ?',
@@ -687,6 +728,11 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     // plus courantes à l'écrit) ne matchaient pas le mot singulier et le
     // message sautait tout le questionnaire de triage.
     trigger: /\b(douleurs?|mal|maux|crampes?|metti|yoor)\b/i,
+    // Trigger volontairement très large ("mal", "douleurs"...) : sans guard,
+    // presque toute question générale sur les douleurs de règles ("qu'est-ce
+    // qui cause...", "comment soulager...") tombait dans le questionnaire.
+    informationalGuard: buildInfoGuard("causes?\\s+d[eu']|origine\\s+d[eu']"),
+    problemSignal: FIRST_PERSON_SYMPTOM,
     questionsFr: [
       'Où ressens-tu cette douleur ? (bas-ventre, poitrine, dos, tête...)',
       'Depuis combien de temps as-tu ces douleurs ?',
@@ -745,6 +791,8 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     // gagner ce flux-ci sur tout message évoquant des pertes, même sans
     // aucun mot lié au sang.
     trigger: /\b(saignements?|saigne|saigner|sang|hémorragies?|taches?|bleeding)\b/i,
+    informationalGuard: buildInfoGuard("causes?\\s+d[eu']|normal(?:es?)?"),
+    problemSignal: FIRST_PERSON_SYMPTOM,
     questionsFr: [
       'Est-ce que ce saignement est en dehors de tes règles habituelles ?',
       'Quelle est la couleur ? (rouge vif, brun, rose)',
@@ -787,6 +835,8 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     leadWo:
       "Lii dafa bari, bul ci rus. Pertes yi dañuy soppiku ci cycle bi, waaye yenn (semm, couleur bu bees, yiir) dañu soxla teg-yëg. Wax ma :",
     trigger: /\b(démangeaisons?|brûlures?|pertes?|odeurs?|gratte|irritations?|mycoses?)\b/i,
+    informationalGuard: buildInfoGuard("causes?\\s+d[eu']|normal(?:es?)?"),
+    problemSignal: FIRST_PERSON_SYMPTOM,
     questionsFr: [
       'Où exactement ? (zone intime, vulve, vagin)',
       "As-tu des pertes inhabituelles (couleur, odeur) ?",
@@ -817,6 +867,8 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     leadWo:
       "Dégg naa ne xaar bi man na la jaaxal. Retard u règles man na am ay causes yu bari : stress, sonn, tukki, coppite ci poids walla lekk, walla ëmb. Dara wóorul ba leegi. Ngir ma la dimbal :",
     trigger: /\b(retards?|règles.*pas|ñàkk.*règles|pas.*règles|absences?|aménorrhée)\b/i,
+    informationalGuard: buildInfoGuard("causes?\\s+d[eu']"),
+    problemSignal: FIRST_PERSON_SYMPTOM,
     questionsFr: [
       'Depuis combien de temps as-tu ce retard de règles ?',
       'As-tu eu des rapports sexuels non protégés récemment ?',
@@ -848,6 +900,15 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     // alternatives à « essa… » car il empêchait toute correspondance quand le
     // mot est collé à une apostrophe mal saisie (« jessaie »).
     trigger: /\b(?:infertilit[ée]|infertile)\b|essa(?:ie|ye)\w*.*(?:enceinte|b[ée]b[ée]|enfant|doom)|arrive\s+pas.*enceinte|tomber\s+enceinte/i,
+    // Question purement informative (« comment tomber enceinte plus vite ? »,
+    // « quels sont les signes d'ovulation ? ») → réponse directe. Un vécu
+    // personnel (« j'essaie depuis X mois ») ne contient aucune de ces
+    // tournures et reste donc traité par le questionnaire, sans dépendre de
+    // FIRST_PERSON_SYMPTOM (qui ne couvre pas « j'essaie »).
+    informationalGuard: buildInfoGuard(
+      "signes?\\s+d'?ovulation|comment\\s+tomber\\s+enceinte|f[ée]condit[ée]|augmenter\\s+(mes\\s+|les\\s+)?chances"
+    ),
+    problemSignal: FIRST_PERSON_SYMPTOM,
     questionsFr: [
       "Depuis combien de mois essayez-vous d'avoir un bébé ?",
       'Tes cycles sont-ils réguliers ?',
@@ -891,6 +952,8 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     leadWo:
       "Nausées yi dañuy sonal, dégg naa la. Dañu bari ci njàlbéenu ëmb waaye it man nañu jóge ci digestion, stress walla sonn. Ngir ma gëna la wër :",
     trigger: /\b(nausées?|vomissements?|vomis|vomir)\b/i,
+    informationalGuard: buildInfoGuard("grossesse|enceinte"),
+    problemSignal: FIRST_PERSON_SYMPTOM,
     questionsFr: [
       "Penses-tu être enceinte, ou sais-tu que tu l'es ?",
       "Arrives-tu à boire et garder de l'eau, ou vomis-tu tout ?",
@@ -933,10 +996,20 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     leadWo:
       "Coppite yii ci yoonu jamono bu yaram bi la bokk, defoo dara bu bon. Te am na solutions yu wóor ci jafe-jafe bu nekk. Ngir ma la digal bu baax :",
     trigger: /\b(bouffées?|chaleurs?|sueurs?|insomnies?|sécheresses?|ménopause|50|45)\b/i,
-    // « C'est quoi la ménopause ? » doit tomber sur la définition/fiche,
-    // pas dérouler un questionnaire de symptômes qu'elle ne décrit pas.
-    informationalGuard: /c'est\s*quoi|qu'est[- ]ce|expli(que|cation)|\blan\s*mooy\b/i,
-    problemSignal: /\b(bouffées?|sueurs?|insomnies?|saign\w*|douleurs?|sécheresses?)\b/i,
+    // Les questions purement informatives (« quels traitements ? », « comment
+    // soulager ? », « que faire contre... ? »...) doivent recevoir une réponse
+    // conversationnelle directe, pas dérouler un questionnaire de symptômes
+    // qu'elle ne décrit pas vivre elle-même. L'ancienne version de ce guard ne
+    // reconnaissait que « c'est quoi »/« qu'est-ce » : toute autre tournure
+    // informative (la grande majorité des questions naturelles) tombait dans
+    // le triage local à tort — c'est ce qui rendait le parcours ménopause
+    // « déconnecté » d'une vraie conversation.
+    informationalGuard:
+      /c'est\s*quoi|qu'est[- ]ce|quelles?\s+sont|quels?\s+(sont|traitements?|rem[èe]des?|solutions?|conseils?)|comment\s+(soulager|g[ée]rer|faire|traiter)|que(?:l|)\s*faire|qu[oe]i\s+faire|existe[- ]t[- ]il|y\s+a[- ]t[- ]il|peu[tx][- ](on|tu)|combien\s+de\s+temps|est[- ]ce\s+(dangereux|grave|normal)|pourquoi|expli(que|cation)|\blan\s*mooy\b|\bnaka\s+la[a]?\b/i,
+    // Le problemSignal exige un vécu à la première personne, pas la simple
+    // présence du mot symptôme (qui apparaît aussi dans une question purement
+    // informative sur ce même symptôme).
+    problemSignal: FIRST_PERSON_SYMPTOM,
     questionsFr: [
       'Quel âge as-tu ? Ces symptômes sont-ils récents ?',
       'Combien de bouffées de chaleur as-tu par jour environ ?',
