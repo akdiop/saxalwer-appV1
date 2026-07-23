@@ -323,7 +323,21 @@ const buildUserPayload = (payload: ChatAssistantRequest) =>
     2
   );
 
+// Journalisation structurée SANS donnée personnelle ni contenu de message :
+// on ne loggue que des métadonnées opérationnelles (issue, latence, modèle,
+// palier de sévérité, type de principal) pour surveiller taux d'erreur et
+// coûts. JAMAIS le texte de la question, le profil, ni l'adresse IP.
+const logEvent = (event: Record<string, unknown>) => {
+  try {
+    console.log(JSON.stringify({ fn: 'chat-assistant', ...event }));
+  } catch {
+    // Un échec de log ne doit jamais interrompre la requête.
+  }
+};
+
 Deno.serve(async (request) => {
+  const startedAt = Date.now();
+
   if (request.method === 'OPTIONS') {
     return new Response('ok', { headers: corsHeaders });
   }
@@ -343,9 +357,11 @@ Deno.serve(async (request) => {
     const bucketKey = callerUserId
       ? `chat-assistant:user:${callerUserId}`
       : `chat-assistant:ip:${getClientIp(request)}`;
+    const principal = callerUserId ? 'user' : 'ip';
     const withinLimit = await checkRateLimit(bucketKey, CHAT_RATE_LIMIT, CHAT_RATE_WINDOW_MS);
 
     if (!withinLimit) {
+      logEvent({ evt: 'ratelimited', principal, ms: Date.now() - startedAt });
       return new Response(JSON.stringify({ error: 'Too many requests, please try again later' }), {
         status: 429,
         headers: {
@@ -370,6 +386,7 @@ Deno.serve(async (request) => {
     }
 
     if (!apiKey) {
+      logEvent({ evt: 'no_api_key' });
       return new Response(
         JSON.stringify({ error: 'AI API key is not configured (set GEMINI_API_KEY, OPENAI_API_KEY or AI_API_KEY)' }),
         {
@@ -465,6 +482,13 @@ Deno.serve(async (request) => {
 
     if (!aiResponse.ok) {
       const errorText = await aiResponse.text();
+      logEvent({
+        evt: 'ai_error',
+        model,
+        status: aiResponse.status,
+        ms: Date.now() - startedAt,
+        details: errorText.slice(0, 300),
+      });
       return new Response(JSON.stringify({ error: 'AI request failed', details: errorText }), {
         status: 502,
         headers: {
@@ -481,6 +505,19 @@ Deno.serve(async (request) => {
     const parsed = typeof content === 'string' ? parseModelJson(content) : null;
     const reply = normalizeReply(parsed ?? DEFAULT_REPLY, articleIds);
 
+    logEvent({
+      evt: 'ok',
+      model,
+      principal,
+      ms: Date.now() - startedAt,
+      topic: reply.topic,
+      severity: reply.severity,
+      articles: reply.articleIds.length,
+      // true si le modèle n'a pas renvoyé de JSON exploitable et qu'on a servi
+      // la réponse de repli — utile pour surveiller la qualité du fournisseur.
+      fallback: !parsed,
+    });
+
     return new Response(JSON.stringify({ reply }), {
       status: 200,
       headers: {
@@ -489,6 +526,11 @@ Deno.serve(async (request) => {
       },
     });
   } catch (error) {
+    logEvent({
+      evt: 'error',
+      ms: Date.now() - startedAt,
+      message: error instanceof Error ? error.message : 'Unknown error',
+    });
     return new Response(
       JSON.stringify({
         error: 'Unexpected server error',

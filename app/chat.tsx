@@ -10,6 +10,7 @@ import {
     Keyboard,
     KeyboardAvoidingView,
     Linking,
+    Modal,
     Platform,
     Pressable,
     SafeAreaView,
@@ -50,6 +51,10 @@ import {
 
 const CHAT_HISTORY_KEY = 'saxalwer_chat_history';
 const CHAT_HISTORY_MAX_MESSAGES = 60;
+// Consentement explicite au traitement des messages par une IA tierce, exigé
+// une seule fois (donnée de santé → base légale nécessaire). Le versionnage de
+// la clé permettra de redemander le consentement si la politique change.
+const AI_CONSENT_KEY = 'saxalwer_ai_consent_v1';
 
 const C = {
   deepGreen: '#1A3C34',
@@ -1755,6 +1760,8 @@ export default function ChatScreen() {
   const [input, setInput] = useState(initialDraft);
   const [messages, setMessages] = useState<Message[]>([]);
   const [historyLoaded, setHistoryLoaded] = useState(false);
+  // null = pas encore chargé ; false = à demander ; true = consentement donné.
+  const [aiConsent, setAiConsent] = useState<boolean | null>(null);
   const [isTyping, setIsTyping] = useState(false);
   const [showChips, setShowChips] = useState(true);
   const [activeChipCat, setActiveChipCat] = useState(0);
@@ -1906,6 +1913,28 @@ export default function ChatScreen() {
     return () => {
       cancelled = true;
     };
+  }, []);
+
+  // Chargement du consentement IA : tant qu'il n'est pas donné, une notice
+  // bloquante est affichée avant de pouvoir écrire à l'assistante.
+  useEffect(() => {
+    let cancelled = false;
+    secureStorage
+      .getItem(AI_CONSENT_KEY)
+      .then((value) => {
+        if (!cancelled) setAiConsent(value === 'true');
+      })
+      .catch(() => {
+        if (!cancelled) setAiConsent(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const acceptAiConsent = useCallback(() => {
+    setAiConsent(true);
+    secureStorage.setItem(AI_CONSENT_KEY, 'true').catch(() => undefined);
   }, []);
 
   useEffect(() => {
@@ -3199,6 +3228,37 @@ export default function ChatScreen() {
 
   return (
     <SafeAreaView style={styles.safe}>
+      <Modal
+        visible={aiConsent === false}
+        transparent
+        animationType="fade"
+        onRequestClose={() => router.back()}
+      >
+        <View style={styles.consentBackdrop}>
+          <View style={styles.consentCard}>
+            <View style={styles.consentIcon}>
+              <MaterialCommunityIcons name="shield-lock-outline" size={22} color={C.deepGreen} />
+            </View>
+            <Text style={styles.consentTitle}>
+              {wo ? 'Balaa nga tàmbali' : 'Avant de commencer'}
+            </Text>
+            <Text style={styles.consentBody}>
+              {wo
+                ? "Ngir tontu la, say bataaxal yi ñu leen di yónnee ci benn IA (partenaire tekno) bu leen di traité. Bul ci wax say xibaar yu am solo yu la mën a xàmme (tur, adresse). Assistant bii dana la jox xam-xam rekk, du diagnostic, te du wuutu benn doktoor."
+                : "Pour te répondre, tes messages sont traités par une intelligence artificielle (prestataire technique). Évite d'y indiquer des informations qui t'identifient directement (nom, adresse). L'assistant fournit des informations, jamais un diagnostic, et ne remplace pas un professionnel de santé."}
+            </Text>
+            <Pressable style={styles.consentAccept} onPress={acceptAiConsent} accessibilityRole="button">
+              <Text style={styles.consentAcceptText}>
+                {wo ? "Dégg naa ko, ma tàmbali" : "J'ai compris, continuer"}
+              </Text>
+            </Pressable>
+            <Pressable style={styles.consentDecline} onPress={() => router.back()} accessibilityRole="button">
+              <Text style={styles.consentDeclineText}>{wo ? 'Dellu ginnaaw' : 'Retour'}</Text>
+            </Pressable>
+          </View>
+        </View>
+      </Modal>
+
       <KeyboardAvoidingView
         style={styles.screen}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -3600,6 +3660,64 @@ const styles = StyleSheet.create({
   safe: {
     flex: 1,
     backgroundColor: C.beige,
+  },
+  consentBackdrop: {
+    flex: 1,
+    backgroundColor: 'rgba(26,60,52,0.55)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 24,
+  },
+  consentCard: {
+    width: '100%',
+    maxWidth: 420,
+    backgroundColor: C.white,
+    borderRadius: 20,
+    padding: 22,
+    alignItems: 'center',
+    gap: 12,
+  },
+  consentIcon: {
+    width: 46,
+    height: 46,
+    borderRadius: 23,
+    backgroundColor: 'rgba(26,60,52,0.08)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  consentTitle: {
+    fontSize: 17,
+    fontWeight: '700',
+    color: C.deepGreen,
+    textAlign: 'center',
+  },
+  consentBody: {
+    fontSize: 13.5,
+    lineHeight: 21,
+    color: C.cocoa,
+    textAlign: 'center',
+  },
+  consentAccept: {
+    marginTop: 4,
+    alignSelf: 'stretch',
+    backgroundColor: C.deepGreen,
+    borderRadius: 14,
+    paddingVertical: 13,
+    alignItems: 'center',
+  },
+  consentAcceptText: {
+    color: C.beige,
+    fontSize: 15,
+    fontWeight: '700',
+  },
+  consentDecline: {
+    paddingVertical: 8,
+    alignItems: 'center',
+  },
+  consentDeclineText: {
+    color: C.terracotta,
+    fontSize: 13.5,
+    fontWeight: '600',
   },
   screen: {
     flex: 1,
