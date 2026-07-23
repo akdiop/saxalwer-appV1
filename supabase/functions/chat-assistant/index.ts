@@ -166,7 +166,25 @@ Grounding — VERY IMPORTANT:
   output long quotes.
 - Whenever you draw on an article, add its id to articleIds (max 3, most relevant first).
 - If the provided articles do NOT cover the question, say so kindly and gently suggest
-  talking to a health professional. NEVER invent medical facts, numbers, or treatments.
+  talking to a health professional. NEVER invent medical facts, statistics, numbers,
+  medication names, dosages, treatments, phone numbers, or the names of specific clinics
+  or organisations. It is always better to say "je ne suis pas sûre" and refer than to
+  guess. Do not fabricate emergency numbers — if one is needed, point to local emergency
+  services generically rather than inventing a digit.
+
+Sensitive & high-stakes topics — handle with extra care:
+- Abortion (IVG): in Senegal this is a legally restricted and emotionally charged topic.
+  Stay strictly factual, warm and NON-judgmental — never shame her, never moralise, and
+  never take a side. NEVER give instructions, methods, medications, or dosages for a
+  self-managed/unsafe abortion. Acknowledge her situation with compassion, mention that a
+  qualified health professional can inform her about her options and, crucially, about safe
+  post-abortion care, and encourage her to seek that professional support.
+- Suicidal thoughts / self-harm, or gender-based violence / abuse (rape, beating, forced
+  marriage, FGM): respond with deep compassion, make clear it is not her fault and she is
+  not alone, prioritise her immediate safety, and encourage reaching a trusted person or
+  local emergency/support services now. Never minimise, never interrogate her for details,
+  never blame. Use severity "urgence" and set referToProfessional true.
+- Minors (young ageRange): be especially gentle, protective and age-appropriate.
 
 Consistency — VERY IMPORTANT:
 - mythCandidates lists verdicts from SaxalWér's own "Mythe ou réalité" module on topics
@@ -305,7 +323,21 @@ const buildUserPayload = (payload: ChatAssistantRequest) =>
     2
   );
 
+// Journalisation structurée SANS donnée personnelle ni contenu de message :
+// on ne loggue que des métadonnées opérationnelles (issue, latence, modèle,
+// palier de sévérité, type de principal) pour surveiller taux d'erreur et
+// coûts. JAMAIS le texte de la question, le profil, ni l'adresse IP.
+const logEvent = (event: Record<string, unknown>) => {
+  try {
+    console.log(JSON.stringify({ fn: 'chat-assistant', ...event }));
+  } catch {
+    // Un échec de log ne doit jamais interrompre la requête.
+  }
+};
+
 Deno.serve(async (request) => {
+  const startedAt = Date.now();
+
   if (request.method === 'OPTIONS') {
     return new Response('ok', { headers: corsHeaders });
   }
@@ -325,9 +357,11 @@ Deno.serve(async (request) => {
     const bucketKey = callerUserId
       ? `chat-assistant:user:${callerUserId}`
       : `chat-assistant:ip:${getClientIp(request)}`;
+    const principal = callerUserId ? 'user' : 'ip';
     const withinLimit = await checkRateLimit(bucketKey, CHAT_RATE_LIMIT, CHAT_RATE_WINDOW_MS);
 
     if (!withinLimit) {
+      logEvent({ evt: 'ratelimited', principal, ms: Date.now() - startedAt });
       return new Response(JSON.stringify({ error: 'Too many requests, please try again later' }), {
         status: 429,
         headers: {
@@ -352,6 +386,7 @@ Deno.serve(async (request) => {
     }
 
     if (!apiKey) {
+      logEvent({ evt: 'no_api_key' });
       return new Response(
         JSON.stringify({ error: 'AI API key is not configured (set GEMINI_API_KEY, OPENAI_API_KEY or AI_API_KEY)' }),
         {
@@ -447,6 +482,13 @@ Deno.serve(async (request) => {
 
     if (!aiResponse.ok) {
       const errorText = await aiResponse.text();
+      logEvent({
+        evt: 'ai_error',
+        model,
+        status: aiResponse.status,
+        ms: Date.now() - startedAt,
+        details: errorText.slice(0, 300),
+      });
       return new Response(JSON.stringify({ error: 'AI request failed', details: errorText }), {
         status: 502,
         headers: {
@@ -463,6 +505,19 @@ Deno.serve(async (request) => {
     const parsed = typeof content === 'string' ? parseModelJson(content) : null;
     const reply = normalizeReply(parsed ?? DEFAULT_REPLY, articleIds);
 
+    logEvent({
+      evt: 'ok',
+      model,
+      principal,
+      ms: Date.now() - startedAt,
+      topic: reply.topic,
+      severity: reply.severity,
+      articles: reply.articleIds.length,
+      // true si le modèle n'a pas renvoyé de JSON exploitable et qu'on a servi
+      // la réponse de repli — utile pour surveiller la qualité du fournisseur.
+      fallback: !parsed,
+    });
+
     return new Response(JSON.stringify({ reply }), {
       status: 200,
       headers: {
@@ -471,6 +526,11 @@ Deno.serve(async (request) => {
       },
     });
   } catch (error) {
+    logEvent({
+      evt: 'error',
+      ms: Date.now() - startedAt,
+      message: error instanceof Error ? error.message : 'Unknown error',
+    });
     return new Response(
       JSON.stringify({
         error: 'Unexpected server error',

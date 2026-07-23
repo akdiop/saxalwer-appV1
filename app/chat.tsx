@@ -10,6 +10,7 @@ import {
     Keyboard,
     KeyboardAvoidingView,
     Linking,
+    Modal,
     Platform,
     Pressable,
     SafeAreaView,
@@ -50,6 +51,10 @@ import {
 
 const CHAT_HISTORY_KEY = 'saxalwer_chat_history';
 const CHAT_HISTORY_MAX_MESSAGES = 60;
+// Consentement explicite au traitement des messages par une IA tierce, exigé
+// une seule fois (donnée de santé → base légale nécessaire). Le versionnage de
+// la clé permettra de redemander le consentement si la politique change.
+const AI_CONSENT_KEY = 'saxalwer_ai_consent_v1';
 
 const C = {
   deepGreen: '#1A3C34',
@@ -332,13 +337,65 @@ const URGENT_KEYWORDS = [
   'perds beaucoup de sang',
   'perds connaissance',
   'perdu connaissance',
-  'viol',
-  'agression',
-  'violence',
+  // « viol », « agression », « violence » ne sont plus ici : les violences
+  // basées sur le genre ont désormais leur propre parcours de crise dédié
+  // (detectCrisisIntent), compatissant et orienté ressources, plutôt qu'un
+  // message d'urgence générique.
   'impossible de respirer',
   'mal à respirer',
   'mal a respirer',
 ];
+
+// ⚠️ RESSOURCES À VALIDER AVANT PRODUCTION ⚠️
+// Numéros d'urgence nationaux du Sénégal, vérifiés et stables : SAMU 1515,
+// Police-secours 17, Sapeurs-pompiers 18. AVANT ouverture à de vraies
+// utilisatrices, l'équipe DOIT compléter/valider une ligne d'écoute dédiée
+// (détresse psychologique, violences basées sur le genre) auprès des
+// structures partenaires — ne jamais inventer un numéro de ligne d'aide.
+const SENEGAL_EMERGENCY = {
+  samu: '1515',
+  police: '17',
+  pompiers: '18',
+};
+
+// Détection prioritaire de crise, en tête de tout le pipeline : les idées
+// suicidaires et les violences basées sur le genre (VBG) ne doivent JAMAIS
+// suivre le triage symptôme générique ni partir vers l'assistante distante.
+// Réponse déterministe, compatissante, orientée sécurité.
+type CrisisKind = 'suicide' | 'violence';
+
+const CRISIS_PATTERNS: { kind: CrisisKind; pattern: RegExp }[] = [
+  {
+    kind: 'suicide',
+    pattern:
+      /\b(suicid\w*|me\s*suicider|me\s*tuer|me\s*faire\s*du\s*mal|(?:plus|pu)\s*envie\s*de\s*vivre|envie\s*de\s*mourir|veux\s*mourir|en\s*finir|mettre\s*fin\s*[àa]\s*(?:ma\s*vie|mes\s*jours)|id[ée]es?\s*noires?|me\s*supprimer)\b/i,
+  },
+  {
+    kind: 'violence',
+    pattern:
+      /\b(viol[ée]es?|m'?a\s*viol[ée]e?|me\s*viole|agress[ée]e?|agression|excision|mutilation\s*g[ée]nitale|mgf|mariage\s*forc[ée]?|il\s*me\s*(?:frappe|bat|tape|force|maltraite)|me\s*bat\b|me\s*frappe|battue?|maltrait\w*|abus[ée]?\s*sexuel|violences?|victime)\b/i,
+  },
+];
+
+const detectCrisisIntent = (text: string): CrisisKind | null => {
+  for (const { kind, pattern } of CRISIS_PATTERNS) {
+    if (pattern.test(text)) {
+      return kind;
+    }
+  }
+  return null;
+};
+
+const CRISIS_MESSAGES: Record<CrisisKind, { fr: string; wo: string }> = {
+  suicide: {
+    fr: `Merci de m'avoir confié ça — c'est courageux, et je veux que tu saches que ta vie compte. Ce que tu ressens en ce moment est très lourd, mais tu n'as pas à le porter seule, et cela peut s'apaiser avec de l'aide.\n\nSi tu penses à te faire du mal, parle à quelqu'un maintenant : une personne de confiance près de toi, ou un service d'aide.\n• SAMU (urgences médicales) : ${SENEGAL_EMERGENCY.samu}\n• Danger immédiat : ${SENEGAL_EMERGENCY.police} (police), ou va aux urgences les plus proches.\n\nJe reste là. Si tu veux, dis-moi ce qui pèse le plus en ce moment — sans jugement.`,
+    wo: `Jërëjëf ci sa wóolu ma — fit la, te bëgg naa nga xam ne sa dund am na solo. Li ngay yëg léegi dafa diis lool, waaye doo ko yenu sa bopp, te man na dal ak ndimbal.\n\nSu fekkee dangay xalaat a def sa bopp lu bon, wax ak kenn léegi : nit ku la wóolu, walla benn service ndimbal.\n• SAMU (urgences) : ${SENEGAL_EMERGENCY.samu}\n• Su am risku bu tar : ${SENEGAL_EMERGENCY.police} (alkaati), walla dem urgences yi gën a jege.\n\nMaa ngi fi ak yow. Soo bëggee, wax ma lu la gën a diisal léegi — du ma la àtte.`,
+  },
+  violence: {
+    fr: `Ce que tu vis n'est pas ta faute, et tu as le droit d'être protégée, soignée et écoutée. Merci de ta confiance — ici, c'est confidentiel.\n\nSi tu es en danger immédiat, mets-toi en lieu sûr et appelle le ${SENEGAL_EMERGENCY.police} (police) ou le ${SENEGAL_EMERGENCY.samu} (SAMU).\n\nPour être accompagnée — soins, écoute, tes droits — tu peux te tourner vers une structure de santé ou une association de soutien aux femmes. Je peux t'aider à trouver un lieu près de toi.\n\nTu n'as pas à tout décider maintenant, ni à tout raconter d'un coup. Dis-moi seulement comment je peux t'aider.`,
+    wo: `Li ngay dund du sa tooñ, te am nga yelleef ci nga aar la, faj la te déglu la. Jërëjëf ci sa wóolu — fii, sutura la.\n\nSu fekkee am nga risku bu tar léegi, dem fu wóor te woo ${SENEGAL_EMERGENCY.police} (alkaati) walla ${SENEGAL_EMERGENCY.samu} (SAMU).\n\nNgir ñu dimbali la — faj, déglu, sa yelleef — man nga jëm ci benn ker wu jamm walla benn mbootaay bu dimbali jigéen. Man naa la dimbali gis fu jege ci yow.\n\nDoo war a dogal lépp léegi, doo war a wax lépp benn yoon. Wax ma rekk naka laa la mën a dimbali.`,
+  },
+};
 
 const KEYWORD_MAP: Record<string, number[]> = {
   contraception: [1],
@@ -1703,6 +1760,8 @@ export default function ChatScreen() {
   const [input, setInput] = useState(initialDraft);
   const [messages, setMessages] = useState<Message[]>([]);
   const [historyLoaded, setHistoryLoaded] = useState(false);
+  // null = pas encore chargé ; false = à demander ; true = consentement donné.
+  const [aiConsent, setAiConsent] = useState<boolean | null>(null);
   const [isTyping, setIsTyping] = useState(false);
   const [showChips, setShowChips] = useState(true);
   const [activeChipCat, setActiveChipCat] = useState(0);
@@ -1854,6 +1913,28 @@ export default function ChatScreen() {
     return () => {
       cancelled = true;
     };
+  }, []);
+
+  // Chargement du consentement IA : tant qu'il n'est pas donné, une notice
+  // bloquante est affichée avant de pouvoir écrire à l'assistante.
+  useEffect(() => {
+    let cancelled = false;
+    secureStorage
+      .getItem(AI_CONSENT_KEY)
+      .then((value) => {
+        if (!cancelled) setAiConsent(value === 'true');
+      })
+      .catch(() => {
+        if (!cancelled) setAiConsent(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const acceptAiConsent = useCallback(() => {
+    setAiConsent(true);
+    secureStorage.setItem(AI_CONSENT_KEY, 'true').catch(() => undefined);
   }, []);
 
   useEffect(() => {
@@ -2042,6 +2123,36 @@ export default function ChatScreen() {
 
       const resolvedLocationTags = (tags: string[] | null | undefined) =>
         getSensitiveLocationTags(sensitiveOrientation, tags ?? []);
+
+      // Sécurité clinique en priorité absolue : idées suicidaires et violences
+      // basées sur le genre passent avant tout (urgence, questionnaire, sujet
+      // en cours) et ne partent jamais vers l'assistante distante.
+      const crisis = detectCrisisIntent(userText);
+      if (crisis) {
+        symptomFlowRef.current = null;
+        pendingSwitchRef.current = null;
+        pendingTopicRef.current = null;
+        return {
+          id: `bot-${Date.now()}`,
+          role: 'bot',
+          text: adaptText(wo ? CRISIS_MESSAGES[crisis].wo : CRISIS_MESSAGES[crisis].fr, {
+            topic: 'orientation',
+            severity: 'urgence',
+            // Message de crise déjà rédigé et complet : aucun préambule ajouté.
+            skipPreamble: true,
+          }),
+          referToProfessional: true,
+          urgencyLevel: 'urgence',
+          showLocation: true,
+          locationTags: resolvedLocationTags(
+            crisis === 'violence' ? ['Urgences', 'Gynecologie'] : ['Urgences']
+          ),
+          followUpOptions: [
+            { fr: 'Trouver un lieu où je peux être aidée', wo: 'Seet fu ma mën a jotal ndimbal' },
+            { fr: 'Rester et en parler', wo: 'Toog fi te waxtaan' },
+          ],
+        };
+      }
 
       if (hasUrgentSignal(userText)) {
         // L'escalade urgente interrompt tout questionnaire en cours : sans ce
@@ -2785,6 +2896,9 @@ export default function ChatScreen() {
 
       if (
         imageUri ||
+        // Sécurité clinique déterministe : une crise (idées suicidaires, VBG)
+        // ne doit jamais transiter par l'assistante distante.
+        Boolean(detectCrisisIntent(userText)) ||
         hasUrgentSignal(userText) ||
         Boolean(sensitiveIntent) ||
         Boolean(pendingTopicRef.current) ||
@@ -3114,6 +3228,37 @@ export default function ChatScreen() {
 
   return (
     <SafeAreaView style={styles.safe}>
+      <Modal
+        visible={aiConsent === false}
+        transparent
+        animationType="fade"
+        onRequestClose={() => router.back()}
+      >
+        <View style={styles.consentBackdrop}>
+          <View style={styles.consentCard}>
+            <View style={styles.consentIcon}>
+              <MaterialCommunityIcons name="shield-lock-outline" size={22} color={C.deepGreen} />
+            </View>
+            <Text style={styles.consentTitle}>
+              {wo ? 'Balaa nga tàmbali' : 'Avant de commencer'}
+            </Text>
+            <Text style={styles.consentBody}>
+              {wo
+                ? "Ngir tontu la, say bataaxal yi ñu leen di yónnee ci benn IA (partenaire tekno) bu leen di traité. Bul ci wax say xibaar yu am solo yu la mën a xàmme (tur, adresse). Assistant bii dana la jox xam-xam rekk, du diagnostic, te du wuutu benn doktoor."
+                : "Pour te répondre, tes messages sont traités par une intelligence artificielle (prestataire technique). Évite d'y indiquer des informations qui t'identifient directement (nom, adresse). L'assistant fournit des informations, jamais un diagnostic, et ne remplace pas un professionnel de santé."}
+            </Text>
+            <Pressable style={styles.consentAccept} onPress={acceptAiConsent} accessibilityRole="button">
+              <Text style={styles.consentAcceptText}>
+                {wo ? "Dégg naa ko, ma tàmbali" : "J'ai compris, continuer"}
+              </Text>
+            </Pressable>
+            <Pressable style={styles.consentDecline} onPress={() => router.back()} accessibilityRole="button">
+              <Text style={styles.consentDeclineText}>{wo ? 'Dellu ginnaaw' : 'Retour'}</Text>
+            </Pressable>
+          </View>
+        </View>
+      </Modal>
+
       <KeyboardAvoidingView
         style={styles.screen}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -3515,6 +3660,64 @@ const styles = StyleSheet.create({
   safe: {
     flex: 1,
     backgroundColor: C.beige,
+  },
+  consentBackdrop: {
+    flex: 1,
+    backgroundColor: 'rgba(26,60,52,0.55)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 24,
+  },
+  consentCard: {
+    width: '100%',
+    maxWidth: 420,
+    backgroundColor: C.white,
+    borderRadius: 20,
+    padding: 22,
+    alignItems: 'center',
+    gap: 12,
+  },
+  consentIcon: {
+    width: 46,
+    height: 46,
+    borderRadius: 23,
+    backgroundColor: 'rgba(26,60,52,0.08)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  consentTitle: {
+    fontSize: 17,
+    fontWeight: '700',
+    color: C.deepGreen,
+    textAlign: 'center',
+  },
+  consentBody: {
+    fontSize: 13.5,
+    lineHeight: 21,
+    color: C.cocoa,
+    textAlign: 'center',
+  },
+  consentAccept: {
+    marginTop: 4,
+    alignSelf: 'stretch',
+    backgroundColor: C.deepGreen,
+    borderRadius: 14,
+    paddingVertical: 13,
+    alignItems: 'center',
+  },
+  consentAcceptText: {
+    color: C.beige,
+    fontSize: 15,
+    fontWeight: '700',
+  },
+  consentDecline: {
+    paddingVertical: 8,
+    alignItems: 'center',
+  },
+  consentDeclineText: {
+    color: C.terracotta,
+    fontSize: 13.5,
+    fontWeight: '600',
   },
   screen: {
     flex: 1,

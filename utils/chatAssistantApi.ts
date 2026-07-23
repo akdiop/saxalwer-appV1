@@ -4,7 +4,7 @@ import type {
   UserProfile,
 } from '../context/appcontext';
 import type { Article } from '../data/articles';
-import { supabaseConfig } from '../lib/supabase';
+import { ensureAnonSession, supabaseConfig } from '../lib/supabase';
 
 export type ChatAssistantTopic = 'symptom' | 'orientation' | 'definition' | 'fallback';
 export type ChatAssistantSeverity =
@@ -272,11 +272,18 @@ export async function requestChatAssistantReply(input: {
     return null;
   }
 
+  // Jeton de session anonyme si disponible (quotas par utilisatrice côté
+  // fonction), sinon la clé anon publique. Le header `apikey` reste toujours la
+  // clé publique — c'est ce que la passerelle Supabase attend, indépendamment
+  // du porteur d'identité utilisé pour l'Authorization.
+  const sessionToken = await ensureAnonSession();
+  const bearer = sessionToken ?? supabaseConfig.publicKey;
+
   const response = await fetch(functionUrl, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${supabaseConfig.publicKey}`,
+      Authorization: `Bearer ${bearer}`,
       apikey: supabaseConfig.publicKey,
     },
     body: JSON.stringify(payload),
