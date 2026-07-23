@@ -32,12 +32,21 @@ on part donc des PDF officiels + d'OSM pour le géocodage.
   répertoire (1 863 structures : cliniques, cabinets, postes/centres, labos,
   pharmacies ; hors dépôts et cabinets dentaires), type mappé sur `HealthCenter`
   + services par défaut À VALIDER, `lat/lng` à géocoder.
-- `scripts/build-directory.js` — **pipeline de build** : géocode le
-  sous-ensemble SSR par appariement de nom avec OpenStreetMap, ajoute les
-  établissements OSM manquants, dédoublonne vs notre base, et écrit
-  `data/healthcenters-additions.ts` (géocodés, prêts à valider) +
-  `data/ssr-a-geocoder.json` (sans match OSM, à géocoder par adresse).
-  ⚠️ À lancer depuis un réseau libre (le sandbox bloque Overpass).
+- `scripts/build-directory.js` — **étape 1 du géocodage** : apparie le
+  sous-ensemble SSR à OpenStreetMap par **token distinctif** (match sûr
+  uniquement — pas de sous-chaîne générique), ajoute les établissements OSM
+  manquants (hors dentaire/spécialités non-SSR), nettoie noms/adresses
+  (mojibake, préfixes de localité), corrige les services par défaut, dédoublonne
+  vs notre base, et écrit `data/healthcenters-additions.ts` (géocodés OSM,
+  prêts à valider) + `data/ssr-a-geocoder.json` (le gros du volume, sans match).
+- `scripts/geocode-addresses.js` — **étape 2 du géocodage** : géocode par
+  ADRESSE le reste via Nominatim (1 req/s, cache), écrit
+  `data/healthcenters-geocoded.ts`. C'est le vrai levier de volume.
+  ⚠️ Les deux scripts se lancent depuis un réseau libre (le sandbox bloque OSM).
+
+> ⚠️ Correctif important : une première version appariait par sous-chaîne et
+> collait toutes les « Pharmacie … » au même point OSM (817 doublons de
+> coordonnées). Le matching exige désormais un token distinctif commun.
 
 ## Triangulation constatée
 
