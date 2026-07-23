@@ -32,8 +32,11 @@ const resolveAiConfig = () => {
   const baseUrl = (
     Deno.env.get('AI_BASE_URL')?.trim() || (openAiFallback ? OPENAI_BASE_URL : GEMINI_BASE_URL)
   ).replace(/\/+$/, '');
+  // Alias « -latest » côté Gemini : il suit automatiquement le modèle Flash
+  // courant, ce qui évite qu'une version datée retirée par Google (ex.
+  // gemini-2.5-flash, « no longer available to new users ») ne casse l'appel.
   const model =
-    Deno.env.get('AI_MODEL')?.trim() || (openAiFallback ? 'gpt-5.5' : 'gemini-2.5-flash');
+    Deno.env.get('AI_MODEL')?.trim() || (openAiFallback ? 'gpt-5.5' : 'gemini-flash-latest');
   const reasoningEffort = Deno.env.get('AI_REASONING_EFFORT')?.trim() || null;
 
   return { apiKey, baseUrl, model, reasoningEffort };
