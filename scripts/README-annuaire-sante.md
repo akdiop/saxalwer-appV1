@@ -28,6 +28,16 @@ on part donc des PDF officiels + d'OSM pour le géocodage.
 - `scripts/triangulate-centers.js` — croise notre base avec OpenStreetMap (qui,
   lui, porte des coordonnées) et génère des entrées `HealthCenter` prêtes à
   coller pour les établissements réels manquants.
+- `data/senegal-structures-prives-ssr.json` — **sous-ensemble SSR** du
+  répertoire (1 863 structures : cliniques, cabinets, postes/centres, labos,
+  pharmacies ; hors dépôts et cabinets dentaires), type mappé sur `HealthCenter`
+  + services par défaut À VALIDER, `lat/lng` à géocoder.
+- `scripts/build-directory.js` — **pipeline de build** : géocode le
+  sous-ensemble SSR par appariement de nom avec OpenStreetMap, ajoute les
+  établissements OSM manquants, dédoublonne vs notre base, et écrit
+  `data/healthcenters-additions.ts` (géocodés, prêts à valider) +
+  `data/ssr-a-geocoder.json` (sans match OSM, à géocoder par adresse).
+  ⚠️ À lancer depuis un réseau libre (le sandbox bloque Overpass).
 
 ## Triangulation constatée
 
