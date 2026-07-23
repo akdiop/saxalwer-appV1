@@ -44,3 +44,9 @@ app-example
 # generated native folders
 /ios
 /android
+
+# Sorties générées du pipeline annuaire (régénérées par scripts/, ne pas committer)
+data/healthcenters-additions.ts
+data/healthcenters-geocoded.ts
+data/ssr-a-geocoder.json
+data/geocode-cache.json
