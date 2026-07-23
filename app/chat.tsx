@@ -24,7 +24,7 @@ import {
 import { LocationFinder } from '../components/article/LocationFinder';
 import UrgencyBadge from '../components/UrgencyBadge';
 import type { UrgencyLevel } from '../constants/urgency';
-import { notify } from '../utils/confirm';
+import { confirmAction, notify } from '../utils/confirm';
 import { secureStorage } from '../utils/secureStorage';
 import {
     useApp,
@@ -80,7 +80,10 @@ type Message = {
   locationTags?: string[];
   audioUri?: string;
   audioDuration?: number;
-  followUpOptions?: { fr: string; wo: string }[];
+  // `route` : au lieu d'envoyer le libellé comme message, la puce NAVIGUE vers
+  // un écran (ex. mise en lien humaine « bajenu gox » depuis un parcours de
+  // crise). Sans route, comportement inchangé (le texte est envoyé au chat).
+  followUpOptions?: { fr: string; wo: string; route?: string }[];
   imageUri?: string;
   referToProfessional?: boolean;
   sources?: { title: string; url: string }[];
@@ -364,16 +367,22 @@ const SENEGAL_EMERGENCY = {
 // Réponse déterministe, compatissante, orientée sécurité.
 type CrisisKind = 'suicide' | 'violence';
 
+// ⚠️ SÛRETÉ : un signal manqué (suicide/VBG) est bien plus grave qu'un faux
+// positif (qui ne fait qu'afficher un message de soutien). On privilégie donc
+// délibérément la SENSIBILITÉ (couvrir large, tournures indirectes, wolof) à la
+// précision, et on N'AJOUTE PAS de suppression par négation.
+// ⚠️ LEXIQUE WOLOF À FAIRE VALIDER par une locutrice native / experte SSR avant
+// production : une traduction approximative peut créer des faux négatifs.
 const CRISIS_PATTERNS: { kind: CrisisKind; pattern: RegExp }[] = [
   {
     kind: 'suicide',
     pattern:
-      /\b(suicid\w*|me\s*suicider|me\s*tuer|me\s*faire\s*du\s*mal|(?:plus|pu)\s*envie\s*de\s*vivre|envie\s*de\s*mourir|veux\s*mourir|en\s*finir|mettre\s*fin\s*[àa]\s*(?:ma\s*vie|mes\s*jours)|id[ée]es?\s*noires?|me\s*supprimer)\b/i,
+      /\b(suicid\w*|me\s*suicider|me\s*tuer|me\s*faire\s*du\s*mal|(?:plus|pu|pas)\s*envie\s*de\s*vivre|envie\s*de\s*mourir|veux\s*mourir|(?:veux|voudrais)\s*plus\s*(?:vivre|[êe]tre\s*l[àa])|en\s*finir|mettre\s*fin\s*[àa]\s*(?:ma\s*vie|mes\s*jours)|id[ée]es?\s*noires?|me\s*supprimer|envie\s*de\s*dispara[îi]tre|(?:j'?en\s*)?peux\s*plus|bout\s*de\s*(?:nerfs?|forces?|rouleau)|plus\s*la\s*force|que\s*[çc]a\s*(?:s'?arr[êe]te|finisse)|la\s*vie\s*ne\s*(?:vaut|sert)|bëgg(?:uma|u\s*ma)?\s*dund|bëgg\s*naa\s*dee)\b/i,
   },
   {
     kind: 'violence',
     pattern:
-      /\b(viol[ée]es?|m'?a\s*viol[ée]e?|me\s*viole|agress[ée]e?|agression|excision|mutilation\s*g[ée]nitale|mgf|mariage\s*forc[ée]?|il\s*me\s*(?:frappe|bat|tape|force|maltraite)|me\s*bat\b|me\s*frappe|battue?|maltrait\w*|abus[ée]?\s*sexuel|violences?|victime)\b/i,
+      /\b(viol[ée]es?|m'?a\s*viol[ée]e?|me\s*viole|agress[ée]e?|agression|excision|mutilation\s*g[ée]nitale|mgf|mariage\s*forc[ée]?|il\s*(?:me|m'?)\s*(?:frappe|bat|tape|force|oblige|maltraite|fait\s*mal)|on\s*m'?a\s*forc[ée]e?|me\s*bat\b|me\s*frappe|tabass[ée]e?|battue?|coups?\b|maltrait\w*|abus[ée]?\s*sexuel|violences?|victime|peur\s*de\s*mon\s*(?:mari|jekk[ëe]r|conjoint)|j[ëe]kk[ëe]r.{0,25}d[óo]or|dañu\s*ma\s*d[óo]or)\b/i,
   },
 ];
 
@@ -1937,6 +1946,36 @@ export default function ChatScreen() {
     secureStorage.setItem(AI_CONSENT_KEY, 'true').catch(() => undefined);
   }, []);
 
+  // Effacer la conversation : contrôle utilisateur sur ses données de santé
+  // (l'historique est stocké sur l'appareil). Purge le stockage et l'état en
+  // cours, puis repart sur le message d'accueil.
+  const clearConversation = useCallback(async () => {
+    const ok = await confirmAction({
+      title: wo ? 'Far waxtaan wi' : 'Effacer la conversation',
+      message: wo
+        ? 'Waxtaan wi dana far ci telefon bi, du ñëwaat. Ndax danga ko bëgg ?'
+        : 'Toute la conversation sera définitivement supprimée de cet appareil. Continuer ?',
+      confirmLabel: wo ? 'Far' : 'Effacer',
+      cancelLabel: wo ? 'Bàyyi' : 'Annuler',
+      destructive: true,
+    });
+    if (!ok) {
+      return;
+    }
+    symptomFlowRef.current = null;
+    pendingSwitchRef.current = null;
+    pendingTopicRef.current = null;
+    await secureStorage.removeItem(CHAT_HISTORY_KEY).catch(() => undefined);
+    setMessages([
+      {
+        id: 'welcome',
+        role: 'bot',
+        text: buildWelcomeText(),
+        followUpOptions: getAdaptiveFollowUpOptions('welcome', personalization, lifeStage, sensitiveOrientation),
+      },
+    ]);
+  }, [wo, buildWelcomeText, personalization, lifeStage, sensitiveOrientation]);
+
   useEffect(() => {
     if (historyLoaded && messages.length === 0) {
       setMessages([
@@ -2148,6 +2187,10 @@ export default function ChatScreen() {
             crisis === 'violence' ? ['Urgences', 'Gynecologie'] : ['Urgences']
           ),
           followUpOptions: [
+            // Escalade humaine : mise en lien avec le réseau bajenu gox plutôt
+            // qu'un simple numéro affiché — un lien de confiance, pas juste une
+            // orientation abstraite.
+            { fr: 'Être mise en lien avec une bajenu gox', wo: 'Jokkoo ak benn bajenu gox', route: '/bajenu-gox' },
             { fr: 'Trouver un lieu où je peux être aidée', wo: 'Seet fu ma mën a jotal ndimbal' },
             { fr: 'Rester et en parler', wo: 'Toog fi te waxtaan' },
           ],
@@ -3295,6 +3338,15 @@ export default function ChatScreen() {
                 <Ionicons name="square" size={12} color={C.beige} />
               </Pressable>
             ) : null}
+
+            <Pressable
+              onPress={clearConversation}
+              style={styles.headerClearButton}
+              accessibilityRole="button"
+              accessibilityLabel={wo ? 'Far waxtaan wi' : 'Effacer la conversation'}
+            >
+              <Ionicons name="trash-outline" size={15} color={C.beige} />
+            </Pressable>
           </View>
         </View>
 
@@ -3452,7 +3504,11 @@ export default function ChatScreen() {
                       {message.followUpOptions.map((option, index) => (
                         <Pressable
                           key={`${message.id}-${index}`}
-                          onPress={() => handleSend(wo ? option.wo : option.fr)}
+                          onPress={() =>
+                            option.route
+                              ? router.push(option.route as never)
+                              : handleSend(wo ? option.wo : option.fr)
+                          }
                           style={styles.followUpChip}
                         >
                           <View style={styles.followUpDot} />
@@ -3813,6 +3869,14 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.4,
     shadowRadius: 8,
     elevation: 3,
+  },
+  headerClearButton: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    backgroundColor: 'rgba(245,241,230,0.14)',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   disclaimer: {
     flexDirection: 'row',
