@@ -497,7 +497,6 @@ Deno.serve(async (request) => {
             },
           },
         },
-      },
     };
 
     const aiResponse = await fetch(`${baseUrl}/chat/completions`, {
