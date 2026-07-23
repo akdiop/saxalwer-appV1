@@ -135,13 +135,24 @@ const sanitizeArticleCandidates = (articles: Article[]) =>
       .slice(0, 1600),
   }));
 
+// Minimisation renforcée : on retire les identifiants directs (e-mails,
+// numéros de téléphone) du texte AVANT tout envoi au fournisseur d'IA tiers.
+// On vise les identifiants, pas les nombres cliniques (« 38°C », « 3 mois »,
+// « 5/5 ») — seules les longues séquences de chiffres et formats téléphoniques
+// (dont le format sénégalais 7X XXX XX XX) sont masquées.
+const scrubPii = (text: string): string =>
+  text
+    .replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g, '[email]')
+    .replace(/(?:\+?221[\s.-]?)?\b7[05678][\s.-]?\d{3}[\s.-]?\d{2}[\s.-]?\d{2}\b/g, '[numéro]')
+    .replace(/\+?\d(?:[\s.-]?\d){7,}/g, '[numéro]');
+
 const sanitizeRecentMessages = (
   messages: { role: 'user' | 'assistant'; text: string }[]
 ) =>
   messages
     .map((message) => ({
       role: message.role,
-      text: message.text.trim().slice(0, 800),
+      text: scrubPii(message.text.trim()).slice(0, 800),
     }))
     .filter((message) => message.text.length > 0)
     .slice(-12);
@@ -235,7 +246,7 @@ export async function requestChatAssistantReply(input: {
   }
 
   const payload: ChatAssistantRequest = {
-    message: input.message.trim(),
+    message: scrubPii(input.message.trim()),
     language: input.language,
     lifeStage: input.lifeStage,
     discreteMode: input.discreteMode,
