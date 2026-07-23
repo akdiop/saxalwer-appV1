@@ -35,6 +35,7 @@ export type ChatAssistantReply = {
 
 type ChatAssistantRequest = {
   message: string;
+  stream?: boolean;
   language: ChatAssistantLanguage;
   lifeStage: ChatAssistantLifeStage;
   discreteMode: boolean;
@@ -222,7 +223,7 @@ const normalizeReply = (raw: unknown): ChatAssistantReply | null => {
   };
 };
 
-export async function requestChatAssistantReply(input: {
+export type AssistantInput = {
   message: string;
   language: ChatAssistantLanguage;
   lifeStage: ChatAssistantLifeStage;
@@ -234,7 +235,53 @@ export async function requestChatAssistantReply(input: {
   personalization: PersonalizationContext;
   userProfile: UserProfile;
   sensitiveOrientation: SensitiveOrientationSession;
-}): Promise<ChatAssistantReply | null> {
+};
+
+const buildPayload = (input: AssistantInput): ChatAssistantRequest => ({
+  message: scrubPii(input.message.trim()),
+  language: input.language,
+  lifeStage: input.lifeStage,
+  discreteMode: input.discreteMode,
+  recentMessages: sanitizeRecentMessages(input.recentMessages),
+  articleCandidates: sanitizeArticleCandidates(input.articleCandidates),
+  glossaryCandidates: (input.glossaryCandidates ?? []).slice(0, 5),
+  mythCandidates: (input.mythCandidates ?? []).slice(0, 3),
+  personalization: {
+    ageRange: input.personalization.ageRange,
+    privacyLevel: input.personalization.privacyLevel,
+    socialNorms: input.personalization.socialNorms,
+    educationLevel: input.personalization.educationLevel,
+    preferredTone: input.personalization.preferredTone,
+    needsSupport: input.personalization.needsSupport,
+    audioPreference: input.personalization.audioPreference,
+  },
+  userProfile: {
+    pregnancyStatus: input.userProfile.pregnancyStatus,
+    pregnancyWeeks: input.userProfile.pregnancyWeeks,
+    pregnancyDueDate: input.userProfile.pregnancyDueDate,
+    contraceptionActive: input.userProfile.contraceptionActive,
+    contraceptionMethod: input.userProfile.contraceptionMethod,
+    healthConditions: input.userProfile.healthConditions.slice(0, 6),
+    educationLevel: input.userProfile.educationLevel,
+  },
+  sensitiveOrientation: {
+    privacyRisk: input.sensitiveOrientation.privacyRisk,
+    riskDimensions: input.sensitiveOrientation.riskDimensions.slice(0, 6),
+    level: input.sensitiveOrientation.level,
+  },
+});
+
+const resolveBearer = async (): Promise<string> => {
+  // Jeton de session anonyme si disponible (quotas par utilisatrice côté
+  // fonction), sinon la clé anon publique. Le header `apikey` reste toujours la
+  // clé publique — c'est ce que la passerelle Supabase attend.
+  const sessionToken = await ensureAnonSession();
+  return sessionToken ?? supabaseConfig.publicKey ?? '';
+};
+
+export async function requestChatAssistantReply(
+  input: AssistantInput
+): Promise<ChatAssistantReply | null> {
   if (!chatAssistantHasRemoteApi) {
     return null;
   }
@@ -245,50 +292,13 @@ export async function requestChatAssistantReply(input: {
     return null;
   }
 
-  const payload: ChatAssistantRequest = {
-    message: scrubPii(input.message.trim()),
-    language: input.language,
-    lifeStage: input.lifeStage,
-    discreteMode: input.discreteMode,
-    recentMessages: sanitizeRecentMessages(input.recentMessages),
-    articleCandidates: sanitizeArticleCandidates(input.articleCandidates),
-    glossaryCandidates: (input.glossaryCandidates ?? []).slice(0, 5),
-    mythCandidates: (input.mythCandidates ?? []).slice(0, 3),
-    personalization: {
-      ageRange: input.personalization.ageRange,
-      privacyLevel: input.personalization.privacyLevel,
-      socialNorms: input.personalization.socialNorms,
-      educationLevel: input.personalization.educationLevel,
-      preferredTone: input.personalization.preferredTone,
-      needsSupport: input.personalization.needsSupport,
-      audioPreference: input.personalization.audioPreference,
-    },
-    userProfile: {
-      pregnancyStatus: input.userProfile.pregnancyStatus,
-      pregnancyWeeks: input.userProfile.pregnancyWeeks,
-      pregnancyDueDate: input.userProfile.pregnancyDueDate,
-      contraceptionActive: input.userProfile.contraceptionActive,
-      contraceptionMethod: input.userProfile.contraceptionMethod,
-      healthConditions: input.userProfile.healthConditions.slice(0, 6),
-      educationLevel: input.userProfile.educationLevel,
-    },
-    sensitiveOrientation: {
-      privacyRisk: input.sensitiveOrientation.privacyRisk,
-      riskDimensions: input.sensitiveOrientation.riskDimensions.slice(0, 6),
-      level: input.sensitiveOrientation.level,
-    },
-  };
+  const payload = buildPayload(input);
 
   if (!payload.message) {
     return null;
   }
 
-  // Jeton de session anonyme si disponible (quotas par utilisatrice côté
-  // fonction), sinon la clé anon publique. Le header `apikey` reste toujours la
-  // clé publique — c'est ce que la passerelle Supabase attend, indépendamment
-  // du porteur d'identité utilisé pour l'Authorization.
-  const sessionToken = await ensureAnonSession();
-  const bearer = sessionToken ?? supabaseConfig.publicKey;
+  const bearer = await resolveBearer();
 
   const response = await fetch(functionUrl, {
     method: 'POST',
@@ -306,4 +316,95 @@ export async function requestChatAssistantReply(input: {
 
   const data = (await response.json()) as { reply?: unknown };
   return normalizeReply(data.reply);
+}
+
+/**
+ * Variante STREAMING : la réponse arrive au fil de l'eau. `onDelta` est appelé
+ * avec le texte « answer » cumulé à chaque fragment ; la promesse se résout avec
+ * la réponse complète (métadonnées : severity, articles, followUps...) une fois
+ * le flux terminé. Renvoie null si le streaming n'est pas disponible / échoue —
+ * l'appelant doit alors se rabattre sur requestChatAssistantReply (non-streamé).
+ *
+ * Utilise expo/fetch, qui expose un corps de réponse streamable sur natif ET
+ * web (contrairement au fetch RN standard). Tout échec (streaming non supporté,
+ * réseau, TextDecoder absent) renvoie null sans jeter → repli propre.
+ */
+export async function streamChatAssistantReply(
+  input: AssistantInput,
+  onDelta: (answer: string) => void
+): Promise<ChatAssistantReply | null> {
+  if (!chatAssistantHasRemoteApi || typeof TextDecoder === 'undefined') {
+    return null;
+  }
+
+  const functionUrl = buildFunctionUrl();
+  if (!functionUrl || !supabaseConfig.publicKey) {
+    return null;
+  }
+
+  const payload = buildPayload(input);
+  if (!payload.message) {
+    return null;
+  }
+  payload.stream = true;
+
+  try {
+    const { fetch: streamingFetch } = await import('expo/fetch');
+    const bearer = await resolveBearer();
+    const response = await streamingFetch(functionUrl, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${bearer}`,
+        apikey: supabaseConfig.publicKey,
+        Accept: 'text/event-stream',
+      },
+      body: JSON.stringify(payload),
+    });
+
+    if (!response.ok || !response.body) {
+      return null;
+    }
+
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = '';
+    let finalReply: ChatAssistantReply | null = null;
+    let sawDelta = false;
+
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      const events = buffer.split('\n\n');
+      buffer = events.pop() ?? '';
+      for (const evt of events) {
+        const dataLine = evt.split('\n').find((line) => line.startsWith('data:'));
+        if (!dataLine) continue;
+        const dataStr = dataLine.slice(5).trim();
+        if (!dataStr) continue;
+        try {
+          const json = JSON.parse(dataStr) as {
+            type?: string;
+            answer?: string;
+            reply?: unknown;
+          };
+          if (json.type === 'delta' && typeof json.answer === 'string') {
+            sawDelta = true;
+            onDelta(json.answer);
+          } else if (json.type === 'done') {
+            finalReply = normalizeReply(json.reply);
+          } else if (json.type === 'error') {
+            return sawDelta ? finalReply : null;
+          }
+        } catch {
+          // fragment SSE incomplet/non-JSON : ignoré
+        }
+      }
+    }
+
+    return finalReply;
+  } catch {
+    return null;
+  }
 }

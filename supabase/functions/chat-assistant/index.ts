@@ -57,8 +57,34 @@ const parseModelJson = (content: string): unknown => {
   }
 };
 
+// Extrait la valeur (même incomplète) du champ "answer" d'un JSON partiel en
+// cours de streaming, en gérant les échappements. Le schéma place "answer" en
+// premier, donc son texte est disponible très tôt dans le flux.
+const extractPartialAnswer = (s: string): string => {
+  const m = s.match(/"answer"\s*:\s*"/);
+  if (!m || m.index === undefined) return '';
+  let i = m.index + m[0].length;
+  let out = '';
+  const esc: Record<string, string> = { n: '\n', t: '\t', r: '\r', '"': '"', '\\': '\\', '/': '/' };
+  while (i < s.length) {
+    const c = s[i];
+    if (c === '\\') {
+      const next = s[i + 1];
+      if (next === undefined) break;
+      out += esc[next] ?? next;
+      i += 2;
+      continue;
+    }
+    if (c === '"') break; // fin de la chaîne "answer"
+    out += c;
+    i += 1;
+  }
+  return out;
+};
+
 type ChatAssistantRequest = {
   message?: string;
+  stream?: boolean;
   language?: 'fr' | 'wo';
   lifeStage?:
     | 'adolescent'
@@ -404,13 +430,7 @@ Deno.serve(async (request) => {
     // /chat/completions plutôt que /responses : c'est le format que les
     // couches de compatibilité OpenAI (Gemini, Groq, Mistral...) implémentent
     // toutes, ce qui rend le fournisseur réellement interchangeable.
-    const aiResponse = await fetch(`${baseUrl}/chat/completions`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify({
+    const aiRequestBody: Record<string, unknown> = {
         model,
         ...(reasoningEffort ? { reasoning_effort: reasoningEffort } : {}),
         messages: [
@@ -477,7 +497,17 @@ Deno.serve(async (request) => {
             },
           },
         },
-      }),
+      },
+    };
+
+    const aiResponse = await fetch(`${baseUrl}/chat/completions`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${apiKey}`,
+        ...(payload.stream ? { Accept: 'text/event-stream' } : {}),
+      },
+      body: JSON.stringify(payload.stream ? { ...aiRequestBody, stream: true } : aiRequestBody),
     });
 
     if (!aiResponse.ok) {
@@ -494,6 +524,87 @@ Deno.serve(async (request) => {
         headers: {
           ...corsHeaders,
           'Content-Type': 'application/json',
+        },
+      });
+    }
+
+    // ── Mode streaming (SSE) ──────────────────────────────────────────────
+    // On lit le flux SSE du fournisseur, on accumule le contenu JSON, et à
+    // chaque delta on ré-émet vers le client le texte "answer" partiel. À la
+    // fin, on valide/normalise (mêmes garde-fous que le mode non-streamé) et on
+    // envoie l'objet "reply" complet (severity, articleIds filtrés, etc.).
+    if (payload.stream && aiResponse.body) {
+      const encoder = new TextEncoder();
+      const decoder = new TextDecoder();
+      const upstream = aiResponse.body.getReader();
+      const stream = new ReadableStream({
+        async start(controller) {
+          const send = (obj: unknown) =>
+            controller.enqueue(encoder.encode(`data: ${JSON.stringify(obj)}\n\n`));
+          let buffer = '';
+          let content = '';
+          let lastAnswer = '';
+          try {
+            for (;;) {
+              const { done, value } = await upstream.read();
+              if (done) break;
+              buffer += decoder.decode(value, { stream: true });
+              const lines = buffer.split('\n');
+              buffer = lines.pop() ?? '';
+              for (const line of lines) {
+                const trimmed = line.trim();
+                if (!trimmed.startsWith('data:')) continue;
+                const dataStr = trimmed.slice(5).trim();
+                if (!dataStr || dataStr === '[DONE]') continue;
+                try {
+                  const json = JSON.parse(dataStr);
+                  const delta = json.choices?.[0]?.delta?.content;
+                  if (typeof delta === 'string' && delta) {
+                    content += delta;
+                    const answer = extractPartialAnswer(content);
+                    if (answer && answer !== lastAnswer) {
+                      lastAnswer = answer;
+                      send({ type: 'delta', answer });
+                    }
+                  }
+                } catch {
+                  // fragment SSE non-JSON : ignoré
+                }
+              }
+            }
+            const parsed = parseModelJson(content);
+            const reply = normalizeReply(parsed ?? DEFAULT_REPLY, articleIds);
+            send({ type: 'done', reply });
+            logEvent({
+              evt: 'ok_stream',
+              model,
+              principal,
+              ms: Date.now() - startedAt,
+              topic: reply.topic,
+              severity: reply.severity,
+              articles: reply.articleIds.length,
+              fallback: !parsed,
+            });
+          } catch (streamError) {
+            logEvent({
+              evt: 'stream_error',
+              ms: Date.now() - startedAt,
+              message: streamError instanceof Error ? streamError.message : 'stream error',
+            });
+            send({ type: 'error' });
+          } finally {
+            controller.close();
+          }
+        },
+      });
+
+      return new Response(stream, {
+        status: 200,
+        headers: {
+          ...corsHeaders,
+          'Content-Type': 'text/event-stream; charset=utf-8',
+          'Cache-Control': 'no-cache',
+          Connection: 'keep-alive',
         },
       });
     }

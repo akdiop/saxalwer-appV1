@@ -39,6 +39,7 @@ import { GLOSSARY } from '../data/glossary';
 import { PATHOLOGY_TRIGGERS } from '../data/pathologyTriggers';
 import {
     requestChatAssistantReply,
+    streamChatAssistantReply,
     type ChatAssistantReply,
 } from '../utils/chatAssistantApi';
 import { transcribeAudio } from '../utils/transcribeAudio';
@@ -2922,13 +2923,65 @@ export default function ChatScreen() {
     ]
   );
 
+  // Variante streaming de tryAssistantReply : appelle onDelta au fil de l'eau
+  // avec le texte cumulé, pour un affichage progressif côté bulle. Repli
+  // silencieux (null) si le streaming échoue — l'appelant retente alors en
+  // mode non-streamé, jamais d'erreur visible pour l'utilisatrice.
+  const tryAssistantReplyStreaming = useCallback(
+    async (
+      messageText: string,
+      articleCandidates: Article[],
+      imageUri: string | undefined,
+      onDelta: (text: string) => void
+    ): Promise<ChatAssistantReply | null> => {
+      try {
+        return await streamChatAssistantReply(
+          {
+            message: messageText,
+            language: wo ? 'wo' : 'fr',
+            lifeStage,
+            discreteMode,
+            recentMessages: buildRecentMessagesForAssistant(messageText, imageUri),
+            articleCandidates,
+            glossaryCandidates: buildGlossaryCandidates(messageText),
+            personalization,
+            userProfile,
+            sensitiveOrientation,
+          },
+          onDelta
+        );
+      } catch (error) {
+        console.error('Failed to stream remote chat response', error);
+        return null;
+      }
+    },
+    [
+      buildRecentMessagesForAssistant,
+      discreteMode,
+      lifeStage,
+      personalization,
+      sensitiveOrientation,
+      userProfile,
+      wo,
+    ]
+  );
+
   // Routage hybride : le triage déterministe garde la main sur tout ce qui
   // touche à la sécurité (signaux urgents, intentions sensibles, mots-clés de
   // gravité), l'assistant conversationnel prend le reste — y compris les
   // symptômes légers et la synthèse de fin de questionnaire — avec repli
   // systématique sur les réponses locales s'il est indisponible.
+  //
+  // onDelta (optionnel) : si fourni, les DEUX points d'appel à l'assistante
+  // générative (synthèse de fin de questionnaire, réponse libre) tentent
+  // d'abord le streaming, avec repli silencieux sur l'appel non-streamé puis
+  // sur le triage local si le streaming échoue — jamais d'erreur visible.
   const generateResponse = useCallback(
-    async (userText: string, imageUri?: string): Promise<Message> => {
+    async (
+      userText: string,
+      imageUri?: string,
+      onDelta?: (text: string) => void
+    ): Promise<Message> => {
       const sensitiveIntent = detectSensitiveChatIntent(userText);
       const matchedFlow = matchSymptomFlow(userText);
       const definition = findDefinition(userText);
@@ -2991,7 +3044,10 @@ export default function ChatScreen() {
             : "Peux-tu m'expliquer ce que ça peut être et ce que je devrais faire ?",
         ].join('\n');
 
-        const reply = await tryAssistantReply(synthesisMessage, flowArticles, imageUri);
+        const reply = onDelta
+          ? (await tryAssistantReplyStreaming(synthesisMessage, flowArticles, imageUri, onDelta)) ??
+            (await tryAssistantReply(synthesisMessage, flowArticles, imageUri))
+          : await tryAssistantReply(synthesisMessage, flowArticles, imageUri);
         if (reply) {
           symptomFlowRef.current = null;
           const flooredSeverity = maxUrgency(floorUrgency, reply.severity);
@@ -3023,7 +3079,10 @@ export default function ChatScreen() {
       const fallbackArticles = findRelevantArticles(userText);
       const fallbackLocationTags = detectLocationTags(userText);
 
-      const reply = await tryAssistantReply(userText, fallbackArticles, imageUri);
+      const reply = onDelta
+        ? (await tryAssistantReplyStreaming(userText, fallbackArticles, imageUri, onDelta)) ??
+          (await tryAssistantReply(userText, fallbackArticles, imageUri))
+        : await tryAssistantReply(userText, fallbackArticles, imageUri);
       if (reply) {
         return buildGenerativeMessage(reply, fallbackArticles, fallbackLocationTags);
       }
@@ -3032,6 +3091,7 @@ export default function ChatScreen() {
     },
     [
       buildGenerativeMessage,
+      tryAssistantReplyStreaming,
       findRelevantArticles,
       generateLocalResponse,
       getMatchedPathology,
@@ -3056,9 +3116,33 @@ export default function ChatScreen() {
 
       setTimeout(() => {
         void (async () => {
-          const botMessage = await generateResponse(text, imageUri);
+          // Bulle placeholder créée au premier fragment reçu (jamais avant :
+          // tant qu'aucun delta n'arrive, les points de saisie restent affichés
+          // exactement comme avant). Si le streaming échoue en cours de route,
+          // generateResponse retombe sur l'appel non-streamé puis le triage
+          // local ; la bulle placeholder est alors simplement remplacée par le
+          // message final (même id), sans jamais laisser de bulle orpheline.
+          let streamId: string | null = null;
+          const onDelta = (partial: string) => {
+            if (!streamId) {
+              streamId = `bot-stream-${Date.now()}`;
+              setIsTyping(false);
+              setMessages((prev) => [...prev, { id: streamId as string, role: 'bot', text: partial }]);
+              return;
+            }
+            const currentId = streamId;
+            setMessages((prev) =>
+              prev.map((m) => (m.id === currentId ? { ...m, text: partial } : m))
+            );
+          };
+
+          const botMessage = await generateResponse(text, imageUri, onDelta);
           setPendingBotSpeechId(botMessage.id);
-          setMessages((prev) => [...prev, botMessage]);
+          setMessages((prev) =>
+            streamId
+              ? prev.map((m) => (m.id === streamId ? { ...botMessage, id: streamId as string } : m))
+              : [...prev, botMessage]
+          );
           setIsTyping(false);
         })();
       }, 1100 + Math.random() * 500);
