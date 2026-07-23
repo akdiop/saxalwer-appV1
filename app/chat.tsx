@@ -101,6 +101,16 @@ type SymptomFlow = {
    * tournure est interrogative.
    */
   problemSignal?: RegExp;
+  /**
+   * Amorce conversationnelle affichée AVANT toute question, au tout premier
+   * contact avec le symptôme : une phrase d'empathie + un cadrage général et
+   * rassurant (« plusieurs causes possibles, souvent bénignes »), sans nommer
+   * de pathologie ni pousser d'emblée « va consulter ». On répond donc utile
+   * tout de suite, puis on propose UNE seule précision — au lieu d'enchaîner
+   * un interrogatoire de trois questions avant la moindre aide.
+   */
+  leadFr?: string;
+  leadWo?: string;
   questionsFr: string[];
   questionsWo: string[];
   /**
@@ -471,6 +481,10 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     id: 'fievre',
     labelFr: 'la fièvre',
     labelWo: 'fièvre bi',
+    leadFr:
+      "Je comprends, la fièvre peut inquiéter. C'est souvent le signe que ton corps combat quelque chose, et dans bien des cas ça reste bénin et passager. Pour t'orienter au mieux, j'ai juste besoin d'un repère :",
+    leadWo:
+      "Dégg naa la. Fièvre man na la jaaxal, waaye ci lu bari yaram wi mooy xeex feebar rekk te du lu réy. Ngir ma gëna la wër, damaa soxla benn repère rekk :",
     trigger: /\b(fièvre|fievre|frissons?)\b/i,
     questionsFr: [
       'As-tu mesuré ta température ? Est-elle élevée (38°C ou plus) ?',
@@ -506,6 +520,10 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     id: 'dyspareunie',
     labelFr: 'les douleurs pendant les rapports',
     labelWo: 'metit ci jëkkër',
+    leadFr:
+      "Merci de m'en parler, ce n'est pas toujours facile à aborder. Des douleurs pendant les rapports sont fréquentes et ont souvent une cause simple qu'on peut soulager. Pour mieux cerner :",
+    leadWo:
+      "Jërëjëf ci sa wax ji, du lu yomb a wax. Metit ci jëkkër dafa bari te ci lu bari am na lu ko waral lu yomb a faj. Ngir ma gëna xam :",
     trigger: /\b(dyspareunie|pénétration|penetration|rapports?.*douleur|douleur.*rapports?|mal.*pendant.*rapports?)\b/i,
     questionsFr: [
       "La douleur est-elle plutôt à l'entrée (brûlure) ou plus profonde ?",
@@ -540,6 +558,10 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     id: 'contraception',
     labelFr: 'la contraception',
     labelWo: 'contraception bi',
+    leadFr:
+      "Pas de panique, on va regarder ça ensemble. Selon qu'il s'agit d'un oubli ou d'effets que tu ressens, la conduite à tenir n'est pas la même. Dis-moi simplement :",
+    leadWo:
+      "Bul tiit, dinanu ko xool ndaw. Su fekkee fàtte walla effets yu ngay yëg, li ngay def du benn. Wax ma rekk :",
     trigger: /\b(pilule|contraceptifs?|contraception)\b/i,
     // « Quelles sont les méthodes de contraception ? » est une demande
     // d'information, pas un problème à trier : sans signal de problème
@@ -584,6 +606,10 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     id: 'douleurs',
     labelFr: 'les douleurs',
     labelWo: 'metit yi',
+    leadFr:
+      "Je comprends que ce soit gênant. Une douleur peut venir de tes règles, de l'ovulation, d'une tension ou d'une infection — souvent c'est passager et sans gravité. Pour t'aider à y voir clair :",
+    leadWo:
+      "Dégg naa ne dafa la sonal. Metit man na jóge ci say règles, ci ovulation, ci tension walla ci infection — ci lu bari day wéy rekk te du lu réy. Ngir ma la dimbal :",
     // \b...\b avec "s?" : sans le pluriel, "douleurs"/"crampes" (formes les
     // plus courantes à l'écrit) ne matchaient pas le mot singulier et le
     // message sautait tout le questionnaire de triage.
@@ -636,6 +662,10 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     id: 'saignements',
     labelFr: 'les saignements',
     labelWo: 'saignement yi',
+    leadFr:
+      "Merci de me le signaler. Un saignement peut être tout à fait normal (règles, ovulation) ou mériter un avis selon le moment où il survient et son abondance. Pour mieux comprendre :",
+    leadWo:
+      "Jërëjëf ci sa wax. Saignement man na doon normal (règles, ovulation) walla soxla xalaat, ci li mu tolloo ak kañ la ñëw. Ngir ma gëna xam :",
     // "perte(s)" retiré volontairement : seul, ce mot désigne le plus souvent
     // des pertes vaginales (démangeaison/odeur), pas un saignement — le flux
     // démangeaison/pertes plus bas le couvre déjà. Le garder ici faisait
@@ -679,6 +709,10 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     id: 'pertes',
     labelFr: 'les pertes ou démangeaisons',
     labelWo: 'pertes walla yiir',
+    leadFr:
+      "C'est une gêne très courante, tu n'as pas à en avoir honte. Les pertes changent naturellement au fil du cycle, mais certaines (odeur, couleur inhabituelle, démangeaisons) méritent qu'on y prête attention. Précise-moi :",
+    leadWo:
+      "Lii dafa bari, bul ci rus. Pertes yi dañuy soppiku ci cycle bi, waaye yenn (semm, couleur bu bees, yiir) dañu soxla teg-yëg. Wax ma :",
     trigger: /\b(démangeaisons?|brûlures?|pertes?|odeurs?|gratte|irritations?|mycoses?)\b/i,
     questionsFr: [
       'Où exactement ? (zone intime, vulve, vagin)',
@@ -705,6 +739,10 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     id: 'retard-regles',
     labelFr: 'le retard de règles',
     labelWo: 'retard u règles',
+    leadFr:
+      "Je comprends que l'attente soit stressante. Un retard de règles peut avoir plein de causes : stress, fatigue, voyage, changement de poids ou d'alimentation, ou une grossesse. Rien n'est sûr à ce stade. Pour t'aider :",
+    leadWo:
+      "Dégg naa ne xaar bi man na la jaaxal. Retard u règles man na am ay causes yu bari : stress, sonn, tukki, coppite ci poids walla lekk, walla ëmb. Dara wóorul ba leegi. Ngir ma la dimbal :",
     trigger: /\b(retards?|règles.*pas|ñàkk.*règles|pas.*règles|absences?|aménorrhée)\b/i,
     questionsFr: [
       'Depuis combien de temps as-tu ce retard de règles ?',
@@ -731,7 +769,12 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     id: 'conception',
     labelFr: 'le projet de grossesse',
     labelWo: 'xalaat u ëmb',
-    trigger: /\b(infertilité|infertile|essa(?:ie|ye)r?.*enceinte|arrive pas.*enceinte)\b/i,
+    // Couvre les tournures courantes du désir d'enfant : « j'essaie de tomber
+    // enceinte », « on essaye d'avoir un bébé/enfant/doom », « je n'arrive pas
+    // à tomber enceinte », « infertilité ». Le \b initial est retiré des
+    // alternatives à « essa… » car il empêchait toute correspondance quand le
+    // mot est collé à une apostrophe mal saisie (« jessaie »).
+    trigger: /\b(?:infertilit[ée]|infertile)\b|essa(?:ie|ye)\w*.*(?:enceinte|b[ée]b[ée]|enfant|doom)|arrive\s+pas.*enceinte|tomber\s+enceinte/i,
     questionsFr: [
       "Depuis combien de mois essayez-vous d'avoir un bébé ?",
       'Tes cycles sont-ils réguliers ?',
@@ -770,6 +813,10 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     id: 'nausees',
     labelFr: 'les nausées',
     labelWo: 'nausées yi',
+    leadFr:
+      "Les nausées sont épuisantes, je comprends. Elles sont fréquentes en début de grossesse, mais aussi liées à la digestion, au stress ou à la fatigue. Pour t'orienter au mieux :",
+    leadWo:
+      "Nausées yi dañuy sonal, dégg naa la. Dañu bari ci njàlbéenu ëmb waaye it man nañu jóge ci digestion, stress walla sonn. Ngir ma gëna la wër :",
     trigger: /\b(nausées?|vomissements?|vomis|vomir)\b/i,
     questionsFr: [
       "Penses-tu être enceinte, ou sais-tu que tu l'es ?",
@@ -808,6 +855,10 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     id: 'menopause',
     labelFr: 'la ménopause',
     labelWo: 'ménopause bi',
+    leadFr:
+      "Ces changements font partie d'une transition naturelle, tu n'as rien fait de mal. Et il existe des solutions concrètes pour chaque inconfort. Pour te conseiller au mieux :",
+    leadWo:
+      "Coppite yii ci yoonu jamono bu yaram bi la bokk, defoo dara bu bon. Te am na solutions yu wóor ci jafe-jafe bu nekk. Ngir ma la digal bu baax :",
     trigger: /\b(bouffées?|chaleurs?|sueurs?|insomnies?|sécheresses?|ménopause|50|45)\b/i,
     // « C'est quoi la ménopause ? » doit tomber sur la définition/fiche,
     // pas dérouler un questionnaire de symptômes qu'elle ne décrit pas.
@@ -1688,7 +1739,15 @@ export default function ChatScreen() {
   const messagesRef = useRef<Message[]>([]);
   const recordingRef = useRef<Audio.Recording | null>(null);
   const recordingTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const symptomFlowRef = useRef<{ flow: SymptomFlow; answers: (string | null)[] } | null>(null);
+  // refineOnce : le flux a déjà donné une réponse conversationnelle d'emblée
+  // (amorce + une question facultative). La prochaine réponse de la cliente
+  // sert uniquement à préciser, puis on conclut — on ne relance jamais
+  // l'interrogatoire des autres questions.
+  const symptomFlowRef = useRef<{
+    flow: SymptomFlow;
+    answers: (string | null)[];
+    refineOnce?: boolean;
+  } | null>(null);
   // Changement de sujet détecté en plein questionnaire : on garde l'état du
   // flux en cours ET le message qui a évoqué le nouveau sujet, le temps que
   // l'utilisatrice choisisse (via les puces) lequel traiter en premier.
@@ -2271,7 +2330,7 @@ export default function ChatScreen() {
       }
 
       if (symptomFlowRef.current) {
-        const { flow, answers } = symptomFlowRef.current;
+        const { flow, answers, refineOnce } = symptomFlowRef.current;
 
         // 1. Sortie volontaire du questionnaire (« stop », « non merci »...).
         if (FLOW_CANCEL_PATTERN.test(userText)) {
@@ -2313,7 +2372,11 @@ export default function ChatScreen() {
         const updatedAnswers = advanceSymptomFlow(flow, answers, userText);
         const pendingIndex = nextPendingQuestionIndex(updatedAnswers);
 
-        if (pendingIndex !== -1) {
+        // En mode « affinage unique », une réponse utile a déjà été donnée
+        // d'emblée : la réponse de la cliente sert à préciser, puis on conclut
+        // directement, sans jamais rouvrir un interrogatoire sur les autres
+        // questions restées facultatives.
+        if (pendingIndex !== -1 && !refineOnce) {
           symptomFlowRef.current = { flow, answers: updatedAnswers };
           return askFlowQuestion(
             flow,
@@ -2383,25 +2446,65 @@ export default function ChatScreen() {
         const initialAnswers = applyDetectors(matchedFlow, userText, getProfilePrefill(matchedFlow));
         const pendingIndex = nextPendingQuestionIndex(initialAnswers);
 
+        // Le tout premier message couvrait déjà tout ce que le questionnaire
+        // aurait demandé (lieu, durée, intensité...) : on conclut directement.
         if (pendingIndex === -1) {
-          // Le tout premier message couvrait déjà tout ce que le
-          // questionnaire aurait demandé (lieu, durée, intensité...) : pas
-          // besoin de reposer des questions dont on a déjà la réponse.
+          symptomFlowRef.current = null;
           return finalizeSymptomFlow(matchedFlow, initialAnswers);
         }
 
-        symptomFlowRef.current = { flow: matchedFlow, answers: initialAnswers };
+        // Un signal de gravité est déjà présent dès le premier message : pas
+        // de temporisation, on donne tout de suite la synthèse d'orientation.
+        if (matchedFlow.severePattern.test(userText)) {
+          symptomFlowRef.current = null;
+          return finalizeSymptomFlow(matchedFlow, initialAnswers);
+        }
+
         const questions = wo ? matchedFlow.questionsWo : matchedFlow.questionsFr;
-        return askFlowQuestion(
-          matchedFlow,
-          pendingIndex,
-          pendingIndex === 0
-            ? `Pour mieux t'aider, j'aimerais te poser quelques questions :\n\n${questions[0]}`
-            : `Merci pour ces précisions. ${questions[pendingIndex]}`,
-          pendingIndex === 0
-            ? `Ngir ma gena xam, men naa la laaj nyaari laaj?\n\n${questions[0]}`
-            : `Jerejef ci sa xibaar. ${questions[pendingIndex]}`
-        );
+        const refineLead = wo ? 'Ngir ma gëna la wër :' : 'Pour préciser, dis-moi :';
+
+        // Réponse conversationnelle par défaut : au lieu d'enchaîner un
+        // interrogatoire de trois questions avant la moindre aide, on répond
+        // tout de suite de façon utile et rassurante (amorce), puis on propose
+        // UNE précision facultative. La cliente est aidée dès son premier
+        // message ; si elle veut être guidée plus finement, sa réponse (ou une
+        // puce) suffit et on conclut, sans jamais rouvrir tout le questionnaire.
+        symptomFlowRef.current = { flow: matchedFlow, answers: initialAnswers, refineOnce: true };
+
+        // Le projet de grossesse a déjà une amorce dédiée, rassurante et
+        // graduée dans le temps (buildConceptionReply) : on l'utilise telle
+        // quelle plutôt qu'un cadrage générique.
+        if (matchedFlow.id === 'conception') {
+          const reply = buildConceptionReply(initialAnswers, wo);
+          const conceptionArticles = ARTICLES.filter((article) =>
+            reply.articleIds.includes(article.id)
+          ).slice(0, 2);
+          return {
+            id: `bot-${Date.now()}`,
+            role: 'bot',
+            text: adaptText(`${reply.text}\n\n${refineLead} ${questions[pendingIndex]}`, {
+              topic: 'symptom',
+            }),
+            articles: conceptionArticles,
+            urgencyLevel: reply.severity,
+            followUpOptions: matchedFlow.quickReplies?.[pendingIndex] ?? undefined,
+          };
+        }
+
+        const lead = wo
+          ? matchedFlow.leadWo ??
+            "Dégg naa la. Ci lu bari, li ngay yëg am na lu ko waral lu yomb — xool nanu ko ndank, te bul tiit."
+          : matchedFlow.leadFr ??
+            "Je comprends. Dans bien des cas, ce que tu ressens a une cause simple — regardons ça ensemble, sans t'alarmer.";
+
+        return {
+          id: `bot-${Date.now()}`,
+          role: 'bot',
+          text: adaptText(`${lead}\n\n${refineLead} ${questions[pendingIndex]}`, { topic: 'symptom' }),
+          followUpOptions:
+            matchedFlow.quickReplies?.[pendingIndex] ??
+            getAdaptiveFollowUpOptions('symptom', personalization, lifeStage, sensitiveOrientation),
+        };
       }
 
       if (imageUri) {
@@ -2720,7 +2823,10 @@ export default function ChatScreen() {
       }
       if (activeFlow) {
         const updatedAnswers = advanceSymptomFlow(activeFlow.flow, activeFlow.answers, userText);
-        if (nextPendingQuestionIndex(updatedAnswers) !== -1) {
+        // En mode « affinage unique », la réponse de la cliente clôt l'échange :
+        // on passe directement à la synthèse (assistante ou repli local) au
+        // lieu de reposer les autres questions restées facultatives.
+        if (!activeFlow.refineOnce && nextPendingQuestionIndex(updatedAnswers) !== -1) {
           return generateLocalResponse(userText, imageUri);
         }
 
