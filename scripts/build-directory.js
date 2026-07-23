@@ -28,8 +28,51 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const OVERPASS = 'https://overpass-api.de/api/interpreter';
+// Plusieurs instances Overpass : si l'une renvoie 406/429/5xx (ou est filtrée
+// par un proxy d'entreprise), on bascule sur la suivante.
+const OVERPASS_ENDPOINTS = [
+  'https://overpass-api.de/api/interpreter',
+  'https://overpass.kumi.systems/api/interpreter',
+  'https://overpass.private.coffee/api/interpreter',
+  'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
+];
 const DEDUPE_RADIUS_M = 300;
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// POST form-encodé (« data=<QL> ») avec en-têtes explicites : c'est le format
+// canonique attendu par Overpass. Un corps brut sans Content-Type déclenche des
+// 406/400 selon l'instance.
+async function overpassFetch(query) {
+  let lastErr;
+  for (const url of OVERPASS_ENDPOINTS) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+            Accept: 'application/json',
+            'User-Agent': 'SaxalWer-directory-build/1.0',
+          },
+          body: 'data=' + encodeURIComponent(query),
+        });
+        if (res.ok) return res.json();
+        lastErr = new Error(`HTTP ${res.status} @ ${new URL(url).host}`);
+        if (res.status === 429 || res.status >= 500) {
+          await sleep(3000 * (attempt + 1));
+          continue;
+        }
+        break; // 4xx non transitoire : on passe au miroir suivant
+      } catch (e) {
+        lastErr = e;
+        await sleep(1500);
+      }
+    }
+    console.error(`  … ${new URL(url).host} indisponible (${lastErr && lastErr.message}), miroir suivant`);
+  }
+  throw lastErr || new Error('Tous les miroirs Overpass ont échoué');
+}
 
 const toRad = (d) => (d * Math.PI) / 180;
 const haversine = (a, b) => {
@@ -60,9 +103,7 @@ async function loadOsm() {
       nwr["healthcare"](area.sn);
     );
     out center tags;`;
-  const res = await fetch(OVERPASS, { method: 'POST', body: query });
-  if (!res.ok) throw new Error(`Overpass HTTP ${res.status}`);
-  const data = await res.json();
+  const data = await overpassFetch(query);
   return (data.elements || [])
     .map((e) => {
       const t = e.tags || {};
