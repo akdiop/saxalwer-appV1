@@ -1,0 +1,7234 @@
+[
+ {
+  "name": "PARMACIE KEUR SERIGNE LOUGA",
+  "type": "pharmacie",
+  "sourceType": "Pharmacie",
+  "region": "Louga",
+  "department": "LOUGA",
+  "address": "KEUR SERIGNE LOUGA PENC LOUGA",
+  "tags": [
+   "Contraception",
+   "Planning familial"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "TOUBA MADINA SERIGNE MBACKE MADINA",
+  "type": "pharmacie",
+  "sourceType": "Pharmacie",
+  "region": "Diourbel",
+  "department": "TOUBA",
+  "address": "DAROU MARNANE FACE SOCIETE TOUBA KHEWEUL CARREAUX RTE DE MBACKE",
+  "tags": [
+   "Contraception",
+   "Planning familial"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "SERIGNE MASSAMBA MBACKE",
+  "type": "pharmacie",
+  "sourceType": "Pharmacie",
+  "region": "Kaolack",
+  "department": "GUINGUINEO",
+  "address": "MBOSS LOT 149 PRES MARCHE",
+  "tags": [
+   "Contraception",
+   "Planning familial"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "EL HADJI ABDOULAYE NIASSE",
+  "type": "pharmacie",
+  "sourceType": "Pharmacie",
+  "region": "Kaolack",
+  "department": "KAOLACK",
+  "address": "KAOLACK LEONA RUE FEDERBE X DALOA",
+  "tags": [
+   "Contraception",
+   "Planning familial"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "BARAKA MAME NOGAYE DIAGNE",
+  "type": "pharmacie",
+  "sourceType": "Pharmacie",
+  "region": "Kaolack",
+  "department": "KAOLACK",
+  "address": "KAOLACK KASNACK LOT 262 SUR LA ROUTE DU CINEMA ABC",
+  "tags": [
+   "Contraception",
+   "Planning familial"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "DU RIPINCH ALLAH",
+  "type": "pharmacie",
+  "sourceType": "Pharmacie",
+  "region": "Kaolack",
+  "department": "NIORO",
+  "address": "MEDINA NIORO EN FACE DU CENTRE DE SANTE",
+  "tags": [
+   "Contraception",
+   "Planning familial"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "TAMSIR OMAR SALL",
+  "type": "pharmacie",
+  "sourceType": "Pharmacie",
+  "region": "Dakar",
+  "department": "DAKAR SUD",
+  "address": "MEDINA RUE 22 X 17 MEDINA",
+  "tags": [
+   "Contraception",
+   "Planning familial"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "COUMBA NOFFENE DIOUF",
+  "type": "pharmacie",
+  "sourceType": "Pharmacie",
+  "region": "Kaolack",
+  "department": "KAOLACK",
+  "address": "KAOLACK BOUSTANE LOT 1961/A1 SUR LA NATIONAL 1",
+  "tags": [
+   "Contraception",
+   "Planning familial"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "PHAMACIE BOISSON",
+  "type": "pharmacie",
+  "sourceType": "Pharmacie",
+  "region": "Dakar",
+  "department": "DAKAR SUD",
+  "address": "RUE PARENT PLACE KERMELLE NUM 4",
+  "tags": [
+   "Contraception",
+   "Planning familial"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "DU RIPSERIGNE ABABACAR SY",
+  "type": "pharmacie",
+  "sourceType": "Pharmacie",
+  "region": "Kaolack",
+  "department": "NIORO",
+  "address": "PAOSKOTO QUARTIER OUEST SUR LA ROUTE NATIONALE",
+  "tags": [
+   "Contraception",
+   "Planning familial"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "El HADJI ABDOUL AZIZ SY",
+  "type": "pharmacie",
+  "sourceType": "Pharmacie",
+  "region": "Thies",
+  "department": "THIES",
+  "address": "RANDOULENE 377 AVENUE DE CAEN BP 877",
+  "tags": [
+   "Contraception",
+   "Planning familial"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "MAME DEFFA",
+  "type": "pharmacie",
+  "sourceType": "Pharmacie",
+  "region": "Dakar",
+  "department": "GUEDIAWAYE",
+  "address": "AMADOU NDIAYE DEGUEYE N 12 X 21",
+  "tags": [
+   "Contraception",
+   "Planning familial"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "PHAMACIE KHADY ALASSANE CISSE",
+  "type": "pharmacie",
+  "sourceType": "Pharmacie",
+  "region": "Thies",
+  "department": "THIES",
+  "address": "THIES NONES",
+  "tags": [
+   "Contraception",
+   "Planning familial"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "PHARLACIE ESPACE RESIDENCE",
+  "type": "pharmacie",
+  "sourceType": "Pharmacie",
+  "region": "Dakar",
+  "department": "DAKAR CENTRE",
+  "address": "HANN MARISTE 2 CITE ESPACE RESIDENCE APPARTEMENT 2102 HANN BEL AIR",
+  "tags": [
+   "Contraception",
+   "Planning familial"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "GPL ESPACE SANTE COMMUNAUTAIRE",
+  "type": "poste",
+  "sourceType": "Poste de santé",
+  "region": "Dakar",
+  "department": "GUEDIAWAYE",
+  "address": "(dispensaire)GUEDIAWAYE A 50M DU LYCEE LIMAMOULAYE EN FACE ASCOF",
+  "tags": [
+   "Planning familial",
+   "Maternité"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "IMEK-MBADAKHOUNE",
+  "type": "prive",
+  "sourceType": "Centre de santé",
+  "region": "Kaolack",
+  "department": "GUINGUINEO",
+  "address": "BADAKHOUM DAROU MINAME PRES DE LA STATION SDPP",
+  "tags": [
+   "Planning familial",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "DIAMENIADIOCLINIQUE YACINE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "",
+  "address": "paramédical (infirmerie)DAROU SALAM PRES PHARMACIE ALIOU BALDE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "DIAMENIADIOCOMPLEXE MEDICAL DABAKH",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "",
+  "address": "DIAMNIADIO RTE DE THIES",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE SEYDINA MOUHAMED",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Thies",
+  "department": "MBOUR",
+  "address": "CHATEAU D'EAU NORD PRES DE MARCHE NIETTY MBAR",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE PASTEUR",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Dakar",
+  "department": "DAKAR SUD",
+  "address": "RUE CARNOT NUMERO 50",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE CHEIKH IBRA FALL",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Diourbel",
+  "department": "TOUBA",
+  "address": "DAROU MINAM 6 TOUBA",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE CHEIKH EL HADJ OMAR",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Dakar",
+  "department": "DAKAR OUEST",
+  "address": "BAOBAB VILLA 754 DERRIERE LA PHARMACIE DAYA",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE MEDICAL MEDICUS",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Dakar",
+  "department": "GUEDIAWAYE",
+  "address": "VILLA N 207 PARCELLES ASSAINIES  UNITE 6",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE SOKHNA KHOUDIA LO",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Dakar",
+  "department": "GUEDIAWAYE",
+  "address": "MARCHE NDIARENE GUEDIAWAYE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE MAME ASTA",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Dakar",
+  "department": "GUEDIAWAYE",
+  "address": "CITE DOUANE VILLA N 50",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL MEDINA WANDIFA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Sédhiou",
+  "department": "BOUNKILING",
+  "address": "paramédical (infirmerie)TOUBA EL HADJI MEDINA WANDIFA NUMERO 658 BOUNKILING CARRAFOUR",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL D'ORTOPHONIE \"ESPOIR\"",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR SUD",
+  "address": "paramédical (infirmerie)RUE BOUGNICOURT NO 4 DAKAR",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "INSTITUT CLINIQUE DE PERFECTIONNEMENT",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR CENTRE",
+  "address": "kM5 AVENUE CHEIKH ANTA DIOP EN FACE UNIVERSITE CHEIKH ANTA DIOP",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE DU COEUR",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Dakar",
+  "department": "DAKAR OUEST",
+  "address": "SACRE COEUR 3 PYROTECHNIQUE DERIERE LA DIRECTION DE DAKAR DEM DIKK",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE NAT",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Dakar",
+  "department": "DAKAR SUD",
+  "address": "PLATEAU AVENUE CARDE IMMEUBLE CARDE. N 5 / 7",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "LABORATOIRE DANALYSE DE BIOLOGIE MEDICALE",
+  "type": "laboratoire",
+  "sourceType": "Laboratoire",
+  "region": "Thies",
+  "department": "THIES",
+  "address": "d’analyse biomédicaleCITE SENGHOR PRES PHARMACIE AMADOU MOCTAR SAKHO ROUTE DE CHAMPS DE COURSE",
+  "tags": [
+   "Dépistage",
+   "Analyses"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "DPC SAINTE THERESE DE DOUGNANE",
+  "type": "poste",
+  "sourceType": "Poste de santé",
+  "region": "Thies",
+  "department": "TIVAOUANE",
+  "address": "(dispensaire)VILLAGE DE DOUGNANE",
+  "tags": [
+   "Planning familial",
+   "Maternité"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE MATLABOUL CHIFAI",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Louga",
+  "department": "LOUGA",
+  "address": "GRAND LOUGA ( CITE BAYE DJILY MBAYE 2 ) APRES GOUVERNANCE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE CROIX BLEUE",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Dakar",
+  "department": "DAKAR CENTRE",
+  "address": "RUE 13 CASTORS",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "IMEK-KAHONE",
+  "type": "prive",
+  "sourceType": "Centre de santé",
+  "region": "Kaolack",
+  "department": "KAOLACK",
+  "address": "KAHONE KANDA ROUTE NATIONALE 1",
+  "tags": [
+   "Planning familial",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "POUTCABINET PARAMEDICAL SOW COUNDA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Thies",
+  "department": "",
+  "address": "paramédical (infirmerie)BAYAKH QUARTIER GARAGE SUR LA ROUTE DE KAYAR",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE DE LA CONCEPTION",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Thies",
+  "department": "THIES",
+  "address": "ESCALE RUE YACINE MBOUBOU X RUE DE MARSEILLE EN FACE DE LA CHAMBRE DE COMMERCE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "MARIE STOPES INTERNATIONAL",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Dakar",
+  "department": "DAKAR NORD",
+  "address": "PATTE D'OIE BUILDERS N50",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "MEDICOS AR",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Dakar",
+  "department": "GUEDIAWAYE",
+  "address": "MARCHE BOUBESS WAKHINANE NIMZATT GUEDIAWAYE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE MIXTE EX RABY",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Dakar",
+  "department": "DAKAR CENTRE",
+  "address": "RUE 13 CASTOR DERKLE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE SODA",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Dakar",
+  "department": "DAKAR OUEST",
+  "address": "Cite keur gorgui",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE DE L AVENUE CHEIKH ANTA DIOP",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Dakar",
+  "department": "DAKAR CENTRE",
+  "address": "KM45 AVENUE CHEIKH ANTA DIOP",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE  GYNECOLOGIQUE EMMAUS",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Thies",
+  "department": "MBOUR",
+  "address": "GRAND MBOUR SUR LA ROUTE NATIONALE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE KELEBANA",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Dakar",
+  "department": "PIKINE",
+  "address": "CITE SOTIBA N 8",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "M’BAOCLINIQUE MISMA",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Dakar",
+  "department": "",
+  "address": "ZAC MBAO. MEDINA ZAC MBAO. CITE MADIABEL DIOP VILLA 131",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE ALMADI",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Dakar",
+  "department": "DAKAR OUEST",
+  "address": "CITE XANDAL OUEST FOIRE YOFF",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "ASSISTANCE MEDICALE SENEGAL ( AMS)",
+  "type": "prive",
+  "sourceType": "Centre de santé",
+  "region": "Dakar",
+  "department": "DAKAR CENTRE",
+  "address": "3AVENUE DES AMBASSADEURS FANN RESIDENCE",
+  "tags": [
+   "Planning familial",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL DOUCE ASSISTANCE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "KEUR MASSAR",
+  "address": "paramédical (infirmerie)WALLY FAYE MBEDE CHARETTE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET DE SOINS A DOMICILE KEUR BAAX",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR CENTRE",
+  "address": "VDN LIBERTE 6 EXTENTION",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "LABORATOIRE DANALYSES MEDICALES DASOUZA",
+  "type": "laboratoire",
+  "sourceType": "Laboratoire",
+  "region": "Dakar",
+  "department": "DAKAR SUD",
+  "address": "d’analyse biomédicale130 RUE MOUSSE DIOP",
+  "tags": [
+   "Dépistage",
+   "Analyses"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET RHUMATOLOGIE DR BABACAR KANE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR SUD",
+  "address": "AVENUE FAIDHERBE 09 x MOUSSE DIOP",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL CHRISTIAN NANGA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR OUEST",
+  "address": "paramédical (infirmerie)AVENUE CHEIKH ANTA DIOP ROUTE DE OUAKAM A COTE DU LYCEE FRANÃ‡AIS",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET CARDIOLOGIE SAKINA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR CENTRE",
+  "address": "RUE70X55 FANN HOCK",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET DE KINESITHERAPIE FATOU BINTOU SENE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR OUEST",
+  "address": "VDN X MERMOZ PYROTECHNIQUE A COTE BUREAU VERITAS 4 A",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "M’BAOCLINIQUE MEDICAL YAYE COUMBA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "",
+  "address": "SICAP MBAO, VILLA 325",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE ASBEF GUEDIAWAYE",
+  "type": "poste",
+  "sourceType": "Poste de santé",
+  "region": "Dakar",
+  "department": "GUEDIAWAYE",
+  "address": "(dispensaire)QUARTIER FITH NITHE EN FACE PORTE URGENCE DALAL DIAM",
+  "tags": [
+   "Planning familial",
+   "Maternité"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "MARIE STOPES INTERNATIONAL SENEGAL",
+  "type": "poste",
+  "sourceType": "Poste de santé",
+  "region": "Ziguinchor",
+  "department": "ZIGUINCHOR",
+  "address": "(dispensaire)CHATEAU D'EAU RUE NEMA 2",
+  "tags": [
+   "Planning familial",
+   "Maternité"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL ELHADJI ABDOU NDIAYE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "KEUR MASSAR",
+  "address": "paramédical (infirmerie)ASECNA QUARTIER MODOU DIOP",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET MME CARVALHO CABINET DE CONSULTATION",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Ziguinchor",
+  "department": "ZIGUINCHOR",
+  "address": "paramédical (infirmerie)BOUCOTTE CENTRE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICALE KHADIMOU RASSOUL",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "GUEDIAWAYE",
+  "address": "paramédical (infirmerie)GUEDIAWAYE CITE GADAYE A COTE DE LA TREMINUS 49",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "GLOBAL SANTE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR OUEST",
+  "address": "paramédical (infirmerie)MERMOZ PIROTECHNIQUE LOT 60 ANCIENNE PISTE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "LE REMEDE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR OUEST",
+  "address": "paramédical (infirmerie)CITE MAME RANE 07 OUEST FOIRE YOFF EN FACE PHILIPE MAGUILENE SENGHOR",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE ADJA SAFIE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR OUEST",
+  "address": "RESIDENCE KHOUMA OUEST FOIRE 08 YOFF",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "MEDICAL SOLIDARITY MATLABOUL CHIFA I",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "RUFISQUE",
+  "address": "JAXAAY 2 UNITE 17",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PRIVE DR ILHAM FARID",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR SUD",
+  "address": ". IMMEUBLE PHARMACIE LAT DIOR ALLEE PAPE GUEYE FALL",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE DU PLATEAU ALY HOJEIGE DR",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Dakar",
+  "department": "DAKAR SUD",
+  "address": "RUE FELIX FAURE NÂ°69 PLATEAU",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE BILLBASSI",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Thies",
+  "department": "MBOUR",
+  "address": "MEDINE A COTE DE LA PHARMACIE MBADIENNE FATOU DIOP",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE NEST",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Dakar",
+  "department": "DAKAR CENTRE",
+  "address": "LIBERTE 6 EXTENSION CPI VDN",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE MIXTE UNIMED",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Dakar",
+  "department": "DAKAR CENTRE",
+  "address": "CITE SONATEL VILLA 45 LIBERTE 6",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE THIERNO KANDJI",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Dakar",
+  "department": "GUEDIAWAYE",
+  "address": "HAMO NU. 50 GOLF SUD A COTE PHARMACIE GOLF SUD",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE LA PROVIDENCE",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Dakar",
+  "department": "DAKAR OUEST",
+  "address": "CITE KEUR GORGUI,SACRE COEUR 3 NUMEO R67",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE OASIS",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Dakar",
+  "department": "DAKAR OUEST",
+  "address": "MERMOZ PYROTECHNIE X VDN N. 10  MERMOZ",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLILIQUE CHEIKHIL KHALIFA ABIBACRINE SY",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Dakar",
+  "department": "DAKAR CENTRE",
+  "address": "DERLKE 2 VILLA 82",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE JABOOT",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Dakar",
+  "department": "DAKAR CENTRE",
+  "address": "POINT E VILLA  4324",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "ELHADJ MANSOUR SY",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Thies",
+  "department": "MBOUR",
+  "address": "CHATEAU D'EAU NORD 260 BIS",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "M’BAOCLINIQUE AL NOOR",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Dakar",
+  "department": "",
+  "address": "PETIT MBAO EN FACE METAL AFRIQUE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "BIO CONSULT",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Thies",
+  "department": "THIES",
+  "address": "SOM AVENUE KAYENE EN FACE LYCEE MALICK SY",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE CONCEPTION",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Thies",
+  "department": "THIES",
+  "address": "ESCALE RUE YACINE MBOUBOU X RUE DE MARSEILLE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE NABOU",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Dakar",
+  "department": "RUFISQUE",
+  "address": "RUE DEMOBY KEURY KAW RUFISQUE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE MEDIC'ALL",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Dakar",
+  "department": "DAKAR NORD",
+  "address": "SUD FOIRE CITE SONATEL1N 14",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "ASSATERS",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Thies",
+  "department": "THIES",
+  "address": "paramédical (infirmerie)CITE SENGHOR ROUTE DE TASSETTE HAUTEUR HAUTE TENSION",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "HUMANA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR NORD",
+  "address": "PARCELLES ASSAINIES UNITE 7N366",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE ADJA OUMI",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Thies",
+  "department": "MBOUR",
+  "address": "SALY PORTUDAL A COTE DE URGENCES 24",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL DJIMITHE NDONG",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Kolda",
+  "department": "VELINGARA",
+  "address": "paramédical (infirmerie)DIAOBE  SARE MAOUNDE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL DIAITE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Ziguinchor",
+  "department": "ZIGUINCHOR",
+  "address": "paramédical (infirmerie)KANDE ALASSANE VILLA 1268 B EN FACE CEM",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "MAISON MEDICALE DE DAKAR",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR CENTRE",
+  "address": "GRAND DAKAR AVENUE BOURGUIBA A COTE SIEGE ACEP",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PEDIATRIE FATOU NIANG",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR SUD",
+  "address": "AVENUE FAIDHERBE 46  X FELIX EBOUE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET MOUSTAPHA SOW",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR CENTRE",
+  "address": "POLYCLINIQUE EL HADJ MALICK SY",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET GEOGETTE MIRANDA LIMA SOARES",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR SUD",
+  "address": "RUE 4 BUGNICOURT PREMIERE ETAGE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PEDIATRIE DR NGAGNE MBAYE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "PIKINE",
+  "address": "131 CITE TECHNOPOLE PIKINE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CENTRE DE PEDIATRIE AMBULATIORE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR CENTRE",
+  "address": "POINT E AVENUE BIRAGO DIOP PRES DU COMMISSARIAT DU POINT E NON LOIN DE LA PHARMACIE BIRAGO DIOP",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET DE PEDIATRIE ELHADJ MACKKI YASSER",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR SUD",
+  "address": "70RUE AMADOU ASSANE NDOYE PLATEAU",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PRIVE DR JOUBAILY",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR SUD",
+  "address": "AVENUE JAMBARS NUMERO18",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET DR IBRAHIMA MBENGUE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR SUD",
+  "address": "RUE WAGANE DIOUF NO 32 DAKAR",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "PEDIATRIE NDEYE FATOU DIALLO TOURE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR CENTRE",
+  "address": "POLYCLINIQUE ELHADJ MALICK SY DERRIERE LA MOSQUEE COTE SAPEUR POMPIER",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET DE PEDIATRIE DR KANTOME GAYE LY",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR SUD",
+  "address": "RUE SANDINIERY NÂ°16 PLATEAU",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "INSTITUT GILBERT LARROQUE",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Dakar",
+  "department": "DAKAR SUD",
+  "address": "PLATEAU 5_7 AVENUE CARDE EN FACE MINISTERE DES FINANCES",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE DE LA FAMILLE",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Dakar",
+  "department": "DAKAR OUEST",
+  "address": "SACRE COEUR 3 X PYROTECHNIQUE N 124 DERRIERE LA MOSQUEE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE BIO CONSULT",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Thies",
+  "department": "THIES",
+  "address": "SOM FACE LYCEE MALICK SY",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "SUNU LABO",
+  "type": "laboratoire",
+  "sourceType": "Laboratoire",
+  "region": "Dakar",
+  "department": "DAKAR OUEST",
+  "address": "d’analyse biomédicaleMERMOZ PYROTECHNIQUE ANCIENNE PISTE VDN ROND POINT CHEIKH BETHIO",
+  "tags": [
+   "Dépistage",
+   "Analyses"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "LABORATOIRE DANALYSES MEDICALES DISCACCIATI",
+  "type": "laboratoire",
+  "sourceType": "Laboratoire",
+  "region": "Dakar",
+  "department": "DAKAR SUD",
+  "address": "d’analyse biomédicaleRUE MOUSSE DIOP 1ER ETAGE, 78",
+  "tags": [
+   "Dépistage",
+   "Analyses"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "LABORATOIRE BIO_AMARIE",
+  "type": "laboratoire",
+  "sourceType": "Laboratoire",
+  "region": "Kaolack",
+  "department": "KAOLACK",
+  "address": "d’analyse biomédicaleKAOLACK LEONA ROUTE DE GOSSAS SITE VILLAGE ARTISANAL",
+  "tags": [
+   "Dépistage",
+   "Analyses"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "LABORATOIRE DE BIOLOGIE MEDICALE SOLABSEN",
+  "type": "laboratoire",
+  "sourceType": "Laboratoire",
+  "region": "Dakar",
+  "department": "DAKAR SUD",
+  "address": "d’analyse biomédicaleRUE MOUHAMED NUM 39 ANGLE VICTOR HUGO",
+  "tags": [
+   "Dépistage",
+   "Analyses"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE MEDICAL KEUR MARIE",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Dakar",
+  "department": "DAKAR CENTRE",
+  "address": "12 AVENUE BOURGUIBA",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "VILLAGE D'ENFANTS SOS",
+  "type": "poste",
+  "sourceType": "Poste de santé",
+  "region": "Louga",
+  "department": "LOUGA",
+  "address": "(dispensaire)KEUR SERIGNE LOUGA EST LOUGA",
+  "tags": [
+   "Planning familial",
+   "Maternité"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "DIOFFIORDPC NOTRE DAME DU FOYER",
+  "type": "poste",
+  "sourceType": "Poste de santé",
+  "region": "Fatick",
+  "department": "",
+  "address": "(dispensaire)PALMARIN NGOUNOUMANE",
+  "tags": [
+   "Planning familial",
+   "Maternité"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE MODELE DU SIEGE ASBEF",
+  "type": "prive",
+  "sourceType": "Centre de santé",
+  "region": "Dakar",
+  "department": "DAKAR CENTRE",
+  "address": "ROUTE DU FRONT DE TERRE N 5",
+  "tags": [
+   "Planning familial",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "MAISON MEDICALE MUTUALISE DE SINTHIAN",
+  "type": "prive",
+  "sourceType": "Centre de santé",
+  "region": "Tambacounda",
+  "department": "TAMBACOUNDA",
+  "address": "SINTHIAN",
+  "tags": [
+   "Planning familial",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "MUTUELLE DE SANTE RUFISQUE",
+  "type": "prive",
+  "sourceType": "Centre de santé",
+  "region": "Dakar",
+  "department": "RUFISQUE",
+  "address": "KEURY KAO BD MAURICE GUEYE RUFISQUE EST",
+  "tags": [
+   "Planning familial",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET DE SOINS PARAMEDICALE PRIVÃ‰ (BABA TOP)",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Kaolack",
+  "department": "KAOLACK",
+  "address": "paramédical (infirmerie)KAOLACK NIMZATT DERRIERE LES CIMETIERS DE KEUR MALOUM ligne TATA NUMERO SIX FACADE CARRELE BEIGE A COTE MENUISIER METALIQUE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET DE  SONS ADJI AWA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Thies",
+  "department": "MBOUR",
+  "address": "paramédical (infirmerie)DAROU SALAM VILLA 903",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL SAMASSA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "PIKINE",
+  "address": "paramédical (infirmerie)VILLA 9 TECNONOPLE RUE 10",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE SANTE POUR TOUS",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Thies",
+  "department": "THIES",
+  "address": "paramédical (infirmerie)MEDINA FALL DERRIERE LE PDEF CCF PRES DE LA GRANDE MOSQUEE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL ADJA KHADY TOM",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Kaolack",
+  "department": "KAOLACK",
+  "address": "paramédical (infirmerie)KAOLACK DIALEGNE NÂ°381 EN FACE PARC BOVINS",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "PARAMEDICAL KEUR TRA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "GUEDIAWAYE",
+  "address": "paramédical (infirmerie)DAROUKHANE APRM2 QUARTIER GALAYE KANE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "DIAMENIADIOCABINET YAYE AWA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "",
+  "address": "paramédical (infirmerie)KIP KIP PRES COMPLEXE ECOLE PAPE DJIBRIL DIOUF",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL MACHALLAH",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "KEUR MASSAR",
+  "address": "paramédical (infirmerie)AINOUMADI CITE SANTE N 1038 EN FACE POSTE DE SANTE AINOUMADI",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL KHADIMOU RASSOUL",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR CENTRE",
+  "address": "paramédical (infirmerie)HANN MARISTE 60 Z HANN BEL AIR",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE MEDICO CHIRUGICALE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR CENTRE",
+  "address": "POINT E/AVENUE BIRAGO DIOP X RUE THIES",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "POUTCOMPLEXE MEDICAL BARHAMA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Thies",
+  "department": "",
+  "address": "TANTE YOF CAYAR SUR LA ROUTE PRINCIPALE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE VISION MEDICALE COUMBA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Thies",
+  "department": "THIES",
+  "address": "MBOUR 3 N 9798",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET DR PHILIPE KECHEM",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "RUFISQUE",
+  "address": "KEURY SOUF RUE KOUNOUNE X MAURICE GUEYE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "DIAMENIADIOCLINIQUE RASSOUL",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Dakar",
+  "department": "",
+  "address": "PRES DU CAMP MILITAIRE MEISSA DIOUM DE BARGNY",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE DIARAMA",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Kaolack",
+  "department": "KAOLACK",
+  "address": "AVENUE MARECHAL BUGEOT LEONA",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE LAMP FALL",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Kaolack",
+  "department": "KAOLACK",
+  "address": "KAOLACK KASNACK EN FACE STATION OILIBYA ROUTE DE GOSSAS R PLUS DEUX FACADE CARRELE EN ROSE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE JABOOT MU SELAMI",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Kaolack",
+  "department": "KAOLACK",
+  "address": "KAOLACK LEONA LOT 21/A2",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE CHEIKH AL MAKTOUM",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Dakar",
+  "department": "KEUR MASSAR",
+  "address": "CITE MAME DIOR VILLA 234-235 ROUTE DE DIAKHAYE KEUR MASSAR",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "M’BAOCLINIQUE CHEIKHOUL KHADIM",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Dakar",
+  "department": "",
+  "address": "SICAP MBAO VILLA 803",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE GYNECOLOGIQUE LA JOANNE",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Ziguinchor",
+  "department": "ZIGUINCHOR",
+  "address": "HLM NEMA SACRE COEUR",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE TOUBA",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Kaolack",
+  "department": "KAOLACK",
+  "address": "KAOLACK LEONA RUE CHIEKH IBRAHIMA FALL X VAN VOLLONHOVEN(EX ETUDE MAITRE BOYE)",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE YAYE MARIE",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Dakar",
+  "department": "KEUR MASSAR",
+  "address": "PARCELLES AISSAINIES U15 MTOA KEUR MASSAR",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE EL HADJI IBRAHIMA NIASS DIT TOUNKAFA",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Dakar",
+  "department": "KEUR MASSAR",
+  "address": "MEDINA AINOUMADI EXTENTION VILLA NUMERO18",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE TIDIANE BODIANE",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Kaolack",
+  "department": "KAOLACK",
+  "address": "KAOLACK LEONA RUE ALMICAL CABRAL DERRIERE LES DEUX STATION TOTAL DE BABACAR GUEYE SUR LA NATIONALE MENANT VERS TAMBA",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE MAGOU",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Louga",
+  "department": "LOUGA",
+  "address": "CITE BAGDAD LOUGA BP 458",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE EL HADJ ADAMA WADE",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Saint-Louis",
+  "department": "SAINT-LOUIS",
+  "address": "CORNICHE EN FACE DE L'INSPECTION D'ACADEMIE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE DE LA PETITE COTE ADAM",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Thies",
+  "department": "MBOUR",
+  "address": "SALY CAREFOUR",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE DU LYCEE",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Kaolack",
+  "department": "KAOLACK",
+  "address": "KAOLACK NIARY TALLY APRES L'ENTREE SECONDAIRE LYCEE VALDIODIO NDIAYE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE DIAMILA",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Tambacounda",
+  "department": "TAMBACOUNDA",
+  "address": "LIBERTE COMPLEMENTAIRE DERRIER LE PREFECTURE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "THIADIAYEDPC NOTRE DAME DE LA PAIX THIADIAYE",
+  "type": "poste",
+  "sourceType": "Poste de santé",
+  "region": "Thies",
+  "department": "",
+  "address": "(dispensaire)THIADIAYE RN1 PRES CENTRE DE SANTE DE THIADIAYE",
+  "tags": [
+   "Planning familial",
+   "Maternité"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL PRIVE YAYE FATOU NDIAYE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Kaolack",
+  "department": "KAOLACK",
+  "address": "paramédical (infirmerie)DIAMAGUENE1 GANDIAYE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET DE SOIN TABARA DIOP",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Kaolack",
+  "department": "KAOLACK",
+  "address": "paramédical (infirmerie)KAOLACK DAROURAHMATY MEDINA BAYE ARRET NENE THIAM",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "DU RIPCABINET PRIVE KAWSARA KEUR AYIB",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Kaolack",
+  "department": "NIORO",
+  "address": "paramédical (infirmerie)MEDINA SABAKH KEUR AYIB KAWSARA DERRIERE LA STATION TOTAL",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL SERIGNE MODOU MOUSTAPHA MBACKE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Diourbel",
+  "department": "TOUBA",
+  "address": "paramédical (infirmerie)DAROU KHOUDOS EN FACE DU BUREAU CHEF DE VILLAGE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL DORO NIASS",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Saint-Louis",
+  "department": "SAINT-LOUIS",
+  "address": "paramédical (infirmerie)RUE SORANO XRUE STADE MAWADE WADE MEDINA COURSE SAINT LOUIS",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICALE MATLABOUL CHIFAYI",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Kaolack",
+  "department": "KAOLACK",
+  "address": "paramédical (infirmerie)KAOLACK KASNACK PRES DU SERVICE DE URBANISME",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL YAYE MAGUETTE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Thies",
+  "department": "TIVAOUANE",
+  "address": "paramédical (infirmerie)QUARTIER MBAYE MBAYE PEULH",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "YAYE FATOU",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Thies",
+  "department": "MBOUR",
+  "address": "paramédical (infirmerie)CHATEAU D'EAU SUD 1 ETAGE EN DESSUS DELA PHARMACIE MAME DIARRA",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL CHEIKH OUMAR FOUTIYOU TALL",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Thies",
+  "department": "TIVAOUANE",
+  "address": "paramédical (infirmerie)QUARTIER DAROU SALAM",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET DR KANE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Thies",
+  "department": "THIES",
+  "address": "FAHU KEUR MASSAMBA GUEYE 1 SUD ANTENNE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CENTRE DE REEDUCATION FONCTIONNELLE DE KINESITHERAPIE DE LA CORNICHE OUEST",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR CENTRE",
+  "address": "paramédical (infirmerie)FANN RESIDENCE COMPLEXE MEDICAL DE LA CORNICHE OUEST\"",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL D'OSTEOPATHIE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR SUD",
+  "address": "paramédical (infirmerie)RUE CALMETTE NO 5 DAKAR",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL D'ORTOPTIE HERINE EZZEDINE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR SUD",
+  "address": "paramédical (infirmerie)DANS LA CLINIQUE. BELLE VUE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "SENEGAL AUDITION",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR SUD",
+  "address": "paramédical (infirmerie)RUE FELIX FAURE NÂ° 71 PLATEAU",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "LE CENTRE D'AIDES AUDITIVES",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR SUD",
+  "address": "paramédical (infirmerie)5-7 AVENVUE CARDE IMMEUBLE COTECNA ETAGE MEZZANavenue carde immeuble cotecna etage mezzanine",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET RHUMATOLOGIE PR SOUHAIBOU NDONGO",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR CENTRE",
+  "address": "FANN, CORNICHE OUEST",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET D'OPHTALMOLOGIE DIOUF",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Saint-Louis",
+  "department": "SAINT-LOUIS",
+  "address": "67 AVENUE GENERAL DEGAUL A COTE DE LA BANQUE ATLANTIQUE X CINEMA ELHAJI",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE BELLE VUE",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Dakar",
+  "department": "DAKAR SUD",
+  "address": "PLATEAU CORNICHE EST EN FACE TERMINUS DDD",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE OPHTALMOLOGIE NURLU GOZ",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Dakar",
+  "department": "DAKAR CENTRE",
+  "address": "LIBERTE 6 EXTENSION CPI N°32 EN FACE CIMETIERE SAINT LAZARRE VDN",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET DR DALUZ WALDERAMA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR SUD",
+  "address": "RUE JOSEPH. GOMIS NO 144 DAKAR",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "YAYE NGOUNDIA",
+  "type": "pharmacie",
+  "sourceType": "Pharmacie",
+  "region": "Dakar",
+  "department": "GUEDIAWAYE",
+  "address": "RUE 26, SAM NOTAIRE",
+  "tags": [
+   "Contraception",
+   "Planning familial"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "MAGATTE ABDOU DIOR NGOM",
+  "type": "pharmacie",
+  "sourceType": "Pharmacie",
+  "region": "Dakar",
+  "department": "GUEDIAWAYE",
+  "address": "QUARTIER PARC N245  GUEDIAWAYE",
+  "tags": [
+   "Contraception",
+   "Planning familial"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "LA MOUSTACHIDA SOKHNA ASSY SY",
+  "type": "pharmacie",
+  "sourceType": "Pharmacie",
+  "region": "Dakar",
+  "department": "DAKAR SUD",
+  "address": "RUE 39 ANGLE 34 MEDINA",
+  "tags": [
+   "Contraception",
+   "Planning familial"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "KELEFA DIAKITE",
+  "type": "pharmacie",
+  "sourceType": "Pharmacie",
+  "region": "Dakar",
+  "department": "DAKAR NORD",
+  "address": "SOPRIM EXTENTION. N376",
+  "tags": [
+   "Contraception",
+   "Planning familial"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "MABDIINKA",
+  "type": "pharmacie",
+  "sourceType": "Pharmacie",
+  "region": "Dakar",
+  "department": "GUEDIAWAYE",
+  "address": "WAKHINANE NIMZATT 781,BAYE LAYE",
+  "tags": [
+   "Contraception",
+   "Planning familial"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CHEIKH IBRAHIMA SALL",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "GUEDIAWAYE",
+  "address": "paramédical (infirmerie)GOLF 647 PRES DE DALAL DIAM",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "MAISON MEDICALE DE FASS GOUNASS",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Kolda",
+  "department": "VELINGARA",
+  "address": "FASS GOUNASS",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET MEDICO SOCIAL LA BANLIEUE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "GUEDIAWAYE",
+  "address": "RUE 329 GOLF A COTE DE l'INSTITUT AL HAZAR SERIGNE MORTALLA 2 VILLA 96",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL IBOU SAGNA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR NORD",
+  "address": "paramédical (infirmerie)ARAFAT GRAND YOFF. RUE GY_350",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE SHIFA ALASQAM IMAM",
+  "type": "prive",
+  "sourceType": "Centre de santé",
+  "region": "Kaolack",
+  "department": "KAOLACK",
+  "address": "KAOLACK MEDINA BAYE EN FACE DE LA MOSQUE",
+  "tags": [
+   "Planning familial",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "ACDEV FADIA",
+  "type": "prive",
+  "sourceType": "Centre de santé",
+  "region": "Dakar",
+  "department": "GUEDIAWAYE",
+  "address": "GUENTABA N204 CITE FADIA",
+  "tags": [
+   "Planning familial",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CENTRE COMMUNAUTAIRE DE PROTECTION SOCIALE",
+  "type": "prive",
+  "sourceType": "Centre de santé",
+  "region": "Thies",
+  "department": "MBOUR",
+  "address": "GRAND MBOUR AVENUE SEYDOU NOUROU TALL",
+  "tags": [
+   "Planning familial",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL TACKO",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "RUFISQUE",
+  "address": "paramédical (infirmerie)PARCELLES ASSAINIES UNITE 10 EN FACE POLICE JAXAAY 1",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "ASSISTANCE SANTE SERVICE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR NORD",
+  "address": "paramédical (infirmerie)GRAND YOFF CITE MILLLIONNAIRE A COTZ DE LA PHARMACIE DE LA PATTE D'OIE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "FLORENCE NIGHTINGALE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "PIKINE",
+  "address": "paramédical (infirmerie)PIKINE ROUTE DES NIAYES PARCELLE 963 EN FACE SAF BAR",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "M’BAOCABINET PARAMEDICAL KEUR YAYE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "",
+  "address": "paramédical (infirmerie)KEUR MBAYE FALL TOLL DIAZ 206 MEDINA MBAO GARE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CANINET MEDICAL DE SOIN ARONA BADJI",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Thies",
+  "department": "MBOUR",
+  "address": "paramédical (infirmerie)SALY NIAKHNIANKHAL NEOGUI",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARA MEDICAL SERIGNE ABDOU LAHAT MBACKE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Diourbel",
+  "department": "TOUBA",
+  "address": "paramédical (infirmerie)MBAL PRES DE LA GRANDE MOSQUEE DE TOUBA",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL KEUR KHADIM",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Diourbel",
+  "department": "TOUBA",
+  "address": "paramédical (infirmerie)DAROU KHOUDOSS VERS GARAGE DAROU MOUSTY",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "M’BAOCABINET PARAMEDICAL IMAM KEMOKO SAGNA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "",
+  "address": "paramédical (infirmerie)CITE ASSURANCE TERMINUS TATA76 MBAO",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE KHADIMOU RASSOUL",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Diourbel",
+  "department": "TOUBA",
+  "address": "paramédical (infirmerie)GOUYE ZIAR",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL WER WERLE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "KEUR MASSAR",
+  "address": "ALADJI PATHE ARRET SANTE YALLA",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "NDOFFANEZEYNOU AMIDINE DIALLO",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Kaolack",
+  "department": "",
+  "address": "SAGNE MBABARA",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE TAYSIROU ASSIR",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Diourbel",
+  "department": "TOUBA",
+  "address": "DAROU KHOUDOSS ROUTE DE BELEL",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "MUSAVEL MUTUELLE DE SANTE DES VENDEURS DE LA LONASE",
+  "type": "prive",
+  "sourceType": "Centre de santé",
+  "region": "Dakar",
+  "department": "DAKAR CENTRE",
+  "address": "LIBERTE 5 VILLA 5466 A",
+  "tags": [
+   "Planning familial",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL YAA NDAWA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Louga",
+  "department": "LOUGA",
+  "address": "paramédical (infirmerie)MONTAGNE NORD PRES DIEMENE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE MATLA BOU CHIFAY",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Diourbel",
+  "department": "TOUBA",
+  "address": "GUEDE CORNICHE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CENTRE SOCIAL GOUTE DE LAIT",
+  "type": "poste",
+  "sourceType": "Poste de santé",
+  "region": "Saint-Louis",
+  "department": "SAINT-LOUIS",
+  "address": "(dispensaire)NDAR TOUTE BP 287 ST LOUIS",
+  "tags": [
+   "Planning familial",
+   "Maternité"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "VILLAGE SOS ENFANT DE ZIGUINCHOR",
+  "type": "poste",
+  "sourceType": "Poste de santé",
+  "region": "Ziguinchor",
+  "department": "ZIGUINCHOR",
+  "address": "(dispensaire)SOS VILLAGE DE ZIGUINCHOR",
+  "tags": [
+   "Planning familial",
+   "Maternité"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "MUTUELLE  DE SANTE THERIGNE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR SUD",
+  "address": "paramédical (infirmerie)RUE19X24 THERIGNE MEDINA",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL CHEIKH AWA BALLA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Diourbel",
+  "department": "TOUBA",
+  "address": "paramédical (infirmerie)HLM 2 MAGAZIN BAYE DAME ROUTE DE DAROU MOUSTY",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL SANTE YALLA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR CENTRE",
+  "address": "paramédical (infirmerie)USINE BEN TALLY  KOGNE LAOBE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "OUSMANE SALAHJOOMJOOM",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Kaolack",
+  "department": "KAOLACK",
+  "address": "paramédical (infirmerie)KAOLACK KAZAVILLE CINEMA ABC PRES MOSQUEE LEBOU",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL CHEIKH NDIOUGA DIAGNE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Thies",
+  "department": "THIES",
+  "address": "paramédical (infirmerie)GRAND THIES PRES PLACE CONCORDE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET CKHEIKH AHMADOU BAMBA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Diourbel",
+  "department": "TOUBA",
+  "address": "DAROU MARNANE EN FACE SENELEC",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "ESPOIR DE LA SANTE",
+  "type": "laboratoire",
+  "sourceType": "Laboratoire",
+  "region": "Saint-Louis",
+  "department": "SAINT-LOUIS",
+  "address": "d’analyse biomédicaleSOR BP 226",
+  "tags": [
+   "Dépistage",
+   "Analyses"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "LABORATOIRE PIERRE Van De KERKHOVE SARL",
+  "type": "laboratoire",
+  "sourceType": "Laboratoire",
+  "region": "Dakar",
+  "department": "DAKAR OUEST",
+  "address": "de Prothèse dentaireMERMOZ STELE 28 ROUTE PYROTECHNIE",
+  "tags": [
+   "Dépistage",
+   "Analyses"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "LABORATOIRE LE BEAU SOURIRE",
+  "type": "laboratoire",
+  "sourceType": "Laboratoire",
+  "region": "Dakar",
+  "department": "DAKAR NORD",
+  "address": "de Prothèse dentaireSQAT URBAM GRAND YOFF N25_N. PRES HOPITAL AMERICAIN",
+  "tags": [
+   "Dépistage",
+   "Analyses"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "ZOOM OPTIQUE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR CENTRE",
+  "address": "paramédical (infirmerie)AVENUE BOURGUIBA 5 RUE CASTORS",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL CHEIKH BOUNAMA AIDARA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Kaolack",
+  "department": "KAOLACK",
+  "address": "de soins dentairesKAOLACK NDORONG EN FACE PINTHIOU BASSIROU. MBACKE COTE DU CM",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL DE KINESITHERAPIE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR SUD",
+  "address": "paramédical (infirmerie)RUE CALMETTE NO 5 DAKAR",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL DE SOINS DENTAIRE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR NORD",
+  "address": "paramédical (infirmerie)PARCELLES ASSAINIES UNITE 25 442 EN FACE POSTE COURANT 21",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE MODELE ASBEF",
+  "type": "poste",
+  "sourceType": "Poste de santé",
+  "region": "Kaolack",
+  "department": "KAOLACK",
+  "address": "(dispensaire)KAOLACK LEONA EN FACE GARAGE BUS MALI",
+  "tags": [
+   "Planning familial",
+   "Maternité"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "RICHARD TOLLASBEF",
+  "type": "poste",
+  "sourceType": "Poste de santé",
+  "region": "Saint-Louis",
+  "department": "",
+  "address": "(dispensaire)GAE 2 EN FACE SDE",
+  "tags": [
+   "Planning familial",
+   "Maternité"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "DPC ST THEREZE DE L ENFANT JESUS",
+  "type": "poste",
+  "sourceType": "Poste de santé",
+  "region": "Fatick",
+  "department": "FATICK",
+  "address": "(dispensaire)MBOUBANE A COTE DU CIMETIERE DES MAURES",
+  "tags": [
+   "Planning familial",
+   "Maternité"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "ASSOCIATION LE KAICEDRAT",
+  "type": "prive",
+  "sourceType": "Centre de santé",
+  "region": "Tambacounda",
+  "department": "GOUDIRY",
+  "address": "BALA TOUT JUSTE A L'ENTREE VERS GOUDIRY",
+  "tags": [
+   "Planning familial",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "M’BACKECABINET PARAMEDICAL MADAME BA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Diourbel",
+  "department": "",
+  "address": "paramédical (infirmerie)MBACKE BARRY MADAME BA",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE NENE BA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Diourbel",
+  "department": "DIOURBEL",
+  "address": "paramédical (infirmerie)QUARTIER THIERNO KANDJI",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL KONATE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "PIKINE",
+  "address": "paramédical (infirmerie)PIKINE TALLY BOU MACK DIAKSAO",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CENTRE SOINS BAMTARE 2",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "GUEDIAWAYE",
+  "address": "paramédical (infirmerie)WAKHINANE NIMZATT",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL GNIMA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Ziguinchor",
+  "department": "ZIGUINCHOR",
+  "address": "paramédical (infirmerie)BOUCOTTE SUD GRAND DAKAR VILLA 2766 ZIGUINCHOR",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "COUMBA DIAGA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Thies",
+  "department": "MBOUR",
+  "address": "paramédical (infirmerie)CHATEAU D'EAU SUD PHARMACIE MAME DIARRA BOUSSO",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARA MEDICAL PRIVE AL HAMDOULAH",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Diourbel",
+  "department": "DIOURBEL",
+  "address": "paramédical (infirmerie)CHEIKH ANTA MBACKE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL MME BALDE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "RUFISQUE",
+  "address": "paramédical (infirmerie)ARAFAT 3 PRES PHARMACIE RASSOUL",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL ARIS BADJI",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Ziguinchor",
+  "department": "ZIGUINCHOR",
+  "address": "paramédical (infirmerie)CASTOR SUR LA ROUGE ROUTE DE L'UNIVERSITE JUSTE APRES LA BOULANGERIE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "PARAMEDICAL DE LA SR, SANTE DE LA REPRODUCTION",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "KEUR MASSAR",
+  "address": "paramédical (infirmerie)KEUR MASSAR, PARCELLES ASSAINIES UNITE 4,VILLA 148",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "POUTCABINET A DOMICILE FATOU SENE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Thies",
+  "department": "",
+  "address": "paramédical (infirmerie)SANTHIE PRES DU POSTE DE SANTE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL DABAKH",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR CENTRE",
+  "address": "paramédical (infirmerie)QUARTIER HLM5 N2526",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET NAFI",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR NORD",
+  "address": "paramédical (infirmerie)HLM PATTES. D OIES. N 157",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET DE SOIN ADJIA SEYNABOU FALL",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "PIKINE",
+  "address": "paramédical (infirmerie)MEDINA GOUNASS YORO KEBE DJIDDAH THIAROY KAO",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET A DOMICILE AMINATA BATHILY",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR CENTRE",
+  "address": "paramédical (infirmerie)SICAP BAOBAB No759",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "DR LAURENTINE MARIE DENIS SOUMBOUGMA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR CENTRE",
+  "address": "LIBERTE 6 EXTENSION VILLA 25 CITE ASECNA",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARA MEDICAL TOUBA KAWSSARA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Diourbel",
+  "department": "TOUBA",
+  "address": "paramédical (infirmerie)KHAIRA",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL LE BLOUF",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Ziguinchor",
+  "department": "BIGNONA",
+  "address": "paramédical (infirmerie)CHATEAU D'EAU DERRIERE PHARMACIE LE FOGNY BIGNONA",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET SOINS D'INFIRMIER LA PROLONGATION",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR CENTRE",
+  "address": "paramédical (infirmerie)QUARTIER HLM5 N2296",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARA MEDICAL WA KEUR SERIGNE SALIOU",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Diourbel",
+  "department": "TOUBA",
+  "address": "paramédical (infirmerie)GOUYE SEW KHAIRA2",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET GYNECO  MAGDY MANSOUR",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR SUD",
+  "address": "AVENUE LAMINE GUEYE EN FACE PARC LAMBAYE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL BODIAN",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Ziguinchor",
+  "department": "BIGNONA",
+  "address": "paramédical (infirmerie)BASSENE EN GRANDE MOSQUEE BIGNONA A 200M DE LA GENDARMERIE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL  PRIVE EL HADJ DJIBRIL DIENG",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Thies",
+  "department": "THIES",
+  "address": "paramédical (infirmerie)GRAND STANDING N°374 DERRIERE L'ECOLE JOHN OFFMAN PRES DE LA MOSQUEE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET ADA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Kaolack",
+  "department": "KAOLACK",
+  "address": "KAOLACK BONGRE 2e PORTE VILLA 317 PRES COLLEGE PIE XII",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "KHOMBOLECABINET PARAMEDICAL",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Thies",
+  "department": "",
+  "address": "paramédical (infirmerie)HLM NGANDIOL VILLA 2",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "AGENCE DES MUSULMANS D AFRIQUE(AMA) KOLDA",
+  "type": "prive",
+  "sourceType": "Centre de santé",
+  "region": "Kolda",
+  "department": "KOLDA",
+  "address": "SIKILO A COTE DU CAMP DE GARDE",
+  "tags": [
+   "Planning familial",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL MADANI TALL",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR OUEST",
+  "address": "paramédical (infirmerie)SICAP BAOBAB N792",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL DAARAL CERAS",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "PIKINE",
+  "address": "paramédical (infirmerie)DAARAL CERAS FACE SOTIBA",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL SERIGNE ABDOU KHADRE MBACKE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Diourbel",
+  "department": "TOUBA",
+  "address": "paramédical (infirmerie)DAROU MARNANE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICALAINOUMADI",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Kolda",
+  "department": "VELINGARA",
+  "address": "paramédical (infirmerie)DIAOBE 2 EN FACE DE L EX MAIRE CHERIF DIAW",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL  DE DIANNAH MALARY",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Sédhiou",
+  "department": "SEDHIOU",
+  "address": "paramédical (infirmerie)DOMASSOU A COTE DES EAUX ET FORETS",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET MEDICO  PHYTO BIO PHARMACOLOGIE LA RACINE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Thies",
+  "department": "THIES",
+  "address": "paramédical (infirmerie)MBOUR 2 APRES LA POLICE DES PARCELLES ASSAINIES",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "DIAMENIADIOCABINET PARAMEDICAL MARIAMA KONATE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "",
+  "address": "paramédical (infirmerie)SEBI DAROU FACE KEUR SERIGNE TOUBA",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET DE SOINS MEDICAUX BABACAR DIENG",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Thies",
+  "department": "THIES",
+  "address": "paramédical (infirmerie)DAROU SALAM 2 DERRIERE IGEC CHEZ LES SOEURS",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL THIERNO SALIOU DIAO",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Kolda",
+  "department": "KOLDA",
+  "address": "paramédical (infirmerie)SIKILO EST A COTE DU MARCHE SIKILO",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL PALMAD",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "KEUR MASSAR",
+  "address": "paramédical (infirmerie)KEUR MASSAR, PARCELLES ASSAINIES UNITE 5,VILLA 446.",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARA MEDICAL LA DESTINEE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR CENTRE",
+  "address": "paramédical (infirmerie)HLM 1,SODIDA, LOT 74A",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET DE SOINS MEDICAUX LAURENT COLY",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Thies",
+  "department": "THIES",
+  "address": "paramédical (infirmerie)MBOUR 1 CITE OUSMANE NGOM EN FACE SEIGNERIE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL SAGNA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Ziguinchor",
+  "department": "ZIGUINCHOR",
+  "address": "paramédical (infirmerie)KANDIALANG OUEST VILLA 1831 A DU BOULEVARD VERS L'ECOLE PRIMAIRE MATAR DIEME",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL PRIVE SARE MOUSSA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Kolda",
+  "department": "KOLDA",
+  "address": "paramédical (infirmerie)SARE MOUSSA KOLDA SUR LA ROUTE NATIONALE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICALE SAINT ANTOINE DE PADOUE \"UNE NOUVELLE VIE\"",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Ziguinchor",
+  "department": "ZIGUINCHOR",
+  "address": "paramédical (infirmerie)144 DIJRIGHO ROUTE DES PAVETS",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL  DE KOUNKANE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Kolda",
+  "department": "VELINGARA",
+  "address": "paramédical (infirmerie)KOUNKANE 3",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET DE SOINS PRIVES CHEIKH MOURTADA MBACKE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Diourbel",
+  "department": "DIOURBEL",
+  "address": "paramédical (infirmerie)QUARTIER ESCAL EN FACE MARCHE NDOUMBE DIOP",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CENTRE COMMUNAUTAIRE DENTAIRE PIKINE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "PIKINE",
+  "address": "PIKINE ECOLE 8",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE PRIVE ELY MANEL FALL",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Diourbel",
+  "department": "DIOURBEL",
+  "address": "QUARTIER CHEIKH ANTA MBACKE PRES DU PASSAGE A NIVEAU",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET DE SOIN DENTAIRE ET DE PROTHESE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "GUEDIAWAYE",
+  "address": "de soins dentairesCITE SOFRACO N 4 GUEDIAWAYE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "NDOFFANEKEUR MARIAMA",
+  "type": "poste",
+  "sourceType": "Poste de santé",
+  "region": "Kaolack",
+  "department": "",
+  "address": "(dispensaire)KEUR GALLO",
+  "tags": [
+   "Planning familial",
+   "Maternité"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "NDOFFANEDPC DE NDOFFANNE",
+  "type": "poste",
+  "sourceType": "Poste de santé",
+  "region": "Kaolack",
+  "department": "",
+  "address": "(dispensaire)DAROU SALAM NDOFFANNE",
+  "tags": [
+   "Planning familial",
+   "Maternité"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "MISSION CATHOLIQUE NGUEN",
+  "type": "poste",
+  "sourceType": "Poste de santé",
+  "region": "Tambacounda",
+  "department": "TAMBACOUNDA",
+  "address": "(dispensaire)VILLAGE NGUEN DANS LA PAROISSE",
+  "tags": [
+   "Planning familial",
+   "Maternité"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "KHOMBOLECABINET PARAMEDICAL KODE NDIAYE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Thies",
+  "department": "",
+  "address": "paramédical (infirmerie)DVF KHOMBOLE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL SERIGNE MADIOU",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "KEUR MASSAR",
+  "address": "paramédical (infirmerie)QUARTIER. OUMAR HANN YEMBEUL NORD DAROU SALAM 6 PRES MOSQUEE SERIGNE MANSOUR",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL MARAME DIOP",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Kaolack",
+  "department": "KAOLACK",
+  "address": "paramédical (infirmerie)DIALEGNE PRES DU MONIMENT DIAMBAR",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET DE SOIN KHADIM RASSOUL",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Thies",
+  "department": "MBOUR",
+  "address": "paramédical (infirmerie)SALY AERODROME EN FACE LYCEE SALY MALINCOUDA",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE THIONGANE",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Kaolack",
+  "department": "KAOLACK",
+  "address": "KAOLACK KASNACK ZOO ROUTE NATIONALE N1 PRES DE LA GENDARMERIE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "NOTRE DAME DE JOIE",
+  "type": "poste",
+  "sourceType": "Poste de santé",
+  "region": "Dakar",
+  "department": "GUEDIAWAYE",
+  "address": "(dispensaire)GUEDIAWAYE PRES MARCHE SAM",
+  "tags": [
+   "Planning familial",
+   "Maternité"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "SAGE HOSPITAL",
+  "type": "poste",
+  "sourceType": "Poste de santé",
+  "region": "Thies",
+  "department": "MBOUR",
+  "address": "(dispensaire)WARANG SERERE",
+  "tags": [
+   "Planning familial",
+   "Maternité"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET MEDICO SERVICE",
+  "type": "prive",
+  "sourceType": "Centre de santé",
+  "region": "Dakar",
+  "department": "DAKAR NORD",
+  "address": "GRAND YOFF CITE MILLLIONNAOIRE N 9",
+  "tags": [
+   "Planning familial",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "MAISON MEDICALE WASSADOU",
+  "type": "prive",
+  "sourceType": "Centre de santé",
+  "region": "Tambacounda",
+  "department": "TAMBACOUNDA",
+  "address": "60 KM de TAMBA SUR LA ROUTE NATIONAL N 7",
+  "tags": [
+   "Planning familial",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL DABA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "GUEDIAWAYE",
+  "address": "paramédical (infirmerie)GOLF NORD HAMO 4 N S165",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL MEDICAL GUISSE SANTE SERVICES",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Thies",
+  "department": "MBOUR",
+  "address": "paramédical (infirmerie)CHATEAU D'EAU NORD ROUTE DE L HOPITAL 3 DOS D'ANE A GAUCHE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL MAJOR CAMARA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "KEUR MASSAR",
+  "address": "paramédical (infirmerie)CITE MAME DIOR VILLA N 256 KEUR MASSAR",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL YAYE NABOU",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Thies",
+  "department": "THIES",
+  "address": "paramédical (infirmerie)FAHU 1 PRES DU LYCEE DE FAHU",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICALSERIGNE MBACKE MADINA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Diourbel",
+  "department": "TOUBA",
+  "address": "paramédical (infirmerie)DAROU KHOUDOS BAITY",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICALSOKHNA MAME FATY MBACKE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Diourbel",
+  "department": "TOUBA",
+  "address": "paramédical (infirmerie)TOUBA MOSQUEE DERRIERE LA DEMEURE SERIGNE FALLOU MBACKE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET DE SOIN OBSTERICAUX ET GYNÃ‰COLOGIQUE BINTOU RASSOUL",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Kaolack",
+  "department": "KAOLACK",
+  "address": "paramédical (infirmerie)KAOLACK DIALIGNEA COTE DU GROUPE SCOLAIRE LA RÃ‰FÃ‰RENCE DE DIALINGNE NUMERO CENT QUATREVING ONZE ETAGE CARRELE EN BEIGE UNE ANTENNE RELAIS DD COMMUNICATION A LETAGE DEVANT AGENCE IMMOBILIÃˆRE. YASALAM TOTEM DE LA STRUCTURE DEVANT KA PORTE DENTREE ROUTE ALLANT A MEDINA BAYE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PRIVE EL HADJ MALICK",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Matam",
+  "department": "MATAM",
+  "address": "paramédical (infirmerie)QUARTIER AYNIMADI COMMUNE DE BOKIDIAWE DERRIERE STATION D'ESSENCE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PRIVE ELHADJ AHMED TIDIANE BA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Tambacounda",
+  "department": "KOUMPENTOUM",
+  "address": "paramédical (infirmerie)GUINAW RAIL KOUMPENTOUM DERRIERE LA PREFECTURE A COTE DE L AUBERGE PORTE PRINCIPALE FACE A UNE MOSQUEE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL MATLABOU CHIFAI",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR SUD",
+  "address": "paramédical (infirmerie)RUE FLEURUS NO 6 DAKAR",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL NAFIYO",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Matam",
+  "department": "KANEL",
+  "address": "paramédical (infirmerie)THIANAFF",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL NABY",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "RUFISQUE",
+  "address": "paramédical (infirmerie)CITE SOCABEG POLICE N685 TIVAOUNE PEULH",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "DIOFFIORCABINET PARAMEDICAL MBANG FADIAL",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Fatick",
+  "department": "",
+  "address": "paramédical (infirmerie)DJIFFER",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET WER WERLE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "GUEDIAWAYE",
+  "address": "paramédical (infirmerie)UNITE 4 PARCELLES ASSAINIES",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET DE SOINS PRIVES",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Matam",
+  "department": "RANEROU",
+  "address": "paramédical (infirmerie)VELINGARA FERLO PRES DU MARCHE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE DIAMBAR",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "RUFISQUE",
+  "address": "paramédical (infirmerie)ARAFAT3 BOULEVARD CAMP MARCHAND",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "PARAMEDICAL CARREFOUR SANTE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Saint-Louis",
+  "department": "SAINT-LOUIS",
+  "address": "paramédical (infirmerie)VILLA 140 PRES DE LA SAED BOUDIOUCK",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL EL TAHIBOU DIOUF",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "RUFISQUE",
+  "address": "paramédical (infirmerie)BAMBILOR EN FACE MAIRIE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL YAYE AMY",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Kaolack",
+  "department": "KAOLACK",
+  "address": "paramédical (infirmerie)KAOLACK NDORONG NÂ°152 PRES DU CEM BASSIROU MBACKE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET DE SOIN EL HADJI KOUNDOUL",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Diourbel",
+  "department": "TOUBA",
+  "address": "paramédical (infirmerie)DAROU KHOUDOSS MOSQUEE SERIGNE IBRA MBACKE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET SERIGNE M. ABDOU A. BARA MBACKE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Diourbel",
+  "department": "TOUBA",
+  "address": "paramédical (infirmerie)ROUTE DE NDINDY EN FACE USINE GLACE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "BINTOU RASSOUL",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR NORD",
+  "address": "paramédical (infirmerie)PATTE D'OIE C 11 BIS",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL LA REFERENCE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "RUFISQUE",
+  "address": "paramédical (infirmerie)CITE TACO VILLA69",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "THILOGNECABINET PARAMEDICAL LES AGNAMES",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Matam",
+  "department": "",
+  "address": "paramédical (infirmerie)AGNAM CIVOL SINTHIANE SUR LA ROUTE NATIONALE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "M’BAOCABINET PARAMEDICAL SABES",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "",
+  "address": "paramédical (infirmerie)KEUR MBAYE FALL EXTENSION RUE 10 TOLL DIAZ DAROU SALAM TERMINUS CLANDOS",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL MIAKA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "KEUR MASSAR",
+  "address": "paramédical (infirmerie)CITE SOTRAC VILLA 587. KEUR MASSAR",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "KEUR MOMAR SARRCABINET PARAMERICAL IBRAHIMA DIALLO",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Louga",
+  "department": "",
+  "address": "paramédical (infirmerie)KEUR MOMAR SARR EXTENSION EN FACE DE LA STATION TOTAL",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PRIVE PARAMEDICAL TAWFEKH",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "KEUR MASSAR",
+  "address": "paramédical (infirmerie)KEUR MASSAR ROUTE MALIKE PRES POSTE FINANCE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET YACINE DIEYE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Kaolack",
+  "department": "KAOLACK",
+  "address": "paramédical (infirmerie)KAOLACK PA U1 PLLE 204 APRES LE CENTRE DE SANTE DES PA",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL PAPE OMAR CODOU DIOUF",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Kaolack",
+  "department": "KAOLACK",
+  "address": "paramédical (infirmerie)KAOLACK SAM PRES DE LINTERNAT IMAME CHEIKH CISSE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "M’BAOCABINET PARAMEDICAL  YASALAM",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "",
+  "address": "paramédical (infirmerie)KEUR MBAYE FALL TOLL DIAZ CITE SATAR COTE PHARMACIE FATOU TORDY SY",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL SOKHNA DIARRA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "RUFISQUE",
+  "address": "paramédical (infirmerie)KEURY KAW GARE EN FACE BLOC SCIENTIFIQUE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL MA MARIA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "KEUR MASSAR",
+  "address": "paramédical (infirmerie)CITE AINOUMADI KEUR MASSAR N 748",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL MA-SALAM",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "GUEDIAWAYE",
+  "address": "paramédical (infirmerie)NOTAIRE FACE TERMINUS TATA 24",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE NELSON MANDELA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "KEUR MASSAR",
+  "address": "paramédical (infirmerie)QUARTIER LIBASSE GADIAGA MALIKA",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "COMPLEXE SANITAIRE TAWFEKH",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "RUFISQUE",
+  "address": "paramédical (infirmerie)QUARTIER OUSMANE KA ROUTE DE SOCABEG TIVAOUNE PEULH",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "ASSISTANCE MEDICAL. SENEGALAISE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "GUEDIAWAYE",
+  "address": "paramédical (infirmerie)HLM LASPALMAS 490 PRES PHARMACIE PAI",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET MACTAR GOMBALA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Thies",
+  "department": "MBOUR",
+  "address": "paramédical (infirmerie)CHATEAU D'EAU SUD MOUSOLE SERIGNE SALIOU",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET SOKHNA DIARRA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Thies",
+  "department": "THIES",
+  "address": "paramédical (infirmerie)MBOUR 1",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "SEN SANTE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR NORD",
+  "address": "paramédical (infirmerie)CITE MIXTA ILOT 6 N 612 B",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "M’BAOCABINET PARAMEDICAL",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "",
+  "address": "paramédical (infirmerie)THIAROYE AZUR PRES DU CIMETIERE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "M’BAOCLINIQUE  AMY DIOUF",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Dakar",
+  "department": "",
+  "address": "ZAC MBAO VILLA 292 CITE SAGEF",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE DEO GRACIA",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Thies",
+  "department": "MBOUR",
+  "address": "ZONE RESIDENTIELLE COTE PHARMACIE DIERY FALL",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE MEDICAL RADIOLOGISUE ET ACCOUCHEMENT",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Kédougou",
+  "department": "KEDOUGOU",
+  "address": "LT KOMBA FACE ROUTE NATIONAL N7",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "DPC GANDIAYE",
+  "type": "poste",
+  "sourceType": "Poste de santé",
+  "region": "Kaolack",
+  "department": "KAOLACK",
+  "address": "(dispensaire)GANDIAYEKafffrineKOUNGUEULDISPENSAIRE PRIVE CATHOLIQUE SAINT FRANÃ‡OIS D'ASSISEPoste de santé privé (dispensaire)KAFFRINE SALY ESCALE KOUMBIDIA PRES DE LA GARDE SEMENCE",
+  "tags": [
+   "Planning familial",
+   "Maternité"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARA MEDICAL MME FATOU KANJI",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Diourbel",
+  "department": "TOUBA",
+  "address": "paramédical (infirmerie)HELIPORT TOUBA NDIAREME",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL MAME FATOU MADOU MAME",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Diourbel",
+  "department": "TOUBA",
+  "address": "paramédical (infirmerie)MBALTOUBA MOSQUE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARA MEDICAL NDIGUEUL",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Diourbel",
+  "department": "TOUBA",
+  "address": "paramédical (infirmerie)KHAIRA",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET LE FERLANKAIS",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Matam",
+  "department": "RANEROU",
+  "address": "paramédical (infirmerie)RANEROU EN FACE CHATEAU D EAU",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CP EL HADJI MAME THIERNO MBACKE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Diourbel",
+  "department": "TOUBA",
+  "address": "paramédical (infirmerie)MADIYANA 6 ROUTE DAROU MOUSTY",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET DE SOINS MBOR",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Thies",
+  "department": "MBOUR",
+  "address": "paramédical (infirmerie)ESCALE PRES DU ROND POIND GAMPAROU",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PRIVE IMAME ASSANE CISSE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Kaolack",
+  "department": "KAOLACK",
+  "address": "paramédical (infirmerie)KAOLACK EXTENTION TOUBA NDORONG LOT NUMERAU 5009 ETAGE CARRELE EN BEIGE BALCON AVEC DES RAMPES EN FER. PORTE ET FENETRE EN FER FORGE Q COTE DE LA BOUTIQUE DE BOUBACZR DIALLO",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL DU RAIL",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Thies",
+  "department": "THIES",
+  "address": "paramédical (infirmerie)KEUR MAME EL HADJ RUE 2 N 319",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "DU RIPCABINET PARAMEDICAL BAYOUGOR",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Kaolack",
+  "department": "NIORO",
+  "address": "paramédical (infirmerie)POROKHANE PRES DU FORAGE NÂ°1",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET DE SOINS ADJA MARIE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Thies",
+  "department": "TIVAOUANE",
+  "address": "paramédical (infirmerie)QUARTIER TIVAOUANE WOLOF",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL PRIVE  KANALY",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Thies",
+  "department": "MBOUR",
+  "address": "paramédical (infirmerie)YAKAR A COTE DE LA SOUS PREFECTURE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET MAME BALLA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Kaolack",
+  "department": "KAOLACK",
+  "address": "paramédical (infirmerie)KAOLACK NGANE SUR LA NATIONALE EN ALLANT SUR GOSSAS A DROITE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL CHERIF OUSSEYNOU LAYE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "KEUR MASSAR",
+  "address": "paramédical (infirmerie)LAYENNE YEUMBEUL SUD",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL SOKHNA MAI",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Fatick",
+  "department": "GOSSAS",
+  "address": "paramédical (infirmerie)PATAR LIA",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL WALOU WERGU YARAM",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Fatick",
+  "department": "GOSSAS",
+  "address": "paramédical (infirmerie)DIAKHAO GOSSAS",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL MATLABOU SHIFFA-I",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Kaolack",
+  "department": "GUINGUINEO",
+  "address": "paramédical (infirmerie)GUINGUINEO KANENE ANCIENNE GARE ROUTIERE EN FACE SENELEC",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "NDOFFANEPRIVE KOUTAL",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Kaolack",
+  "department": "",
+  "address": "paramédical (infirmerie)KOUTAL WOLOF PRES CAMP PENAL",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL ASSANE NDIAYE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Thies",
+  "department": "TIVAOUANE",
+  "address": "paramédical (infirmerie)QUARTIER WAKHAL DIAM SUR LA VOIE FERREE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL KHADIDIATOU",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Thies",
+  "department": "MBOUR",
+  "address": "paramédical (infirmerie)MBOUR TOUCOULEUR PRES DE LA MAISON DES ANCIENS COMBATTANTS",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL KEUR ASKAN BI",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Thies",
+  "department": "MBOUR",
+  "address": "paramédical (infirmerie)ONCAD ROUTE KAOLACK MBOUR",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "NDOFFANECABINET DE SOINS INFIRMIERS YAYE AMY",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Kaolack",
+  "department": "",
+  "address": "paramédical (infirmerie)DAROU SALAM NDOFFANE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET DE SOINS MOCTAR DIOP",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Thies",
+  "department": "MBOUR",
+  "address": "paramédical (infirmerie)MEDINE MBOURKafffrineKAFFRINETIDIANE SABALYCabinet paramédical (infirmerie)KAFFRINE 2 NORD LOT 1393 GUINAW RAIL KAFFRINE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "SERVICE MEDICAL D ENTREPRISE ECOLE POLYTECHNIQUEService médical d’entrepriseECOLE POLYTECHNIQUE DE THIES PRES UNIVERSITE DE THIESKafffrineKAFFRINECENTRE DE PROMOTION DE LA SANTE PERE JOSE GRAS",
+  "type": "poste",
+  "sourceType": "Poste de santé",
+  "region": "Thies",
+  "department": "THIES",
+  "address": "(dispensaire)KAFFRINE QUARTIER DIAMAGUENE RN 1",
+  "tags": [
+   "Planning familial",
+   "Maternité"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "PETEPARAMEDICAL NOUHOU DIALLO",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Saint-Louis",
+  "department": "",
+  "address": "paramédical (infirmerie)LESS WOURO",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "KHALY MADIAKHATE KALA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "GUEDIAWAYE",
+  "address": "paramédical (infirmerie)MBAYE FALL N 982 NIMZATT",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "DU RIPCABINET PARAMEDICAL PRIVE ELHADJ IBRAHIMA NIASS-TAIBA NIASSENE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Kaolack",
+  "department": "NIORO",
+  "address": "paramédical (infirmerie)TAIBA NIASSENE DERRIERE DE LA GRANDE MOSQUEE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "PARAMEDICAL BIS SANTE DE THIERNO SO",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Matam",
+  "department": "KANEL",
+  "address": "paramédical (infirmerie)SINTHIUOU BAMAMBE GAPOU SUR LA ROUTE NATIONALE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "DU RIPCABINET PRIVE PARAMEDICAL TAIBA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Kaolack",
+  "department": "NIORO",
+  "address": "paramédical (infirmerie)NIORO DAROU SALAM PRES DE CHEZ AMIDOU SY DERRIERE LE GARAGE DE NIORO COMMUNE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "DU RIPCABINET PARAMEDICAL YAYE AIDA DIOP",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Kaolack",
+  "department": "NIORO",
+  "address": "paramédical (infirmerie)KEUR MADIABEL MEDINE A COTE DE 'ANTENNE SONATEL DE KEUR MADIABEL",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET SERIGNE FALILOU MBACKE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "GUEDIAWAYE",
+  "address": "paramédical (infirmerie)KIPCOCO NUM. 359 PRES DU BAOL WAKHINANE GUEDIAWAYE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL WERGUI YARAM",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "RUFISQUE",
+  "address": "paramédical (infirmerie)CITE COMICO 5 BAMBILOR",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "ABSA FATOU MBOUP",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "GUEDIAWAYE",
+  "address": "paramédical (infirmerie)WAKHINANE NIMZATT CITEE VIVIANE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET CITE MILLLIONNAIRE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR NORD",
+  "address": "paramédical (infirmerie)GRAND YOFF CITE MILLLIONNAOIRE N 42 A",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL LE DOYEN",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "RUFISQUE",
+  "address": "paramédical (infirmerie)QUARTIER ABDOU KA DERRIERE L'ECOLE PRIMAIRE TIVAOUNE PEULH",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "ANNEXE ADJA SEYNABOU DIOP",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "RUFISQUE",
+  "address": "paramédical (infirmerie)NDANGOU MISSIRA DERIERE LES CIMETIERES",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL SIDIBE COUNDA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR NORD",
+  "address": "paramédical (infirmerie)PARCELLES ASSAINIES UNITE18 N109",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "PARAMEDICAL AL HAMDOULIHAH",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "KEUR MASSAR",
+  "address": "paramédical (infirmerie)AINOUMADI 5 N 805 PRES DE L ECOLE EXCELLENCE KEUR MASSAR",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "LE POINT MEDICAL",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR OUEST",
+  "address": "SACRE COEUR I  IMMEUBLE D AU RDC DERRIERE IPG",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "ASSOCIATION POUR LA LUTTE CONTRE LA TUBERCULOSE",
+  "type": "poste",
+  "sourceType": "Poste de santé",
+  "region": "Dakar",
+  "department": "GUEDIAWAYE",
+  "address": "(dispensaire)QUARTIER DAROU SALAM 2 N36 PRES DE LA PHARMACIE CHEIKH AHMED TIDIANE SY",
+  "tags": [
+   "Planning familial",
+   "Maternité"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET MEDICO SOCIAL ASSOCIATION SAUVONS DES VIES",
+  "type": "poste",
+  "sourceType": "Poste de santé",
+  "region": "Dakar",
+  "department": "GUEDIAWAYE",
+  "address": "(dispensaire)SAM NOTAIRE PRES ARRET DOUBLE LESS",
+  "tags": [
+   "Planning familial",
+   "Maternité"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CENTRE DE RECUPERATION ET D'EDUCATION NUTRITIONNELLE DE L'ENFANT JESUS (CREN)",
+  "type": "prive",
+  "sourceType": "Centre de santé",
+  "region": "Kolda",
+  "department": "VELINGARA",
+  "address": "THIALY VELINGARA",
+  "tags": [
+   "Planning familial",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARA MEDICAL SOP SERIGNE FALLOU,  SERIGNE MOUSTAPHA LACRAM",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Diourbel",
+  "department": "TOUBA",
+  "address": "paramédical (infirmerie)NDINDI MBACKE BARY",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET DE SOINS PARA MEDICAL SANTE SERIGNE SALIOU",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Diourbel",
+  "department": "TOUBA",
+  "address": "paramédical (infirmerie)DAROU KHOUDOSS MARCHE GOUYE MBINDE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARA MEDICAL MOURIDE NIANG",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Diourbel",
+  "department": "TOUBA",
+  "address": "paramédical (infirmerie)GOUYE MBIND ROUTE DE DAHARA ALOME GA",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "THIADIAYECABINET PARAMEDICAL DE NDIAGANIAO",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Thies",
+  "department": "",
+  "address": "paramédical (infirmerie)NDIAGANIAO BOTTH SERERE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL KEUR FARA FAYE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "KEUR MASSAR",
+  "address": "paramédical (infirmerie)CITE ASECNA PRES DE LA MAISON DE TANE MBOMBE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET DE SOINS MEDICAUX",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR NORD",
+  "address": "paramédical (infirmerie)PATTE D'OIE BUIDERS N C 76",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL YAKAR",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR CENTRE",
+  "address": "paramédical (infirmerie)USINE BEN TALLY N2094",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET DE SOINS PRIVES",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Saint-Louis",
+  "department": "PODOR",
+  "address": "paramédical (infirmerie)RUE CAPITAINE MAMADOU RACINE SY LAO DEMBA PODOR",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "M’BAOCABINET DE SOINS NIANG BALLO",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "",
+  "address": "paramédical (infirmerie)KILOMETRE 16 ROUTE DE RUFISQUE DIACK SAO WAKINANE 3",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "PARAMEDICAL DAR SALAM YARANG",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Sédhiou",
+  "department": "GOUDOMP",
+  "address": "paramédical (infirmerie)YARANG ROUTE NUMERO SIX",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET SERIGNE MBAYE SY MANSOUR",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Kaolack",
+  "department": "KAOLACK",
+  "address": "paramédical (infirmerie)KAOLACK BOUSTANE A COTE DE LA GRANDE MOSQUÃ‰E DE BOUSTANNE A GAUCHE YA LIPRES DE KAOLACK",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET YAYE FATIMA HANNE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Saint-Louis",
+  "department": "PODOR",
+  "address": "paramédical (infirmerie)MBIDDI",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET IMAM ASSANE CISSE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Thies",
+  "department": "MBOUR",
+  "address": "paramédical (infirmerie)MBOUR TOUCOULEUR MBOUR",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL ADJA AMINATA DIOP",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "PIKINE",
+  "address": "paramédical (infirmerie)DAROU HOUDOUSS PIKINE NORD  NON LOIN DU POSTE DE SANTE DAROU HOUDOUSS",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL ADJA AMINATA DIOP",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "PIKINE",
+  "address": "paramédical (infirmerie)DAROU HOUDOUSS PIKINE NORD  NON LOIN DU POSTE DE SANTE DAROU HOUDOUSS",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET DE SOINS PARAMEDICAL MALANG",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Thies",
+  "department": "MBOUR",
+  "address": "paramédical (infirmerie)ZONE RESIDENCIELLE MBOUR EN FACE DU CEM 4",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "SAKALPARAMEDICAL BAYE DIALLO",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Louga",
+  "department": "",
+  "address": "paramédical (infirmerie)POTOU ROUTE DE GABAR\"",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL DAOUDA NDIAYE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "RUFISQUE",
+  "address": "paramédical (infirmerie)KEUR NDIAYE LO PRES DU STADE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "ECABINET DE SOINS MEDICAUX KEUR LAAT COLY THIA THAO",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Diourbel",
+  "department": "BAMBEY",
+  "address": "paramédical (infirmerie)NDONDOL",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL BABACAR GNINGUE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Thies",
+  "department": "THIES",
+  "address": "paramédical (infirmerie)DIAMAGUENE PRES DE CHEZ CHERIF AIDARA",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET DE SOINS DENTAIRES MASSATA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Louga",
+  "department": "KEBEMER",
+  "address": "paramédical (infirmerie)QUARTIER ESCALE NDANDE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL YOUSSOUF SAKHO",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Saint-Louis",
+  "department": "PODOR",
+  "address": "paramédical (infirmerie)DAROU SALAM PRES DU PONT",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET DE SOINS MACHALAH",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Tambacounda",
+  "department": "TAMBACOUNDA",
+  "address": "paramédical (infirmerie)MISSIRA SENTOO PRES VIRAGE ROUTE BAMBADINKA",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL MODY NDIAYE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "RUFISQUE",
+  "address": "paramédical (infirmerie)NDAR GOU NDAW",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "M’BAOCABINET PARAMEDICAL SERIGNE SALIOU DIEYE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "",
+  "address": "paramédical (infirmerie)PETIT MBAO EXTENTION EN FACE METAL AFRIQUE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET SERIGNE SOUHAIBOU MBACKE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Diourbel",
+  "department": "TOUBA",
+  "address": "paramédical (infirmerie)DAROU KHOUDOSS VERS  GARAGE DAROU",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL ALLASSANE BADIANE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Ziguinchor",
+  "department": "BIGNONA",
+  "address": "paramédical (infirmerie)HLM VILLA NO 74",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "DAHRACABINET PARAMEDICAL NANCI DIOP",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Louga",
+  "department": "",
+  "address": "paramédical (infirmerie)DAHRA MBAYENE PRES GRANDE MOSQUE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL CHEIKH SADIBOU AIDARA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Louga",
+  "department": "LOUGA",
+  "address": "paramédical (infirmerie)KEUR SERIGNE LOUGA EST RUE 53 X 214 N 58 LOUGA",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET DE SOINS",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Tambacounda",
+  "department": "BAKEL",
+  "address": "paramédical (infirmerie)HLM EN FACE EAUX ET FORETS BAKEL",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL SARSARRA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Kolda",
+  "department": "VELINGARA",
+  "address": "paramédical (infirmerie)DIAOBE 4 PRES DE LA PHARMACIE NOUVELLE GESTION DE DIAOBE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL KEUR MME DIOP",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "KEUR MASSAR",
+  "address": "paramédical (infirmerie)ASECNA EN FACE DE LA POLICE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL THIERNO BACHIROU TALL",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Louga",
+  "department": "LOUGA",
+  "address": "paramédical (infirmerie)LOUGA MONTAGNE KEUR KABASSI PRES DE LA PHARMACIE DJILY MBAYE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICALE YAYE DIABBA DIOP",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Kaolack",
+  "department": "KAOLACK",
+  "address": "paramédical (infirmerie)KAOLACK OCASS PRES DE TERRAIN YACAR",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "PARAMEDICAL PAFFA NDOUR",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "GUEDIAWAYE",
+  "address": "paramédical (infirmerie)QUATIER CHEICH NGOM EN FACE STATION HAMO 6",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "M’BAOCABINET PARAMEDICAL",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "",
+  "address": "paramédical (infirmerie)THIROYE TALLY DIALLO DERRIDRE WESTERN UNION",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICALE LE SINE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Saint-Louis",
+  "department": "SAINT-LOUIS",
+  "address": "paramédical (infirmerie)KIP ANCIENNE GARE DE MPAL",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL KHADIMOU RASSOUL",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Louga",
+  "department": "KEBEMER",
+  "address": "paramédical (infirmerie)MBAROU PRES HLM KEBEMER",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL HUMANITAIRE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Thies",
+  "department": "THIES",
+  "address": "paramédical (infirmerie)CITE LAMY CHEZ ABDOU KARIM WADE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET DE SOINS MOUSSA DIOUF",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Thies",
+  "department": "THIES",
+  "address": "paramédical (infirmerie)QUARTIER 10EME RIAOM VILLA 188",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL SERIGNE FALLOU MBACKE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Diourbel",
+  "department": "TOUBA",
+  "address": "paramédical (infirmerie)NDAMATOU NIARY BAYE FALL",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "PARAMEDICALE ALIOUNE SY",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Kaolack",
+  "department": "KAOLACK",
+  "address": "paramédical (infirmerie)KAOLACK ABATOIR EN FACE CEM NDAGANE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET WAKEUR BOROM DIENE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Diourbel",
+  "department": "TOUBA",
+  "address": "paramédical (infirmerie)MADIYANA A COTE DE LA STATION TOTAL",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL KHADIMOU RASSOUL EN FACE CHEZ MAX",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR CENTRE",
+  "address": "paramédical (infirmerie)CITE PRESTATIONS FAMILLIALES. VILLA. N 21",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "INFIRMIER CHEIKH NDIAYE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Kaolack",
+  "department": "KAOLACK",
+  "address": "paramédical (infirmerie)KAOLACK TOUBA NDORONG PRES DU LYCEE TECHNIQUE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL SIDATE NIANG",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Louga",
+  "department": "KEBEMER",
+  "address": "paramédical (infirmerie)MEDINA FACE ECOLE 4",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET SOKHNA DIEUMB DIA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Thies",
+  "department": "THIES",
+  "address": "paramédical (infirmerie)THIES AZUR EX GRAND STANDING ROUTE DE DAKAR 1 ET 2 N°67",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET DOCTEUR WADE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Diourbel",
+  "department": "TOUBA",
+  "address": "paramédical (infirmerie)DAROU MARNANE PRES DE USINE HUILE TALY BOUBESS",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "RICHARD TOLLCABINET PARAMEDICAL LE KATOULOUDIENE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Saint-Louis",
+  "department": "",
+  "address": "paramédical (infirmerie)CITE ROSS BETHIO PRES DE KEUR SERIGNE FALLOU",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL MOUSSA DIEDIOU",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Ziguinchor",
+  "department": "BIGNONA",
+  "address": "paramédical (infirmerie)TENGHORIE TRANS GAMBIE I",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET DE SOINS SERIGNE SALIOU",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Diourbel",
+  "department": "TOUBA",
+  "address": "paramédical (infirmerie)SOURA PRES DE CHEZ MATAR MBAYE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET DE SOIN CHEIKH MASSAMBA MBAYE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Diourbel",
+  "department": "TOUBA",
+  "address": "paramédical (infirmerie)DAROU KHOUDOSS MADIYANA 4 ROUTE DAROU MOUSTYKafffrineKAFFRINEDISPENSAIRE PRIVE DIAMAGUENE TPCabinet paramédical (infirmerie)KAFFRINE DIAMAGUENE TP ROUTE NIORO",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "DIOFFIORCABINET PARAMEDICAL ABDOULAYE SARR",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Fatick",
+  "department": "",
+  "address": "paramédical (infirmerie)NIMZATT DIOFIOR",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL ELITE SANTE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "KEUR MASSAR",
+  "address": "paramédical (infirmerie)AINOUMADI IMMEUBLE AC 12 KEUR MASSAR",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "M’BAOCABINET PARAMEDICAL SOPE NABY",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "",
+  "address": "paramédical (infirmerie)KEUR MBAYE FALL RUE 10",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET MOUSSA FAYE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Diourbel",
+  "department": "TOUBA",
+  "address": "paramédical (infirmerie)DAROU MARNANE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET HOPHTALMOLOGIQUE KEUR SILOE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR CENTRE",
+  "address": "paramédical (infirmerie)GRAND DAKAR ZONE A EN FACE DE L ECOLE SAINT PIERE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "M’BAOABDOULAYE DIENG PARAMEFICAL.",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "",
+  "address": "paramédical (infirmerie)DAROU SALAM,DIAMAGUENE.",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "PARAMEDICAL MAJOR DOUDOU TAMBA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR SUD",
+  "address": "paramédical (infirmerie)RUE 22 X 33 MEDINA",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL PRIVE ELIAS",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Thies",
+  "department": "TIVAOUANE",
+  "address": "paramédical (infirmerie)QUARTIER MOUSDALIFA ENTRE LA GAR ROUTIERE ET LE NOUVEAU MARCHE A COTE DES CHAMPS DE COURSE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "PARAMEDICAL NDIMBAL DIABOOTT",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "KEUR MASSAR",
+  "address": "paramédical (infirmerie)QUARTIER ALIOU DIALLO MALIKA ARRET TATA 75",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL ANTA CODOU",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Thies",
+  "department": "TIVAOUANE",
+  "address": "paramédical (infirmerie)VILLAGE DE DIOGO MATEUG",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL MODA DIENG",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "RUFISQUE",
+  "address": "paramédical (infirmerie)NDAR GOU NDAW",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET SALAM",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Kaolack",
+  "department": "KAOLACK",
+  "address": "paramédical (infirmerie)KAOLACK MEDINA BAYE AVANT  ARRET NENE THIAM A COTE DE LA MAISON DES HOTES",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET SABDU BANDJAKY",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Kaolack",
+  "department": "KAOLACK",
+  "address": "paramédical (infirmerie)KAOLACK P.A U4 NÂ°267",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL MEHRA BALDE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "KEUR MASSAR",
+  "address": "paramédical (infirmerie)PARCELLES ASSAINIES UNITE 4 N 440 FACE PHARMACIE LOGO KEUR MASSAR",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL GUEMEDJE SARAYA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Kédougou",
+  "department": "SARAYA",
+  "address": "paramédical (infirmerie)GUEMEDJE SARAYA KEDOUGOU",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL IDRISSA SAKHO",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "PIKINE",
+  "address": "paramédical (infirmerie)GUINAW RAILS  DAROU SALAM 2",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "EL HADJI ADBOU SALL",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Tambacounda",
+  "department": "TAMBACOUNDA",
+  "address": "paramédical (infirmerie)CAMP NAVETANE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "PARAMEDICAL EL HADJI ABDOULAYE SANGARE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Ziguinchor",
+  "department": "ZIGUINCHOR",
+  "address": "paramédical (infirmerie)HLM NEMA VILLA 219",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL SOUNATOU RASSOUL",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Diourbel",
+  "department": "TOUBA",
+  "address": "paramédical (infirmerie)NDAMATOU PRES DU SERVICE D'HYGIENE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL DABAKH",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "KEUR MASSAR",
+  "address": "paramédical (infirmerie)MEDINA SALAM. 2 TERMINUS TATA. 75 KEUR MASSAR",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL FATOU MASSAMBA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Diourbel",
+  "department": "TOUBA",
+  "address": "paramédical (infirmerie)DAROU KHOUDOS LOT N°253",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "ELADJI IBRAHIMA CAMARA",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Tambacounda",
+  "department": "TAMBACOUNDA",
+  "address": "de soins dentairesPLATEAU A COTE DE LA VOIE FERRE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL D'OSTEOPATHIE STEPHANIE JARROUGE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR SUD",
+  "address": "paramédical (infirmerie)RUE VICTOR HUGO NO13",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL DE PODOLOGIE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR SUD",
+  "address": "paramédical (infirmerie)RUE CALMETTE NO 5 DAKAR",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL VIVIEN GWLADYS",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR OUEST",
+  "address": "paramédical (infirmerie)AVENUE CHEIKH ANTA DIOP  ROUTE DE OUAKAM IMMEUBLE SAWA A COTE DU LYCEE FRANÃ‡AIS",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "LABORATOIRE EN  PROTHESE DENTAIRE DR KASSEM HALAOUI",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR SUD",
+  "address": "paramédical (infirmerie)RUE GALANDOU DIOUF N 85 PLATEAU",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "MOUSTAPHA MBAYE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "RUFISQUE",
+  "address": "paramédical (infirmerie)FASS NOFLAYE DERRIERE MOSQUEE SAMSOU MBOUP",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET YANG ZHOU",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR CENTRE",
+  "address": "GRAND DAKAR RUE 10",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET DE PSYCHOLOGIE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR SUD",
+  "address": "AVENUE PASTEUR NO 16",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "LABO THIAW  LABORATOIRE PROTESE DENTAIRE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR SUD",
+  "address": "de soins dentaires67B EN COTE DE LA BANQUE ISLAMIQUE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "PARAMEDICAL IBA CASSE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Saint-Louis",
+  "department": "DAGANA",
+  "address": "de soins dentairesDIAMEGUENE SUD DAGANA",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET DENTISTE DU CAREFOUR",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Tambacounda",
+  "department": "TAMBACOUNDA",
+  "address": "de soins dentairesQUARTIER PLATEAU A COTE DU MONUMENT",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "PROTHESE DENTAIRE",
+  "type": "laboratoire",
+  "sourceType": "Laboratoire",
+  "region": "Diourbel",
+  "department": "TOUBA",
+  "address": "de Prothèse dentaireDAROU KHOUDOSS FACE KEUR KHADIM BOUTIQUE",
+  "tags": [
+   "Dépistage",
+   "Analyses"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "LABORATOIRE DE PROTHESE DENTAIRE ABIBATOU",
+  "type": "laboratoire",
+  "sourceType": "Laboratoire",
+  "region": "Thies",
+  "department": "THIES",
+  "address": "de Prothèse dentaireCITE SENGHOR ROCADE SUD DERRIERE L'HOPITAL REGIONAL",
+  "tags": [
+   "Dépistage",
+   "Analyses"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "LABORATOIRE PROTHESE DENTAIRE",
+  "type": "laboratoire",
+  "sourceType": "Laboratoire",
+  "region": "Diourbel",
+  "department": "DIOURBEL",
+  "address": "de Prothèse dentaireTHIERNO KANDJI PRES GARAGE TAXI MARCHE NDOUMBE DIOP",
+  "tags": [
+   "Dépistage",
+   "Analyses"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "LABORATOIRE PROTHESE DENTAIRE",
+  "type": "laboratoire",
+  "sourceType": "Laboratoire",
+  "region": "Dakar",
+  "department": "KEUR MASSAR",
+  "address": "de Prothèse dentairePARCELLES ASSAINIES UNITE 10 KEUR MASSAR",
+  "tags": [
+   "Dépistage",
+   "Analyses"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "M’BAOCABINET MALIBA CONE",
+  "type": "laboratoire",
+  "sourceType": "Laboratoire",
+  "region": "Dakar",
+  "department": "",
+  "address": "de Prothèse dentairePIKINE BOUGOUL, DERRIERE LA GARE",
+  "tags": [
+   "Dépistage",
+   "Analyses"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "LABORATOIRE ART DENT",
+  "type": "laboratoire",
+  "sourceType": "Laboratoire",
+  "region": "Diourbel",
+  "department": "TOUBA",
+  "address": "de Prothèse dentaireHLM ROUTE DE BELEL",
+  "tags": [
+   "Dépistage",
+   "Analyses"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "LA BELLE DENTURE",
+  "type": "laboratoire",
+  "sourceType": "Laboratoire",
+  "region": "Dakar",
+  "department": "DAKAR NORD",
+  "address": "de Prothèse dentairePARCELLES ASSAINIES U26 EN FACE POSTE DE SANTE UNITE 26",
+  "tags": [
+   "Dépistage",
+   "Analyses"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "LABORATOIRE DE PROTHESE DENTAIRE SOPE ALMAKHTOUM",
+  "type": "laboratoire",
+  "sourceType": "Laboratoire",
+  "region": "Thies",
+  "department": "TIVAOUANE",
+  "address": "de Prothèse dentaireQUARTIER KEUR MATAR TIVAOUANE",
+  "tags": [
+   "Dépistage",
+   "Analyses"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "TAR DENTAIRE",
+  "type": "laboratoire",
+  "sourceType": "Laboratoire",
+  "region": "Dakar",
+  "department": "DAKAR NORD",
+  "address": "de Prothèse dentairePARCELLES ASSAINIES U 26 PRES PHARMACIE CEERNO YAL",
+  "tags": [
+   "Dépistage",
+   "Analyses"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "LABORAMA",
+  "type": "laboratoire",
+  "sourceType": "Laboratoire",
+  "region": "Dakar",
+  "department": "DAKAR NORD",
+  "address": "de Prothèse dentaireGRAND YOFF ARAFAT N628B",
+  "tags": [
+   "Dépistage",
+   "Analyses"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "LABORATOIRE PROTHESE DENTAIRE",
+  "type": "laboratoire",
+  "sourceType": "Laboratoire",
+  "region": "Dakar",
+  "department": "KEUR MASSAR",
+  "address": "de Prothèse dentaireCITE MUNICIPALE EXTENTION FACE INSTITUT AL AZAR",
+  "tags": [
+   "Dépistage",
+   "Analyses"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "LABORATOIRE DENTAIRE ESTHETIQUE ET FONCTIONNEL",
+  "type": "laboratoire",
+  "sourceType": "Laboratoire",
+  "region": "Dakar",
+  "department": "DAKAR CENTRE",
+  "address": "de Prothèse dentaireHANN MARISTE1VILLA G 05",
+  "tags": [
+   "Dépistage",
+   "Analyses"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "LABORATOIRE EN PROTHESE DENTAIRE",
+  "type": "laboratoire",
+  "sourceType": "Laboratoire",
+  "region": "Dakar",
+  "department": "RUFISQUE",
+  "address": "de Prothèse dentaireSANGALKAM QUARTIER GARAGE",
+  "tags": [
+   "Dépistage",
+   "Analyses"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PROTHESE DENTAIRE MADIARA",
+  "type": "laboratoire",
+  "sourceType": "Laboratoire",
+  "region": "Thies",
+  "department": "MBOUR",
+  "address": "de Prothèse dentaireMBOUR SERERE ROUTE DE JOAL PRES COLLEGE SAINT ESPRIT",
+  "tags": [
+   "Dépistage",
+   "Analyses"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CLINIQUE PARAMEDICALE BIRANE SARR",
+  "type": "prive",
+  "sourceType": "Clinique",
+  "region": "Thies",
+  "department": "THIES",
+  "address": "TOUBA PEYCOUCK VILLAGE",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET PARAMEDICAL YAYE ABY",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Dakar",
+  "department": "DAKAR OUEST",
+  "address": "paramédical (infirmerie)DIAMALAYE 2 NUM. 133TE YOFF",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET DE SOINS INFIRMIERS SAMBOU",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Thies",
+  "department": "MBOUR",
+  "address": "paramédical (infirmerie)CHATEAU D'EAU NORD VILLA 587",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET DOPHTALMOLOGIE",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Kaolack",
+  "department": "KAOLACK",
+  "address": "paramédical (infirmerie)KAOLACK NGANE ALLASSANE A COTE DE LA PHARMACIE DE NGANE QUI EST SUR LA NATIONALE DE GOSSAS DIOURBEL",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ },
+ {
+  "name": "CABINET JULBERT",
+  "type": "prive",
+  "sourceType": "Cabinet",
+  "region": "Kaolack",
+  "department": "KAOLACK",
+  "address": "paramédical (infirmerie)KAOLACK PARCELLE AISSAINIES SUR LA RUE QUI EST EN FACE DE LA BOUTIQUE DE LECOLE 3 DES PARCELLE AISSAINIES VILLA 413",
+  "tags": [
+   "Gynécologie",
+   "Consultations"
+  ],
+  "country": "Sénégal",
+  "lat": null,
+  "lng": null,
+  "validated": false
+ }
+]
