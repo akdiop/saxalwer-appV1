@@ -297,6 +297,12 @@ type AdaptiveResponseOptions = {
   text: string;
   topic?: 'symptom' | 'orientation' | 'definition' | 'fallback' | 'welcome';
   severity?: UrgencyLevel;
+  /**
+   * Réponse déjà rédigée de bout en bout (typiquement l'assistante générative,
+   * qui gère elle-même le ton, la réassurance et la sensibilité) : on n'y colle
+   * aucun préambule, on applique seulement les adaptations de vocabulaire.
+   */
+  skipPreamble?: boolean;
 };
 
 type FollowUpOption = { fr: string; wo: string };
@@ -1289,70 +1295,41 @@ function buildAdaptiveText(
   sensitiveOrientation: SensitiveOrientationSession,
   wo: boolean
 ): string {
-  const { text, topic = 'fallback', severity = 'information' } = options;
-  const tone = personalization.preferredTone ?? 'friendly';
-  const needsSupport = personalization.needsSupport;
+  const { text, topic = 'fallback', severity = 'information', skipPreamble } = options;
+  const transform = (value: string) =>
+    adaptEducationLevel(applySocialNorms(value, personalization, wo), personalization, wo);
+
+  // L'accueil et les réponses déjà rédigées (assistante générative) ne reçoivent
+  // aucun préambule : seules les adaptations de vocabulaire s'appliquent.
+  if (topic === 'welcome' || skipPreamble) {
+    return transform(text);
+  }
+
+  // Le préambule de réassurance ne doit apparaître que lorsqu'il APPORTE quelque
+  // chose au contexte, sinon les mêmes phrases (« Merci pour ta confiance »,
+  // « Tu n'es pas seule »...) se répètent à chaque message et sonnent faux.
+  // - La réassurance forte est réservée aux situations sérieuses.
+  // - Les lignes de soutien liées à l'orientation sensible restent cantonnées
+  //   aux réponses d'orientation (elles sont déjà données à l'accueil).
   const lines: string[] = [];
-  const firstName = userProfile.name?.trim().split(' ')[0] ?? '';
 
-  if (topic === 'welcome') {
-    return adaptEducationLevel(applySocialNorms(text, personalization, wo), personalization, wo);
-  }
-
-  if (tone === 'sisterly') {
+  if ((severity === 'urgence' || severity === 'prioritaire') && topic !== 'definition') {
     lines.push(
       wo
-        ? firstName
-          ? `${firstName}, dégg naa la.`
-          : 'Dégg naa la.'
-        : firstName
-          ? `${firstName}, je t'ecoute.`
-          : "Je t'ecoute."
-    );
-  } else if (tone === 'formal') {
-    lines.push(
-      wo
-        ? 'Jerejef ci sa confiance.'
-        : 'Merci pour votre confiance.'
-    );
-  } else {
-    lines.push(
-      wo
-        ? 'Jerejef ci sa confiance.'
-        : 'Merci pour ta confiance.'
+        ? 'Li ngay yëgël am na solo, te doo ci nekk doomu-ream rekk.'
+        : "Ce que tu decris merite de l'attention, et tu n'as pas a porter cela seule."
     );
   }
 
-  if (needsSupport && topic !== 'definition') {
-    lines.push(
-      severity === 'urgence' || severity === 'prioritaire'
-        ? wo
-          ? 'Li ngay yëgël am na solo, te doo ci nekk doomu-ream rekk.'
-          : "Ce que tu decris merite de l'attention, et tu n'as pas a porter cela seule."
-        : wo
-          ? 'Doo ci yoon bi rekk.'
-          : "Tu n'es pas seule."
+  if (topic === 'orientation') {
+    getSensitiveChatSupportLines(sensitiveOrientation, wo ? 'wo' : 'fr', 'orientation').forEach(
+      (line) => lines.push(line)
     );
   }
-
-  if (discreteMode && (personalization.privacyLevel === 'high' || personalization.privacyLevel === 'very-high')) {
-    lines.push(
-      wo
-        ? 'Soo bëggee, men nga wax ak baat yu gatt ngir nga des ci sutura.'
-        : 'Si tu préfères rester discrète, tu peux aussi écrire avec des mots simples ou très courts.'
-    );
-  }
-
-  getSensitiveChatSupportLines(
-    sensitiveOrientation,
-    wo ? 'wo' : 'fr',
-    topic === 'definition' ? 'definition' : topic
-  ).forEach((line) => lines.push(line));
 
   lines.push(text);
 
-  const adapted = lines.join('\n\n');
-  return adaptEducationLevel(applySocialNorms(adapted, personalization, wo), personalization, wo);
+  return transform(lines.join('\n\n'));
 }
 
 function getAdaptiveFollowUpOptions(
@@ -2729,6 +2706,10 @@ export default function ChatScreen() {
             text: reply.answer,
             topic: reply.topic,
             severity: reply.severity,
+            // L'assistante rédige déjà une réponse chaleureuse et complète : on
+            // ne la préfixe pas d'un préambule fixe qui se répéterait à chaque
+            // message.
+            skipPreamble: true,
           },
           personalization,
           userProfile,
@@ -3687,6 +3668,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'flex-end',
     gap: 6,
+    // La largeur max est portée par la LIGNE (dont le parent, la liste, a une
+    // largeur définie), pas par la bulle : sinon la bulle et sa maxWidth « 82% »
+    // se contraignent mutuellement et s'effondrent en une colonne d'un mot sur
+    // le web (« bonj / our »).
+    maxWidth: '82%',
   },
   messageRowBot: {
     alignSelf: 'flex-start',
@@ -3696,7 +3682,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row-reverse',
   },
   messageBubble: {
-    maxWidth: '82%',
+    // flexShrink dans une ligne déjà bornée à 82% : la bulle épouse son contenu
+    // pour les messages courts et se replie proprement à la marge de la ligne
+    // pour les longs, au lieu de forcer une largeur en pourcentage circulaire.
+    flexShrink: 1,
     borderRadius: 18,
     paddingHorizontal: 14,
     paddingVertical: 12,
