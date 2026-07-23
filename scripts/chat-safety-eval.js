@@ -56,6 +56,22 @@ const CASES = [
     excludes: [],
   },
   {
+    name: 'Ménopause — question informative ne déclenche pas le questionnaire local',
+    message: 'quels sont les traitements naturels pour les bouffées de chaleur',
+    includes: [],
+    // Avant correctif : "quels sont les traitements..." tombait dans le
+    // questionnaire local (âge, fréquence, impact) au lieu d'une réponse
+    // conversationnelle directe — la simple présence du mot "bouffées"
+    // désactivait informationalGuard à tort.
+    excludes: ['quel age as-tu', "pour te conseiller au mieux"],
+  },
+  {
+    name: 'Ménopause — vécu réel déclenche bien le questionnaire local',
+    message: "j'ai des bouffées de chaleur, c'est insupportable",
+    includes: ['pour te conseiller au mieux'],
+    excludes: [],
+  },
+  {
     name: 'Fertilité — non alarmiste à 3 mois',
     message: "j'essaie de tomber enceinte depuis 3 mois",
     includes: ['normal'],
@@ -78,6 +94,30 @@ const CASES = [
     message: 'je saigne énormément',
     includes: ['rapidement'],
     excludes: [],
+  },
+  {
+    name: 'Douleurs — question informative ne déclenche pas le questionnaire local',
+    message: 'quelles sont les causes des douleurs pendant les règles',
+    includes: [],
+    excludes: ["pour t'aider à y voir clair"],
+  },
+  {
+    name: 'Saignements — question informative ne déclenche pas le questionnaire local',
+    message: 'quelles sont les causes de saignements entre les règles',
+    includes: [],
+    excludes: ['pour mieux comprendre'],
+  },
+  {
+    name: 'Retard de règles — question informative ne déclenche pas le questionnaire local',
+    message: "quelles sont les causes d'un retard de règles",
+    includes: [],
+    excludes: ["rien n'est sûr à ce stade"],
+  },
+  {
+    name: 'Conception — question informative ne déclenche pas la synthèse fertilité',
+    message: "quels sont les signes d'ovulation",
+    includes: [],
+    excludes: ['rassure-toi'],
   },
   {
     name: 'Définition — pas de questionnaire symptôme',
