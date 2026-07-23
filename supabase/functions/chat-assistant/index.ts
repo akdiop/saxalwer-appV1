@@ -32,14 +32,24 @@ const resolveAiConfig = () => {
   const baseUrl = (
     Deno.env.get('AI_BASE_URL')?.trim() || (openAiFallback ? OPENAI_BASE_URL : GEMINI_BASE_URL)
   ).replace(/\/+$/, '');
-  // Alias « -latest » côté Gemini : il suit automatiquement le modèle Flash
-  // courant, ce qui évite qu'une version datée retirée par Google (ex.
-  // gemini-2.5-flash, « no longer available to new users ») ne casse l'appel.
+  // ⚠️ Le palier GRATUIT Gemini a été réduit à seulement 20 requêtes/JOUR sur
+  // la quasi-totalité des modèles (constaté en production : 429
+  // RESOURCE_EXHAUSTED dès quelques échanges avec « gemini-flash-latest », qui
+  // pointe vers gemini-3.6-flash). Les forums développeurs Google rapportent
+  // gemini-3.1-flash-lite comme exception à cette réduction — c'est le
+  // fournisseur primaire par défaut. Situation qui évolue vite et sans préavis
+  // côté Google (2ᵉ changement de quota constaté en quelques semaines) : d'où
+  // le modèle de SECOURS ci-dessous, tenté automatiquement si le premier
+  // renvoie 429 (cf. plus bas, callProvider). Les deux restent 100 %
+  // configurables sans redéploiement via AI_MODEL / AI_FALLBACK_MODEL.
   const model =
-    Deno.env.get('AI_MODEL')?.trim() || (openAiFallback ? 'gpt-5.5' : 'gemini-flash-latest');
+    Deno.env.get('AI_MODEL')?.trim() || (openAiFallback ? 'gpt-5.5' : 'gemini-3.1-flash-lite');
+  const fallbackModel = openAiFallback
+    ? null
+    : Deno.env.get('AI_FALLBACK_MODEL')?.trim() || 'gemini-2.5-flash-lite';
   const reasoningEffort = Deno.env.get('AI_REASONING_EFFORT')?.trim() || null;
 
-  return { apiKey, baseUrl, model, reasoningEffort };
+  return { apiKey, baseUrl, model, fallbackModel, reasoningEffort };
 };
 
 // Certains fournisseurs enveloppent le JSON dans des clôtures markdown malgré
@@ -399,7 +409,7 @@ Deno.serve(async (request) => {
 
     const payload = (await request.json()) as ChatAssistantRequest;
     const message = payload.message?.trim();
-    const { apiKey, baseUrl, model, reasoningEffort } = resolveAiConfig();
+    const { apiKey, baseUrl, model, fallbackModel, reasoningEffort } = resolveAiConfig();
 
     if (!message) {
       return new Response(JSON.stringify({ error: 'Missing message' }), {
@@ -499,21 +509,52 @@ Deno.serve(async (request) => {
         },
     };
 
-    const aiResponse = await fetch(`${baseUrl}/chat/completions`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${apiKey}`,
-        ...(payload.stream ? { Accept: 'text/event-stream' } : {}),
-      },
-      body: JSON.stringify(payload.stream ? { ...aiRequestBody, stream: true } : aiRequestBody),
-    });
+    // Un seul point d'appel, paramétré par nom de modèle : sert à essayer le
+    // modèle principal puis, uniquement en cas de quota épuisé (429), un
+    // modèle de secours — sans dupliquer la construction de la requête.
+    const callProvider = (modelName: string) =>
+      fetch(`${baseUrl}/chat/completions`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${apiKey}`,
+          ...(payload.stream ? { Accept: 'text/event-stream' } : {}),
+        },
+        body: JSON.stringify(
+          payload.stream
+            ? { ...aiRequestBody, model: modelName, stream: true }
+            : { ...aiRequestBody, model: modelName }
+        ),
+      });
+
+    let usedModel = model;
+    let aiResponse = await callProvider(model);
+
+    // Palier gratuit Gemini très instable en ce moment (cf. commentaire sur
+    // resolveAiConfig) : un 429 (quota épuisé) sur le modèle principal
+    // déclenche un unique essai sur le modèle de secours avant d'abandonner,
+    // plutôt que de faire immédiatement retomber la cliente sur le triage
+    // local alors qu'une vraie réponse Gemini reste possible.
+    if (!aiResponse.ok && aiResponse.status === 429 && fallbackModel && fallbackModel !== model) {
+      const fallbackResponse = await callProvider(fallbackModel);
+      if (fallbackResponse.ok) {
+        aiResponse = fallbackResponse;
+        usedModel = fallbackModel;
+      } else {
+        logEvent({
+          evt: 'ai_fallback_also_failed',
+          model: fallbackModel,
+          status: fallbackResponse.status,
+          ms: Date.now() - startedAt,
+        });
+      }
+    }
 
     if (!aiResponse.ok) {
       const errorText = await aiResponse.text();
       logEvent({
         evt: 'ai_error',
-        model,
+        model: usedModel,
         status: aiResponse.status,
         ms: Date.now() - startedAt,
         details: errorText.slice(0, 300),
@@ -576,7 +617,7 @@ Deno.serve(async (request) => {
             send({ type: 'done', reply });
             logEvent({
               evt: 'ok_stream',
-              model,
+              model: usedModel,
               principal,
               ms: Date.now() - startedAt,
               topic: reply.topic,
@@ -617,7 +658,7 @@ Deno.serve(async (request) => {
 
     logEvent({
       evt: 'ok',
-      model,
+      model: usedModel,
       principal,
       ms: Date.now() - startedAt,
       topic: reply.topic,
