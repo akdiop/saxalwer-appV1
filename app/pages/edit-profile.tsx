@@ -214,7 +214,7 @@ function SelectField({
 
 function EditProfileContent() {
   const router = useRouter();
-  const { userProfile, updateUserProfile, language, lifeSituation, setLifeSituation } = useApp();
+  const { userProfile, updateUserProfile, language, lifeSituation, setLifeSituation, discreteMode } = useApp();
   const wo = language === 'wo';
 
   const [name, setName] = useState(userProfile.name);
@@ -461,7 +461,7 @@ function EditProfileContent() {
             color={colors.terracotta}
           />
 
-          <View style={styles.fieldsBlock}>
+          <View style={[styles.fieldsBlock, discreteMode && styles.blurred]}>
             <View>
               <Text style={styles.labelText}>{wo ? 'Sa statut grossesse' : 'Statut de grossesse'}</Text>
               <SelectField
@@ -502,7 +502,7 @@ function EditProfileContent() {
 
           <SectionTitle icon="flower-outline" label={wo ? 'Sa degg-degg' : 'Confession religieuse'} color={'#7A8C5A'} />
 
-          <View style={styles.cardGreenSoft}>
+          <View style={[styles.cardGreenSoft, discreteMode && styles.blurred]}>
             <Text style={styles.cardTitle}>
               {wo ? 'Sa degg-degg bu xel ak boppam' : 'Ta confession ou spiritualité'}
             </Text>
@@ -524,7 +524,7 @@ function EditProfileContent() {
 
           <SectionTitle icon="shield-outline" label={wo ? 'Contraception' : 'Contraception'} color={colors.copper} />
 
-          <View style={styles.cardCopperSoft}>
+          <View style={[styles.cardCopperSoft, discreteMode && styles.blurred]}>
             <View style={styles.toggleRow}>
               <View style={styles.toggleTextWrap}>
                 <Text style={styles.toggleTitle}>
@@ -568,7 +568,7 @@ function EditProfileContent() {
 
           <SectionTitle icon="stethoscope" label={wo ? 'Sa wer' : 'Ma santé'} color={colors.gold} />
 
-          <View style={styles.cardGoldSoft}>
+          <View style={[styles.cardGoldSoft, discreteMode && styles.blurred]}>
             <Text style={styles.cardTitle}>{wo ? 'Jafe yi ci sa wer' : 'Conditions de santé'}</Text>
             <Text style={styles.cardDesc}>
               {wo
@@ -1176,4 +1176,5 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '700',
   },
+  blurred: { opacity: 0.06 },
 });

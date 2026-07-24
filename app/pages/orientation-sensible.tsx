@@ -293,7 +293,7 @@ function getLevel(answers: Record<string, string | null>): SensitiveOrientationL
 
 export default function OrientationSensiblePage() {
   const router = useRouter();
-  const { language, saveSensitiveOrientation } = useApp();
+  const { language, saveSensitiveOrientation, discreteMode } = useApp();
   const wo = language === 'wo';
 
   const [step, setStep] = React.useState<Step>(1);
@@ -390,7 +390,7 @@ export default function OrientationSensiblePage() {
           ))}
         </View>
 
-        <View style={styles.infoCard}>
+        <View style={[styles.infoCard, discreteMode && styles.blurred]}>
           <Text style={styles.infoTitle}>
             {wo ? 'Bii dafay xool li nga wara waajal bala consultation' : 'Ce parcours regarde aussi ce qu’il faut parfois négocier avant une consultation'}
           </Text>
@@ -404,7 +404,7 @@ export default function OrientationSensiblePage() {
         ) : null}
 
         {step === 1 ? (
-          <View style={styles.section}>
+          <View style={[styles.section, discreteMode && styles.blurred]}>
             <Text style={styles.sectionTitle}>
               {wo ? 'Naka nga yëg lii ci sa biir ?' : 'Comment te sens-tu face à ces sujets ?'}
             </Text>
@@ -430,7 +430,7 @@ export default function OrientationSensiblePage() {
         ) : null}
 
         {step === 2 ? (
-          <View style={styles.section}>
+          <View style={[styles.section, discreteMode && styles.blurred]}>
             <Text style={styles.sectionTitle}>
               {wo ? 'Ci sa kawale, naka lañuy xool mbir yii ?' : 'Autour de toi, comment ces sujets sont-ils réellement perçus ?'}
             </Text>
@@ -485,7 +485,7 @@ export default function OrientationSensiblePage() {
         ) : null}
 
         {step === 3 ? (
-          <View style={styles.section}>
+          <View style={[styles.section, discreteMode && styles.blurred]}>
             <Text style={styles.sectionTitle}>
               {wo ? 'Ci kër gi, naka lañuy saytu décisions yi ci wàllu soins ?' : 'Dans ton foyer, comment se gèrent réellement les décisions liées aux soins ?'}
             </Text>
@@ -550,7 +550,7 @@ export default function OrientationSensiblePage() {
         ) : null}
 
         {step === 4 ? (
-          <View style={styles.section}>
+          <View style={[styles.section, discreteMode && styles.blurred]}>
             <Text style={styles.sectionTitle}>
               {wo ? 'Bu consultation mën a am, ci ban xaalis nga mën a agsi fa ?' : 'Quand une consultation devient possible, dans quelles conditions peux-tu vraiment y accéder ?'}
             </Text>
@@ -596,7 +596,7 @@ export default function OrientationSensiblePage() {
         ) : null}
 
         {step === 5 ? (
-          <View style={styles.section}>
+          <View style={[styles.section, discreteMode && styles.blurred]}>
             <View style={styles.resultCard}>
               <View style={styles.resultIconWrap}>
                 <Feather name="heart" size={22} color={COLORS.deepGreen} />
@@ -784,4 +784,5 @@ const styles = StyleSheet.create({
   },
   nextBtnDisabled: { opacity: 0.45 },
   nextText: { color: '#fff', fontSize: 14, fontWeight: '700' },
+  blurred: { opacity: 0.06 },
 });

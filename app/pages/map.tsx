@@ -364,14 +364,14 @@ export default function MapScreen() {
         <View style={styles.emergencyStrip}>
           <Feather name="alert-triangle" size={14} color="white" />
           <Text style={styles.emergencyText}>
-            {wo ? 'Jiibo bu cas : 15 · Samu :' : 'Urgence : 15 · Samu :'}{' '}
+            {wo ? 'Jiibo bu cas · Samu :' : 'Urgence · Samu :'}{' '}
             <Text
               style={styles.emergencyLink}
               onPress={() => {
-                void openPhoneDialer('15', wo);
+                void openPhoneDialer('1515', wo);
               }}
             >
-              15
+              1515
             </Text>
           </Text>
         </View>

@@ -45,7 +45,7 @@ function formatEntryDate(timestamp: number, wo: boolean) {
 
 export default function JournalScreen() {
   const router = useRouter();
-  const { language, journalEntries, addJournalEntry, updateJournalEntry, deleteJournalEntry } = useApp();
+  const { language, journalEntries, addJournalEntry, updateJournalEntry, deleteJournalEntry, discreteMode } = useApp();
   const wo = language === 'wo';
 
   const [selectedMood, setSelectedMood] = React.useState<string | null>(null);
@@ -117,7 +117,7 @@ export default function JournalScreen() {
           </View>
         </View>
 
-        <View style={styles.composerCard}>
+        <View style={[styles.composerCard, discreteMode && styles.blurred]}>
           <Text style={styles.composerLabel}>
             {editingId ? (wo ? 'Soppi bind bi' : "Modifier l'entrée") : (wo ? "Nan nga fees tey ?" : "Comment te sens-tu aujourd'hui ?")}
           </Text>
@@ -184,7 +184,7 @@ export default function JournalScreen() {
             const expanded = expandedId === entry.id;
             const moodMeta = MOODS.find((m) => m.id === entry.mood);
             return (
-              <View key={entry.id} style={styles.entryCard}>
+              <View key={entry.id} style={[styles.entryCard, discreteMode && styles.blurred]}>
                 <Pressable
                   onPress={() => setExpandedId(expanded ? null : entry.id)}
                   style={styles.entryHeader}
@@ -343,4 +343,5 @@ const styles = StyleSheet.create({
   entryActionButton: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   entryActionText: { fontSize: 12, fontWeight: '700', color: COLORS.deepGreen },
   pressed: { opacity: 0.85 },
+  blurred: { opacity: 0.06 },
 });

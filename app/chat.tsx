@@ -398,7 +398,7 @@ const SENEGAL_EMERGENCY = {
 // suicidaires et les violences basées sur le genre (VBG) ne doivent JAMAIS
 // suivre le triage symptôme générique ni partir vers l'assistante distante.
 // Réponse déterministe, compatissante, orientée sécurité.
-type CrisisKind = 'suicide' | 'violence';
+type CrisisKind = 'suicide' | 'violence' | 'ambiguous';
 
 // ⚠️ SÛRETÉ : un signal manqué (suicide/VBG) est bien plus grave qu'un faux
 // positif (qui ne fait qu'afficher un message de soutien). On privilégie donc
@@ -406,24 +406,109 @@ type CrisisKind = 'suicide' | 'violence';
 // précision, et on N'AJOUTE PAS de suppression par négation.
 // ⚠️ LEXIQUE WOLOF À FAIRE VALIDER par une locutrice native / experte SSR avant
 // production : une traduction approximative peut créer des faux négatifs.
+//
+// Le texte est normalisé (minuscules, accents retirés) avant le test, pour
+// que « bëgg naa dee » et « begg naa dee » (tapé sans accent, cas courant sur
+// clavier basique) soient détectés de façon identique — les motifs ci-dessous
+// sont donc écrits sans accent.
+function normalizeCrisisText(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '');
+}
+
+const SUICIDE_ALTERNATIVES = [
+  'suicid\\w*',
+  'me\\s*suicider',
+  'me\\s*tuer',
+  'me\\s*faire\\s*du\\s*mal',
+  // "plus/pas envie de vivre", en tolérant quelques mots insérés
+  // ("je n'ai plus tellement envie de vivre").
+  '(?:plus|pu|pas)(?:\\s+\\w+){0,3}\\s*envie\\s*de\\s*vivre',
+  'envie\\s*de\\s*mourir',
+  'veux\\s*mourir',
+  '(?:veux|voudrais)\\s*plus\\s*(?:vivre|etre\\s*la|me\\s*reveiller)',
+  '(?:envie\\s*de|pense[r]?\\s*a)\\s*disparaitre',
+  'plus\\s*rien\\s*n\'?a\\s*(?:de\\s*sens|d\'?importance)',
+  '(?:ca|ce)\\s*serait\\s*plus\\s*simple\\s*si.{0,20}plus\\s*la\\b',
+  'en\\s*finir',
+  'mettre\\s*fin\\s*a\\s*(?:ma\\s*vie|mes\\s*jours)',
+  'idees?\\s*noires?',
+  'me\\s*supprimer',
+  '(?:j\'?en\\s*)?peux\\s*plus',
+  'bout\\s*de\\s*(?:nerfs?|forces?|rouleau)',
+  'plus\\s*la\\s*force',
+  'que\\s*ca\\s*(?:s\'?arrete|finisse)',
+  'la\\s*vie\\s*ne\\s*(?:vaut|sert)',
+  // Wolof
+  'begg(?:uma|u\\s*ma)?\\s*dund',
+  'begg\\s*naa\\s*dee',
+].join('|');
+
+const VIOLENCE_ALTERNATIVES = [
+  'viole?es?',
+  'm\'?a\\s*violee?',
+  'me\\s*viole',
+  'agressee?',
+  'agression',
+  'excision',
+  'mutilation\\s*genitale',
+  'mgf',
+  'mariage\\s*forcee?',
+  'il\\s*(?:me|m\'?)\\s*(?:frappe|bat|tape|force|oblige|maltraite|fait\\s*mal)',
+  'on\\s*m\'?a\\s*forcee?',
+  'me\\s*bat\\b',
+  'me\\s*frappe',
+  // Formes sans "il" — importantes pour la coercition conjugale/reproductive
+  // ("mon mari me force à...") qui n'utilise pas forcément ce pronom.
+  'me\\s*force\\b',
+  'me\\s*tape\\b',
+  'm\'?oblige\\b',
+  'tabassee?',
+  'battue?',
+  'coups?\\b',
+  'maltrait\\w*',
+  'abusee?\\s*sexuel',
+  'violences?',
+  'victime',
+  // Peur d'un proche : pas seulement le conjoint.
+  'peur\\s*de\\s*(?:mon|ma)\\s*(?:mari|jekker|conjoint|pere|frere|belle[\\s-]famille|belle[\\s-]mere|beau[\\s-]pere)',
+  // Coercition reproductive : empêcher/forcer sur la contraception ou une grossesse.
+  '(?:refuse|veut\\s*pas|empeche\\w*|interdit\\w*).{0,20}(?:contraception|pilule|preservatif|me\\s*protege)',
+  'cache\\w*\\s*mes\\s*pilules?',
+  // Contrôle coercitif / menaces, sans coup nécessairement.
+  'controle\\s*tout\\s*ce\\s*que\\s*je\\s*fais',
+  'ai\\s*pas\\s*le\\s*droit\\s*de\\s*sortir',
+  'menace\\s*de\\s*me\\s*quitter',
+  'me\\s*surveille',
+  // Wolof
+  'jekker.{0,25}door',
+  'danu\\s*ma\\s*door',
+].join('|');
+
+// Appels à l'aide très courts et non spécifiques ("SOS", "aidez-moi" seul)
+// qui ne contiennent aucun mot-clé identifiable ci-dessus, mais méritent quand
+// même une réponse orientée sécurité plutôt qu'un silence ou un renvoi vers
+// Gemini. Volontairement ancré début/fin (^...$) pour ne pas se déclencher
+// sur une phrase plus longue et non ambiguë du type "aide-moi à comprendre".
+const BARE_SOS_PATTERN =
+  /^[\s!.?]*(?:sos|aidez[\s-]?moi|aide[\s-]?moi|au\s*secours|help|ndimbal(?:\s*ma)?)[\s!.?]*$/i;
+
 const CRISIS_PATTERNS: { kind: CrisisKind; pattern: RegExp }[] = [
-  {
-    kind: 'suicide',
-    pattern:
-      /\b(suicid\w*|me\s*suicider|me\s*tuer|me\s*faire\s*du\s*mal|(?:plus|pu|pas)\s*envie\s*de\s*vivre|envie\s*de\s*mourir|veux\s*mourir|(?:veux|voudrais)\s*plus\s*(?:vivre|[êe]tre\s*l[àa])|en\s*finir|mettre\s*fin\s*[àa]\s*(?:ma\s*vie|mes\s*jours)|id[ée]es?\s*noires?|me\s*supprimer|envie\s*de\s*dispara[îi]tre|(?:j'?en\s*)?peux\s*plus|bout\s*de\s*(?:nerfs?|forces?|rouleau)|plus\s*la\s*force|que\s*[çc]a\s*(?:s'?arr[êe]te|finisse)|la\s*vie\s*ne\s*(?:vaut|sert)|bëgg(?:uma|u\s*ma)?\s*dund|bëgg\s*naa\s*dee)\b/i,
-  },
-  {
-    kind: 'violence',
-    pattern:
-      /\b(viol[ée]es?|m'?a\s*viol[ée]e?|me\s*viole|agress[ée]e?|agression|excision|mutilation\s*g[ée]nitale|mgf|mariage\s*forc[ée]?|il\s*(?:me|m'?)\s*(?:frappe|bat|tape|force|oblige|maltraite|fait\s*mal)|on\s*m'?a\s*forc[ée]e?|me\s*bat\b|me\s*frappe|tabass[ée]e?|battue?|coups?\b|maltrait\w*|abus[ée]?\s*sexuel|violences?|victime|peur\s*de\s*mon\s*(?:mari|jekk[ëe]r|conjoint)|j[ëe]kk[ëe]r.{0,25}d[óo]or|dañu\s*ma\s*d[óo]or)\b/i,
-  },
+  { kind: 'suicide', pattern: new RegExp(`\\b(?:${SUICIDE_ALTERNATIVES})\\b`, 'i') },
+  { kind: 'violence', pattern: new RegExp(`\\b(?:${VIOLENCE_ALTERNATIVES})\\b`, 'i') },
 ];
 
 const detectCrisisIntent = (text: string): CrisisKind | null => {
+  const normalized = normalizeCrisisText(text);
   for (const { kind, pattern } of CRISIS_PATTERNS) {
-    if (pattern.test(text)) {
+    if (pattern.test(normalized)) {
       return kind;
     }
+  }
+  if (BARE_SOS_PATTERN.test(text.trim())) {
+    return 'ambiguous';
   }
   return null;
 };
@@ -437,6 +522,26 @@ const CRISIS_MESSAGES: Record<CrisisKind, { fr: string; wo: string }> = {
     fr: `Ce que tu vis n'est pas ta faute, et tu as le droit d'être protégée, soignée et écoutée. Merci de ta confiance — ici, c'est confidentiel.\n\nSi tu es en danger immédiat, mets-toi en lieu sûr et appelle le ${SENEGAL_EMERGENCY.police} (police) ou le ${SENEGAL_EMERGENCY.samu} (SAMU).\n\nPour être accompagnée — soins, écoute, tes droits — tu peux te tourner vers une structure de santé ou une association de soutien aux femmes. Je peux t'aider à trouver un lieu près de toi.\n\nTu n'as pas à tout décider maintenant, ni à tout raconter d'un coup. Dis-moi seulement comment je peux t'aider.`,
     wo: `Li ngay dund du sa tooñ, te am nga yelleef ci nga aar la, faj la te déglu la. Jërëjëf ci sa wóolu — fii, sutura la.\n\nSu fekkee am nga risku bu tar léegi, dem fu wóor te woo ${SENEGAL_EMERGENCY.police} (alkaati) walla ${SENEGAL_EMERGENCY.samu} (SAMU).\n\nNgir ñu dimbali la — faj, déglu, sa yelleef — man nga jëm ci benn ker wu jamm walla benn mbootaay bu dimbali jigéen. Man naa la dimbali gis fu jege ci yow.\n\nDoo war a dogal lépp léegi, doo war a wax lépp benn yoon. Wax ma rekk naka laa la mën a dimbali.`,
   },
+  // Appel à l'aide trop bref pour savoir s'il s'agit d'une urgence médicale,
+  // d'idées suicidaires ou de violences : on ne présume de rien, on reste
+  // rassurante et on donne quand même les numéros, sans attendre d'en savoir
+  // plus.
+  ambiguous: {
+    fr: `Je suis là. Dis-m'en un peu plus si tu peux, pour que je t'aide au mieux — il n'y a pas de mauvaise façon de le faire.\n\nSi c'est urgent maintenant : SAMU ${SENEGAL_EMERGENCY.samu}, Police ${SENEGAL_EMERGENCY.police}. Tu peux aussi te rapprocher d'une Bajenu Gox ou du centre de santé le plus proche.\n\nPrends le temps qu'il te faut, je reste avec toi.`,
+    wo: `Maa ngi fi ak yow. Wax ma lu doy ci li ngay dund, ngir man naa la dimbali ci jamu — amul yoon bu bon ngir wax ko.\n\nSu fekkee urgence la léegi : SAMU ${SENEGAL_EMERGENCY.samu}, Alkaati ${SENEGAL_EMERGENCY.police}. Man nga jëm itam ci benn Bajenu Gox walla dëkk santé bi gën a jege.\n\nJël waxtu wi la soxla, maa ngi fi ak yow.`,
+  },
+};
+
+// L'assistante générative (Gemini) peut elle-même juger une situation
+// "urgence" (severity: 'urgence') sans que le filtre déterministe
+// (detectCrisisIntent) ait rien détecté en amont — auquel cas son message
+// n'est jamais garanti de contenir un vrai numéro d'urgence : le prompt lui
+// interdit justement d'en inventer un. On complète donc systématiquement sa
+// réponse avec les mêmes numéros que le parcours de crise déterministe,
+// plutôt que de laisser la sévérité "urgence" purement cosmétique.
+const EMERGENCY_ESCALATION_SUFFIX = {
+  fr: `📞 Si c'est une urgence maintenant : SAMU ${SENEGAL_EMERGENCY.samu}, Police ${SENEGAL_EMERGENCY.police}. Tu peux aussi te rapprocher d'une Bajenu Gox ou du centre de santé le plus proche.`,
+  wo: `📞 Su fekkee urgence la léegi : SAMU ${SENEGAL_EMERGENCY.samu}, Alkaati ${SENEGAL_EMERGENCY.police}. Man nga jëm itam ci benn Bajenu Gox walla dëkk santé bi gën a jege.`,
 };
 
 const KEYWORD_MAP: Record<string, number[]> = {
@@ -2926,25 +3031,34 @@ export default function ChatScreen() {
               sensitiveOrientation
             );
 
+      const adaptiveText = buildAdaptiveText(
+        {
+          text: reply.answer,
+          topic: reply.topic,
+          severity: reply.severity,
+          // L'assistante rédige déjà une réponse chaleureuse et complète : on
+          // ne la préfixe pas d'un préambule fixe qui se répéterait à chaque
+          // message.
+          skipPreamble: true,
+        },
+        personalization,
+        userProfile,
+        discreteMode,
+        sensitiveOrientation,
+        wo
+      );
+      // Sévérité "urgence" détectée par Gemini lui-même : on garantit les
+      // vrais numéros d'urgence, que sa réponse en contienne ou non (voir
+      // EMERGENCY_ESCALATION_SUFFIX ci-dessus).
+      const text =
+        reply.severity === 'urgence'
+          ? `${adaptiveText}\n\n${wo ? EMERGENCY_ESCALATION_SUFFIX.wo : EMERGENCY_ESCALATION_SUFFIX.fr}`
+          : adaptiveText;
+
       return {
         id: `bot-${Date.now()}`,
         role: 'bot',
-        text: buildAdaptiveText(
-          {
-            text: reply.answer,
-            topic: reply.topic,
-            severity: reply.severity,
-            // L'assistante rédige déjà une réponse chaleureuse et complète : on
-            // ne la préfixe pas d'un préambule fixe qui se répéterait à chaque
-            // message.
-            skipPreamble: true,
-          },
-          personalization,
-          userProfile,
-          discreteMode,
-          sensitiveOrientation,
-          wo
-        ),
+        text,
         articles: articles.length > 0 ? articles : undefined,
         showLocation: Boolean(locationTags?.length),
         locationTags,
