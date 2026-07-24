@@ -41,7 +41,19 @@ export function LocationFinder({
           return filterTags.some((tag) => haystack.includes(tag.toLowerCase()));
         });
 
-  const visibleCenters = (filtered.length > 0 ? filtered : CENTERS).slice(0, maxItems);
+  const candidates = filtered.length > 0 ? filtered : CENTERS;
+  // Trie par distance réelle quand la position est connue, pour que "centres
+  // proches de vous" corresponde vraiment aux plus proches et pas à l'ordre
+  // brut du jeu de données.
+  const visibleCenters =
+    userLat !== null && userLng !== null
+      ? [...candidates]
+          .sort(
+            (a, b) =>
+              distanceKm(userLat, userLng, a.lat, a.lng) - distanceKm(userLat, userLng, b.lat, b.lng),
+          )
+          .slice(0, maxItems)
+      : candidates.slice(0, maxItems);
 
   return (
     <View style={styles.wrap}>

@@ -24,11 +24,10 @@ type HamburgerMenuProps = {
 };
 
 // Routes réservées au Mode Complet, d'après la matrice mode_guide=Non de
-// 11_Experience_Utilisatrice : Tracker cycle, Journal intime, Communauté.
-// (Calendrier santé et Statistiques santé n'ont pas d'entrée dédiée dans ce
-// menu ; Paramètres avancés reste visible car c'est aussi le seul endroit
-// pour revenir en Mode Complet.)
-const COMPLET_ONLY_ROUTES = new Set(['/suivi', '/grossesse', '/journal', '/communaute']);
+// 11_Experience_Utilisatrice : Tracker cycle, Journal intime, Communauté,
+// Calendrier & rendez-vous. (Paramètres avancés reste visible car c'est
+// aussi le seul endroit pour revenir en Mode Complet.)
+const COMPLET_ONLY_ROUTES = new Set(['/suivi', '/grossesse', '/journal', '/communaute', '/calendrier']);
 
 const C = {
   deepGreen: '#0F3D2E',
@@ -68,6 +67,7 @@ function getMenuSections(wo: boolean, isPregnant: boolean) {
         isPregnant
           ? { icon: <Feather name="heart" size={22} color={C.terracotta} />, label: wo ? 'Wottu Gatt gi' : 'Suivi de Grossesse', subtitle: wo ? 'Semaine, bés bu muñ & journal' : 'Semaines, terme & journal', route: '/grossesse' }
           : { icon: <Feather name="activity" size={22} color={C.terracotta} />, label: wo ? 'Wottu Weer gi' : 'Suivi du Cycle', subtitle: wo ? 'Kalandar, xët yi & journal' : 'Calendrier, phases & journal', route: '/suivi' },
+        { icon: <Feather name="calendar" size={22} color={C.gold} />, label: wo ? 'Suivi médical' : 'Suivi médical', subtitle: wo ? 'Rendez-vous & kalandar' : 'Rendez-vous & calendrier', route: '/calendrier' },
         { icon: <Feather name="target" size={22} color={C.gold} />, label: wo ? 'Jubluwaay Wér-gu-yaram' : 'Orientation Santé', subtitle: wo ? 'Yenn laaj, bilan bu jubluji la' : 'Quelques questions, bilan personnalisé', route: '/orientation' },
         { icon: <Feather name="shield" size={22} color={C.sage} />, label: wo ? 'Jubluwaay bu nëbbu' : 'Orientation Sensible', subtitle: wo ? 'Xayma bu nëbbu' : 'Évaluation confidentielle', route: '/orientation-sensible' },
         { icon: <Feather name="alert-triangle" size={22} color={C.red} />, label: wo ? "Limu jamp" : "Numéros d'urgence", subtitle: wo ? 'Ndimbal léegi léegi' : 'Aide immédiate', route: '/urgence' },

@@ -535,6 +535,14 @@ export default function TrackerScreen() {
           </View>
           <Pressable
             style={styles.settingsBtn}
+            onPress={() => router.push('/calendrier' as never)}
+            accessibilityRole="button"
+            accessibilityLabel={wo ? 'Suivi médical, rendez-vous' : 'Suivi médical, rendez-vous'}
+          >
+            <Feather name="calendar" size={18} color={BASE.deepGreen} />
+          </Pressable>
+          <Pressable
+            style={styles.settingsBtn}
             onPress={() => {
               setPeriodPickerMonth(new Date(today.getFullYear(), today.getMonth(), 1));
               setPeriodSelectedDateKey(cd.lastPeriodDate ?? toDateKey(today));

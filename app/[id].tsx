@@ -143,7 +143,7 @@ export default function ArticleDetailScreen() {
       return;
     }
     if (actionId === 'schedule_appointment') {
-      router.push('/carte' as never);
+      router.push('/calendrier' as never);
       return;
     }
     if (actionId === 'prepare_consultation') {

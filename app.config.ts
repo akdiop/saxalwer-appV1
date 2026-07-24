@@ -37,6 +37,13 @@ const config: ExpoConfig = {
         backgroundColor: '#F5F1E6',
       },
     ],
+    [
+      'expo-location',
+      {
+        locationWhenInUsePermission:
+          "SaxalWér utilise votre position pour trouver et trier les centres de santé les plus proches de vous.",
+      },
+    ],
   ],
   experiments: {
     typedRoutes: true,
