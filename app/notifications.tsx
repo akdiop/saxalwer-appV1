@@ -1,1 +1,1 @@
-export { default } from './pages/notificationcenter';
+export { default } from '../screens/notificationcenter';

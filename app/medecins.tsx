@@ -1,1 +1,1 @@
-export { default } from './pages/providers-module';
+export { default } from '../screens/providers-module';

@@ -1,1 +1,1 @@
-export { default } from './pages/signup';
+export { default } from '../screens/signup';

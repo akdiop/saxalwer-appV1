@@ -1,1 +1,1 @@
-export { default } from './pages/profil-numerique';
+export { default } from '../screens/profil-numerique';

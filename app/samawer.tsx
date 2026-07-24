@@ -1,1 +1,1 @@
-export { default } from './pages/samawer';
+export { default } from '../screens/samawer';

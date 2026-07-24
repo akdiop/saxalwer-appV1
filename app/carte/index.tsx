@@ -1,1 +1,1 @@
-export { default } from '../pages/map';
+export { default } from '../../screens/map';

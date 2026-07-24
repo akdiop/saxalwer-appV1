@@ -2282,7 +2282,7 @@ export default function ChatScreen() {
             : "Si les symptômes persistent ou s'aggravent, n'hésite pas à consulter une professionnelle.";
 
       return isWo
-        ? `Ci li ngay wax, mel na ni ${pathology.name}.\n\nSymptômes yu bare : ${pathology.mainSymptoms}.\n\n${closing}\n\nSeetlu bu baax : ${pathology.alertSignals}.\n\nXam-xam rekk lii, du diagnostic.`
+        ? `Ci li ngay wax, mel na ni ${pathology.nameWo}.\n\nSymptômes yu bare : ${pathology.mainSymptomsWo}.\n\n${closing}\n\nSeetlu bu baax : ${pathology.alertSignalsWo}.\n\nXam-xam rekk lii, du diagnostic.`
         : `Ce que tu décris ressemble à ${pathology.name.toLowerCase()}.\n\nSymptômes fréquents : ${pathology.mainSymptoms}.\n\n${closing}\n\nCe qu'il faut surveiller : ${pathology.alertSignals}.\n\nInformation éducative, ne remplace pas un diagnostic médical.`;
     },
     []
@@ -2728,14 +2728,21 @@ export default function ChatScreen() {
           if (match) {
             const articles = findRelevantArticles(match.refineKeywords.join(' '));
             if (articles.length > 0) {
+              // BRIEF_RESPONSES ne couvre qu'une partie des articles (ids
+              // 1-13) : au-delà, on utilise la description de l'article
+              // lui-même plutôt qu'un texte vide, pour ne jamais afficher un
+              // message avec un trou visible entre les deux phrases fixes.
               const brief = BRIEF_RESPONSES[articles[0].id];
+              const briefText = wo
+                ? (brief?.wo ?? articles[0].descriptionWo)
+                : (brief?.fr ?? articles[0].description);
               return {
                 id: `bot-${Date.now()}`,
                 role: 'bot',
                 text: adaptText(
                   wo
-                    ? `Mangi la jox xam-xam :\n\n${brief?.wo ?? ''}\n\nXoolal bii jangale ngir xam lu gena bari:`
-                    : `Voici ce que je peux te dire :\n\n${brief?.fr ?? ''}\n\nVoici l'article le plus pertinent pour toi :`,
+                    ? `Mangi la jox xam-xam :\n\n${briefText}\n\nXoolal bii jangale ngir xam lu gena bari:`
+                    : `Voici ce que je peux te dire :\n\n${briefText}\n\nVoici l'article le plus pertinent pour toi :`,
                   { topic: 'orientation' }
                 ),
                 articles: articles.slice(0, 1),
@@ -2881,14 +2888,21 @@ export default function ChatScreen() {
       const locationTags = detectLocationTags(userText);
 
       if (articles.length > 0) {
+        // BRIEF_RESPONSES ne couvre qu'une partie des articles (ids 1-13) :
+        // au-delà, on utilise la description de l'article lui-même plutôt
+        // qu'un texte vide, pour ne jamais afficher un message avec un trou
+        // visible entre les deux phrases fixes.
         const brief = BRIEF_RESPONSES[articles[0].id];
+        const briefText = wo
+          ? (brief?.wo ?? articles[0].descriptionWo)
+          : (brief?.fr ?? articles[0].description);
         return {
           id: `bot-${Date.now()}`,
           role: 'bot',
           text: adaptText(
             wo
-              ? `Mangi la jox xam-xam bu nyekk:\n\n${brief?.wo ?? ''}\n\nXoolal ${articles.length > 1 ? 'yii' : 'bii'} jangale:`
-              : `Voici ce que je peux te dire :\n\n${brief?.fr ?? ''}\n\nVoici ${articles.length > 1 ? 'des articles qui pourraient' : 'un article qui pourrait'} t'aider :`,
+              ? `Mangi la jox xam-xam bu nyekk:\n\n${briefText}\n\nXoolal ${articles.length > 1 ? 'yii' : 'bii'} jangale:`
+              : `Voici ce que je peux te dire :\n\n${briefText}\n\nVoici ${articles.length > 1 ? 'des articles qui pourraient' : 'un article qui pourrait'} t'aider :`,
             { topic: 'orientation' }
           ),
           articles,

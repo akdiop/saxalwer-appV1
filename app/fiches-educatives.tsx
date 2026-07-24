@@ -1,1 +1,1 @@
-export { default } from './pages/fiches-educatives';
+export { default } from '../screens/fiches-educatives';

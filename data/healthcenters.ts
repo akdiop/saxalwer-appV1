@@ -771,7 +771,7 @@ export const HEALTH_CENTERS: HealthCenter[] = [
 		address: 'Avenue Van Vollenhoven, Bamako',
 		lat: 12.649,
 		lng: -8.0023,
-		phone: '+223 20 22 27 12',
+		phone: '+223 20 23 07 80',
 		tags: ['Gynécologie', 'Maternité', 'Urgences', 'Dépistage'],
 		tagsWo: ['Gynécologie', 'Yaayam', 'Urgences', 'Dépistage'],
 	},

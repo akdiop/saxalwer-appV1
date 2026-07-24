@@ -1,1 +1,1 @@
-export { default } from './pages/mes-fiches';
+export { default } from '../screens/mes-fiches';

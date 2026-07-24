@@ -1,1 +1,1 @@
-export { default } from './pages/ressources';
+export { default } from '../screens/ressources';

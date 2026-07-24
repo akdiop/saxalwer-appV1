@@ -190,8 +190,8 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 		category: 'contraception',
 	},
 	"contraception d'urgence": {
-		fr: "Méthode de contraception utilisée après un rapport sexuel non protégé. À prendre dans les 72 heures (pilule du lendemain). Ne remplace pas une contraception régulière.",
-		wo: 'Méthode contraception bu jëfandikoo ginnaaw rapport sexuel bu dul protéger. Jël ko ci 72 heures. Du remplacer contraception bu am.',
+		fr: "Méthode de contraception utilisée après un rapport sexuel non protégé. À prendre le plus vite possible : la pilule au lévonorgestrel est efficace jusqu'à 72 heures, celle à l'ulipristal acétate jusqu'à 120 heures, et le DIU au cuivre posé en urgence jusqu'à 5 jours (l'option la plus efficace). Ne remplace pas une contraception régulière.",
+		wo: "Méthode contraception bu jëfandikoo ginnaaw rapport sexuel bu dul protéger. Jël ko bu gaaw bu ci gën a jekk : pilule lévonorgestrel dafa efficace ba 72 waxtu, ulipristal acétate ba 120 waxtu, te DIU cuivre teg ci urgence ba 5 fan (mooy wàll bi gën a efficace). Du remplacer contraception bu am.",
 		category: 'contraception',
 	},
 	progestérone: {

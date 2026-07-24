@@ -1,1 +1,1 @@
-export { default } from './pages/bajenu-gox';
+export { default } from '../screens/bajenu-gox';

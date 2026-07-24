@@ -1,1 +1,1 @@
-export { default } from './pages/preferences';
+export { default } from '../screens/preferences';
