@@ -380,6 +380,7 @@ function EditProfileContent() {
                 placeholder={wo ? 'Bind sa tur' : 'Entre ton nom'}
                 placeholderTextColor={'rgba(74, 47, 39, 0.45)'}
                 style={styles.input}
+                accessibilityLabel={wo ? 'Sa tur' : 'Ton nom'}
               />
             </View>
 
@@ -391,6 +392,7 @@ function EditProfileContent() {
                 placeholder={'YYYY-MM-DD'}
                 placeholderTextColor={'rgba(74, 47, 39, 0.45)'}
                 style={styles.input}
+                accessibilityLabel={wo ? 'Sa bess bi' : 'Date de naissance'}
               />
             </View>
 
@@ -402,6 +404,7 @@ function EditProfileContent() {
                 placeholder={wo ? 'Bind sa wer' : 'Ville ou quartier'}
                 placeholderTextColor={'rgba(74, 47, 39, 0.45)'}
                 style={styles.input}
+                accessibilityLabel={wo ? 'Sa wer' : 'Ville / Localisation'}
               />
             </View>
 
@@ -413,6 +416,7 @@ function EditProfileContent() {
                 placeholder={wo ? 'Ex: neex, xam-xam, dal...' : 'Ex: douce, curieuse, calme...'}
                 placeholderTextColor={'rgba(74, 47, 39, 0.45)'}
                 style={styles.input}
+                accessibilityLabel={wo ? 'Sa jikko' : 'Personnalité'}
               />
             </View>
           </View>
@@ -479,9 +483,10 @@ function EditProfileContent() {
                 <TextInput
                   value={pregnancyWeeks}
                   onChangeText={setPregnancyWeeks}
-                  placeholder={wo ? 'Ex: 18 semaines' : 'Ex: 18 semaines'}
+                  placeholder={wo ? 'Misaal: 18 semaine' : 'Ex: 18 semaines'}
                   placeholderTextColor={'rgba(74, 47, 39, 0.45)'}
                   style={styles.input}
+                  accessibilityLabel={wo ? 'Nyaata semaine / fan ?' : 'Depuis combien de semaines ?'}
                 />
               </View>
             ) : null}
@@ -495,6 +500,7 @@ function EditProfileContent() {
                   placeholder={'YYYY-MM-DD'}
                   placeholderTextColor={'rgba(74, 47, 39, 0.45)'}
                   style={styles.input}
+                  accessibilityLabel={wo ? 'Bess bu muñ' : 'Date prévue du terme'}
                 />
               </View>
             ) : null}
@@ -638,31 +644,33 @@ function EditProfileContent() {
             </Text>
           </View>
 
-          <SectionTitle icon="school-outline" label={wo ? 'Niveau d’études' : 'Niveau d’études'} color={colors.deepGreen} />
+          <SectionTitle icon="school-outline" label={wo ? 'Sa njàng' : 'Niveau d’études'} color={colors.deepGreen} />
           <View style={styles.fieldsBlock}>
             <View>
-              <Text style={styles.labelText}>{wo ? 'Niveau d’études' : 'Niveau d’études'}</Text>
+              <Text style={styles.labelText}>{wo ? 'Sa njàng' : 'Niveau d’études'}</Text>
               <TextInput
                 value={educationLevel}
                 onChangeText={setEducationLevel}
-                placeholder={wo ? 'Ex: Licence, Bac, etc.' : 'Ex: Licence, Bac, etc.'}
+                placeholder={wo ? 'Misaal: Licence, Bac, ak yeneen' : 'Ex: Licence, Bac, etc.'}
                 placeholderTextColor={'rgba(74, 47, 39, 0.45)'}
                 style={styles.input}
+                accessibilityLabel={wo ? 'Sa njàng' : 'Niveau d’études'}
               />
             </View>
           </View>
 
-          <SectionTitle icon="star-outline" label={wo ? 'Hobbies' : 'Hobbies'} color={colors.terracotta} />
+          <SectionTitle icon="star-outline" label={wo ? 'Say Hobbies' : 'Hobbies'} color={colors.terracotta} />
           <View style={styles.fieldsBlock}>
             <View>
-              <Text style={styles.labelText}>{wo ? 'Ajoute un hobby' : 'Ajoute un hobby'}</Text>
+              <Text style={styles.labelText}>{wo ? 'Yokk hobby' : 'Ajoute un hobby'}</Text>
               <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
                 <TextInput
                   value={hobbyInput}
                   onChangeText={setHobbyInput}
-                  placeholder={wo ? 'Ex: lecture, sport...' : 'Ex: lecture, sport...'}
+                  placeholder={wo ? 'Misaal: jàng, sport...' : 'Ex: lecture, sport...'}
                   placeholderTextColor={'rgba(74, 47, 39, 0.45)'}
                   style={[styles.input, { flex: 1 }]}
+                  accessibilityLabel={wo ? 'Yokk hobby' : 'Ajoute un hobby'}
                 />
                 <Pressable
                   style={{ padding: 8, backgroundColor: colors.deepGreen, borderRadius: 8 }}
@@ -672,6 +680,8 @@ function EditProfileContent() {
                       setHobbyInput('');
                     }
                   }}
+                  accessibilityRole="button"
+                  accessibilityLabel={wo ? 'Yokk' : 'Ajouter'}
                 >
                   <MaterialCommunityIcons name="plus" size={18} color={colors.white} />
                 </Pressable>
@@ -680,7 +690,11 @@ function EditProfileContent() {
                 {hobbies.map((hobby) => (
                   <View key={hobby} style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: '#F7F3ED', borderRadius: 12, paddingHorizontal: 10, paddingVertical: 4 }}>
                     <Text style={{ color: colors.cocoa, fontSize: 13 }}>{hobby}</Text>
-                    <Pressable onPress={() => setHobbies((prev) => prev.filter((h) => h !== hobby))}>
+                    <Pressable
+                      onPress={() => setHobbies((prev) => prev.filter((h) => h !== hobby))}
+                      accessibilityRole="button"
+                      accessibilityLabel={wo ? `Wàddi ${hobby}` : `Retirer ${hobby}`}
+                    >
                       <MaterialCommunityIcons name="close" size={14} color={colors.terracotta} style={{ marginLeft: 4 }} />
                     </Pressable>
                   </View>
@@ -689,17 +703,18 @@ function EditProfileContent() {
             </View>
           </View>
 
-          <SectionTitle icon="account-details-outline" label={wo ? 'À propos de moi' : 'À propos de moi'} color={colors.copper} />
+          <SectionTitle icon="account-details-outline" label={wo ? 'Ci man' : 'À propos de moi'} color={colors.copper} />
           <View style={styles.fieldsBlock}>
             <View>
-              <Text style={styles.labelText}>{wo ? 'Parle de toi' : 'Parle de toi'}</Text>
+              <Text style={styles.labelText}>{wo ? 'Wax ci sa bopp' : 'Parle de toi'}</Text>
               <TextInput
                 value={aboutMe}
                 onChangeText={setAboutMe}
-                placeholder={wo ? 'Ex: Je suis passionnée de...' : 'Ex: Je suis passionnée de...'}
+                placeholder={wo ? 'Misaal: Bëgg naa lool...' : 'Ex: Je suis passionnée de...'}
                 placeholderTextColor={'rgba(74, 47, 39, 0.45)'}
                 style={[styles.input, { minHeight: 60, textAlignVertical: 'top' }]}
                 multiline
+                accessibilityLabel={wo ? 'Wax ci sa bopp' : 'Parle de toi'}
               />
             </View>
           </View>
@@ -915,7 +930,7 @@ const styles = StyleSheet.create({
     color: colors.cocoaDark,
   },
   selectPlaceholder: {
-    color: 'rgba(74, 47, 39, 0.6)',
+    color: 'rgba(74,47,39,0.72)',
   },
   selectMenu: {
     marginTop: 8,
@@ -1016,14 +1031,14 @@ const styles = StyleSheet.create({
   },
   cardDesc: {
     fontSize: 10,
-    color: 'rgba(74, 47, 39, 0.65)',
+    color: 'rgba(74,47,39,0.72)',
     lineHeight: 15,
     marginBottom: 12,
   },
   cardFootNote: {
     marginTop: 12,
     fontSize: 9,
-    color: 'rgba(74, 47, 39, 0.55)',
+    color: 'rgba(74,47,39,0.72)',
     fontStyle: 'italic',
     lineHeight: 13,
   },
@@ -1043,7 +1058,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   toggleSubtitle: {
-    color: 'rgba(74, 47, 39, 0.62)',
+    color: 'rgba(74,47,39,0.72)',
     fontSize: 10,
     marginTop: 2,
   },

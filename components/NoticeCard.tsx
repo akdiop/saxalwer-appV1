@@ -8,6 +8,11 @@ type Props = {
   iconName?: React.ComponentProps<typeof Ionicons>['name'];
   accentColor?: string;
   style?: StyleProp<ViewStyle>;
+  /** Pour les notices qui apparaissent/disparaissent dynamiquement (ex. mode
+   * hors ligne) : annonce le changement aux lecteurs d'écran plutôt que de
+   * rester silencieux. Ne pas activer pour les notices statiques affichées
+   * dès le montage de l'écran. */
+  liveRegion?: boolean;
 };
 
 const DEFAULT_ACCENT = '#B5622A';
@@ -18,6 +23,7 @@ export default function NoticeCard({
   iconName = 'cloud-offline-outline',
   accentColor = DEFAULT_ACCENT,
   style,
+  liveRegion = false,
 }: Props) {
   return (
     <View
@@ -28,6 +34,9 @@ export default function NoticeCard({
         },
         style,
       ]}
+      {...(liveRegion
+        ? { accessible: true, accessibilityLiveRegion: 'polite' as const, accessibilityLabel: `${title}. ${description}` }
+        : {})}
     >
       <View style={[styles.iconWrap, { backgroundColor: `${accentColor}14` }]}>
         <Ionicons name={iconName} size={16} color={accentColor} />

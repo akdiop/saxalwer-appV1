@@ -537,7 +537,7 @@ export default function TrackerScreen() {
             style={styles.settingsBtn}
             onPress={() => router.push('/calendrier' as never)}
             accessibilityRole="button"
-            accessibilityLabel={wo ? 'Suivi médical, rendez-vous' : 'Suivi médical, rendez-vous'}
+            accessibilityLabel={wo ? 'Wottu wér-gu-yaram, rendez-vous' : 'Suivi médical, rendez-vous'}
           >
             <Feather name="calendar" size={18} color={BASE.deepGreen} />
           </Pressable>
@@ -769,7 +769,7 @@ export default function TrackerScreen() {
                         <Text style={styles.statsBadgeText}>
                           {cycleStats.lastPeriodLength >= 2 && cycleStats.lastPeriodLength <= 8
                             ? wo
-                              ? 'NORMAL'
+                              ? 'BU YEM'
                               : 'NORMAL'
                             : wo
                               ? 'XOOL KO'
@@ -808,7 +808,7 @@ export default function TrackerScreen() {
 
                   {cycleStats.cycleVariation !== null ? (
                     <View style={styles.statsRow}>
-                      <Text style={styles.statsLabel}>{wo ? 'Régularité' : 'Régularité'}</Text>
+                      <Text style={styles.statsLabel}>{wo ? 'Xewaate' : 'Régularité'}</Text>
                       <View style={styles.statsValueWrap}>
                         <Text style={styles.statsValue}>
                           {wo ? `+/- ${cycleStats.cycleVariation} bés` : `+/- ${cycleStats.cycleVariation} jours`}
@@ -825,7 +825,7 @@ export default function TrackerScreen() {
                                 ? 'RÉGULER'
                                 : 'RÉGULIER'
                               : wo
-                                ? 'IRRÉGULIER'
+                                ? 'BU YEES'
                                 : 'IRRÉGULIER'}
                           </Text>
                         </View>
@@ -918,13 +918,15 @@ export default function TrackerScreen() {
             </View>
             <Text style={styles.dateLabel}>{selectedDateKey}</Text>
 
-            <Text style={styles.sectionTitle}>{wo ? 'Humeur' : 'Humeur'}</Text>
+            <Text style={styles.sectionTitle}>{wo ? 'Nekkin' : 'Humeur'}</Text>
             <View style={styles.moodRow}>
               {MOODS.map((m) => (
                 <Pressable
                   key={m.id}
                   onPress={() => setSelectedMood(m.id)}
                   style={[styles.moodBtn, selectedMood === m.id && { borderColor: m.color, backgroundColor: `${m.color}22` }]}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: selectedMood === m.id }}
                 >
                   <Feather name={m.icon as never} size={16} color={selectedMood === m.id ? m.color : BASE.cocoa} />
                   <Text style={[styles.moodText, selectedMood === m.id && { color: m.color }]}>{wo ? m.labelWo : m.label}</Text>
@@ -932,7 +934,7 @@ export default function TrackerScreen() {
               ))}
             </View>
 
-            <Text style={styles.sectionTitle}>{wo ? 'Flux' : 'Flux'}</Text>
+            <Text style={styles.sectionTitle}>{wo ? 'Sang bi' : 'Flux'}</Text>
             <View style={styles.flowRow}>
               {FLOW.map((f) => (
                 <Pressable
@@ -954,15 +956,20 @@ export default function TrackerScreen() {
 
         {view === 'pilule' ? (
           <View style={[styles.card, discreteMode && styles.blurred]}>
-            <Text style={styles.cardTitle}>{wo ? 'Suivi pilule' : 'Suivi pilule'}</Text>
-            <Text style={styles.cardLine}>{wo ? 'Serie actuelle' : 'Serie actuelle'}: {pillStreak}</Text>
+            <Text style={styles.cardTitle}>{wo ? 'Topp pilule bi' : 'Suivi pilule'}</Text>
+            <Text style={styles.cardLine}>{wo ? 'Bés yu sax' : 'Serie actuelle'}: {pillStreak}</Text>
 
-            <Pressable style={styles.todayPill} onPress={() => togglePill(toDateKey(today))}>
+            <Pressable
+              style={styles.todayPill}
+              onPress={() => togglePill(toDateKey(today))}
+              accessibilityRole="button"
+              accessibilityState={{ selected: !!cd.pillLogs?.[toDateKey(today)]?.taken }}
+            >
               <Feather name={cd.pillLogs?.[toDateKey(today)]?.taken ? 'check-circle' : 'circle'} size={20} color={BASE.deepGreen} />
               <Text style={styles.todayPillText}>
                 {cd.pillLogs?.[toDateKey(today)]?.taken
-                  ? (wo ? 'Pilule prise aujourd\'hui' : 'Pilule prise aujourd\'hui')
-                  : (wo ? 'Marquer pilule prise' : 'Marquer pilule prise')}
+                  ? (wo ? 'Pilule jël na tey' : 'Pilule prise aujourd\'hui')
+                  : (wo ? 'Firmal pilule bi jël' : 'Marquer pilule prise')}
               </Text>
             </Pressable>
 
@@ -1083,10 +1090,10 @@ export default function TrackerScreen() {
                 setShowPeriodModal(false);
               }}
             >
-              <Text style={styles.primaryText}>{wo ? 'Enregistrer cette date' : 'Enregistrer cette date'}</Text>
+              <Text style={styles.primaryText}>{wo ? 'Denc bés bii' : 'Enregistrer cette date'}</Text>
             </Pressable>
             <Pressable style={styles.ghostBtn} onPress={() => setShowPeriodModal(false)}>
-              <Text style={styles.ghostText}>{wo ? 'Annuler' : 'Annuler'}</Text>
+              <Text style={styles.ghostText}>{wo ? 'Bàyyi' : 'Annuler'}</Text>
             </Pressable>
           </View>
         </View>

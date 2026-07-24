@@ -73,20 +73,3 @@ export const PATHOLOGY_TRIGGERS: PathologyTrigger[] = [
 	{ id: 40, rubriqueId: 12, name: 'Douleur pelvienne aiguë', mainSymptoms: 'Douleur brutale du bassin', alertSignals: 'Malaise, syncope', nameWo: 'Metit pelvienne bu gaaw', mainSymptomsWo: 'Metit bu gaaw ci bassin', alertSignalsWo: 'Malaise, ñàkk xel', baseUrgency: 'urgence', keywords: ['douleur pelvienne aiguë'], questionsFr: ['As-tu une douleur pelvienne très forte d’un coup ?', 'As-tu eu un malaise ou des vertiges ?', 'As-tu un saignement important ?'], urgencyIfYes: 'urgence', urgencyIfNo: 'prioritaire', triageNote: 'Torsion/GEU/hémorragie → urgence' },
 ];
 
-export const getPathologyTriggersByRubrique = (rubriqueId: number) =>
-	PATHOLOGY_TRIGGERS.filter((trigger) => trigger.rubriqueId === rubriqueId);
-
-// Résout un niveau d'urgence (5 paliers) à partir d'une pathologie candidate
-// et des réponses données au triage (oui si un mot de la question ressort
-// des réponses, approche volontairement simple côté client — la logique
-// fine reste côté chatbot génératif quand il est disponible).
-export const resolvePathologyUrgency = (
-	pathologyId: number,
-	answersContainSignal: boolean
-): UrgencyLevel => {
-	const trigger = PATHOLOGY_TRIGGERS.find((item) => item.id === pathologyId);
-	if (!trigger) {
-		return 'information';
-	}
-	return answersContainSignal ? trigger.urgencyIfYes : trigger.urgencyIfNo;
-};

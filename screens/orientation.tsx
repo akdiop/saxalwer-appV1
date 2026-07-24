@@ -268,7 +268,7 @@ export default function OrientationPage() {
             <Feather name="chevron-left" size={20} color={COLORS.deepGreen} />
           </Pressable>
           <View style={{ flex: 1 }}>
-            <Text style={styles.title}>{wo ? 'Orientation' : 'Orientation'}</Text>
+            <Text style={styles.title}>{wo ? 'Jubluwaay' : 'Orientation'}</Text>
             <Text style={styles.subtitle}>{wo ? `${completion}% jeex` : `${completion}% complété`}</Text>
           </View>
         </View>
@@ -342,7 +342,7 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(0,0,0,0.05)',
   },
   title: { fontSize: 28, fontWeight: '700', color: COLORS.deepGreen, fontFamily: Fonts.serif },
-  subtitle: { fontSize: 12, color: 'rgba(74,47,39,0.6)', marginTop: 2 },
+  subtitle: { fontSize: 12, color: 'rgba(74,47,39,0.72)', marginTop: 2 },
   progressWrap: {
     height: 8,
     borderRadius: 99,

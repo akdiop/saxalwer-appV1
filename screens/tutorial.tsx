@@ -171,7 +171,12 @@ export default function TutorialScreen() {
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.screen}>
         <View style={styles.header}>
-          <Pressable onPress={() => router.back()} style={styles.headerCircleButton}>
+          <Pressable
+            onPress={() => router.back()}
+            style={styles.headerCircleButton}
+            accessibilityRole="button"
+            accessibilityLabel={language === 'wo' ? 'Dellu' : 'Retour'}
+          >
             <Ionicons name="chevron-back" size={18} color={colors.deepGreen} />
           </Pressable>
 
@@ -277,7 +282,7 @@ const styles = StyleSheet.create({
     fontSize: 10,
     textTransform: 'uppercase',
     letterSpacing: 1.6,
-    color: 'rgba(74,47,39,0.5)',
+    color: 'rgba(74,47,39,0.72)',
     marginBottom: 2,
   },
   headerProgress: {
@@ -292,7 +297,7 @@ const styles = StyleSheet.create({
   skipText: {
     fontSize: 12,
     fontWeight: '700',
-    color: 'rgba(74,47,39,0.60)',
+    color: 'rgba(74,47,39,0.72)',
   },
   progressWrap: {
     paddingHorizontal: 18,

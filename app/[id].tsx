@@ -326,7 +326,7 @@ export default function ArticleDetailScreen() {
       <ScrollView ref={scrollViewRef} showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
         <View style={styles.pageHeader}>
           <Pressable onPress={() => router.back()} style={styles.textButton}>
-            <Text style={styles.textButtonLabel}>{wo ? 'Retour' : 'Retour'}</Text>
+            <Text style={styles.textButtonLabel}>{wo ? 'Dellu' : 'Retour'}</Text>
           </Pressable>
 
           <View style={styles.headerActions}>
@@ -338,7 +338,7 @@ export default function ArticleDetailScreen() {
             </Pressable>
             <Pressable onPress={handleAudioToggle} style={styles.secondaryButton}>
               <Text style={styles.secondaryButtonText}>
-                {isAudioPlaying ? (wo ? 'Stop' : 'Stop') : wo ? 'Audio' : 'Audio'}
+                {isAudioPlaying ? (wo ? 'Taxaw' : 'Stop') : wo ? 'Déglu' : 'Audio'}
               </Text>
             </Pressable>
             <Pressable
@@ -372,7 +372,7 @@ export default function ArticleDetailScreen() {
               <>
                 <Text style={styles.metaDivider}>•</Text>
                 <Text style={styles.metaInline}>
-                  {realReaders.toLocaleString()} {wo ? 'lectrices' : 'lectrices'}
+                  {realReaders.toLocaleString()} {wo ? 'jàngalekat' : 'lectrices'}
                 </Text>
               </>
             ) : null}
@@ -410,7 +410,7 @@ export default function ArticleDetailScreen() {
                     : 'Écouter cet article'}
               </Text>
               <Text style={styles.audioSubtitle}>
-                {wo ? 'Version audio disponible' : 'Version audio disponible'}
+                {wo ? 'Version audio am na' : 'Version audio disponible'}
               </Text>
             </View>
           </Pressable>
@@ -489,14 +489,14 @@ export default function ArticleDetailScreen() {
 
                 {section.type === 'warning' && !!text && (
                   <View style={styles.noteCard}>
-                    <Text style={styles.noteLabel}>{wo ? 'A retenir' : 'A retenir'}</Text>
+                    <Text style={styles.noteLabel}>{wo ? 'Lu am solo' : 'A retenir'}</Text>
                     <GlossaryText text={text} language={language} style={styles.noteText} allowedTerms={glossaryAllowed[index]?.text} />
                   </View>
                 )}
 
                 {section.type === 'tip' && !!text && (
                   <View style={styles.tipCard}>
-                    <Text style={styles.tipLabel}>{wo ? 'Conseil pratique' : 'Conseil pratique'}</Text>
+                    <Text style={styles.tipLabel}>{wo ? 'Digal bu am njariñ' : 'Conseil pratique'}</Text>
                     <GlossaryText text={text} language={language} style={styles.tipText} allowedTerms={glossaryAllowed[index]?.text} />
                   </View>
                 )}
@@ -510,7 +510,7 @@ export default function ArticleDetailScreen() {
           filterTags={locationFilterTags}
           headline={
             wo
-              ? 'Trouver un centre ou une professionnelle'
+              ? 'Gis benn centre walla professionnel'
               : 'Trouver un centre ou une professionnelle'
           }
         />
@@ -540,6 +540,7 @@ export default function ArticleDetailScreen() {
           <ConsultationPrep
             articleTitle={article.title}
             articleId={article.id}
+            wo={wo}
           />
         </View>
 
@@ -568,10 +569,10 @@ export default function ArticleDetailScreen() {
             <Text style={styles.helperButtonText}>
               {oralMode
                 ? wo
-                  ? 'Audio activé'
+                  ? 'Audio dafa ubbi'
                   : 'Audio activé'
                 : wo
-                  ? 'Activer audio'
+                  ? 'Ubbil audio'
                   : "Activer l'audio"}
             </Text>
           </Pressable>

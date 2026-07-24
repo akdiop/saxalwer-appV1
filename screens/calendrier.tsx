@@ -297,7 +297,13 @@ export default function CalendrierScreen() {
                   <Text style={styles.actionPillText}>{wo ? 'Francais' : 'Wolof'}</Text>
                 </Pressable>
 
-                <Pressable onPress={toggleOralMode} style={styles.actionIconPill}>
+                <Pressable
+                  onPress={toggleOralMode}
+                  style={styles.actionIconPill}
+                  accessibilityRole="button"
+                  accessibilityLabel={wo ? (oralMode ? 'Fongi mode oral' : 'Ubbil mode oral') : (oralMode ? 'Désactiver le mode oral' : 'Activer le mode oral')}
+                  accessibilityState={{ selected: oralMode }}
+                >
                   <Ionicons
                     name={oralMode ? 'volume-high-outline' : 'volume-mute-outline'}
                     size={16}
@@ -305,7 +311,12 @@ export default function CalendrierScreen() {
                   />
                 </Pressable>
 
-                <Pressable onPress={handleSpeak} style={styles.actionIconPill}>
+                <Pressable
+                  onPress={handleSpeak}
+                  style={styles.actionIconPill}
+                  accessibilityRole="button"
+                  accessibilityLabel={wo ? 'Dégluwaat péeteg bi' : 'Écouter le résumé'}
+                >
                   <Ionicons name="play-outline" size={16} color={colors.deepGreen} />
                 </Pressable>
               </View>
@@ -344,13 +355,23 @@ export default function CalendrierScreen() {
           <View style={[styles.dashboardGrid, isWide && styles.dashboardGridWide]}>
             <View style={styles.calendarColumn}>
               <View style={styles.monthCard}>
-                <Pressable onPress={goToPreviousMonth} style={styles.monthNavButton}>
+                <Pressable
+                  onPress={goToPreviousMonth}
+                  style={styles.monthNavButton}
+                  accessibilityRole="button"
+                  accessibilityLabel={wo ? 'Weer bi jëkk' : 'Mois précédent'}
+                >
                   <Ionicons name="chevron-back" size={20} color={colors.deepGreen} />
                 </Pressable>
 
                 <Text style={styles.monthTitle}>{formatMonthYear(currentDate)}</Text>
 
-                <Pressable onPress={goToNextMonth} style={styles.monthNavButton}>
+                <Pressable
+                  onPress={goToNextMonth}
+                  style={styles.monthNavButton}
+                  accessibilityRole="button"
+                  accessibilityLabel={wo ? 'Weer biy ñëw' : 'Mois suivant'}
+                >
                   <Ionicons name="chevron-forward" size={20} color={colors.deepGreen} />
                 </Pressable>
               </View>
@@ -530,6 +551,13 @@ export default function CalendrierScreen() {
                               <Pressable
                                 onPress={() => deleteAppointment(appointment.id)}
                                 style={styles.deleteButton}
+                                hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+                                accessibilityRole="button"
+                                accessibilityLabel={
+                                  wo
+                                    ? `Far rendez-vous ${appointment.title}`
+                                    : `Supprimer le rendez-vous ${appointment.title}`
+                                }
                               >
                                 <Ionicons name="close" size={16} color={colors.terracotta} />
                               </Pressable>
@@ -606,7 +634,12 @@ export default function CalendrierScreen() {
           <View style={styles.modalSheet}>
             <View style={styles.modalHeader}>
               <Text style={styles.modalTitle}>{wo ? 'Yokk rendez-vous' : 'Nouveau rendez-vous'}</Text>
-              <Pressable onPress={() => setShowAddModal(false)} style={styles.modalCloseButton}>
+              <Pressable
+                onPress={() => setShowAddModal(false)}
+                style={styles.modalCloseButton}
+                accessibilityRole="button"
+                accessibilityLabel={wo ? 'Tëj' : 'Fermer'}
+              >
                 <Ionicons name="close" size={18} color={colors.terracotta} />
               </Pressable>
             </View>
@@ -642,6 +675,8 @@ export default function CalendrierScreen() {
                             backgroundColor: `${TYPE_COLORS[typeItem.value]}16`,
                           },
                         ]}
+                        accessibilityRole="button"
+                        accessibilityState={{ selected: isSelected }}
                       >
                         <Ionicons name={TYPE_ICONS[typeItem.value]} size={16} color={iconColor} />
                         <Text
@@ -666,6 +701,7 @@ export default function CalendrierScreen() {
                   placeholder={wo ? 'Bind turu bi' : 'Ex: Consultation gyneco'}
                   placeholderTextColor="rgba(74,47,39,0.45)"
                   style={styles.input}
+                  accessibilityLabel={wo ? 'Turu' : 'Titre'}
                 />
               </View>
 
@@ -678,6 +714,7 @@ export default function CalendrierScreen() {
                   placeholderTextColor="rgba(74,47,39,0.45)"
                   autoCapitalize="none"
                   style={styles.input}
+                  accessibilityLabel={wo ? 'Waxtu' : 'Heure'}
                 />
               </View>
 
@@ -689,6 +726,7 @@ export default function CalendrierScreen() {
                   placeholder={wo ? 'Bind tur bi' : 'Ex: Dr. Diallo'}
                   placeholderTextColor="rgba(74,47,39,0.45)"
                   style={styles.input}
+                  accessibilityLabel={wo ? 'Doxtooru' : 'Médecin / Praticien'}
                 />
               </View>
 
@@ -700,6 +738,7 @@ export default function CalendrierScreen() {
                   placeholder={wo ? 'Bind taasu bi' : 'Ex: Centre de sante du Plateau'}
                   placeholderTextColor="rgba(74,47,39,0.45)"
                   style={styles.input}
+                  accessibilityLabel={wo ? 'Taasu' : 'Lieu'}
                 />
               </View>
 
@@ -714,6 +753,7 @@ export default function CalendrierScreen() {
                   numberOfLines={3}
                   textAlignVertical="top"
                   style={[styles.input, styles.inputMultiline]}
+                  accessibilityLabel={wo ? 'Bind yi' : 'Notes'}
                 />
               </View>
 
@@ -902,7 +942,7 @@ const styles = StyleSheet.create({
   weekLabelText: {
     fontSize: 10,
     fontWeight: '700',
-    color: 'rgba(74,47,39,0.58)',
+    color: 'rgba(74,47,39,0.72)',
     textTransform: 'uppercase',
     letterSpacing: 0.8,
   },
@@ -1028,7 +1068,7 @@ const styles = StyleSheet.create({
   },
   dayAppointmentsCount: {
     fontSize: 12,
-    color: 'rgba(74,47,39,0.58)',
+    color: 'rgba(74,47,39,0.72)',
   },
   addButton: {
     borderRadius: 999,

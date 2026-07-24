@@ -231,11 +231,16 @@ export default function RessourcesPage() {
     <SafeAreaView style={styles.safe}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
         <View style={styles.header}>
-          <Pressable onPress={() => router.back()} style={styles.backBtn}>
+          <Pressable
+            onPress={() => router.back()}
+            style={styles.backBtn}
+            accessibilityRole="button"
+            accessibilityLabel={wo ? 'Dellu' : 'Retour'}
+          >
             <Feather name="chevron-left" size={20} color={COLORS.deepGreen} />
           </Pressable>
           <View style={{ flex: 1 }}>
-            <Text style={styles.title}>{wo ? 'Ressources' : 'Ressources'}</Text>
+            <Text style={styles.title}>{wo ? 'Xibaar yi' : 'Ressources'}</Text>
             <Text style={styles.subtitle}>
               {isConsultationFocus
                 ? wo
@@ -252,7 +257,7 @@ export default function RessourcesPage() {
           <View style={styles.heroBadge}>
             <Feather name="compass" size={13} color="rgba(255,255,255,0.82)" />
             <Text style={styles.heroBadgeText}>
-              {isConsultationFocus ? (wo ? 'Consultation' : 'Consultation') : wo ? 'Yoon yi' : 'Ressources'}
+              {isConsultationFocus ? (wo ? 'Wàcc consultation' : 'Consultation') : wo ? 'Yoon yi' : 'Ressources'}
             </Text>
           </View>
           <Text style={styles.heroTitle}>
@@ -298,7 +303,7 @@ export default function RessourcesPage() {
         {isConsultationFocus ? (
           <View style={styles.prepCard}>
             <Text style={styles.prepTitle}>
-              {wo ? 'Repères avant la consultation' : 'Repères avant la consultation'}
+              {wo ? 'Waajal balaa consultation' : 'Repères avant la consultation'}
             </Text>
             <View style={styles.prepList}>
               {CONSULTATION_PREP.map((item) => (
@@ -356,7 +361,7 @@ export default function RessourcesPage() {
             <Feather name="book-open" size={18} color={COLORS.deepGreen} />
           </View>
           <View style={{ flex: 1 }}>
-            <Text style={styles.glossaryTitle}>{wo ? 'Glossaire' : 'Glossaire'}</Text>
+            <Text style={styles.glossaryTitle}>{wo ? 'Baatuwaay yi' : 'Glossaire'}</Text>
             <Text style={styles.glossaryText}>
               {isConsultationFocus
                 ? wo
@@ -376,7 +381,7 @@ export default function RessourcesPage() {
               ? 'Articles bala consultation'
               : 'Articles avant la consultation'
             : wo
-              ? 'Suggestions'
+              ? 'Digalante yi'
               : 'Suggestions'}
         </Text>
         <View style={styles.cards}>
@@ -408,7 +413,7 @@ export default function RessourcesPage() {
         <View style={styles.actionsRow}>
           <Pressable style={styles.actionBtn} onPress={() => router.push('/carte' as any)}>
             <Feather name="map-pin" size={15} color={COLORS.deepGreen} />
-            <Text style={styles.actionText}>{wo ? 'Centres' : 'Centres'}</Text>
+            <Text style={styles.actionText}>{wo ? 'Centre yi' : 'Centres'}</Text>
           </Pressable>
           <Pressable style={styles.actionBtn} onPress={() => router.push('/faq' as any)}>
             <Feather name="help-circle" size={15} color={COLORS.deepGreen} />
@@ -420,7 +425,7 @@ export default function RessourcesPage() {
           </Pressable>
           <Pressable style={styles.actionBtn} onPress={() => router.push('/glossaire' as any)}>
             <Feather name="type" size={15} color={COLORS.deepGreen} />
-            <Text style={styles.actionText}>{wo ? 'Glossaire' : 'Glossaire'}</Text>
+            <Text style={styles.actionText}>{wo ? 'Baatuwaay yi' : 'Glossaire'}</Text>
           </Pressable>
         </View>
       </ScrollView>
@@ -453,7 +458,7 @@ const styles = StyleSheet.create({
     color: COLORS.deepGreen,
     fontFamily: Platform.OS === 'ios' ? 'CormorantGaramond-Bold' : 'serif',
   },
-  subtitle: { fontSize: 13, color: 'rgba(74,47,39,0.6)', marginTop: 4 },
+  subtitle: { fontSize: 13, color: 'rgba(74,47,39,0.72)', marginTop: 4 },
   heroCard: {
     borderRadius: 28,
     backgroundColor: COLORS.deepGreen,
@@ -513,7 +518,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     textTransform: 'uppercase',
     letterSpacing: 1.2,
-    color: 'rgba(74,47,39,0.58)',
+    color: 'rgba(74,47,39,0.72)',
     marginBottom: 8,
   },
   tagsWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 18 },
@@ -611,7 +616,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   glossaryTitle: { fontSize: 15, color: COLORS.deepGreen, fontWeight: '700', marginBottom: 4 },
-  glossaryText: { fontSize: 12, color: 'rgba(74,47,39,0.68)', lineHeight: 17 },
+  glossaryText: { fontSize: 12, color: 'rgba(74,47,39,0.72)', lineHeight: 17 },
   cards: { gap: 10, marginBottom: 18 },
   card: {
     backgroundColor: '#fff',
@@ -630,7 +635,7 @@ const styles = StyleSheet.create({
   },
   cardCategory: { fontSize: 10, color: COLORS.copper, textTransform: 'uppercase', fontWeight: '700', marginBottom: 4 },
   cardTitle: { fontSize: 15, color: COLORS.deepGreen, fontWeight: '700', marginBottom: 4 },
-  cardDesc: { fontSize: 12, color: 'rgba(74,47,39,0.68)', lineHeight: 17 },
+  cardDesc: { fontSize: 12, color: 'rgba(74,47,39,0.72)', lineHeight: 17 },
   actionsRow: { flexDirection: 'row', gap: 8, flexWrap: 'wrap' },
   actionBtn: {
     minWidth: '23%',
@@ -653,5 +658,5 @@ const styles = StyleSheet.create({
     paddingVertical: 24,
     alignItems: 'center',
   },
-  emptyText: { marginTop: 8, fontSize: 13, color: 'rgba(74,47,39,0.55)' },
+  emptyText: { marginTop: 8, fontSize: 13, color: 'rgba(74,47,39,0.72)' },
 });

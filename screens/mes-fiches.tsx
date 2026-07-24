@@ -277,7 +277,7 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   ficheTitle: { fontSize: 16, fontWeight: '700', color: COLORS.deepGreen, lineHeight: 22 },
-  ficheDate: { fontSize: 11, color: 'rgba(74,47,39,0.55)', marginTop: 3 },
+  ficheDate: { fontSize: 11, color: 'rgba(74,47,39,0.72)', marginTop: 3 },
   ficheBody: { gap: 8 },
   ficheIntro: { fontSize: 13, lineHeight: 20, color: COLORS.cocoa },
   ficheSection: {

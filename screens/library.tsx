@@ -112,7 +112,7 @@ function ArticleRow({
           <>
             <Text style={styles.articleFooterDivider}>•</Text>
             <Text style={styles.articleFooterText}>
-              {realReaders.toLocaleString()} {wo ? 'lectrices' : 'lectrices'}
+              {realReaders.toLocaleString()} {wo ? 'jàngalekat' : 'lectrices'}
             </Text>
           </>
         ) : null}
@@ -268,7 +268,7 @@ export default function LibraryScreen() {
       >
         <View style={styles.header}>
           <Pressable onPress={() => router.back()} style={styles.backBtn}>
-            <Text style={styles.backBtnText}>{wo ? 'Retour' : 'Retour'}</Text>
+            <Text style={styles.backBtnText}>{wo ? 'Dellu' : 'Retour'}</Text>
           </Pressable>
           <View style={styles.headerText}>
             <Text style={styles.headerTitle}>{wo ? 'Jàngale yi' : 'Bibliothèque'}</Text>
@@ -277,7 +277,7 @@ export default function LibraryScreen() {
         </View>
 
         <View style={styles.summaryCard}>
-          <Text style={styles.summaryEyebrow}>{wo ? 'Bibliothèque sensible' : 'Bibliothèque sensible'}</Text>
+          <Text style={styles.summaryEyebrow}>{wo ? 'Bibliothèque bu sutura' : 'Bibliothèque sensible'}</Text>
           <Text style={styles.summaryTitle}>
             {ARTICLES.length} {wo ? 'jàngale yu am' : 'lectures disponibles'}
           </Text>
@@ -309,7 +309,7 @@ export default function LibraryScreen() {
               }}
               style={styles.clearInlineButton}
             >
-              <Text style={styles.clearInlineButtonText}>{wo ? 'Effacer' : 'Effacer'}</Text>
+              <Text style={styles.clearInlineButtonText}>{wo ? 'Far' : 'Effacer'}</Text>
             </Pressable>
           </View>
         )}
@@ -344,7 +344,7 @@ export default function LibraryScreen() {
           </View>
         ) : null}
 
-        <Text style={styles.filterLabel}>{wo ? 'Étape de vie' : 'Étape de vie'}</Text>
+        <Text style={styles.filterLabel}>{wo ? 'Etapp ci dund' : 'Étape de vie'}</Text>
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
@@ -363,7 +363,7 @@ export default function LibraryScreen() {
           ))}
         </ScrollView>
 
-        <Text style={styles.filterLabel}>{wo ? 'Catégorie' : 'Catégorie'}</Text>
+        <Text style={styles.filterLabel}>{wo ? 'Xeetu bi' : 'Catégorie'}</Text>
         <Pressable style={styles.categoryPicker} onPress={() => setCategoryPickerOpen(true)}>
           <Text style={styles.categoryPickerText}>
             {getDiscreetTitle(wo ? (CATEGORIES.find((c) => c.value === activeTab)?.wo ?? activeTab) : (CATEGORIES.find((c) => c.value === activeTab)?.fr ?? activeTab), discreteMode)}
@@ -409,7 +409,7 @@ export default function LibraryScreen() {
             onPress={() => router.push(`/bibliotheque/${featuredArticle.id}` as any)}
             style={styles.featuredCard}
           >
-            <Text style={styles.featuredEyebrow}>{wo ? 'A lire en ce moment' : 'A lire en ce moment'}</Text>
+            <Text style={styles.featuredEyebrow}>{wo ? 'Ngir jàng tey' : 'A lire en ce moment'}</Text>
             <Text style={styles.featuredTitle}>
               {wo ? featuredArticle.titleWo : featuredArticle.title}
             </Text>
@@ -663,7 +663,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     textTransform: 'uppercase',
     letterSpacing: 1.2,
-    color: 'rgba(74,47,39,0.58)',
+    color: 'rgba(74,47,39,0.72)',
     marginBottom: 8,
   },
   chipsRow: { gap: 8, paddingBottom: 6 },
@@ -724,11 +724,11 @@ const styles = StyleSheet.create({
   },
   featuredMetaText: {
     fontSize: 12,
-    color: 'rgba(74,47,39,0.66)',
+    color: 'rgba(74,47,39,0.72)',
   },
   featuredMetaDivider: {
     fontSize: 12,
-    color: 'rgba(74,47,39,0.35)',
+    color: 'rgba(74,47,39,0.72)',
   },
   listContainer: { gap: 12 },
   articleCard: {
@@ -758,7 +758,7 @@ const styles = StyleSheet.create({
   },
   articleMeta: {
     fontSize: 12,
-    color: 'rgba(74,47,39,0.6)',
+    color: 'rgba(74,47,39,0.72)',
   },
   savePill: {
     width: 40,
@@ -791,11 +791,11 @@ const styles = StyleSheet.create({
   },
   articleFooterText: {
     fontSize: 12,
-    color: 'rgba(74,47,39,0.66)',
+    color: 'rgba(74,47,39,0.72)',
   },
   articleFooterDivider: {
     fontSize: 12,
-    color: 'rgba(74,47,39,0.35)',
+    color: 'rgba(74,47,39,0.72)',
   },
   emptyState: {
     borderRadius: 22,
@@ -814,7 +814,7 @@ const styles = StyleSheet.create({
   },
   emptyHint: {
     fontSize: 13,
-    color: 'rgba(74,47,39,0.58)',
+    color: 'rgba(74,47,39,0.72)',
     textAlign: 'center',
     lineHeight: 20,
   },

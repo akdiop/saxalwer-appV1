@@ -85,7 +85,12 @@ export function SaxalPageHeading({
   return (
     <View style={[styles.header, isCompact && styles.headerCompact]}>
       {onBack ? (
-        <Pressable onPress={onBack} style={styles.backButton} accessibilityRole="button">
+        <Pressable
+          onPress={onBack}
+          style={styles.backButton}
+          accessibilityRole="button"
+          accessibilityLabel="Retour"
+        >
           <Ionicons name="arrow-back" size={20} color={colors.deepGreen} />
         </Pressable>
       ) : null}

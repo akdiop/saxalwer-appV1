@@ -776,13 +776,15 @@ export default function GrossesseScreen() {
             </View>
             <Text style={styles.dateLabel}>{selectedDateKey}</Text>
 
-            <Text style={styles.sectionTitle}>{wo ? 'Humeur' : 'Humeur'}</Text>
+            <Text style={styles.sectionTitle}>{wo ? 'Nekkin' : 'Humeur'}</Text>
             <View style={styles.moodRow}>
               {MOODS.map((m) => (
                 <Pressable
                   key={m.id}
                   onPress={() => setSelectedMood(m.id)}
                   style={[styles.moodBtn, selectedMood === m.id && { borderColor: m.color, backgroundColor: `${m.color}22` }]}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: selectedMood === m.id }}
                 >
                   <Feather name={m.icon as never} size={16} color={selectedMood === m.id ? m.color : BASE.cocoa} />
                   <Text style={[styles.moodText, selectedMood === m.id && { color: m.color }]}>{wo ? m.labelWo : m.label}</Text>
@@ -909,7 +911,7 @@ export default function GrossesseScreen() {
               <Text style={styles.primaryText}>{wo ? 'Bindal bés bi' : 'Enregistrer cette date'}</Text>
             </Pressable>
             <Pressable style={styles.ghostBtn} onPress={() => setShowDueDateModal(false)}>
-              <Text style={styles.ghostText}>{wo ? 'Annuler' : 'Annuler'}</Text>
+              <Text style={styles.ghostText}>{wo ? 'Bàyyi' : 'Annuler'}</Text>
             </Pressable>
           </View>
         </View>

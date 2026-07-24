@@ -1818,10 +1818,12 @@ function VoiceMessagePlayer({
   uri,
   duration,
   isUser,
+  wo,
 }: {
   uri: string;
   duration?: number;
   isUser: boolean;
+  wo: boolean;
 }) {
   const [playing, setPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -1892,7 +1894,17 @@ function VoiceMessagePlayer({
 
   return (
     <View style={styles.voicePlayer}>
-      <Pressable onPress={() => void toggle()} style={[styles.voiceButton, isUser ? styles.voiceButtonUser : styles.voiceButtonBot]}>
+      <Pressable
+        onPress={() => void toggle()}
+        style={[styles.voiceButton, isUser ? styles.voiceButtonUser : styles.voiceButtonBot]}
+        accessibilityRole="button"
+        accessibilityLabel={
+          wo
+            ? (playing ? 'Taxaw message vocal bi' : 'Déglu message vocal bi')
+            : (playing ? 'Mettre en pause le message vocal' : 'Écouter le message vocal')
+        }
+        accessibilityState={{ selected: playing }}
+      >
         <Ionicons name={playing ? 'pause' : 'play'} size={14} color={isUser ? C.beige : C.deepGreen} />
       </Pressable>
 
@@ -2983,7 +2995,7 @@ export default function ChatScreen() {
           if (message.audioUri) {
             return {
               role,
-              text: message.text || (wo ? '[Message vocal]' : '[Message vocal]'),
+              text: message.text || (wo ? '[Wax bu jël]' : '[Message vocal]'),
             };
           }
 
@@ -3370,7 +3382,7 @@ export default function ChatScreen() {
   const handlePickImage = useCallback(async () => {
     const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!permission.granted) {
-      notify('Permission', wo ? 'Autorisation photo refusee.' : 'Autorisation photo refusee.');
+      notify('Permission', wo ? 'Ñu ko bañ ci nataal.' : 'Autorisation photo refusee.');
       return;
     }
 
@@ -3389,7 +3401,7 @@ export default function ChatScreen() {
     try {
       const permission = await Audio.requestPermissionsAsync();
       if (!permission.granted) {
-        notify('Permission', wo ? 'Autorisation micro refusee.' : 'Autorisation micro refusee.');
+        notify('Permission', wo ? 'Ñu ko bañ ci micro.' : 'Autorisation micro refusee.');
         return;
       }
 
@@ -3413,7 +3425,7 @@ export default function ChatScreen() {
         setRecordDuration((prev) => prev + 1);
       }, 1000);
     } catch {
-      notify('Audio', wo ? "Impossible d'enregistrer." : "Impossible d'enregistrer.");
+      notify('Audio', wo ? "Mënuma denc ko." : "Impossible d'enregistrer.");
     }
   }, [wo]);
 
@@ -3456,7 +3468,7 @@ export default function ChatScreen() {
         const userVoiceMessage: Message = {
           id: voiceMessageId,
           role: 'user',
-          text: wo ? 'Message vocal' : 'Message vocal',
+          text: wo ? 'Wax bu jël' : 'Message vocal',
           audioUri: uri,
           audioDuration: duration,
         };
@@ -3619,7 +3631,12 @@ export default function ChatScreen() {
             </View>
 
             {playingMsgId ? (
-              <Pressable onPress={stopTTS} style={styles.headerStopSpeechButton}>
+              <Pressable
+                onPress={stopTTS}
+                style={styles.headerStopSpeechButton}
+                accessibilityRole="button"
+                accessibilityLabel={wo ? 'Taxaw wax bi' : 'Arrêter la lecture audio'}
+              >
                 <Ionicons name="square" size={12} color={C.beige} />
               </Pressable>
             ) : null}
@@ -3693,6 +3710,7 @@ export default function ChatScreen() {
                           uri={message.audioUri}
                           duration={message.audioDuration}
                           isUser={isUser}
+                          wo={wo}
                         />
                       ) : (
                         <Text style={[styles.messageText, isUser ? styles.messageTextUser : styles.messageTextBot]}>
@@ -3807,7 +3825,12 @@ export default function ChatScreen() {
             })}
 
             {isTyping ? (
-              <View style={styles.typingBlock}>
+              <View
+                style={styles.typingBlock}
+                accessible
+                accessibilityLiveRegion="polite"
+                accessibilityLabel={wo ? 'SaxalWér mu ngi bind...' : "SaxalWér est en train d'écrire..."}
+              >
                 <PulseDots />
               </View>
             ) : null}
@@ -3817,7 +3840,7 @@ export default function ChatScreen() {
             <View pointerEvents="none" style={styles.discreteOverlay}>
               <Ionicons name="shield-outline" size={18} color={C.deepGreen} />
               <Text style={styles.discreteOverlayText}>
-                {wo ? 'Mode discret active' : 'Mode discret active'}
+                {wo ? 'Mode nëbbu dafa dox' : 'Mode discret active'}
               </Text>
             </View>
           ) : null}
@@ -4175,7 +4198,7 @@ const styles = StyleSheet.create({
   },
   disclaimerText: {
     flex: 1,
-    color: 'rgba(74,47,39,0.58)',
+    color: 'rgba(74,47,39,0.72)',
     fontSize: 10,
     lineHeight: 15,
     fontStyle: 'italic',
@@ -4213,7 +4236,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   botMetaLabel: {
-    color: 'rgba(74,47,39,0.45)',
+    color: 'rgba(74,47,39,0.72)',
     fontSize: 10,
   },
   messageRow: {
@@ -4344,7 +4367,7 @@ const styles = StyleSheet.create({
     lineHeight: 17,
   },
   articleMeta: {
-    color: 'rgba(74,47,39,0.55)',
+    color: 'rgba(74,47,39,0.72)',
     fontSize: 10,
     marginTop: 2,
   },
@@ -4463,7 +4486,7 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(26,60,52,0.22)',
   },
   categoryChipText: {
-    color: 'rgba(74,47,39,0.62)',
+    color: 'rgba(74,47,39,0.72)',
     fontSize: 10,
   },
   categoryChipTextActive: {
@@ -4664,7 +4687,7 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
   footerHintText: {
-    color: 'rgba(74,47,39,0.3)',
+    color: 'rgba(74,47,39,0.72)',
     fontSize: 9,
     fontStyle: 'italic',
     letterSpacing: 0.2,
@@ -4708,6 +4731,6 @@ const styles = StyleSheet.create({
     color: 'rgba(245,241,230,0.78)',
   },
   voiceDurationBot: {
-    color: 'rgba(74,47,39,0.5)',
+    color: 'rgba(74,47,39,0.72)',
   },
 });

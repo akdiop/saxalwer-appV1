@@ -788,7 +788,9 @@ export default function HomeMainScreen() {
           </View>
         ) : null}
 
-        <Text style={styles.sectionTitle}>Adapté à tes besoins</Text>
+        <Text style={styles.sectionTitle}>
+          {language === 'wo' ? 'Yeek sa soxla yi' : 'Adapté à tes besoins'}
+        </Text>
         <View style={styles.needsPillRow}>
           {getNeedsShortcuts(effectiveLifeSituation, userProfile.pregnancyStatus).map((item) => (
             <Pressable
@@ -810,7 +812,9 @@ export default function HomeMainScreen() {
 
         <NextStep onPress={() => router.push((lifeSituation === 'pregnant' ? '/grossesse' : '/suivi') as never)} />
 
-        <Text style={styles.sectionTitle}>Suggestions pour aujourd’hui</Text>
+        <Text style={styles.sectionTitle}>
+          {language === 'wo' ? 'Yebbi bu tey' : 'Suggestions pour aujourd’hui'}
+        </Text>
         <HorizontalScroll itemMinWidth={270} gap={14}>
           {personalizedSuggestions.map((item) => (
             <Pressable
@@ -840,16 +844,20 @@ export default function HomeMainScreen() {
           <MaterialCommunityIcons name="magnify" size={20} color={BASE.deepGreen} />
           <TextInput
             style={styles.searchInput}
-            placeholder="Rechercher un conseil, un sujet..."
+            placeholder={language === 'wo' ? 'Seet ab xalaat, ab mbir...' : 'Rechercher un conseil, un sujet...'}
             placeholderTextColor="#8E766A"
             value={searchValue}
             onChangeText={setSearchValue}
             onSubmitEditing={handleSearch}
             returnKeyType="search"
-            accessibilityLabel="Champ de recherche de sujet ou terme"
+            accessibilityLabel={language === 'wo' ? 'Barab bi seet ci mbir walla baat' : 'Champ de recherche de sujet ou terme'}
           />
-          <Pressable onPress={handleSearch} style={styles.searchButton} accessibilityLabel="Valider la recherche">
-            <Text style={styles.searchButtonText}>Rechercher</Text>
+          <Pressable
+            onPress={handleSearch}
+            style={styles.searchButton}
+            accessibilityLabel={language === 'wo' ? 'Konfirme seet bi' : 'Valider la recherche'}
+          >
+            <Text style={styles.searchButtonText}>{language === 'wo' ? 'Seet' : 'Rechercher'}</Text>
           </Pressable>
         </View>
         {searchError ? (
@@ -857,7 +865,9 @@ export default function HomeMainScreen() {
         ) : null}
 
         <View style={styles.sectionTitleRow}>
-          <Text style={styles.sectionTitle}>Accès rapide</Text>
+          <Text style={styles.sectionTitle}>
+            {language === 'wo' ? 'Jotu gaaw' : 'Accès rapide'}
+          </Text>
           <Pressable
             onPress={openQuickAccessSettings}
             style={({ pressed }) => [styles.customizeButton, pressed && styles.headerPressed]}
@@ -904,30 +914,34 @@ export default function HomeMainScreen() {
             })}
         </View>
 
-        <Text style={styles.sectionTitle}>Parcours & ressources</Text>
+        <Text style={styles.sectionTitle}>
+          {language === 'wo' ? 'Yoon ak jumtukaay yi' : 'Parcours & ressources'}
+        </Text>
         <HorizontalScroll itemMinWidth={292} gap={14}>
           <Pressable onPress={() => router.push(`/etape/${lifeStage}` as never)}>
             <LifeStagePoster
-              title="Découvrir mon rythme"
+              title={language === 'wo' ? 'Xam sama gëstu' : 'Découvrir mon rythme'}
               stage={lifeStage}
             />
           </Pressable>
           <Pressable onPress={() => router.push('/ressources?focus=consultation' as never)}>
             <LifeStagePoster
-              title="Préparer ma consultation"
+              title={language === 'wo' ? 'Waajal sama xayma' : 'Préparer ma consultation'}
               stage="young"
             />
           </Pressable>
           <Pressable onPress={() => router.push('/ressources-de-faith' as never)}>
             <LifeStagePoster
-              title="Corps, foi et équilibre"
+              title={language === 'wo' ? 'Yaram, ngëm ak jàmm' : 'Corps, foi et équilibre'}
               stage="mature"
             />
           </Pressable>
         </HorizontalScroll>
 
         <View style={styles.sectionHeaderRow}>
-          <Text style={styles.sectionTitle}>Voix de la communauté</Text>
+          <Text style={styles.sectionTitle}>
+            {language === 'wo' ? 'Baatu mbootaay gi' : 'Voix de la communauté'}
+          </Text>
           <View style={styles.paginationDots}>
             <View style={[styles.paginationDot, { backgroundColor: BASE.deepGreen }]} />
             <View style={[styles.paginationDot, { backgroundColor: BASE.deepGreen }]} />
@@ -968,10 +982,12 @@ export default function HomeMainScreen() {
       <Modal visible={settingsOpen} animationType="slide" transparent onRequestClose={() => setSettingsOpen(false)}>
         <View style={styles.sheetBackdrop}>
           <View style={styles.sheet}>
-            <Text style={styles.sheetTitle}>Réglages du dashboard</Text>
+            <Text style={styles.sheetTitle}>
+              {language === 'wo' ? 'Aaru dashboard bi' : 'Réglages du dashboard'}
+            </Text>
 
             <View style={styles.switchRow}>
-              <Text style={styles.switchLabel}>Mode oral</Text>
+              <Text style={styles.switchLabel}>{language === 'wo' ? 'Mode wax' : 'Mode oral'}</Text>
               <Switch
                 value={oralMode}
                 onValueChange={toggleOralMode}
@@ -981,7 +997,7 @@ export default function HomeMainScreen() {
             </View>
 
             <View style={styles.switchRow}>
-              <Text style={styles.switchLabel}>Mode discret</Text>
+              <Text style={styles.switchLabel}>{language === 'wo' ? 'Mode nëbbu' : 'Mode discret'}</Text>
               <Switch
                 value={discreteMode}
                 onValueChange={toggleDiscreteMode}
@@ -990,7 +1006,9 @@ export default function HomeMainScreen() {
               />
             </View>
 
-            <Text style={styles.sheetSubTitle}>Ordre des accès rapides</Text>
+            <Text style={styles.sheetSubTitle}>
+              {language === 'wo' ? 'Xël ci jotu gaaw yi' : 'Ordre des accès rapides'}
+            </Text>
             <ScrollView style={styles.quickEditList} contentContainerStyle={{ gap: 10 }}>
               {editingQuickAccess.map((id, index) => {
                 const item = QUICK_ACCESS_CATALOG.find((entry) => entry.id === id);
@@ -1013,6 +1031,8 @@ export default function HomeMainScreen() {
                           styles.tinyAction,
                           (pressed || index === 0) && styles.tinyActionDisabled,
                         ]}
+                        accessibilityRole="button"
+                        accessibilityLabel={language === 'wo' ? 'Yóbbu ci kaw' : 'Déplacer vers le haut'}
                       >
                         <MaterialCommunityIcons name="chevron-up" size={18} color={BASE.deepGreen} />
                       </Pressable>
@@ -1023,12 +1043,20 @@ export default function HomeMainScreen() {
                           styles.tinyAction,
                           (pressed || index === editingQuickAccess.length - 1) && styles.tinyActionDisabled,
                         ]}
+                        accessibilityRole="button"
+                        accessibilityLabel={language === 'wo' ? 'Yóbbu ci suuf' : 'Déplacer vers le bas'}
                       >
                         <MaterialCommunityIcons name="chevron-down" size={18} color={BASE.deepGreen} />
                       </Pressable>
                       <Pressable
                         onPress={() => removeQuickAccess(id)}
                         style={({ pressed }) => [styles.tinyAction, pressed && styles.tinyActionDanger]}
+                        accessibilityRole="button"
+                        accessibilityLabel={
+                          language === 'wo'
+                            ? `Wàddi ${item.wo}`
+                            : `Retirer ${item.fr}`
+                        }
                       >
                         <MaterialCommunityIcons name="close" size={18} color={BASE.cocoa} />
                       </Pressable>
@@ -1039,7 +1067,9 @@ export default function HomeMainScreen() {
 
               {unusedQuickAccess.length > 0 ? (
                 <View style={styles.availableBlock}>
-                  <Text style={styles.availableTitle}>Ajouter un accès</Text>
+                  <Text style={styles.availableTitle}>
+                    {language === 'wo' ? 'Yokk benn jotu' : 'Ajouter un accès'}
+                  </Text>
                   <View style={styles.availableWrap}>
                     {unusedQuickAccess.map((item) => (
                       <Pressable key={item.id} onPress={() => addQuickAccess(item.id)} style={styles.availableChip}>
@@ -1053,7 +1083,7 @@ export default function HomeMainScreen() {
 
             <View style={styles.sheetActions}>
               <Pressable onPress={() => setSettingsOpen(false)} style={styles.sheetSecondaryButton}>
-                <Text style={styles.sheetSecondaryText}>Annuler</Text>
+                <Text style={styles.sheetSecondaryText}>{language === 'wo' ? 'Bàyyi' : 'Annuler'}</Text>
               </Pressable>
               <Pressable onPress={saveQuickAccess} style={styles.sheetPrimaryButton}>
                 <MaterialCommunityIcons name="content-save-outline" size={22} color={BASE.deepGreen} />

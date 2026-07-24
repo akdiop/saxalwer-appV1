@@ -220,7 +220,12 @@ export default function AboutScreen() {
         >
           <View style={[styles.pageInner, isWide && styles.pageInnerWide]}>
             <View style={[styles.header, isCompact && styles.headerCompact]}>
-              <Pressable onPress={() => router.back()} style={styles.backButton}>
+              <Pressable
+                onPress={() => router.back()}
+                style={styles.backButton}
+                accessibilityRole="button"
+                accessibilityLabel={wo ? 'Dellu' : 'Retour'}
+              >
                 <Ionicons name="arrow-back" size={20} color={BASE.deepGreen} />
               </Pressable>
 
@@ -543,7 +548,7 @@ const styles = StyleSheet.create({
   headerSubtitle: {
     marginTop: 6,
     fontSize: 14,
-    color: 'rgba(74,47,39,0.58)',
+    color: 'rgba(74,47,39,0.72)',
   },
   headerSubtitleCompact: {
     fontSize: 13,
@@ -654,7 +659,7 @@ const styles = StyleSheet.create({
   sectionLead: {
     fontSize: 15,
     lineHeight: 24,
-    color: 'rgba(74,47,39,0.56)',
+    color: 'rgba(74,47,39,0.72)',
     marginBottom: 22,
   },
   columnGap14: {
@@ -724,7 +729,7 @@ const styles = StyleSheet.create({
   methodDescription: {
     fontSize: 14,
     lineHeight: 28,
-    color: 'rgba(74,47,39,0.62)',
+    color: 'rgba(74,47,39,0.72)',
   },
   principlesCard: {
     borderRadius: 24,
@@ -763,7 +768,7 @@ const styles = StyleSheet.create({
   principleDescription: {
     fontSize: 13,
     lineHeight: 22,
-    color: 'rgba(74,47,39,0.60)',
+    color: 'rgba(74,47,39,0.72)',
   },
   partnerGrid: {
     flexDirection: 'row',
@@ -800,7 +805,7 @@ const styles = StyleSheet.create({
   partnerRole: {
     fontSize: 12,
     lineHeight: 18,
-    color: 'rgba(74,47,39,0.55)',
+    color: 'rgba(74,47,39,0.72)',
   },
   ctaCard: {
     borderRadius: 28,
@@ -826,7 +831,7 @@ const styles = StyleSheet.create({
   ctaDescription: {
     fontSize: 14,
     lineHeight: 24,
-    color: 'rgba(74,47,39,0.62)',
+    color: 'rgba(74,47,39,0.72)',
     textAlign: 'center',
     marginBottom: 18,
   },

@@ -132,6 +132,7 @@ export default function LoginScreen() {
                 placeholderTextColor="#4A2F2745"
                 autoCapitalize="words"
                 autoCorrect={false}
+                accessibilityLabel={wo ? 'Sa pseudo' : 'Ton pseudonyme'}
               />
             </View>
 

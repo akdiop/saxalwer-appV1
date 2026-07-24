@@ -68,6 +68,8 @@ export default function GoalCard({
         selected && styles.cardSelected,
         pressed && styles.cardPressed,
       ]}
+      accessibilityRole="button"
+      accessibilityState={{ selected }}
     >
       <View style={styles.leftCol}>
         <View style={[styles.iconWrap, { backgroundColor: tone.iconBg }]}>

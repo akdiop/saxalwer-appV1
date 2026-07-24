@@ -370,12 +370,17 @@ export default function OrientationSensiblePage() {
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
           {step < 5 ? (
-            <Pressable onPress={() => (step === 1 ? router.back() : setStep((step - 1) as Step))} style={styles.backBtn}>
+            <Pressable
+              onPress={() => (step === 1 ? router.back() : setStep((step - 1) as Step))}
+              style={styles.backBtn}
+              accessibilityRole="button"
+              accessibilityLabel={wo ? 'Dellu' : 'Retour'}
+            >
               <Feather name="chevron-left" size={20} color={COLORS.deepGreen} />
             </Pressable>
           ) : null}
           <View style={{ flex: 1 }}>
-            <Text style={styles.title}>{wo ? 'Orientation sensible' : 'Orientation sensible'}</Text>
+            <Text style={styles.title}>{wo ? 'Jubluwaay bu nëbbu' : 'Orientation sensible'}</Text>
             <Text style={styles.subtitle}>
               {step < 5 ? (wo ? `Etape ${step}/4` : `Étape ${step}/4`) : (wo ? 'Jeexal' : 'Terminé')}
             </Text>
@@ -667,7 +672,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS.border,
   },
   title: { fontSize: 27, fontWeight: '700', color: COLORS.deepGreen, fontFamily: Fonts.serif },
-  subtitle: { fontSize: 12, color: 'rgba(74,47,39,0.55)', marginTop: 2 },
+  subtitle: { fontSize: 12, color: 'rgba(74,47,39,0.72)', marginTop: 2 },
   progressWrap: { flexDirection: 'row', gap: 6, marginBottom: 4 },
   progressBar: { flex: 1, height: 6, borderRadius: 99, backgroundColor: '#E4ECE8' },
   progressBarActive: { backgroundColor: COLORS.deepGreen },
@@ -690,7 +695,7 @@ const styles = StyleSheet.create({
     gap: 14,
   },
   sectionTitle: { fontSize: 17, fontWeight: '700', color: COLORS.deepGreen },
-  sectionDesc: { fontSize: 12, color: 'rgba(74,47,39,0.7)', lineHeight: 18 },
+  sectionDesc: { fontSize: 12, color: 'rgba(74,47,39,0.72)', lineHeight: 18 },
   topicBlock: { gap: 8 },
   topicTitle: { fontSize: 13, fontWeight: '700', color: COLORS.copper },
   topicDesc: { fontSize: 12, color: 'rgba(74,47,39,0.72)', lineHeight: 18 },

@@ -47,7 +47,11 @@ const CATEGORIES: {
   labelFr: string;
   labelWo: string;
 }[] = [
-  { id: 'cycles', icon: 'moon', iconSet: 'feather', color: C.gold, labelFr: 'Cycles', labelWo: 'Weer' },
+  // Ambre foncé plutôt que le doré clair (C.gold, #D4AF37) : cette couleur
+  // sert aussi bien de texte sur fond clair que de fond avec texte blanc
+  // (chip actif) — le doré clair échoue le contraste AA dans les deux sens
+  // (~1.9:1 et ~2.1:1). #8A6D1E passe confortablement (~4.9:1) des deux côtés.
+  { id: 'cycles', icon: 'moon', iconSet: 'feather', color: '#8A6D1E', labelFr: 'Cycles', labelWo: 'Weer' },
   { id: 'contraception', icon: 'shield', iconSet: 'feather', color: C.deepGreen, labelFr: 'Contraception', labelWo: 'Contraception' },
   { id: 'articleOfDay', icon: 'book-open', iconSet: 'feather', color: C.copper, labelFr: 'Articles', labelWo: 'Jangale' },
   { id: 'dailyTip', icon: 'lightbulb-outline', iconSet: 'mci', color: C.terracotta, labelFr: 'Conseils', labelWo: 'Digalante' },
@@ -255,7 +259,12 @@ export default function NotificationCenterPage() {
     <SafeAreaView style={styles.safe}>
       <View style={styles.header}>
         <View style={styles.headerTop}>
-          <Pressable onPress={() => router.back()} style={styles.iconBtn}>
+          <Pressable
+            onPress={() => router.back()}
+            style={styles.iconBtn}
+            accessibilityRole="button"
+            accessibilityLabel={wo ? 'Dellu' : 'Retour'}
+          >
             <Feather name="chevron-left" size={20} color="white" />
           </Pressable>
           <View style={styles.headerTopRight}>
@@ -334,7 +343,7 @@ export default function NotificationCenterPage() {
           <View style={styles.prefsPanel}>
             <View style={styles.sectionHead}>
               <Feather name="clock" size={13} color={C.deepGreen} />
-              <Text style={styles.sectionHeadText}>{wo ? 'Fréquence par catégorie' : 'Fréquence par catégorie'}</Text>
+              <Text style={styles.sectionHeadText}>{wo ? 'Yaatuwaay bu xeetu bu nekk' : 'Fréquence par catégorie'}</Text>
             </View>
 
             {CATEGORIES.map((cat, i) => {
@@ -412,6 +421,8 @@ export default function NotificationCenterPage() {
                 key={cat.id}
                 onPress={() => setActiveFilter(isActive ? 'all' : cat.id)}
                 style={[styles.filterChip, { borderColor: `${cat.color}35` }, isActive && { backgroundColor: cat.color, borderColor: cat.color }]}
+                accessibilityRole="button"
+                accessibilityState={{ selected: isActive }}
               >
                 <CatIcon iconSet={cat.iconSet} icon={cat.icon as string} color={isActive ? 'white' : cat.color} size={11} />
                 <Text style={[styles.filterChipText, { color: isActive ? 'white' : cat.color }]}>{wo ? cat.labelWo : cat.labelFr}</Text>
@@ -450,7 +461,13 @@ export default function NotificationCenterPage() {
                 >
                   {!notif.read ? <View style={[styles.unreadBar, { backgroundColor: catMeta.color }]} /> : null}
 
-                  <Pressable onPress={() => deleteNotification(notif.id)} style={styles.deleteBtn}>
+                  <Pressable
+                    onPress={() => deleteNotification(notif.id)}
+                    style={styles.deleteBtn}
+                    hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+                    accessibilityRole="button"
+                    accessibilityLabel={wo ? 'Far xibaar bi' : 'Supprimer la notification'}
+                  >
                     <Feather name="trash-2" size={11} color={C.cocoa} />
                   </Pressable>
 
@@ -591,10 +608,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   prefTitle: { flex: 1, fontSize: 13, fontWeight: '600', color: C.deepGreen },
-  prefTitleMuted: { color: 'rgba(74,47,39,0.5)' },
+  prefTitleMuted: { color: 'rgba(74,47,39,0.72)' },
   prefRight: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   prefFreq: { fontSize: 10, fontWeight: '700', textTransform: 'uppercase' },
-  prefDisabled: { fontSize: 10, fontWeight: '700', color: 'rgba(74,47,39,0.45)', textTransform: 'uppercase' },
+  prefDisabled: { fontSize: 10, fontWeight: '700', color: 'rgba(74,47,39,0.72)', textTransform: 'uppercase' },
   freqSelectorRow: { flexDirection: 'row', gap: 6, paddingBottom: 8, paddingLeft: 42 },
   freqChoice: {
     flex: 1,
@@ -648,8 +665,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginBottom: 12,
   },
-  emptyTitle: { fontSize: 14, color: 'rgba(74,47,39,0.7)', fontWeight: '700', marginBottom: 4 },
-  emptySub: { fontSize: 12, color: 'rgba(74,47,39,0.55)', textAlign: 'center' },
+  emptyTitle: { fontSize: 14, color: 'rgba(74,47,39,0.72)', fontWeight: '700', marginBottom: 4 },
+  emptySub: { fontSize: 12, color: 'rgba(74,47,39,0.72)', textAlign: 'center' },
 
   notifCard: {
     backgroundColor: 'white',
@@ -692,7 +709,7 @@ const styles = StyleSheet.create({
   },
   notifTitleRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 3 },
   notifMetaphor: { flex: 1, fontSize: 11, fontWeight: '700', color: C.deepGreen },
-  notifTime: { fontSize: 9, color: 'rgba(74,47,39,0.5)' },
+  notifTime: { fontSize: 9, color: 'rgba(74,47,39,0.72)' },
   notifMessage: { fontSize: 12, lineHeight: 17, color: 'rgba(74,47,39,0.78)' },
 
   clearAllFooterBtn: {
@@ -707,5 +724,5 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 6,
   },
-  clearAllFooterText: { color: 'rgba(74,47,39,0.62)', fontSize: 12, fontWeight: '600' },
+  clearAllFooterText: { color: 'rgba(74,47,39,0.72)', fontSize: 12, fontWeight: '600' },
 });

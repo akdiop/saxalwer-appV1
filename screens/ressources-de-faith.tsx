@@ -227,6 +227,8 @@ function FaithResourcesContent() {
             <Pressable
               onPress={() => router.back()}
               style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}
+              accessibilityRole="button"
+              accessibilityLabel={wo ? 'Dellu' : 'Retour'}
             >
               <Ionicons name="chevron-back" size={20} color="white" />
             </Pressable>

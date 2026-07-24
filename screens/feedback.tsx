@@ -83,7 +83,7 @@ export default function FeedbackScreen() {
 
   async function pickPhoto() {
     if (photos.length >= 3) {
-      notify(wo ? 'Limite atteinte' : 'Limite atteinte', wo ? 'Menn nga yokk 3 nataal rekk' : 'Maximum 3 photos autorisees');
+      notify(wo ? 'Dul ëpp' : 'Limite atteinte', wo ? 'Menn nga yokk 3 nataal rekk' : 'Maximum 3 photos autorisees');
       return;
     }
 
@@ -150,7 +150,12 @@ export default function FeedbackScreen() {
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
         <View style={styles.headerRow}>
-          <Pressable onPress={() => router.back()} style={styles.backButton}>
+          <Pressable
+            onPress={() => router.back()}
+            style={styles.backButton}
+            accessibilityRole="button"
+            accessibilityLabel={wo ? 'Dellu' : 'Retour'}
+          >
             <Feather name="chevron-left" size={22} color={BASE.deepGreen} />
           </Pressable>
           <View style={{ flex: 1 }}>
@@ -171,7 +176,7 @@ export default function FeedbackScreen() {
           </Text>
         </View>
 
-        <Text style={styles.label}>{wo ? 'Type de retour' : 'Type de retour'}</Text>
+        <Text style={styles.label}>{wo ? 'Xeetu retour bi' : 'Type de retour'}</Text>
         <View style={styles.typeGrid}>
           {FEEDBACK_TYPES.map((type) => {
             const active = selectedType === type.id;
@@ -186,6 +191,8 @@ export default function FeedbackScreen() {
                     backgroundColor: active ? type.color : 'white',
                   },
                 ]}
+                accessibilityRole="button"
+                accessibilityState={{ selected: active }}
               >
                 <Feather name={type.icon} size={20} color={active ? 'white' : type.color} />
                 <Text style={[styles.typeTitle, { color: active ? 'white' : type.color }]}>{type.label[language]}</Text>
@@ -197,10 +204,17 @@ export default function FeedbackScreen() {
           })}
         </View>
 
-        <Text style={styles.label}>{wo ? 'Note globale (optionnel)' : 'Note globale (optionnel)'}</Text>
+        <Text style={styles.label}>{wo ? 'Note bu mat (bu soxla)' : 'Note globale (optionnel)'}</Text>
         <View style={styles.ratingCard}>
           {[1, 2, 3, 4, 5].map((star) => (
-            <Pressable key={star} onPress={() => setRating(star)} style={styles.starBtn}>
+            <Pressable
+              key={star}
+              onPress={() => setRating(star)}
+              style={styles.starBtn}
+              accessibilityRole="button"
+              accessibilityLabel={wo ? `Note ${star} ci 5` : `Note ${star} sur 5`}
+              accessibilityState={{ selected: star <= rating }}
+            >
               <Feather name="star" size={30} color={star <= rating ? BASE.gold : `${BASE.gold}66`} />
             </Pressable>
           ))}
@@ -504,7 +518,7 @@ const styles = StyleSheet.create({
   },
   footerNote: {
     textAlign: 'center',
-    color: 'rgba(74,47,39,0.62)',
+    color: 'rgba(74,47,39,0.72)',
     fontSize: 12,
     fontStyle: 'italic',
     lineHeight: 19,

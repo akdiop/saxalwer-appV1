@@ -181,7 +181,12 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
       <View style={styles.container}>
         <View style={styles.header}>
           <View style={styles.headerLeft}>
-            <Pressable onPress={onBack} style={({ pressed }) => [styles.backBtn, pressed && styles.pressed]}>
+            <Pressable
+              onPress={onBack}
+              style={({ pressed }) => [styles.backBtn, pressed && styles.pressed]}
+              accessibilityRole="button"
+              accessibilityLabel={wo ? 'Dellu' : 'Retour'}
+            >
               <Feather name="chevron-left" size={18} color={C.deepGreen} />
             </Pressable>
             <View>
@@ -338,7 +343,7 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
               </Pressable>
               <Text style={styles.audioHint}>
                 {educatifTrack.status !== "disponible"
-                  ? (wo ? "Bientôt disponible" : "Bientôt disponible")
+                  ? (wo ? "Mu ngi ñëw" : "Bientôt disponible")
                   : audioEdu
                     ? (wo ? "Mu ngi tëj" : "Lecture en cours")
                     : (wo ? "Bësal ngir déglu" : "Appuie pour écouter")}
@@ -365,7 +370,7 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
               </Pressable>
               <Text style={styles.audioHint}>
                 {apaisementTrack.status !== "disponible"
-                  ? (wo ? "Bientôt disponible" : "Bientôt disponible")
+                  ? (wo ? "Mu ngi ñëw" : "Bientôt disponible")
                   : audioCalm
                     ? (wo ? "Noflaay bi dafa dox" : "Apaisement actif")
                     : (wo ? "Tàmbali ambiance bi" : "Démarrer l'ambiance")}
@@ -377,7 +382,14 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
             <Text style={styles.bodyText}>{modeDiscret ? "\"████████████████████\"" : `\"${testimonies[testimony]}\"`}</Text>
             <View style={styles.dotsRow}>
               {testimonies.map((_, i) => (
-                <Pressable key={i} onPress={() => setTestimony(i)} style={[styles.dot, i === testimony && styles.dotOn]} />
+                <Pressable
+                  key={i}
+                  onPress={() => setTestimony(i)}
+                  style={[styles.dot, i === testimony && styles.dotOn]}
+                  accessibilityRole="button"
+                  accessibilityLabel={wo ? `Témoignage ${i + 1} ci ${testimonies.length}` : `Témoignage ${i + 1} sur ${testimonies.length}`}
+                  accessibilityState={{ selected: i === testimony }}
+                />
               ))}
             </View>
           </Section>

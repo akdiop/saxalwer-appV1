@@ -140,7 +140,7 @@ export function SymptomLogger({
           hitSlop={10}
         >
           <Feather name="chevron-left" size={22} color={C.deepGreen} />
-          <Text style={styles.backText}>{wo ? 'Précédent' : 'Précédent'}</Text>
+          <Text style={styles.backText}>{wo ? 'Ginnaaw' : 'Précédent'}</Text>
         </Pressable>
       </View>
       <ScrollView
@@ -201,7 +201,7 @@ export function SymptomLogger({
 
                       {isSelected && isExpanded ? (
                         <View style={styles.expandedWrap}>
-                          <Text style={styles.intensityLabel}>{wo ? "Intensité :" : "Intensité :"}</Text>
+                          <Text style={styles.intensityLabel}>{wo ? "Metit li :" : "Intensité :"}</Text>
                           <View style={styles.intensityRow}>
                             {[
                               { level: 1, labelFr: "Léger", labelWo: "Ndaw" },
@@ -230,7 +230,7 @@ export function SymptomLogger({
                           <TextInput
                             value={selectedSymptoms[symptom.id]?.notes || ""}
                             onChangeText={(value) => setSymptomNotes(symptom.id, value)}
-                            placeholder={wo ? "Notes (optionnel)" : "Notes (optionnel)"}
+                            placeholder={wo ? "Bind yi (bu soxla)" : "Notes (optionnel)"}
                             placeholderTextColor={`${C.cacao}70`}
                             multiline
                             style={styles.notesInput}
@@ -254,13 +254,13 @@ export function SymptomLogger({
         </View>
 
         <View style={{ marginBottom: 18 }}>
-          <Text style={styles.generalLabel}>{wo ? "Notes générales (optionnel)" : "Notes générales (optionnel)"}</Text>
+          <Text style={styles.generalLabel}>{wo ? "Bind yu épp (bu soxla)" : "Notes générales (optionnel)"}</Text>
           <TextInput
             value={generalNotes}
             onChangeText={setGeneralNotes}
             placeholder={
               wo
-                ? "Comment te sens-tu aujourd'hui ?"
+                ? "Naka nga fees tey ?"
                 : "Comment te sens-tu aujourd'hui ?"
             }
             placeholderTextColor={`${C.deepGreen}66`}
@@ -272,19 +272,19 @@ export function SymptomLogger({
         <View style={styles.actionsRow}>
           {onCancel ? (
             <Pressable onPress={onCancel} style={({ pressed }) => [styles.cancelBtn, pressed && styles.pressed]}>
-              <Text style={styles.cancelText}>{wo ? "Annuler" : "Annuler"}</Text>
+              <Text style={styles.cancelText}>{wo ? "Bàyyi" : "Annuler"}</Text>
             </Pressable>
           ) : null}
 
           <Pressable onPress={handleSave} style={({ pressed }) => [styles.saveBtn, pressed && styles.pressed]}>
-            <Text style={styles.saveText}>{wo ? "Enregistrer" : "Enregistrer"}</Text>
+            <Text style={styles.saveText}>{wo ? "Denc" : "Enregistrer"}</Text>
             <Feather name="chevron-right" size={16} color={C.warmWhite} />
           </Pressable>
         </View>
 
         <Text style={styles.reassurance}>
           {wo
-            ? "Tes données restent privées et sécurisées sur ton téléphone."
+            ? "Sa xibaar yépp dañu nekk ci sutura ci sa téléphone."
             : "Tes données restent privées et sécurisées sur ton téléphone."}
         </Text>
       </ScrollView>

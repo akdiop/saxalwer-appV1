@@ -400,13 +400,14 @@ export default function MapScreen() {
 
         {isOffline ? (
           <NoticeCard
-            title={wo ? 'Mode hors ligne' : 'Mode hors ligne'}
+            title={wo ? 'Mode hors ligne bi dox na' : 'Mode hors ligne'}
             description={
               wo
                 ? 'Liste centres yi ak sa position men nañu dox sans internet. Waaye ngir ubbi itinéraire ci Maps, connexion internet la soxla.'
                 : "La liste des centres et ta position peuvent rester disponibles hors ligne. Une connexion internet est nécessaire pour ouvrir un itinéraire dans Maps."
             }
             iconName="cloud-offline-outline"
+            liveRegion
             accentColor={BASE.copper}
             style={styles.offlineCard}
           />
@@ -420,7 +421,7 @@ export default function MapScreen() {
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={styles.contextTitle}>
-                  {wo ? 'Orientation adaptee' : 'Orientation adaptee'}
+                  {wo ? 'Jubluwaay bu jekk' : 'Orientation adaptee'}
                 </Text>
                 <Text style={styles.contextText}>{sensitiveSummary}</Text>
               </View>

@@ -10,6 +10,7 @@ import { useApp } from '../context/appcontext';
 import {
   AUDIO_CONTENTS,
   AUDIO_TYPE_LABEL,
+  AUDIO_TYPE_LABEL_WO,
   type AudioContent,
 } from '../data/audioContent';
 
@@ -53,7 +54,7 @@ export default function AudioScreen() {
       />
 
       <SaxalHeroCard
-        badge={wo ? 'Bibliothèque audio' : 'Bibliothèque audio'}
+        badge={wo ? 'Jataay audio' : 'Bibliothèque audio'}
         title={wo ? 'Degglu tey, ci xel mu dal' : 'Des voix claires pour apprendre sans gêne'}
         description={
           wo
@@ -100,7 +101,9 @@ export default function AudioScreen() {
               <View style={styles.audioTopRow}>
                 <View style={styles.tagRow}>
                   <View style={styles.typeTag}>
-                    <Text style={styles.typeTagText}>{AUDIO_TYPE_LABEL[audio.type]}</Text>
+                    <Text style={styles.typeTagText}>
+                      {wo ? AUDIO_TYPE_LABEL_WO[audio.type] : AUDIO_TYPE_LABEL[audio.type]}
+                    </Text>
                   </View>
                   <Text style={styles.metaText}>{audio.language === 'wo' ? 'Wolof' : 'Francais'}</Text>
                   <Text style={styles.metaText}>· {formatDuration(audio.durationTarget)}</Text>

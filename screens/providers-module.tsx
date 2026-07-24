@@ -484,7 +484,7 @@ function ProvidersModuleContent() {
 
         {isOffline ? (
           <NoticeCard
-            title={isWo ? 'Mode hors ligne' : 'Mode hors ligne'}
+            title={isWo ? 'Mode hors ligne bi dox na' : 'Mode hors ligne'}
             description={
               isWo
                 ? 'Répertoire bi nekk na disponible. Ngir ubbi itinéraire yi, connexion internet la soxla.'
@@ -493,6 +493,7 @@ function ProvidersModuleContent() {
             iconName="cloud-offline-outline"
             accentColor={colors.copper}
             style={styles.offlineCard}
+            liveRegion
           />
         ) : null}
 
@@ -1002,7 +1003,7 @@ const styles = StyleSheet.create({
   insuranceText: {
     fontSize: 12,
     fontWeight: '600',
-    color: 'rgba(74, 47, 39, 0.7)',
+    color: 'rgba(74,47,39,0.72)',
   },
   insuranceTextActive: {
     color: '#9B7A15',
@@ -1054,7 +1055,7 @@ const styles = StyleSheet.create({
     paddingBottom: 8,
   },
   resultCountText: {
-    color: 'rgba(74, 47, 39, 0.65)',
+    color: 'rgba(74,47,39,0.72)',
     fontSize: 12,
   },
   resultActiveFiltersText: {
@@ -1086,7 +1087,7 @@ const styles = StyleSheet.create({
   },
   emptySubtitle: {
     fontSize: 12,
-    color: 'rgba(74, 47, 39, 0.48)',
+    color: 'rgba(74,47,39,0.72)',
   },
   emptyResetBtn: {
     marginTop: 12,
@@ -1168,7 +1169,7 @@ const styles = StyleSheet.create({
   },
   distanceText: {
     marginLeft: 4,
-    color: 'rgba(74, 47, 39, 0.6)',
+    color: 'rgba(74,47,39,0.72)',
     fontSize: 12,
   },
   themesRow: {

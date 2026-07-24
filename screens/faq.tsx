@@ -437,7 +437,11 @@ export default function FAQScreen() {
 
     Speech.stop();
     Speech.speak(text, {
-      language: lang === 'wo' ? 'fr-FR' : 'fr-FR',
+      // 'wo' (wolof, code BCP-47) plutôt que 'fr-FR' pour un texte wolof —
+      // si l'appareil n'a pas de voix wolof installée, le moteur TTS
+      // retombe sur sa voix par défaut, mais on ne prétend plus qu'un
+      // texte wolof est lu avec une locale française.
+      language: lang === 'wo' ? 'wo' : 'fr-FR',
       rate: 0.85,
       pitch: 1,
     });
@@ -465,7 +469,12 @@ export default function FAQScreen() {
       >
         <View style={styles.headerWrap}>
           <View style={styles.headerRow}>
-            <Pressable onPress={() => router.back()} style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}>
+            <Pressable
+              onPress={() => router.back()}
+              style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}
+              accessibilityRole="button"
+              accessibilityLabel={lang === 'wo' ? 'Dellu' : 'Retour'}
+            >
               <Ionicons name="chevron-back" size={22} color={BASE.deepGreen} />
             </Pressable>
 

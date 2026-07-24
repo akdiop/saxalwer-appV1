@@ -256,7 +256,12 @@ export default function LifeStageDetailScreen() {
           <LifeStagePoster title="" stage={stage} height={200} />
           <View style={styles.heroOverlay} />
           {/* Back */}
-          <Pressable onPress={() => router.back()} style={styles.backBtn}>
+          <Pressable
+            onPress={() => router.back()}
+            style={styles.backBtn}
+            accessibilityRole="button"
+            accessibilityLabel={wo ? 'Dellu' : 'Retour'}
+          >
             <Feather name="chevron-left" size={20} color="white" />
           </Pressable>
           {/* Stage label */}
@@ -270,7 +275,7 @@ export default function LifeStageDetailScreen() {
               onPress={() => speak(stageSummary)}
               style={styles.oralBtn}
               accessibilityRole="button"
-              accessibilityLabel={wo ? 'Lire le resume de cette etape' : 'Lire le resume de cette etape'}
+              accessibilityLabel={wo ? 'Jàng xayma etapp bii' : 'Lire le resume de cette etape'}
             >
               <Feather name="volume-2" size={16} color="white" />
             </Pressable>
