@@ -285,10 +285,6 @@ export default function CalendrierScreen() {
           <SaxalPageHeading
             eyebrow={wo ? 'Topptoo' : 'Suivi'}
             title={wo ? 'Sama calendrier' : 'Mon calendrier'}
-            subtitle={
-              wo
-                ? 'Samm sa rendez-vous yi, xam sa weer ak jox sa bopp benn taxawaay bu dal.'
-                : 'Le calendrier garde maintenant le même souffle que le site : plus calme, plus doux et plus intentionnel.'
             }
             onBack={() => router.back()}
             rightSlot={
