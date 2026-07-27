@@ -1113,7 +1113,12 @@ export default function HomeMainScreen() {
               <Pressable onPress={() => setSettingsOpen(false)} style={styles.sheetSecondaryButton}>
                 <Text style={styles.sheetSecondaryText}>{language === 'wo' ? 'Bàyyi' : 'Annuler'}</Text>
               </Pressable>
-              <Pressable onPress={saveQuickAccess} style={styles.sheetPrimaryButton}>
+              <Pressable
+                onPress={saveQuickAccess}
+                style={styles.sheetPrimaryButton}
+                accessibilityRole="button"
+                accessibilityLabel={language === 'wo' ? 'Bind' : 'Enregistrer'}
+              >
                 <MaterialCommunityIcons name="content-save-outline" size={22} color={BASE.deepGreen} />
               </Pressable>
             </View>

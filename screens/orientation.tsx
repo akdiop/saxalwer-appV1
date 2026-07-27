@@ -264,7 +264,12 @@ export default function OrientationPage() {
     <SafeAreaView style={styles.safe}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
-          <Pressable onPress={back} style={styles.backBtn}>
+          <Pressable
+            onPress={back}
+            style={styles.backBtn}
+            accessibilityRole="button"
+            accessibilityLabel={wo ? 'Dellu' : 'Retour'}
+          >
             <Feather name="chevron-left" size={20} color={COLORS.deepGreen} />
           </Pressable>
           <View style={{ flex: 1 }}>

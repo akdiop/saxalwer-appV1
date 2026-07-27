@@ -31,7 +31,13 @@ export default function NotificationCategoryCard({
           <Text style={styles.description}>{description}</Text>
         </View>
 
-        <Pressable onPress={onToggle} style={[styles.switch, enabled && styles.switchOn]}>
+        <Pressable
+          onPress={onToggle}
+          style={[styles.switch, enabled && styles.switchOn]}
+          accessibilityRole="switch"
+          accessibilityState={{ checked: enabled }}
+          accessibilityLabel={`Notifications ${title}`}
+        >
           <View style={[styles.thumb, enabled && styles.thumbOn]} />
         </Pressable>
       </View>

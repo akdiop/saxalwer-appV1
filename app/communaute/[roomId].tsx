@@ -463,7 +463,12 @@ export default function CommunityRoomScreen() {
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.screen}>
         <View style={[styles.roomHeader, { backgroundColor: room.color }]}> 
-          <Pressable onPress={() => router.replace('/communaute' as never)} style={styles.headerBackButton}>
+          <Pressable
+            onPress={() => router.replace('/communaute' as never)}
+            style={styles.headerBackButton}
+            accessibilityRole="button"
+            accessibilityLabel={language === 'wo' ? 'Dellu' : 'Retour'}
+          >
             <Ionicons name="chevron-back" size={18} color={COMMUNITY_COLORS.warmWhite} />
           </Pressable>
 
@@ -580,7 +585,12 @@ export default function CommunityRoomScreen() {
                         </Text>
 
                         {!isOwn ? (
-                          <Pressable onPress={() => setReportingMessageId(message.id)} style={styles.reportButton}>
+                          <Pressable
+                            onPress={() => setReportingMessageId(message.id)}
+                            style={styles.reportButton}
+                            accessibilityRole="button"
+                            accessibilityLabel={language === 'wo' ? 'Yégal bataaxal bi' : 'Signaler ce message'}
+                          >
                             <Ionicons name="flag-outline" size={12} color={COMMUNITY_COLORS.cacao} />
                           </Pressable>
                         ) : null}
@@ -643,6 +653,8 @@ export default function CommunityRoomScreen() {
               pressed && styles.sendButtonPressed,
               { backgroundColor: room.color },
             ]}
+            accessibilityRole="button"
+            accessibilityLabel={language === 'wo' ? 'Yónnee bataaxal bi' : 'Envoyer le message'}
           >
             <Ionicons name="send" size={18} color={COMMUNITY_COLORS.warmWhite} />
           </Pressable>

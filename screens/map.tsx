@@ -324,7 +324,12 @@ export default function MapScreen() {
       >
         {/* Header */}
         <View style={styles.header}>
-          <Pressable onPress={() => router.back()} style={styles.backBtn}>
+          <Pressable
+            onPress={() => router.back()}
+            style={styles.backBtn}
+            accessibilityRole="button"
+            accessibilityLabel={wo ? 'Dellu' : 'Retour'}
+          >
             <Feather name="chevron-left" size={20} color={BASE.deepGreen} />
           </Pressable>
           <View style={{ flex: 1 }}>
@@ -454,7 +459,11 @@ export default function MapScreen() {
               placeholderTextColor={`${BASE.cocoa}60`}
             />
             {!!searchQuery && (
-              <Pressable onPress={() => setSearchQuery('')}>
+              <Pressable
+                onPress={() => setSearchQuery('')}
+                accessibilityRole="button"
+                accessibilityLabel={wo ? 'Fàggu seetlu bi' : 'Effacer la recherche'}
+              >
                 <Feather name="x" size={15} color={`${BASE.cocoa}60`} />
               </Pressable>
             )}
@@ -462,6 +471,8 @@ export default function MapScreen() {
           <Pressable
             onPress={() => setShowFilters((v) => !v)}
             style={[styles.filterToggle, showFilters && styles.filterToggleActive]}
+            accessibilityRole="button"
+            accessibilityLabel={wo ? 'Filtre yi' : 'Filtres'}
           >
             <Feather name="filter" size={16} color={showFilters ? 'white' : BASE.deepGreen} />
           </Pressable>

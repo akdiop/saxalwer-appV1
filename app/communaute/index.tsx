@@ -333,7 +333,12 @@ export default function CommunityRoomsScreen() {
             <Text style={styles.headerSubtitle}>{copy.subtitle}</Text>
           </View>
 
-          <Pressable onPress={() => setShowProfileSettings(true)} style={styles.headerCircleButtonCopper}>
+          <Pressable
+            onPress={() => setShowProfileSettings(true)}
+            style={styles.headerCircleButtonCopper}
+            accessibilityRole="button"
+            accessibilityLabel={language === 'fr' ? 'Réglages du profil' : 'Paramètres bu profil'}
+          >
             <Ionicons name="settings-outline" size={19} color={COMMUNITY_COLORS.warmWhite} />
           </Pressable>
 
@@ -341,6 +346,8 @@ export default function CommunityRoomsScreen() {
             <Pressable
               onPress={() => speak(copy.title)}
               style={[styles.headerCircleButtonCopper, styles.headerCircleButtonVoice]}
+              accessibilityRole="button"
+              accessibilityLabel={language === 'fr' ? 'Écouter le titre' : 'Dégluu tur bi'}
             >
               <Ionicons name="volume-high-outline" size={19} color={COMMUNITY_COLORS.warmWhite} />
             </Pressable>
@@ -520,7 +527,12 @@ export default function CommunityRoomsScreen() {
                   <Text style={styles.modalTitle}>{copy.profileTitle}</Text>
                   <Text style={styles.modalSubtitle}>{copy.profileDesc}</Text>
                 </View>
-                <Pressable onPress={() => setShowProfileSettings(false)} style={styles.modalCloseButton}>
+                <Pressable
+                  onPress={() => setShowProfileSettings(false)}
+                  style={styles.modalCloseButton}
+                  accessibilityRole="button"
+                  accessibilityLabel={language === 'fr' ? 'Fermer' : 'Tëj'}
+                >
                   <Ionicons name="close" size={20} color={COMMUNITY_COLORS.deepGreen} />
                 </Pressable>
               </View>

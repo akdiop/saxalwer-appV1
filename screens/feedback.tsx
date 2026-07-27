@@ -252,7 +252,12 @@ export default function FeedbackScreen() {
             {photos.map((uri, index) => (
               <View key={`${uri}-${index}`} style={styles.photoThumbWrap}>
                 <Image source={{ uri }} style={styles.photoThumb} contentFit="cover" />
-                <Pressable onPress={() => removePhoto(index)} style={styles.photoRemoveBtn}>
+                <Pressable
+                  onPress={() => removePhoto(index)}
+                  style={styles.photoRemoveBtn}
+                  accessibilityRole="button"
+                  accessibilityLabel={wo ? 'Dindi nataal bi' : 'Retirer cette photo'}
+                >
                   <Feather name="x" size={13} color={BASE.copper} />
                 </Pressable>
               </View>

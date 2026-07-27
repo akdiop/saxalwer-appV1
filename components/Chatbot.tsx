@@ -142,7 +142,7 @@ export default function Chatbot() {
       <View style={styles.root}>
         {/* Header */}
         <View style={styles.header}>
-          <Pressable style={styles.headerBtn} onPress={() => router.back()}>
+          <Pressable style={styles.headerBtn} onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Retour">
             <Feather name="chevron-left" size={20} color={C.beige} />
           </Pressable>
           <View style={styles.headerAvatar}><Feather name="moon" size={22} color={C.terracotta} /></View>
@@ -183,7 +183,12 @@ export default function Chatbot() {
                 <Text style={[styles.bubbleText, msg.role === 'user' ? styles.bubbleTextUser : styles.bubbleTextBot]}>{msg.text}</Text>
               </View>
               {msg.role === 'assistant' && (
-                <Pressable style={styles.ttsBtn} onPress={() => speakMessage(msg)}>
+                <Pressable
+                  style={styles.ttsBtn}
+                  onPress={() => speakMessage(msg)}
+                  accessibilityRole="button"
+                  accessibilityLabel={playingId === msg.id ? 'Arrêter la lecture' : 'Écouter ce message'}
+                >
                   <Feather name={playingId === msg.id ? 'volume-x' : 'volume-2'} size={16} color={playingId === msg.id ? C.terracotta : C.deepGreen} />
                 </Pressable>
               )}
@@ -216,7 +221,7 @@ export default function Chatbot() {
             onSubmitEditing={() => sendMessage()}
             returnKeyType="send"
           />
-          <Pressable style={styles.sendBtn} onPress={() => sendMessage()}>
+          <Pressable style={styles.sendBtn} onPress={() => sendMessage()} accessibilityRole="button" accessibilityLabel="Envoyer">
             <Feather name="send" size={18} color={input.trim() ? C.beige : C.cocoa + '45'} />
           </Pressable>
         </View>

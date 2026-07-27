@@ -274,7 +274,12 @@ export default function NotificationCenterPage() {
                 <Text style={styles.readAllText}>{wo ? 'Jang lepp' : 'Tout lire'}</Text>
               </Pressable>
             )}
-            <Pressable onPress={() => setShowPrefs((v) => !v)} style={styles.iconBtn}>
+            <Pressable
+              onPress={() => setShowPrefs((v) => !v)}
+              style={styles.iconBtn}
+              accessibilityRole="button"
+              accessibilityLabel={wo ? 'Paramètres bu notifications' : 'Réglages des notifications'}
+            >
               <Feather name="settings" size={17} color="white" />
             </Pressable>
           </View>

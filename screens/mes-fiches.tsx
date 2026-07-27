@@ -197,6 +197,8 @@ export default function MesFichesScreen() {
                   <Pressable
                     onPress={() => handleDelete(fiche)}
                     style={({ pressed }) => [styles.actionButton, pressed && styles.pressed]}
+                    accessibilityRole="button"
+                    accessibilityLabel={wo ? 'Dindi fiche bi' : 'Supprimer cette fiche'}
                   >
                     <Feather name="trash-2" size={14} color={COLORS.terracotta} />
                   </Pressable>

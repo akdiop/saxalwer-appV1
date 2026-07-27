@@ -44,6 +44,29 @@ const config: ExpoConfig = {
           "SaxalWér utilise votre position pour trouver et trier les centres de santé les plus proches de vous.",
       },
     ],
+    [
+      'expo-image-picker',
+      {
+        photosPermission:
+          "SaxalWér a besoin d'accéder à tes photos pour joindre une image à l'Assistant IA ou à un retour d'expérience.",
+        cameraPermission:
+          "SaxalWér a besoin de la caméra pour prendre une photo à envoyer à l'Assistant IA.",
+      },
+    ],
+    [
+      'expo-av',
+      {
+        microphonePermission:
+          "SaxalWér a besoin du microphone pour enregistrer un message vocal dans l'Assistant IA.",
+      },
+    ],
+    [
+      'expo-notifications',
+      {
+        icon: './app/assets/images/logo-saxalwer.png',
+        color: '#A65D40',
+      },
+    ],
   ],
   experiments: {
     typedRoutes: true,

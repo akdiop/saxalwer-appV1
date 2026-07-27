@@ -255,7 +255,16 @@ export default function AboutScreen() {
                   <Text style={styles.headerChipText}>{wo ? 'Français' : 'Wolof'}</Text>
                 </Pressable>
 
-                <Pressable onPress={toggleOralMode} style={styles.headerIconButton}>
+                <Pressable
+                  onPress={toggleOralMode}
+                  style={styles.headerIconButton}
+                  accessibilityRole="button"
+                  accessibilityLabel={
+                    oralMode
+                      ? (wo ? 'Fàggu mode oral' : 'Désactiver le mode oral')
+                      : (wo ? 'Aktive mode oral' : 'Activer le mode oral')
+                  }
+                >
                   <Ionicons
                     name={oralMode ? 'volume-high-outline' : 'volume-mute-outline'}
                     size={16}
@@ -263,7 +272,12 @@ export default function AboutScreen() {
                   />
                 </Pressable>
 
-                <Pressable onPress={handleSpeak} style={styles.headerIconButton}>
+                <Pressable
+                  onPress={handleSpeak}
+                  style={styles.headerIconButton}
+                  accessibilityRole="button"
+                  accessibilityLabel={wo ? 'Déglu xët wi' : 'Écouter cette page'}
+                >
                   <Ionicons name="play-outline" size={16} color={BASE.deepGreen} />
                 </Pressable>
               </View>
