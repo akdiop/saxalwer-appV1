@@ -295,7 +295,6 @@ export default function CalendrierScreen() {
           <SaxalPageHeading
             eyebrow={wo ? 'Topptoo' : 'Suivi'}
             title={wo ? 'Sama calendrier' : 'Mon calendrier'}
-            }
             onBack={() => router.back()}
             rightSlot={
               <View style={styles.headerActions}>
