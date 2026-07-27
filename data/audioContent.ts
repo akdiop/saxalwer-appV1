@@ -39,6 +39,14 @@ export const AUDIO_TYPE_LABEL: Record<AudioType, string> = {
   urgence: 'Urgence',
 };
 
+export const AUDIO_TYPE_LABEL_WO: Record<AudioType, string> = {
+  educatif: 'Njàngat',
+  orientation: 'Jubluwaay',
+  apaisement: 'Dal',
+  securite: 'Kaaraange',
+  urgence: 'Jamono bu gaaw',
+};
+
 export const AUDIO_CONTENTS: AudioContent[] = [
   {
     id: 'audio-cycle-fr',
@@ -56,6 +64,7 @@ export const AUDIO_CONTENTS: AudioContent[] = [
   {
     id: 'audio-douleur-fr',
     title: 'Quand consulter pour une douleur',
+    titleWo: 'Kañ nga wara xool doktoor ngir metit',
     type: 'orientation',
     language: 'fr',
     durationTarget: 150,
@@ -93,6 +102,7 @@ export const AUDIO_CONTENTS: AudioContent[] = [
   {
     id: 'audio-urgence-fr',
     title: 'Numéros et gestes en cas d\'urgence',
+    titleWo: 'Limu telefon ak jëf yi ci jamono bu gaaw',
     type: 'urgence',
     language: 'fr',
     durationTarget: 90,
@@ -105,6 +115,7 @@ export const AUDIO_CONTENTS: AudioContent[] = [
   {
     id: 'audio-menopause-fr',
     title: 'La ménopause, étape de la vie',
+    titleWo: 'Ménopause, ab etap ci dund',
     type: 'educatif',
     language: 'fr',
     durationTarget: 200,

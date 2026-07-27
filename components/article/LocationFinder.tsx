@@ -2,9 +2,9 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { CENTERS_DATA } from '../../data/centers';
-import { distanceKm } from '../../data/healthcenters';
+import { HEALTH_CENTERS, distanceKm, type HealthCenter } from '../../data/healthcenters';
 import { useDeviceLocation } from '../../hooks/usedevicelocation';
+import { normalizeSearchText } from '../../utils/normalizeSearchText';
 
 type LocationFinderProps = {
   language: 'fr' | 'wo';
@@ -14,7 +14,16 @@ type LocationFinderProps = {
   compact?: boolean;
 };
 
-const CENTERS = Object.values(CENTERS_DATA);
+// Sénégal uniquement : c'est la couverture réelle et vérifiée de l'annuaire,
+// cohérente avec la carte principale (screens/map.tsx).
+const CENTERS = HEALTH_CENTERS.filter((center) => center.country === 'Sénégal');
+
+function matchesTags(center: HealthCenter, filterTags: string[]): boolean {
+  const haystack = normalizeSearchText(
+    [center.type, center.typeLabel, center.city, ...center.tags].join(' ')
+  );
+  return filterTags.some((tag) => haystack.includes(normalizeSearchText(tag)));
+}
 
 export function LocationFinder({
   language,
@@ -23,30 +32,29 @@ export function LocationFinder({
   maxItems = 2,
 }: LocationFinderProps) {
   const router = useRouter();
+  const wo = language === 'wo';
   const { lat: userLat, lng: userLng } = useDeviceLocation();
   const filtered =
-    filterTags.length === 0
-      ? CENTERS
-      : CENTERS.filter((center) => {
-          const haystack = [
-            center.type,
-            center.location,
-            center.description,
-            ...center.tags,
-            ...center.services.map((service) => service.label),
-          ]
-            .join(' ')
-            .toLowerCase();
+    filterTags.length === 0 ? CENTERS : CENTERS.filter((center) => matchesTags(center, filterTags));
 
-          return filterTags.some((tag) => haystack.includes(tag.toLowerCase()));
-        });
-
-  const visibleCenters = (filtered.length > 0 ? filtered : CENTERS).slice(0, maxItems);
+  const candidates = filtered.length > 0 ? filtered : CENTERS;
+  // Trie par distance réelle quand la position est connue, pour que "centres
+  // proches de vous" corresponde vraiment aux plus proches et pas à l'ordre
+  // brut du jeu de données.
+  const visibleCenters =
+    userLat !== null && userLng !== null
+      ? [...candidates]
+          .sort(
+            (a, b) =>
+              distanceKm(userLat, userLng, a.lat, a.lng) - distanceKm(userLat, userLng, b.lat, b.lng),
+          )
+          .slice(0, maxItems)
+      : candidates.slice(0, maxItems);
 
   return (
     <View style={styles.wrap}>
       <Text style={styles.title}>
-        {headline || (language === 'wo' ? 'Centre yi ci sa wet' : 'Centres proches de vous')}
+        {headline || (wo ? 'Centre yi ci sa wet' : 'Centres proches de vous')}
       </Text>
 
       <View style={styles.list}>
@@ -54,29 +62,25 @@ export function LocationFinder({
           <Pressable
             key={center.id}
             style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
-            onPress={() => router.push(`/carte/${center.id}` as never)}
+            onPress={() =>
+              router.push(
+                (filterTags.length > 0 ? `/carte?tag=${encodeURIComponent(filterTags[0])}` : '/carte') as never,
+              )
+            }
           >
             <View style={styles.cardTopRow}>
               <View style={styles.cardTopTextWrap}>
-                <Text style={styles.name}>{center.name}</Text>
-                <Text style={styles.city}>{center.location}</Text>
+                <Text style={styles.name}>{wo && center.nameWo ? center.nameWo : center.name}</Text>
+                <Text style={styles.city}>{wo && center.cityWo ? center.cityWo : center.city}</Text>
               </View>
 
-              <View style={[styles.statusPill, center.isOpen ? styles.statusOpen : styles.statusClosed]}>
-                <Text style={[styles.statusText, center.isOpen ? styles.statusTextOpen : styles.statusTextClosed]}>
-                  {center.isOpen
-                    ? language === 'wo'
-                      ? 'Ubbeeku'
-                      : 'Ouvert'
-                    : language === 'wo'
-                    ? 'Tëj'
-                    : 'Fermé'}
-                </Text>
+              <View style={styles.typePill}>
+                <Text style={styles.typeText}>{wo ? center.typeLabelWo : center.typeLabel}</Text>
               </View>
             </View>
 
             <View style={styles.tagsRow}>
-              {center.tags.slice(0, 2).map((tag) => (
+              {(wo ? center.tagsWo : center.tags).slice(0, 2).map((tag) => (
                 <View key={tag} style={styles.tagPill}>
                   <Text style={styles.tagText}>{tag}</Text>
                 </View>
@@ -94,14 +98,9 @@ export function LocationFinder({
               ) : null}
 
               <View style={styles.metaItem}>
-                <Ionicons name="star" size={12} color="#D4AF37" />
-                <Text style={styles.metaText}>{center.rating.toFixed(1)}</Text>
-              </View>
-
-              <View style={styles.metaItem}>
                 <Ionicons name="chevron-forward" size={12} color="#B5622A" />
                 <Text style={styles.linkText}>
-                  {language === 'wo' ? 'Gis centre bi' : 'Voir le centre'}
+                  {wo ? 'Gis centre bi' : 'Voir le centre'}
                 </Text>
               </View>
             </View>
@@ -163,26 +162,16 @@ const styles = StyleSheet.create({
     marginTop: 2,
     marginBottom: 6,
   },
-  statusPill: {
+  typePill: {
     borderRadius: 99,
     paddingHorizontal: 8,
     paddingVertical: 4,
-  },
-  statusOpen: {
     backgroundColor: 'rgba(26,60,52,0.10)',
   },
-  statusClosed: {
-    backgroundColor: 'rgba(166,93,64,0.10)',
-  },
-  statusText: {
+  typeText: {
     fontSize: 10,
     fontWeight: '700',
-  },
-  statusTextOpen: {
-    color: '#4A2F27',
-  },
-  statusTextClosed: {
-    color: '#A65D40',
+    color: '#1A3C34',
   },
   tagsRow: {
     flexDirection: 'row',

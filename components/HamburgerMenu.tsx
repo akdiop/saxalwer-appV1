@@ -24,11 +24,10 @@ type HamburgerMenuProps = {
 };
 
 // Routes réservées au Mode Complet, d'après la matrice mode_guide=Non de
-// 11_Experience_Utilisatrice : Tracker cycle, Journal intime, Communauté.
-// (Calendrier santé et Statistiques santé n'ont pas d'entrée dédiée dans ce
-// menu ; Paramètres avancés reste visible car c'est aussi le seul endroit
-// pour revenir en Mode Complet.)
-const COMPLET_ONLY_ROUTES = new Set(['/suivi', '/grossesse', '/journal', '/communaute']);
+// 11_Experience_Utilisatrice : Tracker cycle, Journal intime, Communauté,
+// Calendrier & rendez-vous. (Paramètres avancés reste visible car c'est
+// aussi le seul endroit pour revenir en Mode Complet.)
+const COMPLET_ONLY_ROUTES = new Set(['/suivi', '/grossesse', '/journal', '/communaute', '/calendrier']);
 
 const C = {
   deepGreen: '#0F3D2E',
@@ -68,6 +67,7 @@ function getMenuSections(wo: boolean, isPregnant: boolean) {
         isPregnant
           ? { icon: <Feather name="heart" size={22} color={C.terracotta} />, label: wo ? 'Wottu Gatt gi' : 'Suivi de Grossesse', subtitle: wo ? 'Semaine, bés bu muñ & journal' : 'Semaines, terme & journal', route: '/grossesse' }
           : { icon: <Feather name="activity" size={22} color={C.terracotta} />, label: wo ? 'Wottu Weer gi' : 'Suivi du Cycle', subtitle: wo ? 'Kalandar, xët yi & journal' : 'Calendrier, phases & journal', route: '/suivi' },
+        { icon: <Feather name="calendar" size={22} color={C.gold} />, label: wo ? 'Kalandar Wér' : 'Suivi médical', subtitle: wo ? 'Rendez-vous & kalandar' : 'Rendez-vous & calendrier', route: '/calendrier' },
         { icon: <Feather name="target" size={22} color={C.gold} />, label: wo ? 'Jubluwaay Wér-gu-yaram' : 'Orientation Santé', subtitle: wo ? 'Yenn laaj, bilan bu jubluji la' : 'Quelques questions, bilan personnalisé', route: '/orientation' },
         { icon: <Feather name="shield" size={22} color={C.sage} />, label: wo ? 'Jubluwaay bu nëbbu' : 'Orientation Sensible', subtitle: wo ? 'Xayma bu nëbbu' : 'Évaluation confidentielle', route: '/orientation-sensible' },
         { icon: <Feather name="alert-triangle" size={22} color={C.red} />, label: wo ? "Limu jamp" : "Numéros d'urgence", subtitle: wo ? 'Ndimbal léegi léegi' : 'Aide immédiate', route: '/urgence' },
@@ -79,7 +79,7 @@ function getMenuSections(wo: boolean, isPregnant: boolean) {
         { icon: <Feather name="book-open" size={22} color={C.deepGreen} />, label: wo ? 'Bibliotheque' : 'Bibliothèque', subtitle: wo ? `${ARTICLES.length} xibaar ci ñaari làkk` : `${ARTICLES.length} articles bilingues`, route: '/bibliotheque' },
         { icon: <Feather name="file-text" size={22} color={C.cocoa} />, label: wo ? 'Baatujaŋ doktoor' : 'Glossaire médical', subtitle: wo ? `${SORTED_TERMS.length} baat yu leer` : `${SORTED_TERMS.length} termes expliqués`, route: '/glossaire' },
         { icon: <Feather name="help-circle" size={22} color={C.terracotta} />, label: wo ? 'Laaj yu bare' : 'Questions fréquentes', subtitle: wo ? 'Tontu ci laaj yu bare' : 'Réponses aux questions courantes', route: '/faq' },
-        { icon: <Feather name="book-open" size={22} color={C.copper} />, label: wo ? 'Tutoriel' : 'Tutoriel', subtitle: wo ? "Xam nan ñuy jëfandikoo app bi" : "Découvre comment utiliser l'app", route: '/tutoriel' },
+        { icon: <Feather name="book-open" size={22} color={C.copper} />, label: wo ? 'Njàngale bi' : 'Tutoriel', subtitle: wo ? "Xam nan ñuy jëfandikoo app bi" : "Découvre comment utiliser l'app", route: '/tutoriel' },
         { icon: <Feather name="headphones" size={22} color={C.copper} />, label: wo ? 'Déglu (audio)' : 'Écouter (audio)', subtitle: wo ? 'Jataay audio yu jàng' : 'Contenus audio éducatifs', route: '/audio' },
         { icon: <Feather name="help-circle" size={22} color={C.gold} />, label: wo ? 'Njaaxum walla dëgg' : 'Mythe ou réalité', subtitle: wo ? 'Xayma sa xam-xam' : 'Teste tes connaissances', route: '/mythe-ou-realite' },
         { icon: <Feather name="file-text" size={22} color={C.deepGreen} />, label: wo ? 'Fiches jàng' : 'Fiches éducatives', subtitle: wo ? "Lu am solo ci benn xool" : "L'essentiel en un coup d'œil", route: '/fiches-educatives' },
@@ -180,7 +180,12 @@ export default function HamburgerMenu({
         <View style={styles.menuHeader}>
           <Text style={styles.menuLogo}><Text style={{ color: C.deepGreen }}>Saxal</Text><Text style={{ color: C.terracotta }}>Wér</Text></Text>
           <Text style={styles.menuSlogan}>{wo ? 'Sa wér-gu-yaram, sa doole' : 'Ta santé, ta force'}</Text>
-          <Pressable style={styles.menuCloseBtn} onPress={onClose}>
+          <Pressable
+            style={styles.menuCloseBtn}
+            onPress={onClose}
+            accessibilityRole="button"
+            accessibilityLabel={wo ? 'Tëj menu bi' : 'Fermer le menu'}
+          >
             <Feather name="x" size={22} color={C.cocoa} />
           </Pressable>
         </View>

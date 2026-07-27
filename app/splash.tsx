@@ -1,1 +1,1 @@
-export { default } from './pages/splash';
+export { default } from '../screens/splash';

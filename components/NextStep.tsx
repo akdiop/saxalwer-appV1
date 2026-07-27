@@ -60,7 +60,7 @@ export default function NextStep({ onPress }: NextStepProps) {
     } else if (action?.actionId === 'continue_learning') {
       router.push('/bibliotheque' as never);
     } else if (action?.actionId === 'schedule_appointment') {
-      router.push('/carte' as never);
+      router.push('/calendrier' as never);
     } else if (action?.actionId === 'prepare_consultation' && action.subjectId) {
       // Renvoie directement sur la section "Préparer ma consultation" de
       // l'article d'origine, pas seulement en haut de la page.

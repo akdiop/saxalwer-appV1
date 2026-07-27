@@ -1,1 +1,1 @@
-export { default } from './pages/soutien';
+export { default } from '../screens/soutien';

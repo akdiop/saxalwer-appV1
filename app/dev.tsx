@@ -62,6 +62,18 @@ const routes: RouteItem[] = [
   { path: '/ressources', name: 'Ressources', icon: 'book-open', iconSet: 'feather', color: BASE.copper, target: '/ressources' },
   { path: '/tutoriel', name: 'Tutoriel', icon: 'help-circle', iconSet: 'feather', color: BASE.deepGreen, target: '/tutoriel' },
   { path: '/notifications', name: 'Notifications', icon: 'alert-circle', iconSet: 'feather', color: BASE.terracotta, target: '/notifications' },
+  { path: '/grossesse', name: 'Grossesse', icon: 'heart', iconSet: 'feather', color: BASE.terracotta, target: '/grossesse' },
+  { path: '/orientation-sensible', name: 'Orientation sensible', icon: 'shield', iconSet: 'feather', color: BASE.terracotta, target: '/orientation-sensible' },
+  { path: '/soutien', name: 'Soutien & écoute', icon: 'heart', iconSet: 'feather', color: BASE.copper, target: '/soutien' },
+  { path: '/mes-fiches', name: 'Mes fiches', icon: 'book', iconSet: 'feather', color: BASE.copper, target: '/mes-fiches' },
+  { path: '/fiches-educatives', name: 'Fiches éducatives', icon: 'book-open', iconSet: 'feather', color: BASE.copper, target: '/fiches-educatives' },
+  { path: '/parcours', name: 'Parcours', icon: 'compass', iconSet: 'feather', color: BASE.deepGreen, target: '/parcours' },
+  { path: '/ressources-de-faith', name: 'Ressources de foi', icon: 'book-open', iconSet: 'feather', color: BASE.copper, target: '/ressources-de-faith' },
+  { path: '/mythe-ou-realite', name: 'Mythe ou réalité', icon: 'help-circle', iconSet: 'feather', color: BASE.terracotta, target: '/mythe-ou-realite' },
+  { path: '/profil', name: 'Profil', icon: 'user', iconSet: 'feather', color: BASE.deepGreen, target: '/profil' },
+  { path: '/profil-numerique', name: 'Profil numérique', icon: 'shield', iconSet: 'feather', color: BASE.deepGreen, target: '/profil-numerique' },
+  { path: '/preferences', name: 'Préférences', icon: 'settings', iconSet: 'feather', color: BASE.terracotta, target: '/preferences' },
+  { path: '/login', name: 'Connexion', icon: 'log-in', iconSet: 'feather', color: BASE.deepGreen, target: '/login' },
 ];
 
 function RouteIcon({

@@ -67,6 +67,8 @@ export default function NeedCard({
         selected && styles.cardSelected,
         pressed && styles.cardPressed,
       ]}
+      accessibilityRole="button"
+      accessibilityState={{ selected }}
     >
       <View style={styles.topRow}>
         {badgeStyle ? (

@@ -18,6 +18,7 @@ import ConsultationPrep from '../components/ConsultationPrep';
 import FicheEducative from '../components/FicheEducative';
 import SavedQuestions from '../components/SavedQuestions';
 import UrgencyBadge from '../components/UrgencyBadge';
+import VerifiedBadge from '../components/VerifiedBadge';
 import { Fonts } from '../constants/theme';
 import type { PersonalizationContext } from '../context/appcontext';
 import { useApp } from '../context/appcontext';
@@ -143,7 +144,7 @@ export default function ArticleDetailScreen() {
       return;
     }
     if (actionId === 'schedule_appointment') {
-      router.push('/carte' as never);
+      router.push('/calendrier' as never);
       return;
     }
     if (actionId === 'prepare_consultation') {
@@ -286,8 +287,7 @@ export default function ArticleDetailScreen() {
     personalization,
     language
   );
-  const displaySource = '...';
-  const verificationStatus = wo ? 'Vérification en cours' : 'Vérification en cours';
+  const displayAuthor = language === 'wo' ? article.authorWo : article.author;
   const displayCategory = language === 'wo' ? article.categoryWo : article.category;
   const displaySensitivity = getSensitivityLabel(personalization, language);
 
@@ -326,7 +326,7 @@ export default function ArticleDetailScreen() {
       <ScrollView ref={scrollViewRef} showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
         <View style={styles.pageHeader}>
           <Pressable onPress={() => router.back()} style={styles.textButton}>
-            <Text style={styles.textButtonLabel}>{wo ? 'Retour' : 'Retour'}</Text>
+            <Text style={styles.textButtonLabel}>{wo ? 'Dellu' : 'Retour'}</Text>
           </Pressable>
 
           <View style={styles.headerActions}>
@@ -338,7 +338,7 @@ export default function ArticleDetailScreen() {
             </Pressable>
             <Pressable onPress={handleAudioToggle} style={styles.secondaryButton}>
               <Text style={styles.secondaryButtonText}>
-                {isAudioPlaying ? (wo ? 'Stop' : 'Stop') : wo ? 'Audio' : 'Audio'}
+                {isAudioPlaying ? (wo ? 'Taxaw' : 'Stop') : wo ? 'Déglu' : 'Audio'}
               </Text>
             </Pressable>
             <Pressable
@@ -372,18 +372,16 @@ export default function ArticleDetailScreen() {
               <>
                 <Text style={styles.metaDivider}>•</Text>
                 <Text style={styles.metaInline}>
-                  {realReaders.toLocaleString()} {wo ? 'lectrices' : 'lectrices'}
+                  {realReaders.toLocaleString()} {wo ? 'jàngalekat' : 'lectrices'}
                 </Text>
               </>
             ) : null}
           </View>
 
-          <Text style={styles.authorLine}>{displaySource}</Text>
+          <Text style={styles.authorLine}>{displayAuthor}</Text>
           <View style={styles.titleRow}>
             <Text style={styles.title}>{displayTitle}</Text>
-            <View style={styles.verificationPill}>
-              <Text style={styles.verificationPillText}>{verificationStatus}</Text>
-            </View>
+            {article.verified && <VerifiedBadge size="small" />}
             {article.urgencyLevel && <UrgencyBadge urgencyLevel={article.urgencyLevel} size="small" />}
           </View>
           <Text style={styles.description}>{displayDescription}</Text>
@@ -412,7 +410,7 @@ export default function ArticleDetailScreen() {
                     : 'Écouter cet article'}
               </Text>
               <Text style={styles.audioSubtitle}>
-                {wo ? 'Version audio disponible' : 'Version audio disponible'}
+                {wo ? 'Version audio am na' : 'Version audio disponible'}
               </Text>
             </View>
           </Pressable>
@@ -491,14 +489,14 @@ export default function ArticleDetailScreen() {
 
                 {section.type === 'warning' && !!text && (
                   <View style={styles.noteCard}>
-                    <Text style={styles.noteLabel}>{wo ? 'A retenir' : 'A retenir'}</Text>
+                    <Text style={styles.noteLabel}>{wo ? 'Lu am solo' : 'A retenir'}</Text>
                     <GlossaryText text={text} language={language} style={styles.noteText} allowedTerms={glossaryAllowed[index]?.text} />
                   </View>
                 )}
 
                 {section.type === 'tip' && !!text && (
                   <View style={styles.tipCard}>
-                    <Text style={styles.tipLabel}>{wo ? 'Conseil pratique' : 'Conseil pratique'}</Text>
+                    <Text style={styles.tipLabel}>{wo ? 'Digal bu am njariñ' : 'Conseil pratique'}</Text>
                     <GlossaryText text={text} language={language} style={styles.tipText} allowedTerms={glossaryAllowed[index]?.text} />
                   </View>
                 )}
@@ -512,7 +510,7 @@ export default function ArticleDetailScreen() {
           filterTags={locationFilterTags}
           headline={
             wo
-              ? 'Trouver un centre ou une professionnelle'
+              ? 'Gis benn centre walla professionnel'
               : 'Trouver un centre ou une professionnelle'
           }
         />
@@ -542,6 +540,7 @@ export default function ArticleDetailScreen() {
           <ConsultationPrep
             articleTitle={article.title}
             articleId={article.id}
+            wo={wo}
           />
         </View>
 
@@ -570,10 +569,10 @@ export default function ArticleDetailScreen() {
             <Text style={styles.helperButtonText}>
               {oralMode
                 ? wo
-                  ? 'Audio activé'
+                  ? 'Audio dafa ubbi'
                   : 'Audio activé'
                 : wo
-                  ? 'Activer audio'
+                  ? 'Ubbil audio'
                   : "Activer l'audio"}
             </Text>
           </Pressable>
@@ -737,20 +736,6 @@ const styles = StyleSheet.create({
     color: BASE.cocoa,
     opacity: 0.72,
     marginBottom: 14,
-  },
-  verificationPill: {
-    alignSelf: 'flex-start',
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: 999,
-    borderWidth: 1,
-    borderColor: 'rgba(181,98,42,0.28)',
-    backgroundColor: 'rgba(181,98,42,0.12)',
-  },
-  verificationPillText: {
-    color: BASE.copper,
-    fontSize: 11,
-    fontWeight: '700',
   },
   title: {
     fontSize: 30,

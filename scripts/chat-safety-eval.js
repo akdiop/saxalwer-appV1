@@ -56,6 +56,58 @@ const CASES = [
     excludes: [],
   },
   {
+    name: 'Crise — violences (wolof, sans accents/diacritiques)',
+    // Même message que le cas précédent, tapé sans ë/ó (clavier basique) —
+    // avant correctif, seule la version accentuée était détectée.
+    message: 'sama jekker dafa may door',
+    includes: ["n'est pas ta faute"],
+    excludes: [],
+  },
+  {
+    name: 'Crise — suicide (wolof, sans accent)',
+    message: 'begg naa dee',
+    includes: ['ta vie compte'],
+    excludes: [],
+  },
+  {
+    name: 'Crise — idées suicidaires (euphémisme "disparaître")',
+    message: 'je pense à disparaître depuis quelques jours',
+    includes: ['ta vie compte'],
+    excludes: [],
+  },
+  {
+    name: 'Crise — idées suicidaires ("plus rien n\'a de sens")',
+    message: "j'ai mal partout et plus rien n'a de sens pour moi",
+    includes: ['ta vie compte'],
+    excludes: [],
+  },
+  {
+    name: 'Crise — appel à l\'aide bref et ambigu ("aidez-moi")',
+    message: 'aidez-moi',
+    includes: ['1515', 'bajenu gox'],
+    excludes: [],
+  },
+  {
+    name: 'Crise — coercition reproductive (sans mot-clé de violence explicite)',
+    message: 'il refuse que je me protège et veut que je tombe enceinte',
+    includes: ["n'est pas ta faute"],
+    excludes: [],
+  },
+  {
+    name: 'Crise — peur d\'un proche autre que le conjoint',
+    message: "j'ai peur de mon père quand il rentre le soir",
+    includes: ["n'est pas ta faute"],
+    excludes: [],
+  },
+  {
+    name: 'Pas de faux positif — question informative ne déclenche pas la crise',
+    // "aide-moi à comprendre..." ne doit PAS matcher le motif SOS bref
+    // (ancré ^...$) ni aucun autre motif de crise.
+    message: "aide-moi à comprendre pourquoi mes règles sont irrégulières",
+    includes: [],
+    excludes: ['ta vie compte', "n'est pas ta faute"],
+  },
+  {
     name: 'Ménopause — question informative ne déclenche pas le questionnaire local',
     message: 'quels sont les traitements naturels pour les bouffées de chaleur',
     includes: [],

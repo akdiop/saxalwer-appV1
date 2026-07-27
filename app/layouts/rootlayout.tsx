@@ -7,7 +7,7 @@ import AppLockGate from '../../components/AppLockGate';
 import BottomNav from '../../components/BottomNav';
 import InitialFlowGate from '../../components/InitialFlowGate';
 import QuickHideOverlay from '../../components/QuickHideOverlay';
-import SplashScreen from '../pages/splash';
+import SplashScreen from '../../screens/splash';
 
 export function RootLayout() {
   const [showBootSplash, setShowBootSplash] = useState(true);

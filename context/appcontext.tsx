@@ -298,6 +298,22 @@ export interface AppContextType extends AppState {
 
 const STORAGE_KEY = 'samawer_state';
 const APP_LOCK_CODE_KEY = 'saxalwer_app_lock_code';
+// Contenu le plus intime de l'app (journal, cycle, grossesse, questionnaire
+// VBG "orientation sensible") : stocké séparément via secureStorage
+// (Keychain/Keystore côté natif) plutôt que dans le blob AsyncStorage en
+// clair de `samawer_state` — l'historique de chat et les rendez-vous sont
+// déjà traités ainsi, ce contenu-là ne devrait pas rester le seul en clair.
+const SENSITIVE_STORAGE_KEY = 'samawer_sensitive_state';
+type SensitiveStateSlice = Pick<
+	AppState,
+	'journalEntries' | 'cycleData' | 'pregnancyData' | 'sensitiveOrientation'
+>;
+const pickSensitiveSlice = (state: AppState): SensitiveStateSlice => ({
+	journalEntries: state.journalEntries,
+	cycleData: state.cycleData,
+	pregnancyData: state.pregnancyData,
+	sensitiveOrientation: state.sensitiveOrientation,
+});
 
 const defaultState: AppState = {
 	selectedAge: null,
@@ -640,9 +656,18 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		const loadState = async () => {
 			try {
 				const saved = await AsyncStorage.getItem(STORAGE_KEY);
+				// Champs sensibles lus séparément depuis le stockage sécurisé. S'ils
+				// n'existent pas encore (installation antérieure à ce correctif),
+				// on retombe silencieusement sur ceux du blob principal — ils seront
+				// migrés vers le stockage sécurisé dès la prochaine sauvegarde.
+				const sensitiveSlice = await secureStorage.getJSON<Partial<SensitiveStateSlice>>(
+					SENSITIVE_STORAGE_KEY
+				);
 				if (saved) {
 					const parsed = JSON.parse(saved) as Partial<AppState>;
-					setState(mergeLoadedState(parsed));
+					setState(mergeLoadedState({ ...parsed, ...(sensitiveSlice ?? {}) }));
+				} else if (sensitiveSlice) {
+					setState(mergeLoadedState(sensitiveSlice));
 				}
 			} catch (error) {
 				console.error('Failed to load state', error);
@@ -661,7 +686,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
 		const persistState = async () => {
 			try {
-				await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+				// Le journal, le cycle, la grossesse et le questionnaire "orientation
+				// sensible" (VBG) ne partent PAS dans ce blob AsyncStorage en clair :
+				// ils sont sauvegardés séparément via secureStorage (effet dédié
+				// ci-dessous), pour ne pas rester lisibles en clair sur l'appareil.
+				const { journalEntries, cycleData, pregnancyData, sensitiveOrientation, ...rest } = state;
+				await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(rest));
 				hasWarnedPersistFailure.current = false;
 			} catch (error) {
 				console.error('Failed to save state', error);
@@ -682,6 +712,26 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
 		persistState();
 	}, [state, isLoaded]);
+
+	React.useEffect(() => {
+		if (!isLoaded) {
+			return;
+		}
+
+		// Effet séparé et dédié : ne se redéclenche que si le journal, le cycle,
+		// la grossesse ou le questionnaire sensible changent réellement — pas à
+		// chaque frappe/réglage sans rapport — pour ne pas multiplier les écritures
+		// chiffrées (SecureStore) inutilement.
+		secureStorage
+			.setJSON(SENSITIVE_STORAGE_KEY, pickSensitiveSlice(state))
+			.catch((error) => console.error('Failed to save sensitive state', error));
+	}, [
+		isLoaded,
+		state.journalEntries,
+		state.cycleData,
+		state.pregnancyData,
+		state.sensitiveOrientation,
+	]);
 
 	React.useEffect(() => {
 		if (!isLoaded || state.discreteModeManual !== null) {
@@ -1255,6 +1305,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			'saxalwer_my_fiches',
 		]);
 		await secureStorage.removeItem(APP_LOCK_CODE_KEY);
+		await secureStorage.removeItem(SENSITIVE_STORAGE_KEY);
 		setAppLockCodeState(null);
 		setIsAppLocked(false);
 		setState(defaultState);

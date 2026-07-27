@@ -185,7 +185,7 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   title: { fontSize: 20, fontWeight: '800', color: COLORS.cocoa, textAlign: 'center' },
-  subtitle: { fontSize: 13, color: 'rgba(74,47,39,0.7)', textAlign: 'center', marginBottom: 18 },
+  subtitle: { fontSize: 13, color: 'rgba(74,47,39,0.72)', textAlign: 'center', marginBottom: 18 },
   input: {
     width: 160,
     height: 54,

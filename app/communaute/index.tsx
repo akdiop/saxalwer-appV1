@@ -319,7 +319,12 @@ export default function CommunityRoomsScreen() {
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.screen}>
         <View style={styles.header}>
-          <Pressable onPress={() => router.back()} style={styles.headerCircleButton}>
+          <Pressable
+            onPress={() => router.back()}
+            style={styles.headerCircleButton}
+            accessibilityRole="button"
+            accessibilityLabel={language === 'fr' ? 'Retour' : 'Dellu'}
+          >
             <Ionicons name="chevron-back" size={22} color={COMMUNITY_COLORS.beige} />
           </Pressable>
 
@@ -362,6 +367,7 @@ export default function CommunityRoomsScreen() {
               iconName={communityHasRemoteApi ? 'cloud-offline-outline' : 'phone-portrait-outline'}
               accentColor={communityHasRemoteApi ? COMMUNITY_COLORS.copper : COMMUNITY_COLORS.deepGreen}
               style={styles.syncNotice}
+              liveRegion={isOffline}
             />
           ) : null}
 
@@ -821,7 +827,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
   },
   signalLabel: {
-    color: 'rgba(74,47,39,0.62)',
+    color: 'rgba(74,47,39,0.72)',
     fontSize: 10,
     textTransform: 'uppercase',
     letterSpacing: 0.8,

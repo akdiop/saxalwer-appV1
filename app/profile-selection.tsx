@@ -1,1 +1,1 @@
-export { default } from './pages/profile-selection';
+export { default } from '../screens/profile-selection';

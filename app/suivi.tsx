@@ -1,1 +1,1 @@
-export { default } from './pages/tracker';
+export { default } from '../screens/tracker';

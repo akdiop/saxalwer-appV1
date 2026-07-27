@@ -1,1 +1,1 @@
-export { default } from './pages/audio';
+export { default } from '../screens/audio';

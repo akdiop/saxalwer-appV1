@@ -1,1 +1,1 @@
-export { default } from './pages/orientation';
+export { default } from '../screens/orientation';

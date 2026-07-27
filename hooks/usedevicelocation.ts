@@ -12,7 +12,7 @@ export interface DeviceLocation {
 /**
  * Demande la position de l'appareil une fois au montage. Réutilisé par tous
  * les écrans affichant une distance réelle (carte, fiche centre, etc.) pour
- * éviter de dupliquer la logique déjà en place dans app/pages/map.tsx.
+ * éviter de dupliquer la logique déjà en place dans screens/map.tsx.
  */
 export function useDeviceLocation(): DeviceLocation {
 	const [lat, setLat] = useState<number | null>(null);

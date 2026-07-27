@@ -1,1 +1,1 @@
-export { default } from './pages/mythe-ou-realite';
+export { default } from '../screens/mythe-ou-realite';
