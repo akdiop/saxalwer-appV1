@@ -1306,6 +1306,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		]);
 		await secureStorage.removeItem(APP_LOCK_CODE_KEY);
 		await secureStorage.removeItem(SENSITIVE_STORAGE_KEY);
+		// L'historique de conversation avec l'Assistant IA (app/chat.tsx) est
+		// aussi une trace personnelle : sans ce removeItem, "Effacer mes
+		// données" laissait les échanges du chat intacts.
+		await secureStorage.removeItem('saxalwer_chat_history');
 		setAppLockCodeState(null);
 		setIsAppLocked(false);
 		setState(defaultState);

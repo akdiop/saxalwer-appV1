@@ -11,12 +11,14 @@ import {
   View,
 } from 'react-native';
 
+import CycleCircle from '../components/CycleCircle';
 import { HorizontalScroll } from '../components/HorizontalScroll';
 import { SymptomLogger } from '../components/SymptomLogger';
 import { Fonts } from '../constants/theme';
 import type { SymptomEntry } from '../context/appcontext';
 import { useApp } from '../context/appcontext';
 import { usePredictiveNotifications } from '../hooks/usepredictivenotification';
+import { getNextPeriodDate, getPredictedOvulationDate, isOvulationDay as isOvulationDayShared } from '../utils/cyclePredictions';
 
 const BASE = {
   beige: '#F5F1E6',
@@ -250,19 +252,30 @@ export default function TrackerScreen() {
     [cycleDay]
   );
 
-  // Prévision des prochaines règles : on avance par tranches de
-  // cycleLengthValue depuis la dernière date connue jusqu'à dépasser
-  // aujourd'hui, plutôt que de se fier uniquement à cycleDay (qui ne capture
-  // qu'un seul cycle en cours).
-  const nextPeriodDate = useMemo(() => {
-    if (!cd.lastPeriodDate) return null;
-    const lastPeriod = new Date(`${cd.lastPeriodDate}T00:00:00`);
-    let next = new Date(lastPeriod.getTime() + cycleLengthValue * 86400000);
-    while (next.getTime() < today.getTime()) {
-      next = new Date(next.getTime() + cycleLengthValue * 86400000);
+  // Niveau de fécondité affiché dans la bulle circulaire (façon Flo) : dérivé
+  // de la même phase que la carte "Les saisons de ton cycle" plus bas, pour
+  // ne jamais afficher deux informations contradictoires.
+  const fertilityBadge = useMemo(() => {
+    switch (currentPhase?.id) {
+      case 'menstruation':
+        return { label: wo ? 'Bésu règles' : 'Règles', color: BASE.terracotta };
+      case 'ovulation':
+        return { label: wo ? 'Fécondité bu gëna réy' : 'Fécondité élevée', color: BASE.gold };
+      case 'folliculaire':
+      case 'luteale':
+        return { label: wo ? 'Fécondité néew' : 'Fécondité faible', color: BASE.cocoa };
+      default:
+        return null;
     }
-    return next;
-  }, [cd.lastPeriodDate, cycleLengthValue, today]);
+  }, [currentPhase, wo]);
+
+  // Prévision des prochaines règles et de la fenêtre fertile : logique
+  // partagée avec screens/calendrier.tsx (utils/cyclePredictions.ts) pour
+  // que les deux écrans montrent toujours la même fenêtre fertile.
+  const nextPeriodDate = useMemo(
+    () => getNextPeriodDate(cd.lastPeriodDate, cycleLengthValue, today),
+    [cd.lastPeriodDate, cycleLengthValue, today]
+  );
 
   const daysUntilNextPeriod = useMemo(() => {
     if (!nextPeriodDate) return null;
@@ -270,29 +283,16 @@ export default function TrackerScreen() {
   }, [nextPeriodDate, today]);
 
   const isOvulationDay = useCallback(
-    (date: Date) => {
-      if (!cd.lastPeriodDate) return false;
-      const lastPeriod = new Date(`${cd.lastPeriodDate}T00:00:00`);
-      const daysSince = Math.floor((date.getTime() - lastPeriod.getTime()) / 86400000);
-      if (daysSince < 0) return false;
-      const dayInCycle = (daysSince % cycleLengthValue) + 1;
-      const range = PHASE_DAY_RANGES.ovulation;
-      return dayInCycle >= range[0] && dayInCycle <= range[1];
-    },
+    (date: Date) => isOvulationDayShared(date, cd.lastPeriodDate, cycleLengthValue),
     [cd.lastPeriodDate, cycleLengthValue]
   );
 
-  // "Jour le plus fertile" prévu = milieu de la fenêtre d'ovulation (env. 14
-  // jours avant les prochaines règles), utilisé pour la légende sous le
-  // calendrier plutôt qu'une bulle interactive.
+  // "Jour le plus fertile" prévu = milieu de la fenêtre d'ovulation, utilisé
+  // pour la légende sous le calendrier plutôt qu'une bulle interactive.
   const predictedOvulationDateKey = useMemo(() => {
-    if (!nextPeriodDate) return null;
-    const [start, end] = PHASE_DAY_RANGES.ovulation;
-    const midDayInCycle = Math.round((start + end) / 2);
-    const daysBeforeNextPeriod = cycleLengthValue - (midDayInCycle - 1);
-    const ovulationDate = new Date(nextPeriodDate.getTime() - daysBeforeNextPeriod * 86400000);
-    return toDateKey(ovulationDate);
-  }, [nextPeriodDate, cycleLengthValue]);
+    const ovulationDate = getPredictedOvulationDate(cd.lastPeriodDate, cycleLengthValue, today);
+    return ovulationDate ? toDateKey(ovulationDate) : null;
+  }, [cd.lastPeriodDate, cycleLengthValue, today]);
 
   // Historique de régularité (façon "Mon cycle" de Flo) : dérivé des jours de
   // règles déjà enregistrés (cd.periodDates), regroupés en "runs" consécutifs
@@ -577,76 +577,64 @@ export default function TrackerScreen() {
 
         {view === 'cycle' ? (
           <View style={{ gap: 14 }}>
-            <View style={[styles.promptCard, discreteMode && styles.blurred]}>
-              <View style={styles.promptIconWrap}>
-                <Feather
-                  name={isCycleConfigured ? 'activity' : 'calendar'}
-                  size={20}
-                  color={BASE.copper}
+            {isCycleConfigured ? (
+              <View style={[styles.circleCard, discreteMode && styles.blurred]}>
+                <CycleCircle
+                  progress={cycleDay / cycleLengthValue}
+                  ringColor={currentPhase?.color ?? BASE.terracotta}
+                  eyebrow={wo ? 'BÉS' : 'JOUR'}
+                  value={String(cycleDay)}
+                  subtitle={wo ? currentPhase?.labelWo : currentPhase?.label}
+                  badge={fertilityBadge?.label}
+                  badgeColor={fertilityBadge?.color}
+                  footerNote={
+                    nextPeriodDate && daysUntilNextPeriod !== null
+                      ? daysUntilNextPeriod <= 0
+                        ? wo
+                          ? 'Règles yu ëllëg yi : tey'
+                          : "Prochaines règles : aujourd'hui"
+                        : daysUntilNextPeriod === 1
+                          ? wo
+                            ? 'Règles yu ëllëg yi : suba'
+                            : 'Prochaines règles : demain'
+                          : wo
+                            ? `Règles yu ëllëg yi : ci ${daysUntilNextPeriod} fan (${formatShortDate(nextPeriodDate)})`
+                            : `Prochaines règles : dans ${daysUntilNextPeriod} jours (${formatShortDate(nextPeriodDate)})`
+                      : undefined
+                  }
+                  editLabel={wo ? 'Soppi' : 'Modifier'}
+                  onPressEdit={() => {
+                    setPeriodPickerMonth(new Date(today.getFullYear(), today.getMonth(), 1));
+                    setPeriodSelectedDateKey(cd.lastPeriodDate ?? toDateKey(today));
+                    setShowPeriodModal(true);
+                  }}
                 />
               </View>
-              <View style={styles.promptTextWrap}>
-                <Text style={styles.promptTitle}>
-                  {isCycleConfigured
-                    ? wo
-                      ? `Bésu cycle bi : ${cycleDay}`
-                      : `Jour ${cycleDay} de ton cycle`
-                    : wo
-                      ? 'Waajal sa cycle'
-                      : 'Configure ton cycle'}
-                </Text>
-                <Text style={styles.promptDesc}>
-                  {isCycleConfigured
-                    ? currentPhase
-                      ? wo
-                        ? `${currentPhase.labelWo} — règles yu mujj : ${cd.lastPeriodDate}`
-                        : `${currentPhase.label} — dernières règles : ${cd.lastPeriodDate}`
-                      : wo
-                        ? `Règles yu mujj : ${cd.lastPeriodDate}`
-                        : `Dernières règles : ${cd.lastPeriodDate}`
-                    : wo
+            ) : (
+              <View style={[styles.promptCard, discreteMode && styles.blurred]}>
+                <View style={styles.promptIconWrap}>
+                  <Feather name="calendar" size={20} color={BASE.copper} />
+                </View>
+                <View style={styles.promptTextWrap}>
+                  <Text style={styles.promptTitle}>{wo ? 'Waajal sa cycle' : 'Configure ton cycle'}</Text>
+                  <Text style={styles.promptDesc}>
+                    {wo
                       ? 'Won bésu sa règles yu mujj ngir suivi bu jëm ci yow.'
                       : 'Indique la date de tes dernières règles pour un suivi personnalisé.'}
-                </Text>
-              </View>
-              <Pressable
-                style={styles.promptButton}
-                onPress={() => {
-                  setPeriodPickerMonth(new Date(today.getFullYear(), today.getMonth(), 1));
-                  setPeriodSelectedDateKey(cd.lastPeriodDate ?? toDateKey(today));
-                  setShowPeriodModal(true);
-                }}
-              >
-                <Text style={styles.promptButtonText}>
-                  {isCycleConfigured ? (wo ? 'Soppi' : 'Modifier') : wo ? 'Tannal' : 'Choisir'}
-                </Text>
-              </Pressable>
-            </View>
-
-            {isCycleConfigured && nextPeriodDate && daysUntilNextPeriod !== null ? (
-              <View style={[styles.countdownCard, discreteMode && styles.blurred]}>
-                <View style={styles.countdownIconWrap}>
-                  <Feather name="droplet" size={20} color={BASE.terracotta} />
-                </View>
-                <View style={{ flex: 1 }}>
-                  <Text style={styles.countdownLabel}>{wo ? 'Règles yu ëllëg yi' : 'Prochaines règles'}</Text>
-                  <Text style={styles.countdownValue}>
-                    {daysUntilNextPeriod <= 0
-                      ? wo
-                        ? "Tey"
-                        : "Aujourd'hui"
-                      : daysUntilNextPeriod === 1
-                        ? wo
-                          ? 'Suba'
-                          : 'Demain'
-                        : wo
-                          ? `Ci ${daysUntilNextPeriod} fan`
-                          : `Dans ${daysUntilNextPeriod} jours`}
                   </Text>
-                  <Text style={styles.countdownDate}>{formatShortDate(nextPeriodDate)}</Text>
                 </View>
+                <Pressable
+                  style={styles.promptButton}
+                  onPress={() => {
+                    setPeriodPickerMonth(new Date(today.getFullYear(), today.getMonth(), 1));
+                    setPeriodSelectedDateKey(cd.lastPeriodDate ?? toDateKey(today));
+                    setShowPeriodModal(true);
+                  }}
+                >
+                  <Text style={styles.promptButtonText}>{wo ? 'Tannal' : 'Choisir'}</Text>
+                </Pressable>
               </View>
-            ) : null}
+            )}
 
             <View style={[styles.card, discreteMode && styles.blurred]}>
               <View style={styles.monthPickerHeader}>
@@ -1147,6 +1135,14 @@ const styles = StyleSheet.create({
     borderColor: `${BASE.copper}22`,
     gap: 10,
   },
+  circleCard: {
+    backgroundColor: '#fff',
+    borderRadius: 24,
+    paddingVertical: 20,
+    borderWidth: 1,
+    borderColor: `${BASE.copper}22`,
+    alignItems: 'center',
+  },
   blurred: { opacity: 0.06 },
   cardTitle: { fontSize: 18, fontWeight: '700', color: BASE.deepGreen },
   cardLine: { fontSize: 14, color: BASE.cocoa },
@@ -1363,44 +1359,6 @@ const styles = StyleSheet.create({
     fontSize: 11,
     color: `${BASE.cocoa}88`,
     lineHeight: 16,
-  },
-  countdownCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    backgroundColor: '#fff',
-    borderRadius: 20,
-    borderWidth: 1,
-    borderColor: `${BASE.terracotta}30`,
-    padding: 14,
-  },
-  countdownIconWrap: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: `${BASE.terracotta}18`,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  countdownLabel: {
-    fontSize: 11,
-    fontWeight: '700',
-    color: `${BASE.cocoa}88`,
-    textTransform: 'uppercase',
-    letterSpacing: 0.6,
-    marginBottom: 2,
-  },
-  countdownValue: {
-    fontSize: 20,
-    fontWeight: '800',
-    color: BASE.deepGreen,
-    fontFamily: Fonts.serif,
-  },
-  countdownDate: {
-    fontSize: 12,
-    color: `${BASE.cocoa}88`,
-    marginTop: 2,
-    textTransform: 'capitalize',
   },
   statsList: {
     gap: 12,

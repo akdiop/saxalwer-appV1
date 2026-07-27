@@ -18,6 +18,7 @@ import { colors } from '../constants/colors';
 import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
 import { notify } from '../utils/confirm';
+import { getNextPeriodDate, isOvulationDay } from '../utils/cyclePredictions';
 import { secureStorage } from '../utils/secureStorage';
 
 type AppointmentType = 'medical' | 'contraception' | 'cycle' | 'other';
@@ -208,23 +209,32 @@ export default function CalendrierScreen() {
     [appointments],
   );
 
+  // Jours de règles réellement notés par l'utilisatrice (mêmes données que
+  // screens/tracker.tsx), et fenêtre fertile calculée avec la même logique
+  // tenant compte de la longueur du cycle (utils/cyclePredictions.ts) —
+  // auparavant ce calendrier utilisait un simple "12 à 16 jours après la
+  // dernière date de règles", valable uniquement pour le tout premier cycle
+  // et faux pour les cycles suivants ou une longueur de cycle différente
+  // de ~28 jours.
+  const periodDatesSet = useMemo(
+    () => new Set(cycleData.periodDates || []),
+    [cycleData.periodDates],
+  );
+  const cycleLengthValue = cycleData.cycleLength > 0 ? cycleData.cycleLength : 28;
+
   const getCycleEventForDate = (date: Date | null) => {
     if (!date || !cycleData.lastPeriodDate) return null;
 
-    const periodStart = new Date(cycleData.lastPeriodDate);
-    const diffDays = Math.floor(
-      (date.getTime() - periodStart.getTime()) / (1000 * 60 * 60 * 24),
-    );
-
-    if (diffDays >= 0 && diffDays < cycleData.periodLength) {
+    if (periodDatesSet.has(toDateKey(date))) {
       return { type: 'period' as const, label: 'Règles' };
     }
 
-    if (diffDays >= 12 && diffDays <= 16) {
+    if (isOvulationDay(date, cycleData.lastPeriodDate, cycleLengthValue)) {
       return { type: 'ovulation' as const, label: 'Ovulation' };
     }
 
-    if (diffDays === cycleData.cycleLength) {
+    const nextPeriod = getNextPeriodDate(cycleData.lastPeriodDate, cycleLengthValue, date);
+    if (nextPeriod && toDateKey(nextPeriod) === toDateKey(date)) {
       return { type: 'expected' as const, label: 'Règles prévues' };
     }
 

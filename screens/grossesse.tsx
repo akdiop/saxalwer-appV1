@@ -11,6 +11,7 @@ import {
   View,
 } from 'react-native';
 
+import CycleCircle from '../components/CycleCircle';
 import { HorizontalScroll } from '../components/HorizontalScroll';
 import { SymptomLogger } from '../components/SymptomLogger';
 import { Fonts } from '../constants/theme';
@@ -505,6 +506,7 @@ export default function GrossesseScreen() {
 
   const milestone = currentWeek !== null ? getMilestoneForWeek(currentWeek) : null;
   const trimester = currentWeek !== null ? getTrimester(currentWeek) : null;
+  const trimesterInfo = trimester !== null ? TRIMESTER_OVERVIEW.find((t) => t.id === trimester) : null;
   const currentCalendarMonthId = currentWeek !== null ? getCurrentCalendarMonthId(currentWeek) : null;
 
   const dueDatePickerWeeks = useMemo(
@@ -631,40 +633,49 @@ export default function GrossesseScreen() {
 
         {view === 'grossesse' ? (
           <View style={{ gap: 14 }}>
-            <View style={[styles.promptCard, discreteMode && styles.blurred]}>
-              <View style={styles.promptIconWrap}>
-                <Feather name={isConfigured ? 'heart' : 'calendar'} size={20} color={BASE.copper} />
+            {isConfigured && currentWeek !== null ? (
+              <View style={[styles.circleCard, discreteMode && styles.blurred]}>
+                <CycleCircle
+                  progress={Math.min(1, currentWeek / 40)}
+                  ringColor={trimesterInfo?.color ?? BASE.terracotta}
+                  eyebrow={wo ? 'BÉS' : 'SEMAINE'}
+                  value={String(currentWeek)}
+                  subtitle={trimesterInfo ? (wo ? trimesterInfo.labelWo : trimesterInfo.label) : undefined}
+                  footerNote={
+                    daysRemaining !== null
+                      ? daysRemaining >= 0
+                        ? wo
+                          ? `Des na ${daysRemaining} fan balaa bés bu muñ (${dueDate})`
+                          : `Il reste ${daysRemaining} jours avant le terme prévu (${dueDate})`
+                        : wo
+                          ? 'Nga egg ci bés bu muñ. Sa doom mën na feeñ ci lu ne waxtu.'
+                          : 'Tu as atteint le terme prévu. Ton bébé peut arriver à tout moment.'
+                      : undefined
+                  }
+                  editLabel={wo ? 'Soppi' : 'Modifier'}
+                  onPressEdit={openDueDateModal}
+                />
               </View>
-              <View style={styles.promptTextWrap}>
-                <Text style={styles.promptTitle}>
-                  {isConfigured
-                    ? wo
-                      ? `Semaine ${currentWeek} ci sa gatt`
-                      : `Semaine ${currentWeek} de grossesse`
-                    : wo
-                      ? 'Waajal sa wottu gatt gi'
-                      : 'Configure ton suivi de grossesse'}
-                </Text>
-                <Text style={styles.promptDesc}>
-                  {isConfigured
-                    ? daysRemaining !== null && daysRemaining >= 0
-                      ? wo
-                        ? `Des na ${daysRemaining} fan balaa bés bu muñ (${dueDate})`
-                        : `Il reste ${daysRemaining} jours avant le terme prévu (${dueDate})`
-                      : wo
-                        ? 'Nga egg ci bés bu muñ. Sa doom mën na feeñ ci lu ne waxtu.'
-                        : 'Tu as atteint le terme prévu. Ton bébé peut arriver à tout moment.'
-                    : wo
+            ) : (
+              <View style={[styles.promptCard, discreteMode && styles.blurred]}>
+                <View style={styles.promptIconWrap}>
+                  <Feather name="calendar" size={20} color={BASE.copper} />
+                </View>
+                <View style={styles.promptTextWrap}>
+                  <Text style={styles.promptTitle}>
+                    {wo ? 'Waajal sa wottu gatt gi' : 'Configure ton suivi de grossesse'}
+                  </Text>
+                  <Text style={styles.promptDesc}>
+                    {wo
                       ? 'Won bés bu muñ ngir suivi bu jëm ci yow, semaine ci semaine.'
                       : 'Indique la date prévue de ton terme pour un suivi personnalisé, semaine après semaine.'}
-                </Text>
+                  </Text>
+                </View>
+                <Pressable style={styles.promptButton} onPress={openDueDateModal}>
+                  <Text style={styles.promptButtonText}>{wo ? 'Tannal' : 'Choisir'}</Text>
+                </Pressable>
               </View>
-              <Pressable style={styles.promptButton} onPress={openDueDateModal}>
-                <Text style={styles.promptButtonText}>
-                  {isConfigured ? (wo ? 'Soppi' : 'Modifier') : wo ? 'Tannal' : 'Choisir'}
-                </Text>
-              </Pressable>
-            </View>
+            )}
 
             {isConfigured && milestone ? (
               <View style={[styles.card, discreteMode && styles.blurred]}>
@@ -1053,6 +1064,14 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: `${BASE.copper}22`,
     gap: 10,
+  },
+  circleCard: {
+    backgroundColor: '#fff',
+    borderRadius: 24,
+    paddingVertical: 20,
+    borderWidth: 1,
+    borderColor: `${BASE.copper}22`,
+    alignItems: 'center',
   },
   blurred: { opacity: 0.06 },
   cardTitle: { fontSize: 18, fontWeight: '700', color: BASE.deepGreen },
