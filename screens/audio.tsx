@@ -31,8 +31,8 @@ export default function AudioScreen() {
   return (
     <SaxalPage contentContainerStyle={styles.pageContent}>
       <SaxalPageHeading
-        eyebrow={wo ? 'Audio' : 'Audio educatif'}
-        title={wo ? 'Deglu, ci sa yoon' : 'Ecouter, a votre rythme'}
+        eyebrow={wo ? 'Audio' : 'Audio éducatif'}
+        title={wo ? 'Deglu, ci sa yoon' : 'Écouter, à votre rythme'}
         subtitle={
           wo
             ? 'Ay xibaar yu gatt, ci wolof ak en français, ngir jangal ak yokk xel mu dal.'
@@ -42,7 +42,7 @@ export default function AudioScreen() {
         rightSlot={
           <View style={styles.headerActions}>
             <View style={styles.infoPill}>
-              <Text style={styles.infoPillText}>{wo ? 'Wolof' : 'Francais'}</Text>
+              <Text style={styles.infoPillText}>{wo ? 'Wolof' : 'Français'}</Text>
             </View>
             <View style={[styles.infoPill, guided && styles.infoPillAccent]}>
               <Text style={[styles.infoPillText, guided && styles.infoPillTextAccent]}>
@@ -58,7 +58,7 @@ export default function AudioScreen() {
         title={wo ? 'Degglu tey, ci xel mu dal' : 'Des voix claires pour apprendre sans gêne'}
         description={
           wo
-            ? 'Lu gatt, leer te sutura. SaxalWer may na la nit ñi jàng ci doxalin bu xam ne yaram ak xel dañu wara am jamm.'
+            ? 'Lu gatt, leer te sutura. SaxalWér may na la nit ñi jàng ci doxalin bu xam ne yaram ak xel dañu wara am jamm.'
             : 'Le site pose une voix douce et digne. On reprend ici ce même ton : des contenus simples, rassurants et culturellement ancrés pour apprendre en confiance.'
         }
         footer={
@@ -69,7 +69,7 @@ export default function AudioScreen() {
             </View>
             <View style={styles.heroMetaPill}>
               <Text style={styles.heroMetaLabel}>Langues</Text>
-              <Text style={styles.heroMetaText}>Francais · Wolof</Text>
+              <Text style={styles.heroMetaText}>Français · Wolof</Text>
             </View>
           </View>
         }
@@ -77,9 +77,9 @@ export default function AudioScreen() {
 
       <View style={styles.sectionHeader}>
         <View style={styles.sectionLead}>
-          <Text style={styles.sectionEyebrow}>{wo ? 'Choix' : 'Selection'}</Text>
+          <Text style={styles.sectionEyebrow}>{wo ? 'Choix' : 'Sélection'}</Text>
           <Text style={styles.sectionTitle}>
-            {wo ? 'Tannal li nga bëgg déglu' : 'Choisir une ecoute'}
+            {wo ? 'Tannal li nga bëgg déglu' : 'Choisir une écoute'}
           </Text>
         </View>
         <View style={styles.countPill}>
@@ -116,7 +116,7 @@ export default function AudioScreen() {
                       available ? styles.statusPillTextReady : styles.statusPillTextSoon,
                     ]}
                   >
-                    {available ? 'Disponible' : 'Bientot'}
+                    {available ? 'Disponible' : 'Bientôt'}
                   </Text>
                 </View>
               </View>
@@ -131,7 +131,7 @@ export default function AudioScreen() {
                   ]}
                   accessibilityRole="button"
                   accessibilityLabel={
-                    available ? `Lire ${audio.title}` : `${audio.title} bientot disponible`
+                    available ? `Lire ${audio.title}` : `${audio.title} bientôt disponible`
                   }
                 >
                   <Feather
@@ -153,8 +153,8 @@ export default function AudioScreen() {
                     <Text style={styles.listenRowText}>
                       {available
                         ? guided
-                          ? 'Pret pour une ecoute guidee'
-                          : 'Pret a etre ecoute'
+                          ? 'Prêt pour une écoute guidée'
+                          : 'Prêt à être écouté'
                         : 'Publication en cours'}
                     </Text>
                   </View>
@@ -168,7 +168,7 @@ export default function AudioScreen() {
       <View style={styles.footerCard}>
         <Text style={styles.footerTitle}>Rappel important</Text>
         <Text style={styles.footerText}>
-          SaxalWer informe et oriente. Si un symptôme t&apos;inquiète ou si la douleur s&apos;aggrave,
+          SaxalWér informe et oriente. Si un symptôme t&apos;inquiète ou si la douleur s&apos;aggrave,
           une professionnelle de santé reste la meilleure personne à consulter.
         </Text>
       </View>

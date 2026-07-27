@@ -50,6 +50,32 @@ import {
     getSensitiveLocationTags,
 } from '../utils/sensitiveOrientation';
 
+const QUICK_ACTIONS: {
+  route: string;
+  icon: keyof typeof Ionicons.glyphMap;
+  labelFr: string;
+  labelWo: string;
+}[] = [
+  {
+    route: '/ressources?focus=consultation',
+    icon: 'clipboard-outline',
+    labelFr: 'Préparer ma consultation',
+    labelWo: 'Waajal consultation bi',
+  },
+  {
+    route: '/journal',
+    icon: 'document-text-outline',
+    labelFr: 'Écrire dans mon journal',
+    labelWo: 'Bind ci sama journal',
+  },
+  {
+    route: '/calendrier',
+    icon: 'calendar-outline',
+    labelFr: 'Prendre un rendez-vous',
+    labelWo: 'Jël rendez-vous',
+  },
+];
+
 const CHAT_HISTORY_KEY = 'saxalwer_chat_history';
 const CHAT_HISTORY_MAX_MESSAGES = 60;
 // Consentement explicite au traitement des messages par une IA tierce, exigé
@@ -2053,8 +2079,8 @@ export default function ChatScreen() {
 
     if (wo) {
       const greeting = firstName
-        ? `Salaam aleikum ${firstName}! Man la sa assistante SaxalWer.`
-        : 'Salaam aleikum! Man la sa assistante SaxalWer.';
+        ? `Salaam aleikum ${firstName}! Man la sa assistante SaxalWér.`
+        : 'Salaam aleikum! Man la sa assistante SaxalWér.';
       return buildAdaptiveText(
         {
           text: [greeting, stageHint, privacyHint, ...sensitiveWelcomeLines].join('\n\n'),
@@ -2068,8 +2094,8 @@ export default function ChatScreen() {
       );
     }
     const greeting = firstName
-      ? `Bonjour ${firstName} ! Je suis ton assistante SaxalWer.`
-      : 'Bonjour ! Je suis ton assistante SaxalWer.';
+      ? `Bonjour ${firstName} ! Je suis ton assistante SaxalWér.`
+      : 'Bonjour ! Je suis ton assistante SaxalWér.';
     return buildAdaptiveText(
       {
         text: [greeting, stageHint, privacyHint, ...sensitiveWelcomeLines].join('\n\n'),
@@ -3382,11 +3408,29 @@ export default function ChatScreen() {
   const handlePickImage = useCallback(async () => {
     const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!permission.granted) {
-      notify('Permission', wo ? 'Ñu ko bañ ci nataal.' : 'Autorisation photo refusee.');
+      notify('Permission', wo ? 'Ñu ko bañ ci nataal.' : 'Autorisation photo refusée.');
       return;
     }
 
     const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ['images'],
+      allowsEditing: true,
+      quality: 0.7,
+    });
+
+    if (!result.canceled && result.assets[0]?.uri) {
+      setPendingImage(result.assets[0].uri);
+    }
+  }, [wo]);
+
+  const handleTakePhoto = useCallback(async () => {
+    const permission = await ImagePicker.requestCameraPermissionsAsync();
+    if (!permission.granted) {
+      notify('Permission', wo ? 'Ñu ko bañ ci kamera.' : 'Autorisation caméra refusée.');
+      return;
+    }
+
+    const result = await ImagePicker.launchCameraAsync({
       mediaTypes: ['images'],
       allowsEditing: true,
       quality: 0.7,
@@ -3624,7 +3668,7 @@ export default function ChatScreen() {
             </View>
 
             <View style={styles.headerTextWrap}>
-              <Text style={styles.headerTitle}>Assistant SaxalWer</Text>
+              <Text style={styles.headerTitle}>Assistant SaxalWér</Text>
               <Text style={styles.headerCaption}>
                 {wo ? 'Information bu bari, du diagnostic' : 'Information, jamais un diagnostic'}
               </Text>
@@ -3685,7 +3729,7 @@ export default function ChatScreen() {
                       <View style={styles.botMetaAvatar}>
                         <MaterialCommunityIcons name="star-four-points-outline" size={11} color={C.beige} />
                       </View>
-                      <Text style={styles.botMetaLabel}>SaxalWer</Text>
+                      <Text style={styles.botMetaLabel}>SaxalWér</Text>
                     </View>
                   ) : null}
 
@@ -3749,9 +3793,7 @@ export default function ChatScreen() {
                   {message.referToProfessional ? (
                     <View style={styles.referralCard}>
                       <MaterialCommunityIcons name="stethoscope" size={14} color={C.terracotta} />
-                      <Text style={styles.referralText}>
-                        {wo ? 'Consultation medicale recommandee' : 'Consultation médicale recommandée'}
-                      </Text>
+                      <Text style={styles.referralText}>Consultation médicale recommandée</Text>
                     </View>
                   ) : null}
 
@@ -3885,6 +3927,24 @@ export default function ChatScreen() {
                 </Pressable>
               ))}
             </ScrollView>
+
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={styles.quickActionsScroll}
+            >
+              {QUICK_ACTIONS.map((action) => (
+                <Pressable
+                  key={action.route}
+                  onPress={() => router.push(action.route as never)}
+                  style={styles.quickActionChip}
+                  accessibilityRole="button"
+                >
+                  <Ionicons name={action.icon} size={13} color={C.deepGreen} />
+                  <Text style={styles.quickActionChipText}>{wo ? action.labelWo : action.labelFr}</Text>
+                </Pressable>
+              ))}
+            </ScrollView>
           </View>
         ) : null}
 
@@ -3930,7 +3990,7 @@ export default function ChatScreen() {
           <View style={styles.pendingImageCard}>
             <Image source={{ uri: pendingImage }} style={styles.pendingImage} />
             <Text style={styles.pendingImageText}>
-              {wo ? 'Nataal bi settaati' : 'Photo prete a envoyer'}
+              {wo ? 'Nataal bi settaati' : 'Photo prête à envoyer'}
             </Text>
             <Pressable
               onPress={() => setPendingImage(null)}
@@ -3946,12 +4006,21 @@ export default function ChatScreen() {
         <View style={styles.inputWrap}>
           <View style={styles.inputBar}>
             <Pressable
+              onPress={() => void handleTakePhoto()}
+              style={styles.inputIconButton}
+              accessibilityRole="button"
+              accessibilityLabel={wo ? 'Bind nataal' : 'Prendre une photo'}
+            >
+              <Ionicons name="camera-outline" size={15} color="rgba(74,47,39,0.55)" />
+            </Pressable>
+
+            <Pressable
               onPress={() => void handlePickImage()}
               style={styles.inputIconButton}
               accessibilityRole="button"
               accessibilityLabel={wo ? 'Yokk nataal' : 'Ajouter une photo'}
             >
-              <Ionicons name="camera-outline" size={15} color="rgba(74,47,39,0.55)" />
+              <Ionicons name="images-outline" size={15} color="rgba(74,47,39,0.55)" />
             </Pressable>
 
             <TextInput
@@ -4509,6 +4578,27 @@ const styles = StyleSheet.create({
   topicChipText: {
     color: C.deepGreen,
     fontSize: 11,
+  },
+  quickActionsScroll: {
+    paddingHorizontal: 16,
+    paddingTop: 6,
+    gap: 7,
+  },
+  quickActionChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    backgroundColor: 'rgba(26,60,52,0.06)',
+    borderWidth: 1,
+    borderColor: 'rgba(26,60,52,0.16)',
+    borderRadius: 99,
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+  },
+  quickActionChipText: {
+    color: C.deepGreen,
+    fontSize: 11,
+    fontWeight: '600',
   },
   recordingBanner: {
     marginHorizontal: 16,

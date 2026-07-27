@@ -338,6 +338,14 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
                   setAudioEdu((v) => !v);
                 }}
                 style={styles.audioButton}
+                accessibilityRole="button"
+                accessibilityLabel={
+                  educatifTrack.status !== "disponible"
+                    ? (wo ? "Mu ngi ñëw" : "Bientôt disponible")
+                    : audioEdu
+                      ? (wo ? "Taxaw" : "Mettre en pause")
+                      : (wo ? "Déglu" : "Écouter")
+                }
               >
                 <Feather name={educatifTrack.status !== "disponible" ? "clock" : audioEdu ? "pause" : "play"} size={16} color={C.beige} />
               </Pressable>
@@ -365,6 +373,14 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
                   setAudioCalm((v) => !v);
                 }}
                 style={[styles.audioButton, { backgroundColor: C.green2 }]}
+                accessibilityRole="button"
+                accessibilityLabel={
+                  apaisementTrack.status !== "disponible"
+                    ? (wo ? "Mu ngi ñëw" : "Bientôt disponible")
+                    : audioCalm
+                      ? (wo ? "Taxaw" : "Mettre en pause")
+                      : (wo ? "Déglu" : "Écouter")
+                }
               >
                 <Feather name={apaisementTrack.status !== "disponible" ? "clock" : audioCalm ? "pause" : "play"} size={16} color={C.beige} />
               </Pressable>

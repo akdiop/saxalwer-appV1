@@ -38,12 +38,12 @@ type HealthCondition = {
 };
 
 const HEALTH_CONDITIONS: HealthCondition[] = [
-  { id: 'endometriosis', fr: 'Endometriose', wo: 'Endometriose', icon: 'pulse', color: '#A65D40' },
+  { id: 'endometriosis', fr: 'Endométriose', wo: 'Endométriose', icon: 'pulse', color: '#A65D40' },
   { id: 'sopk', fr: 'SOPK', wo: 'SOPK', icon: 'pulse', color: '#B5622A' },
   {
     id: 'fibromes',
-    fr: 'Fibromes uterins',
-    wo: 'Fibromes uterins',
+    fr: 'Fibromes utérins',
+    wo: 'Fibromes utérins',
     icon: 'stethoscope',
     color: '#4A2F27',
   },
@@ -323,7 +323,12 @@ function EditProfileContent() {
     <SafeAreaView style={styles.safe}>
       <View style={styles.root}>
         <View style={styles.header}>
-          <Pressable style={styles.headerBackBtn} onPress={() => router.back()}>
+          <Pressable
+            style={styles.headerBackBtn}
+            onPress={() => router.back()}
+            accessibilityRole="button"
+            accessibilityLabel={wo ? 'Dellu' : 'Retour'}
+          >
             <MaterialCommunityIcons name="chevron-left" size={22} color={colors.deepGreen} />
           </Pressable>
 
@@ -337,6 +342,8 @@ function EditProfileContent() {
           <Pressable
             style={[styles.headerSaveBtn, saved && styles.headerSaveBtnSaved]}
             onPress={handleSave}
+            accessibilityRole="button"
+            accessibilityLabel={saved ? (wo ? 'Bind na' : 'Enregistré') : (wo ? 'Bind' : 'Enregistrer')}
           >
             <MaterialCommunityIcons
               name={saved ? 'check' : 'content-save-outline'}
@@ -361,7 +368,12 @@ function EditProfileContent() {
                 </View>
               )}
 
-              <Pressable style={styles.photoEditBtn} onPress={handlePhotoUpload}>
+              <Pressable
+                style={styles.photoEditBtn}
+                onPress={handlePhotoUpload}
+                accessibilityRole="button"
+                accessibilityLabel={wo ? 'Soppi nataal bi' : 'Changer la photo'}
+              >
                 <MaterialCommunityIcons name="camera-outline" size={18} color={colors.white} />
               </Pressable>
             </View>
@@ -544,6 +556,9 @@ function EditProfileContent() {
               <Pressable
                 style={[styles.switchTrack, contraceptionActive && styles.switchTrackActive]}
                 onPress={() => setContraceptionActive((prev) => !prev)}
+                accessibilityRole="switch"
+                accessibilityState={{ checked: contraceptionActive }}
+                accessibilityLabel={wo ? 'Jeefandiku nga contraception ?' : 'Utilises-tu une contraception ?'}
               >
                 <View style={[styles.switchThumb, contraceptionActive && styles.switchThumbActive]} />
               </Pressable>

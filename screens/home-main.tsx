@@ -10,6 +10,7 @@ import NextStep from '../components/NextStep';
 import SensitiveContent from '../components/SensitiveContent';
 import { useApp, type QuickAccessId } from '../context/appcontext';
 import { ARTICLES } from '../data/articles';
+import { pickFeaturedArticle } from '../utils/featuredArticle';
 import { GLOSSARY } from '../data/glossary';
 import { setPendingGlossaryTerm } from '../utils/pendingGlossaryTerm';
 import { getSituationTheme } from '../utils/situationAdaptation';
@@ -558,6 +559,17 @@ export default function HomeMainScreen() {
     [effectiveLifeSituation, selectedNeeds, orientationGoal, userProfile.pregnancyStatus],
   );
 
+  // Suggestion de lecture qui change chaque jour, filtrée par parcours et
+  // tranche d'âge (même logique que "À lire en ce moment" dans la
+  // bibliothèque) — pour donner une raison d'ouvrir l'app même sans besoin
+  // précis, contrairement aux raccourcis fixes de "Suggestions pour
+  // aujourd'hui" ci-dessus qui ne changent jamais tant que le parcours reste
+  // le même.
+  const dailyArticle = useMemo(
+    () => pickFeaturedArticle(ARTICLES, lifeSituation, selectedAge),
+    [lifeSituation, selectedAge],
+  );
+
   const addQuickAccess = (id: QuickAccessId) => {
     setEditingQuickAccess((prev) => (prev.includes(id) ? prev : [...prev, id]));
   };
@@ -660,16 +672,12 @@ export default function HomeMainScreen() {
           </View>
         </View>
 
-        <Pressable style={styles.serenityTicker} accessibilityRole="button" accessibilityLabel={serenityMessage}>
+        <View style={styles.serenityTicker} accessibilityLabel={serenityMessage}>
           <MaterialCommunityIcons name="weather-night" size={16} color={BASE.deepGreen} />
           <Text style={styles.serenityTickerText} numberOfLines={1}>
             {serenityMessage}
           </Text>
-          <View style={styles.serenityTickerBadge}>
-            <Text style={styles.serenityTickerBadgeText}>+1</Text>
-          </View>
-          <MaterialCommunityIcons name="chevron-right" size={16} color={BASE.deepGreen} />
-        </Pressable>
+        </View>
 
         <View style={styles.lifeStageBadge}>
           <MaterialCommunityIcons name="compass-outline" size={13} color={BASE.deepGreen} />
@@ -838,6 +846,26 @@ export default function HomeMainScreen() {
           ))}
         </HorizontalScroll>
 
+        {dailyArticle ? (
+          <Pressable
+            onPress={() => router.push(`/bibliotheque/${dailyArticle.id}` as never)}
+            style={({ pressed }) => [styles.dailyArticleCard, pressed && styles.cardPressed]}
+          >
+            <Text style={styles.dailyArticleEyebrow}>
+              {language === 'wo' ? 'Jàngale bu tey' : 'Suggestion de lecture du jour'}
+            </Text>
+            <Text style={styles.dailyArticleTitle}>
+              {language === 'wo' ? dailyArticle.titleWo : dailyArticle.title}
+            </Text>
+            <Text style={styles.dailyArticleDesc} numberOfLines={2}>
+              {language === 'wo' ? dailyArticle.descriptionWo : dailyArticle.description}
+            </Text>
+            <View style={styles.dailyArticleMetaRow}>
+              <Text style={styles.dailyArticleMetaText}>{dailyArticle.readTime}</Text>
+              <MaterialCommunityIcons name="arrow-right" size={16} color={BASE.deepGreen} />
+            </View>
+          </Pressable>
+        ) : null}
 
         {/* Champ de recherche intelligent */}
         <View style={styles.searchBar}>
@@ -1085,7 +1113,12 @@ export default function HomeMainScreen() {
               <Pressable onPress={() => setSettingsOpen(false)} style={styles.sheetSecondaryButton}>
                 <Text style={styles.sheetSecondaryText}>{language === 'wo' ? 'Bàyyi' : 'Annuler'}</Text>
               </Pressable>
-              <Pressable onPress={saveQuickAccess} style={styles.sheetPrimaryButton}>
+              <Pressable
+                onPress={saveQuickAccess}
+                style={styles.sheetPrimaryButton}
+                accessibilityRole="button"
+                accessibilityLabel={language === 'wo' ? 'Bind' : 'Enregistrer'}
+              >
                 <MaterialCommunityIcons name="content-save-outline" size={22} color={BASE.deepGreen} />
               </Pressable>
             </View>
@@ -1312,17 +1345,6 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 13,
     fontWeight: '600',
-    color: BASE.deepGreen,
-  },
-  serenityTickerBadge: {
-    borderRadius: 999,
-    backgroundColor: 'rgba(26,60,52,0.08)',
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-  },
-  serenityTickerBadgeText: {
-    fontSize: 11,
-    fontWeight: '700',
     color: BASE.deepGreen,
   },
   lifeStageBadge: {
@@ -1560,6 +1582,44 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: BASE.cocoa,
     lineHeight: 18,
+  },
+  dailyArticleCard: {
+    borderRadius: 20,
+    padding: 16,
+    backgroundColor: BASE.card,
+    borderWidth: 1,
+    borderColor: BASE.border,
+    marginBottom: 4,
+  },
+  dailyArticleEyebrow: {
+    fontSize: 11,
+    fontWeight: '700',
+    letterSpacing: 0.4,
+    textTransform: 'uppercase',
+    color: BASE.copper,
+    marginBottom: 6,
+  },
+  dailyArticleTitle: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: BASE.deepGreen,
+    marginBottom: 4,
+  },
+  dailyArticleDesc: {
+    fontSize: 13,
+    color: BASE.muted,
+    lineHeight: 18,
+  },
+  dailyArticleMetaRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginTop: 10,
+  },
+  dailyArticleMetaText: {
+    fontSize: 12,
+    color: BASE.muted,
+    fontWeight: '600',
   },
   searchBar: {
     borderRadius: 22,

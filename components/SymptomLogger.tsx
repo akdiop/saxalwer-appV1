@@ -71,7 +71,7 @@ export function SymptomLogger({
   const categoryLabels = {
     physical: { fr: "Physiques", wo: "Yaram" },
     hormonal: { fr: "Hormonaux", wo: "Hormone" },
-    emotional: { fr: "Emotionnels", wo: "Xel" },
+    emotional: { fr: "Émotionnels", wo: "Xel" },
   };
 
   // Une fois un symptôme sélectionné, retaper sur sa ligne doit seulement
@@ -153,7 +153,7 @@ export function SymptomLogger({
             <Feather name="activity" size={18} color={C.copper} />
           </View>
           <View style={{ flex: 1 }}>
-            <Text style={styles.title}>{wo ? "Enregistrer tes symptomes" : "Enregistrer tes symptômes"}</Text>
+            <Text style={styles.title}>Enregistrer tes symptômes</Text>
             <Text style={styles.dateText}>
               {new Date(date).toLocaleDateString("fr-FR", {
                 weekday: "long",

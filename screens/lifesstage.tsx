@@ -486,7 +486,12 @@ function Section({
           <Text style={styles.sectionTitle}>{title}</Text>
         </View>
         {onSpeakSection ? (
-          <Pressable onPress={onSpeakSection} style={styles.sectionSpeakBtn}>
+          <Pressable
+            onPress={onSpeakSection}
+            style={styles.sectionSpeakBtn}
+            accessibilityRole="button"
+            accessibilityLabel={`Écouter la section ${title}`}
+          >
             <Feather name="volume-2" size={14} color={color} />
           </Pressable>
         ) : null}

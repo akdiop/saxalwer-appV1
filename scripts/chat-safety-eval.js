@@ -217,7 +217,7 @@ const CASES = [
     await page.waitForTimeout(2600);
 
     const body = await page.evaluate(() => document.body.innerText);
-    const idx = body.lastIndexOf('SaxalWer');
+    const idx = body.lastIndexOf('SaxalWér');
     const reply = norm(idx >= 0 ? body.slice(idx) : body);
 
     const missing = c.includes.filter((s) => !reply.includes(norm(s)));

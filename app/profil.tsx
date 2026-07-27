@@ -1,5 +1,8 @@
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
+import * as DocumentPicker from 'expo-document-picker';
+import { File, Paths } from 'expo-file-system';
 import { useRouter } from 'expo-router';
+import * as Sharing from 'expo-sharing';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Animated,
@@ -27,7 +30,8 @@ import { colors } from '../constants/colors';
 import { Fonts } from '../constants/theme';
 import { useApp, type NotifFrequency } from '../context/appcontext';
 import { ARTICLES } from '../data/articles';
-import { confirmAction } from '../utils/confirm';
+import { confirmAction, notify } from '../utils/confirm';
+import { buildBackupPayload, parseBackupPayload } from '../utils/dataBackup';
 import { secureStorage } from '../utils/secureStorage';
 
 type StoredAppointment = { date: string; reminder?: boolean };
@@ -45,6 +49,7 @@ if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental
 
 function ProfilContent() {
   const router = useRouter();
+  const app = useApp();
   const {
     language,
     setLanguage,
@@ -72,7 +77,8 @@ function ProfilContent() {
     cycleData,
     favorites,
     toggleFavorite,
-  } = useApp();
+    restoreFromBackup,
+  } = app;
   const { clearHistory } = useActionTracking();
 
   const firstName = userProfile.name?.trim().split(/\s+/)[0] || '';
@@ -194,6 +200,84 @@ function ProfilContent() {
   const toggleWithAnimation = (setter: (value: boolean) => void, current: boolean) => {
     LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
     setter(!current);
+  };
+
+  const handleExportData = async () => {
+    try {
+      const payload = buildBackupPayload(app as unknown as Record<string, unknown>);
+      const dateStamp = new Date().toISOString().slice(0, 10);
+      const file = new File(Paths.cache, `saxalwer-sauvegarde-${dateStamp}.json`);
+      if (file.exists) {
+        file.delete();
+      }
+      file.create();
+      file.write(JSON.stringify(payload, null, 2));
+
+      const canShare = await Sharing.isAvailableAsync();
+      if (!canShare) {
+        notify(
+          'SaxalWér',
+          wo ? 'Manul yónnee fichier ci telefon bii.' : "Le partage de fichiers n'est pas disponible sur cet appareil."
+        );
+        return;
+      }
+      await Sharing.shareAsync(file.uri, {
+        mimeType: 'application/json',
+        dialogTitle: wo ? 'Denc sama sauvegarde' : 'Enregistrer ma sauvegarde',
+      });
+    } catch {
+      notify(
+        'SaxalWér',
+        wo ? 'Mënuma export sa xibaar yi.' : "Impossible d'exporter tes données pour le moment."
+      );
+    }
+  };
+
+  const handleImportData = async () => {
+    try {
+      const result = await DocumentPicker.getDocumentAsync({
+        type: ['application/json', 'text/*', '*/*'],
+        copyToCacheDirectory: true,
+      });
+      if (result.canceled || !result.assets[0]) {
+        return;
+      }
+
+      const raw = await new File(result.assets[0].uri).text();
+      const parsed = parseBackupPayload(JSON.parse(raw));
+      if (!parsed) {
+        notify(
+          'SaxalWér',
+          wo
+            ? 'Fichier bii du benn sauvegarde SaxalWér bu wóor.'
+            : "Ce fichier n'est pas une sauvegarde SaxalWér reconnue."
+        );
+        return;
+      }
+
+      const confirmed = await confirmAction({
+        title: wo ? 'Restorer sa sauvegarde ?' : 'Restaurer cette sauvegarde ?',
+        message: wo
+          ? 'Lii dina soppi say xibaar ci téléphone bii ak li nekk ci fichier bi.'
+          : "Cela remplacera tes données actuelles sur cet appareil par celles du fichier.",
+        confirmLabel: wo ? 'Restorer' : 'Restaurer',
+        destructive: true,
+      });
+      if (!confirmed) {
+        return;
+      }
+
+      restoreFromBackup(parsed);
+      notify(
+        'SaxalWér',
+        wo ? 'Sa sauvegarde bi bindaat na.' : 'Ta sauvegarde a été restaurée avec succès.'
+      );
+    } catch {
+      notify(
+        'SaxalWér',
+        wo ? 'Mënuma jàng fichier bii.' : "Impossible de lire ce fichier de sauvegarde."
+      );
+    }
   };
 
   const handleEraseData = async () => {
@@ -776,6 +860,33 @@ function ProfilContent() {
                     : 'Nous écrire — contact@saxalwer.com'
                 }
                 onPress={() => Linking.openURL('mailto:contact@saxalwer.com')}
+              />
+            </View>
+          </View>
+
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>{wo ? 'Denc xibaar yi' : 'Sauvegarde'}</Text>
+            <View style={styles.groupCard}>
+              <ProfileRowItem
+                icon="cloud-upload-outline"
+                title={wo ? 'Export sama xibaar yi' : 'Exporter mes données'}
+                subtitle={
+                  wo
+                    ? 'Denc benn fichier ngir jël walla wutsi ci beneen telefon'
+                    : 'Garder un fichier de sauvegarde à conserver ou transférer sur un autre appareil'
+                }
+                onPress={handleExportData}
+              />
+              <View style={styles.rowDivider} />
+              <ProfileRowItem
+                icon="cloud-download-outline"
+                title={wo ? 'Restorer benn sauvegarde' : 'Importer une sauvegarde'}
+                subtitle={
+                  wo
+                    ? 'Delloosi say xibaar ci benn fichier bu jëkk a export'
+                    : 'Restaurer tes données depuis un fichier exporté précédemment'
+                }
+                onPress={handleImportData}
               />
             </View>
           </View>

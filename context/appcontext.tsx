@@ -3,7 +3,9 @@ import React from 'react';
 import { Platform, AppState as RNAppState } from 'react-native';
 
 import { notify } from '@/utils/confirm';
+import type { BackupData } from '@/utils/dataBackup';
 import { mapPersonalizationToProfile } from '@/utils/personalizationMapper';
+import { clearAllNotifications, scheduleAllNotifications } from '@/utils/pushNotifications';
 import { secureStorage } from '@/utils/secureStorage';
 
 export type GoalId = 'cycle' | 'contraception' | 'grossesse' | 'menopause' | 'bienetre';
@@ -285,6 +287,7 @@ export interface AppContextType extends AppState {
 	updatePregnancyData: (data: Partial<PregnancyData>) => void;
 	setPersonalization: (context: PersonalizationContext) => void;
 	resetAppState: () => Promise<void>;
+	restoreFromBackup: (data: BackupData) => void;
 	appLockEnabled: boolean;
 	appLockReady: boolean;
 	isAppLocked: boolean;
@@ -712,6 +715,32 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
 		persistState();
 	}, [state, isLoaded]);
+
+	// (Re)programme les notifications locales (règles/ovulation à venir,
+	// rappel de pilule, orientation non complétée...) à chaque changement des
+	// données dont elles dépendent — sinon un changement de date de règles ou
+	// de préférence resterait ignoré tant que l'app n'est pas redémarrée.
+	React.useEffect(() => {
+		if (!isLoaded) {
+			return;
+		}
+		scheduleAllNotifications({
+			cycleData: state.cycleData,
+			pregnancyData: state.pregnancyData,
+			notificationPreferences: state.notificationPreferences,
+			lifeSituation: state.lifeSituation,
+			orientationCompleted: Boolean(state.orientationSession?.completedAt),
+			wo: state.language === 'wo',
+		}).catch(() => undefined);
+	}, [
+		isLoaded,
+		state.cycleData,
+		state.pregnancyData,
+		state.notificationPreferences,
+		state.lifeSituation,
+		state.orientationSession,
+		state.language,
+	]);
 
 	React.useEffect(() => {
 		if (!isLoaded) {
@@ -1306,12 +1335,33 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		]);
 		await secureStorage.removeItem(APP_LOCK_CODE_KEY);
 		await secureStorage.removeItem(SENSITIVE_STORAGE_KEY);
+		// L'historique de conversation avec l'Assistant IA (app/chat.tsx) est
+		// aussi une trace personnelle : sans ce removeItem, "Effacer mes
+		// données" laissait les échanges du chat intacts.
+		await secureStorage.removeItem('saxalwer_chat_history');
+		// Sinon les rappels programmés (règles à venir, pilule...) survivent
+		// à l'effacement des données jusqu'à leur prochaine échéance.
+		await clearAllNotifications();
 		setAppLockCodeState(null);
 		setIsAppLocked(false);
 		setState(defaultState);
 		setAppLockCodeState(null);
 		setIsAppLocked(false);
 		setAppLockReady(true);
+	}, []);
+
+	// Restaure une sauvegarde (utils/dataBackup.ts) : ne touche qu'aux champs
+	// déjà whitelistés par parseBackupPayload, fusionnés par-dessus l'état
+	// courant plutôt que de le remplacer entièrement — pour ne pas écraser
+	// par exemple le code de verrouillage ou l'état d'onboarding de cet
+	// appareil avec des valeurs par défaut venues du fichier.
+	const restoreFromBackup = React.useCallback((data: BackupData) => {
+		// parseBackupPayload() a déjà filtré data aux seules clés connues de
+		// BACKUP_FIELDS ; on fait confiance à la forme de chaque valeur (pas de
+		// validation de schéma profonde ici, un fichier corrompu produirait au
+		// pire un champ affiché vide plutôt qu'un crash, vu que ces champs ne
+		// sont jamais lus sans garde ailleurs dans l'app).
+		setState((prev) => ({ ...prev, ...data }) as AppState);
 	}, []);
 
 	const value = React.useMemo<AppContextType>(
@@ -1359,6 +1409,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			updatePregnancyData,
 			setPersonalization,
 			resetAppState,
+			restoreFromBackup,
 			appLockEnabled,
 			appLockReady,
 			isAppLocked,
@@ -1411,7 +1462,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			markRoomSeen,
 			dismissSuggestionCard,
 		}),
-		[state, unreadCount, isFavorite, resetAppState, networkStatus, refreshNetworkStatus, appLockEnabled, appLockReady, isAppLocked, appLockCode, knowledgeScore]
+		[state, unreadCount, isFavorite, resetAppState, restoreFromBackup, networkStatus, refreshNetworkStatus, appLockEnabled, appLockReady, isAppLocked, appLockCode, knowledgeScore]
 	);
 
 	return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

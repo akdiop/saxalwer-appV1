@@ -407,7 +407,7 @@ const BASE_ARTICLES: Article[] = [
 		authorWo: 'Dr. Mariama Sow, Spécialiste fertilité',
 		rating: 4.7,
 		readers: 1892,
-		featured: false,
+		featured: true,
 		tags: ['Fertilité', 'Ovulation', 'Conception', 'Cycle menstruel'],
 		tagsWo: ['Fertilité', 'Ovulation', 'Conception', 'Cycle menstruel'],
 		content: [
@@ -1048,7 +1048,7 @@ const BASE_ARTICLES: Article[] = [
 		authorWo: 'Sage-femme Aminata Ndiaye',
 		rating: 4.9,
 		readers: 2156,
-		featured: false,
+		featured: true,
 		tags: ['Post-partum', 'Allaitement', 'Récupération', 'Baby blues'],
 		tagsWo: ['Après doom', 'Allaitement', 'Récupération', 'Baby blues'],
 		content: [
@@ -1266,7 +1266,7 @@ const BASE_ARTICLES: Article[] = [
 		authorWo: 'Dr. Mariama Sow, Gynécologue',
 		rating: 4.8,
 		readers: 1567,
-		featured: false,
+		featured: true,
 		tags: ['Ménopause', 'Hormones', 'Bouffées de chaleur', 'Bien-être'],
 		tagsWo: ['Ménopause', 'Hormones', 'Bouffées chaleur', 'Jàmm'],
 		content: [
@@ -1393,7 +1393,7 @@ const BASE_ARTICLES: Article[] = [
 		authorWo: 'Dr. Aïssatou Ba, Spécialiste fertilité',
 		rating: 4.7,
 		readers: 1423,
-		featured: false,
+		featured: true,
 		tags: ['Infertilité', 'PMA', 'Fertilité', 'Conception'],
 		tagsWo: ['Infertilité', 'PMA', 'Fertilité', 'Conception'],
 		content: [
@@ -1553,7 +1553,7 @@ const BASE_ARTICLES: Article[] = [
 		authorWo: 'Dr. Cheikh Diop, Médecin généraliste',
 		rating: 4.6,
 		readers: 892,
-		featured: false,
+		featured: true,
 		tags: ['Maladies chroniques', 'Diabète', 'Hypertension', 'Drépanocytose'],
 		tagsWo: ['Maladies chroniques', 'Diabète', 'Hypertension', 'Drépanocytose'],
 		content: [
@@ -2877,7 +2877,7 @@ const BASE_ARTICLES: Article[] = [
 		authorWo: 'Dr. Aminata Ba',
 		rating: 4.9,
 		readers: 4521,
-		featured: false,
+		featured: true,
 		tags: ['SSR', 'Droits', 'Santé Sexuelle', 'Éducation'],
 		tagsWo: ['SSR', 'Droits', 'Wér Sexuelle', 'Jàngale'],
 		content: [
@@ -3941,7 +3941,7 @@ const BASE_ARTICLES: Article[] = [
 		authorWo: 'Sage-femme Aminata Ndiaye',
 		rating: 4.8,
 		readers: 1786,
-		featured: false,
+		featured: true,
 		tags: ['Cycle menstruel', 'Règles', 'Douleurs', 'Ovulation', 'Suivi du cycle'],
 		tagsWo: ['Cycle menstruel', 'Règles', 'Mettit', 'Ovulation', 'Topptoo cycle'],
 		content: [
@@ -4278,7 +4278,7 @@ const BASE_ARTICLES: Article[] = [
 		authorWo: 'Ekib SaxalWér — sage-femme moo ko seetlu',
 		rating: 4.8,
 		readers: 0,
-		featured: false,
+		featured: true,
 		tags: ['Douleurs', 'Règles', 'Bas-ventre', 'Consultation'],
 		tagsWo: ['Metit', 'Weer', 'Biir', 'Konsultation'],
 		content: [
@@ -4382,7 +4382,7 @@ const BASE_ARTICLES: Article[] = [
 		authorWo: 'Ekib SaxalWér — sage-femme moo ko seetlu',
 		rating: 4.7,
 		readers: 0,
-		featured: false,
+		featured: true,
 		tags: ['Pertes', 'Hygiène intime', 'Infections', 'Cycle'],
 		tagsWo: ['Set', 'Setal yaram', 'Feebar', 'Weer'],
 		content: [
@@ -4469,7 +4469,7 @@ const BASE_ARTICLES: Article[] = [
 		authorWo: 'Ekib SaxalWér — jiganaaw wér-gi-yaram moo ko seetlu',
 		rating: 4.8,
 		readers: 0,
-		featured: false,
+		featured: true,
 		tags: ['Sexualité', 'Consentement', 'Protection', 'IST'],
 		tagsWo: ['Séy', 'Ndigal', 'Aar', 'IST'],
 		content: [
@@ -4554,7 +4554,7 @@ const BASE_ARTICLES: Article[] = [
 		authorWo: 'Ekib SaxalWér — gynécologue moo ko seetlu',
 		rating: 4.9,
 		readers: 0,
-		featured: false,
+		featured: true,
 		tags: ['Col', 'Dépistage', 'HPV', 'Prévention'],
 		tagsWo: ['Bopp matrice', 'Saytu', 'HPV', 'Aar'],
 		content: [
@@ -4651,7 +4651,7 @@ const BASE_ARTICLES: Article[] = [
 		authorWo: 'Ekib SaxalWér — sage-femme moo ko seetlu',
 		rating: 4.7,
 		readers: 0,
-		featured: false,
+		featured: true,
 		tags: ['Vulve', 'Hygiène intime', 'Corps', 'Bien-être'],
 		tagsWo: ['Vulve', 'Setal yaram', 'Yaram', 'Jàmm'],
 		content: [
@@ -4836,7 +4836,7 @@ const BASE_ARTICLES: Article[] = [
 		authorWo: 'Ekib SaxalWér — jiganaaw wér-gi-yaram moo ko seetlu',
 		rating: 4.8,
 		readers: 0,
-		featured: false,
+		featured: true,
 		tags: ['Prévention', 'Dépistage', 'Vaccins', 'Suivi'],
 		tagsWo: ['Fagaru', 'Saytu', 'Vaksen', 'Toppatoo'],
 		content: [

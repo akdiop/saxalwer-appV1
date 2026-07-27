@@ -19,7 +19,7 @@ import NoticeCard from '../components/NoticeCard';
 import VerifiedBadge from '../components/VerifiedBadge';
 import { colors } from '../constants/colors';
 import { useApp } from '../context/appcontext';
-import { notify } from '../utils/confirm';
+import { confirmAction, notify } from '../utils/confirm';
 import { normalizeSearchText } from '../utils/normalizeSearchText';
 
 if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
@@ -381,6 +381,20 @@ function ProvidersModuleContent() {
   };
 
   const handleCallPress = async (phone: string) => {
+    // Ces profils sont fictifs (voir le bandeau en haut de l'écran) : sans
+    // cette confirmation, "Appeler" compose directement un vrai numéro
+    // sénégalais qui ne correspond à personne de ce répertoire.
+    const confirmed = await confirmAction({
+      title: isWo ? 'Profil bii ay misaal la' : 'Ce profil est un exemple',
+      message: isWo
+        ? "Doktoor bii amul ci wóor, numero tel bii du wóor moom. Dangaa bëgg woo dof?"
+        : "Ce médecin est un profil de démonstration : ce numéro ne le/la joindra pas réellement. Veux-tu quand même appeler ce numéro ?",
+      confirmLabel: isWo ? 'Woo dof' : 'Appeler quand même',
+    });
+    if (!confirmed) {
+      return;
+    }
+
     const telUrl = 'tel:' + phone;
     if (await Linking.canOpenURL(telUrl)) {
       await Linking.openURL(telUrl);
@@ -388,7 +402,7 @@ function ProvidersModuleContent() {
     }
 
     notify(
-      'SaxalWer',
+      'SaxalWér',
       isWo ? 'Manul ubbi woote bi ci appareil bii.' : "Impossible de lancer l'appel sur cet appareil."
     );
   };
@@ -396,7 +410,7 @@ function ProvidersModuleContent() {
   const handleLocationPress = async (location: string) => {
     if (isOffline) {
       notify(
-        'SaxalWer',
+        'SaxalWér',
         isWo
           ? 'Connexion internet la soxla ngir ubbi itineraire bi.'
           : "Une connexion internet est nécessaire pour ouvrir l'itinéraire."
@@ -412,7 +426,7 @@ function ProvidersModuleContent() {
     }
 
     notify(
-      'SaxalWer',
+      'SaxalWér',
       isWo ? 'Manul ubbi Maps ci appareil bii.' : "Impossible d'ouvrir Maps sur cet appareil."
     );
   };
@@ -465,7 +479,12 @@ function ProvidersModuleContent() {
               style={styles.searchInput}
             />
             {searchQuery.length > 0 ? (
-              <Pressable style={styles.clearBtn} onPress={() => setSearchQuery('')}>
+              <Pressable
+                style={styles.clearBtn}
+                onPress={() => setSearchQuery('')}
+                accessibilityRole="button"
+                accessibilityLabel={isWo ? 'Fàggu seetlu bi' : 'Effacer la recherche'}
+              >
                 <MaterialCommunityIcons name="close" size={14} color={colors.cocoaDark} />
               </Pressable>
             ) : null}
@@ -474,12 +493,12 @@ function ProvidersModuleContent() {
 
         <View style={styles.disclaimerCard}>
           <Text style={styles.disclaimerTitle}>
-            {isWo ? 'Leeral bu am solo' : 'Répertoire en cours de validation'}
+            {isWo ? 'Leeral bu am solo' : 'Répertoire de démonstration'}
           </Text>
           <Text style={styles.disclaimerText}>
             {isWo
-              ? "Répertoire bii indicatif la. Tur yi, spécialités yi, horaires yi, assurances yi ak coordonnées yi ñu ngi leen di seetaat te di leen validaat ndànk-ndànk. Bala ngay dem walla woo, gën na nga firndeel disponibilité ak informations yi."
-              : "Ce répertoire est fourni à titre indicatif. Les noms, spécialités, horaires, assurances et coordonnées sont encore en cours de vérification et de validation progressive. Avant de vous déplacer ou d'appeler, confirmez si possible la disponibilité et les informations affichées."}
+              ? "Répertoire bii ay misaal rekk la, ñu defaratul ak vrai doktoor yu firndeel. Tur yi, coordonnées yi ak numero telefon yi du seen wóor — bul woo leen di xaar ne dinañu la tontu."
+              : "Ce répertoire contient des profils fictifs à titre d'exemple, pas des professionnels de santé réels et vérifiés. Les noms, coordonnées et numéros de téléphone ne correspondent à personne — n'appelle pas en t'attendant à joindre un vrai médecin. Pour un besoin réel, utilise plutôt l'onglet Carte, où les centres de santé ont été vérifiés."}
           </Text>
         </View>
 
@@ -581,7 +600,7 @@ function ProvidersModuleContent() {
             {activeFiltersCount > 0 ? (
               <Pressable onPress={resetFilters} style={styles.resetBtn}>
                 <Text style={styles.resetBtnText}>
-                  {isWo ? 'Teral filtres yi' : 'Reinitialiser les filtres'}
+                  {isWo ? 'Teral filtres yi' : 'Réinitialiser les filtres'}
                 </Text>
               </Pressable>
             ) : null}
@@ -647,7 +666,7 @@ function ProvidersModuleContent() {
                 </Text>
                 <Pressable style={styles.emptyResetBtn} onPress={resetFilters}>
                   <Text style={styles.emptyResetText}>
-                    {isWo ? 'Teral filtres yi' : 'Reinitialiser'}
+                    {isWo ? 'Teral filtres yi' : 'Réinitialiser'}
                   </Text>
                 </Pressable>
               </View>

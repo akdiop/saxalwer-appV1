@@ -76,7 +76,7 @@ async function openPhoneDialer(phone: string, wo: boolean) {
 
   if (!supported) {
     notify(
-      'SaxalWer',
+      'SaxalWér',
       wo ? 'Manul ubbi woote bi ci appareil bii.' : "Impossible de lancer l'appel sur cet appareil."
     );
     return;
@@ -88,7 +88,7 @@ async function openPhoneDialer(phone: string, wo: boolean) {
 async function openNavigationRoute(url: string, wo: boolean, isOffline: boolean) {
   if (isOffline) {
     notify(
-      'SaxalWer',
+      'SaxalWér',
       wo
         ? 'Connexion internet la soxla ngir ubbi itineraire bi.'
         : "Une connexion internet est nécessaire pour ouvrir l'itinéraire."
@@ -99,7 +99,7 @@ async function openNavigationRoute(url: string, wo: boolean, isOffline: boolean)
   const supported = await Linking.canOpenURL(url);
   if (!supported) {
     notify(
-      'SaxalWer',
+      'SaxalWér',
       wo ? 'Manul ubbi Maps ci appareil bii.' : "Impossible d'ouvrir Maps sur cet appareil."
     );
     return;
@@ -324,7 +324,12 @@ export default function MapScreen() {
       >
         {/* Header */}
         <View style={styles.header}>
-          <Pressable onPress={() => router.back()} style={styles.backBtn}>
+          <Pressable
+            onPress={() => router.back()}
+            style={styles.backBtn}
+            accessibilityRole="button"
+            accessibilityLabel={wo ? 'Dellu' : 'Retour'}
+          >
             <Feather name="chevron-left" size={20} color={BASE.deepGreen} />
           </Pressable>
           <View style={{ flex: 1 }}>
@@ -454,7 +459,11 @@ export default function MapScreen() {
               placeholderTextColor={`${BASE.cocoa}60`}
             />
             {!!searchQuery && (
-              <Pressable onPress={() => setSearchQuery('')}>
+              <Pressable
+                onPress={() => setSearchQuery('')}
+                accessibilityRole="button"
+                accessibilityLabel={wo ? 'Fàggu seetlu bi' : 'Effacer la recherche'}
+              >
                 <Feather name="x" size={15} color={`${BASE.cocoa}60`} />
               </Pressable>
             )}
@@ -462,6 +471,8 @@ export default function MapScreen() {
           <Pressable
             onPress={() => setShowFilters((v) => !v)}
             style={[styles.filterToggle, showFilters && styles.filterToggleActive]}
+            accessibilityRole="button"
+            accessibilityLabel={wo ? 'Filtre yi' : 'Filtres'}
           >
             <Feather name="filter" size={16} color={showFilters ? 'white' : BASE.deepGreen} />
           </Pressable>
