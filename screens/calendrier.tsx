@@ -501,7 +501,7 @@ export default function CalendrierScreen() {
                       <Text style={styles.emptyAppointmentsTitle}>Aucun rendez-vous</Text>
                       <Text style={styles.emptyAppointmentsText}>
                         Ajoute un rappel, une consultation ou une note de suivi pour garder une
-                        trace claire de cette journee.
+                        trace claire de cette journée.
                       </Text>
                     </View>
                   ) : (
@@ -609,11 +609,11 @@ export default function CalendrierScreen() {
                 </View>
               ) : (
                 <View style={styles.emptySelectionCard}>
-                  <Text style={styles.emptySelectionEyebrow}>Detail du jour</Text>
+                  <Text style={styles.emptySelectionEyebrow}>Détail du jour</Text>
                   <Text style={styles.emptySelectionTitle}>Choisis une date pour continuer</Text>
                   <Text style={styles.emptySelectionText}>
                     Les rendez-vous, les rappels et le suivi du cycle apparaissent ici quand une
-                    journee est selectionnee.
+                    journée est sélectionnée.
                   </Text>
                 </View>
               )}

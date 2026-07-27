@@ -47,7 +47,7 @@ const FEEDBACK_TYPES = [
     icon: 'heart' as const,
     label: { fr: 'Appréciation', wo: 'Begg na lool' },
     color: BASE.deepGreen,
-    description: { fr: 'Ce qui vous plaît dans SaxalWer', wo: 'Lu la neex ci SaxalWer' },
+    description: { fr: 'Ce qui vous plaît dans SaxalWér', wo: 'Lu la neex ci SaxalWér' },
   },
   {
     id: 'request',
@@ -83,14 +83,14 @@ export default function FeedbackScreen() {
 
   async function pickPhoto() {
     if (photos.length >= 3) {
-      notify(wo ? 'Dul ëpp' : 'Limite atteinte', wo ? 'Menn nga yokk 3 nataal rekk' : 'Maximum 3 photos autorisees');
+      notify(wo ? 'Dul ëpp' : 'Limite atteinte', wo ? 'Menn nga yokk 3 nataal rekk' : 'Maximum 3 photos autorisées');
       return;
     }
 
     const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!permission.granted) {
       notify(
-        wo ? 'Permission refusée' : 'Permission refusee',
+        'Permission refusée',
         wo ? "Nuy soxla permission photo ngir yokk nataal." : 'Nous avons besoin de la permission photo.',
       );
       return;
@@ -171,8 +171,8 @@ export default function FeedbackScreen() {
           <Text style={styles.introTitle}>{wo ? 'Sa xalaat bi important na' : 'Votre voix est précieuse'}</Text>
           <Text style={styles.introDesc}>
             {wo
-              ? 'SaxalWer defar na ak yeen, te ngir yeen. Waxal nu lu la neex, lu begg soppi walla probleme bi nga gis.'
-              : 'SaxalWer est conçu avec vous, pour vous. Dites-nous ce qui vous plaît, ce que vous voulez améliorer, ou les problèmes rencontrés.'}
+              ? 'SaxalWér defar na ak yeen, te ngir yeen. Waxal nu lu la neex, lu begg soppi walla probleme bi nga gis.'
+              : 'SaxalWér est conçu avec vous, pour vous. Dites-nous ce qui vous plaît, ce que vous voulez améliorer, ou les problèmes rencontrés.'}
           </Text>
         </View>
 
@@ -294,8 +294,8 @@ export default function FeedbackScreen() {
             <Text style={styles.overlayTitle}>{wo ? 'Jerejef bu bari !' : 'Merci infiniment !'}</Text>
             <Text style={styles.overlayDesc}>
               {wo
-                ? 'Sa xalaat bi important na lool. Danu koy jappandi ngir yaggal SaxalWer.'
-                : 'Votre voix compte. Nous prenons chaque retour au serieux pour ameliorer SaxalWer.'}
+                ? 'Sa xalaat bi important na lool. Danu koy jappandi ngir yaggal SaxalWér.'
+                : 'Votre voix compte. Nous prenons chaque retour au sérieux pour améliorer SaxalWér.'}
             </Text>
           </View>
         </View>

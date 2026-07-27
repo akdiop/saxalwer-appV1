@@ -561,7 +561,7 @@ export default function PersonnalisationScreen() {
 
           <Pressable onPress={handleSkip} style={styles.skipButton}>
             <Text style={styles.skipButtonText}>
-              {wo ? 'Wàcce etap bii léegi' : 'Passer cette etape pour le moment'}
+              {wo ? 'Wàcce etap bii léegi' : 'Passer cette étape pour le moment'}
             </Text>
           </Pressable>
 

@@ -291,7 +291,7 @@ export default function NotificationCenterPage() {
               : `${unreadCount} non lue${unreadCount > 1 ? 's' : ''}`
             : wo
               ? 'Lepp jang nga'
-              : 'Tout est a jour'}
+              : 'Tout est à jour'}
           {' · '}
           {cycleNotifications.length} {wo ? 'fattali' : 'notification'}{cycleNotifications.length > 1 ? 's' : ''}
         </Text>

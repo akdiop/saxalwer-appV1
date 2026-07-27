@@ -660,16 +660,12 @@ export default function HomeMainScreen() {
           </View>
         </View>
 
-        <Pressable style={styles.serenityTicker} accessibilityRole="button" accessibilityLabel={serenityMessage}>
+        <View style={styles.serenityTicker} accessibilityLabel={serenityMessage}>
           <MaterialCommunityIcons name="weather-night" size={16} color={BASE.deepGreen} />
           <Text style={styles.serenityTickerText} numberOfLines={1}>
             {serenityMessage}
           </Text>
-          <View style={styles.serenityTickerBadge}>
-            <Text style={styles.serenityTickerBadgeText}>+1</Text>
-          </View>
-          <MaterialCommunityIcons name="chevron-right" size={16} color={BASE.deepGreen} />
-        </Pressable>
+        </View>
 
         <View style={styles.lifeStageBadge}>
           <MaterialCommunityIcons name="compass-outline" size={13} color={BASE.deepGreen} />
@@ -1312,17 +1308,6 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 13,
     fontWeight: '600',
-    color: BASE.deepGreen,
-  },
-  serenityTickerBadge: {
-    borderRadius: 999,
-    backgroundColor: 'rgba(26,60,52,0.08)',
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-  },
-  serenityTickerBadgeText: {
-    fontSize: 11,
-    fontWeight: '700',
     color: BASE.deepGreen,
   },
   lifeStageBadge: {

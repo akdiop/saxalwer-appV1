@@ -388,7 +388,7 @@ function ProvidersModuleContent() {
     }
 
     notify(
-      'SaxalWer',
+      'SaxalWér',
       isWo ? 'Manul ubbi woote bi ci appareil bii.' : "Impossible de lancer l'appel sur cet appareil."
     );
   };
@@ -396,7 +396,7 @@ function ProvidersModuleContent() {
   const handleLocationPress = async (location: string) => {
     if (isOffline) {
       notify(
-        'SaxalWer',
+        'SaxalWér',
         isWo
           ? 'Connexion internet la soxla ngir ubbi itineraire bi.'
           : "Une connexion internet est nécessaire pour ouvrir l'itinéraire."
@@ -412,7 +412,7 @@ function ProvidersModuleContent() {
     }
 
     notify(
-      'SaxalWer',
+      'SaxalWér',
       isWo ? 'Manul ubbi Maps ci appareil bii.' : "Impossible d'ouvrir Maps sur cet appareil."
     );
   };
@@ -581,7 +581,7 @@ function ProvidersModuleContent() {
             {activeFiltersCount > 0 ? (
               <Pressable onPress={resetFilters} style={styles.resetBtn}>
                 <Text style={styles.resetBtnText}>
-                  {isWo ? 'Teral filtres yi' : 'Reinitialiser les filtres'}
+                  {isWo ? 'Teral filtres yi' : 'Réinitialiser les filtres'}
                 </Text>
               </Pressable>
             ) : null}
@@ -647,7 +647,7 @@ function ProvidersModuleContent() {
                 </Text>
                 <Pressable style={styles.emptyResetBtn} onPress={resetFilters}>
                   <Text style={styles.emptyResetText}>
-                    {isWo ? 'Teral filtres yi' : 'Reinitialiser'}
+                    {isWo ? 'Teral filtres yi' : 'Réinitialiser'}
                   </Text>
                 </Pressable>
               </View>

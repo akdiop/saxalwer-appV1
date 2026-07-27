@@ -1,5 +1,6 @@
 
 import { Feather } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
 import * as Speech from 'expo-speech';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
@@ -69,6 +70,7 @@ const langConfig: Record<Lang, {
 };
 
 export default function Chatbot() {
+  const router = useRouter();
   const [lang, setLang] = useState<Lang>('fr');
   const [messages, setMessages] = useState<Message[]>(langConfig.fr.conv);
   const [input, setInput] = useState('');
@@ -140,7 +142,7 @@ export default function Chatbot() {
       <View style={styles.root}>
         {/* Header */}
         <View style={styles.header}>
-          <Pressable style={styles.headerBtn} onPress={() => {}}>
+          <Pressable style={styles.headerBtn} onPress={() => router.back()}>
             <Feather name="chevron-left" size={20} color={C.beige} />
           </Pressable>
           <View style={styles.headerAvatar}><Feather name="moon" size={22} color={C.terracotta} /></View>

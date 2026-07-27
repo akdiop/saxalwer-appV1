@@ -414,7 +414,7 @@ export default function CommunityRoomScreen() {
         speak(copy.sendDone);
       }
     } catch {
-      notify('SaxalWer', 'Impossible d envoyer le message pour le moment.');
+      notify('SaxalWér', 'Impossible d envoyer le message pour le moment.');
     } finally {
       setLoading(false);
     }
@@ -432,7 +432,7 @@ export default function CommunityRoomScreen() {
         speak(copy.reportDone);
       }
     } catch {
-      notify('SaxalWer', 'Impossible de signaler ce message maintenant.');
+      notify('SaxalWér', 'Impossible de signaler ce message maintenant.');
     }
   };
 

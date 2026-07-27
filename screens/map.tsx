@@ -76,7 +76,7 @@ async function openPhoneDialer(phone: string, wo: boolean) {
 
   if (!supported) {
     notify(
-      'SaxalWer',
+      'SaxalWér',
       wo ? 'Manul ubbi woote bi ci appareil bii.' : "Impossible de lancer l'appel sur cet appareil."
     );
     return;
@@ -88,7 +88,7 @@ async function openPhoneDialer(phone: string, wo: boolean) {
 async function openNavigationRoute(url: string, wo: boolean, isOffline: boolean) {
   if (isOffline) {
     notify(
-      'SaxalWer',
+      'SaxalWér',
       wo
         ? 'Connexion internet la soxla ngir ubbi itineraire bi.'
         : "Une connexion internet est nécessaire pour ouvrir l'itinéraire."
@@ -99,7 +99,7 @@ async function openNavigationRoute(url: string, wo: boolean, isOffline: boolean)
   const supported = await Linking.canOpenURL(url);
   if (!supported) {
     notify(
-      'SaxalWer',
+      'SaxalWér',
       wo ? 'Manul ubbi Maps ci appareil bii.' : "Impossible d'ouvrir Maps sur cet appareil."
     );
     return;

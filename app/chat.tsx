@@ -2053,8 +2053,8 @@ export default function ChatScreen() {
 
     if (wo) {
       const greeting = firstName
-        ? `Salaam aleikum ${firstName}! Man la sa assistante SaxalWer.`
-        : 'Salaam aleikum! Man la sa assistante SaxalWer.';
+        ? `Salaam aleikum ${firstName}! Man la sa assistante SaxalWér.`
+        : 'Salaam aleikum! Man la sa assistante SaxalWér.';
       return buildAdaptiveText(
         {
           text: [greeting, stageHint, privacyHint, ...sensitiveWelcomeLines].join('\n\n'),
@@ -2068,8 +2068,8 @@ export default function ChatScreen() {
       );
     }
     const greeting = firstName
-      ? `Bonjour ${firstName} ! Je suis ton assistante SaxalWer.`
-      : 'Bonjour ! Je suis ton assistante SaxalWer.';
+      ? `Bonjour ${firstName} ! Je suis ton assistante SaxalWér.`
+      : 'Bonjour ! Je suis ton assistante SaxalWér.';
     return buildAdaptiveText(
       {
         text: [greeting, stageHint, privacyHint, ...sensitiveWelcomeLines].join('\n\n'),
@@ -3624,7 +3624,7 @@ export default function ChatScreen() {
             </View>
 
             <View style={styles.headerTextWrap}>
-              <Text style={styles.headerTitle}>Assistant SaxalWer</Text>
+              <Text style={styles.headerTitle}>Assistant SaxalWér</Text>
               <Text style={styles.headerCaption}>
                 {wo ? 'Information bu bari, du diagnostic' : 'Information, jamais un diagnostic'}
               </Text>
@@ -3685,7 +3685,7 @@ export default function ChatScreen() {
                       <View style={styles.botMetaAvatar}>
                         <MaterialCommunityIcons name="star-four-points-outline" size={11} color={C.beige} />
                       </View>
-                      <Text style={styles.botMetaLabel}>SaxalWer</Text>
+                      <Text style={styles.botMetaLabel}>SaxalWér</Text>
                     </View>
                   ) : null}
 
@@ -3749,9 +3749,7 @@ export default function ChatScreen() {
                   {message.referToProfessional ? (
                     <View style={styles.referralCard}>
                       <MaterialCommunityIcons name="stethoscope" size={14} color={C.terracotta} />
-                      <Text style={styles.referralText}>
-                        {wo ? 'Consultation medicale recommandee' : 'Consultation médicale recommandée'}
-                      </Text>
+                      <Text style={styles.referralText}>Consultation médicale recommandée</Text>
                     </View>
                   ) : null}
 

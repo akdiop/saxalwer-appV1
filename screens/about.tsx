@@ -201,8 +201,8 @@ export default function AboutScreen() {
 
   const handleSpeak = () => {
     const text = wo
-      ? 'Ci biir SaxalWer. Naka nyu jefandikoo, naka nyu defar. Benn jumtukaay bu jem ci gox yi, defar ak gox yi.'
-      : "A propos. Notre methodologie de co-conception. Par les communautes, pour les communautes.";
+      ? 'Ci biir SaxalWér. Naka nyu jefandikoo, naka nyu defar. Benn jumtukaay bu jem ci gox yi, defar ak gox yi.'
+      : "À propos. Notre méthodologie de co-conception. Par les communautés, pour les communautés.";
 
     Speech.stop();
     Speech.speak(text, {

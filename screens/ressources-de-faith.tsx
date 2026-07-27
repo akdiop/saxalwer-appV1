@@ -258,8 +258,8 @@ function FaithResourcesContent() {
 
               <Text style={styles.introText}>
                 {wo
-                  ? 'SaxalWer rafetal ni sa gem-gem ci Yalla dafa am solo ci sa yoon bu wer. Fii, amal na ressources ngir japp naka nga men a liggeey ci gem-gem ak wer ci ker wu bees.'
-                  : 'SaxalWer reconnaît que la foi et la spiritualité sont souvent au cœur des choix de santé. Voici des ressources pour comprendre comment le christianisme et l’islam abordent la santé reproductive, sans jugement.'}
+                  ? 'SaxalWér rafetal ni sa gem-gem ci Yalla dafa am solo ci sa yoon bu wer. Fii, amal na ressources ngir japp naka nga men a liggeey ci gem-gem ak wer ci ker wu bees.'
+                  : 'SaxalWér reconnaît que la foi et la spiritualité sont souvent au cœur des choix de santé. Voici des ressources pour comprendre comment le christianisme et l’islam abordent la santé reproductive, sans jugement.'}
               </Text>
             </View>
 
