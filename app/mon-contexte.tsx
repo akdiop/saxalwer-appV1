@@ -512,10 +512,13 @@ export function MonContexteBody() {
 						<Text style={styles.heroSubtitle}>{copy.subtitle}</Text>
 					</View>
 					<View style={styles.heroMetaWrap}>
-						<View style={[styles.statusPill, discreteMode ? styles.statusPillActive : null]}>
-							<Text style={[styles.statusPillText, discreteMode ? styles.statusPillTextActive : null]}>
-								{discreteMode ? copy.labels.active : copy.labels.inactive}
-							</Text>
+						<View style={styles.heroMetaGroup}>
+							<Text style={styles.heroMetaLabel}>{copy.sections.discrete}</Text>
+							<View style={[styles.statusPill, discreteMode ? styles.statusPillActive : null]}>
+								<Text style={[styles.statusPillText, discreteMode ? styles.statusPillTextActive : null]}>
+									{discreteMode ? copy.labels.active : copy.labels.inactive}
+								</Text>
+							</View>
 						</View>
 						{oralMode ? (
 							<Text style={styles.heroMetaText}>{copy.labels.oral}</Text>
@@ -804,6 +807,16 @@ const styles = StyleSheet.create({
 		fontSize: 12,
 		fontWeight: '600',
 		color: BASE.deepGreen,
+	},
+	heroMetaGroup: {
+		flexDirection: 'row',
+		alignItems: 'center',
+		gap: 8,
+	},
+	heroMetaLabel: {
+		fontSize: 11,
+		fontWeight: '600',
+		color: 'rgba(74,47,39,0.55)',
 	},
 	statusPill: {
 		paddingHorizontal: 12,
