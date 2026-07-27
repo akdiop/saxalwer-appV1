@@ -21,6 +21,7 @@ import NoticeCard from '../components/NoticeCard';
 import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
 import { notify } from '../utils/confirm';
+import { normalizeSearchText } from '../utils/normalizeSearchText';
 import {
   HEALTH_CENTERS,
   type HealthCenter,
@@ -54,21 +55,10 @@ const TYPE_LABELS: Record<string, { fr: string; wo: string; color: string; bg: s
 };
 
 const CENTER_TAGS = [
-  'Contraception', 'Grossesse', 'IST', 'Gynécologie', 'Pédiatrie',
-  'Urgences', 'Dépistage', 'Planning familial', 'Conseils', 'Consultations', 'Cancers', 'Maternité',
+  'Contraception', 'IST', 'Gynécologie',
+  'Urgences', 'Dépistage', 'Planning familial', 'Conseils', 'Consultations', 'Cancer', 'Maternité',
   'Pharmacie', 'PMA',
 ];
-
-// Insensible aux accents ET à la casse : un tag transmis sans accent (ex.
-// depuis le chat, "Gynecologie") ne matchait jamais le texte accentué des
-// centres ("Gynécologie") et le filtre échouait silencieusement, montrant
-// une liste vide plutôt que les centres pertinents.
-function normalizeSearchText(value: string): string {
-  return value
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '');
-}
 
 function typeIcon(type: string) {
   switch (type) {

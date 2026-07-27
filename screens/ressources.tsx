@@ -25,7 +25,7 @@ const DEFAULT_QUICK_TAGS = ['Contraception', 'Grossesse', 'IST', 'Ménopause', '
 const TAG_LABELS_WO: Record<string, string> = {
   Grossesse: 'Gàtt',
   'Post-partum': 'Après doom',
-  Alimentation: 'Lekk',
+  Nutrition: 'Lekk',
   Sommeil: 'Nelaw',
   'Bouffées de chaleur': 'Bouffées chaleur',
   Douleurs: 'Mettit',
@@ -63,7 +63,7 @@ const CONSULTATION_PROFILES: Partial<Record<LifeSituation, ConsultationProfile>>
     glossaryTerms: ['contraception', 'DIU', 'pilule', 'pilule du lendemain', 'consultation'],
   },
   pregnant: {
-    tags: ['Grossesse', 'Suivi prénatal', 'Symptômes', 'Alimentation'],
+    tags: ['Grossesse', 'Suivi prénatal', 'Symptômes', 'Nutrition'],
     articleIds: [2, 18, 24, 20, 26],
     glossaryTerms: ['prénatal', 'échographie', 'grossesse extra-utérine', 'test de grossesse', 'consultation'],
   },

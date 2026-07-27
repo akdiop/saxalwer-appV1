@@ -19,6 +19,7 @@ import { ARTICLES, type Article } from '../data/articles';
 import { fetchArticleReadCounts } from '../utils/articleReads';
 import { getDiscreetTitle } from '../utils/discreetTitles';
 import { pickFeaturedArticle } from '../utils/featuredArticle';
+import { normalizeSearchText } from '../utils/normalizeSearchText';
 
 const BASE = {
   bg: '#F5F1E6',
@@ -184,15 +185,15 @@ export default function LibraryScreen() {
   // dont le titre ou un tag correspond, pour sauter directement dessus sans
   // attendre que la liste complète se refiltre plus bas.
   const searchSuggestions = React.useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    if (q.length < 2 || q === tagFilter.toLowerCase()) {
+    const q = normalizeSearchText(searchQuery.trim());
+    if (q.length < 2 || q === normalizeSearchText(tagFilter)) {
       return [];
     }
     return ARTICLES.filter(
       (a) =>
-        a.title.toLowerCase().includes(q) ||
-        a.titleWo.toLowerCase().includes(q) ||
-        a.tags.some((t) => t.toLowerCase().includes(q))
+        normalizeSearchText(a.title).includes(q) ||
+        normalizeSearchText(a.titleWo).includes(q) ||
+        a.tags.some((t) => normalizeSearchText(t).includes(q))
     ).slice(0, 5);
   }, [searchQuery, tagFilter]);
 
@@ -220,16 +221,18 @@ export default function LibraryScreen() {
       }
 
       const matchesStage = activeStage === 'all' || a.stage === activeStage;
+      const normalizedTagFilter = normalizeSearchText(tagFilter);
+      const normalizedSearch = normalizeSearchText(searchQuery);
       const matchesTag =
         !tagFilter ||
-        a.tags.some((t) => t.toLowerCase().includes(tagFilter.toLowerCase())) ||
-        a.tagsWo.some((t) => t.toLowerCase().includes(tagFilter.toLowerCase()));
+        a.tags.some((t) => normalizeSearchText(t).includes(normalizedTagFilter)) ||
+        a.tagsWo.some((t) => normalizeSearchText(t).includes(normalizedTagFilter));
       const matchesSearch =
         searchQuery === '' ||
-        searchQuery === tagFilter ||
-        a.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        a.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        a.tags.some((t) => t.toLowerCase().includes(searchQuery.toLowerCase()));
+        normalizedSearch === normalizedTagFilter ||
+        normalizeSearchText(a.title).includes(normalizedSearch) ||
+        normalizeSearchText(a.description).includes(normalizedSearch) ||
+        a.tags.some((t) => normalizeSearchText(t).includes(normalizedSearch));
 
       return matchesStage && (tagFilter ? matchesTag : matchesSearch);
     });
@@ -319,7 +322,10 @@ export default function LibraryScreen() {
           <TextInput
             placeholder={wo ? 'Seetlu ci sujet...' : 'Rechercher un sujet...'}
             value={searchQuery}
-            onChangeText={setSearchQuery}
+            onChangeText={(text) => {
+              setSearchQuery(text);
+              if (tagFilter && text !== tagFilter) setTagFilter('');
+            }}
             onFocus={() => setSearchFocused(true)}
             onBlur={handleSearchBlur}
             style={[styles.searchInput, Platform.OS === 'web' && ({ outlineStyle: 'none' } as never)]}

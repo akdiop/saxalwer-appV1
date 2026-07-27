@@ -20,6 +20,7 @@ import VerifiedBadge from '../components/VerifiedBadge';
 import { colors } from '../constants/colors';
 import { useApp } from '../context/appcontext';
 import { notify } from '../utils/confirm';
+import { normalizeSearchText } from '../utils/normalizeSearchText';
 
 if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
   UIManager.setLayoutAnimationEnabledExperimental(true);
@@ -129,7 +130,7 @@ const DOCTORS: Doctor[] = [
     schedule: 'Lun-Ven: 14h-20h',
     rating: 4.9,
     distance: '3.2 km',
-    languages: ['Francais', 'Wolof'],
+    languages: ['Français', 'Wolof'],
     acceptsInsurance: false,
     themes: ['mental', 'grossesse'],
     verified: false,
@@ -143,7 +144,7 @@ const DOCTORS: Doctor[] = [
     schedule: 'Lun-Ven: 8h-16h',
     rating: 4.6,
     distance: '5.1 km',
-    languages: ['Francais', 'Wolof'],
+    languages: ['Français', 'Wolof'],
     acceptsInsurance: true,
     themes: ['cycle', 'ist', 'contraception'],
     verified: false,
@@ -157,7 +158,7 @@ const DOCTORS: Doctor[] = [
     schedule: 'Mar-Sam: 9h-18h',
     rating: 4.8,
     distance: '2.8 km',
-    languages: ['Francais', 'Wolof', 'Peul'],
+    languages: ['Français', 'Wolof', 'Peul'],
     acceptsInsurance: true,
     themes: ['grossesse', 'menopause', 'fertilite'],
     verified: false,
@@ -165,13 +166,13 @@ const DOCTORS: Doctor[] = [
   {
     id: 7,
     name: 'Dr. Yaye Soukeye Diop',
-    specialty: 'Gynecologie',
+    specialty: 'Gynécologie',
     location: 'Dakar - Sacre-Coeur',
     phone: '+221338341290',
     schedule: 'Lun-Ven: 10h-19h',
     rating: 4.7,
     distance: '3.6 km',
-    languages: ['Francais', 'Wolof'],
+    languages: ['Français', 'Wolof'],
     acceptsInsurance: true,
     themes: ['cycle', 'grossesse', 'ist', 'fertilite', 'contraception'],
     verified: false,
@@ -185,7 +186,7 @@ const DOCTORS: Doctor[] = [
     schedule: 'Lun-Ven: 9h-17h',
     rating: 4.5,
     distance: '3.9 km',
-    languages: ['Francais', 'Wolof', 'Anglais'],
+    languages: ['Français', 'Wolof', 'Anglais'],
     acceptsInsurance: true,
     themes: ['cycle', 'menopause'],
     verified: false,
@@ -330,7 +331,7 @@ function ProvidersModuleContent() {
   }, [insuranceOnly, selectedLang, selectedSpecialty, selectedTheme, womanOnly]);
 
   const filteredDoctors = useMemo(() => {
-    const query = searchQuery.trim().toLowerCase();
+    const query = normalizeSearchText(searchQuery.trim());
 
     return DOCTORS.filter((doctor) => {
       const matchesSpecialty =
@@ -341,9 +342,9 @@ function ProvidersModuleContent() {
       const matchesWoman = !womanOnly || !!doctor.womanProvider;
       const matchesSearch =
         query.length === 0 ||
-        doctor.name.toLowerCase().includes(query) ||
-        doctor.location.toLowerCase().includes(query) ||
-        doctor.specialty.toLowerCase().includes(query);
+        normalizeSearchText(doctor.name).includes(query) ||
+        normalizeSearchText(doctor.location).includes(query) ||
+        normalizeSearchText(doctor.specialty).includes(query);
 
       return (
         matchesSpecialty &&

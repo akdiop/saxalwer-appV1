@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { HEALTH_CENTERS, distanceKm, type HealthCenter } from '../../data/healthcenters';
 import { useDeviceLocation } from '../../hooks/usedevicelocation';
+import { normalizeSearchText } from '../../utils/normalizeSearchText';
 
 type LocationFinderProps = {
   language: 'fr' | 'wo';
@@ -17,21 +18,11 @@ type LocationFinderProps = {
 // cohérente avec la carte principale (screens/map.tsx).
 const CENTERS = HEALTH_CENTERS.filter((center) => center.country === 'Sénégal');
 
-// Insensible aux accents ET à la casse : les tags envoyés par le chat
-// (ex. "Gynecologie", "Depistage cancer", sans accent) ne matchaient jamais
-// le texte accentué des centres ("Gynécologie") et le filtre échouait
-// silencieusement à chaque fois — on retombait alors sur les 2 premiers
-// centres du tableau, sans rapport avec le sujet réel.
-function normalize(value: string): string {
-  return value
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '');
-}
-
 function matchesTags(center: HealthCenter, filterTags: string[]): boolean {
-  const haystack = normalize([center.type, center.typeLabel, center.city, ...center.tags].join(' '));
-  return filterTags.some((tag) => haystack.includes(normalize(tag)));
+  const haystack = normalizeSearchText(
+    [center.type, center.typeLabel, center.city, ...center.tags].join(' ')
+  );
+  return filterTags.some((tag) => haystack.includes(normalizeSearchText(tag)));
 }
 
 export function LocationFinder({
