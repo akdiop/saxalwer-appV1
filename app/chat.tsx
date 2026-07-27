@@ -1964,6 +1964,7 @@ export default function ChatScreen() {
   const {
     language,
     oralMode,
+    toggleOralMode,
     userProfile,
     discreteMode,
     personalization,
@@ -1996,6 +1997,9 @@ export default function ChatScreen() {
   const [isRecording, setIsRecording] = useState(false);
   const [recordDuration, setRecordDuration] = useState(0);
   const [pendingBotSpeechId, setPendingBotSpeechId] = useState<string | null>(null);
+  // Mode appel : conversation mains libres façon téléphone (parler/écouter en
+  // boucle), distincte du simple mode oral qui ne fait que lire les réponses.
+  const [callModeActive, setCallModeActive] = useState(false);
 
   const messagesEndRef = useRef<ScrollView | null>(null);
   const messagesRef = useRef<Message[]>([]);
@@ -2341,18 +2345,18 @@ export default function ChatScreen() {
       stopTTS();
       setPlayingMsgId(message.id);
       Speech.speak(message.text, {
-        language: 'fr-FR',
+        language: wo ? 'fr-SN' : 'fr-FR',
         rate: 0.9,
         onDone: () => setPlayingMsgId(null),
         onStopped: () => setPlayingMsgId(null),
         onError: () => setPlayingMsgId(null),
       });
     },
-    [playingMsgId, stopTTS]
+    [playingMsgId, stopTTS, wo]
   );
 
   useEffect(() => {
-    if (!oralMode || !pendingBotSpeechId) {
+    if ((!oralMode && !callModeActive) || !pendingBotSpeechId) {
       return;
     }
     const message = messages.find((item) => item.id === pendingBotSpeechId);
@@ -2360,7 +2364,7 @@ export default function ChatScreen() {
       speakMessage(message);
     }
     setPendingBotSpeechId(null);
-  }, [messages, oralMode, pendingBotSpeechId, speakMessage]);
+  }, [messages, oralMode, callModeActive, pendingBotSpeechId, speakMessage]);
 
   const generateLocalResponse = useCallback(
     (userText: string, imageUri?: string): Message => {
@@ -3597,6 +3601,59 @@ export default function ChatScreen() {
     wo,
   ]);
 
+  // Mode appel : un seul bouton fait tout — parler, arrêter et envoyer, ou
+  // couper la voix de l'assistante pour reprendre la parole (barge-in), un
+  // peu comme un vrai appel téléphonique plutôt qu'un enregistrement figé.
+  const handleCallMicPress = useCallback(() => {
+    if (isRecording) {
+      void stopRecording();
+      return;
+    }
+    if (isTyping) {
+      return;
+    }
+    if (playingMsgId) {
+      stopTTS();
+    }
+    void startRecording();
+  }, [isRecording, isTyping, playingMsgId, startRecording, stopRecording, stopTTS]);
+
+  const handleEndCall = useCallback(() => {
+    if (isRecording) {
+      void cancelRecording();
+    }
+    if (playingMsgId) {
+      stopTTS();
+    }
+    setCallModeActive(false);
+  }, [cancelRecording, isRecording, playingMsgId, stopTTS]);
+
+  const callPhase: 'idle' | 'listening' | 'processing' | 'speaking' = isRecording
+    ? 'listening'
+    : isTyping
+    ? 'processing'
+    : playingMsgId
+    ? 'speaking'
+    : 'idle';
+
+  const callPulseAnim = useRef(new Animated.Value(1)).current;
+  useEffect(() => {
+    if (!callModeActive) {
+      return;
+    }
+    if (callPhase === 'listening' || callPhase === 'speaking') {
+      const loop = Animated.loop(
+        Animated.sequence([
+          Animated.timing(callPulseAnim, { toValue: 1.15, duration: 700, useNativeDriver: true }),
+          Animated.timing(callPulseAnim, { toValue: 1, duration: 700, useNativeDriver: true }),
+        ])
+      );
+      loop.start();
+      return () => loop.stop();
+    }
+    callPulseAnim.setValue(1);
+  }, [callModeActive, callPhase, callPulseAnim]);
+
   const formatDuration = (seconds: number) => {
     const minutes = Math.floor(seconds / 60);
     const remaining = seconds % 60;
@@ -3643,6 +3700,93 @@ export default function ChatScreen() {
         </View>
       </Modal>
 
+      <Modal
+        visible={callModeActive}
+        animationType="slide"
+        onRequestClose={handleEndCall}
+      >
+        <SafeAreaView style={styles.callBackdrop}>
+          <View style={styles.callHeader}>
+            <Text style={styles.callHeaderTitle}>Assistant SaxalWér</Text>
+            <Text style={styles.callHeaderSubtitle}>
+              {wo ? 'Wax ci telefon' : 'Conversation vocale'}
+            </Text>
+          </View>
+
+          <View style={styles.callCenter}>
+            <Animated.View
+              style={[
+                styles.callCircleOuter,
+                callPhase === 'speaking' ? styles.callCircleOuterSpeaking : null,
+                { transform: [{ scale: callPulseAnim }] },
+              ]}
+            >
+              <View style={styles.callCircleInner}>
+                <Ionicons
+                  name={
+                    callPhase === 'listening'
+                      ? 'mic'
+                      : callPhase === 'speaking'
+                      ? 'volume-high'
+                      : callPhase === 'processing'
+                      ? 'ellipsis-horizontal'
+                      : 'mic-outline'
+                  }
+                  size={40}
+                  color={C.beige}
+                />
+              </View>
+            </Animated.View>
+
+            <Text style={styles.callStatusText}>
+              {callPhase === 'listening'
+                ? (wo ? 'Maa ngi la degg...' : "Je t'écoute...")
+                : callPhase === 'processing'
+                ? (wo ? 'Maa ngi xalaat...' : 'Je réfléchis...')
+                : callPhase === 'speaking'
+                ? (wo ? 'Assistant bi mangi wax...' : "L'assistante parle...")
+                : (wo ? 'Bësal ngir wax' : 'Appuie pour parler')}
+            </Text>
+          </View>
+
+          <View style={styles.callControls}>
+            <Pressable
+              onPress={handleCallMicPress}
+              disabled={callPhase === 'processing'}
+              style={[
+                styles.callMicButton,
+                callPhase === 'listening' ? styles.callMicButtonActive : null,
+                callPhase === 'processing' ? styles.callMicButtonDisabled : null,
+              ]}
+              accessibilityRole="button"
+              accessibilityLabel={
+                callPhase === 'listening'
+                  ? (wo ? 'Yónnee te taxaw wax' : 'Arrêter et envoyer')
+                  : callPhase === 'speaking'
+                  ? (wo ? 'Taxaw wax bi te wax' : 'Interrompre et parler')
+                  : (wo ? 'Tàmbali wax' : 'Parler')
+              }
+            >
+              <Ionicons name={callPhase === 'listening' ? 'stop' : 'mic'} size={26} color={C.beige} />
+            </Pressable>
+
+            <Pressable
+              onPress={handleEndCall}
+              style={styles.callEndButton}
+              accessibilityRole="button"
+              accessibilityLabel={wo ? 'Jeexal wax bi' : "Terminer l'appel"}
+            >
+              <Ionicons
+                name="call"
+                size={22}
+                color={C.beige}
+                style={{ transform: [{ rotate: '135deg' }] }}
+              />
+            </Pressable>
+          </View>
+        </SafeAreaView>
+      </Modal>
+
       <KeyboardAvoidingView
         style={styles.screen}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -3673,6 +3817,33 @@ export default function ChatScreen() {
                 {wo ? 'Information bu bari, du diagnostic' : 'Information, jamais un diagnostic'}
               </Text>
             </View>
+
+            <Pressable
+              onPress={() => setCallModeActive(true)}
+              style={styles.headerCallButton}
+              accessibilityRole="button"
+              accessibilityLabel={wo ? 'Tàmbali wax ci telefon' : "Parler à l'assistant comme au téléphone"}
+            >
+              <Ionicons name="call-outline" size={15} color={C.beige} />
+            </Pressable>
+
+            <Pressable
+              onPress={toggleOralMode}
+              style={styles.headerClearButton}
+              accessibilityRole="button"
+              accessibilityState={{ selected: oralMode }}
+              accessibilityLabel={
+                wo
+                  ? (oralMode ? 'Fongi mode oral' : 'Ubbil mode oral')
+                  : (oralMode ? 'Désactiver la lecture vocale des réponses' : 'Activer la lecture vocale des réponses')
+              }
+            >
+              <Ionicons
+                name={oralMode ? 'volume-high-outline' : 'volume-mute-outline'}
+                size={15}
+                color={C.beige}
+              />
+            </Pressable>
 
             {playingMsgId ? (
               <Pressable
@@ -4152,6 +4323,85 @@ const styles = StyleSheet.create({
     fontSize: 13.5,
     fontWeight: '600',
   },
+  callBackdrop: {
+    flex: 1,
+    backgroundColor: C.deepGreen,
+    justifyContent: 'space-between',
+    paddingVertical: 40,
+    paddingHorizontal: 24,
+  },
+  callHeader: {
+    alignItems: 'center',
+  },
+  callHeaderTitle: {
+    color: C.beige,
+    fontSize: 20,
+    fontWeight: '700',
+  },
+  callHeaderSubtitle: {
+    color: 'rgba(245,241,230,0.6)',
+    fontSize: 13,
+    marginTop: 4,
+  },
+  callCenter: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 24,
+  },
+  callCircleOuter: {
+    width: 160,
+    height: 160,
+    borderRadius: 80,
+    backgroundColor: 'rgba(245,241,230,0.08)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  callCircleOuterSpeaking: {
+    backgroundColor: 'rgba(166,93,64,0.18)',
+  },
+  callCircleInner: {
+    width: 110,
+    height: 110,
+    borderRadius: 55,
+    backgroundColor: 'rgba(245,241,230,0.12)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  callStatusText: {
+    color: C.beige,
+    fontSize: 16,
+    fontWeight: '600',
+    textAlign: 'center',
+  },
+  callControls: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 32,
+  },
+  callMicButton: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    backgroundColor: 'rgba(245,241,230,0.16)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  callMicButtonActive: {
+    backgroundColor: C.terracotta,
+  },
+  callMicButtonDisabled: {
+    opacity: 0.4,
+  },
+  callEndButton: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    backgroundColor: C.danger,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   screen: {
     flex: 1,
     backgroundColor: C.beige,
@@ -4252,6 +4502,16 @@ const styles = StyleSheet.create({
     height: 34,
     borderRadius: 17,
     backgroundColor: 'rgba(245,241,230,0.14)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  headerCallButton: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    backgroundColor: 'rgba(76,175,80,0.22)',
+    borderWidth: 1,
+    borderColor: 'rgba(76,175,80,0.4)',
     alignItems: 'center',
     justifyContent: 'center',
   },
