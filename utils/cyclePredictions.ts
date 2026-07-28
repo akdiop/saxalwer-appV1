@@ -8,7 +8,7 @@
 // suivants ou pour un cycle plus court/long que 28 jours.
 const OVULATION_DAY_RANGE: [number, number] = [14, 16];
 
-function dayInCycle(date: Date, lastPeriodDate: string, cycleLength: number): number | null {
+export function dayInCycle(date: Date, lastPeriodDate: string, cycleLength: number): number | null {
 	const lastPeriod = new Date(`${lastPeriodDate}T00:00:00`);
 	const daysSince = Math.floor((date.getTime() - lastPeriod.getTime()) / 86400000);
 	if (daysSince < 0) return null;

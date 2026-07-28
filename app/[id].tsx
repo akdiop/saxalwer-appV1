@@ -39,6 +39,23 @@ const BASE = {
   softLine: 'rgba(26,60,52,0.08)',
 };
 
+// Les blocs "Idées reçues : mythe ou réalité ?" regroupent plusieurs paires
+// mythe/réalité (repérables au marqueur ❌) dans un seul bloc de texte figé —
+// toujours dans le même ordre à chaque lecture. On fait tourner cet ordre en
+// fonction du nombre de connexions à l'app, pour que l'article ne se relise
+// pas identique d'une session à l'autre, sans perdre aucun contenu.
+function rotateMythsBlock(text: string, seed: number): string {
+  if (!text.includes('❌')) {
+    return text;
+  }
+  const pairs = text.split('\n\n').filter(Boolean);
+  if (pairs.length <= 1) {
+    return text;
+  }
+  const offset = ((seed % pairs.length) + pairs.length) % pairs.length;
+  return [...pairs.slice(offset), ...pairs.slice(0, offset)].join('\n\n');
+}
+
 function adaptArticleText(
   text: string,
   personalization: PersonalizationContext,
@@ -133,6 +150,7 @@ export default function ArticleDetailScreen() {
     toggleFavorite,
     isFavorite,
     personalization,
+    appOpenCount,
   } = useApp();
   const [isAudioPlaying, setIsAudioPlaying] = useState(false);
   const scrollViewRef = useRef<ScrollView>(null);
@@ -224,7 +242,8 @@ export default function ArticleDetailScreen() {
     const seen = new Set<string>();
 
     return (article?.content ?? []).map((section) => {
-      const rawText = language === 'wo' ? section.wo || section.content : section.fr || section.content;
+      const baseText = language === 'wo' ? section.wo || section.content : section.fr || section.content;
+      const rawText = baseText ? rotateMythsBlock(baseText, appOpenCount) : baseText;
       const items = language === 'wo' ? section.itemsWo || section.items : section.itemsFr || section.items;
 
       const textAllowed = new Set<string>();
@@ -254,7 +273,7 @@ export default function ArticleDetailScreen() {
 
       return { text: textAllowed, items: itemsAllowed };
     });
-  }, [article?.content, language, personalization]);
+  }, [article?.content, language, personalization, appOpenCount]);
 
   if (!article) {
     return (
@@ -300,7 +319,8 @@ export default function ArticleDetailScreen() {
 
     const fullText = article.content
       .map((section) => {
-        const baseText = language === 'wo' ? section.wo || section.content : section.fr || section.content;
+        const sectionBaseText = language === 'wo' ? section.wo || section.content : section.fr || section.content;
+        const baseText = sectionBaseText ? rotateMythsBlock(sectionBaseText, appOpenCount) : sectionBaseText;
         const items = language === 'wo' ? section.itemsWo || section.items : section.itemsFr || section.items;
         const adaptedText = baseText ? adaptArticleText(baseText, personalization, language) : '';
         const adaptedItems = (items || []).map((item) =>
@@ -441,7 +461,8 @@ export default function ArticleDetailScreen() {
 
         <View style={styles.articleCard}>
           {article.content.map((section, index) => {
-            const rawText = language === 'wo' ? section.wo || section.content : section.fr || section.content;
+            const sectionText = language === 'wo' ? section.wo || section.content : section.fr || section.content;
+            const rawText = sectionText ? rotateMythsBlock(sectionText, appOpenCount) : sectionText;
             const items = language === 'wo' ? section.itemsWo || section.items : section.itemsFr || section.items;
             const text = rawText
               ? adaptArticleText(rawText, personalization, language)

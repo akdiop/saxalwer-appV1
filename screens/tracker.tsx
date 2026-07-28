@@ -193,6 +193,36 @@ const CYCLE_PHASES = [
   },
 ];
 
+// Suggestion contextuelle selon la phase du cycle (façon Flo) : un conseil
+// bien-être court + un article existant de la bibliothèque pour aller plus
+// loin. Volontairement séparé de CYCLE_PHASES (même raison que
+// PHASE_DAY_RANGES) et volontairement générique/non médical (repos,
+// hydratation...) — pour les remèdes traditionnels, on renvoie vers
+// l'article 129 déjà vérifié et assorti de ses avertissements, plutôt que
+// d'introduire de nouvelles affirmations santé ici.
+const PHASE_SUGGESTIONS: Record<string, { articleId: number; tipFr: string; tipWo: string }> = {
+  menstruation: {
+    articleId: 129,
+    tipFr: "Chaleur sur le ventre, hydratation et repos aident à apaiser les crampes. Le kinkeliba en tisane est aussi utilisé traditionnellement pour se sentir mieux.",
+    tipWo: 'Yoot ci biir, ame ndox bu bari te noflaay dinañu la dimbali ci mettit yi. Kinkeliba ci tisane, cosaan bu ñu jëfandikoo itam ngir gën a mën.',
+  },
+  folliculaire: {
+    articleId: 25,
+    tipFr: "Ton énergie remonte : bon moment pour une activité physique un peu plus intense et pour t'organiser.",
+    tipWo: 'Sa doole dafay dellusi : waxtu bu baax ngir tàggat-yaram bu gën a dëgër te waajal sa yëngu-yëngu yi.',
+  },
+  ovulation: {
+    articleId: 3,
+    tipFr: 'Tu es dans ta fenêtre la plus fertile. Une bonne hydratation et une alimentation équilibrée soutiennent aussi cette phase.',
+    tipWo: 'Yaw nga nekk ci sa waxtu bu gën a fertile. Ame ndox bu bari ak lekk bu baax dinañu la dimbali itam ci waxtu wii.',
+  },
+  luteale: {
+    articleId: 25,
+    tipFr: 'Ballonnements, sensibilité ou fatigue sont fréquents avant les règles. Le magnésium (banane, chocolat noir, oléagineux) peut aider, avec du repos.',
+    tipWo: 'Biir buy foof, sensibilité walla tàyyeel dañuy faral di am balaa règles yi. Magnésium (banaana, chocolat noir, oléagineux) mën na dimbali, ak noflaay.',
+  },
+};
+
 function PhaseIcon({ icon, iconSet, color, size = 20 }: { icon: string; iconSet: 'feather' | 'mci'; color: string; size?: number }) {
   if (iconSet === 'mci') {
     return <MaterialCommunityIcons name={icon as never} size={size} color={color} />;
@@ -610,7 +640,33 @@ export default function TrackerScreen() {
                   }}
                 />
               </View>
-            ) : (
+            ) : null}
+
+            {isCycleConfigured && currentPhase && PHASE_SUGGESTIONS[currentPhase.id] ? (
+              <Pressable
+                style={[styles.phaseSuggestionCard, discreteMode && styles.blurred]}
+                onPress={() => router.push(`/${PHASE_SUGGESTIONS[currentPhase.id].articleId}` as never)}
+                accessibilityRole="button"
+                accessibilityLabel={wo ? 'Xool jàngale bi ci sa waxtu cycle' : 'Voir la suggestion pour ta phase de cycle'}
+              >
+                <View style={[styles.phaseSuggestionIconWrap, { backgroundColor: `${currentPhase.color}20` }]}>
+                  <PhaseIcon icon={currentPhase.icon} iconSet={currentPhase.iconSet} color={currentPhase.color} size={18} />
+                </View>
+                <View style={styles.phaseSuggestionTextWrap}>
+                  <Text style={styles.phaseSuggestionEyebrow}>
+                    {wo
+                      ? `Bés ${cycleDay} · ${currentPhase.labelWo}`
+                      : `Jour ${cycleDay} · ${currentPhase.label}`}
+                  </Text>
+                  <Text style={styles.phaseSuggestionTip}>
+                    {wo ? PHASE_SUGGESTIONS[currentPhase.id].tipWo : PHASE_SUGGESTIONS[currentPhase.id].tipFr}
+                  </Text>
+                  <Text style={styles.phaseSuggestionLink}>{wo ? 'Xool jàngale bi →' : 'Lire l’article →'}</Text>
+                </View>
+              </Pressable>
+            ) : null}
+
+            {!isCycleConfigured ? (
               <View style={[styles.promptCard, discreteMode && styles.blurred]}>
                 <View style={styles.promptIconWrap}>
                   <Feather name="calendar" size={20} color={BASE.copper} />
@@ -634,7 +690,7 @@ export default function TrackerScreen() {
                   <Text style={styles.promptButtonText}>{wo ? 'Tannal' : 'Choisir'}</Text>
                 </Pressable>
               </View>
-            )}
+            ) : null}
 
             <View style={[styles.card, discreteMode && styles.blurred]}>
               <View style={styles.monthPickerHeader}>
@@ -1444,6 +1500,45 @@ const styles = StyleSheet.create({
     color: '#fff',
     fontSize: 13,
     fontWeight: '700',
+  },
+  phaseSuggestionCard: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 12,
+    backgroundColor: '#fff',
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: 'rgba(26,60,52,0.08)',
+    padding: 14,
+  },
+  phaseSuggestionIconWrap: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  phaseSuggestionTextWrap: {
+    flex: 1,
+    gap: 4,
+  },
+  phaseSuggestionEyebrow: {
+    fontSize: 11,
+    fontWeight: '700',
+    textTransform: 'uppercase',
+    letterSpacing: 0.4,
+    color: `${BASE.cocoa}80`,
+  },
+  phaseSuggestionTip: {
+    fontSize: 13,
+    lineHeight: 18,
+    color: BASE.deepGreen,
+  },
+  phaseSuggestionLink: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: BASE.copper,
+    marginTop: 2,
   },
   situationNoteCard: {
     borderRadius: 16,

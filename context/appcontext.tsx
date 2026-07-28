@@ -232,6 +232,8 @@ interface AppState {
 	followedRooms: string[];
 	roomLastSeen: Record<string, number>;
 	dismissedSuggestionCards: string[];
+	/** Nombre de démarrages de l'app (incrémenté une fois par chargement à froid) — sert à faire varier certains contenus (ex. mythe/réalité) d'une connexion à l'autre. */
+	appOpenCount: number;
 }
 
 export interface AppContextType extends AppState {
@@ -431,6 +433,7 @@ const defaultState: AppState = {
 	followedRooms: [],
 	roomLastSeen: {},
 	dismissedSuggestionCards: [],
+	appOpenCount: 0,
 };
 
 const AppContext = React.createContext<AppContextType | undefined>(undefined);
@@ -668,9 +671,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 				);
 				if (saved) {
 					const parsed = JSON.parse(saved) as Partial<AppState>;
-					setState(mergeLoadedState({ ...parsed, ...(sensitiveSlice ?? {}) }));
+					const merged = mergeLoadedState({ ...parsed, ...(sensitiveSlice ?? {}) });
+					setState({ ...merged, appOpenCount: merged.appOpenCount + 1 });
 				} else if (sensitiveSlice) {
-					setState(mergeLoadedState(sensitiveSlice));
+					const merged = mergeLoadedState(sensitiveSlice);
+					setState({ ...merged, appOpenCount: merged.appOpenCount + 1 });
+				} else {
+					setState((prev) => ({ ...prev, appOpenCount: prev.appOpenCount + 1 }));
 				}
 			} catch (error) {
 				console.error('Failed to load state', error);
