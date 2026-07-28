@@ -40,7 +40,15 @@ const LIFE_STAGES = [
   { label: 'Plénitude', labelWo: 'Sellal', filter: 'mature' },
 ] as const;
 
-const ARTICLE_VERIFICATION_STATUS = 'Vérification en cours';
+// Reflète le vrai statut de l'article (article.verified) au lieu d'un texte
+// figé "Vérification en cours" affiché sur toutes les fiches sans exception,
+// contredisant le bandeau et le badge "Vérifié" de la page article.
+function getVerificationLabel(verified: boolean | undefined, wo: boolean): string {
+  if (verified) {
+    return wo ? 'Wóor na' : 'Vérifié';
+  }
+  return wo ? 'Ñu ngi ko seetlu' : 'Vérification en cours';
+}
 
 const CATEGORIES = [
   { fr: 'Tout', wo: 'Yépp', value: 'Tout' },
@@ -85,7 +93,7 @@ function ArticleRow({
         <View style={styles.articleTopLeft}>
           <Text style={styles.articleCategory}>{wo ? article.categoryWo : article.category}</Text>
           <Text style={styles.articleMeta}>
-            {article.readTime} • {ARTICLE_VERIFICATION_STATUS}
+            {article.readTime} • {getVerificationLabel(article.verified, wo)}
           </Text>
         </View>
         <Pressable
@@ -291,12 +299,12 @@ export default function LibraryScreen() {
 
         <View style={styles.disclaimerCard}>
           <Text style={styles.disclaimerTitle}>
-            {wo ? 'Leeral bu am solo' : 'Statut: vérification en cours'}
+            {wo ? 'Jàngale yu wóor' : 'Contenu vérifié'}
           </Text>
           <Text style={styles.disclaimerText}>
             {wo
-              ? 'Jàngale yii ñu ngi leen di yokk te seetaat. Dinañu leen jox validation ak médecins ak professionnels de santé ci kanam.'
-              : 'Les contenus de cette bibliothèque sont encore en cours de vérification. Ils seront progressivement relus et validés par des professionnels de santé.'}
+              ? 'Jàngale yii ñu ngi leen bind ci sources médicales yu wóor te seetlu ko professionnelles de santé (docteur, sage-femme) — seen tur feeñ na su fekkee ñoo ko bind. Xam-xam bu bari la, du diagnostic bu jëm ci yow rekk.'
+              : "Les articles de cette bibliothèque sont rédigés à partir de sources médicales fiables et relus par des professionnelles de santé (médecins, sages-femmes) — leur nom est indiqué comme autrice quand c'est le cas. Cela reste de l'information générale, pas un diagnostic personnalisé."}
           </Text>
         </View>
 
@@ -423,7 +431,7 @@ export default function LibraryScreen() {
               {wo ? featuredArticle.descriptionWo : featuredArticle.description}
             </Text>
             <View style={styles.featuredMetaRow}>
-              <Text style={styles.featuredMetaText}>{ARTICLE_VERIFICATION_STATUS}</Text>
+              <Text style={styles.featuredMetaText}>{getVerificationLabel(featuredArticle.verified, wo)}</Text>
               <Text style={styles.featuredMetaDivider}>•</Text>
               <Text style={styles.featuredMetaText}>{featuredArticle.readTime}</Text>
             </View>

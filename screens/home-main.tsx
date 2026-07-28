@@ -253,13 +253,19 @@ function firstName(fullName: string) {
   return trimmed.split(/\s+/)[0] ?? '';
 }
 
-const SERENITY_MESSAGES = [
-  'Le vent porte la sérénité',
-  'Un pas à la fois, à ton rythme',
-  'Ton corps mérite douceur et écoute',
+// Certains messages visent explicitement à décomplexer la parole autour de
+// la santé intime — un frein culturel courant, distinct du simple ton
+// apaisant des messages d'origine.
+const SERENITY_MESSAGES: { fr: string; wo: string }[] = [
+  { fr: 'Le vent porte la sérénité', wo: 'Ngelaw li yóbbu jàmm' },
+  { fr: 'Un pas à la fois, à ton rythme', wo: 'Tàllibe bu nekk, ci sa rythme' },
+  { fr: 'Ton corps mérite douceur et écoute', wo: 'Sa yaram am na solo, deggluko' },
+  { fr: 'Parler de son corps n’est jamais une honte', wo: 'Wax ci sa yaram du kersa' },
+  { fr: 'Poser une question, c’est déjà prendre soin de soi', wo: 'Laaj mooy njëkk taxawaay ngir sa bopp' },
+  { fr: 'Aucun sujet n’est tabou quand il s’agit de ta santé', wo: 'Amul sujet bu war a nëbb ci wàllu sa wér-gu-yaram' },
 ];
 
-function getSerenityMessage() {
+function getSerenityMessage(): { fr: string; wo: string } {
   const dayIndex = new Date().getDate() % SERENITY_MESSAGES.length;
   return SERENITY_MESSAGES[dayIndex];
 }
@@ -672,10 +678,13 @@ export default function HomeMainScreen() {
           </View>
         </View>
 
-        <View style={styles.serenityTicker} accessibilityLabel={serenityMessage}>
+        <View
+          style={styles.serenityTicker}
+          accessibilityLabel={language === 'wo' ? serenityMessage.wo : serenityMessage.fr}
+        >
           <MaterialCommunityIcons name="weather-night" size={16} color={BASE.deepGreen} />
           <Text style={styles.serenityTickerText} numberOfLines={1}>
-            {serenityMessage}
+            {language === 'wo' ? serenityMessage.wo : serenityMessage.fr}
           </Text>
         </View>
 
