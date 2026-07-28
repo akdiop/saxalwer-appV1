@@ -42,15 +42,30 @@ type Doctor = {
   name: string;
   specialty: string;
   location: string;
-  phone: string;
-  schedule: string;
-  rating: number;
-  distance: string;
-  languages: string[];
-  acceptsInsurance: boolean;
   themes: string[];
-  verified?: boolean;
+  // Champs non garantis pour les entrées sourcées du tableau de l'Ordre :
+  // le tableau public ne fournit ni téléphone, ni horaires, ni note, ni
+  // langues parlées, ni statut assurance. On ne les invente jamais pour une
+  // personne réelle et identifiable — ces champs restent absents tant
+  // qu'ils n'ont pas été confirmés directement par la ou le professionnel.
+  phone?: string;
+  schedule?: string;
+  rating?: number;
+  distance?: string;
+  languages?: string[];
+  acceptsInsurance?: boolean;
+  // Deux statuts distincts, volontairement séparés :
+  // - identityVerified : nom/spécialité confrontés au tableau public de
+  //   l'Ordre des Médecins du Sénégal (ordremedecins.sn/tableau).
+  // - contactVerified : téléphone/horaires confirmés directement par la
+  //   ou le professionnel via une fiche de coordonnées signée. Une identité
+  //   vérifiée ne garantit pas que ces coordonnées précises sont exactes.
+  identityVerified?: boolean;
+  contactVerified?: boolean;
   womanProvider?: boolean;
+  // Numéro d'inscription au tableau de l'Ordre des Médecins du Sénégal 2025,
+  // affiché pour tracer la source d'une identité vérifiée.
+  registryNumber?: string;
 };
 
 const SPECIALTIES: SpecialtyOption[] = [
@@ -91,7 +106,8 @@ const DOCTORS: Doctor[] = [
     languages: ['Français', 'Wolof'],
     acceptsInsurance: true,
     themes: ['cycle', 'grossesse', 'contraception', 'ist'],
-    verified: false,
+    identityVerified: false,
+    contactVerified: false,
   },
   {
     id: 2,
@@ -105,7 +121,8 @@ const DOCTORS: Doctor[] = [
     languages: ['Français', 'Wolof', 'Sérère'],
     acceptsInsurance: true,
     themes: ['grossesse', 'cycle', 'contraception'],
-    verified: false,
+    identityVerified: false,
+    contactVerified: false,
   },
   {
     id: 3,
@@ -119,7 +136,8 @@ const DOCTORS: Doctor[] = [
     languages: ['Français'],
     acceptsInsurance: true,
     themes: ['menopause', 'fertilite', 'cycle'],
-    verified: false,
+    identityVerified: false,
+    contactVerified: false,
   },
   {
     id: 4,
@@ -133,7 +151,8 @@ const DOCTORS: Doctor[] = [
     languages: ['Français', 'Wolof'],
     acceptsInsurance: false,
     themes: ['mental', 'grossesse'],
-    verified: false,
+    identityVerified: false,
+    contactVerified: false,
   },
   {
     id: 5,
@@ -147,7 +166,8 @@ const DOCTORS: Doctor[] = [
     languages: ['Français', 'Wolof'],
     acceptsInsurance: true,
     themes: ['cycle', 'ist', 'contraception'],
-    verified: false,
+    identityVerified: false,
+    contactVerified: false,
   },
   {
     id: 6,
@@ -161,7 +181,8 @@ const DOCTORS: Doctor[] = [
     languages: ['Français', 'Wolof', 'Peul'],
     acceptsInsurance: true,
     themes: ['grossesse', 'menopause', 'fertilite'],
-    verified: false,
+    identityVerified: false,
+    contactVerified: false,
   },
   {
     id: 7,
@@ -175,7 +196,8 @@ const DOCTORS: Doctor[] = [
     languages: ['Français', 'Wolof'],
     acceptsInsurance: true,
     themes: ['cycle', 'grossesse', 'ist', 'fertilite', 'contraception'],
-    verified: false,
+    identityVerified: false,
+    contactVerified: false,
   },
   {
     id: 8,
@@ -189,7 +211,8 @@ const DOCTORS: Doctor[] = [
     languages: ['Français', 'Wolof', 'Anglais'],
     acceptsInsurance: true,
     themes: ['cycle', 'menopause'],
-    verified: false,
+    identityVerified: false,
+    contactVerified: false,
   },
   {
     id: 9,
@@ -203,7 +226,8 @@ const DOCTORS: Doctor[] = [
     languages: ['Français', 'Wolof'],
     acceptsInsurance: false,
     themes: ['cycle', 'grossesse', 'contraception'],
-    verified: false,
+    identityVerified: false,
+    contactVerified: false,
     womanProvider: true,
   },
   {
@@ -218,7 +242,8 @@ const DOCTORS: Doctor[] = [
     languages: ['Français', 'Wolof'],
     acceptsInsurance: false,
     themes: ['mental', 'vbg'],
-    verified: false,
+    identityVerified: false,
+    contactVerified: false,
     womanProvider: true,
   },
   {
@@ -233,8 +258,193 @@ const DOCTORS: Doctor[] = [
     languages: ['Français'],
     acceptsInsurance: false,
     themes: ['cycle', 'grossesse'],
-    verified: false,
+    identityVerified: false,
+    contactVerified: false,
     womanProvider: false,
+  },
+  // Entrées suivantes (id 12-29) : identité sourcée du tableau public de
+  // l'Ordre des Médecins du Sénégal 2025 (spécialité Gynécologie-Obstétrique).
+  // Aucun téléphone, horaire, note ou langue n'existe dans cette source :
+  // ces champs restent volontairement absents plutôt que fabriqués.
+  {
+    id: 12,
+    name: 'Dr. Rokhaya Thiam Ba',
+    specialty: 'Gynécologie',
+    location: 'GYNEPLUS, 156 B Liberté 6 Extension, Dakar',
+    themes: ['cycle', 'grossesse', 'contraception', 'ist', 'fertilite'],
+    identityVerified: true,
+    contactVerified: false,
+    registryNumber: '928',
+  },
+  {
+    id: 13,
+    name: 'Dr. Abdou Ndiaye',
+    specialty: 'Gynécologie',
+    location: 'Clinique Darou Salem, Golf Sud Hamo 1 N°S/4, Dakar',
+    themes: ['cycle', 'grossesse', 'contraception', 'ist', 'fertilite'],
+    identityVerified: true,
+    contactVerified: false,
+    registryNumber: '1573',
+  },
+  {
+    id: 14,
+    name: 'Dr. Mame Rose Sall',
+    specialty: 'Gynécologie',
+    location: 'Clinique Marose, Ouakam Gouye Sor, Dakar',
+    themes: ['cycle', 'grossesse', 'contraception', 'ist', 'fertilite'],
+    identityVerified: true,
+    contactVerified: false,
+    registryNumber: '1705',
+  },
+  {
+    id: 15,
+    name: 'Dr. Aminata Diagne',
+    specialty: 'Gynécologie',
+    location: "Cabinet Médical Fémina, Patte d'Oie Bulders, Dakar",
+    themes: ['cycle', 'grossesse', 'contraception', 'ist', 'fertilite'],
+    identityVerified: true,
+    contactVerified: false,
+    registryNumber: '1611',
+  },
+  {
+    id: 16,
+    name: 'Dr. Yacine Ba',
+    specialty: 'Gynécologie',
+    location: 'Cabinet Médical Mame Diarra, Avenue Cheikh Ahmadou Bamba (face Lycée Kennedy), Dakar',
+    themes: ['cycle', 'grossesse', 'contraception', 'ist', 'fertilite'],
+    identityVerified: true,
+    contactVerified: false,
+    registryNumber: '807',
+  },
+  {
+    id: 17,
+    name: 'Dr. Ndèye Gnagna Fall',
+    specialty: 'Gynécologie',
+    location: 'Clinique Thierno Kandji, Hamo I Golf Sud, Dakar',
+    themes: ['cycle', 'grossesse', 'contraception', 'ist', 'fertilite'],
+    identityVerified: true,
+    contactVerified: false,
+    registryNumber: '782',
+  },
+  {
+    id: 18,
+    name: 'Dr. Abdoulaye Diop',
+    specialty: 'Gynécologie',
+    location: 'Clinique Nest, 64 Liberté 6 Extension, Dakar',
+    themes: ['cycle', 'grossesse', 'contraception', 'ist', 'fertilite'],
+    identityVerified: true,
+    contactVerified: false,
+    registryNumber: '1596',
+  },
+  {
+    id: 19,
+    name: 'Dr. Seynabou Bop Moctar Beye',
+    specialty: 'Gynécologie',
+    location: 'Cabinet Médical Darou Rahmane, Cité Sotrac Mermoz, Dakar',
+    themes: ['cycle', 'grossesse', 'contraception', 'ist', 'fertilite'],
+    identityVerified: true,
+    contactVerified: false,
+    registryNumber: '962',
+  },
+  {
+    id: 20,
+    name: 'Dr. Mamadou Niang',
+    specialty: 'Gynécologie',
+    location: 'Polyclinique Cheikh El Hadji Malick Sy, Liberté III, Dakar',
+    themes: ['cycle', 'grossesse', 'contraception', 'ist', 'fertilite'],
+    identityVerified: true,
+    contactVerified: false,
+    registryNumber: '798',
+  },
+  {
+    id: 21,
+    name: 'Dr. Aminata Toure Haïdara',
+    specialty: 'Gynécologie',
+    location: 'CMCO — Complexe Médical de la Corniche Ouest, Fann Résidence, Dakar',
+    themes: ['cycle', 'grossesse', 'contraception', 'ist', 'fertilite'],
+    identityVerified: true,
+    contactVerified: false,
+    registryNumber: '1314',
+  },
+  {
+    id: 22,
+    name: 'Dr. Cheikh Ndoye',
+    specialty: 'Gynécologie',
+    location: 'Clinique La Sagesse, Avenue Félix Boigny, Thiès',
+    themes: ['cycle', 'grossesse', 'contraception', 'ist', 'fertilite'],
+    identityVerified: true,
+    contactVerified: false,
+    registryNumber: '1344',
+  },
+  {
+    id: 23,
+    name: 'Dr. Karl Guedje Faye',
+    specialty: 'Gynécologie',
+    location: 'Clinique Emmaüs, RN1, Mbour',
+    themes: ['cycle', 'grossesse', 'contraception', 'ist', 'fertilite'],
+    identityVerified: true,
+    contactVerified: false,
+    registryNumber: '1686',
+  },
+  {
+    id: 24,
+    name: 'Dr. Salif Diallo',
+    specialty: 'Gynécologie',
+    location: 'CHR de Kolda',
+    themes: ['cycle', 'grossesse', 'contraception', 'ist', 'fertilite'],
+    identityVerified: true,
+    contactVerified: false,
+    registryNumber: '2544',
+  },
+  {
+    id: 25,
+    name: 'Dr. Assane Ndoye',
+    specialty: 'Gynécologie',
+    location: 'Hôpital Régional de Ziguinchor',
+    themes: ['cycle', 'grossesse', 'contraception', 'ist', 'fertilite'],
+    identityVerified: true,
+    contactVerified: false,
+    registryNumber: '3060',
+  },
+  {
+    id: 26,
+    name: 'Dr. Fatou Mbaye Ndiaye',
+    specialty: 'Gynécologie',
+    location: 'CHR de Saint-Louis',
+    themes: ['cycle', 'grossesse', 'contraception', 'ist', 'fertilite'],
+    identityVerified: true,
+    contactVerified: false,
+    registryNumber: '2565',
+  },
+  {
+    id: 27,
+    name: 'Dr. El Hadji Daouda Sy',
+    specialty: 'Gynécologie',
+    location: 'CHR El Hadji Ibrahima Niasse, Kaolack',
+    themes: ['cycle', 'grossesse', 'contraception', 'ist', 'fertilite'],
+    identityVerified: true,
+    contactVerified: false,
+    registryNumber: '3440',
+  },
+  {
+    id: 28,
+    name: 'Dr. Cheikh Diao',
+    specialty: 'Gynécologie',
+    location: 'CHR de Thiès',
+    themes: ['cycle', 'grossesse', 'contraception', 'ist', 'fertilite'],
+    identityVerified: true,
+    contactVerified: false,
+    registryNumber: '2966',
+  },
+  {
+    id: 29,
+    name: 'Dr. Awa Mou Mapeinda Gueye',
+    specialty: 'Gynécologie',
+    location: 'CHR de Diourbel',
+    themes: ['cycle', 'grossesse', 'contraception', 'ist', 'fertilite'],
+    identityVerified: true,
+    contactVerified: false,
+    registryNumber: '3129',
   },
 ];
 
@@ -337,8 +547,9 @@ function ProvidersModuleContent() {
       const matchesSpecialty =
         selectedSpecialty === 'Tous' || doctor.specialty === selectedSpecialty;
       const matchesTheme = selectedTheme === 'all' || doctor.themes.includes(selectedTheme);
-      const matchesLanguage = selectedLang === 'Tous' || doctor.languages.includes(selectedLang);
-      const matchesInsurance = !insuranceOnly || doctor.acceptsInsurance;
+      const matchesLanguage =
+        selectedLang === 'Tous' || (doctor.languages?.includes(selectedLang) ?? false);
+      const matchesInsurance = !insuranceOnly || !!doctor.acceptsInsurance;
       const matchesWoman = !womanOnly || !!doctor.womanProvider;
       const matchesSearch =
         query.length === 0 ||
@@ -380,22 +591,29 @@ function ProvidersModuleContent() {
     setWomanOnly((prev) => !prev);
   };
 
-  const handleCallPress = async (phone: string) => {
-    // Ces profils sont fictifs (voir le bandeau en haut de l'écran) : sans
-    // cette confirmation, "Appeler" compose directement un vrai numéro
-    // sénégalais qui ne correspond à personne de ce répertoire.
-    const confirmed = await confirmAction({
-      title: isWo ? 'Profil bii ay misaal la' : 'Ce profil est un exemple',
-      message: isWo
-        ? "Doktoor bii amul ci wóor, numero tel bii du wóor moom. Dangaa bëgg woo dof?"
-        : "Ce médecin est un profil de démonstration : ce numéro ne le/la joindra pas réellement. Veux-tu quand même appeler ce numéro ?",
-      confirmLabel: isWo ? 'Woo dof' : 'Appeler quand même',
-    });
-    if (!confirmed) {
+  const handleCallPress = async (doctor: Doctor) => {
+    if (!doctor.phone) {
       return;
     }
 
-    const telUrl = 'tel:' + phone;
+    // Tant que les coordonnées n'ont pas été confirmées directement par la
+    // ou le professionnel (fiche de coordonnées signée), "Appeler" pourrait
+    // composer un numéro qui ne le/la joindra pas réellement — même quand
+    // l'identité, elle, est déjà vérifiée auprès de l'Ordre des Médecins.
+    if (!doctor.contactVerified) {
+      const confirmed = await confirmAction({
+        title: isWo ? 'Coordonnées bu ñu wóorale' : 'Coordonnées non confirmées',
+        message: isWo
+          ? "Numero tel bii amagul confirmation direkt ci doktoor bi. Dangaa bëgg woo dof?"
+          : "Ce numéro n'a pas encore été confirmé directement par ce professionnel. Veux-tu quand même appeler ce numéro ?",
+        confirmLabel: isWo ? 'Woo dof' : 'Appeler quand même',
+      });
+      if (!confirmed) {
+        return;
+      }
+    }
+
+    const telUrl = 'tel:' + doctor.phone;
     if (await Linking.canOpenURL(telUrl)) {
       await Linking.openURL(telUrl);
       return;
@@ -493,12 +711,12 @@ function ProvidersModuleContent() {
 
         <View style={styles.disclaimerCard}>
           <Text style={styles.disclaimerTitle}>
-            {isWo ? 'Leeral bu am solo' : 'Répertoire de démonstration'}
+            {isWo ? 'Leeral bu am solo' : 'Répertoire en cours de constitution'}
           </Text>
           <Text style={styles.disclaimerText}>
             {isWo
-              ? "Répertoire bii ay misaal rekk la, ñu defaratul ak vrai doktoor yu firndeel. Tur yi, coordonnées yi ak numero telefon yi du seen wóor — bul woo leen di xaar ne dinañu la tontu."
-              : "Ce répertoire contient des profils fictifs à titre d'exemple, pas des professionnels de santé réels et vérifiés. Les noms, coordonnées et numéros de téléphone ne correspondent à personne — n'appelle pas en t'attendant à joindre un vrai médecin. Pour un besoin réel, utilise plutôt l'onglet Carte, où les centres de santé ont été vérifiés."}
+              ? "Sunu répertoire dafay sos ci ñaari étape : identité bi ñu ngi ko seetlu ci tableau public bu Ordre des Médecins bi, te coordonnées yi (telefon, waxtu) dañu leen di wóorale direkt ak doktoor bi balaa ñu leen publier. Profils yu am badge 'Wóor na' ñoo aju ci nit ñu wóor ñu bind ci tableau bu Ordre 2025 — waaye telefon amu fi ba léegi. Yeneen profils yi (badge 'Ñu ngi ko seetlu') ay misaal rekk lañu. Ngir soxla bu wóor, jëfandikoo Kàrt bi, fu centre de santé yi ñu ngi ko wóorale."
+              : "Ce répertoire est en cours de constitution en deux temps : l'identité est vérifiée à partir du tableau public de l'Ordre des Médecins du Sénégal, puis les coordonnées (téléphone, horaires) sont confirmées directement avec chaque professionnel avant publication. Les profils marqués « Vérifié » correspondent à de vraies personnes inscrites au tableau de l'Ordre 2025, mais aucun numéro n'est encore affiché pour elles. Les autres profils (badge « Vérification en cours ») restent des exemples illustratifs. Pour un besoin réel, utilise plutôt l'onglet Carte, où les centres de santé ont été vérifiés."}
           </Text>
         </View>
 
@@ -683,7 +901,7 @@ function ProvidersModuleContent() {
                         <Text style={styles.doctorName}>{doctor.name}</Text>
                         <VerifiedBadge
                           size="small"
-                          status={doctor.verified ? 'verified' : 'pending'}
+                          status={doctor.identityVerified ? 'verified' : 'pending'}
                         />
                       </View>
 
@@ -691,11 +909,29 @@ function ProvidersModuleContent() {
                         <Text style={styles.specialtyTagText}>{doctor.specialty}</Text>
                       </View>
 
-                      <View style={styles.ratingRow}>
-                        <MaterialCommunityIcons name="star" size={13} color={colors.gold} />
-                        <Text style={styles.ratingText}>{doctor.rating.toFixed(1)}</Text>
-                        <Text style={styles.distanceText}>· {doctor.distance}</Text>
-                      </View>
+                      {doctor.rating !== undefined || doctor.distance !== undefined ? (
+                        <View style={styles.ratingRow}>
+                          {doctor.rating !== undefined ? (
+                            <>
+                              <MaterialCommunityIcons name="star" size={13} color={colors.gold} />
+                              <Text style={styles.ratingText}>{doctor.rating.toFixed(1)}</Text>
+                            </>
+                          ) : null}
+                          {doctor.distance !== undefined ? (
+                            <Text style={styles.distanceText}>
+                              {doctor.rating !== undefined ? '· ' : ''}
+                              {doctor.distance}
+                            </Text>
+                          ) : null}
+                        </View>
+                      ) : null}
+
+                      {doctor.registryNumber ? (
+                        <Text style={styles.registryText}>
+                          {isWo ? 'Tableau bu Ordre 2025' : "Tableau de l'Ordre 2025"} · N°
+                          {doctor.registryNumber}
+                        </Text>
+                      ) : null}
                     </View>
                   </View>
 
@@ -727,31 +963,48 @@ function ProvidersModuleContent() {
                       <Text style={styles.infoText}>{doctor.location}</Text>
                     </View>
 
-                    <View style={styles.infoRow}>
-                      <MaterialCommunityIcons
-                        name="clock-time-three-outline"
-                        size={17}
-                        color={colors.deepGreen}
-                      />
-                      <Text style={styles.infoText}>{doctor.schedule}</Text>
-                    </View>
+                    {doctor.schedule ? (
+                      <View style={styles.infoRow}>
+                        <MaterialCommunityIcons
+                          name="clock-time-three-outline"
+                          size={17}
+                          color={colors.deepGreen}
+                        />
+                        <Text style={styles.infoText}>{doctor.schedule}</Text>
+                      </View>
+                    ) : null}
 
-                    <View style={styles.infoRow}>
-                      <MaterialCommunityIcons name="earth" size={17} color={colors.terracotta} />
-                      <Text style={styles.infoText}>{doctor.languages.join(', ')}</Text>
-                    </View>
+                    {doctor.languages && doctor.languages.length > 0 ? (
+                      <View style={styles.infoRow}>
+                        <MaterialCommunityIcons name="earth" size={17} color={colors.terracotta} />
+                        <Text style={styles.infoText}>{doctor.languages.join(', ')}</Text>
+                      </View>
+                    ) : null}
+
+                    {!doctor.contactVerified && (
+                      <View style={styles.infoRow}>
+                        <MaterialCommunityIcons name="alert-circle-outline" size={17} color={colors.terracotta} />
+                        <Text style={[styles.infoText, styles.contactPendingText]}>
+                          {isWo
+                            ? 'Coordonnées yi ñu ngi leen di seetlu ak doktoor bi'
+                            : 'Coordonnées en cours de confirmation avec ce professionnel'}
+                        </Text>
+                      </View>
+                    )}
                   </View>
 
                   <View style={styles.actionsRow}>
-                    <Pressable
-                      style={({ pressed }) => [styles.callBtn, pressed && styles.pressedBtn]}
-                      onPress={() => {
-                        void handleCallPress(doctor.phone);
-                      }}
-                    >
-                      <MaterialCommunityIcons name="phone" size={16} color={colors.white} />
-                      <Text style={styles.callBtnText}>{isWo ? 'Woote' : 'Appeler'}</Text>
-                    </Pressable>
+                    {doctor.phone ? (
+                      <Pressable
+                        style={({ pressed }) => [styles.callBtn, pressed && styles.pressedBtn]}
+                        onPress={() => {
+                          void handleCallPress(doctor);
+                        }}
+                      >
+                        <MaterialCommunityIcons name="phone" size={16} color={colors.white} />
+                        <Text style={styles.callBtnText}>{isWo ? 'Woote' : 'Appeler'}</Text>
+                      </Pressable>
+                    ) : null}
 
                     <Pressable
                       style={({ pressed }) => [styles.locateBtn, pressed && styles.pressedBtn]}
@@ -1192,6 +1445,12 @@ const styles = StyleSheet.create({
     color: 'rgba(74,47,39,0.72)',
     fontSize: 12,
   },
+  registryText: {
+    marginTop: 4,
+    color: 'rgba(74,47,39,0.55)',
+    fontSize: 10,
+    fontStyle: 'italic',
+  },
   themesRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -1227,6 +1486,11 @@ const styles = StyleSheet.create({
     flex: 1,
     color: colors.cocoaDark,
     fontSize: 13,
+  },
+  contactPendingText: {
+    color: colors.terracotta,
+    fontStyle: 'italic',
+    fontSize: 12,
   },
   actionsRow: {
     flexDirection: 'row',
