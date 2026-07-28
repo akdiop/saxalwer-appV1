@@ -144,6 +144,7 @@ export function SymptomLogger({
         </Pressable>
       </View>
       <ScrollView
+        style={styles.scrollView}
         contentContainerStyle={styles.scrollContent}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
@@ -296,6 +297,7 @@ export default SymptomLogger;
 
 const styles = StyleSheet.create({
   wrap: {
+    flex: 1,
     backgroundColor: C.warmWhite,
     borderRadius: 20,
     paddingVertical: 0,
@@ -333,11 +335,13 @@ const styles = StyleSheet.create({
     fontWeight: '500',
     marginLeft: 2,
   },
+  scrollView: {
+    flex: 1,
+  },
   scrollContent: {
     paddingHorizontal: 18,
     paddingTop: 8,
     paddingBottom: 18,
-    minHeight: 400,
   },
   titleRow: {
     flexDirection: "row",
