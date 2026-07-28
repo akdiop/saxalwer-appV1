@@ -1,7 +1,7 @@
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 import type { CycleData, LifeSituation, NotificationPreferences, NotifFrequency, PregnancyData } from '../context/appcontext';
-import { getNextPeriodDate, getPredictedOvulationDate } from './cyclePredictions';
+import { dayInCycle, getNextPeriodDate, getPredictedOvulationDate } from './cyclePredictions';
 
 // Le web n'a pas d'implémentation native pour ce module ; l'appeler tout de
 // même au chargement y ferait planter l'app entière (effet de bord au niveau
@@ -32,7 +32,58 @@ const NOTIF_IDS = {
 	orientationReminder: 'saxalwer-orientation-reminder',
 } as const;
 
-const ALL_IDS = Object.values(NOTIF_IDS);
+// Aperçu quotidien façon Flo ("jour 2 : tu pourrais avoir des crampes") sur
+// les 7 prochains jours. Un identifiant fixe par décalage (pas par date) pour
+// que reprogrammer remplace toujours la même notification au lieu d'empiler.
+const CYCLE_HINT_DAYS = 7;
+const CYCLE_HINT_IDS = Array.from({ length: CYCLE_HINT_DAYS }, (_, i) => `saxalwer-cycle-hint-${i}`);
+
+const ALL_IDS = [...Object.values(NOTIF_IDS), ...CYCLE_HINT_IDS];
+
+/**
+ * Aperçu court et non alarmiste du symptôme le plus fréquent pour un jour de
+ * cycle donné — inspiré des notifications quotidiennes de Flo. Reste
+ * volontairement générique ("possible", "souvent") : ce n'est pas un
+ * diagnostic, juste un repère pour anticiper.
+ */
+function getCycleDayHint(cycleDay: number, wo: boolean): string | null {
+	if (cycleDay === 1) {
+		return wo
+			? 'Bés 1 : mettit yi dañuy faral di gën a tar tey. Yoot ci biir mën na dimbali.'
+			: 'Jour 1 : les crampes sont souvent les plus intenses aujourd’hui. Une bouillotte peut aider.';
+	}
+	if (cycleDay === 2) {
+		return wo
+			? 'Bés 2 : mën nga yëg mettit walla tàyyeel tey.'
+			: 'Jour 2 : tu pourrais ressentir des crampes ou de la fatigue aujourd’hui.';
+	}
+	if (cycleDay === 3) {
+		return wo
+			? 'Bés 3 : sa flux dafay faral di wàññi. Ame ndox bu bari.'
+			: 'Jour 3 : le flux commence souvent à s’alléger. Continue de bien t’hydrater.';
+	}
+	if (cycleDay === 4 || cycleDay === 5) {
+		return wo
+			? 'Sa règles yi dañuy faral di jeex. Topp sa boppam ak noflaay.'
+			: 'Tes règles touchent souvent à leur fin. Sois douce avec toi-même.';
+	}
+	if (cycleDay >= 6 && cycleDay <= 13) {
+		return wo
+			? 'Sa doole dafay faral di dellusi ci bés yii ñëw.'
+			: 'Ton énergie remonte généralement dans les jours qui viennent.';
+	}
+	if (cycleDay >= 14 && cycleDay <= 16) {
+		return wo
+			? 'Mën nga yëg metit bu ndaw ci wetu biir walla doole bu gën a bare — sa waxtu bu gën a fertile la.'
+			: 'Tu pourrais ressentir une légère douleur d’un côté du bas-ventre ou plus d’énergie — c’est ta fenêtre fertile.';
+	}
+	if (cycleDay >= 17) {
+		return wo
+			? 'Biir buy foof, sensibilité walla tàyyeel dañuy faral di am balaa règles yi.'
+			: 'Ballonnements, sensibilité ou irritabilité sont possibles avant tes règles.';
+	}
+	return null;
+}
 
 export async function ensureNotificationPermission(): Promise<boolean> {
 	// Les notifications locales programmées (expo-notifications) ciblent
@@ -120,6 +171,26 @@ export async function scheduleAllNotifications(params: {
 					trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: reminderDate },
 				});
 			}
+		}
+
+		// Aperçu quotidien façon Flo pour les prochains jours, à partir du jour
+		// de cycle réel (et non d'une simple date) — cohérent avec la phase
+		// affichée dans Suivi du cycle (screens/tracker.tsx).
+		for (let offset = 0; offset < CYCLE_HINT_DAYS; offset += 1) {
+			const hintDate = new Date(today.getTime() + offset * 86400000);
+			const cycleDay = dayInCycle(hintDate, cycleData.lastPeriodDate, cycleLength);
+			const hint = cycleDay ? getCycleDayHint(cycleDay, wo) : null;
+			if (!hint) continue;
+
+			const fireDate = new Date(hintDate);
+			fireDate.setHours(8, 0, 0, 0);
+			if (fireDate.getTime() <= Date.now()) continue;
+
+			await Notifications.scheduleNotificationAsync({
+				identifier: CYCLE_HINT_IDS[offset],
+				content: { title: wo ? 'SaxalWér' : 'SaxalWér', body: hint },
+				trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: fireDate },
+			});
 		}
 	}
 

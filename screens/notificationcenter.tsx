@@ -6,6 +6,7 @@ import {
     SafeAreaView,
     ScrollView,
     StyleSheet,
+    Switch,
     Text,
     View,
 } from 'react-native';
@@ -357,28 +358,55 @@ export default function NotificationCenterPage() {
               const isExpanded = expandedFreq === cat.id;
               return (
                 <View key={cat.id} style={[styles.prefRowWrap, i < CATEGORIES.length - 1 && styles.prefRowDivider]}>
-                  <Pressable
-                    style={styles.prefRow}
-                    onPress={() => {
-                      if (!enabled) {
-                        setNotificationPreferences({ ...notificationPreferences, [cat.id]: true });
+                  <View style={styles.prefRow}>
+                    <Pressable
+                      style={styles.prefRowMain}
+                      disabled={!enabled}
+                      onPress={() => setExpandedFreq(isExpanded ? null : cat.id)}
+                      accessibilityRole="button"
+                      accessibilityLabel={
+                        wo
+                          ? `Yaatuwaay bu ${cat.labelWo}`
+                          : `Fréquence de ${cat.labelFr}`
                       }
-                      setExpandedFreq(isExpanded ? null : cat.id);
-                    }}
-                  >
-                    <View style={[styles.prefIconWrap, { backgroundColor: enabled ? `${cat.color}20` : `${C.cocoa}10` }]}>
-                      <CatIcon iconSet={cat.iconSet} icon={cat.icon as string} color={enabled ? cat.color : `${C.cocoa}70`} size={14} />
-                    </View>
-                    <Text style={[styles.prefTitle, !enabled && styles.prefTitleMuted]}>{wo ? cat.labelWo : cat.labelFr}</Text>
+                    >
+                      <View style={[styles.prefIconWrap, { backgroundColor: enabled ? `${cat.color}20` : `${C.cocoa}10` }]}>
+                        <CatIcon iconSet={cat.iconSet} icon={cat.icon as string} color={enabled ? cat.color : `${C.cocoa}70`} size={14} />
+                      </View>
+                      <Text style={[styles.prefTitle, !enabled && styles.prefTitleMuted]}>{wo ? cat.labelWo : cat.labelFr}</Text>
+                    </Pressable>
                     <View style={styles.prefRight}>
                       {enabled ? (
-                        <Text style={[styles.prefFreq, { color: cat.color }]}>{wo ? FREQ_LABELS[currentFreq].wo : FREQ_LABELS[currentFreq].fr}</Text>
+                        <Pressable
+                          onPress={() => setExpandedFreq(isExpanded ? null : cat.id)}
+                          style={styles.prefFreqBtn}
+                          accessibilityRole="button"
+                          accessibilityLabel={wo ? 'Ubbil tannéef yu yaatuwaay' : 'Voir les choix de fréquence'}
+                        >
+                          <Text style={[styles.prefFreq, { color: cat.color }]}>{wo ? FREQ_LABELS[currentFreq].wo : FREQ_LABELS[currentFreq].fr}</Text>
+                          <Feather name={isExpanded ? 'chevron-down' : 'chevron-right'} size={14} color="rgba(74,47,39,0.45)" />
+                        </Pressable>
                       ) : (
                         <Text style={styles.prefDisabled}>{wo ? 'Tedd' : 'Desactive'}</Text>
                       )}
-                      <Feather name={isExpanded ? 'chevron-down' : 'chevron-right'} size={14} color="rgba(74,47,39,0.45)" />
+                      <Switch
+                        value={enabled}
+                        onValueChange={(value) => {
+                          setNotificationPreferences({ ...notificationPreferences, [cat.id]: value });
+                          if (!value) {
+                            setExpandedFreq((current) => (current === cat.id ? null : current));
+                          }
+                        }}
+                        trackColor={{ false: 'rgba(74,47,39,0.15)', true: `${cat.color}80` }}
+                        thumbColor={enabled ? cat.color : '#FFFFFF'}
+                        accessibilityLabel={
+                          wo
+                            ? (enabled ? `Fongi fattali ${cat.labelWo}` : `Ubbil fattali ${cat.labelWo}`)
+                            : (enabled ? `Désactiver les notifications ${cat.labelFr}` : `Activer les notifications ${cat.labelFr}`)
+                        }
+                      />
                     </View>
-                  </Pressable>
+                  </View>
 
                   {isExpanded ? (
                     <View style={styles.freqSelectorRow}>
@@ -604,7 +632,9 @@ const styles = StyleSheet.create({
   },
   prefRowWrap: { paddingVertical: 2 },
   prefRowDivider: { borderBottomWidth: 1, borderBottomColor: 'rgba(26,60,52,0.06)' },
-  prefRow: { flexDirection: 'row', alignItems: 'center', gap: 9, paddingVertical: 7 },
+  prefRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 9, paddingVertical: 7 },
+  prefRowMain: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 9 },
+  prefFreqBtn: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   prefIconWrap: {
     width: 32,
     height: 32,
