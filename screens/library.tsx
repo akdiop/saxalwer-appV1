@@ -299,12 +299,12 @@ export default function LibraryScreen() {
 
         <View style={styles.disclaimerCard}>
           <Text style={styles.disclaimerTitle}>
-            {wo ? 'Jàngale yu wóor' : 'Contenu vérifié'}
+            {wo ? 'Leeral bu am solo' : 'Statut : vérification en cours'}
           </Text>
           <Text style={styles.disclaimerText}>
             {wo
-              ? 'Jàngale yii ñu ngi leen bind ci sources médicales yu wóor te seetlu ko professionnelles de santé (docteur, sage-femme) — seen tur feeñ na su fekkee ñoo ko bind. Xam-xam bu bari la, du diagnostic bu jëm ci yow rekk.'
-              : "Les articles de cette bibliothèque sont rédigés à partir de sources médicales fiables et relus par des professionnelles de santé (médecins, sages-femmes) — leur nom est indiqué comme autrice quand c'est le cas. Cela reste de l'information générale, pas un diagnostic personnalisé."}
+              ? 'Jàngale yii ñu ngi leen di yokk te seetaat. Dinañu leen jox validation ak médecins ak professionnels de santé ci kanam.'
+              : 'Les contenus de cette bibliothèque sont encore en cours de vérification. Ils seront progressivement relus et validés par des professionnels de santé.'}
           </Text>
         </View>
 

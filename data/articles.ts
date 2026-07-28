@@ -8704,7 +8704,11 @@ function enrichArticle(article: Article): Article {
 		...article,
 		readTime: computeReadTime(article, fullContent),
 		content: fullContent,
-		verified: true,
+		// Les autrices/auteurs nommés (ex. "Dr. Fatou Diallo") sont des
+		// crédits éditoriaux, pas une revue médicale réelle effectuée à ce
+		// jour : ne pas afficher "Vérifié" tant qu'une relecture par de
+		// vraies professionnelles de santé n'a pas eu lieu.
+		verified: false,
 		urgencyLevel: getUrgencyByCategory(article.category),
 	};
 }
