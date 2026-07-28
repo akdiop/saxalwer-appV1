@@ -516,8 +516,8 @@ export default function PersonnalisationScreen() {
     if (primaryGoal && goalMap[primaryGoal]) {
       selectedGoals.push(goalMap[primaryGoal]);
     }
-    if (secondaryGoal && !selectedGoals.includes('bienetre')) {
-      selectedGoals.push('bienetre');
+    if (secondaryGoal && goalMap[secondaryGoal] && !selectedGoals.includes(goalMap[secondaryGoal])) {
+      selectedGoals.push(goalMap[secondaryGoal]);
     }
 
     const resolvedAge = answers.ageRange ?? (age as PersonalizationContext['ageRange']) ?? null;
