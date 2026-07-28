@@ -618,6 +618,12 @@ export function MonContexteBody() {
 							value={localizedValues[item.key]}
 							index={index + 2}
 							progress={entrance}
+							onEdit={() => router.push('/edit-profile' as never)}
+							editLabel={
+								language === 'wo'
+									? `Soppi ${copy.values[item.key]}`
+									: `Modifier ${copy.values[item.key]}`
+							}
 						/>
 					))}
 				</View>
@@ -691,6 +697,8 @@ function ValueCard({
 	index,
 	progress,
 	style,
+	onEdit,
+	editLabel,
 }: {
 	icon: keyof typeof Ionicons.glyphMap;
 	emoji?: string;
@@ -700,6 +708,8 @@ function ValueCard({
 	index: number;
 	progress: Animated.Value;
 	style: unknown;
+	onEdit?: () => void;
+	editLabel?: string;
 }) {
 	return (
 		<Animated.View
@@ -723,6 +733,17 @@ function ValueCard({
 					<Ionicons name={icon} size={18} color={BASE.terracotta} />
 				</View>
 				{emoji ? <Text style={styles.cardEmoji}>{emoji}</Text> : null}
+				{onEdit ? (
+					<Pressable
+						onPress={onEdit}
+						style={styles.cardEditBtn}
+						hitSlop={8}
+						accessibilityRole="button"
+						accessibilityLabel={editLabel || label}
+					>
+						<Ionicons name="pencil" size={13} color={BASE.terracotta} />
+					</Pressable>
+				) : null}
 			</View>
 			<Text style={styles.cardLabel}>{label}</Text>
 			<Text style={styles.cardValue}>{value}</Text>
@@ -883,6 +904,14 @@ const styles = StyleSheet.create({
 	},
 	cardEmoji: {
 		fontSize: 18,
+	},
+	cardEditBtn: {
+		width: 26,
+		height: 26,
+		borderRadius: 13,
+		alignItems: 'center',
+		justifyContent: 'center',
+		backgroundColor: 'rgba(166,93,64,0.1)',
 	},
 	cardLabel: {
 		fontSize: 13,

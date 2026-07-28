@@ -40,16 +40,16 @@ type FaithResource = {
 const FAITH_RESOURCES: FaithResource[] = [
   {
     id: 'christian-fertility',
-    titleFr: 'Christianisme et Fertilite',
+    titleFr: 'Christianisme et Fertilité',
     titleWo: 'Kersa-yalla ak Fertilite',
     contentFr:
-      "La fertilite est vue comme un don de Dieu. La Bible parle d'ouverture a la vie. Il est important de dialoguer avec ton conjoint et avec des conseillers spirituels de confiance pour naviguer les questions de planification familiale dans la foi.",
+      "La fertilité est vue comme un don de Dieu. La Bible parle d'ouverture à la vie. Il est important de dialoguer avec ton conjoint et avec des conseillers spirituels de confiance pour naviguer les questions de planification familiale dans la foi.",
     contentWo:
       'Fertilite mooy baro bu Yalla jox. Bible bi wax na ci ubbeeku dund. Am na solo ci waxale ak sa jekkar ak conseils bu Yalla ci sunu yoon bu njeg.',
     faith: 'christianity',
     icon: 'heart',
     color: '#7A8C5A',
-    category: 'Fertilite & Contraception',
+    category: 'Fertilité & Contraception',
   },
   {
     id: 'islam-fertility',
@@ -62,14 +62,14 @@ const FAITH_RESOURCES: FaithResource[] = [
     faith: 'islam',
     icon: 'moon',
     color: '#4A2F27',
-    category: 'Fertilite & Contraception',
+    category: 'Fertilité & Contraception',
   },
   {
     id: 'christian-pregnancy',
     titleFr: 'Christianisme et Grossesse',
     titleWo: 'Kersa-yalla ak Gatt',
     contentFr:
-      "La grossesse est un moment sacre. Prier, demander conseil aupres de ta communaute chretienne et prendre soin de ton corps et de ton bebe sont essentiels. Dieu t'accompagne a chaque etape.",
+      "La grossesse est un moment sacré. Prier, demander conseil auprès de ta communauté chrétienne et prendre soin de ton corps et de ton bébé sont essentiels. Dieu t'accompagne à chaque étape.",
     contentWo:
       'Gatt mooy jamano bu tann. Takusaan, jel conseil ci sa communaute chretienne ak tangal sa yaram ak sa doom dagnu am solo. Yalla nekk na ci yaw ci jamano bu nekk.',
     faith: 'christianity',
@@ -79,7 +79,7 @@ const FAITH_RESOURCES: FaithResource[] = [
   },
   {
     id: 'islam-pregnancy',
-    titleFr: 'Islam et Maternite',
+    titleFr: 'Islam et Maternité',
     titleWo: 'Islam ak Maternite',
     contentFr:
       "Le Coran honore les mères et les femmes enceintes. L'allaitement est encouragé jusqu'à 2 ans si possible. La période post-partum (Nifas) a des règles spécifiques : demande conseil à un savant.",
@@ -105,7 +105,7 @@ const FAITH_RESOURCES: FaithResource[] = [
   },
   {
     id: 'islam-body',
-    titleFr: 'Islam et Sante Corporelle',
+    titleFr: 'Islam et Santé Corporelle',
     titleWo: 'Islam ak Weru yaram',
     contentFr:
       "Le Prophète (PSL) a dit : \"Ton corps a un droit sur toi\". Protéger ta santé est une obligation religieuse. Le dépistage, la contraception et le soin de soi ne sont pas contraires à l'Islam.",
@@ -234,7 +234,7 @@ function FaithResourcesContent() {
             </Pressable>
 
             <View style={styles.headerTitleWrap}>
-              <Text style={styles.headerTitle}>{wo ? 'Gem-gem ak Wer' : 'Foi & Sante'}</Text>
+              <Text style={styles.headerTitle}>{wo ? 'Gem-gem ak Wer' : 'Foi & Santé'}</Text>
               <Text style={styles.headerSubtitle}>
                 {wo
                   ? 'Liggeey ci kersa-yalla ak weru yaram'
@@ -311,11 +311,11 @@ function FaithResourcesContent() {
               <Text style={styles.footerAssistText}>
                 {wo
                   ? oralMode
-                    ? 'Mode vocal actif'
-                    : 'Mode vocal desactive'
+                    ? 'Mode oral dafa dox'
+                    : 'Mode oral tedd'
                   : oralMode
                     ? 'Mode vocal actif'
-                    : 'Mode vocal desactive'}
+                    : 'Mode vocal désactivé'}
               </Text>
             </View>
           </View>

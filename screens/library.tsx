@@ -40,7 +40,15 @@ const LIFE_STAGES = [
   { label: 'Plénitude', labelWo: 'Sellal', filter: 'mature' },
 ] as const;
 
-const ARTICLE_VERIFICATION_STATUS = 'Vérification en cours';
+// Reflète le vrai statut de l'article (article.verified) au lieu d'un texte
+// figé "Vérification en cours" affiché sur toutes les fiches sans exception,
+// contredisant le bandeau et le badge "Vérifié" de la page article.
+function getVerificationLabel(verified: boolean | undefined, wo: boolean): string {
+  if (verified) {
+    return wo ? 'Wóor na' : 'Vérifié';
+  }
+  return wo ? 'Ñu ngi ko seetlu' : 'Vérification en cours';
+}
 
 const CATEGORIES = [
   { fr: 'Tout', wo: 'Yépp', value: 'Tout' },
@@ -85,7 +93,7 @@ function ArticleRow({
         <View style={styles.articleTopLeft}>
           <Text style={styles.articleCategory}>{wo ? article.categoryWo : article.category}</Text>
           <Text style={styles.articleMeta}>
-            {article.readTime} • {ARTICLE_VERIFICATION_STATUS}
+            {article.readTime} • {getVerificationLabel(article.verified, wo)}
           </Text>
         </View>
         <Pressable
@@ -291,7 +299,7 @@ export default function LibraryScreen() {
 
         <View style={styles.disclaimerCard}>
           <Text style={styles.disclaimerTitle}>
-            {wo ? 'Leeral bu am solo' : 'Statut: vérification en cours'}
+            {wo ? 'Leeral bu am solo' : 'Statut : vérification en cours'}
           </Text>
           <Text style={styles.disclaimerText}>
             {wo
@@ -423,7 +431,7 @@ export default function LibraryScreen() {
               {wo ? featuredArticle.descriptionWo : featuredArticle.description}
             </Text>
             <View style={styles.featuredMetaRow}>
-              <Text style={styles.featuredMetaText}>{ARTICLE_VERIFICATION_STATUS}</Text>
+              <Text style={styles.featuredMetaText}>{getVerificationLabel(featuredArticle.verified, wo)}</Text>
               <Text style={styles.featuredMetaDivider}>•</Text>
               <Text style={styles.featuredMetaText}>{featuredArticle.readTime}</Text>
             </View>
