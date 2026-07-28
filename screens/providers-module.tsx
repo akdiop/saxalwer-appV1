@@ -49,7 +49,14 @@ type Doctor = {
   languages: string[];
   acceptsInsurance: boolean;
   themes: string[];
-  verified?: boolean;
+  // Deux statuts distincts, volontairement séparés :
+  // - identityVerified : nom/spécialité confrontés au tableau public de
+  //   l'Ordre des Médecins du Sénégal (ordremedecins.sn/tableau).
+  // - contactVerified : téléphone/horaires confirmés directement par la
+  //   ou le professionnel via une fiche de coordonnées signée. Une identité
+  //   vérifiée ne garantit pas que ces coordonnées précises sont exactes.
+  identityVerified?: boolean;
+  contactVerified?: boolean;
   womanProvider?: boolean;
 };
 
@@ -91,7 +98,8 @@ const DOCTORS: Doctor[] = [
     languages: ['Français', 'Wolof'],
     acceptsInsurance: true,
     themes: ['cycle', 'grossesse', 'contraception', 'ist'],
-    verified: false,
+    identityVerified: false,
+    contactVerified: false,
   },
   {
     id: 2,
@@ -105,7 +113,8 @@ const DOCTORS: Doctor[] = [
     languages: ['Français', 'Wolof', 'Sérère'],
     acceptsInsurance: true,
     themes: ['grossesse', 'cycle', 'contraception'],
-    verified: false,
+    identityVerified: false,
+    contactVerified: false,
   },
   {
     id: 3,
@@ -119,7 +128,8 @@ const DOCTORS: Doctor[] = [
     languages: ['Français'],
     acceptsInsurance: true,
     themes: ['menopause', 'fertilite', 'cycle'],
-    verified: false,
+    identityVerified: false,
+    contactVerified: false,
   },
   {
     id: 4,
@@ -133,7 +143,8 @@ const DOCTORS: Doctor[] = [
     languages: ['Français', 'Wolof'],
     acceptsInsurance: false,
     themes: ['mental', 'grossesse'],
-    verified: false,
+    identityVerified: false,
+    contactVerified: false,
   },
   {
     id: 5,
@@ -147,7 +158,8 @@ const DOCTORS: Doctor[] = [
     languages: ['Français', 'Wolof'],
     acceptsInsurance: true,
     themes: ['cycle', 'ist', 'contraception'],
-    verified: false,
+    identityVerified: false,
+    contactVerified: false,
   },
   {
     id: 6,
@@ -161,7 +173,8 @@ const DOCTORS: Doctor[] = [
     languages: ['Français', 'Wolof', 'Peul'],
     acceptsInsurance: true,
     themes: ['grossesse', 'menopause', 'fertilite'],
-    verified: false,
+    identityVerified: false,
+    contactVerified: false,
   },
   {
     id: 7,
@@ -175,7 +188,8 @@ const DOCTORS: Doctor[] = [
     languages: ['Français', 'Wolof'],
     acceptsInsurance: true,
     themes: ['cycle', 'grossesse', 'ist', 'fertilite', 'contraception'],
-    verified: false,
+    identityVerified: false,
+    contactVerified: false,
   },
   {
     id: 8,
@@ -189,7 +203,8 @@ const DOCTORS: Doctor[] = [
     languages: ['Français', 'Wolof', 'Anglais'],
     acceptsInsurance: true,
     themes: ['cycle', 'menopause'],
-    verified: false,
+    identityVerified: false,
+    contactVerified: false,
   },
   {
     id: 9,
@@ -203,7 +218,8 @@ const DOCTORS: Doctor[] = [
     languages: ['Français', 'Wolof'],
     acceptsInsurance: false,
     themes: ['cycle', 'grossesse', 'contraception'],
-    verified: false,
+    identityVerified: false,
+    contactVerified: false,
     womanProvider: true,
   },
   {
@@ -218,7 +234,8 @@ const DOCTORS: Doctor[] = [
     languages: ['Français', 'Wolof'],
     acceptsInsurance: false,
     themes: ['mental', 'vbg'],
-    verified: false,
+    identityVerified: false,
+    contactVerified: false,
     womanProvider: true,
   },
   {
@@ -233,7 +250,8 @@ const DOCTORS: Doctor[] = [
     languages: ['Français'],
     acceptsInsurance: false,
     themes: ['cycle', 'grossesse'],
-    verified: false,
+    identityVerified: false,
+    contactVerified: false,
     womanProvider: false,
   },
 ];
@@ -380,22 +398,25 @@ function ProvidersModuleContent() {
     setWomanOnly((prev) => !prev);
   };
 
-  const handleCallPress = async (phone: string) => {
-    // Ces profils sont fictifs (voir le bandeau en haut de l'écran) : sans
-    // cette confirmation, "Appeler" compose directement un vrai numéro
-    // sénégalais qui ne correspond à personne de ce répertoire.
-    const confirmed = await confirmAction({
-      title: isWo ? 'Profil bii ay misaal la' : 'Ce profil est un exemple',
-      message: isWo
-        ? "Doktoor bii amul ci wóor, numero tel bii du wóor moom. Dangaa bëgg woo dof?"
-        : "Ce médecin est un profil de démonstration : ce numéro ne le/la joindra pas réellement. Veux-tu quand même appeler ce numéro ?",
-      confirmLabel: isWo ? 'Woo dof' : 'Appeler quand même',
-    });
-    if (!confirmed) {
-      return;
+  const handleCallPress = async (doctor: Doctor) => {
+    // Tant que les coordonnées n'ont pas été confirmées directement par la
+    // ou le professionnel (fiche de coordonnées signée), "Appeler" pourrait
+    // composer un numéro qui ne le/la joindra pas réellement — même quand
+    // l'identité, elle, est déjà vérifiée auprès de l'Ordre des Médecins.
+    if (!doctor.contactVerified) {
+      const confirmed = await confirmAction({
+        title: isWo ? 'Coordonnées bu ñu wóorale' : 'Coordonnées non confirmées',
+        message: isWo
+          ? "Numero tel bii amagul confirmation direkt ci doktoor bi. Dangaa bëgg woo dof?"
+          : "Ce numéro n'a pas encore été confirmé directement par ce professionnel. Veux-tu quand même appeler ce numéro ?",
+        confirmLabel: isWo ? 'Woo dof' : 'Appeler quand même',
+      });
+      if (!confirmed) {
+        return;
+      }
     }
 
-    const telUrl = 'tel:' + phone;
+    const telUrl = 'tel:' + doctor.phone;
     if (await Linking.canOpenURL(telUrl)) {
       await Linking.openURL(telUrl);
       return;
@@ -493,12 +514,12 @@ function ProvidersModuleContent() {
 
         <View style={styles.disclaimerCard}>
           <Text style={styles.disclaimerTitle}>
-            {isWo ? 'Leeral bu am solo' : 'Répertoire de démonstration'}
+            {isWo ? 'Leeral bu am solo' : 'Répertoire en cours de constitution'}
           </Text>
           <Text style={styles.disclaimerText}>
             {isWo
-              ? "Répertoire bii ay misaal rekk la, ñu defaratul ak vrai doktoor yu firndeel. Tur yi, coordonnées yi ak numero telefon yi du seen wóor — bul woo leen di xaar ne dinañu la tontu."
-              : "Ce répertoire contient des profils fictifs à titre d'exemple, pas des professionnels de santé réels et vérifiés. Les noms, coordonnées et numéros de téléphone ne correspondent à personne — n'appelle pas en t'attendant à joindre un vrai médecin. Pour un besoin réel, utilise plutôt l'onglet Carte, où les centres de santé ont été vérifiés."}
+              ? "Sunu répertoire dafay sos ci ñaari étape : identité bi ñu ngi ko seetlu ci tableau public bu Ordre des Médecins bi, te coordonnées yi (telefon, waxtu) dañu leen di wóorale direkt ak doktoor bi balaa ñu leen publier. Ci jamono jii, profils yi fi nekk ay misaal rekk la — bul woo leen di xaar ne dinañu la tontu. Ngir soxla bu wóor, jëfandikoo Kàrt bi, fu centre de santé yi ñu ngi ko wóorale."
+              : "Ce répertoire est en cours de constitution en deux temps : l'identité est vérifiée à partir du tableau public de l'Ordre des Médecins du Sénégal, puis les coordonnées (téléphone, horaires) sont confirmées directement avec chaque professionnel avant publication. En attendant, les profils affichés ici sont des exemples de démonstration — n'appelle pas en t'attendant à joindre un vrai médecin. Pour un besoin réel, utilise plutôt l'onglet Carte, où les centres de santé ont été vérifiés."}
           </Text>
         </View>
 
@@ -683,7 +704,7 @@ function ProvidersModuleContent() {
                         <Text style={styles.doctorName}>{doctor.name}</Text>
                         <VerifiedBadge
                           size="small"
-                          status={doctor.verified ? 'verified' : 'pending'}
+                          status={doctor.identityVerified ? 'verified' : 'pending'}
                         />
                       </View>
 
@@ -740,13 +761,24 @@ function ProvidersModuleContent() {
                       <MaterialCommunityIcons name="earth" size={17} color={colors.terracotta} />
                       <Text style={styles.infoText}>{doctor.languages.join(', ')}</Text>
                     </View>
+
+                    {!doctor.contactVerified && (
+                      <View style={styles.infoRow}>
+                        <MaterialCommunityIcons name="alert-circle-outline" size={17} color={colors.terracotta} />
+                        <Text style={[styles.infoText, styles.contactPendingText]}>
+                          {isWo
+                            ? 'Coordonnées yi ñu ngi leen di seetlu ak doktoor bi'
+                            : 'Coordonnées en cours de confirmation avec ce professionnel'}
+                        </Text>
+                      </View>
+                    )}
                   </View>
 
                   <View style={styles.actionsRow}>
                     <Pressable
                       style={({ pressed }) => [styles.callBtn, pressed && styles.pressedBtn]}
                       onPress={() => {
-                        void handleCallPress(doctor.phone);
+                        void handleCallPress(doctor);
                       }}
                     >
                       <MaterialCommunityIcons name="phone" size={16} color={colors.white} />
@@ -1227,6 +1259,11 @@ const styles = StyleSheet.create({
     flex: 1,
     color: colors.cocoaDark,
     fontSize: 13,
+  },
+  contactPendingText: {
+    color: colors.terracotta,
+    fontStyle: 'italic',
+    fontSize: 12,
   },
   actionsRow: {
     flexDirection: 'row',
