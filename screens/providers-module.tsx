@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import {
     LayoutAnimation,
     Linking,
+    Modal,
     Platform,
     Pressable,
     SafeAreaView,
@@ -690,6 +691,7 @@ function ProvidersModuleContent() {
   const [insuranceOnly, setInsuranceOnly] = useState(false);
   const [womanOnly, setWomanOnly] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [showInfoBubble, setShowInfoBubble] = useState(false);
   const [showFilters, setShowFilters] = useState<boolean>(
     () => getDefaultTheme() !== 'all' || getDefaultSpecialty() !== 'Tous'
   );
@@ -843,21 +845,32 @@ function ProvidersModuleContent() {
               </Text>
             </View>
 
-            <Pressable
-              style={[styles.filterToggle, showFilters && styles.filterToggleActive]}
-              onPress={toggleFilters}
-            >
-              <MaterialCommunityIcons
-                name="filter-variant"
-                size={18}
-                color={showFilters ? colors.white : colors.deepGreen}
-              />
-              {activeFiltersCount > 0 ? (
-                <View style={styles.filterBadge}>
-                  <Text style={styles.filterBadgeText}>{activeFiltersCount}</Text>
-                </View>
-              ) : null}
-            </Pressable>
+            <View style={styles.headerBtnRow}>
+              <Pressable
+                style={styles.infoToggle}
+                onPress={() => setShowInfoBubble(true)}
+                accessibilityRole="button"
+                accessibilityLabel={isWo ? 'Leeral bu am solo' : 'À propos de ce répertoire'}
+              >
+                <MaterialCommunityIcons name="information-outline" size={18} color={colors.copper} />
+              </Pressable>
+
+              <Pressable
+                style={[styles.filterToggle, showFilters && styles.filterToggleActive]}
+                onPress={toggleFilters}
+              >
+                <MaterialCommunityIcons
+                  name="filter-variant"
+                  size={18}
+                  color={showFilters ? colors.white : colors.deepGreen}
+                />
+                {activeFiltersCount > 0 ? (
+                  <View style={styles.filterBadge}>
+                    <Text style={styles.filterBadgeText}>{activeFiltersCount}</Text>
+                  </View>
+                ) : null}
+              </Pressable>
+            </View>
           </View>
 
           <View style={styles.searchRow}>
@@ -884,16 +897,34 @@ function ProvidersModuleContent() {
           </View>
         </View>
 
-        <View style={styles.disclaimerCard}>
-          <Text style={styles.disclaimerTitle}>
-            {isWo ? 'Leeral bu am solo' : 'Répertoire en cours de constitution'}
-          </Text>
-          <Text style={styles.disclaimerText}>
-            {isWo
-              ? "Sunu répertoire dafay sos ci ñaari étape : identité bi ñu ngi ko seetlu ci tableau public bu Ordre des Médecins bi, te coordonnées yi (telefon, waxtu) dañu leen di wóorale direkt ak doktoor bi balaa ñu leen publier. Profils yu am badge 'Wóor na' ñoo aju ci nit ñu wóor ñu bind ci tableau bu Ordre 2025 — waaye telefon amu fi ba léegi. Yeneen profils yi (badge 'Ñu ngi ko seetlu') ay misaal rekk lañu. Ngir soxla bu wóor, jëfandikoo Kàrt bi, fu centre de santé yi ñu ngi ko wóorale."
-              : "Ce répertoire est en cours de constitution en deux temps : l'identité est vérifiée à partir du tableau public de l'Ordre des Médecins du Sénégal, puis les coordonnées (téléphone, horaires) sont confirmées directement avec chaque professionnel avant publication. Les profils marqués « Vérifié » correspondent à de vraies personnes inscrites au tableau de l'Ordre 2025, mais aucun numéro n'est encore affiché pour elles. Les autres profils (badge « Vérification en cours ») restent des exemples illustratifs. Pour un besoin réel, utilise plutôt l'onglet Carte, où les centres de santé ont été vérifiés."}
-          </Text>
-        </View>
+        <Modal
+          visible={showInfoBubble}
+          transparent
+          animationType="fade"
+          onRequestClose={() => setShowInfoBubble(false)}
+        >
+          <Pressable style={styles.infoBubbleOverlay} onPress={() => setShowInfoBubble(false)}>
+            <Pressable style={styles.infoBubbleCard} onPress={() => {}}>
+              <View style={styles.infoBubbleHeader}>
+                <Text style={styles.infoBubbleTitle}>
+                  {isWo ? 'Leeral bu am solo' : 'Répertoire en cours de constitution'}
+                </Text>
+                <Pressable
+                  onPress={() => setShowInfoBubble(false)}
+                  accessibilityRole="button"
+                  accessibilityLabel={isWo ? 'Bind' : 'Fermer'}
+                >
+                  <MaterialCommunityIcons name="close" size={18} color={colors.cocoaDark} />
+                </Pressable>
+              </View>
+              <Text style={styles.infoBubbleText}>
+                {isWo
+                  ? "Sunu répertoire dafay sos ci ñaari étape : identité bi ñu ngi ko seetlu ci tableau public bu Ordre des Médecins bi, te coordonnées yi (telefon, waxtu) dañu leen di wóorale direkt ak doktoor bi balaa ñu leen publier. Profils yu am badge 'Wóor na' ñoo aju ci nit ñu wóor ñu bind ci tableau bu Ordre 2025 — waaye telefon amu fi ba léegi. Yeneen profils yi (badge 'Ñu ngi ko seetlu') ay misaal rekk lañu. Ngir soxla bu wóor, jëfandikoo Kàrt bi, fu centre de santé yi ñu ngi ko wóorale."
+                  : "Ce répertoire est en cours de constitution en deux temps : l'identité est vérifiée à partir du tableau public de l'Ordre des Médecins du Sénégal, puis les coordonnées (téléphone, horaires) sont confirmées directement avec chaque professionnel avant publication. Les profils marqués « Vérifié » correspondent à de vraies personnes inscrites au tableau de l'Ordre 2025, mais aucun numéro n'est encore affiché pour elles. Les autres profils (badge « Vérification en cours ») restent des exemples illustratifs. Pour un besoin réel, utilise plutôt l'onglet Carte, où les centres de santé ont été vérifiés."}
+              </Text>
+            </Pressable>
+          </Pressable>
+        </Modal>
 
         {isOffline ? (
           <NoticeCard
@@ -1245,24 +1276,38 @@ const styles = StyleSheet.create({
     shadowRadius: 8,
     elevation: 2,
   },
-  disclaimerCard: {
-    marginHorizontal: 16,
-    marginBottom: 10,
-    borderRadius: 16,
+  infoBubbleOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(74, 47, 39, 0.35)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 24,
+  },
+  infoBubbleCard: {
+    width: '100%',
+    maxWidth: 380,
+    borderRadius: 20,
     backgroundColor: '#FFF7EF',
     borderWidth: 1,
     borderColor: 'rgba(181, 98, 42, 0.18)',
-    padding: 14,
-    gap: 6,
+    padding: 18,
+    gap: 8,
   },
-  disclaimerTitle: {
-    fontSize: 13,
+  infoBubbleHeader: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    justifyContent: 'space-between',
+    gap: 10,
+  },
+  infoBubbleTitle: {
+    flex: 1,
+    fontSize: 14,
     fontWeight: '700',
     color: colors.copper,
   },
-  disclaimerText: {
-    fontSize: 12,
-    lineHeight: 18,
+  infoBubbleText: {
+    fontSize: 13,
+    lineHeight: 19,
     color: colors.cocoaDark,
   },
   offlineCard: {
@@ -1298,6 +1343,19 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     letterSpacing: 0.8,
     fontWeight: '600',
+  },
+  headerBtnRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  infoToggle: {
+    width: 40,
+    height: 40,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'rgba(181, 98, 42, 0.1)',
   },
   filterToggle: {
     width: 40,
