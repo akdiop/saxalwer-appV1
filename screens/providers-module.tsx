@@ -748,6 +748,7 @@ function ProvidersModuleContent() {
     setSelectedLang('Tous');
     setInsuranceOnly(false);
     setWomanOnly(false);
+    setSearchQuery('');
   };
 
   const toggleFilters = () => {
