@@ -17,6 +17,7 @@ import {
 } from 'react-native';
 
 import { colors } from '../constants/colors';
+import { CONTRACEPTION_METHODS } from '../constants/contraceptionMethods';
 import { useApp, type LifeSituation } from '../context/appcontext';
 
 if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
@@ -64,17 +65,6 @@ const HEALTH_CONDITIONS: HealthCondition[] = [
     color: '#4A2F27',
   },
   { id: 'anemia', fr: 'Anémie', wo: 'Anémie', icon: 'heart-outline', color: '#A65D40' },
-];
-
-const CONTRACEPTION_METHODS: OptionItem[] = [
-  { id: 'pilule', fr: 'Pilule', wo: 'Pilule' },
-  { id: 'implant', fr: 'Implant', wo: 'Implant' },
-  { id: 'diu-cuivre', fr: 'DIU cuivre (stérilet)', wo: 'DIU cuivre (stérilet)' },
-  { id: 'diu-hormonal', fr: 'DIU hormonal', wo: 'DIU hormonal' },
-  { id: 'injection', fr: 'Injection', wo: 'Injection' },
-  { id: 'preservatif', fr: 'Préservatif', wo: 'Préservatif' },
-  { id: 'naturelle', fr: 'Méthode naturelle', wo: 'Méthode naturelle' },
-  { id: 'autre', fr: 'Autre', wo: 'Yeneen' },
 ];
 
 const MARITAL_OPTIONS: OptionItem[] = [

@@ -14,6 +14,7 @@ import {
 import CycleCircle from '../components/CycleCircle';
 import { HorizontalScroll } from '../components/HorizontalScroll';
 import { SymptomLogger } from '../components/SymptomLogger';
+import { CONTRACEPTION_METHODS } from '../constants/contraceptionMethods';
 import { Fonts } from '../constants/theme';
 import type { SymptomEntry } from '../context/appcontext';
 import { useApp } from '../context/appcontext';
@@ -223,6 +224,39 @@ const PHASE_SUGGESTIONS: Record<string, { articleId: number; tipFr: string; tipW
   },
 };
 
+// Une seule méthode (la pilule) a un rituel quotidien qui justifie un
+// streak ; les autres reçoivent un rappel adapté à leur propre rythme
+// plutôt qu'un mécanisme "prise du jour" qui n'aurait pas de sens pour elles.
+function getContraceptionMethodNote(methodId: string, wo: boolean): string {
+  switch (methodId) {
+    case 'implant':
+      return wo
+        ? "Xoolal ak sa doktoor waxtu wu implant bi war a soppeeku."
+        : "Vérifie avec ta ou ton professionnel de santé la date de remplacement de ton implant.";
+    case 'diu-cuivre':
+    case 'diu-hormonal':
+      return wo
+        ? 'Xoolal ak sa doktoor waxtu wu DIU bi war a soppeeku.'
+        : 'Vérifie avec ta ou ton professionnel de santé la date de changement de ton DIU.';
+    case 'injection':
+      return wo
+        ? 'Booloo yeggal sa waxtu piqûre bi ëllëg, ngir bul ko fàtte.'
+        : "Pense à programmer un rappel pour ta prochaine injection.";
+    case 'preservatif':
+      return wo
+        ? 'Méthode bii war naa jëfandikoo ko ci ne rapport.'
+        : "Cette méthode s'utilise à chaque rapport pour rester efficace.";
+    case 'naturelle':
+      return wo
+        ? "Topp bu wóor sa cycle dina la dimbali ci méthode bii."
+        : 'Un suivi précis de ton cycle rend cette méthode plus fiable.';
+    default:
+      return wo
+        ? 'Su am xalaat walla ceet, wax ak sa doktoor.'
+        : "En cas de doute ou de question, parles-en avec ta ou ton professionnel de santé.";
+  }
+}
+
 function PhaseIcon({ icon, iconSet, color, size = 20 }: { icon: string; iconSet: 'feather' | 'mci'; color: string; size?: number }) {
   if (iconSet === 'mci') {
     return <MaterialCommunityIcons name={icon as never} size={size} color={color} />;
@@ -232,7 +266,8 @@ function PhaseIcon({ icon, iconSet, color, size = 20 }: { icon: string; iconSet:
 
 export default function TrackerScreen() {
   const router = useRouter();
-  const { cycleData, updateCycleData, language, discreteMode, lifeSituation } = useApp();
+  const { cycleData, updateCycleData, language, discreteMode, lifeSituation, userProfile, updateUserProfile } =
+    useApp();
   usePredictiveNotifications();
 
   const wo = language === 'wo';
@@ -494,8 +529,18 @@ export default function TrackerScreen() {
   );
   const periodDatesSet = useMemo(() => new Set(cd.periodDates || []), [cd.periodDates]);
 
+  // L'onglet contraception reste systématiquement visible (elle doit pouvoir
+  // le configurer à tout moment, même si elle avait d'abord répondu "non" ou
+  // sauté la question à l'onboarding) — seule la ménopause n'en a pas
+  // l'usage. Le contenu de l'onglet, lui, change selon qu'un suivi a déjà
+  // été confirmé (cd.pillTracking / userProfile.contraceptionActive).
   const views: TrackerView[] =
-    cd.pillTracking || lifeSituation === 'contraception' ? ['cycle', 'journal', 'pilule'] : ['cycle', 'journal'];
+    lifeSituation === 'menopause' ? ['cycle', 'journal'] : ['cycle', 'journal', 'pilule'];
+
+  const contraceptionMethodLabel = useMemo(() => {
+    const method = CONTRACEPTION_METHODS.find((item) => item.id === userProfile.contraceptionMethod);
+    return method ? (wo ? method.wo : method.fr) : null;
+  }, [userProfile.contraceptionMethod, wo]);
 
   // Message chaleureux et contextuel selon le parcours, affiché sous la
   // carte principale plutôt que de réécrire tout le texte du prompt : les
@@ -593,7 +638,13 @@ export default function TrackerScreen() {
               style={[styles.segmentBtn, view === v && styles.segmentBtnActive]}
             >
               <Text style={[styles.segmentText, view === v && styles.segmentTextActive]}>
-                {v === 'cycle' ? (wo ? 'Sama cycle' : 'Mon Cycle') : v === 'journal' ? 'Journal' : 'Pilule'}
+                {v === 'cycle'
+                  ? wo
+                    ? 'Sama cycle'
+                    : 'Mon Cycle'
+                  : v === 'journal'
+                    ? 'Journal'
+                    : (contraceptionMethodLabel ?? 'Contraception')}
               </Text>
             </Pressable>
           ))}
@@ -998,9 +1049,58 @@ export default function TrackerScreen() {
           </View>
         ) : null}
 
-        {view === 'pilule' ? (
+        {view === 'pilule' && !userProfile.contraceptionActive && !cd.pillTracking ? (
           <View style={[styles.card, discreteMode && styles.blurred]}>
-            <Text style={styles.cardTitle}>{wo ? 'Topp pilule bi' : 'Suivi pilule'}</Text>
+            <Text style={styles.cardTitle}>{wo ? 'Suivi contraception' : 'Suivi contraception'}</Text>
+            <Text style={styles.cardLine}>
+              {wo
+                ? 'Ndax dangay jëfandikoo benn moyen contraception ? Dinaa la dimbali ngir topp ko.'
+                : "Utilises-tu un moyen de contraception ? On peut t'aider à ne pas l'oublier."}
+            </Text>
+            <Pressable
+              style={styles.primaryBtn}
+              onPress={() => {
+                updateUserProfile({ contraceptionActive: true });
+                updateCycleData({ pillTracking: true });
+              }}
+            >
+              <Feather name="check" size={16} color="#fff" />
+              <Text style={styles.primaryText}>{wo ? 'Waaw, konfigureel' : 'Oui, configurer mon suivi'}</Text>
+            </Pressable>
+            <Pressable
+              style={styles.ghostBtn}
+              onPress={() => updateUserProfile({ contraceptionActive: false })}
+            >
+              <Text style={styles.ghostText}>{wo ? 'Déet, bul ma laaj' : "Non, ça ne me concerne pas"}</Text>
+            </Pressable>
+          </View>
+        ) : null}
+
+        {view === 'pilule' && (userProfile.contraceptionActive || cd.pillTracking) && !userProfile.contraceptionMethod ? (
+          <View style={[styles.card, discreteMode && styles.blurred]}>
+            <Text style={styles.cardTitle}>{wo ? 'Ban moyen nga jëfandikoo ?' : 'Quel moyen utilises-tu ?'}</Text>
+            <View style={styles.chipsWrap}>
+              {CONTRACEPTION_METHODS.map((item) => (
+                <Pressable
+                  key={item.id}
+                  style={styles.methodChip}
+                  onPress={() => updateUserProfile({ contraceptionMethod: item.id })}
+                >
+                  <Text style={styles.methodChipText}>{wo ? item.wo : item.fr}</Text>
+                </Pressable>
+              ))}
+            </View>
+          </View>
+        ) : null}
+
+        {view === 'pilule' && (userProfile.contraceptionActive || cd.pillTracking) && userProfile.contraceptionMethod === 'pilule' ? (
+          <View style={[styles.card, discreteMode && styles.blurred]}>
+            <View style={styles.cardTitleRow}>
+              <Text style={styles.cardTitle}>{wo ? 'Topp pilule bi' : 'Suivi pilule'}</Text>
+              <Pressable onPress={() => updateUserProfile({ contraceptionMethod: '' })}>
+                <Text style={styles.changeMethodText}>{wo ? 'Soppi' : 'Changer'}</Text>
+              </Pressable>
+            </View>
             <Text style={styles.cardLine}>{wo ? 'Bés yu sax' : 'Serie actuelle'}: {pillStreak}</Text>
 
             <Pressable
@@ -1029,6 +1129,24 @@ export default function TrackerScreen() {
                 );
               })}
             </View>
+          </View>
+        ) : null}
+
+        {view === 'pilule' &&
+        (userProfile.contraceptionActive || cd.pillTracking) &&
+        userProfile.contraceptionMethod &&
+        userProfile.contraceptionMethod !== 'pilule' ? (
+          <View style={[styles.card, discreteMode && styles.blurred]}>
+            <View style={styles.cardTitleRow}>
+              <Text style={styles.cardTitle}>{wo ? 'Sa methode' : 'Ta méthode'}</Text>
+              <Pressable onPress={() => updateUserProfile({ contraceptionMethod: '' })}>
+                <Text style={styles.changeMethodText}>{wo ? 'Soppi' : 'Changer'}</Text>
+              </Pressable>
+            </View>
+            <Text style={styles.cardLine}>{contraceptionMethodLabel}</Text>
+            <Text style={styles.methodNote}>
+              {getContraceptionMethodNote(userProfile.contraceptionMethod, wo)}
+            </Text>
           </View>
         ) : null}
       </ScrollView>
@@ -1201,7 +1319,20 @@ const styles = StyleSheet.create({
   },
   blurred: { opacity: 0.06 },
   cardTitle: { fontSize: 18, fontWeight: '700', color: BASE.deepGreen },
+  cardTitleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  changeMethodText: { fontSize: 13, fontWeight: '600', color: BASE.copper },
   cardLine: { fontSize: 14, color: BASE.cocoa },
+  methodNote: { fontSize: 13, color: `${BASE.cocoa}CC`, lineHeight: 19 },
+  chipsWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  methodChip: {
+    paddingHorizontal: 14,
+    paddingVertical: 9,
+    borderRadius: 99,
+    backgroundColor: `${BASE.deepGreen}0D`,
+    borderWidth: 1,
+    borderColor: `${BASE.deepGreen}22`,
+  },
+  methodChipText: { fontSize: 13, fontWeight: '600', color: BASE.deepGreen },
   dateLabel: { fontSize: 12, color: `${BASE.cocoa}99` },
   calendarHint: {
     fontSize: 12,

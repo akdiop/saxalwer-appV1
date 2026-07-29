@@ -153,6 +153,19 @@ export default function ObjectifsScreen() {
     });
   };
 
+  const handleSelectPrimary = (key: string) => {
+    setPrimaryGoal(key);
+    // Un même objectif ne peut pas être à la fois principal et secondaire.
+    if (secondaryGoal === key) {
+      setSecondaryGoal(null);
+    }
+  };
+
+  const secondaryOptions = React.useMemo(
+    () => visibleGoals.filter((item) => item.key !== primaryGoal),
+    [visibleGoals, primaryGoal]
+  );
+
   const handleNext = () => {
     setNavigationDirection('forward');
     Animated.timing(translateX, {
@@ -179,8 +192,8 @@ export default function ObjectifsScreen() {
         ? 'Yoon ménopause ak jëkk/ginnaaw ménopause dañu la ko wone ba léegi, waaye mën nga tànn bu sa bopp la nga soxla.'
         : 'Le parcours ménopause et pré/post-ménopause est déjà mis en avant pour toi, mais tu peux choisir librement ce dont tu as besoin.'
       : wo
-        ? 'Mën nga itam yokk wér-gu-yaram bu mat ci sa jubluwaay.'
-        : 'Tu peux aussi ajouter le bien-être général à ton objectif.';
+        ? 'Mën nga itam yokk beneen jubluwaay ci sa jubluwaay bu njëkk.'
+        : 'Tu peux aussi ajouter un deuxième objectif à ton objectif principal.';
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -215,7 +228,7 @@ export default function ObjectifsScreen() {
                   icon={item.icon}
                   tint={item.tint}
                   selected={primaryGoal === item.key}
-                  onPress={() => setPrimaryGoal(item.key)}
+                  onPress={() => handleSelectPrimary(item.key)}
                 />
               ))}
             </View>
@@ -228,17 +241,36 @@ export default function ObjectifsScreen() {
               </Pressable>
             ) : null}
 
-            <Pressable
-              onPress={() => setSecondaryGoal(!secondaryGoal)}
-              style={[styles.secondaryToggle, secondaryGoal && styles.secondaryToggleActive]}
-            >
-              <View style={[styles.secondaryIndicator, secondaryGoal && styles.secondaryIndicatorActive]}>
-                {secondaryGoal ? <Feather name="check" size={12} color="#FFFFFF" /> : null}
+            {primaryGoal ? (
+              <View style={styles.secondarySection}>
+                <Text style={styles.secondaryLabel}>
+                  {wo ? 'Beneen jubluwaay (bu la neex)' : 'Objectif secondaire (facultatif)'}
+                </Text>
+                <View style={styles.secondaryChipsWrap}>
+                  {secondaryOptions.map((item) => {
+                    const isSelected = secondaryGoal === item.key;
+                    return (
+                      <Pressable
+                        key={item.key}
+                        onPress={() => setSecondaryGoal(isSelected ? null : item.key)}
+                        style={[styles.secondaryChip, isSelected && styles.secondaryChipActive]}
+                        accessibilityRole="button"
+                        accessibilityState={{ selected: isSelected }}
+                      >
+                        {isSelected ? (
+                          <Feather name="check" size={13} color="#FFFFFF" style={styles.secondaryChipIcon} />
+                        ) : null}
+                        <Text
+                          style={[styles.secondaryChipText, isSelected && styles.secondaryChipTextActive]}
+                        >
+                          {(wo && item.labelWo) || item.label}
+                        </Text>
+                      </Pressable>
+                    );
+                  })}
+                </View>
               </View>
-              <Text style={[styles.secondaryToggleText, secondaryGoal && styles.secondaryToggleTextActive]}>
-                {wo ? 'Yokk itam « Wér-gu-yaram bu mat »' : 'Ajouter aussi « Bien-être général »'}
-              </Text>
-            </Pressable>
+            ) : null}
           </View>
         </ScrollView>
 
@@ -373,44 +405,44 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     textDecorationLine: 'underline',
   },
-  secondaryToggle: {
+  secondarySection: {
     marginTop: 2,
-    paddingHorizontal: 16,
-    paddingVertical: 14,
-    borderRadius: 18,
+    gap: 10,
+  },
+  secondaryLabel: {
+    color: COLORS.muted,
+    fontSize: 13,
+    fontWeight: '700',
+  },
+  secondaryChipsWrap: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  secondaryChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    borderRadius: 99,
     borderWidth: 1,
     borderColor: 'rgba(93,67,55,0.16)',
-    alignItems: 'center',
-    justifyContent: 'center',
-    flexDirection: 'row',
-    gap: 10,
     backgroundColor: '#FFFFFF',
   },
-  secondaryToggleActive: {
-    borderColor: COLORS.sand,
-    backgroundColor: 'rgba(210,123,69,0.10)',
-  },
-  secondaryIndicator: {
-    width: 18,
-    height: 18,
-    borderRadius: 9,
-    borderWidth: 1.5,
-    borderColor: 'rgba(93,67,55,0.22)',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#FFFFFF',
-  },
-  secondaryIndicatorActive: {
+  secondaryChipActive: {
     borderColor: COLORS.sand,
     backgroundColor: COLORS.sand,
   },
-  secondaryToggleText: {
+  secondaryChipIcon: {
+    marginRight: 6,
+  },
+  secondaryChipText: {
     color: COLORS.cocoa,
-    fontSize: 14,
+    fontSize: 13,
     fontWeight: '600',
   },
-  secondaryToggleTextActive: {
-    color: COLORS.sand,
+  secondaryChipTextActive: {
+    color: '#FFFFFF',
   },
   footer: {
     paddingHorizontal: 24,

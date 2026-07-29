@@ -7921,6 +7921,147 @@ const BASE_ARTICLES: Article[] = [
       },
     ],
   },
+  {
+    id: 139,
+    category: 'IST & Prévention',
+    categoryWo: 'IST & Prévention',
+    lifeStage: 'Toutes',
+    lifeStageWo: 'Yépp',
+    lifeSituations: ['general', 'contraception', 'curious'],
+    ageRange: 'all',
+    title: 'Condylomes génitaux : les comprendre pour mieux se protéger',
+    titleWo: 'Condylomes génitaux : xam ko ngir gën a aar sa bopp',
+    description:
+      'Verrues génitales dues au papillomavirus (HPV) : causes, symptômes, traitements possibles et surtout comment les prévenir (vaccination, préservatif, dépistage).',
+    descriptionWo:
+      'Verrues génitales yu bawoo ci papillomavirus (HPV) : siin yi, symptômes yi, garab yi am ak lu gën a am solo ni ngay aar sa bopp (vaccination, préservatif, dépistage).',
+    stage: 'young',
+    audio: true,
+    readTime: '10 min',
+    author: 'Dr. Astou Fall, Gynécologue',
+    authorWo: 'Dr. Astou Fall, Gynécologue',
+    rating: 4.6,
+    readers: 0,
+    featured: false,
+    tags: ['IST', 'HPV', 'Condylomes', 'Prévention', 'Vaccination'],
+    tagsWo: ['IST', 'HPV', 'Condylomes', 'Prévention', 'Vaccination'],
+    content: [
+      {
+        type: 'heading',
+        fr: 'Que sont les condylomes génitaux ?',
+        wo: 'Lu condylomes génitaux yi ?',
+      },
+      {
+        type: 'text',
+        fr: 'Les condylomes génitaux (aussi appelés verrues génitales) sont de petites excroissances causées par certains types du papillomavirus humain (HPV), une infection sexuellement transmissible (IST) très fréquente. La majorité des personnes sexuellement actives rencontreront un HPV au moins une fois dans leur vie, mais tous les types ne causent pas de condylomes : ceux qui en sont responsables (surtout les types 6 et 11) sont différents des types à risque de cancer du col de l’utérus — d’où l’importance de continuer le dépistage régulier même sans lésion visible.',
+        wo: 'Condylomes génitaux yi (ñu leen di woowe itam verrues génitales) ay excroissances yu ndaw yu bawoo ci yenn types bu papillomavirus humain (HPV), IST bu bari lool. Ëpp ci ñi am jaxaan dinañu dund HPV benn yoon ci seen dund, waaye du ñu ñépp di indi condylomes : ñi koy indi (rawatina types 6 ak 11) wuute nañu ak types yi mën a indi cancer du col de l’utérus — moo tax war nañu wattu dépistage bu sax, su fekkee amul lésion bu feeñ.',
+      },
+      {
+        type: 'heading',
+        fr: 'Transmission et facteurs favorisants',
+        wo: 'Naka mu di jëloo ak siin yi koy yokk',
+      },
+      {
+        type: 'list',
+        itemsFr: [
+          'Transmission par contact sexuel (vaginal, anal ou oral) avec une personne infectée',
+          'Le virus peut se transmettre même en l’absence de lésion visible',
+          'Facteurs qui augmentent le risque : immunodépression, tabac, multipartenariat, jeune âge',
+        ],
+        itemsWo: [
+          'Dafay jëloo ci jaxaan (vaginal, anal walla oral) ak nit ku ame ko',
+          'Virus bi mën na jëloo su fekkee lésion bu feeñ amul',
+          'Siin yi koy yokk : immunodépression, tabañ, jaxaan ak nit yu bare, ndaw at',
+        ],
+      },
+      {
+        type: 'heading',
+        fr: 'Les symptômes à repérer',
+        wo: 'Symptômes yi war a gis',
+      },
+      {
+        type: 'list',
+        itemsFr: [
+          'Petites excroissances molles, rosées ou couleur chair',
+          'Forme en chou-fleur ou en crête de coq',
+          'Localisation possible : vulve, vagin, col, pénis, scrotum, périnée ou anus',
+          'Souvent indolores, mais peuvent provoquer démangeaisons, gêne ou saignements après les rapports',
+        ],
+        itemsWo: [
+          'Excroissances yu ndaw, yu nooy, rose walla melo yaram',
+          'Anam bu mel ni chou-fleur walla crête de coq',
+          'Mën na feeñ ci : vulve, vagin, col, pénis, scrotum, périnée walla anus',
+          'Lu bari du metti, waaye mën na indi ñaxtu, jafe-jafe walla deret ginnaaw jaxaan',
+        ],
+      },
+      {
+        type: 'heading',
+        fr: 'Les traitements possibles',
+        wo: 'Garab yi am',
+      },
+      {
+        type: 'text',
+        fr: 'Il n’existe pas de traitement qui élimine complètement le virus, mais les lésions elles-mêmes peuvent être traitées. Le choix dépend de la taille, du nombre et de l’emplacement des condylomes, et se décide avec un professionnel de santé.',
+        wo: 'Amul garab buy fey virus bi bu mat. Waaye lésions yi ci seen bopp mën nañu ko faj. Garab bi dafay aju ci limu condylomes yi, seen bnarey ak fu ñu féete, te dañu koy tànn ak professionnel de santé.',
+      },
+      {
+        type: 'list',
+        itemsFr: [
+          'Traitements locaux appliqués par la patiente : podophyllotoxine (solution ou gel), imiquimod (crème qui stimule le système immunitaire local), crème à base de sinécatéchines (extrait de thé vert)',
+          'Traitements par un professionnel de santé : acide trichloroacétique ou bichloroacétique, cryothérapie (congélation des lésions), électrocoagulation, exérèse chirurgicale',
+        ],
+        itemsWo: [
+          'Garab yu ñuy jëfandikoo ci sa bopp : podophyllotoxine (solution walla gel), imiquimod (crème buy jógloo système immunitaire biir), crème bu bawoo ci thé vert',
+          'Garab yu professionnel de santé di def : acide trichloroacétique walla bichloroacétique, cryothérapie (fedd lésions yi), électrocoagulation, exérèse chirurgicale',
+        ],
+      },
+      {
+        type: 'tip',
+        fr: 'Un suivi régulier est important après le traitement, car les récidives sont fréquentes — ce n’est pas un échec, c’est le fonctionnement habituel du virus.',
+        wo: 'Suivi bu sax am na solo ginnaaw garab bi, ndax récidives yi dañuy bari — du ndogal bu yàqu, mooy ni virus bi di doxe.',
+      },
+      {
+        type: 'heading',
+        fr: 'La prévention, la meilleure protection',
+        wo: 'Jiitu, mooy aar bu gën a baax',
+      },
+      {
+        type: 'list',
+        itemsFr: [
+          'Vaccination contre le HPV : recommandée dès 11-14 ans (filles et garçons), possible jusqu’à 26 ans et parfois jusqu’à 45 ans selon avis médical',
+          'Utilisation correcte et régulière du préservatif : réduit le risque de transmission mais ne protège pas à 100 %',
+          'Limiter le nombre de partenaires sexuels',
+          'Renforcer le système immunitaire : arrêt du tabac, alimentation équilibrée, activité physique, gestion du stress',
+        ],
+        itemsWo: [
+          'Vaccination ci HPV : dañu koy digal li dale ci 11-14 at (jigéen ak góor), mën na am ba 26 at te yenn saay ba 45 at ci ndigalu doktoor',
+          'Jëfandikoo préservatif bu jub te bu sax : dafay wàññi risque jëloo waaye du aar bu mat 100 %',
+          'Wàññi limu jaxaan yi',
+          'Dëgëral système immunitaire : bàyyi tabañ, lekk bu wér, jëf yaram, xool stress',
+        ],
+      },
+      {
+        type: 'heading',
+        fr: 'Dépistage et consultation',
+        wo: 'Dépistage ak woolu',
+      },
+      {
+        type: 'text',
+        fr: 'En cas de lésion génitale, consulte rapidement un professionnel de santé plutôt que de deviner ou d’essayer un remède maison. Le dépistage régulier du cancer du col de l’utérus (frottis ou test HPV) reste essentiel, indépendamment de la présence ou non de condylomes.',
+        wo: 'Su fekkee am nga lésion génitale, woolu bu gaaw professionnel de santé, bul foog walla jël garab kër. Dépistage bu sax bu cancer du col de l’utérus (frottis walla test HPV) am na solo lool, ci lu ci bokk am walla amul condylomes.',
+      },
+      {
+        type: 'warning',
+        fr: 'Consulte sans attendre si une lésion apparaît ou change pendant la grossesse, saigne, grossit rapidement, ou s’accompagne de douleur importante : ces situations nécessitent un avis médical adapté.',
+        wo: 'Woolu bu ñàkk yaakaar su lésion feeñee walla soppikoo ci diirub gàtt, deret, gaaw a réy, walla àndaale ak metit bu réy : xew-xew yooyu war nañu ndigalu doktoor bu jub.',
+      },
+      {
+        type: 'tip',
+        fr: 'Utilise la carte des centres de santé et le répertoire de médecins de l’application pour trouver une consultation près de chez toi.',
+        wo: 'Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis consultation jege sa kër.',
+      },
+    ],
+  },
 ];
 
 function heading(fr: string, wo: string): ArticleSection {
