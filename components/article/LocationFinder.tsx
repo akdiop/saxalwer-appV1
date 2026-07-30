@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { HEALTH_CENTERS, distanceKm, type HealthCenter } from '../../data/healthcenters';
+import { HEALTH_CENTERS, centerDistanceKm, type HealthCenter } from '../../data/healthcenters';
 import { useDeviceLocation } from '../../hooks/usedevicelocation';
 import { normalizeSearchText } from '../../utils/normalizeSearchText';
 
@@ -44,10 +44,11 @@ export function LocationFinder({
   const visibleCenters =
     userLat !== null && userLng !== null
       ? [...candidates]
-          .sort(
-            (a, b) =>
-              distanceKm(userLat, userLng, a.lat, a.lng) - distanceKm(userLat, userLng, b.lat, b.lng),
-          )
+          .sort((a, b) => {
+            const da = centerDistanceKm(userLat, userLng, a) ?? Infinity;
+            const db = centerDistanceKm(userLat, userLng, b) ?? Infinity;
+            return da - db;
+          })
           .slice(0, maxItems)
       : candidates.slice(0, maxItems);
 
@@ -88,11 +89,11 @@ export function LocationFinder({
             </View>
 
             <View style={styles.metaRow}>
-              {userLat !== null && userLng !== null ? (
+              {userLat !== null && userLng !== null && centerDistanceKm(userLat, userLng, center) !== null ? (
                 <View style={styles.metaItem}>
                   <Ionicons name="location-outline" size={12} color="#7D5A44" />
                   <Text style={styles.metaText}>
-                    {distanceKm(userLat, userLng, center.lat, center.lng).toFixed(1)} km
+                    {centerDistanceKm(userLat, userLng, center)!.toFixed(1)} km
                   </Text>
                 </View>
               ) : null}
