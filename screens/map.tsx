@@ -26,7 +26,7 @@ import {
   HEALTH_CENTERS,
   type HealthCenter,
   buildNavigationUrl,
-  centerDistanceKm,
+  distanceKm,
 } from '../data/healthcenters';
 import {
   getSensitiveMapPresets,
@@ -125,9 +125,10 @@ function CenterCard({
   isOffline: boolean;
 }) {
   const typeInfo = TYPE_LABELS[center.type] ?? TYPE_LABELS.public;
-  const distValue = userLat && userLng ? centerDistanceKm(userLat, userLng, center) : null;
-  const dist = distValue != null ? distValue.toFixed(1) : null;
-  const hasCoords = center.lat != null && center.lng != null;
+  const dist =
+    userLat && userLng
+      ? distanceKm(userLat, userLng, center.lat, center.lng).toFixed(1)
+      : null;
 
   return (
     <View style={styles.centerCard}>
@@ -188,22 +189,20 @@ function CenterCard({
             <Text style={styles.callBtnText}>{wo ? 'Woyofal' : 'Appeler'}</Text>
           </Pressable>
         )}
-        {hasCoords && (
-          <Pressable
-            onPress={() => {
-              void openNavigationRoute(
-                buildNavigationUrl(center.lat!, center.lng!, center.name),
-                wo,
-                isOffline
-              );
-            }}
-            style={[styles.navBtn, !center.phone && { flex: 1 }]}
-          >
-            <Feather name="navigation" size={13} color={BASE.deepGreen} />
-            <Text style={styles.navBtnText}>{wo ? 'Dem fii' : "Y aller"}</Text>
-            <Feather name="external-link" size={11} color={`${BASE.deepGreen}70`} />
-          </Pressable>
-        )}
+        <Pressable
+          onPress={() => {
+            void openNavigationRoute(
+              buildNavigationUrl(center.lat, center.lng, center.name),
+              wo,
+              isOffline
+            );
+          }}
+          style={[styles.navBtn, !center.phone && { flex: 1 }]}
+        >
+          <Feather name="navigation" size={13} color={BASE.deepGreen} />
+          <Text style={styles.navBtnText}>{wo ? 'Dem fii' : "Y aller"}</Text>
+          <Feather name="external-link" size={11} color={`${BASE.deepGreen}70`} />
+        </Pressable>
       </View>
     </View>
   );
@@ -288,7 +287,9 @@ export default function MapScreen() {
         center,
         score: scoreHealthCenterForSensitiveOrientation(center, sensitiveOrientation),
         distance:
-          userLat != null && userLng != null ? centerDistanceKm(userLat, userLng, center) : null,
+          userLat != null && userLng != null
+            ? distanceKm(userLat, userLng, center.lat, center.lng)
+            : null,
       }))
       .sort((a, b) => {
         if (b.score !== a.score) {
