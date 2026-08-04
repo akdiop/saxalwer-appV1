@@ -309,6 +309,146 @@ const FAITH_RESOURCES: FaithResource[] = [
     articleId: 152,
   },
   {
+    id: 'universal-unmarried-pregnancy',
+    titleFr: 'Grossesse hors mariage : accueillir sans juger',
+    titleWo: 'Gàtt bu suñu séy : nangu amul àtte',
+    contentFr:
+      "Aucune tradition religieuse n'enseigne qu'une femme enceinte hors mariage mérite d'être abandonnée sur le plan de la santé. Le suivi médical reste un droit, jamais un privilège.",
+    contentWo:
+      'Benn tradition diine jàngalewul ne jigéen ju ëmb suñu séy yelloo na ñu ko bàyyi ci wàllu wér. Topptoo médical, droit la, du privilège.',
+    faith: 'universal',
+    icon: 'heart',
+    color: '#7A8C5A',
+    category: 'Grossesse',
+    articleId: 153,
+  },
+  {
+    id: 'universal-hiv',
+    titleFr: 'VIH, stigma et foi : vivre avec dignité',
+    titleWo: 'VIH, stigma ak ngëm',
+    contentFr:
+      "Le VIH n'est jamais une punition divine. Avec un traitement bien suivi, une personne séropositive peut vivre normalement et ne pas transmettre le virus.",
+    contentWo:
+      'VIH, du mbugal mu Yàlla mukk. Ak faju bu sax, nit ku séropositif mën na dund normal te bañ jotti virus bi.',
+    faith: 'universal',
+    icon: 'star',
+    color: '#B5622A',
+    category: 'IST & Dépistage',
+    articleId: 154,
+  },
+  {
+    id: 'universal-vaccination',
+    titleFr: 'Vaccination et religion : démêler le vrai du faux',
+    titleWo: 'Vaccination ak diine',
+    contentFr:
+      "Aucune tradition religieuse n'interdit la vaccination. Le vaccin HPV, qui prévient le cancer du col, ne rend pas stérile — une rumeur largement démentie.",
+    contentWo:
+      'Benn tradition diine terewul vaccination. Vaccin HPV, buy moytu cancer col, taxul stérile — rumeur bu ñu démenti.',
+    faith: 'universal',
+    icon: 'sparkles',
+    color: '#D4AF37',
+    category: 'Prévention',
+    articleId: 155,
+  },
+  {
+    id: 'islam-pma',
+    titleFr: 'PMA, adoption et infertilité',
+    titleWo: 'PMA, adoption ak ñàkk doom',
+    contentFr:
+      "La FIV et l'insémination sont généralement admises avec les gamètes du couple marié. L'adoption (kafala) est encouragée, avec ses règles propres.",
+    contentWo:
+      'FIV ak insémination, ñu ngi leen gën a nangu ak gamètes sëy yu takk yi. Adoption (kafala) ñu ngi ko digal, ak dogal ci boppam.',
+    faith: 'islam',
+    icon: 'moon',
+    color: '#4A2F27',
+    category: 'Fertilité & Contraception',
+    articleId: 156,
+  },
+  {
+    id: 'christian-pma',
+    titleFr: 'PMA, adoption et infertilité',
+    titleWo: 'PMA, adoption ak ñàkk doom',
+    contentFr:
+      "Les positions varient selon les Églises sur la FIV, mais toutes encouragent l'adoption comme un chemin de parentalité à part entière.",
+    contentWo:
+      'Positions yi dañuy wuute ci Églises ci FIV, waaye yépp dañuy digal adoption ni yoon bu mat ngir doon waajur.',
+    faith: 'christianity',
+    icon: 'heart',
+    color: '#A65D40',
+    category: 'Fertilité & Contraception',
+    articleId: 157,
+  },
+  {
+    id: 'universal-circumcision',
+    titleFr: 'Circoncision masculine : religion et santé',
+    titleWo: 'Xaraf góor : diine ak wér',
+    contentFr:
+      "Contrairement à l'excision, la circoncision masculine a un fondement religieux reconnu et des bénéfices de santé documentés (réduction du risque VIH).",
+    contentWo:
+      'Safaan xaraf jigéen, xaraf góor am na fondement diine ñu xam ak njariñ wér ñu firndeel (wàññi risque VIH).',
+    faith: 'universal',
+    icon: 'users',
+    color: '#D4AF37',
+    category: 'Protection',
+    articleId: 158,
+  },
+  {
+    id: 'islam-polygamy',
+    titleFr: 'Polygamie et santé : quelques repères',
+    titleWo: 'Polygamie ak wér',
+    contentFr:
+      "Dépistage régulier, équité, charge émotionnelle : des repères de santé physique et mentale pour les foyers polygames, au-delà du débat théologique.",
+    contentWo:
+      'Dépistage bu sax, équité, yaram émotionnel : repères wér physique ak mentale ngir njaboot polygame yi.',
+    faith: 'islam',
+    icon: 'moon',
+    color: '#B5622A',
+    category: 'Santé mentale',
+    articleId: 159,
+  },
+  {
+    id: 'islam-puberty',
+    titleFr: 'Puberté et premières règles',
+    titleWo: 'Puberté ak njëkku règles',
+    contentFr:
+      "Préparer sa fille aux premières règles avant qu'elles n'arrivent réduit la peur — les règles sont un signe de bonne santé, pas une honte.",
+    contentWo:
+      'Waajal sa janq njëkku règles balaa mu am, dafay wàññi ragal — règles yi, siin wér lañu, du kersa.',
+    faith: 'islam',
+    icon: 'sparkles',
+    color: '#7A8C5A',
+    category: 'Cycle & Règles',
+    articleId: 160,
+  },
+  {
+    id: 'christian-puberty',
+    titleFr: 'Puberté et premières règles',
+    titleWo: 'Puberté ak njëkku règles',
+    contentFr:
+      "Le christianisme n'entoure les règles d'aucun rite ni interdit. Une conversation honnête et positive construit une relation de confiance.",
+    contentWo:
+      'Christianisme temewul règles yi ak benn rite walla tere. Waxtaan bu dëggu te positif dafay yékkati kóolute.',
+    faith: 'christianity',
+    icon: 'heart',
+    color: '#D4AF37',
+    category: 'Cycle & Règles',
+    articleId: 161,
+  },
+  {
+    id: 'universal-cancer',
+    titleFr: 'Maladie grave, cancer et espérance spirituelle',
+    titleWo: 'Feebar bu réy, cancer ak yaakaar spirituel',
+    contentFr:
+      "Un cancer n'est jamais une punition. La prière et la médecine se complètent — le dépistage précoce reste essentiel et sauve des vies.",
+    contentWo:
+      'Cancer du mbugal mukk. Julli ak médecine dañuy dalaale — dépistage bu gaaw dafa des am solo te musal bakkan.',
+    faith: 'universal',
+    icon: 'star',
+    color: '#A65D40',
+    category: 'Santé mentale',
+    articleId: 162,
+  },
+  {
     id: 'universal-compassion',
     titleFr: 'Toutes confessions : Compassion envers soi',
     titleWo: 'Yepp : Nob ci sa bopp',
