@@ -10,7 +10,7 @@ import NextStep from '../components/NextStep';
 import SensitiveContent from '../components/SensitiveContent';
 import { useApp, type QuickAccessId } from '../context/appcontext';
 import { ARTICLES } from '../data/articles';
-import { pickFeaturedArticle } from '../utils/featuredArticle';
+import { dayOfYear, pickFeaturedArticle } from '../utils/featuredArticle';
 import { GLOSSARY } from '../data/glossary';
 import { setPendingGlossaryTerm } from '../utils/pendingGlossaryTerm';
 import { getSituationTheme } from '../utils/situationAdaptation';
@@ -82,7 +82,9 @@ const DEFAULT_QUICK_ACCESS: QuickAccessId[] = [
 type SuggestionItem = {
   key: string;
   title: string;
+  titleWo: string;
   subtitle: string;
+  subtitleWo: string;
   route: string;
   icon: React.ComponentProps<typeof MaterialCommunityIcons>['name'];
   tone: string;
@@ -92,7 +94,9 @@ const FALLBACK_SUGGESTIONS: SuggestionItem[] = [
   {
     key: 'fallback-cycle',
     title: 'Comprendre mon cycle',
+    titleWo: 'Xam sama cycle',
     subtitle: 'Un guide clair pour relier symptômes et périodes du cycle.',
+    subtitleWo: 'Ab guide bu leer ngir jokkoo say siin ak waxtu yu cycle bi.',
     route: '/bibliotheque/25',
     icon: 'moon-waning-crescent',
     tone: '#E9D4C5',
@@ -100,7 +104,9 @@ const FALLBACK_SUGGESTIONS: SuggestionItem[] = [
   {
     key: 'fallback-consultation',
     title: 'Parler sans gêne en consultation',
+    titleWo: 'Wax bu leer ci consultation',
     subtitle: 'Prépare tes mots-clés avant de voir un professionnel.',
+    subtitleWo: 'Waajal say baat yu am solo balaa nga gis doktoor bi.',
     route: '/ressources?focus=consultation',
     icon: 'account-voice',
     tone: '#DCE8DF',
@@ -108,111 +114,207 @@ const FALLBACK_SUGGESTIONS: SuggestionItem[] = [
   {
     key: 'fallback-suivi',
     title: 'Suivi rapide aujourd’hui',
+    titleWo: 'Topptoo bu gaaw tey',
     subtitle: 'Enregistre humeur, douleurs et énergie en moins d’une minute.',
+    subtitleWo: 'Bind sa xel, metit ak doole ci lu néew ci benn diggante.',
     route: '/suivi',
     icon: 'heart-pulse',
     tone: '#F0E8CB',
   },
 ];
 
-// « Suggestions pour aujourd'hui » doit vraiment suivre le profil : ces cartes
-// s'appuyaient jusqu'ici sur un contenu identique pour tout le monde. On
-// combine maintenant la situation de vie, les besoins choisis à l'onboarding,
-// et — quand elle existe — la réponse "objectif" de l'orientation santé
-// (jusque-là enregistrée mais jamais relue nulle part).
+// Réservoir de suggestions génériques mais utiles, qui font tourner les deux
+// cartes de remplissage de « Suggestions pour aujourd'hui » — avant, ces deux
+// places affichaient toujours les deux mêmes cartes (fallback-consultation,
+// fallback-suivi), quel que soit le jour ou le profil : la section ne
+// changeait donc jamais une fois la carte de situation de vie fixée.
+function buildRotatingSuggestionPool(profileIncomplete: boolean): SuggestionItem[] {
+  const pool: SuggestionItem[] = [
+    FALLBACK_SUGGESTIONS[2], // suivre son cycle aujourd'hui
+    FALLBACK_SUGGESTIONS[1], // préparer une consultation
+    {
+      key: 'pool-rdv',
+      title: 'Prendre rendez-vous',
+      titleWo: 'Jël rendez-vous',
+      subtitle: 'Trouve un médecin ou une sage-femme près de toi et appelle directement.',
+      subtitleWo: 'Wut ab doktoor walla ab bajenu gox ci sa wet te woote ko direkt.',
+      route: '/medecins',
+      icon: 'calendar-check-outline',
+      tone: '#DCE8DF',
+    },
+    {
+      key: 'pool-myth',
+      title: 'Mythe ou réalité ?',
+      titleWo: 'Mythe walla dëgg ?',
+      subtitle: 'Teste tes connaissances sur une idée reçue en santé.',
+      subtitleWo: 'Seetlu sa xam-xam ci ab xalaat bu ñu wax ci wér-gi-yaram.',
+      route: '/mythe-ou-realite',
+      icon: 'help-circle-outline',
+      tone: '#F0E8CB',
+    },
+    {
+      key: 'pool-glossaire',
+      title: 'Comprendre les mots de santé',
+      titleWo: 'Xam baat yu wér-gi-yaram',
+      subtitle: 'Des définitions claires pour les termes médicaux courants.',
+      subtitleWo: 'Firi yu leer ngir baat yu doktoor yi gëna jëfandikoo.',
+      route: '/glossaire',
+      icon: 'alphabetical-variant',
+      tone: '#E9D4C5',
+    },
+    {
+      key: 'pool-article',
+      title: 'Lire un article',
+      titleWo: 'Jàng ab xibaar',
+      subtitle: 'Explore la bibliothèque, avec des fiches adaptées à ta situation.',
+      subtitleWo: 'Seetlu bibliothèque bi, ak fiche yu jëm ci say soxla.',
+      route: '/bibliotheque',
+      icon: 'book-open-page-variant-outline',
+      tone: '#DCE8DF',
+    },
+  ];
+
+  if (profileIncomplete) {
+    pool.push({
+      key: 'pool-profile',
+      title: 'Compléter mon profil',
+      titleWo: 'Feesal sama profil',
+      subtitle: 'Pour des suggestions encore plus adaptées à ta situation.',
+      subtitleWo: 'Ngir am njariñ yu gëna jëm ci yow.',
+      route: '/edit-profile',
+      icon: 'account-edit-outline',
+      tone: '#F0E8CB',
+    });
+  }
+
+  return pool;
+}
+
+// Fait glisser d'une position chaque jour la paire retenue dans le
+// réservoir, en écartant la destination déjà couverte par la carte
+// principale pour ne jamais répéter deux fois le même lien.
+function pickDailyPair(pool: SuggestionItem[], primaryRoute: string, seed: number): SuggestionItem[] {
+  const candidates = pool.filter((item) => item.route !== primaryRoute);
+  if (candidates.length === 0) {
+    return [];
+  }
+  const offset = seed % candidates.length;
+  const rotated = [...candidates.slice(offset), ...candidates.slice(0, offset)];
+  return rotated.slice(0, 2);
+}
+
+// « Suggestions pour aujourd'hui » doit vraiment suivre le profil : la
+// première carte combine la situation de vie, les besoins choisis à
+// l'onboarding, et — quand elle existe — la réponse "objectif" de
+// l'orientation santé. Les deux autres cartes tournaient jusqu'ici sur un
+// contenu figé (toujours les deux mêmes) ; elles piochent maintenant chaque
+// jour une paire différente dans un réservoir de suggestions génériques
+// (suivi, consultation, rendez-vous, mythe ou réalité, glossaire, article,
+// et — si le profil est vide — compléter son profil).
 function getPersonalizedSuggestions(
   lifeSituation: string | null,
   selectedNeeds: string[],
   orientationGoal: string | null | undefined,
   pregnancyStatus?: string | null,
+  profileIncomplete = false,
+  now: Date = new Date(),
 ): SuggestionItem[] {
-  const suggestions: SuggestionItem[] = [];
-
   // "Difficultés à concevoir" est enregistré dans pregnancyStatus mais retombe
   // sur lifeSituation 'trying' : après (parfois) longtemps à essayer, la carte
   // enjouée "Optimiser tes chances" peut blesser. On propose plutôt un pas
   // concret et déculpabilisant (causes, examens, bilan à deux).
   const strugglingToConceive = lifeSituation === 'trying' && pregnancyStatus === 'difficulty';
 
+  let primary: SuggestionItem;
+
   if (strugglingToConceive && orientationGoal !== 'consult' && orientationGoal !== 'prevent') {
-    suggestions.push({
+    primary = {
       key: 'life-difficulty',
       title: 'Comprendre les causes et les examens',
+      titleWo: 'Xam lu ko waraale ak seetlu yi',
       subtitle: 'Après un certain temps, un bilan aide à y voir clair — pour toi et pour ton partenaire.',
+      subtitleWo: 'Su amee diirub yàggu, ab bilan dina la dimbali nga leer — yow ak sa jëkkër.',
       route: '/bibliotheque/9',
       icon: 'clipboard-search-outline',
       tone: '#DCE8DF',
-    });
-    suggestions.push(FALLBACK_SUGGESTIONS[1]);
-    suggestions.push(FALLBACK_SUGGESTIONS[2]);
-    return suggestions.slice(0, 3);
-  }
-
-  if (orientationGoal === 'consult') {
-    suggestions.push({
+    };
+  } else if (orientationGoal === 'consult') {
+    primary = {
       key: 'goal-consult',
       title: 'Trouver un centre près de toi',
+      titleWo: 'Wut ab biir ci sa wet',
       subtitle: 'Localise les structures de santé les plus proches, avec filtres utiles.',
+      subtitleWo: 'Seetlu biir yu wér-gi-yaram yu gëna jege, ak filtre yu am njariñ.',
       route: '/carte',
       icon: 'map-marker-radius-outline',
       tone: '#DCE8DF',
-    });
+    };
   } else if (orientationGoal === 'prevent') {
-    suggestions.push({
+    primary = {
       key: 'goal-prevent',
       title: 'Mieux te prémunir',
+      titleWo: 'Moytu bu gëna baax',
       subtitle: 'Dépistage, contraception et gestes de prévention essentiels.',
+      subtitleWo: 'Dépistage, contraception ak jëf yu moytu yu am solo.',
       route: '/bibliotheque?tag=Prévention',
       icon: 'shield-check-outline',
       tone: '#E9D4C5',
-    });
+    };
   } else if (lifeSituation === 'trying') {
-    suggestions.push({
+    primary = {
       key: 'life-trying',
       title: 'Optimiser tes chances de conception',
+      titleWo: 'Gëna sa chance conception',
       subtitle: 'Repères sur la fenêtre fertile et le suivi de l’ovulation.',
+      subtitleWo: 'Xam-xam ci waxtu bu gëna am chance ak topptoo ovulation bi.',
       route: '/bibliotheque?tag=Fertilité',
       icon: 'creation',
       tone: '#E9D4C5',
-    });
+    };
   } else if (lifeSituation === 'pregnant' || selectedNeeds.includes('Suivi de grossesse')) {
-    suggestions.push({
+    primary = {
       key: 'life-pregnant',
       title: 'Suivre ma grossesse semaine après semaine',
+      titleWo: 'Topptoo sama gatt ci ayubés yépp',
       subtitle: 'Étapes clés, rendez-vous à prévoir, signes à surveiller.',
+      subtitleWo: 'Étape yu am solo, rendez-vous yu war a def, siin yu war a xool.',
       route: lifeSituation === 'pregnant' ? '/grossesse' : '/bibliotheque?tag=Grossesse',
       icon: 'baby-face-outline',
       tone: '#E9D4C5',
-    });
+    };
   } else if (lifeSituation === 'menopause') {
-    suggestions.push({
+    primary = {
       key: 'life-menopause',
       title: 'Vivre sereinement la ménopause',
+      titleWo: 'Dund ménopause bi ak jàmm',
       subtitle: 'Bouffées de chaleur, sommeil, humeur : ce qui aide vraiment.',
+      subtitleWo: 'Tàng gu gaaw, nelaw, xel : lu ko dimbali dëgg-dëgg.',
       route: '/bibliotheque?tag=Ménopause',
       icon: 'white-balance-sunny',
       tone: '#E9D4C5',
-    });
+    };
   } else if (lifeSituation === 'contraception') {
-    suggestions.push({
+    primary = {
       key: 'life-contraception',
       title: 'Comparer les méthodes de contraception',
+      titleWo: 'Comparé méthode contraception yi',
       subtitle: 'Efficacité, effets secondaires, ce qui convient à ta situation.',
+      subtitleWo: 'Efficacité, effet segondeer, lu jëm ci say soxla.',
       // Route direct vers le guide des méthodes plutôt qu'une recherche par tag :
       // "Contraception" en tag remonte aussi des fiches Foi & Santé (Islam,
       // Christianisme), hors-sujet pour qui veut comparer des méthodes.
       route: '/bibliotheque/1',
       icon: 'shield-outline',
       tone: '#E9D4C5',
-    });
+    };
   } else {
-    suggestions.push(FALLBACK_SUGGESTIONS[0]);
+    primary = FALLBACK_SUGGESTIONS[0];
   }
 
-  suggestions.push(FALLBACK_SUGGESTIONS[1]);
-  suggestions.push(FALLBACK_SUGGESTIONS[2]);
+  const pool = buildRotatingSuggestionPool(profileIncomplete);
+  const pair = pickDailyPair(pool, primary.route, dayOfYear(now));
 
-  return suggestions.slice(0, 3);
+  return [primary, ...pair].slice(0, 3);
 }
 
 const TESTIMONIALS = [
@@ -561,8 +663,15 @@ export default function HomeMainScreen() {
 
   const orientationGoal = orientationSession?.completedAt ? orientationSession.answers?.['goal'] : null;
   const personalizedSuggestions = useMemo(
-    () => getPersonalizedSuggestions(effectiveLifeSituation, selectedNeeds, orientationGoal, userProfile.pregnancyStatus),
-    [effectiveLifeSituation, selectedNeeds, orientationGoal, userProfile.pregnancyStatus],
+    () =>
+      getPersonalizedSuggestions(
+        effectiveLifeSituation,
+        selectedNeeds,
+        orientationGoal,
+        userProfile.pregnancyStatus,
+        isProfileEmpty,
+      ),
+    [effectiveLifeSituation, selectedNeeds, orientationGoal, userProfile.pregnancyStatus, isProfileEmpty],
   );
 
   // Suggestion de lecture qui change chaque jour, filtrée par parcours et
@@ -835,7 +944,7 @@ export default function HomeMainScreen() {
         <HorizontalScroll itemMinWidth={270} gap={14}>
           {personalizedSuggestions.map((item) => (
             <Pressable
-              key={item.title}
+              key={item.key}
               onPress={() =>
                 router.push((item.route === '/suivi' && lifeSituation === 'pregnant' ? '/grossesse' : item.route) as never)
               }
@@ -849,8 +958,8 @@ export default function HomeMainScreen() {
               <View style={styles.suggestionIconWrap}>
                 <MaterialCommunityIcons name={item.icon as never} size={20} color={BASE.deepGreen} />
               </View>
-              <Text style={styles.suggestionTitle}>{item.title}</Text>
-              <Text style={styles.suggestionSubtitle}>{item.subtitle}</Text>
+              <Text style={styles.suggestionTitle}>{language === 'wo' ? item.titleWo : item.title}</Text>
+              <Text style={styles.suggestionSubtitle}>{language === 'wo' ? item.subtitleWo : item.subtitle}</Text>
             </Pressable>
           ))}
         </HorizontalScroll>
