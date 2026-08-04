@@ -24,7 +24,7 @@ import type { PersonalizationContext } from '../context/appcontext';
 import { useApp } from '../context/appcontext';
 import { ARTICLES } from '../data/articles';
 import { fetchArticleReadCounts, recordArticleRead } from '../utils/articleReads';
-import { notify } from '../utils/confirm';
+import { confirmAction } from '../utils/confirm';
 import { saveMyFiche } from '../utils/myFiches';
 import { getFicheHighlight } from '../data/ficheHighlights';
 
@@ -443,12 +443,17 @@ export default function ArticleDetailScreen() {
         <Pressable
           onPress={async () => {
             await saveMyFiche(article, language);
-            notify(
-              wo ? 'Fiche denc na' : 'Fiche créée',
-              wo
+            const wantsToView = await confirmAction({
+              title: wo ? 'Fiche denc na' : 'Fiche créée',
+              message: wo
                 ? 'Sa fiche synthétique nekk na ci « Mes fiches » (Mon espace) : mën nga ko séddoo walla imprimer.'
-                : 'Ta fiche synthétique est dans « Mes fiches » (Mon espace) : tu peux la partager ou l’imprimer.'
-            );
+                : 'Ta fiche synthétique est dans « Mes fiches » (Mon espace) : tu peux la partager ou l’imprimer.',
+              confirmLabel: wo ? 'Xool sama fiche' : 'Voir ma fiche',
+              cancelLabel: wo ? 'Tëj' : 'Fermer',
+            });
+            if (wantsToView) {
+              router.push('/mes-fiches' as never);
+            }
           }}
           style={({ pressed }) => [styles.createFicheButton, pressed && { opacity: 0.85 }]}
           accessibilityRole="button"
