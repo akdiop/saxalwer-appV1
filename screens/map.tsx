@@ -8,6 +8,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import React from 'react';
 import {
   ActivityIndicator,
+  FlatList,
   Linking,
   Pressable,
   SafeAreaView,
@@ -215,7 +216,7 @@ export default function MapScreen() {
   const router = useRouter();
   // Tag pré-sélectionné quand on arrive avec /carte?tag=... (ex. bouton
   // Bajenu Gox de Soutien & écoute), sinon le paramètre était ignoré.
-  const rawParams = useLocalSearchParams<{ tag?: string }>();
+  const rawParams = useLocalSearchParams<{ tag?: string; q?: string }>();
   const initialTag = typeof rawParams.tag === 'string' && rawParams.tag.trim() ? [rawParams.tag.trim()] : [];
   const { language, sensitiveOrientation, isOffline } = useApp();
   const wo = language === 'wo';
@@ -224,7 +225,12 @@ export default function MapScreen() {
   const [userLng, setUserLng] = React.useState<number | null>(null);
   const [geoStatus, setGeoStatus] = React.useState<'idle' | 'loading' | 'success' | 'denied' | 'error'>('idle');
 
-  const [searchQuery, setSearchQuery] = React.useState('');
+  // Préremplit la recherche quand on arrive depuis la recherche de l'accueil
+  // (ex. /carte?q=pharmacie), qui jusque-là ne trouvait rien pour les
+  // centres de santé faute de relayer la requête à cet écran.
+  const [searchQuery, setSearchQuery] = React.useState(
+    typeof rawParams.q === 'string' ? rawParams.q : ''
+  );
   const [selectedType, setSelectedType] = React.useState<string | null>(null);
   const [selectedTags, setSelectedTags] = React.useState<string[]>(initialTag);
   const [showFilters, setShowFilters] = React.useState(false);
@@ -315,15 +321,17 @@ export default function MapScreen() {
     setShowFilters(true);
   }
 
-  return (
-    <SafeAreaView style={styles.safe}>
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ paddingBottom: 100 }}
-        keyboardShouldPersistTaps="handled"
-      >
-        {/* Header */}
-        <View style={styles.header}>
+  // Écran le plus rendu de l'app pour la volumétrie (jusqu'à ~340 centres
+  // de santé) : un FlatList évite de monter toutes les cartes d'un coup,
+  // contrairement au ScrollView + .map() précédent, qui ralentissait les
+  // appareils d'entrée de gamme une fois le répertoire étoffé avec les
+  // données du réseau IPM. Tout ce qui précède la liste (en-tête, recherche,
+  // filtres) devient l'en-tête du FlatList plutôt qu'un frère de la liste,
+  // pour ne pas imbriquer deux listes défilantes.
+  const listHeader = (
+    <>
+      {/* Header */}
+      <View style={styles.header}>
           <Pressable
             onPress={() => router.back()}
             style={styles.backBtn}
@@ -548,30 +556,42 @@ export default function MapScreen() {
             )}
           </View>
         )}
+    </>
+  );
 
-        {/* Results */}
-        <View style={styles.listContainer}>
-          {filteredCenters.length === 0 ? (
-            <View style={styles.emptyState}>
-              <Feather name="map-pin" size={40} color={`${BASE.cocoa}30`} />
-              <Text style={styles.emptyTitle}>
-                {wo ? 'Amul biir' : 'Aucun centre trouvé'}
-              </Text>
-            </View>
-          ) : (
-            filteredCenters.map((c) => (
-              <CenterCard
-                key={c.id}
-                center={c}
-                userLat={userLat}
-                userLng={userLng}
-                wo={wo}
-                isOffline={isOffline}
-              />
-            ))
-          )}
-        </View>
-      </ScrollView>
+  return (
+    <SafeAreaView style={styles.safe}>
+      <FlatList
+        data={filteredCenters}
+        keyExtractor={(c) => String(c.id)}
+        renderItem={({ item }) => (
+          <View style={styles.listItemWrap}>
+            <CenterCard
+              center={item}
+              userLat={userLat}
+              userLng={userLng}
+              wo={wo}
+              isOffline={isOffline}
+            />
+          </View>
+        )}
+        ListHeaderComponent={listHeader}
+        contentContainerStyle={{ paddingBottom: 100 }}
+        ListEmptyComponent={
+          <View style={styles.emptyState}>
+            <Feather name="map-pin" size={40} color={`${BASE.cocoa}30`} />
+            <Text style={styles.emptyTitle}>
+              {wo ? 'Amul biir' : 'Aucun centre trouvé'}
+            </Text>
+          </View>
+        }
+        showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
+        initialNumToRender={12}
+        maxToRenderPerBatch={12}
+        windowSize={7}
+        removeClippedSubviews
+      />
     </SafeAreaView>
   );
 }
@@ -732,7 +752,7 @@ const styles = StyleSheet.create({
   },
   clearAllText: { fontSize: 12, color: BASE.copper, fontWeight: '600' },
 
-  listContainer: { paddingHorizontal: 24, gap: 12 },
+  listItemWrap: { paddingHorizontal: 24 },
   emptyState: { alignItems: 'center', paddingVertical: 48 },
   emptyTitle: { fontSize: 14, fontWeight: '500', color: BASE.cocoa, opacity: 0.5, marginTop: 12 },
 

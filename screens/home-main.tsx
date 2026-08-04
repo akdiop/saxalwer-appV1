@@ -10,6 +10,8 @@ import NextStep from '../components/NextStep';
 import SensitiveContent from '../components/SensitiveContent';
 import { useApp, type QuickAccessId } from '../context/appcontext';
 import { ARTICLES } from '../data/articles';
+import { HEALTH_CENTERS } from '../data/healthcenters';
+import { DOCTORS } from './providers-module';
 import { dayOfYear, pickFeaturedArticle } from '../utils/featuredArticle';
 import { GLOSSARY } from '../data/glossary';
 import { setPendingGlossaryTerm } from '../utils/pendingGlossaryTerm';
@@ -533,6 +535,34 @@ export default function HomeMainScreen() {
       if (foundTerm) {
         setPendingGlossaryTerm(foundTerm);
         router.push('/glossaire' as never);
+        return;
+      }
+
+      // Recherche dans le répertoire médecins (nom/spécialité/lieu) : avant,
+      // chercher "gynécologue" ou "Dakar Plateau" depuis l'accueil ne
+      // remontait jamais rien puisque seuls articles et glossaire étaient
+      // couverts, alors que la recherche du répertoire couvre exactement
+      // ces champs.
+      const foundDoctor = DOCTORS.find(
+        (d) =>
+          normalize(d.name).includes(query) ||
+          normalize(d.specialty).includes(query) ||
+          normalize(d.location).includes(query)
+      );
+      if (foundDoctor) {
+        router.push(`/medecins?q=${encodeURIComponent(searchValue.trim())}` as never);
+        return;
+      }
+
+      // Recherche dans la carte des centres de santé (nom/ville/tags).
+      const foundCenter = HEALTH_CENTERS.find(
+        (c) =>
+          normalize(c.name).includes(query) ||
+          normalize(c.city).includes(query) ||
+          c.tags.some((t) => normalize(t).includes(query))
+      );
+      if (foundCenter) {
+        router.push(`/carte?q=${encodeURIComponent(searchValue.trim())}` as never);
         return;
       }
 

@@ -587,6 +587,39 @@ function ProfilContent() {
           </View>
 
           <View style={styles.section}>
+            <View style={styles.discreteCard}>
+              <View style={styles.discreteLeft}>
+                <View style={styles.discreteIconWrap}>
+                  <Ionicons name="text-outline" size={18} color={colors.deepGreen} />
+                </View>
+                <View style={styles.discreteTextWrap}>
+                  <Text style={styles.discreteTitle}>
+                    {wo ? 'Sa bindukaay bi' : 'Taille du texte'}
+                  </Text>
+                  <Text style={styles.discreteDesc}>
+                    {wo
+                      ? "App bi dafay toppatoo la bindukaay ci paramètres tel bi. Soppi ko fi ngir yombal jàng ci app bi yépp."
+                      : "L'application suit déjà la taille de texte réglée sur ton téléphone. Modifie-la dans les réglages d'accessibilité pour lire plus confortablement partout dans l'app."}
+                  </Text>
+                </View>
+              </View>
+
+              <Pressable
+                onPress={() => {
+                  void Linking.openSettings();
+                }}
+                style={styles.textSizeSettingsBtn}
+                accessibilityRole="button"
+                accessibilityLabel={wo ? 'Ubbi paramètres tel bi' : 'Ouvrir les réglages du téléphone'}
+              >
+                <Text style={styles.textSizeSettingsBtnText}>
+                  {wo ? 'Réglages' : 'Réglages'}
+                </Text>
+              </Pressable>
+            </View>
+          </View>
+
+          <View style={styles.section}>
             <Pressable
               onPress={openLockSheet}
               style={[styles.discreteCard, appLockEnabled && styles.appLockCardActive]}
@@ -1359,6 +1392,20 @@ const styles = StyleSheet.create({
   },
   discreteStatusText: {
     color: colors.cocoa,
+    fontSize: 12,
+    fontWeight: '800',
+  },
+  textSizeSettingsBtn: {
+    minWidth: 54,
+    minHeight: 30,
+    paddingHorizontal: 12,
+    borderRadius: 999,
+    backgroundColor: colors.deepGreen,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  textSizeSettingsBtnText: {
+    color: colors.white,
     fontSize: 12,
     fontWeight: '800',
   },

@@ -1,4 +1,6 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import * as Notifications from 'expo-notifications';
+import { useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import {
     LayoutAnimation,
@@ -22,6 +24,7 @@ import { colors } from '../constants/colors';
 import { useApp } from '../context/appcontext';
 import { confirmAction, notify } from '../utils/confirm';
 import { normalizeSearchText } from '../utils/normalizeSearchText';
+import { ensureNotificationPermission } from '../utils/pushNotifications';
 
 if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
   UIManager.setLayoutAnimationEnabledExperimental(true);
@@ -38,7 +41,7 @@ type SpecialtyOption = {
   wo: string;
 };
 
-type Doctor = {
+export type Doctor = {
   id: number;
   name: string;
   specialty: string;
@@ -98,18 +101,18 @@ const THEMES: ThemeOption[] = [
 
 const LANGUAGES_FILTER = ['Tous', 'Wolof', 'Français', 'Sérère', 'Peul', 'Anglais'];
 
-const DOCTORS: Doctor[] = [
+export const DOCTORS: Doctor[] = [
+  // Entrées 1-11 : profils d'exemple illustrant la diversité des
+  // spécialités avant que des données réelles ne soient disponibles pour
+  // Sage-femme et Psychologie. Contrairement aux entrées suivantes, aucun
+  // numéro, note, distance, horaire ou langue n'est inventé ici — inventer
+  // un numéro plausible pour un nom réaliste serait risqué (numéro erroné
+  // associé à une vraie personne homonyme).
   {
     id: 1,
     name: 'Dr. Aissatou Diallo',
     specialty: 'Gynécologie',
     location: 'Dakar - Plateau',
-    phone: '+221338211234',
-    schedule: 'Lun-Ven: 9h-18h',
-    rating: 4.8,
-    distance: '1.2 km',
-    languages: ['Français', 'Wolof'],
-    acceptsInsurance: true,
     themes: ['cycle', 'grossesse', 'contraception', 'ist'],
     identityVerified: false,
     contactVerified: false,
@@ -119,12 +122,6 @@ const DOCTORS: Doctor[] = [
     name: 'Mme. Fatou Sall',
     specialty: 'Sage-femme',
     location: 'Dakar - Medina',
-    phone: '+221774561234',
-    schedule: 'Lun-Sam: 8h-17h',
-    rating: 4.9,
-    distance: '2.5 km',
-    languages: ['Français', 'Wolof', 'Sérère'],
-    acceptsInsurance: true,
     themes: ['grossesse', 'cycle', 'contraception'],
     identityVerified: false,
     contactVerified: false,
@@ -134,12 +131,6 @@ const DOCTORS: Doctor[] = [
     name: 'Dr. Khady Ndiaye',
     specialty: 'Endocrinologie / Nutrition',
     location: 'Dakar - Almadies',
-    phone: '+221338675432',
-    schedule: 'Mar-Sam: 10h-19h',
-    rating: 4.7,
-    distance: '4.8 km',
-    languages: ['Français'],
-    acceptsInsurance: true,
     themes: ['menopause', 'fertilite', 'cycle'],
     identityVerified: false,
     contactVerified: false,
@@ -149,12 +140,6 @@ const DOCTORS: Doctor[] = [
     name: 'Dr. Marie-Claire Faye',
     specialty: 'Psychologie',
     location: 'Dakar - Mermoz',
-    phone: '+221779834521',
-    schedule: 'Lun-Ven: 14h-20h',
-    rating: 4.9,
-    distance: '3.2 km',
-    languages: ['Français', 'Wolof'],
-    acceptsInsurance: false,
     themes: ['mental', 'grossesse'],
     identityVerified: false,
     contactVerified: false,
@@ -164,12 +149,6 @@ const DOCTORS: Doctor[] = [
     name: 'Dr. Aminata Toure',
     specialty: 'Médecine générale',
     location: 'Dakar - Ouakam',
-    phone: '+221339456781',
-    schedule: 'Lun-Ven: 8h-16h',
-    rating: 4.6,
-    distance: '5.1 km',
-    languages: ['Français', 'Wolof'],
-    acceptsInsurance: true,
     themes: ['cycle', 'ist', 'contraception'],
     identityVerified: false,
     contactVerified: false,
@@ -179,12 +158,6 @@ const DOCTORS: Doctor[] = [
     name: 'Mme. Mariama Ba',
     specialty: 'Endocrinologie / Nutrition',
     location: 'Dakar - Point E',
-    phone: '+221771239876',
-    schedule: 'Mar-Sam: 9h-18h',
-    rating: 4.8,
-    distance: '2.8 km',
-    languages: ['Français', 'Wolof', 'Peul'],
-    acceptsInsurance: true,
     themes: ['grossesse', 'menopause', 'fertilite'],
     identityVerified: false,
     contactVerified: false,
@@ -194,12 +167,6 @@ const DOCTORS: Doctor[] = [
     name: 'Dr. Yaye Soukeye Diop',
     specialty: 'Gynécologie',
     location: 'Dakar - Sacre-Coeur',
-    phone: '+221338341290',
-    schedule: 'Lun-Ven: 10h-19h',
-    rating: 4.7,
-    distance: '3.6 km',
-    languages: ['Français', 'Wolof'],
-    acceptsInsurance: true,
     themes: ['cycle', 'grossesse', 'ist', 'fertilite', 'contraception'],
     identityVerified: false,
     contactVerified: false,
@@ -209,12 +176,6 @@ const DOCTORS: Doctor[] = [
     name: 'Dr. Oumy Dieng',
     specialty: 'Dermatologie',
     location: 'Dakar - Fann',
-    phone: '+221338765123',
-    schedule: 'Lun-Ven: 9h-17h',
-    rating: 4.5,
-    distance: '3.9 km',
-    languages: ['Français', 'Wolof', 'Anglais'],
-    acceptsInsurance: true,
     themes: ['cycle', 'menopause'],
     identityVerified: false,
     contactVerified: false,
@@ -224,12 +185,6 @@ const DOCTORS: Doctor[] = [
     name: 'Dr. Awa Ndiaye',
     specialty: 'Gynécologie',
     location: 'Dakar',
-    phone: '+221771234567',
-    schedule: 'Sur rendez-vous',
-    rating: 4.6,
-    distance: '—',
-    languages: ['Français', 'Wolof'],
-    acceptsInsurance: false,
     themes: ['cycle', 'grossesse', 'contraception'],
     identityVerified: false,
     contactVerified: false,
@@ -240,12 +195,6 @@ const DOCTORS: Doctor[] = [
     name: 'Mme Fatou Sow',
     specialty: 'Psychologie',
     location: 'Dakar',
-    phone: '+221772345678',
-    schedule: 'Sur rendez-vous',
-    rating: 4.7,
-    distance: '—',
-    languages: ['Français', 'Wolof'],
-    acceptsInsurance: false,
     themes: ['mental', 'vbg'],
     identityVerified: false,
     contactVerified: false,
@@ -256,12 +205,6 @@ const DOCTORS: Doctor[] = [
     name: 'Dr. Moussa Ba',
     specialty: 'Gynécologie',
     location: 'Thiès',
-    phone: '+221773456789',
-    schedule: 'Sur rendez-vous',
-    rating: 4.4,
-    distance: '—',
-    languages: ['Français'],
-    acceptsInsurance: false,
     themes: ['cycle', 'grossesse'],
     identityVerified: false,
     contactVerified: false,
@@ -1324,8 +1267,15 @@ function ProvidersModuleContent() {
   const [selectedLang, setSelectedLang] = useState<string>('Tous');
   const [insuranceOnly, setInsuranceOnly] = useState(false);
   const [womanOnly, setWomanOnly] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
+  // Préremplit la recherche quand on arrive depuis la recherche de l'accueil
+  // (ex. /medecins?q=gynecologue), sans quoi celle-ci ne trouvait rien pour
+  // les noms/spécialités de ce répertoire.
+  const { q: searchParamQuery } = useLocalSearchParams<{ q?: string }>();
+  const [searchQuery, setSearchQuery] = useState(
+    typeof searchParamQuery === 'string' ? searchParamQuery : ''
+  );
   const [showInfoBubble, setShowInfoBubble] = useState(false);
+  const [reminderDoctor, setReminderDoctor] = useState<Doctor | null>(null);
   const [showFilters, setShowFilters] = useState<boolean>(
     () => getDefaultTheme() !== 'all' || getDefaultSpecialty() !== 'Tous'
   );
@@ -1460,6 +1410,57 @@ function ProvidersModuleContent() {
     );
   };
 
+  // Rappel de rendez-vous : jusqu'ici, "Appeler" était la seule action
+  // possible sur une fiche — rien pour se relancer soi-même après avoir pris
+  // rendez-vous par téléphone. Une notification locale ponctuelle, sans
+  // dépendre du système cyclique de scheduleAllNotifications (qui ne
+  // concerne que le cycle/grossesse/orientation).
+  const handleScheduleReminder = async (doctor: Doctor, days: number) => {
+    setReminderDoctor(null);
+
+    if (Platform.OS === 'web') {
+      notify(
+        'SaxalWér',
+        isWo
+          ? 'Rappel yi manuñu dox ci version web bi, jëfandikoo application mobile bi.'
+          : "Les rappels ne sont pas disponibles sur la version web, utilise l'application mobile."
+      );
+      return;
+    }
+
+    const granted = await ensureNotificationPermission();
+    if (!granted) {
+      notify(
+        'SaxalWér',
+        isWo
+          ? 'Nanguwuloo notifications, manunu la wax rappel bi.'
+          : "Les notifications ne sont pas autorisées, impossible de te prévenir."
+      );
+      return;
+    }
+
+    const fireDate = new Date(Date.now() + days * 86400000);
+    fireDate.setHours(9, 0, 0, 0);
+
+    await Notifications.scheduleNotificationAsync({
+      identifier: `saxalwer-appointment-${doctor.id}`,
+      content: {
+        title: 'SaxalWér',
+        body: isWo
+          ? `Xalaat : rendez-vous ak ${doctor.name} (${doctor.specialty}).`
+          : `Rappel : rendez-vous avec ${doctor.name} (${doctor.specialty}).`,
+      },
+      trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: fireDate },
+    });
+
+    notify(
+      'SaxalWér',
+      isWo
+        ? `Rappel bind na ngir ${doctor.name}.`
+        : `Rappel programmé pour ${doctor.name}.`
+    );
+  };
+
   return (
     <SafeAreaView style={styles.safe}>
       <View style={styles.root}>
@@ -1556,6 +1557,54 @@ function ProvidersModuleContent() {
                   ? "Sunu répertoire day sosu ci ñaari sourc : tableau public bu Ordre des Médecins bi (ngir wóorale identité bi), ak ay annuaire bu prestataires de santé bu wóor (2026, ngir telefon yi). Profils yu am badge 'Wóor na' ñoo aju ci nit ñu wóor ñu bind ci tableau bu Ordre. Telefon yu am 'Coordonnées wóor' ñu ngi jóge ci benn ci ñaari sourc yooyu — te du ay misaal. Yeneen profils yi (badge 'Ñu ngi ko seetlu') ak telefon yu amul 'wóor' ay misaal rekk lañu, di ñuy wóorale ci kanam. Ngir soxla bu wóor, jëfandikoo itam Kàrt bi, fu centre de santé yi ñu ngi ko wóorale."
                   : "Ce répertoire s'appuie sur deux sources : le tableau public de l'Ordre des Médecins du Sénégal (pour vérifier l'identité) et des annuaires de prestataires de santé fiables (2026, pour les numéros de téléphone). Les profils marqués « Vérifié » correspondent à de vraies personnes inscrites au tableau de l'Ordre. Les numéros marqués « Coordonnées confirmées » proviennent de l'une de ces sources — ce ne sont pas des exemples. Les autres profils (badge « Vérification en cours ») et les numéros non confirmés restent des informations à vérifier avant publication définitive. Pour un besoin urgent, utilise aussi l'onglet Carte, où les centres de santé ont été vérifiés."}
               </Text>
+            </Pressable>
+          </Pressable>
+        </Modal>
+
+        <Modal
+          visible={reminderDoctor !== null}
+          transparent
+          animationType="fade"
+          onRequestClose={() => setReminderDoctor(null)}
+        >
+          <Pressable style={styles.infoBubbleOverlay} onPress={() => setReminderDoctor(null)}>
+            <Pressable style={styles.infoBubbleCard} onPress={() => {}}>
+              <View style={styles.infoBubbleHeader}>
+                <Text style={styles.infoBubbleTitle}>
+                  {isWo ? 'Bindal rappel' : 'Me rappeler ce rendez-vous'}
+                </Text>
+                <Pressable
+                  onPress={() => setReminderDoctor(null)}
+                  accessibilityRole="button"
+                  accessibilityLabel={isWo ? 'Bind' : 'Fermer'}
+                >
+                  <MaterialCommunityIcons name="close" size={18} color={colors.cocoaDark} />
+                </Pressable>
+              </View>
+              <Text style={styles.infoBubbleText}>
+                {isWo
+                  ? `Nañu la fàttali rendez-vous bi ak ${reminderDoctor?.name ?? ''} ?`
+                  : `Quand veux-tu qu'on te rappelle ton rendez-vous avec ${reminderDoctor?.name ?? ''} ?`}
+              </Text>
+              <View style={styles.reminderChoiceRow}>
+                {[
+                  { days: 1, fr: 'Dans 1 jour', wo: 'Benn fan' },
+                  { days: 3, fr: 'Dans 3 jours', wo: 'Ñetti fan' },
+                  { days: 7, fr: 'Dans 1 semaine', wo: 'Benn ayu-bis' },
+                ].map((choice) => (
+                  <Pressable
+                    key={choice.days}
+                    style={({ pressed }) => [styles.reminderChoiceBtn, pressed && styles.pressedBtn]}
+                    onPress={() => {
+                      if (reminderDoctor) {
+                        void handleScheduleReminder(reminderDoctor, choice.days);
+                      }
+                    }}
+                  >
+                    <Text style={styles.reminderChoiceText}>{isWo ? choice.wo : choice.fr}</Text>
+                  </Pressable>
+                ))}
+              </View>
             </Pressable>
           </Pressable>
         </Modal>
@@ -1858,6 +1907,19 @@ function ProvidersModuleContent() {
                         color={colors.deepGreen}
                       />
                       <Text style={styles.locateBtnText}>{isWo ? 'Itineraire' : 'Localiser'}</Text>
+                    </Pressable>
+
+                    <Pressable
+                      style={({ pressed }) => [styles.reminderBtn, pressed && styles.pressedBtn]}
+                      onPress={() => setReminderDoctor(doctor)}
+                      accessibilityRole="button"
+                      accessibilityLabel={isWo ? 'Bindal rappel' : 'Me rappeler ce rendez-vous'}
+                    >
+                      <MaterialCommunityIcons
+                        name="bell-plus-outline"
+                        size={16}
+                        color={colors.copper}
+                      />
                     </Pressable>
                   </View>
 
@@ -2394,6 +2456,33 @@ const styles = StyleSheet.create({
     color: colors.cocoa,
     fontSize: 14,
     fontWeight: '600',
+  },
+  reminderBtn: {
+    width: 46,
+    height: 46,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: 'rgba(181, 98, 42, 0.32)',
+    backgroundColor: colors.white,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  reminderChoiceRow: {
+    flexDirection: 'row',
+    gap: 8,
+    marginTop: 14,
+  },
+  reminderChoiceBtn: {
+    flex: 1,
+    paddingVertical: 12,
+    borderRadius: 14,
+    backgroundColor: 'rgba(181,98,42,0.1)',
+    alignItems: 'center',
+  },
+  reminderChoiceText: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: colors.copper,
   },
   pressedBtn: {
     opacity: 0.88,
