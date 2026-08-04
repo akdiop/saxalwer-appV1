@@ -23,7 +23,7 @@ function ageRangeMatches(ageRange: string, selectedAge: string | null): boolean 
 	return true;
 }
 
-function dayOfYear(date: Date): number {
+export function dayOfYear(date: Date): number {
 	const start = new Date(date.getFullYear(), 0, 0);
 	return Math.floor((date.getTime() - start.getTime()) / 86400000);
 }
