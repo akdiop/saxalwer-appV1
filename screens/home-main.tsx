@@ -1,6 +1,6 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Modal, Platform, Pressable, SafeAreaView, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { LifeStagePoster } from '../components/article/LifeStagePoster';
 import HamburgerMenu from '../components/HamburgerMenu';
@@ -501,6 +501,21 @@ export default function HomeMainScreen() {
     // --- Ajout hooks et logique recherche ---
     const [searchValue, setSearchValue] = useState('');
     const [searchError, setSearchError] = useState('');
+    const [searchFocused, setSearchFocused] = useState(false);
+    const searchBlurTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+    // Sur web, le blur de l'input se declenche avant le clic sur une
+    // suggestion (mousedown perd le focus avant que le press ne soit
+    // traite) : on retarde la fermeture pour laisser le temps au tap
+    // d'etre recu, meme pattern que screens/library.tsx.
+    const handleSearchBlur = () => {
+      searchBlurTimer.current = setTimeout(() => setSearchFocused(false), 150);
+    };
+    useEffect(() => () => {
+      if (searchBlurTimer.current) {
+        clearTimeout(searchBlurTimer.current);
+      }
+    }, []);
 
     function normalize(str: string) {
       return (
@@ -589,6 +604,54 @@ export default function HomeMainScreen() {
     dismissedSuggestionCards,
     dismissSuggestionCard,
   } = useApp();
+
+  // Suggestions de saisie automatique : des 2 lettres, propose des articles
+  // (avec leur theme/categorie) et des termes du glossaire correspondants,
+  // pour eviter d'attendre la validation "Rechercher" avant tout retour.
+  const searchSuggestions = useMemo(() => {
+    const query = normalize(searchValue);
+    if (query.length < 2) return [];
+
+    const articleMatches = ARTICLES.filter(
+      (a) => normalize(a.title).includes(query) || (a.tags && a.tags.some((t) => normalize(t).includes(query)))
+    )
+      .slice(0, 4)
+      .map((a) => ({
+        key: `article-${a.id}`,
+        kind: 'article' as const,
+        id: a.id,
+        title: language === 'wo' ? a.titleWo : a.title,
+        theme: language === 'wo' ? a.categoryWo : a.category,
+      }));
+
+    const glossaryMatches = Object.keys(GLOSSARY)
+      .filter((term) => normalize(term).includes(query))
+      .slice(0, 2)
+      .map((term) => ({
+        key: `glossary-${term}`,
+        kind: 'glossary' as const,
+        term,
+        title: term,
+        theme: language === 'wo' ? 'Baat yu leer' : 'Glossaire',
+      }));
+
+    return [...articleMatches, ...glossaryMatches].slice(0, 5);
+  }, [searchValue, language]);
+
+  const handleSuggestionPress = (
+    suggestion: { kind: 'article'; id: number } | { kind: 'glossary'; term: string }
+  ) => {
+    if (searchBlurTimer.current) {
+      clearTimeout(searchBlurTimer.current);
+    }
+    setSearchFocused(false);
+    if (suggestion.kind === 'article') {
+      router.push(`/bibliotheque/${suggestion.id}` as never);
+    } else {
+      setPendingGlossaryTerm(suggestion.term);
+      router.push('/glossaire' as never);
+    }
+  };
 
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -687,9 +750,29 @@ export default function HomeMainScreen() {
         route: '/orientation-sensible',
       });
     }
+    // Route factice : ce hint ouvre la feuille "Personnaliser" (deja
+    // utilisee par le bouton du meme nom plus bas) au lieu de naviguer,
+    // voir le onPress special-case a l'affichage.
+    if (quickAccessItems.length === 0) {
+      hints.push({
+        id: 'customize-home',
+        icon: 'view-grid-plus-outline',
+        title: 'Souhaites-tu ajouter de nouvelles fonctionnalités à ton accueil ?',
+        titleWo: 'Bëgg nga yokk jeexiit yu bees ci sa xët wu njëkk ?',
+        subtitle: 'Choisis les accès rapides qui te servent le plus. Optionnel.',
+        subtitleWo: 'Tànn jotu gaaw yi la gëna jariñ. Du fardo.',
+        route: 'quick-access-settings',
+      });
+    }
 
     return hints.filter((hint) => !dismissedSuggestionCards.includes(hint.id));
-  }, [isProfileEmpty, orientationSession?.completedAt, sensitiveOrientation?.completedAt, dismissedSuggestionCards]);
+  }, [
+    isProfileEmpty,
+    orientationSession?.completedAt,
+    sensitiveOrientation?.completedAt,
+    quickAccessItems.length,
+    dismissedSuggestionCards,
+  ]);
 
   const orientationGoal = orientationSession?.completedAt ? orientationSession.answers?.['goal'] : null;
   const personalizedSuggestions = useMemo(
@@ -922,7 +1005,11 @@ export default function HomeMainScreen() {
                     {language === 'wo' ? hint.subtitleWo : hint.subtitle}
                   </Text>
                   <Pressable
-                    onPress={() => router.push(hint.route as never)}
+                    onPress={() =>
+                      hint.route === 'quick-access-settings'
+                        ? openQuickAccessSettings()
+                        : router.push(hint.route as never)
+                    }
                     style={styles.hintCardCta}
                   >
                     <Text style={styles.hintCardCtaText}>
@@ -1016,15 +1103,17 @@ export default function HomeMainScreen() {
         ) : null}
 
         {/* Champ de recherche intelligent */}
-        <View style={styles.searchBar}>
+        <View style={[styles.searchBar, searchFocused && styles.searchBarFocused]}>
           <MaterialCommunityIcons name="magnify" size={20} color={BASE.deepGreen} />
           <TextInput
-            style={styles.searchInput}
+            style={[styles.searchInput, Platform.OS === 'web' && ({ outlineStyle: 'none' } as never)]}
             placeholder={language === 'wo' ? 'Seet ab xalaat, ab mbir...' : 'Rechercher un conseil, un sujet...'}
             placeholderTextColor="#8E766A"
             value={searchValue}
             onChangeText={setSearchValue}
             onSubmitEditing={handleSearch}
+            onFocus={() => setSearchFocused(true)}
+            onBlur={handleSearchBlur}
             returnKeyType="search"
             accessibilityLabel={language === 'wo' ? 'Barab bi seet ci mbir walla baat' : 'Champ de recherche de sujet ou terme'}
           />
@@ -1036,6 +1125,32 @@ export default function HomeMainScreen() {
             <Text style={styles.searchButtonText}>{language === 'wo' ? 'Seet' : 'Rechercher'}</Text>
           </Pressable>
         </View>
+
+        {searchFocused && searchSuggestions.length > 0 ? (
+          <View style={styles.searchSuggestionsBox}>
+            {searchSuggestions.map((suggestion) => (
+              <Pressable
+                key={suggestion.key}
+                style={styles.searchSuggestionRow}
+                onPress={() => handleSuggestionPress(suggestion)}
+              >
+                <MaterialCommunityIcons
+                  name={suggestion.kind === 'article' ? 'text-box-outline' : 'book-alphabet'}
+                  size={15}
+                  color={BASE.copper}
+                />
+                <Text style={styles.searchSuggestionText} numberOfLines={1}>
+                  {suggestion.title}
+                </Text>
+                <View style={styles.searchSuggestionThemeBubble}>
+                  <Text style={styles.searchSuggestionThemeText} numberOfLines={1}>
+                    {suggestion.theme}
+                  </Text>
+                </View>
+              </Pressable>
+            ))}
+          </View>
+        ) : null}
         {searchError ? (
           <Text style={styles.searchError}>{searchError}</Text>
         ) : null}
@@ -1312,6 +1427,45 @@ const styles = StyleSheet.create({
     fontSize: 12,
     marginTop: 4,
     marginLeft: 8,
+  },
+  searchBarFocused: {
+    borderColor: BASE.terracotta,
+    borderWidth: 1.5,
+  },
+  searchSuggestionsBox: {
+    backgroundColor: BASE.card,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: BASE.border,
+    marginTop: 8,
+    overflow: 'hidden',
+  },
+  searchSuggestionRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    paddingHorizontal: 14,
+    paddingVertical: 11,
+    borderBottomWidth: 1,
+    borderBottomColor: BASE.border,
+  },
+  searchSuggestionText: {
+    flex: 1,
+    fontSize: 13,
+    fontWeight: '600',
+    color: BASE.cocoa,
+  },
+  searchSuggestionThemeBubble: {
+    backgroundColor: 'rgba(181,98,42,0.12)',
+    borderRadius: 999,
+    paddingHorizontal: 9,
+    paddingVertical: 3,
+    maxWidth: 110,
+  },
+  searchSuggestionThemeText: {
+    fontSize: 10,
+    fontWeight: '700',
+    color: BASE.copper,
   },
   safe: {
     flex: 1,
