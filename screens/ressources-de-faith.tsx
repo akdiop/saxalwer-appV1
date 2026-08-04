@@ -225,6 +225,90 @@ const FAITH_RESOURCES: FaithResource[] = [
     articleId: 146,
   },
   {
+    id: 'universal-fgm',
+    titleFr: 'Excision et religion : ce que disent vraiment les textes',
+    titleWo: 'Xaraf ak diine : li texte yi dëgg-dëgg wax',
+    contentFr:
+      "Ni le Coran ni la Bible ne mentionnent l'excision. Al-Azhar et de nombreuses autorités religieuses la déclarent non obligatoire — c'est une coutume ethnique, pas une exigence de la foi.",
+    contentWo:
+      "Alxuraan walla Bible waxul xaraf. Al-Azhar ak kilifa diine yu bari dañu ko wax ni du obligation — coutume ethnique la, du digal diine.",
+    faith: 'universal',
+    icon: 'sparkles',
+    color: '#A65D40',
+    category: 'Protection',
+    articleId: 147,
+  },
+  {
+    id: 'islam-grief',
+    titleFr: 'Fausse couche, deuil périnatal et foi',
+    titleWo: 'Wadd doom, njumte ak ngëm',
+    contentFr:
+      "Une fausse couche n'est jamais une punition. Le deuil est reconnu et encouragé à être exprimé — la patience (sabr) n'exclut pas le chagrin.",
+    contentWo:
+      'Wadd doom, du mbugal mukk. Njumte, ñu ngi ko nangu te digal ñu ko wone — muñ (sabr) jalewul naqar.',
+    faith: 'islam',
+    icon: 'moon',
+    color: '#D4AF37',
+    category: 'Deuil',
+    articleId: 148,
+  },
+  {
+    id: 'christian-grief',
+    titleFr: 'Fausse couche, deuil périnatal et foi',
+    titleWo: 'Wadd doom, njumte ak ngëm',
+    contentFr:
+      "Le christianisme reconnaît la valeur de toute vie et n'enseigne jamais qu'une fausse couche est une punition. Pleurer cette perte est légitime, à n'importe quel terme.",
+    contentWo:
+      'Christianisme dafa nangu njariñu dund gu nekk te jàngalewul mukk ne wadd doom mbugal la. Jooy ñàkk bii am na solo, lu mu doon terme bi.',
+    faith: 'christianity',
+    icon: 'heart',
+    color: '#7A8C5A',
+    category: 'Deuil',
+    articleId: 149,
+  },
+  {
+    id: 'islam-intimacy',
+    titleFr: 'Sexualité et plaisir dans le mariage',
+    titleWo: 'Jaxaan ak neex ci sëy',
+    contentFr:
+      "L'islam reconnaît le plaisir des deux époux comme un droit mutuel. Le consentement compte à chaque fois, y compris dans le mariage.",
+    contentWo:
+      'Lislaam dafa nangu neexu ñaari sëy yi ni droit bu ñaar. Consentement am na solo saa su ne, ba ci sëy bi.',
+    faith: 'islam',
+    icon: 'heart',
+    color: '#B5622A',
+    category: 'Couple',
+    articleId: 150,
+  },
+  {
+    id: 'christian-intimacy',
+    titleFr: 'Sexualité et plaisir dans le mariage',
+    titleWo: 'Jaxaan ak neex ci sëy',
+    contentFr:
+      "La Bible affirme la réciprocité du plaisir et du désir entre époux (1 Corinthiens 7:3). En parler ouvertement fait partie d'un mariage sain.",
+    contentWo:
+      "Bible bi dafay firndeel réciprocité neex ak bëgg-bëgg diggante sëy yi (1 Corinthiens 7:3). Ko wax ci biti bokk na ci sëy bu wér.",
+    faith: 'christianity',
+    icon: 'sparkles',
+    color: '#D4AF37',
+    category: 'Couple',
+    articleId: 151,
+  },
+  {
+    id: 'universal-mental-health',
+    titleFr: 'Santé mentale, dépression et foi',
+    titleWo: 'Wéru xel, dépression ak ngëm',
+    contentFr:
+      "La dépression n'est ni une punition ni un manque de foi. Prier et se faire soigner (psychologue, psychiatre) se complètent, sans remplacer l'un l'autre.",
+    contentWo:
+      'Dépression du mbugal walla ñàkk ngëm. Julli ak faju (psychologue, psychiatre) dañuy dalaale, kenn du wuutu keneen.',
+    faith: 'universal',
+    icon: 'star',
+    color: '#4A2F27',
+    category: 'Santé mentale',
+    articleId: 152,
+  },
+  {
     id: 'universal-compassion',
     titleFr: 'Toutes confessions : Compassion envers soi',
     titleWo: 'Yepp : Nob ci sa bopp',
