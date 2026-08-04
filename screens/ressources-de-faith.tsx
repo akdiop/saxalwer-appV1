@@ -35,6 +35,10 @@ type FaithResource = {
   icon: 'heart' | 'moon' | 'sparkles' | 'star' | 'users';
   color: string;
   category: string;
+  // Article complet correspondant dans la bibliothèque (data/articles.ts) —
+  // ces cartes ne sont plus que des résumés, le contenu détaillé (versets,
+  // avis des écoles/Églises, mythes, ressources) vit dans l'article.
+  articleId?: number;
 };
 
 const FAITH_RESOURCES: FaithResource[] = [
@@ -50,6 +54,7 @@ const FAITH_RESOURCES: FaithResource[] = [
     icon: 'heart',
     color: '#7A8C5A',
     category: 'Fertilité & Contraception',
+    articleId: 15,
   },
   {
     id: 'islam-fertility',
@@ -63,6 +68,7 @@ const FAITH_RESOURCES: FaithResource[] = [
     icon: 'moon',
     color: '#4A2F27',
     category: 'Fertilité & Contraception',
+    articleId: 14,
   },
   {
     id: 'christian-pregnancy',
@@ -76,6 +82,7 @@ const FAITH_RESOURCES: FaithResource[] = [
     icon: 'heart',
     color: '#B5622A',
     category: 'Grossesse',
+    articleId: 15,
   },
   {
     id: 'islam-pregnancy',
@@ -89,6 +96,7 @@ const FAITH_RESOURCES: FaithResource[] = [
     icon: 'moon',
     color: '#D4AF37',
     category: 'Grossesse & Post-partum',
+    articleId: 14,
   },
   {
     id: 'christian-body',
@@ -102,6 +110,7 @@ const FAITH_RESOURCES: FaithResource[] = [
     icon: 'sparkles',
     color: '#A65D40',
     category: 'Bien-être',
+    articleId: 15,
   },
   {
     id: 'islam-body',
@@ -115,6 +124,105 @@ const FAITH_RESOURCES: FaithResource[] = [
     icon: 'star',
     color: '#4A2F27',
     category: 'Bien-être',
+    articleId: 14,
+  },
+  {
+    id: 'islam-menstruation',
+    titleFr: 'Règles, jeûne et prière',
+    titleWo: 'Règles, koor ak julli',
+    contentFr:
+      "Pendant les règles, la prière est suspendue sans avoir à être rattrapée, et le jeûne du Ramadan se rattrape plus tard dans l'année. Ce sont des allègements, pas une impureté de la personne — la femme garde toute sa dignité.",
+    contentWo:
+      'Ci diirub règles, julli bàyyeeku amul fesal, koor Ramadan dafay fesal ci ëllëg ci at mi. Yombalug lañu, du sobe boppu jigéen ji — dafa des ak dignitéam bu mat.',
+    faith: 'islam',
+    icon: 'moon',
+    color: '#7A8C5A',
+    category: 'Cycle & Règles',
+    articleId: 140,
+  },
+  {
+    id: 'christian-menstruation',
+    titleFr: 'Les règles et la vie spirituelle',
+    titleWo: 'Règles ak dundu diine',
+    contentFr:
+      "Aucune Église majeure n'impose de dispense de prière ou de communion liée aux règles aujourd'hui. Les gênes qui persistent viennent souvent de la culture, pas de l'enseignement religieux.",
+    contentWo:
+      'Benn Église bu mag bàyyiwul julli walla communion ndax règles tey. Yëngu-yëngu yi des, coutume lañu gëna bawoo, du jàngale diine.',
+    faith: 'christianity',
+    icon: 'sparkles',
+    color: '#D4AF37',
+    category: 'Cycle & Règles',
+    articleId: 141,
+  },
+  {
+    id: 'islam-breastfeeding',
+    titleFr: 'Allaitement, foi et bien-être du bébé',
+    titleWo: 'Nàmpal, ngëm ak wéru doom',
+    contentFr:
+      "Le Coran recommande deux ans d'allaitement « pour qui veut mener l'allaitement à son terme » — une recommandation, pas une obligation. Ne pas y arriver n'est jamais une faute.",
+    contentWo:
+      "Alxuraan bi digal na ñaari at nàmpal « ngir ku bëgg jeexal » — digal la, du obligation. Su ko manul, du njumte mukk.",
+    faith: 'islam',
+    icon: 'heart',
+    color: '#B5622A',
+    category: 'Grossesse & Post-partum',
+    articleId: 142,
+  },
+  {
+    id: 'christian-breastfeeding',
+    titleFr: 'Allaitement et maternité chrétienne',
+    titleWo: 'Nàmpal ak maternité chrétienne',
+    contentFr:
+      "La Bible ne prescrit ni méthode ni durée d'allaitement. Ce qui compte pour la foi, c'est l'amour porté à l'enfant — allaiter ou nourrir au biberon sont deux façons légitimes d'en prendre soin.",
+    contentWo:
+      "Bible bi jàngalewul méthode walla diirub nàmpal. Li am solo ngir ngëm mooy mbëggeel bi ñu jox doom ji — nàmpal walla biberon, ñaar yépp am solo lañu.",
+    faith: 'christianity',
+    icon: 'heart',
+    color: '#7A8C5A',
+    category: 'Grossesse & Post-partum',
+    articleId: 143,
+  },
+  {
+    id: 'universal-menopause',
+    titleFr: 'Vivre la ménopause en paix avec sa foi',
+    titleWo: 'Dund ménopause ci jàmm',
+    contentFr:
+      "La ménopause est une étape naturelle, pas une punition ni une fin. En islam, l'arrêt des règles libère la prière et le jeûne de toute suspension ; dans le christianisme, rien ne change dans la vie de l'Église.",
+    contentWo:
+      'Ménopause, etape naturel la, du mbugal walla jeex. Ci lislaam, jeexitalu règles dafay libéré julli ak koor ; ci christianisme, dara soppikuwul ci dundu Église bi.',
+    faith: 'universal',
+    icon: 'sparkles',
+    color: '#D4AF37',
+    category: 'Ménopause',
+    articleId: 144,
+  },
+  {
+    id: 'universal-screening',
+    titleFr: 'Dépistage, pudeur et prévention',
+    titleWo: 'Dépistage, kersa ak fagaru',
+    contentFr:
+      "Prendre soin de son corps et se faire dépister est encouragé par les traditions religieuses, pas condamné. La pudeur concerne le respect de la relation de soin, jamais une raison de renoncer à se soigner.",
+    contentWo:
+      'Tangal sa yaram ak def dépistage, ñu ngi ko digal ci traditions diine, du ñu ko tere. Kersa dafa aju ci teraanga relation soin bi, du firnde ngir bàyyi faju.',
+    faith: 'universal',
+    icon: 'star',
+    color: '#4A2F27',
+    category: 'IST & Dépistage',
+    articleId: 145,
+  },
+  {
+    id: 'universal-respect',
+    titleFr: 'Respect, consentement et vie de couple',
+    titleWo: 'Teraanga, consentement ak sëy',
+    contentFr:
+      "Toutes les traditions appellent au respect, à l'affection et à la protection dans le couple — jamais à la violence ou à la contrainte. Le consentement compte aussi dans le mariage.",
+    contentWo:
+      'Traditions yépp dañuy woo ci teraanga, mbëggeel ak aar ci sëy bi — du mukk violence walla contrainte. Consentement am na solo itam ci sëy bi.',
+    faith: 'universal',
+    icon: 'users',
+    color: '#A65D40',
+    category: 'Respect & Consentement',
+    articleId: 146,
   },
   {
     id: 'universal-compassion',
@@ -147,7 +255,17 @@ function ResourceIcon({ icon, color }: { icon: FaithResource['icon']; color: str
   return <Ionicons name="sparkles" size={18} color={color} />;
 }
 
-function ResourceCard({ resource, wo, index }: { resource: FaithResource; wo: boolean; index: number }) {
+function ResourceCard({
+  resource,
+  wo,
+  index,
+  onOpenArticle,
+}: {
+  resource: FaithResource;
+  wo: boolean;
+  index: number;
+  onOpenArticle: (articleId: number) => void;
+}) {
   const opacity = useRef(new Animated.Value(0)).current;
   const translateY = useRef(new Animated.Value(10)).current;
 
@@ -169,6 +287,31 @@ function ResourceCard({ resource, wo, index }: { resource: FaithResource; wo: bo
     ]).start();
   }, [index, opacity, translateY]);
 
+  const { articleId } = resource;
+
+  const mainRow = (
+    <View style={styles.resourceMainRow}>
+      <View style={[styles.resourceIconWrap, { backgroundColor: `${resource.color}20` }]}>
+        <ResourceIcon icon={resource.icon} color={resource.color} />
+      </View>
+
+      <View style={styles.resourceContentWrap}>
+        <Text style={[styles.resourceCategory, { color: resource.color }]}>{resource.category}</Text>
+        <Text style={styles.resourceTitle}>{wo ? resource.titleWo : resource.titleFr}</Text>
+        <Text style={styles.resourceText}>{wo ? resource.contentWo : resource.contentFr}</Text>
+
+        {articleId ? (
+          <View style={styles.resourceCtaRow}>
+            <Text style={[styles.resourceCtaText, { color: resource.color }]}>
+              {wo ? 'Jàng xibaar bi mépp' : "Lire l'article complet"}
+            </Text>
+            <Ionicons name="arrow-forward" size={13} color={resource.color} />
+          </View>
+        ) : null}
+      </View>
+    </View>
+  );
+
   return (
     <Animated.View
       style={[
@@ -182,17 +325,17 @@ function ResourceCard({ resource, wo, index }: { resource: FaithResource; wo: bo
     >
       <View style={[styles.resourceAccentBar, { backgroundColor: resource.color }]} />
 
-      <View style={styles.resourceMainRow}>
-        <View style={[styles.resourceIconWrap, { backgroundColor: `${resource.color}20` }]}> 
-          <ResourceIcon icon={resource.icon} color={resource.color} />
-        </View>
-
-        <View style={styles.resourceContentWrap}>
-          <Text style={[styles.resourceCategory, { color: resource.color }]}>{resource.category}</Text>
-          <Text style={styles.resourceTitle}>{wo ? resource.titleWo : resource.titleFr}</Text>
-          <Text style={styles.resourceText}>{wo ? resource.contentWo : resource.contentFr}</Text>
-        </View>
-      </View>
+      {articleId ? (
+        <Pressable
+          onPress={() => onOpenArticle(articleId)}
+          style={({ pressed }) => pressed && styles.pressed}
+          accessibilityRole="button"
+        >
+          {mainRow}
+        </Pressable>
+      ) : (
+        mainRow
+      )}
     </Animated.View>
   );
 }
@@ -214,6 +357,10 @@ function FaithResourcesContent() {
     () => FAITH_RESOURCES.filter((resource) => resource.faith === 'islam' || resource.faith === 'universal'),
     []
   );
+
+  const openArticle = (articleId: number) => {
+    router.push(`/bibliotheque/${articleId}` as never);
+  };
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -271,7 +418,13 @@ function FaithResourcesContent() {
 
               <View style={styles.sectionCardsWrap}>
                 {christianityResources.map((resource, index) => (
-                  <ResourceCard key={resource.id} resource={resource} wo={wo} index={index} />
+                  <ResourceCard
+                    key={resource.id}
+                    resource={resource}
+                    wo={wo}
+                    index={index}
+                    onOpenArticle={openArticle}
+                  />
                 ))}
               </View>
             </View>
@@ -284,7 +437,13 @@ function FaithResourcesContent() {
 
               <View style={styles.sectionCardsWrap}>
                 {islamResources.map((resource, index) => (
-                  <ResourceCard key={resource.id} resource={resource} wo={wo} index={index} />
+                  <ResourceCard
+                    key={resource.id}
+                    resource={resource}
+                    wo={wo}
+                    index={index}
+                    onOpenArticle={openArticle}
+                  />
                 ))}
               </View>
             </View>
@@ -512,6 +671,16 @@ const styles = StyleSheet.create({
     color: BASE.cocoa,
     opacity: 0.75,
     lineHeight: 19,
+  },
+  resourceCtaRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    marginTop: 10,
+  },
+  resourceCtaText: {
+    fontSize: 11,
+    fontWeight: '700',
   },
   externalCard: {
     backgroundColor: `${BASE.copper}12`,
