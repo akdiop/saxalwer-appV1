@@ -31,9 +31,34 @@ const ROLES = [
     wo: 'Topp yaay yi ak liir yi ginnaaw juddu (seetsi kër, digalante, vaccination).',
   },
   {
+    icon: 'shield-check-outline' as const,
+    fr: "Informer sur les méthodes de contraception disponibles et démonter les idées reçues, pour aider à un choix libre et éclairé — sans jamais l'imposer.",
+    wo: 'Xamal ci fànn contraception yi am te far xalaat yu bawoo fen, ngir dimbali tànn bu jub — te du fàddal dara.',
+  },
+  {
+    icon: 'scale-bathroom' as const,
+    fr: 'Suivre la croissance des tout-petits : repérer les signes de malnutrition et encourager les pesées régulières au poste de santé.',
+    wo: 'Toppatoo màggug liir yi : gis firnde malnutrition te xiirtal peesu bu sax ci poste de santé.',
+  },
+  {
+    icon: 'needle' as const,
+    fr: 'Rappeler les dates du calendrier vaccinal et accompagner les familles au poste de santé le jour de la vaccination.',
+    wo: 'Fàttaliku bésu vaccination yi te àndaale njaboot yi ci poste de santé bés bi.',
+  },
+  {
+    icon: 'calendar-clock' as const,
+    fr: "Sensibiliser sur l'espacement des naissances : attendre entre deux grossesses protège la santé de la mère et de l'enfant.",
+    wo: 'Xamal ci espacement doom yi : xaar diggante ñaari gàtt dafay aar wérgu yaay ak doom ji.',
+  },
+  {
     icon: 'account-heart-outline' as const,
     fr: 'Écouter et conseiller les femmes et les adolescentes sur la santé reproductive, sans jugement.',
     wo: 'Déglu te digal jigéen ñi ak ndaw ñi ci wérgu juddu, te du àtte.',
+  },
+  {
+    icon: 'alert-decagram-outline' as const,
+    fr: 'Repérer les signes de danger (saignement, forte fièvre, douleurs inhabituelles) et orienter sans délai vers la structure de santé.',
+    wo: 'Gis firnde bu bon (deret, tàngoor bu metti, metit bu bees) te jubbanti ci saa si ci structure de santé.',
   },
   {
     icon: 'hospital-building' as const,
@@ -79,6 +104,15 @@ export default function BajenuGoxScreen() {
           </Text>
         </View>
 
+        <Text style={styles.sectionTitle}>{wo ? 'Fu programme bi jóge' : "D'où vient ce programme"}</Text>
+        <View style={styles.originCard}>
+          <Text style={styles.originText}>
+            {wo
+              ? "Programme bi am na ci Sénégal li dale 2009, ministère de la Santé moo ko yore ak ndimbal partenaires communautaires. Dafa jëm ci « bajen », doomu baay bu jigéen bu ñu fonk lool ci njaboot yu bare Sénégal, ku ñu mën a wax lépp te wóolu ci ay jafe-jafe bu sutura. Ci loolu la program bi tudde : bajenu gox bu nekk, jigéen la ci gox bi, ku ñu xam te wóolu, ñu jàngal ko ngir mu gunge jigéen ñi ci wérgu-yaram bu reproductive ak bu yaay."
+              : "Le programme existe au Sénégal depuis 2009, porté par le ministère de la Santé avec l'appui de partenaires communautaires. Il s'inspire d'une figure familière : la « bajen », la tante paternelle à qui l'on se confie facilement dans beaucoup de familles sénégalaises. C'est de là que vient le nom : chaque Bajenu Gox est une femme de son quartier, connue et digne de confiance, formée pour accompagner les femmes sur les sujets de santé reproductive et maternelle."}
+          </Text>
+        </View>
+
         <Text style={styles.sectionTitle}>{wo ? 'Lu ñuy def' : 'Ce qu’elles font'}</Text>
         <View style={styles.rolesList}>
           {ROLES.map((role, index) => (
@@ -89,6 +123,15 @@ export default function BajenuGoxScreen() {
               <Text style={styles.roleText}>{wo ? role.wo : role.fr}</Text>
             </View>
           ))}
+        </View>
+
+        <View style={styles.limitCard}>
+          <MaterialCommunityIcons name="information-outline" size={20} color={COLORS.copper} />
+          <Text style={styles.limitText}>
+            {wo
+              ? 'Bajenu Gox dafay dimbali ekib wér-gu-yaram bi, du ko wuutu : du docteur, du sage-femme, du def diagnostic walla ordonnance. Jëf ji mooy déglu, xamal te jubbanti ci poste walla centre de santé, rawatina su amee siin bu bees walla xel ñaar.'
+              : "Elle complète l'équipe de santé, elle ne la remplace pas : elle n'est ni médecin ni sage-femme, ne pose pas de diagnostic et ne prescrit rien. Son rôle est d'écouter, d'informer et d'orienter vers le poste ou centre de santé — surtout en cas de signe inhabituel ou de doute."}
+          </Text>
         </View>
 
         <View style={styles.howCard}>
@@ -168,6 +211,25 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
   },
   introText: { flex: 1, fontSize: 13, lineHeight: 20, color: COLORS.cocoa },
+  originCard: {
+    backgroundColor: COLORS.card,
+    borderRadius: 20,
+    padding: 16,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+  },
+  originText: { fontSize: 13, lineHeight: 21, color: COLORS.cocoa },
+  limitCard: {
+    flexDirection: 'row',
+    gap: 12,
+    backgroundColor: '#FDF6EC',
+    borderRadius: 18,
+    padding: 14,
+    borderWidth: 1,
+    borderColor: 'rgba(181,98,42,0.22)',
+    alignItems: 'flex-start',
+  },
+  limitText: { flex: 1, fontSize: 12.5, lineHeight: 19, color: COLORS.cocoa },
   sectionTitle: {
     fontSize: 20,
     fontWeight: '700',
