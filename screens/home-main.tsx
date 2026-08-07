@@ -1300,6 +1300,11 @@ export default function HomeMainScreen() {
             <Text style={styles.sheetSubTitle}>
               {language === 'wo' ? 'Xël ci jotu gaaw yi' : 'Ordre des accès rapides'}
             </Text>
+            <Text style={styles.sheetSubHint}>
+              {language === 'wo'
+                ? 'Fles yi soppi xël bi, croix bi wàddi.'
+                : 'Les flèches changent la position, la croix retire la carte.'}
+            </Text>
             <ScrollView style={styles.quickEditList} contentContainerStyle={{ gap: 10 }}>
               {editingQuickAccess.map((id, index) => {
                 const item = QUICK_ACCESS_CATALOG.find((entry) => entry.id === id);
@@ -1309,39 +1314,45 @@ export default function HomeMainScreen() {
 
                 return (
                   <View key={id} style={styles.quickEditRow}>
+                    <View style={styles.quickEditPositionBadge}>
+                      <Text style={styles.quickEditPositionText}>{index + 1}</Text>
+                    </View>
                     <View style={styles.quickEditInfo}>
                       <MaterialCommunityIcons name={item.icon} size={18} color={BASE.deepGreen} />
                       <Text style={styles.quickEditLabel}>{language === 'wo' ? item.wo : item.fr}</Text>
                     </View>
 
                     <View style={styles.quickEditActions}>
-                      <Pressable
-                        onPress={() => moveQuickAccess(id, -1)}
-                        disabled={index === 0}
-                        style={({ pressed }) => [
-                          styles.tinyAction,
-                          (pressed || index === 0) && styles.tinyActionDisabled,
-                        ]}
-                        accessibilityRole="button"
-                        accessibilityLabel={language === 'wo' ? 'Yóbbu ci kaw' : 'Déplacer vers le haut'}
-                      >
-                        <MaterialCommunityIcons name="chevron-up" size={18} color={BASE.deepGreen} />
-                      </Pressable>
-                      <Pressable
-                        onPress={() => moveQuickAccess(id, 1)}
-                        disabled={index === editingQuickAccess.length - 1}
-                        style={({ pressed }) => [
-                          styles.tinyAction,
-                          (pressed || index === editingQuickAccess.length - 1) && styles.tinyActionDisabled,
-                        ]}
-                        accessibilityRole="button"
-                        accessibilityLabel={language === 'wo' ? 'Yóbbu ci suuf' : 'Déplacer vers le bas'}
-                      >
-                        <MaterialCommunityIcons name="chevron-down" size={18} color={BASE.deepGreen} />
-                      </Pressable>
+                      <View style={styles.reorderStepper}>
+                        <Pressable
+                          onPress={() => moveQuickAccess(id, -1)}
+                          disabled={index === 0}
+                          style={({ pressed }) => [
+                            styles.stepperBtn,
+                            (pressed || index === 0) && styles.tinyActionDisabled,
+                          ]}
+                          accessibilityRole="button"
+                          accessibilityLabel={language === 'wo' ? 'Yóbbu ci kaw' : 'Déplacer vers le haut'}
+                        >
+                          <MaterialCommunityIcons name="chevron-up" size={16} color={BASE.deepGreen} />
+                        </Pressable>
+                        <View style={styles.stepperDivider} />
+                        <Pressable
+                          onPress={() => moveQuickAccess(id, 1)}
+                          disabled={index === editingQuickAccess.length - 1}
+                          style={({ pressed }) => [
+                            styles.stepperBtn,
+                            (pressed || index === editingQuickAccess.length - 1) && styles.tinyActionDisabled,
+                          ]}
+                          accessibilityRole="button"
+                          accessibilityLabel={language === 'wo' ? 'Yóbbu ci suuf' : 'Déplacer vers le bas'}
+                        >
+                          <MaterialCommunityIcons name="chevron-down" size={16} color={BASE.deepGreen} />
+                        </Pressable>
+                      </View>
                       <Pressable
                         onPress={() => removeQuickAccess(id)}
-                        style={({ pressed }) => [styles.tinyAction, pressed && styles.tinyActionDanger]}
+                        style={({ pressed }) => [styles.tinyActionDanger, pressed && { opacity: 0.7 }]}
                         accessibilityRole="button"
                         accessibilityLabel={
                           language === 'wo'
@@ -1349,7 +1360,7 @@ export default function HomeMainScreen() {
                             : `Retirer ${item.fr}`
                         }
                       >
-                        <MaterialCommunityIcons name="close" size={18} color={BASE.cocoa} />
+                        <MaterialCommunityIcons name="close" size={18} color="#8F3529" />
                       </Pressable>
                     </View>
                   </View>
@@ -1358,9 +1369,12 @@ export default function HomeMainScreen() {
 
               {unusedQuickAccess.length > 0 ? (
                 <View style={styles.availableBlock}>
-                  <Text style={styles.availableTitle}>
-                    {language === 'wo' ? 'Yokk benn jotu' : 'Ajouter un accès'}
-                  </Text>
+                  <View style={styles.availableTitleRow}>
+                    <MaterialCommunityIcons name="plus-circle-outline" size={16} color={BASE.deepGreen} />
+                    <Text style={styles.availableTitle}>
+                      {language === 'wo' ? 'Yokk benn jotu' : 'Ajouter un accès'}
+                    </Text>
+                  </View>
                   <View style={styles.availableWrap}>
                     {unusedQuickAccess.map((item) => (
                       <Pressable key={item.id} onPress={() => addQuickAccess(item.id)} style={styles.availableChip}>
@@ -2079,10 +2093,15 @@ const styles = StyleSheet.create({
   },
   sheetSubTitle: {
     marginTop: 10,
-    marginBottom: 8,
+    marginBottom: 2,
     fontSize: 14,
     color: BASE.cocoa,
     fontWeight: '700',
+  },
+  sheetSubHint: {
+    marginBottom: 10,
+    fontSize: 12,
+    color: BASE.muted,
   },
   switchRow: {
     flexDirection: 'row',
@@ -2109,6 +2128,20 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 8,
   },
+  quickEditPositionBadge: {
+    width: 22,
+    height: 22,
+    borderRadius: 11,
+    backgroundColor: '#F0E6D6',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 8,
+  },
+  quickEditPositionText: {
+    fontSize: 11,
+    fontWeight: '800',
+    color: BASE.cocoa,
+  },
   quickEditInfo: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -2123,32 +2156,49 @@ const styles = StyleSheet.create({
   quickEditActions: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
+    gap: 8,
   },
-  tinyAction: {
+  reorderStepper: {
+    borderRadius: 12,
+    backgroundColor: '#F7EFE4',
+    overflow: 'hidden',
+  },
+  stepperBtn: {
+    width: 34,
+    height: 22,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  stepperDivider: {
+    height: 1,
+    backgroundColor: 'rgba(74,47,39,0.12)',
+  },
+  tinyActionDisabled: {
+    opacity: 0.35,
+  },
+  tinyActionDanger: {
     width: 40,
     height: 40,
     borderRadius: 20,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#F7EFE4',
-  },
-  tinyActionDisabled: {
-    opacity: 0.4,
-  },
-  tinyActionDanger: {
     backgroundColor: '#F5DFD6',
   },
   availableBlock: {
     marginTop: 8,
-    paddingTop: 8,
+    paddingTop: 12,
     borderTopWidth: 1,
     borderTopColor: '#E6D8C4',
+  },
+  availableTitleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    marginBottom: 8,
   },
   availableTitle: {
     fontSize: 13,
     color: BASE.cocoa,
-    marginBottom: 8,
     fontWeight: '600',
   },
   availableWrap: {
