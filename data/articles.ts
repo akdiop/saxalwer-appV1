@@ -5520,6 +5520,112 @@ const BASE_ARTICLES: Article[] = [
 		],
 	},
 	{
+		id: 202,
+		category: 'Contraception',
+		categoryWo: 'Contraception',
+		lifeStage: 'Protection',
+		lifeStageWo: 'Jafe',
+		lifeSituations: ['contraception', 'general', 'curious'],
+		ageRange: 'all',
+		title: 'La pilule contraceptive : types, prise et ce qu\'il faut savoir',
+		titleWo: 'Pilule contraceptive bi : xeet yi, ni ñuy ko jël ak lu nga war a xam',
+		description:
+			"Pilule combinée ou micropilule, comment bien la prendre, que faire en cas d'oubli, effets secondaires et idées reçues à connaître.",
+		descriptionWo:
+			"Pilule combinée walla micropilule, ni nga war a jël ko bu baax, lu nga war a def su fàttaliku, effets secondaires ak xalaat yu bawoo fen.",
+		stage: 'young',
+		audio: true,
+		readTime: '13 min',
+		author: 'Dr. Fatou Diallo, Gynécologue',
+		authorWo: 'Dr. Fatou Diallo, Gynécologue',
+		rating: 4.8,
+		readers: 0,
+		featured: false,
+		tags: ['Contraception', 'Pilule', 'Hormones', 'Planning Familial'],
+		tagsWo: ['Contraception', 'Pilule', 'Hormones', 'Planning Familial'],
+		content: [
+			{
+				type: 'heading',
+				fr: 'Comment la pilule agit',
+				wo: 'Ni pilule biy jëfe',
+			},
+			{
+				type: 'text',
+				fr: "La pilule contraceptive contient des hormones qui empêchent l'ovulation (la libération de l'ovule par l'ovaire) et épaississent la glaire cervicale, ce qui bloque le passage des spermatozoïdes. Prise correctement, c'est-à-dire chaque jour à heure fixe, elle est efficace à plus de 99 %. En usage courant — avec les oublis occasionnels que connaissent la plupart des utilisatrices — son efficacité descend autour de 91 %, ce qui en fait une méthode qui demande un peu de rigueur au quotidien.",
+				wo: "Pilule contraceptive am na hormones yuy tere ovulation (jibal ovule bi ci ovaire) te dëgëral glaire cervicale, loolu tere spermatozoïdes yi jaar. Su ko jël nga bu baax, maanaam bés bu nekk ci same heure, dafa efficace lool, ëpp 99%. Ci jëfandikoo bu bés bu nekk — ak fàttaliku yu mën am ci ñëpp — efficacité bi dafay wàññiku ba 91%, loolu tax mooy méthode buy laaj tuuti rigueur bés bu nekk.",
+			},
+			{
+				type: 'heading',
+				fr: 'Les deux grandes familles de pilules',
+				wo: 'Ñaari xeetu pilule yu réy',
+			},
+			{
+				type: 'list',
+				itemsFr: [
+					"La pilule combinée (œstrogène + progestérone) : la plus répandue, elle régularise souvent le cycle et peut réduire les douleurs de règles. Elle se prend généralement 21 jours avec 7 jours de pause (ou de comprimés placebo selon la plaquette), pendant lesquels surviennent des règles.",
+					"La micropilule ou pilule progestative (progestérone seule) : recommandée pendant l'allaitement ou en cas de contre-indication aux œstrogènes (tabac après 35 ans, antécédents de thrombose...). Elle se prend en continu, sans pause, à heure fixe à 3 heures près maximum — la marge de tolérance est plus stricte que pour la pilule combinée.",
+				],
+				itemsWo: [
+					"Pilule combinée (œstrogène + progestérone) : bi gëna am, dafay souvent régulariser cycle bi te wàññi mettit règles yi. Dañu koy jël 21 fan ak 7 fan bu noflaay (walla comprimés placebo ci lu dëppóo ak plaquette bi), ci diirub loolu dana am règles.",
+					"Micropilule walla pilule progestative (progestérone rekk) : dañu ko digal ci diirub allaitement walla su amee contre-indication ci œstrogènes (tabac ginnaaw 35 at, antécédents thrombose...). Dañu koy jël ci lu sax, amul noflaay, ci same heure ba 3 heures rekk — marge tolérance bi dafa gën a strict ci pilule combinée bi.",
+				],
+			},
+			{
+				type: 'heading',
+				fr: "En cas d'oubli",
+				wo: "Su fàttaliku",
+			},
+			{
+				type: 'text',
+				fr: "Un oubli de moins de 12 heures (pilule combinée) : prends le comprimé oublié dès que tu t'en rends compte, puis continue normalement — la protection reste assurée. Au-delà de 12 heures (ou de 3 heures pour la micropilule), prends le comprimé oublié, continue la plaquette, mais utilise un préservatif en plus pendant les 7 jours suivants, et pense à la contraception d'urgence si un rapport a eu lieu dans les jours précédant l'oubli. Dans le doute, une pharmacienne ou une sage-femme peut toujours t'aider à savoir quoi faire selon ta situation précise.",
+				wo: "Fàttaliku bu néew 12 waxtu (pilule combinée) : jël comprimé bi nga fàttaliku bu gaaw, topp ci normal — aar bi dafa des. Su ëppee 12 waxtu (walla 3 waxtu ngir micropilule), jël comprimé bi, topp plaquette bi, waaye jëfandikoo préservatif itam ci 7 fan yu ci topp, te xalaat ci contraception d'urgence su fekkee amoon na rapport ci fan yi jiitu fàttaliku bi. Su nga xalaat ñaar, pharmacienne walla sage-femme mën na la dimbali xam lu nga war a def ci sa situation.",
+			},
+			{
+				type: 'heading',
+				fr: 'Effets secondaires possibles',
+				wo: 'Effets secondaires yu mën am',
+			},
+			{
+				type: 'list',
+				itemsFr: [
+					"Nausées légères, sensibilité des seins ou petits saignements entre les règles les premiers mois — généralement passagers, le temps que le corps s'adapte (2-3 cycles)",
+					"Légères variations d'humeur ou de libido, différentes d'une femme à l'autre",
+					"Signes qui doivent amener à consulter rapidement : douleur intense au mollet ou à la poitrine, essoufflement soudain, maux de tête violents et inhabituels — rares, mais à ne jamais ignorer",
+				],
+				itemsWo: [
+					"Xel du dal bu woyof, sein yu yëgël walla deret bu ndaw diggante règles yi ci njëkk weer yi — généralement dañuy jeex, jamono bi yaram wi di adapter (2-3 cycles)",
+					"Coppite yu woyof ci humeur walla libido, dafa wuute ci jigéen ak jigéen",
+					"Firnde yu war la yóbbu consultation bu gaaw : metit bu réy ci mollet walla poitrine, essoufflement bu gaaw, boppu metit bu tar te bees — du bari am, waaye bul ko jamais ignorer",
+				],
+			},
+			{
+				type: 'heading',
+				fr: 'Idées reçues : mythe ou réalité ?',
+				wo: 'Xalaat yu bawoo fen : fen walla dëgg ?',
+			},
+			{
+				type: 'text',
+				fr: "❌ Idée reçue : « La pilule rend infertile après l'arrêt. »\n✅ Réalité : La fertilité revient généralement dès le cycle suivant l'arrêt, parfois avec un léger délai le temps que le cycle naturel se remette en place. Aucune étude sérieuse ne montre d'effet sur la fertilité à long terme.\n\n❌ Idée reçue : « Il faut faire des pauses régulières pour « reposer le corps ». »\n✅ Réalité : Cette pratique n'a aucun bénéfice médical prouvé et expose au contraire à un risque de grossesse non désirée pendant la pause. La pilule peut être prise en continu aussi longtemps que nécessaire, sauf avis médical contraire.\n\n❌ Idée reçue : « La pilule fait forcément grossir. »\n✅ Réalité : Les études ne montrent pas de lien direct constant ; une légère rétention d'eau est possible chez certaines, mais une prise de poids importante n'est pas un effet attendu de la pilule.",
+				wo: "❌ Xalaat bu bawoo fen : « Pilule bi dafay tere am doom ginnaaw nga ko taxaw. »\n✅ Dëgg : Fertilité bi dafay dellusi généralement ci cycle bi ci topp taxaw bi, yenn saa yi ak retard bu woyof jamono cycle naturel bi di dellusi. Amul étude bu wóor buy won effet ci fertilité ci lu yàgg.\n\n❌ Xalaat bu bawoo fen : « War nga def pauses bu sax ngir « noflaay yaram wi ». »\n✅ Dëgg : Jëf bii amul benn bénéfice médical bu ñu wóor, dafa itam yóbbu risque gàtt bu ñu bëgguñu diirub pause bi. Pilule bi mën nañu ko jël ci lu sax lu yàgg ba fàww soxla, lu dul avis médical wuute.\n\n❌ Xalaat bu bawoo fen : « Pilule bi dafay forcément yokk yaram wi. »\n✅ Dëgg : Études yi wonewuñu lien direct bu sax ; rétention ndox bu woyof mën na am ci yenn, waaye yokk yaram wu réy du effet bu ñu xaar ci pilule bi.",
+			},
+			{
+				type: 'heading',
+				fr: 'Où se tourner',
+				wo: 'Fu nga war jëm',
+			},
+			{
+				type: 'text',
+				fr: "Une sage-femme, un centre de planning familial ou un centre de santé peut t'aider à choisir entre pilule combinée et micropilule selon ton profil (allaitement, tabac, antécédents), et te la prescrire ou te l'indiquer selon la disponibilité locale. Beaucoup de pharmacies proposent aussi un accompagnement pour bien démarrer et savoir que faire en cas d'oubli.",
+				wo: "Sage-femme, centre planning familial walla centre de santé mën na la dimbali tànn diggante pilule combinée ak micropilule ci lu dëppóo ak sa profil (allaitement, tabac, antécédents), te jox la ko walla won la fu mu am. Pharmacies yu bare itam am nañu ndimbal ngir bàyyi ko bu baax te xam lu nga war a def su fàttaliku.",
+			},
+			{
+				type: 'tip',
+				fr: "Associer la prise de la pilule à un geste quotidien déjà installé (brossage de dents, réveil) aide à ne plus l'oublier. Certaines applications, dont celle-ci, peuvent aussi envoyer un rappel chaque jour.",
+				wo: "Boole jël pilule bi ak jëf bu bés bu nekk bu nga defoon (brossage dents, réveil) dafay dimbali bu bañ fàttaliku. Yenn applications, boole ci bii, mën nañu la yónnee rappel bés bu nekk.",
+			},
+		],
+	},
+	{
 		id: 18,
 		category: 'Grossesse',
 		categoryWo: 'Gàtt',
