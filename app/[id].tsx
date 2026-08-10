@@ -84,25 +84,11 @@ function adaptArticleText(
     });
   }
 
-  if (personalization.educationLevel === 'basic') {
-    const replacements = wo
-      ? [
-          ['dépistage', 'test de controle'],
-          ['diagnostic', 'avis medical bu leer'],
-          ['fertilité', 'man a am doom'],
-          ['ovulation', 'waxtu bi ovule bi di génne'],
-        ]
-      : [
-          ['dépistage', 'test de contrôle'],
-          ['diagnostic', 'avis médical précis'],
-          ['fertilité', 'capacité à concevoir'],
-          ['ovulation', "moment où l'ovule sort"],
-        ];
-
-    replacements.forEach(([from, to]) => {
-      adapted = adapted.replace(new RegExp(from, 'gi'), to);
-    });
-  }
+  // Le niveau "Explications simples" ne repose plus sur une courte liste de
+  // synonymes ici : GlossaryText affiche désormais la vraie définition du
+  // glossaire entre parenthèses dès la première mention d'un terme (voir
+  // showInlineDefinitions plus bas), ce qui couvre tous les termes du
+  // glossaire au lieu de 4 mots choisis à la main.
 
   if (personalization.preferredTone === 'formal' && !wo) {
     adapted = adapted
@@ -113,6 +99,42 @@ function adaptArticleText(
   }
 
   return adapted;
+}
+
+// Cadrage de ton en ouverture/fermeture d'article : contrairement à des
+// substitutions mot-à-mot en plein milieu de phrase (fragiles, risquent de
+// casser la grammaire), ce sont des phrases ajoutées, écrites une fois par
+// ton et par langue, donc sûres à appliquer à n'importe quel article. Le ton
+// "friendly" n'a pas de cadrage : c'est déjà le registre par défaut du texte
+// source (tu, chaleureux), donc rien à ajouter par-dessus.
+function getToneFraming(
+  personalization: PersonalizationContext,
+  language: 'fr' | 'wo'
+): { opening?: string; closing?: string } {
+  const wo = language === 'wo';
+
+  if (personalization.preferredTone === 'sisterly') {
+    return wo
+      ? {
+          opening: 'Toog bu neex, nun ñoo koy xool ci ñaar, ni rakk ak rakk.',
+          closing: 'Yaw nga koy mëna def, te bul fàtte : doo yaw rekk ci lépp lii.',
+        }
+      : {
+          opening: 'Installe-toi confortablement, on regarde ça ensemble, comme entre sœurs.',
+          closing: "Tu gères, et n'oublie pas : tu n'es jamais seule face à tout ça.",
+        };
+  }
+
+  if (personalization.preferredTone === 'formal') {
+    return wo
+      ? { opening: 'Lii mooy xibaar yu am solo ci mbir mi.' }
+      : {
+          opening: 'Voici les informations essentielles sur ce sujet.',
+          closing: "N'hésitez pas à consulter une professionnelle de santé pour toute question complémentaire.",
+        };
+  }
+
+  return {};
 }
 
 function getSensitivityLabel(personalization: PersonalizationContext, language: 'fr' | 'wo') {
@@ -275,6 +297,12 @@ export default function ArticleDetailScreen() {
     });
   }, [article?.content, language, personalization, appOpenCount]);
 
+  const toneFraming = useMemo(
+    () => getToneFraming(personalization, language),
+    [personalization, language]
+  );
+  const showInlineDefinitions = personalization.educationLevel === 'basic';
+
   if (!article) {
     return (
       <SafeAreaView style={styles.notFoundSafeArea}>
@@ -424,6 +452,12 @@ export default function ArticleDetailScreen() {
           </View>
         </View>
 
+        {toneFraming.opening ? (
+          <View style={styles.toneFramingCard}>
+            <Text style={styles.toneFramingText}>{toneFraming.opening}</Text>
+          </View>
+        ) : null}
+
         {(article.audio || oralMode) && (
           <Pressable onPress={handleAudioToggle} style={styles.audioCard}>
             <View style={styles.audioBadge}>
@@ -497,7 +531,7 @@ export default function ArticleDetailScreen() {
                 )}
 
                 {section.type === 'text' && !!text && (
-                  <GlossaryText text={text} language={language} style={styles.paragraphText} allowedTerms={glossaryAllowed[index]?.text} />
+                  <GlossaryText text={text} language={language} style={styles.paragraphText} allowedTerms={glossaryAllowed[index]?.text} showInlineDefinitions={showInlineDefinitions} />
                 )}
 
                 {section.type === 'list' && adaptedItems.length > 0 && (
@@ -506,7 +540,7 @@ export default function ArticleDetailScreen() {
                       {adaptedItems.map((item, i) => (
                         <View key={i} style={styles.listItemRow}>
                           <Text style={styles.listBullet}>•</Text>
-                          <GlossaryText text={item} language={language} style={styles.listItemText} allowedTerms={glossaryAllowed[index]?.items[i]} />
+                          <GlossaryText text={item} language={language} style={styles.listItemText} allowedTerms={glossaryAllowed[index]?.items[i]} showInlineDefinitions={showInlineDefinitions} />
                         </View>
                       ))}
                     </View>
@@ -519,27 +553,33 @@ export default function ArticleDetailScreen() {
 
                 {section.type === 'quote' && !!text && (
                   <View style={styles.quoteCard}>
-                    <GlossaryText text={text} language={language} style={styles.quoteText} allowedTerms={glossaryAllowed[index]?.text} />
+                    <GlossaryText text={text} language={language} style={styles.quoteText} allowedTerms={glossaryAllowed[index]?.text} showInlineDefinitions={showInlineDefinitions} />
                   </View>
                 )}
 
                 {section.type === 'warning' && !!text && (
                   <View style={styles.noteCard}>
                     <Text style={styles.noteLabel}>{wo ? 'Lu am solo' : 'A retenir'}</Text>
-                    <GlossaryText text={text} language={language} style={styles.noteText} allowedTerms={glossaryAllowed[index]?.text} />
+                    <GlossaryText text={text} language={language} style={styles.noteText} allowedTerms={glossaryAllowed[index]?.text} showInlineDefinitions={showInlineDefinitions} />
                   </View>
                 )}
 
                 {section.type === 'tip' && !!text && (
                   <View style={styles.tipCard}>
                     <Text style={styles.tipLabel}>{wo ? 'Digal bu am njariñ' : 'Conseil pratique'}</Text>
-                    <GlossaryText text={text} language={language} style={styles.tipText} allowedTerms={glossaryAllowed[index]?.text} />
+                    <GlossaryText text={text} language={language} style={styles.tipText} allowedTerms={glossaryAllowed[index]?.text} showInlineDefinitions={showInlineDefinitions} />
                   </View>
                 )}
               </View>
             );
           })}
         </View>
+
+        {toneFraming.closing ? (
+          <View style={styles.toneFramingCard}>
+            <Text style={styles.toneFramingText}>{toneFraming.closing}</Text>
+          </View>
+        ) : null}
 
         <LocationFinder
           language={language}
@@ -812,6 +852,20 @@ const styles = StyleSheet.create({
   contextValue: {
     fontSize: 13,
     lineHeight: 20,
+    color: BASE.cocoa,
+  },
+  toneFramingCard: {
+    borderRadius: 16,
+    backgroundColor: BASE.surface,
+    borderWidth: 1,
+    borderColor: BASE.line,
+    paddingHorizontal: 16,
+    paddingVertical: 14,
+  },
+  toneFramingText: {
+    fontSize: 14,
+    lineHeight: 21,
+    fontStyle: 'italic',
     color: BASE.cocoa,
   },
   audioCard: {
