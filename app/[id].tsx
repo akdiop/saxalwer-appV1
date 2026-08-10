@@ -401,7 +401,17 @@ export default function ArticleDetailScreen() {
           <Text style={styles.authorLine}>{displayAuthor}</Text>
           <View style={styles.titleRow}>
             <Text style={styles.title}>{displayTitle}</Text>
-            {article.verified && <VerifiedBadge size="small" />}
+            <VerifiedBadge
+              size="small"
+              status={article.verified ? 'verified' : 'pending'}
+              label={
+                wo
+                  ? article.verified
+                    ? 'Wóor na'
+                    : 'Ci saytu'
+                  : undefined
+              }
+            />
             {article.urgencyLevel && <UrgencyBadge urgencyLevel={article.urgencyLevel} size="small" />}
           </View>
           <Text style={styles.description}>{displayDescription}</Text>

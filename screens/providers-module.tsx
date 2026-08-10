@@ -1791,6 +1791,13 @@ function ProvidersModuleContent() {
                         <VerifiedBadge
                           size="small"
                           status={doctor.identityVerified ? 'verified' : 'pending'}
+                          label={
+                            isWo
+                              ? doctor.identityVerified
+                                ? 'Wóor na'
+                                : 'Ci saytu'
+                              : undefined
+                          }
                         />
                       </View>
 
