@@ -14,7 +14,7 @@ import {
 
 import NoticeCard from '../../components/NoticeCard';
 import { COMMUNITY_COLORS, CommunityMessage } from '../../data/community';
-import { notify } from '../../utils/confirm';
+import { confirmAction, notify } from '../../utils/confirm';
 import {
     communityHasRemoteApi,
     ensureCommunityProfile,
@@ -44,6 +44,15 @@ const TEXT = {
     cancel: 'Annuler',
     report: 'Signaler',
     reportDone: 'Message signale',
+    blockTitle: 'Bloquer cette personne ?',
+    blockDesc:
+      "Tu ne verras plus ses messages dans aucun salon. Elle ne sera pas prévenue. Tu peux la débloquer à tout moment.",
+    block: 'Bloquer',
+    blockDone: 'Personne bloquée',
+    blockedListTitle: 'Personnes bloquées',
+    blockedEmpty: "Tu n'as bloqué personne pour le moment.",
+    unblock: 'Débloquer',
+    unknownUser: 'Utilisateur',
     sendDone: 'Message envoye',
     roomGuideTitle: 'Cadre du salon',
     roomGuideDesc: 'Bienveillance, anonymat au choix et échanges utiles entre femmes concernées.',
@@ -79,6 +88,15 @@ const TEXT = {
     cancel: 'Bayyi',
     report: 'Signale',
     reportDone: 'Message yi signale nanu',
+    blockTitle: 'Bloquer nit kii ?',
+    blockDesc:
+      "Doo gis messages moom yi ci benn salon. Xamu ko. Mën nga ko débloquer bés bu nekk.",
+    block: 'Bloquer',
+    blockDone: 'Nit bloqué na',
+    blockedListTitle: 'Ñi bloqué',
+    blockedEmpty: 'Amoo kenn nga bloqué léegi.',
+    unblock: 'Débloquer',
+    unknownUser: 'Nit',
     sendDone: 'Message yeesal na',
     roomGuideTitle: 'Yoonu salon bi',
     roomGuideDesc: 'Yërmandé, anonymat su la neexee ak waxtaan yu jariñ ci diggante jigéen yu concernées.',
@@ -199,7 +217,17 @@ function getPendingQueueText(language: 'fr' | 'wo', count: number) {
 export default function CommunityRoomScreen() {
   const { roomId } = useLocalSearchParams<{ roomId?: string }>();
   const router = useRouter();
-  const { language, oralMode, discreteMode, isOffline, isOnline, markRoomSeen } = useApp();
+  const {
+    language,
+    oralMode,
+    discreteMode,
+    isOffline,
+    isOnline,
+    markRoomSeen,
+    blockedUsers,
+    blockCommunityUser,
+    unblockCommunityUser,
+  } = useApp();
   const { speak } = useSpeak();
 
   const copy = TEXT[language];
@@ -211,6 +239,7 @@ export default function CommunityRoomScreen() {
   const [isAnonymous, setIsAnonymous] = useState(false);
   const [loading, setLoading] = useState(false);
   const [reportingMessageId, setReportingMessageId] = useState<string | null>(null);
+  const [showBlockedList, setShowBlockedList] = useState(false);
   const [communityPseudo, setCommunityPseudo] = useState('');
   const [userId, setUserId] = useState('');
   const [isLoaded, setIsLoaded] = useState(false);
@@ -229,6 +258,21 @@ export default function CommunityRoomScreen() {
   const pendingMessagesCount = useMemo(
     () => messages.filter((message) => message.syncStatus === 'pending').length,
     [messages]
+  );
+  // Filtre d'affichage uniquement : `messages` reste complet pour les
+  // décomptes (pendingMessagesCount...) et pour retrouver le pseudo d'une
+  // personne bloquée dans la liste de gestion des blocages.
+  const visibleMessages = useMemo(
+    () => messages.filter((message) => !blockedUsers.includes(message.userId)),
+    [messages, blockedUsers]
+  );
+  const blockedUsersWithNames = useMemo(
+    () =>
+      blockedUsers.map((blockedId) => ({
+        userId: blockedId,
+        userName: messages.find((m) => m.userId === blockedId)?.userName ?? copy.unknownUser,
+      })),
+    [blockedUsers, messages, copy.unknownUser]
   );
   const pendingQueueText = useMemo(
     () => getPendingQueueText(language, pendingMessagesCount),
@@ -436,6 +480,22 @@ export default function CommunityRoomScreen() {
     }
   };
 
+  const handleBlock = async (blockedUserId: string) => {
+    const confirmed = await confirmAction({
+      title: copy.blockTitle,
+      message: copy.blockDesc,
+      confirmLabel: copy.block,
+      cancelLabel: copy.cancel,
+    });
+    if (!confirmed) {
+      return;
+    }
+    blockCommunityUser(blockedUserId);
+    if (oralMode) {
+      speak(copy.blockDone);
+    }
+  };
+
   const handleAnonymousToggle = async () => {
     const next = !isAnonymous;
     setIsAnonymous(next);
@@ -540,6 +600,15 @@ export default function CommunityRoomScreen() {
             />
           ) : null}
 
+          {blockedUsers.length > 0 ? (
+            <Pressable onPress={() => setShowBlockedList(true)} style={styles.blockedLinkRow}>
+              <Ionicons name="person-remove-outline" size={14} color={COMMUNITY_COLORS.cacao} />
+              <Text style={styles.blockedLinkText}>
+                {copy.blockedListTitle} ({blockedUsers.length})
+              </Text>
+            </Pressable>
+          ) : null}
+
             <View style={styles.startersSection}>
               <Text style={styles.startersTitle}>{copy.starterTitle}</Text>
               <View style={styles.startersWrap}>
@@ -558,13 +627,13 @@ export default function CommunityRoomScreen() {
               </View>
             </View>
 
-            {messages.length === 0 ? (
+            {visibleMessages.length === 0 ? (
               <View style={styles.emptyWrap}>
                 <Ionicons name="chatbubble-ellipses-outline" size={48} color={room.color} />
                 <Text style={styles.emptyText}>{copy.firstMessage}</Text>
               </View>
             ) : (
-              messages.map((message) => {
+              visibleMessages.map((message) => {
                 const isOwn = message.userId === userId;
                 const isPending = message.syncStatus === 'pending';
                 const isLocalOnly = message.syncStatus === 'local-only';
@@ -585,14 +654,24 @@ export default function CommunityRoomScreen() {
                         </Text>
 
                         {!isOwn ? (
-                          <Pressable
-                            onPress={() => setReportingMessageId(message.id)}
-                            style={styles.reportButton}
-                            accessibilityRole="button"
-                            accessibilityLabel={language === 'wo' ? 'Yégal bataaxal bi' : 'Signaler ce message'}
-                          >
-                            <Ionicons name="flag-outline" size={12} color={COMMUNITY_COLORS.cacao} />
-                          </Pressable>
+                          <View style={styles.messageActionsRow}>
+                            <Pressable
+                              onPress={() => handleBlock(message.userId)}
+                              style={styles.reportButton}
+                              accessibilityRole="button"
+                              accessibilityLabel={language === 'wo' ? 'Bloquer nit kii' : 'Bloquer cette personne'}
+                            >
+                              <Ionicons name="person-remove-outline" size={12} color={COMMUNITY_COLORS.cacao} />
+                            </Pressable>
+                            <Pressable
+                              onPress={() => setReportingMessageId(message.id)}
+                              style={styles.reportButton}
+                              accessibilityRole="button"
+                              accessibilityLabel={language === 'wo' ? 'Yégal bataaxal bi' : 'Signaler ce message'}
+                            >
+                              <Ionicons name="flag-outline" size={12} color={COMMUNITY_COLORS.cacao} />
+                            </Pressable>
+                          </View>
                         ) : null}
                       </View>
 
@@ -690,6 +769,46 @@ export default function CommunityRoomScreen() {
                   style={styles.reportButtonDanger}
                 >
                   <Text style={styles.reportButtonDangerText}>{copy.report}</Text>
+                </Pressable>
+              </View>
+            </Pressable>
+          </Pressable>
+        </Modal>
+
+        <Modal
+          animationType="fade"
+          transparent
+          visible={showBlockedList}
+          onRequestClose={() => setShowBlockedList(false)}
+        >
+          <Pressable style={styles.reportOverlay} onPress={() => setShowBlockedList(false)}>
+            <Pressable style={styles.reportCard} onPress={() => undefined}>
+              <View style={styles.reportHeadRow}>
+                <Ionicons name="person-remove-outline" size={24} color={COMMUNITY_COLORS.cacao} />
+                <Text style={styles.reportTitle}>{copy.blockedListTitle}</Text>
+              </View>
+
+              {blockedUsersWithNames.length === 0 ? (
+                <Text style={styles.reportDesc}>{copy.blockedEmpty}</Text>
+              ) : (
+                <View style={styles.blockedListWrap}>
+                  {blockedUsersWithNames.map((entry) => (
+                    <View key={entry.userId} style={styles.blockedListRow}>
+                      <Text style={styles.blockedListName}>{entry.userName}</Text>
+                      <Pressable
+                        onPress={() => unblockCommunityUser(entry.userId)}
+                        style={styles.unblockButton}
+                      >
+                        <Text style={styles.unblockButtonText}>{copy.unblock}</Text>
+                      </Pressable>
+                    </View>
+                  ))}
+                </View>
+              )}
+
+              <View style={styles.reportActions}>
+                <Pressable onPress={() => setShowBlockedList(false)} style={styles.cancelButton}>
+                  <Text style={styles.cancelButtonText}>{copy.cancel}</Text>
                 </Pressable>
               </View>
             </Pressable>
@@ -946,6 +1065,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: 2,
     paddingVertical: 1,
   },
+  messageActionsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
   messageText: {
     color: COMMUNITY_COLORS.cacao,
     fontSize: 14,
@@ -1069,6 +1193,48 @@ const styles = StyleSheet.create({
   cancelButtonText: {
     color: COMMUNITY_COLORS.cacao,
     fontWeight: '700',
+  },
+  blockedLinkRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    alignSelf: 'flex-start',
+    marginTop: 4,
+  },
+  blockedLinkText: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: COMMUNITY_COLORS.cacao,
+    textDecorationLine: 'underline',
+  },
+  blockedListWrap: {
+    gap: 10,
+    marginTop: 4,
+    marginBottom: 4,
+  },
+  blockedListRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 10,
+  },
+  blockedListName: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: COMMUNITY_COLORS.cacao,
+    flex: 1,
+  },
+  unblockButton: {
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: COMMUNITY_COLORS.cacao,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+  },
+  unblockButtonText: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: COMMUNITY_COLORS.cacao,
   },
   reportButtonDanger: {
     flex: 1,
