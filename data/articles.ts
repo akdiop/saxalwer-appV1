@@ -36,6 +36,11 @@ export interface Article {
 	content: ArticleSection[];
 	verified?: boolean;
 	urgencyLevel?: UrgencyLevel;
+	// Sources externes citées dans l'article (ex. fiches OMS). Volontairement
+	// optionnel et rempli au cas par cas plutôt que systématiquement : mieux
+	// vaut aucune source affichée qu'une URL inventée. N'ajouter une entrée
+	// ici que pour une source réelle et stable dont l'URL est vérifiée.
+	sources?: { title: string; url: string }[];
 }
 
 const BASE_ARTICLES: Article[] = [
@@ -63,6 +68,9 @@ const BASE_ARTICLES: Article[] = [
 		featured: true,
 		tags: ['Contraception', 'Planning Familial', 'Prévention', 'Santé Sexuelle'],
 		tagsWo: ['Contraception', 'Planning Familial', 'Prévention', 'Santé Sexuelle'],
+		sources: [
+			{ title: "OMS — Contraception (fiche d'information)", url: 'https://www.who.int/news-room/fact-sheets/detail/contraception' },
+		],
 		content: [
 			{
 				type: 'heading',
@@ -5626,6 +5634,113 @@ const BASE_ARTICLES: Article[] = [
 		],
 	},
 	{
+		id: 208,
+		category: 'Contraception',
+		categoryWo: 'Contraception',
+		lifeStage: 'Protection',
+		lifeStageWo: 'Jafe',
+		lifeSituations: ['contraception', 'general', 'curious'],
+		ageRange: 'all',
+		title: 'Contraception et couple : quand le dialogue est difficile',
+		titleWo: 'Contraception ak sëy : bu waxtaan jafee',
+		description:
+			"Quand le partenaire n'est pas d'accord ou n'est pas informé : ton corps, ta décision, les méthodes plus discrètes, et comment distinguer un désaccord d'une situation à risque.",
+		descriptionWo:
+			"Bu àndandoo bi bañee nangu walla xamul : sa yaram, sa dogal, méthodes yu gëna sutura, ak ni ñu ràññee désaccord ak situation bu am risque.",
+		stage: 'young',
+		audio: true,
+		readTime: '13 min',
+		author: 'Équipe SaxalWér',
+		authorWo: 'Ekib SaxalWér',
+		rating: 4.8,
+		readers: 0,
+		featured: false,
+		tags: ['Contraception', 'Couple', 'Autonomie', 'Discrétion'],
+		tagsWo: ['Contraception', 'Sëy', 'Sa bopp', 'Sutura'],
+		content: [
+			{
+				type: 'heading',
+				fr: 'Une réalité fréquente, dont on parle peu',
+				wo: 'Mbir buy faral am, waaye ñu wax ko tuuti',
+			},
+			{
+				type: 'text',
+				fr: "Beaucoup de femmes utilisent une contraception sans l'accord complet — voire sans que le partenaire le sache — de leur conjoint : désaccord sur le nombre d'enfants souhaité, peur du conflit, idées reçues du partenaire sur la contraception, ou simplement volonté de garder cette décision privée. Ce n'est ni rare ni honteux. Cette page t'aide à faire un choix éclairé, en toute sécurité.",
+				wo: "Jigéen yu bare dañuy jëfandikoo contraception te àndandoo bi nanguwul ko bu mat — walla xamul ko — : désaccord ci lim doom yi ñu bëgg, ragal xuloo, xalaat yu bawoo fen àndandoo bi am ci contraception, walla bëgg rekk denc dogal bi ci sa bopp. Loolu du lu xew tuuti te du lu ñu war a rus. Xët wii dafay dimbali la def tànn bu leer, ci sécurité.",
+			},
+			{
+				type: 'heading',
+				fr: 'Ton corps, ta décision',
+				wo: 'Sa yaram, sa dogal',
+			},
+			{
+				type: 'text',
+				fr: "Sur le plan médical comme sur le plan des droits, la décision d'utiliser une contraception t'appartient : aucun professionnel de santé sérieux ne demande l'autorisation du conjoint pour prescrire une contraception à une femme majeure. L'idéal reste d'en parler en couple quand c'est possible, pour que la décision soit partagée — mais ce n'est pas une condition pour que ton choix soit légitime.",
+				wo: "Ci wàllu médical ni ci wàllu droits, dogal jëfandikoo contraception, sa bopp la : benn professionnel wér-gu-yaram bu wóor laajul ndigal àndandoo ngir ordonner contraception ngir jigéen bu màggat. Li gëna baax mooy wax ko ci sëy bu mën nañu, ngir dogal bi bokk — waaye du condition ngir sa tànn di légitime.",
+			},
+			{
+				type: 'heading',
+				fr: 'Des méthodes plus discrètes si tu en as besoin',
+				wo: 'Méthodes yu gëna sutura su la ko soxla',
+			},
+			{
+				type: 'list',
+				itemsFr: [
+					"L'injectable (piqûre trimestrielle) : aucune boîte visible à la maison, effet discret dès le retour de la clinique",
+					"L'implant : un petit bâtonnet sous la peau du bras, invisible et non détectable sauf palpation très rapprochée",
+					"Le DIU (stérilet, hormonal ou au cuivre) : entièrement interne, aucune trace visible ni au toucher pour le partenaire",
+					"À l'inverse, la pilule (boîte quotidienne visible) ou le préservatif (négociation au moment du rapport) sont moins discrets si la confidentialité est ta priorité",
+				],
+				itemsWo: [
+					"Injectable (piqûre trimestriel) : amul boîte buy feeñ ci kër gi, effet sutura dès nga dellusi clinique bi",
+					"Implant : bâtonnet bu ndaw ci suuf loxo, sutura te mënuñu ko yég lu dul palpation bu jege lool",
+					"DIU (stérilet, hormonal walla cuivre) : mat na ci biir, amul trace buy feeñ ni ci gis ni ci laal ngir àndandoo bi",
+					"Ci lu ko moy, pilule (boîte bés-bu-nekk buy feeñ) walla préservatif (negociation ci waxtu jaxaan) gëna néew sutura su fekkee confidentialité mooy sa jëmm-jëmm",
+				],
+			},
+			{
+				type: 'heading',
+				fr: 'Ouvrir le dialogue, quand c\'est possible et sûr',
+				wo: 'Ubbi waxtaan, bu mënee te amul risque',
+			},
+			{
+				type: 'text',
+				fr: "Si ton couple le permet, une discussion ouverte sur la planification familiale — combien d'enfants, à quel rythme, avec quelle méthode — évite souvent bien des tensions. Beaucoup d'idées reçues sur la contraception (elle rendrait infertile, elle serait contraire à la religion) peuvent être désamorcées calmement, éventuellement avec l'aide d'une sage-femme ou d'un guide religieux de confiance pour les couples qui le souhaitent. Mais ce dialogue doit rester ton choix, au moment où tu le sens juste — jamais une obligation.",
+				wo: "Su sëy bi ko may, waxtaan bu ubbi ci planning familial — ñaata doom, ci lu dëppóo, ak lan méthode — dafay faral moytu tension yu bare. Xalaat yu bare yu bawoo fen ci contraception (dafay tere am doom, safaanul diine) mën nañu leen désamorcer ci teey, yenn saa yi ak ndimbal sage-femme walla kilifa diine bu la wóor ngir couples yu ko bëgg. Waaye waxtaan bii war na des sa tànn, ci waxtu nga ko yëgee di jub — du mukk obligation.",
+			},
+			{
+				type: 'warning',
+				fr: "Il y a une différence importante entre un désaccord de couple et une situation de contrôle ou de violence : si tu caches ta contraception par peur d'être frappée, menacée, privée de ressources ou surveillée, ce n'est plus seulement une question de contraception. Tu n'es pas seule et des solutions existent — l'orientation sensible de l'application et l'espace Soutien & écoute peuvent t'aider à identifier les ressources adaptées, en toute confidentialité. En cas d'urgence, contacte le SAMU (1515).",
+				wo: "Am na wuute bu am solo diggante désaccord ci sëy ak situation contrôle walla violence : su nga nëbbee sa contraception ndax ragal ñu dóor la, tiital la, wàddi la ressources walla seetaan la, loolu du mukk laaj contraception rekk. Doo yaw rekk te wàll am nañu — orientation sensible ci application bi ak béréb Soutien & écoute mën nañu la dimbali xam ressources yu jëm ci sa mbir, ci sutura bu mat. Su amee aajo, jokkoo ci SAMU (1515).",
+			},
+			{
+				type: 'heading',
+				fr: 'Idées reçues : mythe ou réalité ?',
+				wo: 'Xalaat yu bawoo fen : fen walla dëgg ?',
+			},
+			{
+				type: 'text',
+				fr: "❌ Idée reçue : « Une femme mariée doit obtenir l'accord de son mari pour se faire poser une contraception. »\n✅ Réalité : Aucun texte médical ni légal n'exige le consentement du conjoint pour qu'une femme majeure accède à une contraception au Sénégal.\n\n❌ Idée reçue : « Utiliser une contraception sans en parler à son partenaire est une trahison. »\n✅ Réalité : C'est une décision de santé personnelle. L'idéal est un dialogue de couple quand il est possible et sûr, mais l'absence de ce dialogue ne remet pas en cause ta décision.\n\n❌ Idée reçue : « Si mon partenaire refuse, je n'ai pas d'autre choix que le préservatif. »\n✅ Réalité : Des méthodes très discrètes (injectable, implant, DIU) existent et sont accessibles sans que le partenaire ait besoin d'en être informé au quotidien.",
+				wo: "❌ Xalaat bu bawoo fen : « Jigéen bu takk war na am ndigal jëkkër ngir def contraception. »\n✅ Dëgg : Amul texte médical walla légal buy laaj consentement àndandoo bi ngir jigéen bu màggat am contraception ci Sénégal.\n\n❌ Xalaat bu bawoo fen : « Jëfandikoo contraception te waxuloo àndandoo bi trahison la. »\n✅ Dëgg : Dogal santé bu sa bopp la. Li gëna baax mooy waxtaan ci sëy bu mënee te amul risque, waaye ñàkk waxtaan bii du wàññi solo sa dogal.\n\n❌ Xalaat bu bawoo fen : « Su àndandoo bi bañee, amuma beneen tànn lu dul préservatif. »\n✅ Dëgg : Méthodes yu sutura lool (injectable, implant, DIU) am nañu te am nañu leen amul soxla àndandoo bi xam ko bés bu nekk.",
+			},
+			{
+				type: 'heading',
+				fr: 'Où se tourner',
+				wo: 'Fu nga war jëm',
+			},
+			{
+				type: 'text',
+				fr: "Une sage-femme ou un centre de planning familial peut t'orienter vers la méthode la plus discrète et adaptée à ta situation, en toute confidentialité. Si des questions autour de la sécurité dans ton couple te préoccupent, l'orientation sensible de l'application est un premier pas confidentiel pour faire le point.",
+				wo: "Sage-femme walla centre planning familial mën na la jubbanti ci méthode bi gëna sutura te jub ci sa situation, ci sutura bu mat. Su laaj yu ci aju ci sécurité ci sa sëy di la tiital, orientation sensible ci application bi mooy tànk bu njëkk bu sutura ngir xool sa mbir.",
+			},
+			{
+				type: 'tip',
+				fr: "Tu n'as de comptes à rendre à personne sur ta contraception. Si une professionnelle de santé te juge ou te met la pression pour impliquer ton partenaire contre ton gré, tu as le droit d'en consulter une autre.",
+				wo: "Amoo compte war a jox kenn ci sa contraception. Su professionnelle wér-gu-yaram di la àtte walla joxe la pression ngir booloo àndandoo bi te bëggoo ko, am nga sañ-sañ ci laaj beneen.",
+			},
+		],
+	},
+	{
 		id: 18,
 		category: 'Grossesse',
 		categoryWo: 'Gàtt',
@@ -6348,6 +6463,9 @@ const BASE_ARTICLES: Article[] = [
 		featured: false,
 		tags: ['Allaitement', 'Post-partum', 'OMS', 'Prévention'],
 		tagsWo: ['Allaitement', 'Après doom', 'OMS', 'Aar'],
+		sources: [
+			{ title: 'OMS — Allaitement au sein (fiche d\'information)', url: 'https://www.who.int/news-room/fact-sheets/detail/breastfeeding' },
+		],
 		content: [
 			{
 				type: 'heading',
@@ -7194,6 +7312,9 @@ const BASE_ARTICLES: Article[] = [
 		featured: true,
 		tags: ['Col', 'Dépistage', 'HPV', 'Prévention'],
 		tagsWo: ['Bopp matrice', 'Saytu', 'HPV', 'Aar'],
+		sources: [
+			{ title: 'OMS — Cancer du col de l\'utérus (fiche d\'information)', url: 'https://www.who.int/news-room/fact-sheets/detail/cervical-cancer' },
+		],
 		content: [
 			{ type: 'heading', fr: 'Un cancer qu’on peut prévenir', wo: 'Cancer bu ñu mën a fagaru' },
 			{
@@ -9693,6 +9814,11 @@ const BASE_ARTICLES: Article[] = [
         type: 'tip',
         fr: "Ces 40 jours peuvent devenir un vrai temps à toi : accepte l'aide qu'on te propose sans culpabiliser, et n'hésite pas à dire ce dont tu as vraiment besoin — plus de calme, plus d'air, ou au contraire plus de présence.",
         wo: "40 fan yii mën nañu doon jamono bu wér ngir sa bopp : nangul ndimbal ñuy jox la te bul yëg fàppe, te bul werante wax li nga dëgg-dëgg soxla — dal bu gën, ndox-asamaan bu gën, walla ci lu ko moy ndimbal bu gën.",
+      },
+      {
+        type: 'quote',
+        fr: '« Ndank-ndank mooy jàpp golo ci ñaay » — la récupération après une naissance se fait pas à pas, elle ne se force pas.',
+        wo: '« Ndank-ndank mooy jàpp golo ci ñaay » — récupération ginnaaw juddu dafay dox ndànk-ndànk, du ko forcer.',
       },
     ],
   },

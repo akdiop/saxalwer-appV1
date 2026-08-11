@@ -55,6 +55,43 @@ const TYPE_LABELS: Record<string, { fr: string; wo: string; color: string; bg: s
   laboratoire:{ fr: 'Laboratoire', wo: 'Laboratoire seetu', color: BASE.deepGreen, bg: `${BASE.deepGreen}12` },
 };
 
+// Indication générale de coût par type de structure — le coût réel est
+// souvent le premier frein à l'accès aux soins, mais aucune donnée de prix
+// fiable par centre n'est disponible ici : plutôt que d'inventer un tarif,
+// on donne un repère honnête et prudent ("généralement", "à confirmer"),
+// cohérent avec les politiques publiques connues (planning familial et
+// consultations prénatales subventionnés dans les structures publiques).
+const COST_HINT: Record<string, { fr: string; wo: string }> = {
+  public: {
+    fr: 'Tarifs publics réglementés · planning familial souvent gratuit ou à prix réduit',
+    wo: 'Tarifs publics réglementés · planning familial dafa faral gratuit walla ci prix wu wàññiku',
+  },
+  poste: {
+    fr: 'Tarifs publics réglementés · planning familial souvent gratuit ou à prix réduit',
+    wo: 'Tarifs publics réglementés · planning familial dafa faral gratuit walla ci prix wu wàññiku',
+  },
+  hopital: {
+    fr: 'Tarifs publics réglementés · consultation généralement payante',
+    wo: 'Tarifs publics réglementés · consultation dafa faral payant',
+  },
+  ong: {
+    fr: 'Souvent gratuit ou à coût réduit selon les programmes en cours',
+    wo: 'Dafa faral gratuit walla ci prix wu wàññiku ci lu dëppóo ak programmes yi',
+  },
+  prive: {
+    fr: 'Structure privée · consultation payante, tarifs variables',
+    wo: 'Structure privée · consultation payante, tarifs yu wuute',
+  },
+  pharmacie: {
+    fr: 'Achat au prix affiché en pharmacie',
+    wo: 'Jënd ci prix bu ñu won ci pharmacie',
+  },
+  laboratoire: {
+    fr: 'Analyses payantes, tarifs variables selon l\'examen',
+    wo: 'Analyses payantes, tarifs yu wuute ci lu dëppóo ak examen bi',
+  },
+};
+
 const CENTER_TAGS = [
   'Contraception', 'IST', 'Gynécologie',
   'Urgences', 'Dépistage', 'Planning familial', 'Conseils', 'Consultations', 'Cancer', 'Maternité',
@@ -126,6 +163,7 @@ function CenterCard({
   isOffline: boolean;
 }) {
   const typeInfo = TYPE_LABELS[center.type] ?? TYPE_LABELS.public;
+  const costHint = COST_HINT[center.type];
   const dist =
     userLat && userLng
       ? distanceKm(userLat, userLng, center.lat, center.lng).toFixed(1)
@@ -161,6 +199,14 @@ function CenterCard({
           {center.address} · {wo && center.cityWo ? center.cityWo : center.city}
         </Text>
       </View>
+
+      {/* Coût indicatif */}
+      {costHint && (
+        <View style={styles.costRow}>
+          <Feather name="info" size={12} color={`${BASE.cocoa}50`} />
+          <Text style={styles.costText}>{wo ? costHint.wo : costHint.fr}</Text>
+        </View>
+      )}
 
       {/* Tags */}
       {center.tags.length > 0 && (
@@ -396,8 +442,8 @@ export default function MapScreen() {
           </Text>
           <Text style={styles.disclaimerText}>
             {wo
-              ? "Liste bii indicatif la. Centres yi, services yi, horaires yi ak coordonnées yi ñu ngi leen di seetaat te di leen validaat ndànk-ndànk. Bala ngay dem walla woo, gën na nga firndeel ne centre bi ubbeeku te li ñu bind dafa baax."
-              : "Cette liste est fournie à titre indicatif. Les centres, services, horaires et coordonnées sont encore en cours de vérification et de validation progressive. Avant de vous déplacer ou d'appeler, confirmez si possible que le centre est disponible et que les informations affichées sont à jour."}
+              ? "Liste bii indicatif la. Centres yi, services yi, horaires yi, coordonnées yi ak indications sur tarifs yi ñu ngi leen di seetaat te di leen validaat ndànk-ndànk. Bala ngay dem walla woo, gën na nga firndeel ne centre bi ubbeeku, li ñu bind dafa baax, te firndeel tarif bi."
+              : "Cette liste est fournie à titre indicatif. Les centres, services, horaires, coordonnées et indications de tarifs sont encore en cours de vérification et de validation progressive. Avant de vous déplacer ou d'appeler, confirmez si possible que le centre est disponible, que les informations affichées sont à jour, et le tarif exact."}
           </Text>
         </View>
 
@@ -778,6 +824,8 @@ const styles = StyleSheet.create({
   distText: { fontSize: 10, color: `${BASE.cocoa}60` },
   addressRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 6, marginBottom: 10 },
   addressText: { fontSize: 12, color: `${BASE.cocoa}70`, flex: 1, lineHeight: 17 },
+  costRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 6, marginBottom: 10 },
+  costText: { fontSize: 11.5, color: `${BASE.cocoa}80`, flex: 1, lineHeight: 16, fontStyle: 'italic' },
   tagsRow: { gap: 6, marginBottom: 14 },
   tag: {
     paddingHorizontal: 10, paddingVertical: 4, borderRadius: 99,

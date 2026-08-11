@@ -3,6 +3,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as Speech from 'expo-speech';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
+    Linking,
     Pressable,
     SafeAreaView,
     ScrollView,
@@ -619,6 +620,23 @@ export default function ArticleDetailScreen() {
           </Pressable>
         ) : null}
 
+        {article.sources && article.sources.length > 0 ? (
+          <View style={styles.sourcesCard}>
+            <Text style={styles.sourcesLabel}>{wo ? 'Sources' : 'Sources'}</Text>
+            {article.sources.map((source, index) => (
+              <Pressable
+                key={index}
+                onPress={() => Linking.openURL(source.url)}
+                style={styles.sourceRow}
+                accessibilityRole="link"
+              >
+                <Ionicons name="open-outline" size={13} color={BASE.copper} />
+                <Text style={styles.sourceText}>{source.title}</Text>
+              </Pressable>
+            ))}
+          </View>
+        ) : null}
+
         <LocationFinder
           language={language}
           filterTags={locationFilterTags}
@@ -940,6 +958,33 @@ const styles = StyleSheet.create({
   },
   cardPressed: {
     opacity: 0.85,
+  },
+  sourcesCard: {
+    borderRadius: 16,
+    backgroundColor: BASE.surface,
+    borderWidth: 1,
+    borderColor: BASE.softLine,
+    paddingHorizontal: 16,
+    paddingVertical: 14,
+    gap: 8,
+  },
+  sourcesLabel: {
+    fontSize: 10,
+    fontWeight: '700',
+    textTransform: 'uppercase',
+    letterSpacing: 0.6,
+    color: BASE.copper,
+  },
+  sourceRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  sourceText: {
+    flex: 1,
+    fontSize: 13,
+    color: BASE.cocoa,
+    textDecorationLine: 'underline',
   },
   audioCard: {
     borderRadius: 24,
