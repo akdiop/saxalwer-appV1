@@ -4,6 +4,7 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useApp } from '../context/appcontext';
+import { reportError } from '../lib/sentry';
 
 const COLORS = {
 	beige: '#F5F1E6',
@@ -86,6 +87,7 @@ class ErrorBoundaryClass extends React.Component<BoundaryProps, BoundaryState> {
 		// journalisation déjà en place côté edge function (métadonnées
 		// opérationnelles seulement, jamais de contenu personnel).
 		console.error('[ErrorBoundary]', error.message, info.componentStack);
+		reportError(error, { componentStack: info.componentStack });
 	}
 
 	handleRetry = () => {

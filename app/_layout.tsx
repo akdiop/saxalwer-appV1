@@ -1,3 +1,5 @@
+import '../lib/sentry';
+
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { ActionTrackingProvider } from '../context/ActionTrackingContext';
