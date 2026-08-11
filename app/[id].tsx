@@ -3,6 +3,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as Speech from 'expo-speech';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
+    Linking,
     Pressable,
     SafeAreaView,
     ScrollView,
@@ -27,6 +28,7 @@ import { fetchArticleReadCounts, recordArticleRead } from '../utils/articleReads
 import { confirmAction } from '../utils/confirm';
 import { saveMyFiche } from '../utils/myFiches';
 import { getFicheHighlight } from '../data/ficheHighlights';
+import { getFaithCrossLink } from '../data/faithCrossLinks';
 
 const BASE = {
   beige: '#F5F1E6',
@@ -138,27 +140,39 @@ function getToneFraming(
 }
 
 function getSensitivityLabel(personalization: PersonalizationContext, language: 'fr' | 'wo') {
-  if (language === 'wo') {
+  const wo = language === 'wo';
+  let base: string;
+
+  if (wo) {
     if (personalization.socialNorms === 'conservative' || personalization.privacyLevel === 'very-high') {
-      return 'Wax bu sutura te teey';
+      base = 'Wax bu sutura te teey';
+    } else if (personalization.needsSupport) {
+      base = 'Wax bu lewet ak andale';
+    } else {
+      base = 'Wax bu leer te yomb';
     }
-
-    if (personalization.needsSupport) {
-      return 'Wax bu lewet ak andale';
-    }
-
-    return 'Wax bu leer te yomb';
+  } else if (personalization.socialNorms === 'conservative' || personalization.privacyLevel === 'very-high') {
+    base = 'Version douce et plus discrète';
+  } else if (personalization.needsSupport) {
+    base = 'Version plus rassurante';
+  } else {
+    base = 'Version claire et accessible';
   }
 
-  if (personalization.socialNorms === 'conservative' || personalization.privacyLevel === 'very-high') {
-    return 'Version douce et plus discrete';
+  // Complète le libellé avec ce qui a vraiment changé sur cette page
+  // (cadrage de ton, définitions ajoutées) plutôt que de laisser un texte
+  // générique qui ne dit rien des réglages preferredTone/educationLevel.
+  const extras: string[] = [];
+  if (personalization.preferredTone === 'sisterly') {
+    extras.push(wo ? 'baat bu mbokk' : 'ton complice');
+  } else if (personalization.preferredTone === 'formal') {
+    extras.push(wo ? 'baat bu teral' : 'ton respectueux');
+  }
+  if (personalization.educationLevel === 'basic') {
+    extras.push(wo ? 'firnde yu leer' : 'définitions ajoutées');
   }
 
-  if (personalization.needsSupport) {
-    return 'Version plus rassurante';
-  }
-
-  return 'Version claire et accessible';
+  return extras.length > 0 ? `${base} · ${extras.join(', ')}` : base;
 }
 
 export default function ArticleDetailScreen() {
@@ -173,6 +187,7 @@ export default function ArticleDetailScreen() {
     isFavorite,
     personalization,
     appOpenCount,
+    userProfile,
   } = useApp();
   const [isAudioPlaying, setIsAudioPlaying] = useState(false);
   const scrollViewRef = useRef<ScrollView>(null);
@@ -337,6 +352,9 @@ export default function ArticleDetailScreen() {
   const displayAuthor = language === 'wo' ? article.authorWo : article.author;
   const displayCategory = language === 'wo' ? article.categoryWo : article.category;
   const displaySensitivity = getSensitivityLabel(personalization, language);
+
+  const faithCrossLink = getFaithCrossLink(article.id, userProfile.religiousFaith);
+  const faithLinkedArticle = faithCrossLink ? ARTICLES.find((a) => a.id === faithCrossLink.articleId) : null;
 
   const handleAudioToggle = () => {
     if (isAudioPlaying) {
@@ -578,6 +596,44 @@ export default function ArticleDetailScreen() {
         {toneFraming.closing ? (
           <View style={styles.toneFramingCard}>
             <Text style={styles.toneFramingText}>{toneFraming.closing}</Text>
+          </View>
+        ) : null}
+
+        {faithLinkedArticle ? (
+          <Pressable
+            onPress={() => router.push(`/article/${faithLinkedArticle.id}` as never)}
+            style={({ pressed }) => [styles.faithLinkCard, pressed && styles.cardPressed]}
+            accessibilityRole="button"
+          >
+            <View style={styles.faithLinkIconWrap}>
+              <Ionicons name="leaf-outline" size={16} color={BASE.copper} />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.faithLinkEyebrow}>
+                {wo ? 'Ci lu aju ci sa ngëm' : 'À lire aussi, selon ta foi'}
+              </Text>
+              <Text style={styles.faithLinkTitle}>
+                {wo ? faithLinkedArticle.titleWo : faithLinkedArticle.title}
+              </Text>
+            </View>
+            <Ionicons name="chevron-forward" size={18} color={BASE.copper} />
+          </Pressable>
+        ) : null}
+
+        {article.sources && article.sources.length > 0 ? (
+          <View style={styles.sourcesCard}>
+            <Text style={styles.sourcesLabel}>{wo ? 'Sources' : 'Sources'}</Text>
+            {article.sources.map((source, index) => (
+              <Pressable
+                key={index}
+                onPress={() => Linking.openURL(source.url)}
+                style={styles.sourceRow}
+                accessibilityRole="link"
+              >
+                <Ionicons name="open-outline" size={13} color={BASE.copper} />
+                <Text style={styles.sourceText}>{source.title}</Text>
+              </Pressable>
+            ))}
           </View>
         ) : null}
 
@@ -867,6 +923,68 @@ const styles = StyleSheet.create({
     lineHeight: 21,
     fontStyle: 'italic',
     color: BASE.cocoa,
+  },
+  faithLinkCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    borderRadius: 18,
+    backgroundColor: BASE.surface,
+    borderWidth: 1,
+    borderColor: BASE.line,
+    paddingHorizontal: 16,
+    paddingVertical: 14,
+  },
+  faithLinkIconWrap: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'rgba(181,98,42,0.12)',
+  },
+  faithLinkEyebrow: {
+    fontSize: 10,
+    fontWeight: '700',
+    textTransform: 'uppercase',
+    letterSpacing: 0.6,
+    color: BASE.copper,
+    marginBottom: 3,
+  },
+  faithLinkTitle: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: BASE.deepGreen,
+  },
+  cardPressed: {
+    opacity: 0.85,
+  },
+  sourcesCard: {
+    borderRadius: 16,
+    backgroundColor: BASE.surface,
+    borderWidth: 1,
+    borderColor: BASE.softLine,
+    paddingHorizontal: 16,
+    paddingVertical: 14,
+    gap: 8,
+  },
+  sourcesLabel: {
+    fontSize: 10,
+    fontWeight: '700',
+    textTransform: 'uppercase',
+    letterSpacing: 0.6,
+    color: BASE.copper,
+  },
+  sourceRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  sourceText: {
+    flex: 1,
+    fontSize: 13,
+    color: BASE.cocoa,
+    textDecorationLine: 'underline',
   },
   audioCard: {
     borderRadius: 24,

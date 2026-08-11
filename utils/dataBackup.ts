@@ -32,6 +32,7 @@ export const BACKUP_FIELDS = [
 	'roomLastSeen',
 	'dismissedSuggestionCards',
 	'orientationSession',
+	'blockedUsers',
 ] as const;
 
 export type BackupField = (typeof BACKUP_FIELDS)[number];

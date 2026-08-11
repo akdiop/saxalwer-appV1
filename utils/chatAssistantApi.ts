@@ -82,6 +82,7 @@ type ChatAssistantRequest = {
     | 'contraceptionMethod'
     | 'healthConditions'
     | 'educationLevel'
+    | 'religiousFaith'
   >;
   sensitiveOrientation: Pick<
     SensitiveOrientationSession,
@@ -263,6 +264,7 @@ const buildPayload = (input: AssistantInput): ChatAssistantRequest => ({
     contraceptionMethod: input.userProfile.contraceptionMethod,
     healthConditions: input.userProfile.healthConditions.slice(0, 6),
     educationLevel: input.userProfile.educationLevel,
+    religiousFaith: input.userProfile.religiousFaith,
   },
   sensitiveOrientation: {
     privacyRisk: input.sensitiveOrientation.privacyRisk,

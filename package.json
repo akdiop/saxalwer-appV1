@@ -16,6 +16,7 @@
     "@expo/vector-icons": "^15.0.3",
     "@react-native-async-storage/async-storage": "2.2.0",
     "@react-native-community/netinfo": "11.5.2",
+    "@sentry/react-native": "^8.22.0",
     "@supabase/supabase-js": "^2.99.3",
     "expo": "~55.0.0",
     "expo-av": "^16.0.8",

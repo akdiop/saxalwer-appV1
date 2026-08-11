@@ -232,6 +232,8 @@ interface AppState {
 	followedRooms: string[];
 	roomLastSeen: Record<string, number>;
 	dismissedSuggestionCards: string[];
+	/** userId (communautaire, stable par appareil) des personnes bloquées : leurs messages sont masqués dans tous les salons. */
+	blockedUsers: string[];
 	/** Nombre de démarrages de l'app (incrémenté une fois par chargement à froid) — sert à faire varier certains contenus (ex. mythe/réalité) d'une connexion à l'autre. */
 	appOpenCount: number;
 }
@@ -258,6 +260,8 @@ export interface AppContextType extends AppState {
 	toggleFollowRoom: (roomId: string) => void;
 	markRoomSeen: (roomId: string, timestamp: number) => void;
 	dismissSuggestionCard: (id: string) => void;
+	blockCommunityUser: (userId: string) => void;
+	unblockCommunityUser: (userId: string) => void;
 	completeOnboarding: () => void;
 	resetOnboarding: () => void;
 	completeTutorial: () => void;
@@ -433,6 +437,7 @@ const defaultState: AppState = {
 	followedRooms: [],
 	roomLastSeen: {},
 	dismissedSuggestionCards: [],
+	blockedUsers: [],
 	appOpenCount: 0,
 };
 
@@ -1074,6 +1079,17 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 				? prev
 				: { ...prev, dismissedSuggestionCards: [...prev.dismissedSuggestionCards, id] }
 		);
+	const blockCommunityUser = (userId: string) =>
+		setState((prev) =>
+			prev.blockedUsers.includes(userId)
+				? prev
+				: { ...prev, blockedUsers: [...prev.blockedUsers, userId] }
+		);
+	const unblockCommunityUser = (userId: string) =>
+		setState((prev) => ({
+			...prev,
+			blockedUsers: prev.blockedUsers.filter((id) => id !== userId),
+		}));
 	const completeOnboarding = () => setState((prev) => ({ ...prev, isOnboarded: true }));
 	const resetOnboarding = () =>
 		setState((prev) => ({
@@ -1468,6 +1484,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			toggleFollowRoom,
 			markRoomSeen,
 			dismissSuggestionCard,
+			blockCommunityUser,
+			unblockCommunityUser,
 		}),
 		[state, unreadCount, isFavorite, resetAppState, restoreFromBackup, networkStatus, refreshNetworkStatus, appLockEnabled, appLockReady, isAppLocked, appLockCode, knowledgeScore]
 	);

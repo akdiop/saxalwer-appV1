@@ -203,6 +203,24 @@ function ProfilContent() {
   };
 
   const handleExportData = async () => {
+    // Le fichier généré n'est pas chiffré : il part en clair vers l'app de
+    // partage choisie (WhatsApp, mail, cloud...). Comme le reste de l'app
+    // (verrou, mode discret) est conçu pour la confidentialité, exporter
+    // sans prévenir serait le seul endroit qui laisse filtrer une trace en
+    // clair. On demande donc une confirmation explicite avant de générer
+    // et proposer le partage du fichier.
+    const confirmed = await confirmAction({
+      title: wo ? 'Fichier bu ñàkk chiffrement' : 'Fichier non chiffré',
+      message: wo
+        ? "Fichier bi dina bind sa profil, sa suivi cycle/gàtt, sa journal ak sa réglages ci clair, amul chiffrement. Aar ko bu baax te séddoo ko ak kenn ku la wóor rekk."
+        : "Ce fichier contiendra ton profil, ton suivi cycle/grossesse, ton journal et tes réglages en clair, sans chiffrement. Garde-le en lieu sûr et ne le partage qu'avec une personne de confiance.",
+      confirmLabel: wo ? 'Waaw, export' : "Oui, exporter",
+      cancelLabel: wo ? 'Bàyyi' : 'Annuler',
+    });
+    if (!confirmed) {
+      return;
+    }
+
     try {
       const payload = buildBackupPayload(app as unknown as Record<string, unknown>);
       const dateStamp = new Date().toISOString().slice(0, 10);

@@ -36,6 +36,11 @@ export interface Article {
 	content: ArticleSection[];
 	verified?: boolean;
 	urgencyLevel?: UrgencyLevel;
+	// Sources externes citées dans l'article (ex. fiches OMS). Volontairement
+	// optionnel et rempli au cas par cas plutôt que systématiquement : mieux
+	// vaut aucune source affichée qu'une URL inventée. N'ajouter une entrée
+	// ici que pour une source réelle et stable dont l'URL est vérifiée.
+	sources?: { title: string; url: string }[];
 }
 
 const BASE_ARTICLES: Article[] = [
@@ -63,6 +68,9 @@ const BASE_ARTICLES: Article[] = [
 		featured: true,
 		tags: ['Contraception', 'Planning Familial', 'Prévention', 'Santé Sexuelle'],
 		tagsWo: ['Contraception', 'Planning Familial', 'Prévention', 'Santé Sexuelle'],
+		sources: [
+			{ title: "OMS — Contraception (fiche d'information)", url: 'https://www.who.int/news-room/fact-sheets/detail/contraception' },
+		],
 		content: [
 			{
 				type: 'heading',
@@ -5626,6 +5634,113 @@ const BASE_ARTICLES: Article[] = [
 		],
 	},
 	{
+		id: 208,
+		category: 'Contraception',
+		categoryWo: 'Contraception',
+		lifeStage: 'Protection',
+		lifeStageWo: 'Jafe',
+		lifeSituations: ['contraception', 'general', 'curious'],
+		ageRange: 'all',
+		title: 'Contraception et couple : quand le dialogue est difficile',
+		titleWo: 'Contraception ak sëy : bu waxtaan jafee',
+		description:
+			"Quand le partenaire n'est pas d'accord ou n'est pas informé : ton corps, ta décision, les méthodes plus discrètes, et comment distinguer un désaccord d'une situation à risque.",
+		descriptionWo:
+			"Bu àndandoo bi bañee nangu walla xamul : sa yaram, sa dogal, méthodes yu gëna sutura, ak ni ñu ràññee désaccord ak situation bu am risque.",
+		stage: 'young',
+		audio: true,
+		readTime: '13 min',
+		author: 'Équipe SaxalWér',
+		authorWo: 'Ekib SaxalWér',
+		rating: 4.8,
+		readers: 0,
+		featured: false,
+		tags: ['Contraception', 'Couple', 'Autonomie', 'Discrétion'],
+		tagsWo: ['Contraception', 'Sëy', 'Sa bopp', 'Sutura'],
+		content: [
+			{
+				type: 'heading',
+				fr: 'Une réalité fréquente, dont on parle peu',
+				wo: 'Mbir buy faral am, waaye ñu wax ko tuuti',
+			},
+			{
+				type: 'text',
+				fr: "Beaucoup de femmes utilisent une contraception sans l'accord complet — voire sans que le partenaire le sache — de leur conjoint : désaccord sur le nombre d'enfants souhaité, peur du conflit, idées reçues du partenaire sur la contraception, ou simplement volonté de garder cette décision privée. Ce n'est ni rare ni honteux. Cette page t'aide à faire un choix éclairé, en toute sécurité.",
+				wo: "Jigéen yu bare dañuy jëfandikoo contraception te àndandoo bi nanguwul ko bu mat — walla xamul ko — : désaccord ci lim doom yi ñu bëgg, ragal xuloo, xalaat yu bawoo fen àndandoo bi am ci contraception, walla bëgg rekk denc dogal bi ci sa bopp. Loolu du lu xew tuuti te du lu ñu war a rus. Xët wii dafay dimbali la def tànn bu leer, ci sécurité.",
+			},
+			{
+				type: 'heading',
+				fr: 'Ton corps, ta décision',
+				wo: 'Sa yaram, sa dogal',
+			},
+			{
+				type: 'text',
+				fr: "Sur le plan médical comme sur le plan des droits, la décision d'utiliser une contraception t'appartient : aucun professionnel de santé sérieux ne demande l'autorisation du conjoint pour prescrire une contraception à une femme majeure. L'idéal reste d'en parler en couple quand c'est possible, pour que la décision soit partagée — mais ce n'est pas une condition pour que ton choix soit légitime.",
+				wo: "Ci wàllu médical ni ci wàllu droits, dogal jëfandikoo contraception, sa bopp la : benn professionnel wér-gu-yaram bu wóor laajul ndigal àndandoo ngir ordonner contraception ngir jigéen bu màggat. Li gëna baax mooy wax ko ci sëy bu mën nañu, ngir dogal bi bokk — waaye du condition ngir sa tànn di légitime.",
+			},
+			{
+				type: 'heading',
+				fr: 'Des méthodes plus discrètes si tu en as besoin',
+				wo: 'Méthodes yu gëna sutura su la ko soxla',
+			},
+			{
+				type: 'list',
+				itemsFr: [
+					"L'injectable (piqûre trimestrielle) : aucune boîte visible à la maison, effet discret dès le retour de la clinique",
+					"L'implant : un petit bâtonnet sous la peau du bras, invisible et non détectable sauf palpation très rapprochée",
+					"Le DIU (stérilet, hormonal ou au cuivre) : entièrement interne, aucune trace visible ni au toucher pour le partenaire",
+					"À l'inverse, la pilule (boîte quotidienne visible) ou le préservatif (négociation au moment du rapport) sont moins discrets si la confidentialité est ta priorité",
+				],
+				itemsWo: [
+					"Injectable (piqûre trimestriel) : amul boîte buy feeñ ci kër gi, effet sutura dès nga dellusi clinique bi",
+					"Implant : bâtonnet bu ndaw ci suuf loxo, sutura te mënuñu ko yég lu dul palpation bu jege lool",
+					"DIU (stérilet, hormonal walla cuivre) : mat na ci biir, amul trace buy feeñ ni ci gis ni ci laal ngir àndandoo bi",
+					"Ci lu ko moy, pilule (boîte bés-bu-nekk buy feeñ) walla préservatif (negociation ci waxtu jaxaan) gëna néew sutura su fekkee confidentialité mooy sa jëmm-jëmm",
+				],
+			},
+			{
+				type: 'heading',
+				fr: 'Ouvrir le dialogue, quand c\'est possible et sûr',
+				wo: 'Ubbi waxtaan, bu mënee te amul risque',
+			},
+			{
+				type: 'text',
+				fr: "Si ton couple le permet, une discussion ouverte sur la planification familiale — combien d'enfants, à quel rythme, avec quelle méthode — évite souvent bien des tensions. Beaucoup d'idées reçues sur la contraception (elle rendrait infertile, elle serait contraire à la religion) peuvent être désamorcées calmement, éventuellement avec l'aide d'une sage-femme ou d'un guide religieux de confiance pour les couples qui le souhaitent. Mais ce dialogue doit rester ton choix, au moment où tu le sens juste — jamais une obligation.",
+				wo: "Su sëy bi ko may, waxtaan bu ubbi ci planning familial — ñaata doom, ci lu dëppóo, ak lan méthode — dafay faral moytu tension yu bare. Xalaat yu bare yu bawoo fen ci contraception (dafay tere am doom, safaanul diine) mën nañu leen désamorcer ci teey, yenn saa yi ak ndimbal sage-femme walla kilifa diine bu la wóor ngir couples yu ko bëgg. Waaye waxtaan bii war na des sa tànn, ci waxtu nga ko yëgee di jub — du mukk obligation.",
+			},
+			{
+				type: 'warning',
+				fr: "Il y a une différence importante entre un désaccord de couple et une situation de contrôle ou de violence : si tu caches ta contraception par peur d'être frappée, menacée, privée de ressources ou surveillée, ce n'est plus seulement une question de contraception. Tu n'es pas seule et des solutions existent — l'orientation sensible de l'application et l'espace Soutien & écoute peuvent t'aider à identifier les ressources adaptées, en toute confidentialité. En cas d'urgence, contacte le SAMU (1515).",
+				wo: "Am na wuute bu am solo diggante désaccord ci sëy ak situation contrôle walla violence : su nga nëbbee sa contraception ndax ragal ñu dóor la, tiital la, wàddi la ressources walla seetaan la, loolu du mukk laaj contraception rekk. Doo yaw rekk te wàll am nañu — orientation sensible ci application bi ak béréb Soutien & écoute mën nañu la dimbali xam ressources yu jëm ci sa mbir, ci sutura bu mat. Su amee aajo, jokkoo ci SAMU (1515).",
+			},
+			{
+				type: 'heading',
+				fr: 'Idées reçues : mythe ou réalité ?',
+				wo: 'Xalaat yu bawoo fen : fen walla dëgg ?',
+			},
+			{
+				type: 'text',
+				fr: "❌ Idée reçue : « Une femme mariée doit obtenir l'accord de son mari pour se faire poser une contraception. »\n✅ Réalité : Aucun texte médical ni légal n'exige le consentement du conjoint pour qu'une femme majeure accède à une contraception au Sénégal.\n\n❌ Idée reçue : « Utiliser une contraception sans en parler à son partenaire est une trahison. »\n✅ Réalité : C'est une décision de santé personnelle. L'idéal est un dialogue de couple quand il est possible et sûr, mais l'absence de ce dialogue ne remet pas en cause ta décision.\n\n❌ Idée reçue : « Si mon partenaire refuse, je n'ai pas d'autre choix que le préservatif. »\n✅ Réalité : Des méthodes très discrètes (injectable, implant, DIU) existent et sont accessibles sans que le partenaire ait besoin d'en être informé au quotidien.",
+				wo: "❌ Xalaat bu bawoo fen : « Jigéen bu takk war na am ndigal jëkkër ngir def contraception. »\n✅ Dëgg : Amul texte médical walla légal buy laaj consentement àndandoo bi ngir jigéen bu màggat am contraception ci Sénégal.\n\n❌ Xalaat bu bawoo fen : « Jëfandikoo contraception te waxuloo àndandoo bi trahison la. »\n✅ Dëgg : Dogal santé bu sa bopp la. Li gëna baax mooy waxtaan ci sëy bu mënee te amul risque, waaye ñàkk waxtaan bii du wàññi solo sa dogal.\n\n❌ Xalaat bu bawoo fen : « Su àndandoo bi bañee, amuma beneen tànn lu dul préservatif. »\n✅ Dëgg : Méthodes yu sutura lool (injectable, implant, DIU) am nañu te am nañu leen amul soxla àndandoo bi xam ko bés bu nekk.",
+			},
+			{
+				type: 'heading',
+				fr: 'Où se tourner',
+				wo: 'Fu nga war jëm',
+			},
+			{
+				type: 'text',
+				fr: "Une sage-femme ou un centre de planning familial peut t'orienter vers la méthode la plus discrète et adaptée à ta situation, en toute confidentialité. Si des questions autour de la sécurité dans ton couple te préoccupent, l'orientation sensible de l'application est un premier pas confidentiel pour faire le point.",
+				wo: "Sage-femme walla centre planning familial mën na la jubbanti ci méthode bi gëna sutura te jub ci sa situation, ci sutura bu mat. Su laaj yu ci aju ci sécurité ci sa sëy di la tiital, orientation sensible ci application bi mooy tànk bu njëkk bu sutura ngir xool sa mbir.",
+			},
+			{
+				type: 'tip',
+				fr: "Tu n'as de comptes à rendre à personne sur ta contraception. Si une professionnelle de santé te juge ou te met la pression pour impliquer ton partenaire contre ton gré, tu as le droit d'en consulter une autre.",
+				wo: "Amoo compte war a jox kenn ci sa contraception. Su professionnelle wér-gu-yaram di la àtte walla joxe la pression ngir booloo àndandoo bi te bëggoo ko, am nga sañ-sañ ci laaj beneen.",
+			},
+		],
+	},
+	{
 		id: 18,
 		category: 'Grossesse',
 		categoryWo: 'Gàtt',
@@ -6348,6 +6463,9 @@ const BASE_ARTICLES: Article[] = [
 		featured: false,
 		tags: ['Allaitement', 'Post-partum', 'OMS', 'Prévention'],
 		tagsWo: ['Allaitement', 'Après doom', 'OMS', 'Aar'],
+		sources: [
+			{ title: 'OMS — Allaitement au sein (fiche d\'information)', url: 'https://www.who.int/news-room/fact-sheets/detail/breastfeeding' },
+		],
 		content: [
 			{
 				type: 'heading',
@@ -7194,6 +7312,9 @@ const BASE_ARTICLES: Article[] = [
 		featured: true,
 		tags: ['Col', 'Dépistage', 'HPV', 'Prévention'],
 		tagsWo: ['Bopp matrice', 'Saytu', 'HPV', 'Aar'],
+		sources: [
+			{ title: 'OMS — Cancer du col de l\'utérus (fiche d\'information)', url: 'https://www.who.int/news-room/fact-sheets/detail/cervical-cancer' },
+		],
 		content: [
 			{ type: 'heading', fr: 'Un cancer qu’on peut prévenir', wo: 'Cancer bu ñu mën a fagaru' },
 			{
@@ -9594,6 +9715,409 @@ const BASE_ARTICLES: Article[] = [
         type: 'quote',
         fr: '« Ndank-ndank mooy jàpp golo ci ñaay » — prendre soin de soi, c\'est avancer pas à pas, en gardant le meilleur d\'hier et d\'aujourd\'hui.',
         wo: '« Ndank-ndank mooy jàpp golo ci ñaay » — topptoo sa bopp mooy dox ndànk, di denc li gën ci démb ak tey.',
+      },
+    ],
+  },
+  {
+    id: 204,
+    category: 'Savoirs traditionnels',
+    categoryWo: 'Xam-xamu cosaan',
+    lifeStage: 'Maternité',
+    lifeStageWo: 'Yaayam',
+    lifeSituations: ['postpartum', 'pregnant', 'curious'],
+    ageRange: 'all',
+    title: 'Le post-partum traditionnel : les 40 jours de repos',
+    titleWo: 'Ginnaaw doom ci cosaan : 40 fan bu noflaay',
+    description:
+      "La « quarantaine » après l'accouchement, très répandue au Sénégal : ce qui aide vraiment la récupération, et ce qu'il vaut mieux ajuster.",
+    descriptionWo:
+      "Waxtu bu 40 fan ginnaaw doom, buy am ci Sénégal bu bare : li dëgg dimbali récupération bi, ak li gëna baax soppi.",
+    stage: 'young',
+    audio: true,
+    readTime: '13 min',
+    author: 'Équipe SaxalWér',
+    authorWo: 'Ekib SaxalWér',
+    rating: 4.8,
+    readers: 0,
+    featured: false,
+    tags: ['Savoirs traditionnels', 'Post-partum', 'Culture', 'Repos'],
+    tagsWo: ['Xam-xamu cosaan', 'Ginnaaw doom', 'Aada', 'Noflaay'],
+    content: [
+      {
+        type: 'heading',
+        fr: 'Une tradition de repos et de soin collectif',
+        wo: 'Cosaan bu noflaay ak topptoo bu ñëpp',
+      },
+      {
+        type: 'text',
+        fr: "Dans beaucoup de familles sénégalaises, la nouvelle mère reste principalement à la maison pendant environ 40 jours après l'accouchement, entourée des femmes de la famille et souvent de la bajenu gox. Elle est déchargée des tâches ménagères, se concentre sur sa récupération et sur son bébé, et reçoit des soins (massages, bains, plats reconstituants). Cette pratique varie d'une famille à l'autre dans sa durée et sa rigueur, mais l'idée de fond — donner du temps et du soutien à une mère qui vient d'accoucher — est une vraie richesse, que la médecine confirme aujourd'hui : le corps a réellement besoin de plusieurs semaines pour récupérer.",
+        wo: "Ci njaboot yu bare ci Sénégal, yaay bu bees jur dafay des lu bare ci kër gi diirub 40 fan ginnaaw fànnaan, ànd ak jigéen njaboot gi te ci lu bari bajenu gox. Dañu koy jële ci liggéey kër gi, mu di sopp boppam ci récupération ak ci doom ji, te am topptoo (massage, ndox, ñeex yu dëgëral). Pexe bii dafa wuute ci diirub ak seen rigueur ci njaboot ak njaboot, waaye xalaat bi ci biir — jox jamono ak ndimbal yaay buy jur — ab ndam la, te médecine dafa ko wóoral tey : yaram bi dafa soxla ay ayubés ngir récupérer bu wóor.",
+      },
+      {
+        type: 'heading',
+        fr: 'Ce qui aide vraiment pendant cette période',
+        wo: 'Li dëgg dimbali diirub waxtu bii',
+      },
+      {
+        type: 'list',
+        itemsFr: [
+          'Réduire les efforts physiques et le port de charges lourdes : le corps, l\'utérus et le périnée en particulier, ont besoin de plusieurs semaines pour cicatriser et retrouver leur place',
+          'Être entourée et déchargée des tâches ménagères : moins de fatigue et un vrai soutien contre l\'isolement, facteur connu de la dépression post-partum',
+          'Une alimentation riche et variée (bouillons, plats protéinés, légumes verts) : soutient la récupération et la production de lait',
+          'Le contact peau à peau et le temps consacré au bébé : favorisent l\'attachement et l\'allaitement',
+          'Des massages doux et des bains chauds : apportent un vrai confort musculaire, sans effet médical prouvé au-delà du bien-être',
+        ],
+        itemsWo: [
+          'Wàññi jëf yu tar ak yëbbi yu diis : yaram bi, rawatina utérus ak périnée, soxla nañu ay ayubés ngir cicatriser te dellu ci seen barab',
+          'Am ndimbal te ñu jële la ci liggéey kër gi : sonn bu néew ak ndimbal bu wér ci wàllu isolement, li ñu xam di jur dépression ginnaaw doom',
+          'Lekk gu naat te wuute (supp, ñeex yu am protéine, xob yu wert) : dimbali récupération ak production meew',
+          'Laalante der ak der ak jamono nga jox doom ji : dimbali attachement ak allaitement',
+          'Massage yu woyof ak ndox mu tàng : indil dal bu wér ci muscles yi, amul effet médical bu firndeel lu dul dal bi',
+        ],
+      },
+      {
+        type: 'heading',
+        fr: 'Quand certaines habitudes méritent d\'être ajustées',
+        wo: 'Bu yenn aada yi gëna baax soppi',
+      },
+      {
+        type: 'text',
+        fr: "Certaines restrictions alimentaires traditionnelles pendant cette période (éviter certains légumes, certains poissons) n'ont pas de fondement médical et peuvent, si elles sont trop strictes, priver la mère qui allaite de nutriments dont elle a besoin. De même, un isolement très strict peut peser lourd si la mère ressent le besoin d'air, de mouvement léger ou de contact avec l'extérieur — ce n'est pas un manque de respect pour la tradition que d'adapter ces 40 jours à ce que le corps et le moral demandent vraiment. Enfin, « repos » ne veut pas dire « pas de suivi médical » : la consultation post-natale (vers 6 semaines, parfois avant) reste nécessaire même si tout semble bien se passer.",
+        wo: "Yenn interdits alimentaires cosaan ci waxtu bii (moytu yenn xob, yenn jën) amuñu fondement médical te su tar lool mën nañu wàddi yaay biy nàmpal nutriments yu mu soxla. Noonu itam, isolement bu tar lool mën na diisoo su yaay bi soxlaa ndox-asamaan, yëngu-yëngu bu woyof walla laalante ak biti — du ñàkk teraal cosaan gi soppi 40 fan yii ci li yaram ak xol dafa dëgg-dëgg soxla. Mujj, « noflaay » du tekki « amul suivi médical » : consultation post-natale (ci 6 ayubés, yenn saa yi jiitu) dafa des am solo doonte lépp mel na ni dafa dox bu baax.",
+      },
+      {
+        type: 'warning',
+        fr: "Tristesse intense qui persiste au-delà de deux semaines, pensées de faire du mal à soi-même ou au bébé, incapacité à dormir même quand le bébé dort, sentiment de détachement envers le bébé : ce ne sont pas des signes de faiblesse mais des signaux à prendre au sérieux — parles-en à une sage-femme, un centre de santé ou un proche de confiance sans attendre.",
+        wo: "Nattu bu tar buy des ëpp ñaari ayubés, xalaat bu la yombalul sa bopp walla doom ji, mënoo nelaw doonte doom ji nelaw na, yëg ne sore nga doom ji : loolu du firnde ñàkk doole waaye firnde bu war a jël bu am solo — wax ko sage-femme, centre de santé walla mbokk bu la wóor te bul xaar.",
+      },
+      {
+        type: 'heading',
+        fr: 'Idées reçues : mythe ou réalité ?',
+        wo: 'Xalaat yu bawoo fen : fen walla dëgg ?',
+      },
+      {
+        type: 'text',
+        fr: "❌ Idée reçue : « Sortir ou prendre l'air avant la fin des 40 jours porte malheur ou nuit à la santé. »\n✅ Réalité : Aucun risque médical n'est associé à une sortie brève ou à l'air frais ; c'est même souvent bénéfique pour le moral. Le repos recommandé concerne surtout les efforts physiques, pas l'isolement total.\n\n❌ Idée reçue : « Plus on reste allongée et immobile, plus vite le corps récupère. »\n✅ Réalité : Un repos total et prolongé n'accélère pas la récupération ; à l'inverse, de courtes marches douces, dès que la sage-femme les autorise, favorisent la circulation et préviennent certaines complications comme la phlébite.\n\n❌ Idée reçue : « Si on a du soutien familial, la déprime post-partum ne peut pas arriver. »\n✅ Réalité : Le soutien familial aide énormément mais ne protège pas totalement contre la dépression post-partum, qui a des causes hormonales et biologiques — elle peut toucher n'importe quelle mère, quel que soit son entourage.",
+        wo: "❌ Xalaat bu bawoo fen : « Génn walla jël ndox-asamaan balaa 40 fan yi jeex dafay indi malchance walla lor wér-gu-yaram. »\n✅ Dëgg : Amul risque médical bu ci aju ak génn bu gàtt walla ndox-asamaan ; li ëpp, dafay jariñu moral bi. Noflaay bi ñu digal jëm ci jëf yu tar, du isolement bu mat.\n\n❌ Xalaat bu bawoo fen : « Lu gën a tëdd te bañ a yëngu, lu gën a gaaw yaram bi di récupérer. »\n✅ Dëgg : Noflaay bu mat te yàgg du gaawal récupération ; ci lu ko moy, dox yu gàtt yu woyof, bu sage-femme bi ko digalee, dañuy dimbali circulation te aar ci complications ni phlébite.\n\n❌ Xalaat bu bawoo fen : « Su amee ndimbal njaboot, dépression ginnaaw doom mënula am. »\n✅ Dëgg : Ndimbal njaboot dafay dimbali lool waaye aaru dul ko fépp ci dépression ginnaaw doom, buy am cause hormonal ak biologique — mën na jàpp yaay bu nekk, doonte ndimbal ban la mu am.",
+      },
+      {
+        type: 'heading',
+        fr: 'Où se tourner',
+        wo: 'Fu nga war jëm',
+      },
+      {
+        type: 'text',
+        fr: "La consultation post-natale (sage-femme, centre de santé) reste la référence pour vérifier que la récupération se passe bien, quel que soit le rythme choisi pour ces 40 jours. Si le moral est difficile, l'espace « Soutien & écoute » de l'application et une professionnelle de santé peuvent t'accompagner.",
+        wo: "Consultation post-natale (sage-femme, centre de santé) mooy référence bi ngir wóoral ne récupération bi dafa dox bu baax, doonte lan mooy rythme bi ñu tànn ngir 40 fan yii. Su moral bi metee, « Espace Soutien & écoute » ci application bi ak professionnelle wér-gu-yaram mën nañu la ànd.",
+      },
+      {
+        type: 'tip',
+        fr: "Ces 40 jours peuvent devenir un vrai temps à toi : accepte l'aide qu'on te propose sans culpabiliser, et n'hésite pas à dire ce dont tu as vraiment besoin — plus de calme, plus d'air, ou au contraire plus de présence.",
+        wo: "40 fan yii mën nañu doon jamono bu wér ngir sa bopp : nangul ndimbal ñuy jox la te bul yëg fàppe, te bul werante wax li nga dëgg-dëgg soxla — dal bu gën, ndox-asamaan bu gën, walla ci lu ko moy ndimbal bu gën.",
+      },
+      {
+        type: 'quote',
+        fr: '« Ndank-ndank mooy jàpp golo ci ñaay » — la récupération après une naissance se fait pas à pas, elle ne se force pas.',
+        wo: '« Ndank-ndank mooy jàpp golo ci ñaay » — récupération ginnaaw juddu dafay dox ndànk-ndànk, du ko forcer.',
+      },
+    ],
+  },
+  {
+    id: 205,
+    category: 'Savoirs traditionnels',
+    categoryWo: 'Xam-xamu cosaan',
+    lifeStage: 'Toutes',
+    lifeStageWo: 'Yépp',
+    lifeSituations: ['pregnant', 'curious', 'general'],
+    ageRange: 'all',
+    title: 'Grossesse : interdits alimentaires et croyances traditionnelles',
+    titleWo: 'Gàtt : lekk yu tere ak xalaat cosaan',
+    description:
+      "Certains aliments sont traditionnellement évités pendant la grossesse. Ce qui est fondé, ce qui ne l'est pas, et ce dont le corps a vraiment besoin.",
+    descriptionWo:
+      "Yenn lekk dañu leen tere ci cosaan diirub gàtt. Li am fondement, li amul, ak li yaram dëgg-dëgg soxla.",
+    stage: 'young',
+    audio: true,
+    readTime: '12 min',
+    author: 'Équipe SaxalWér',
+    authorWo: 'Ekib SaxalWér',
+    rating: 4.7,
+    readers: 0,
+    featured: false,
+    tags: ['Savoirs traditionnels', 'Grossesse', 'Alimentation', 'Culture'],
+    tagsWo: ['Xam-xamu cosaan', 'Gàtt', 'Lekk', 'Aada'],
+    content: [
+      {
+        type: 'heading',
+        fr: 'Des croyances transmises avec de bonnes intentions',
+        wo: 'Xalaat yu ñu jottali ak xalaat bu baax',
+      },
+      {
+        type: 'text',
+        fr: "Presque toutes les femmes enceintes entendent, un jour ou l'autre, qu'il faut éviter tel ou tel aliment « pour le bien du bébé » : certains fruits jumeaux, certains poissons, des aliments jugés « trop forts » ou « qui font grossir le bébé trop vite ». Ces conseils viennent souvent d'une intention protectrice réelle, transmise de génération en génération. Mais la plupart de ces interdits n'ont pas de base médicale, et certains, s'ils sont suivis strictement, peuvent priver la grossesse de nutriments importants.",
+        wo: "Fépp jigéen buy am gàtt dinga dégg, bés walla beneen, ne war nga moytu lii walla lale « ngir yomb doom ji » : yenn doomi garab yu ñaar-ñaar, yenn jën, lekk yu ñu xalaat ne « dafa dëgër » walla « dafay yokk doom ji gaaw lool ». Digal yii dañu bawoo ci xalaat bu wér, buñ jottali generation ci generation. Waaye li ëpp ci interdits yii amul fondement médical, te yenn, su ñu leen topp bu wóor, mën nañu wàddi gàtt bi nutriments yu am solo.",
+      },
+      {
+        type: 'heading',
+        fr: 'Ce que la nutrition prénatale recommande vraiment',
+        wo: 'Li nutrition prénatale dëgg-dëgg digal',
+      },
+      {
+        type: 'list',
+        itemsFr: [
+          'Manger varié et suffisant : la grossesse demande plus d\'énergie, de fer, de calcium et de protéines, pas moins',
+          'Privilégier les légumes verts locaux (feuilles de nébéday, bissap), les légumineuses, le poisson bien cuit et les fruits de saison',
+          'Boire suffisamment d\'eau tout au long de la journée',
+          'Prendre les suppléments (fer, acide folique) prescrits en consultation prénatale',
+        ],
+        itemsWo: [
+          'Lekk gu wuute te doy : gàtt dafay laaj doole, fer, calcium ak protéine bu bare, du néew',
+          'Jël xob yu wert yu sunu réew (nebedaay, bisaab), légumineuses yi, jën gu nooy bu baax ak doomi garab yu jamono ji',
+          'Naan ndox bu doy bés bu nekk',
+          'Jël suppléments yi (fer, acide folique) ñu ordonner ci consultation prénatale',
+        ],
+      },
+      {
+        type: 'heading',
+        fr: 'Ce qui est réellement à éviter pendant la grossesse',
+        wo: 'Li dëgg-dëgg war a moytu ci gàtt',
+      },
+      {
+        type: 'list',
+        itemsFr: [
+          'La viande, le poisson et les œufs pas assez cuits (risque d\'infections comme la toxoplasmose ou la listériose)',
+          'L\'alcool, sous toutes ses formes, à tout moment de la grossesse',
+          'Un excès de caféine (plus de 2-3 tasses de café par jour)',
+          'Les décoctions et tisanes concentrées non recommandées par un professionnel de santé (voir la fiche « Herbes et méthodes traditionnelles »)',
+        ],
+        itemsWo: [
+          'Yàpp, jën ak nen yu nooyul bu baax (risque infections ni toxoplasmose walla listériose)',
+          'Sangara, ci anam yépp, ci diir gàtt bépp',
+          'Bari café (ëpp 2-3 tasses café ci bés)',
+          'Décoctions ak attaaya yu dëgër yu professionnel wér-gu-yaram digaluñu (xool fiche « Garab ak pexe yu cosaan »)',
+        ],
+      },
+      {
+        type: 'warning',
+        fr: "Ne restreins jamais fortement ton alimentation pendant la grossesse sur la base d'une croyance seule, même bienveillante : parles-en à ta sage-femme ou ton médecin si un interdit alimentaire t'inquiète ou te pèse.",
+        wo: "Bul wàññi lool sa lekk ci gàtt ci lu dul xalaat rekk, doonte bu bon la : wax ko sa sage-femme walla doktoor su interdit alimentaire bu la tiital walla diise la.",
+      },
+      {
+        type: 'heading',
+        fr: 'Idées reçues : mythe ou réalité ?',
+        wo: 'Xalaat yu bawoo fen : fen walla dëgg ?',
+      },
+      {
+        type: 'text',
+        fr: "❌ Idée reçue : « Manger des fruits ou légumes jumeaux donnera des jumeaux, ou portera malchance. »\n✅ Réalité : Les grossesses gémellaires ont des causes génétiques et biologiques (hérédité, âge, traitements de fertilité) ; aucun aliment n'influence ce résultat.\n\n❌ Idée reçue : « Manger épicé ou certains aliments « chauds » fera naître le bébé prématurément. »\n✅ Réalité : Aucune étude ne relie les épices à un accouchement prématuré ; elles sont sans danger pour une grossesse en bonne santé, sauf inconfort digestif personnel.\n\n❌ Idée reçue : « Il faut manger « pour deux » en quantité. »\n✅ Réalité : Les besoins caloriques augmentent modérément (surtout au 2e et 3e trimestre), pas du double — c'est la qualité et la variété de l'alimentation qui comptent le plus, pas la quantité doublée.",
+        wo: "❌ Xalaat bu bawoo fen : « Lekk doomi garab walla xob yu ñaar-ñaar dinga am ñaar-ñaar, walla dafay indi malchance. »\n✅ Dëgg : Gàtt yu ñaar-ñaar am nañu cause génétique ak biologique (hérédité, at, traitement fertilité) ; benn lekk du influencer njariñ boobu.\n\n❌ Xalaat bu bawoo fen : « Lekk gu diis walla lekk yu « tàng » dinay indi juddu bu njëkk jamono. »\n✅ Dëgg : Amul étude buy lëkkale épices ak juddu bu njëkk jamono ; amuñu risque ngir gàtt bu wér, lu dul diisoo digestion bu sa bopp.\n\n❌ Xalaat bu bawoo fen : « War nga lekk « ngir ñaar » ci lim. »\n✅ Dëgg : Soxla calories yi dañuy yokku ndànk (rawatina ci 2eelu ak 3eelu trimestre), du ñaari yoon — qualité ak variété lekk bi moo gëna am solo, du lim bi ñu ñaaral.",
+      },
+      {
+        type: 'heading',
+        fr: 'Où se tourner',
+        wo: 'Fu nga war jëm',
+      },
+      {
+        type: 'text',
+        fr: "La sage-femme ou le médecin qui suit ta grossesse peut faire le point sur ton alimentation en consultation prénatale et corriger, sans jugement, les habitudes qui mériteraient d'être ajustées.",
+        wo: "Sage-femme walla doktoor biy topp sa gàtt mën na xool sa lekk ci consultation prénatale te jubal, te du la àtte, aada yi gëna baax soppi.",
+      },
+      {
+        type: 'tip',
+        fr: "Face à un interdit transmis par une proche, tu peux toujours demander avec respect : « D'où vient cette habitude ? » — cela ouvre souvent une discussion, sans conflit, qui permet de garder ce qui est utile et de laisser de côté ce qui ne l'est pas.",
+        wo: "Su fekkee am nga interdit buñ la jottali, mën nga laaj ak teraal : « Fan la aada bii jóge ? » — loolu dafay faral ubbi waxtaan, amul xuloo, buy dimbali denc li jariñ te bàyyi li jariñul.",
+      },
+    ],
+  },
+  {
+    id: 206,
+    category: 'Savoirs traditionnels',
+    categoryWo: 'Xam-xamu cosaan',
+    lifeStage: 'Conception',
+    lifeStageWo: 'Am doom',
+    lifeSituations: ['trying', 'curious', 'general'],
+    ageRange: '18-49',
+    title: 'Fertilité : gris-gris, rituels et croyances traditionnelles',
+    titleWo: 'Fertilité : gris-gris, rituels ak xalaat cosaan',
+    description:
+      "Face à la difficulté de concevoir, beaucoup se tournent vers des pratiques traditionnelles ou spirituelles. Ce qu'elles apportent, et ce qui aide médicalement.",
+    descriptionWo:
+      "Ci jafe-jafe am doom, ñu bare dañuy jëm ci pexe cosaan walla spirituel. Li ñu indil, ak li dëgg dimbali ci wàllu médical.",
+    stage: 'young',
+    audio: true,
+    readTime: '11 min',
+    author: 'Équipe SaxalWér',
+    authorWo: 'Ekib SaxalWér',
+    rating: 4.7,
+    readers: 0,
+    featured: false,
+    tags: ['Savoirs traditionnels', 'Fertilité', 'Culture', 'Infertilité'],
+    tagsWo: ['Xam-xamu cosaan', 'Fertilité', 'Aada', 'Ñàkk doom'],
+    content: [
+      {
+        type: 'heading',
+        fr: 'Une pression sociale forte, des réponses multiples',
+        wo: 'Pression sociale bu tar, tontu yu bare',
+      },
+      {
+        type: 'text',
+        fr: "Au Sénégal comme ailleurs, la difficulté à concevoir s'accompagne souvent d'une forte pression sociale, en particulier pour les femmes, à qui on attribue trop souvent seules la responsabilité — alors que l'infertilité concerne les deux membres du couple dans une proportion équivalente. Face à cette pression et à l'attente, beaucoup se tournent vers des gris-gris, des rituels, des prières ou des consultations auprès de guérisseurs traditionnels. C'est une réponse compréhensible face à une épreuve difficile, souvent vécue dans la honte ou le silence.",
+        wo: "Ci Sénégal ni ci yeneen bérab, jafe-jafe am doom dafay faral ànd ak pression sociale bu tar, rawatina ngir jigéen ñi, ñu ñoo leen di jox responsabilité bi doonte ñàkk doom dafay laal ñaar ñépp ci couple bi, wax kepp. Ci pression bii ak xaar bi, ñu bare dañuy jëm ci gris-gris, rituels, julli walla consultation ak guérisseurs cosaan. Tontu la bu ñu mëna xam ci jafe-jafe bu tar, buñ dund ci lu bari ci kersa walla teey.",
+      },
+      {
+        type: 'heading',
+        fr: 'Ce que ces pratiques apportent réellement',
+        wo: 'Li pexe yii dëgg-dëgg indil',
+      },
+      {
+        type: 'text',
+        fr: "Le réconfort psychologique, l'espoir et le sentiment de « faire quelque chose » face à une situation qui échappe au contrôle ont une vraie valeur pour traverser cette épreuve — le stress chronique n'aide pas à concevoir, et tout ce qui apaise a un intérêt réel. En revanche, aucune étude sérieuse ne montre qu'un gris-gris, une amulette ou un rituel modifie la fertilité biologique elle-même : ni chez la femme, ni chez l'homme. Continuer ces pratiques pour leur valeur de soutien moral, tout en cherchant en parallèle un avis médical, n'a rien de contradictoire.",
+        wo: "Dal xel, yaakaar ak yëg ne « am nga def dara » ci mbir bu bañ a nekk ci sa loxo am nañu njariñ bu wér ngir jaar ci jafe-jafe bii — stress bu sax dimbaluwul am doom, te lu la dalal am na njariñ bu wér. Waaye, amul étude bu wóor buy won ne gris-gris, amulette walla rituel dafay soppi fertilité biologique bi ci boppam : du ci jigéen, du ci góor. Wéyal pexe yii ngir seen njariñ ci soutien moral, di seet itam ci wetu avis médical, amul contradiction.",
+      },
+      {
+        type: 'heading',
+        fr: 'Ce qui aide médicalement, concrètement',
+        wo: 'Li dëgg dimbali ci wàllu médical',
+      },
+      {
+        type: 'list',
+        itemsFr: [
+          'Repérer sa fenêtre fertile (autour de l\'ovulation) pour cibler les rapports au bon moment',
+          'Un mode de vie favorable : poids stable, arrêt du tabac, alcool limité, gestion du stress',
+          'Consulter après 12 mois d\'essais sans succès (ou 6 mois si tu as plus de 35 ans) — pour les deux membres du couple, pas seulement la femme',
+          'Des examens simples permettent souvent d\'identifier une cause traitable (déséquilibre hormonal, trompes bouchées, qualité du sperme...)',
+        ],
+        itemsWo: [
+          'Gis sa waxtu fertile (ci wetu ovulation) ngir jubale jaxaan ci waxtu bu jub',
+          'Dund gu wér : poids bu sax, bàyyi tabac, wàññi sangara, gérer stress',
+          'Consulter ginnaaw 12 weer bu ci jéem amul njariñ (walla 6 weer su ëppee 35 at) — ngir ñaar ñépp ci couple bi, du jigéen bi rekk',
+          'Examens yu yomb dañuy faral gis cause buñ mëna faju (déséquilibre hormonal, trompes yu tëju, qualité sperme...)',
+        ],
+      },
+      {
+        type: 'warning',
+        fr: "Aucun rituel ou remède traditionnel ne doit retarder une consultation médicale, surtout après plusieurs mois d'essais infructueux : plus une cause est identifiée tôt, plus les solutions sont nombreuses.",
+        wo: "Benn rituel walla garab cosaan warul yeexal consultation médical, rawatina ginnaaw ay weer bu ci jéem amul njariñ : lu gën gaaw ñu gis cause bi, lu gën bare solutions yi.",
+      },
+      {
+        type: 'heading',
+        fr: 'Idées reçues : mythe ou réalité ?',
+        wo: 'Xalaat yu bawoo fen : fen walla dëgg ?',
+      },
+      {
+        type: 'text',
+        fr: "❌ Idée reçue : « Si un couple n'arrive pas à concevoir, c'est presque toujours la faute de la femme. »\n✅ Réalité : Les causes d'infertilité se répartissent à peu près également entre les deux membres du couple, et sont parfois combinées — un bilan des deux côtés est nécessaire.\n\n❌ Idée reçue : « Se détendre et « ne plus y penser » suffit à résoudre l'infertilité. »\n✅ Réalité : Réduire le stress aide le bien-être général, mais ne résout pas une cause médicale sous-jacente (trompes bouchées, déséquilibre hormonal...) qui nécessite un vrai diagnostic.\n\n❌ Idée reçue : « Consulter un médecin pour une infertilité signifie abandonner sa foi ou sa culture. »\n✅ Réalité : De nombreuses femmes et couples associent sans contradiction suivi médical, prière et soutien traditionnel — l'un n'empêche pas l'autre.",
+        wo: "❌ Xalaat bu bawoo fen : « Su couple bu am doom mënul, li ëpp jigéen bi moo ko waral. »\n✅ Dëgg : Cause ñàkk doom yi dañuy séddoo ci ñaar ñépp ci couple bi, te yenn saa yi ñoo booloo — bilan ci ñaar bord yi dafa am solo.\n\n❌ Xalaat bu bawoo fen : « Dalal sa bopp ak « bañ ci xalaat » doy na ngir faj ñàkk doom. »\n✅ Dëgg : Wàññi stress dafay dimbali dal bu wér, waaye faju ul cause médical bu suuf (trompes tëju, déséquilibre hormonal...) buy laaj diagnostic bu wóor.\n\n❌ Xalaat bu bawoo fen : « Consulter doktoor ngir ñàkk doom tekki nga bàyyi sa ngëm walla sa aada. »\n✅ Dëgg : Jigéen ak couple yu bare dañuy boole suivi médical, julli ak ndimbal cosaan amul contradiction — kenn terewul kenn.",
+      },
+      {
+        type: 'heading',
+        fr: 'Où se tourner',
+        wo: 'Fu nga war jëm',
+      },
+      {
+        type: 'text',
+        fr: "Un centre de santé, un(e) gynécologue ou un centre spécialisé en fertilité peuvent poser un premier bilan pour les deux membres du couple. Pour aller plus loin sur les causes et les solutions médicales, la fiche « Infertilité : causes, examens et solutions » complète cette page.",
+        wo: "Centre de santé, gynécologue walla centre spécialisé fertilité mën nañu def premier bilan ngir ñaar ñépp ci couple bi. Ngir dem ba dëgg ci causes ak solutions médical, fiche « Infertilité : causes, examens et solutions » day complète xët wii.",
+      },
+      {
+        type: 'tip',
+        fr: "Tu n'as pas à choisir entre tradition et médecine, ni à te justifier auprès de qui que ce soit sur la manière dont tu traverses cette épreuve. Ce qui compte, c'est de ne jamais rester seule avec cette pression — parles-en à une professionnelle de confiance.",
+        wo: "Warelooko tànn diggante cosaan ak médecine, du war nga leeral kenn ci ni nga jaar ci jafe-jafe bii. Li am solo mooy bañ a des sa bopp rekk ak pression bii — wax ko professionnelle bu la wóor.",
+      },
+    ],
+  },
+  {
+    id: 207,
+    category: 'Savoirs traditionnels',
+    categoryWo: 'Xam-xamu cosaan',
+    lifeStage: 'Maternité',
+    lifeStageWo: 'Yaayam',
+    lifeSituations: ['postpartum', 'curious'],
+    ageRange: 'all',
+    title: 'Massage et bandage du ventre après l\'accouchement',
+    titleWo: 'Massage ak bandage biir ginnaaw fànnaan',
+    description:
+      "Une pratique très répandue après la naissance : ce qu'elle apporte réellement, et les précautions à connaître pour la pratiquer sans risque.",
+    descriptionWo:
+      "Pexe buy am bu bare ginnaaw juddu : li mu dëgg-dëgg indil, ak precautions yu nga war a xam ngir def ko amul risque.",
+    stage: 'young',
+    audio: false,
+    readTime: '9 min',
+    author: 'Équipe SaxalWér',
+    authorWo: 'Ekib SaxalWér',
+    rating: 4.6,
+    readers: 0,
+    featured: false,
+    tags: ['Savoirs traditionnels', 'Post-partum', 'Culture'],
+    tagsWo: ['Xam-xamu cosaan', 'Ginnaaw doom', 'Aada'],
+    content: [
+      {
+        type: 'heading',
+        fr: 'Une pratique ancienne, toujours très présente',
+        wo: 'Pexe bu yàgg, bu am ba tey',
+      },
+      {
+        type: 'text',
+        fr: "Masser le ventre au beurre de karité et le maintenir avec un tissu noué (le « bandage ») dans les semaines suivant l'accouchement est une pratique très répandue au Sénégal, souvent transmise par les femmes de la famille. Elle est associée à un vrai confort et à un moment de soin, mais aussi, dans les croyances populaires, à l'idée qu'elle « remet le ventre en place » plus vite ou évite qu'il ne reste distendu.",
+        wo: "Massage biir ak karité te takk ko ak sér (« bandage ») ci ay weer ginnaaw fànnaan, pexe bu am bu bare ci Sénégal la, buñ jottali ci jigéen njaboot gi. Dañu ko lëkkalee ak dal bu wér ak waxtu topptoo, waaye itam, ci xalaat yu bare, ak xalaat ne « dafay dellu biir bi ci barabam » gaaw walla moytu mu des mu yaatu.",
+      },
+      {
+        type: 'heading',
+        fr: 'Ce que le massage apporte réellement',
+        wo: 'Li massage bi dëgg-dëgg indil',
+      },
+      {
+        type: 'list',
+        itemsFr: [
+          'Un vrai moment de détente et de connexion avec son corps, souvent bienvenu après l\'accouchement',
+          'Le beurre de karité hydrate et nourrit une peau parfois marquée par la grossesse',
+          'Le geste de prendre soin de soi, souvent partagé avec une proche, a une vraie valeur psychologique',
+        ],
+        itemsWo: [
+          'Waxtu bu wér ci dalal sa bopp ak connexion ak sa yaram, buy faral am njariñ ginnaaw fànnaan',
+          'Karité dafay hydrater te dundal der buy am saa yu gàtt marqué ci gàtt',
+          'Jëf bi nga topptoo sa bopp, buñ faral séddoo ak mbokk, am na njariñ psychologique bu wér',
+        ],
+      },
+      {
+        type: 'heading',
+        fr: 'Ce que le bandage ne fait pas',
+        wo: 'Li bandage bi defuwul',
+      },
+      {
+        type: 'text',
+        fr: "Contrairement à une croyance répandue, le bandage ne « remet pas l'utérus en place » plus vite : l'utérus reprend sa taille normale en 4 à 6 semaines grâce à des contractions naturelles, avec ou sans bandage. Il ne renforce pas non plus le périnée ou les muscles profonds du ventre, qui ont besoin d'une vraie rééducation (mouvements ciblés, parfois avec une professionnelle) pour retrouver leur tonicité — pas d'un serrage externe.",
+        wo: "Ci lu moy xalaat bu bare, bandage bi « dellusi na utérus bi ci barabam » du gaawal : utérus bi dafay dellu ci taille normal ci 4 ba 6 weer ci contractions naturelles, ànd walla amul bandage. Doolewul itam périnée bi walla muscles yu xóot biir bi, yuy soxla vrai rééducation (yëngu-yëngu yu jubluwaale, yenn saa yi ak professionnelle) ngir dellu ci seen doole — du ci serrage bu biti.",
+      },
+      {
+        type: 'warning',
+        fr: "Un bandage trop serré peut gêner la respiration, la digestion, ou augmenter la pression sur un périnée encore fragile — surtout après une césarienne, où il faut attendre la cicatrisation complète et l'accord de la sage-femme avant tout bandage ou massage sur la zone de la cicatrice.",
+        wo: "Bandage bu jàpp lool mën na tere souffle, digestion, walla yokk pression ci périnée bu ci sax fragile — rawatina ginnaaw césarienne, fu war a xaar cicatrisation bu mat ak digal sage-femme bi balaa bandage walla massage ci zone cicatrice bi.",
+      },
+      {
+        type: 'heading',
+        fr: 'Idées reçues : mythe ou réalité ?',
+        wo: 'Xalaat yu bawoo fen : fen walla dëgg ?',
+      },
+      {
+        type: 'text',
+        fr: "❌ Idée reçue : « Le bandage fait maigrir le ventre plus vite qu'en temps normal. »\n✅ Réalité : La perte de volume abdominal après l'accouchement dépend de la récupération naturelle des tissus et des muscles, pas du bandage — qui n'a d'effet visible que temporaire, le temps qu'il est porté.\n\n❌ Idée reçue : « Plus le bandage est serré, plus il est efficace. »\n✅ Réalité : Un serrage excessif ne fait qu'ajouter de l'inconfort et des risques (compression, gêne respiratoire) sans bénéfice supplémentaire.\n\n❌ Idée reçue : « Sans bandage, le ventre restera distendu pour toujours. »\n✅ Réalité : La tonicité abdominale revient progressivement avec le temps et, si besoin, une rééducation périnéale et abdominale ciblée — pas avec un tissu porté quelques semaines.",
+        wo: "❌ Xalaat bu bawoo fen : « Bandage bi dafay wàññi biir bi gaaw ci lu moy jamono normal. »\n✅ Dëgg : Wàññiku volume abdominal ginnaaw fànnaan dafay aju ci récupération naturel tissus ak muscles yi, du ci bandage — buy am effet buy feeñ waxtu rekk mu ko yor.\n\n❌ Xalaat bu bawoo fen : « Lu bandage bi gën a jàpp, lu gën a am njariñ. »\n✅ Dëgg : Serrage bu ëpp dafay yokk rekk inconfort ak risques (compression, jafe souffle) amul njariñ bu ci gën.\n\n❌ Xalaat bu bawoo fen : « Su amul bandage, biir bi dina des yaatu ba fàww. »\n✅ Dëgg : Tonicité abdominal dafay dellusi ndànk-ndànk ak jamono te, su soxla, rééducation périnéale ak abdominale bu jubluwaale — du ak sér buñ yor ay weer.",
+      },
+      {
+        type: 'heading',
+        fr: 'Où se tourner',
+        wo: 'Fu nga war jëm',
+      },
+      {
+        type: 'text',
+        fr: "Une sage-femme peut confirmer si le bandage est adapté à ta situation (notamment après une césarienne) et t'orienter, si besoin, vers une rééducation périnéale et abdominale une fois le délai post-natal recommandé passé.",
+        wo: "Sage-femme mën na wóoral su bandage bi jub ci sa situation (rawatina ginnaaw césarienne) te jubbanti la, su soxla, ci rééducation périnéale ak abdominale bu jamono post-natal bu ñu digal jaawoo.",
+      },
+      {
+        type: 'tip',
+        fr: "Si le massage et le bandage te font du bien, rien ne t'oblige à y renoncer : garde-les comme un moment de soin, sans en attendre un effet qu'ils n'ont pas — la vraie récupération musculaire viendra du temps et, si besoin, d'exercices ciblés.",
+        wo: "Su massage ak bandage bi dalal la, kenn terewul ko : denc ko ni waxtu topptoo, bul xaar ci mu effet mu amul — récupération muscle bu dëgg dina jóge ci jamono te, su soxla, exercices yu jubluwaale.",
       },
     ],
   },
