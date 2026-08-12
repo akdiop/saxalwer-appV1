@@ -11223,6 +11223,299 @@ const BASE_ARTICLES: Article[] = [
       },
     ],
   },
+  {
+    id: 209,
+    category: 'Contraception',
+    categoryWo: 'Contraception',
+    lifeStage: 'Protection',
+    lifeStageWo: 'Jafe',
+    lifeSituations: ['contraception', 'general', 'curious'],
+    ageRange: 'all',
+    title: 'La charge contraceptive : un poids porté à 90 % par les femmes',
+    titleWo: 'Jafe contraception bi : 90 % ci jigéen yi lay yor',
+    description:
+      'Pourquoi la contraception repose presque toujours sur les femmes, ce que ce déséquilibre coûte vraiment au corps et à la tête, et les options — actuelles et à venir — pour la partager en couple.',
+    descriptionWo:
+      'Lu tax contraception bi dafay dëkk ci jigéen yi rekk, lu jafe bi di reer ci yaram ak xel, ak wàll yi am — tey ak ëllëg — ngir bokk ko ci séy.',
+    stage: 'young',
+    audio: true,
+    readTime: '12 min',
+    author: 'Équipe SaxalWér',
+    authorWo: 'Ekib SaxalWér',
+    rating: 4.7,
+    readers: 0,
+    featured: false,
+    tags: ['Contraception', 'Couple', 'Responsabilité partagée', 'Charge mentale'],
+    tagsWo: ['Contraception', 'Séy', 'Responsabilité bu bokk', 'Xalaat yu bari'],
+    sources: [
+      { title: "OMS — Contraception (fiche d'information)", url: 'https://www.who.int/news-room/fact-sheets/detail/contraception' },
+    ],
+    content: [
+      {
+        type: 'heading',
+        fr: 'Une charge portée à 90 % par les femmes',
+        wo: 'Jafe bu 90 % ci jigéen yi lay yor',
+      },
+      {
+        type: 'text',
+        fr: "Dans ton couple, qui pense à la contraception ? Le plus souvent, c'est elle qui avale une pilule chaque soir avec une alarme sur le téléphone pour ne pas oublier. C'est elle qui prend rendez-vous, qui attend à la clinique, qui paie la consultation et le stérilet. C'est elle qui subit les crampes de pose, les saignements, les hormones qui chamboulent tout. Et c'est encore elle qu'on regarde de travers si une grossesse arrive « par accident ». Lui, on ne lui demande rien — et personne ne trouve ça bizarre.",
+        wo: "Ci sa séy, kan moo xalaat ci contraception bi ? Li gën a bari, moom mooy naan pilule bés bu nekk, alarme ci téléphone ngir bañ a fàtte. Moom mooy jël rendez-vous, xaar ci clinique, fey consultation bi ak stérilet bi. Moom mooy dund metit poste bi, deret yi, hormones yiy soppi lépp. Te moom lañuy xool bu bon su gàtt bi juddoo « aksidaŋ ». Góor gi moom, kenn du ko laaj dara — te kenn xamul ne dafa jaaxal.",
+      },
+      {
+        type: 'heading',
+        fr: 'Ce que cette charge coûte vraiment',
+        wo: 'Lu jafe bi di reer',
+      },
+      {
+        type: 'text',
+        fr: "On parle rarement de la facture invisible que beaucoup de femmes règlent en silence, parfois pendant des années.",
+        wo: "Ñu wax na tuuti ci facture bu nëbbu bi jigéen yu bare di fey ci nëbb, léegi-léegi diirub ay at.",
+      },
+      {
+        type: 'list',
+        itemsFr: [
+          'Le corps : prise de poids, migraines, saignements irréguliers, douleurs qu\'on finit par trouver « normales »',
+          "L'humeur : irritabilité, baisses de moral mises sur le compte de la fatigue ou du stress",
+          "La libido : un désir en berne dont personne ne dit qu'il peut être lié à la contraception",
+          "La tête : l'alarme quotidienne, les rendez-vous, la peur du retard — une charge mentale de plus, en plus de tout le reste",
+        ],
+        itemsWo: [
+          'Yaram bi : dund diis, metit bopp, deret yu jubadi, metit yu ñu jàppe « normal »',
+          'Xol bi : mer, xel du dal ñu jàppe ko tàyyeel walla stress',
+          'Bëgg-bëgg bi : neex buy wàññi te kenn duñu ko boole ak contraception bi',
+          'Xel mi : alarme bu bés bu nekk, rendez-vous yi, ragal a yéex — jafe bu ëpp ci lu ci des',
+        ],
+      },
+      {
+        type: 'quote',
+        fr: 'Tout ça pendant des années. Parfois des décennies. Toute seule.',
+        wo: 'Loolu lépp diirub ay at. Léegi-léegi fukki at ak lu ëpp. Moom rekk.',
+      },
+      {
+        type: 'heading',
+        fr: '« Il n\'existe rien pour les hommes » : vrai ou faux ?',
+        wo: '« Amul dara ngir góor yi » : dëgg walla fen ?',
+      },
+      {
+        type: 'text',
+        fr: "C'est la phrase qu'on entend partout, même chez le médecin, même entre amies. Elle est fausse : des solutions masculines existent déjà, et d'autres arrivent. Si on en parle si peu, c'est simplement parce que tout le monde a pris l'habitude que la contraception soit « une affaire de femmes ».",
+        wo: "Kàddu googu dañu koy dégg fu nekk, ba ci dokkeer, ba ci xarit yi. Fen la : solutions góor yi am nañu, te yeneen ñoo ngi ñëw. Su ñu ko waxul lool, mooy ndax ñépp jappe nañu ne contraception « affaire jigéen » la.",
+      },
+      {
+        type: 'heading',
+        fr: 'Ce qui existe déjà pour eux',
+        wo: 'Lu am nañu léegi ngir góor yi',
+      },
+      {
+        type: 'list',
+        itemsFr: [
+          "Le préservatif : la seule méthode qui protège aussi des infections. Simple et accessible, sans hormones, mais il demande de la constance et une vraie implication",
+          "La vasectomie : une intervention définitive choisie par des millions d'hommes dans le monde une fois la famille complète — un vrai geste de partage de la responsabilité",
+          "Le retrait : pratiqué chez nous, mais avec un taux d'échec réel dont il faut être conscient à deux — ce n'est pas fiable si une grossesse n'est pas envisageable",
+        ],
+        itemsWo: [
+          'Préservatif bi : mooy méthode bi rekk buy aar itam ci infections. Yomb la te am fu ko jënd, amul hormones, waaye laaj na ñu ko jëfandikoo bu sax',
+          'Vasectomie bi : intervention bu dul dellu, ay millions ci góor ci àdduna dañu koy tànn bu njaboot bi mate — mooy takkandeel bu wóor ci bokk responsabilité bi',
+          'Génne ci biti (retrait) : dañu koy def ci sunu diggante, waaye am na risque bu réy war a xam ko ñoom ñaar — du fiable su ëmb bi doonul lu ñu bëgg',
+        ],
+      },
+      {
+        type: 'tip',
+        fr: "Chaque méthode a ses conditions et ses limites : ça se décide à deux, en consultation, selon votre situation de couple.",
+        wo: "Méthode bu nekk am na sa anam ak sa limite : ci ñaar ñoo koy dogal, ci consultation, ci lu dëppóo ak seen séy.",
+      },
+      {
+        type: 'heading',
+        fr: 'Et demain ? La recherche avance',
+        wo: 'Te ëllëg ? Recherche bi dafay dox',
+      },
+      {
+        type: 'text',
+        fr: "La recherche avance sur plusieurs pistes de contraception masculine, encore en essais cliniques et pas encore disponibles au Sénégal : la contraception thermique (des dispositifs qui utilisent la chaleur naturelle du corps pour mettre la fertilité en pause, de façon réversible), la pilule masculine (plusieurs essais cliniques en cours dans le monde — la vraie question est de savoir si les hommes seront prêts à la prendre) et le gel hormonal (appliqué sur la peau, testé actuellement sur des couples volontaires avec des résultats encourageants).",
+        wo: "Recherche bi dafay dox ci yoon yu bare yu contraception góor, ëllëg essais cliniques la, amagul ci Senegaal : contraception thermique (jumtukaay yuy jëfandikoo tàngoor yaram ngir taxaw fertilité bi, mën koo delluwaat), pilule masculine (essais cliniques yu bare ñu ngi ko def ci àdduna — laaj bu wóor mooy ndax góor yi dinañu ko def), ak gel hormonal (ñuy dugal ci der bi, ñu ngi ko seetlu ci séy yu bëgg ko ak résultats yu baax).",
+      },
+      {
+        type: 'quote',
+        fr: "Le frein aujourd'hui n'est plus seulement scientifique. Il est culturel.",
+        wo: 'Lu koy taxaw tey, du scientifique rekk. Culturel la itam.',
+      },
+      {
+        type: 'heading',
+        fr: 'Et du point de vue religieux ?',
+        wo: 'Te ci wàllu diine ?',
+      },
+      {
+        type: 'text',
+        fr: "Beaucoup de femmes portent la contraception comme un fardeau solitaire, en pensant que c'est « leur rôle ». Pourtant, dans la tradition islamique, l'espacement des naissances est une pratique reconnue depuis l'époque du Prophète (paix sur lui) — le retrait (al-'azl) était pratiqué par les compagnons, avec le consentement de l'épouse. Le consentement mutuel est central : la décision contraceptive appartient au couple, pas à un seul des deux. Et préserver la santé de la mère est une priorité — une contraception qui épuise le corps mérite d'être rediscutée à deux.",
+        wo: "Jigéen yu bare dañuy yor contraception bi ci seen bopp rekk, di jàppe ne « seen wàll » la. Waaye ci tradition islamique, digganteel juddu yi dañu ko xam li dale ci jamonoy Yonent bi (jàmm ak xéewal ci moom) — al-'azl (génne ci biti) dañu ko doon def ci compagnons yi, ak ndigalu jabar ji. Consentement bu ñaar ñépp mooy njëkk : dogal contraception bi bokk la, du kenn rekk. Aar wér yaay ji itam am na solo — contraception buy sonn yaram war na ñu ko waxtaanal ci ñaar.",
+      },
+      {
+        type: 'warning',
+        fr: "Les positions religieuses peuvent varier selon les écoles et les savants. Cette page donne des repères généraux : pour une situation précise, rapproche-toi d'un guide religieux de confiance ET d'un professionnel de santé.",
+        wo: 'Positions yu diine mën nañu wuute ci écoles ak sëriñ yi. Xët wii ay repères yu yaatu la joxe : ngir sa mbir bu wóor, jegeñal kilifa diine bu la wóor AK professionnel de santé.',
+      },
+      {
+        type: 'heading',
+        fr: 'En parler à deux, et avec un professionnel',
+        wo: 'Waxtaan ci ñaar, ak ak professionnel',
+      },
+      {
+        type: 'text',
+        fr: "Partager la charge contraceptive commence par une conversation, pas par une décision unilatérale. Une sage-femme, un médecin généraliste ou un centre de planning familial peut présenter toutes les options au couple, y compris les méthodes masculines. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver une consultation près de chez toi.",
+        wo: "Bokk jafe contraception bi dafay tàmbali ak waxtaan, du dogal bu kenn rekk def. Sage-femme, médecin généraliste walla centre planning familial mën na leen wone méthodes yépp, ci lu bokk yu góor yi. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis consultation jege sa kër.",
+      },
+      {
+        type: 'tip',
+        fr: "Partager la charge contraceptive commence par une question simple : « Et si on en discutait à deux, ce soir ? »",
+        wo: "Bokk jafe contraception bi dafay tàmbali ak laaj bu yomb : « Te su ñu ko waxtaanee ci ñaar, tey guddi ? »",
+      },
+    ],
+  },
+  {
+    id: 210,
+    category: 'Foi & Santé',
+    categoryWo: 'Dëgg-dëgg ak Wér',
+    lifeStage: 'Intimité',
+    lifeStageWo: 'Séy',
+    lifeSituations: ['general', 'curious'],
+    ageRange: 'all',
+    title: "Intimité conjugale : ce que la tradition enseigne, sortir du silence",
+    titleWo: 'Séy ak jaxaan ci diine : génn ci nëbb',
+    description:
+      "L'intimité conjugale n'est ni honteuse ni taboue en islam : la métaphore du vêtement, le droit de l'épouse au plaisir, et les blocages invisibles (culpabilité, vaginisme, peur) qui empêchent d'en parler.",
+    descriptionWo:
+      "Jaxaan ci séy du dara lu rus walla lu ñu war a nëbb ci diine : métaphore vêtement bi, droit jabar ji ci neex, ak jafe-jafe yu nëbbu (kersa, vaginisme, ragal) yiy tere ñu wax ko.",
+    stage: 'young',
+    audio: true,
+    readTime: '14 min',
+    author: 'Équipe SaxalWér',
+    authorWo: 'Ekib SaxalWér',
+    rating: 4.8,
+    readers: 0,
+    featured: false,
+    tags: ['Islam', 'Foi', 'Couple', 'Intimité', 'Sexualité'],
+    tagsWo: ['Islam', 'Dëgg-dëgg', 'Séy', 'Intimité', 'Jaxaan'],
+    content: [
+      {
+        type: 'heading',
+        fr: "L'intimité, un acte béni, pas honteux",
+        wo: 'Jaxaan, jëf bu barkeel, du lu rus',
+      },
+      {
+        type: 'text',
+        fr: "On t'a peut-être appris que l'intimité conjugale était un sujet honteux, dont on ne parle pas. Ce silence pèse en couple. Pourtant, l'islam ne l'a jamais présenté ainsi : l'intimité entre époux y est reconnue comme un acte de dévotion (ibadah), source de récompense spirituelle autant que de plaisir partagé.",
+        wo: "Léegi-léegi ñu jàngal la ne jaxaan ci séy mooy lu rus, lu ñu waxul. Nëbb googu dafay yomb ci séy. Waaye islam jàngalul ko noonu mukk : jaxaan ci diggante jëkkër ak jabar, jëf bu ibadah la, buy indi njariñ ci Yàlla ak neex bu ñuy bokk.",
+      },
+      {
+        type: 'heading',
+        fr: 'La métaphore du vêtement',
+        wo: 'Métaphore vêtement bi',
+      },
+      {
+        type: 'quote',
+        fr: '« Elles sont un vêtement pour vous et vous êtes un vêtement pour elles. » — Sourate Al-Baqarah, 2:187',
+        wo: '« Ñoom, ay yére lañu ngir yéen te yéen, ay yére yéen ngir ñoom. » — Sourate Al-Baqarah, 2:187',
+      },
+      {
+        type: 'text',
+        fr: "Un vêtement protège, réchauffe, couvre les imperfections avec dignité, et reste tout proche du corps. Le Coran décrit les deux époux avec cette même image, dans les deux sens : chacun est le vêtement de l'autre. C'est une responsabilité partagée de protection et de proximité, pas un devoir à sens unique.",
+        wo: "Yéere dafay aar, tàngale, muur njumte yi ak teraanga, te dafa jege yaram bi lool. Alxuraan bi mel ne ñaari sëy yi ak nataal bii, ci ñaari wàll yi : ku nekk mooy yéereb moroomam. Responsabilité bu bokk la ci aar ak jegeñaale, du liggéey bu kenn rekk war a def.",
+      },
+      {
+        type: 'heading',
+        fr: "Un droit sacré pour l'épouse",
+        wo: 'Droit bu sell ngir jabar ji',
+      },
+      {
+        type: 'text',
+        fr: "La Sounnah protège fermement le bien-être de la femme dans l'intimité : son plaisir et son épanouissement ne sont pas des accessoires ou une faveur qu'on lui accorde, ce sont des droits reconnus, au même titre que ceux de son époux.",
+        wo: "Sunna si dafa aar bu wóor jàmmu jigéen ji ci jaxaan : neexam ak yokkuteem, du lu ñu ko may ci ndogal, ay droit lañu ñu ko xam, ni droit jëkkëram.",
+      },
+      {
+        type: 'heading',
+        fr: 'Ce que la tradition enseigne sur la douceur',
+        wo: 'Li Sunna si jàngal ci yërmande',
+      },
+      {
+        type: 'list',
+        itemsFr: [
+          "L'importance des préliminaires : les textes valorisent le jeu, les caresses et les mots doux avant l'intimité — le corps de la femme a besoin de temps et de sécurité pour s'ouvrir",
+          "La complicité émotionnelle : l'intimité physique n'est que le reflet de l'intimité des cœurs — rire, échanger et se comprendre sont les fondations du désir",
+          "Le respect absolu du rythme : honorer son épouse, c'est être à l'écoute de sa fatigue, de son stress ou de son post-partum, sans jamais forcer son corps",
+        ],
+        itemsWo: [
+          "Solo préliminaires yi : téere yi dañuy jàppale fecc, laal ak baat yu neex laata jaxaan — yaram jigéen ji war na diir ak sécurité ngir ubbeeku",
+          'Jegeñaale xol : jaxaan yaram, mooy fóotal jegeñaale xol rekk — reeree, waxtaan ak xamante mooy njëlbeen bëgg-bëgg bi',
+          "Fonk yoon bi ci lépp : fonk sa jabar mooy déglu tàyyeelam, stressam walla post-partumam, te bul mukk forcé yaramam",
+        ],
+      },
+      {
+        type: 'heading',
+        fr: 'Les blocages invisibles du quotidien',
+        wo: 'Jafe-jafe yu nëbbu ci bés bu nekk',
+      },
+      {
+        type: 'list',
+        itemsFr: [
+          "La culpabilité apprise : l'impression que l'intimité est « sale », souvent liée à une éducation où le sujet était tabou",
+          "Le devoir sans le cœur : vivre les rapports comme une simple case à cocher, en oubliant la dimension de fusion et d'amour",
+          "Le silence sur la douleur : ne pas oser dire quand le corps a mal (vaginisme, sécheresse) par pudeur mal placée, alors que le corps appelle à l'aide",
+          "La peur de l'inconnu : pour les futures mariées, l'appréhension du premier rapport par manque de repères sains et bienveillants",
+        ],
+        itemsWo: [
+          'Kersa bu ñu jàngal : xalaat ne jaxaan « tilim » la, li bawoo ci njàngale bu tabou woon',
+          "Liggéey bu amul xol : dund jaxaan ni ndogal rekk, di fàtte fóotal mbëggeel ak bennoo",
+          "Nëbb metit bi : bañ a wax bu yaram feebaree (vaginisme, sec) ndax kersa bu jubadi, fekk yaram dafay woo ndimbal",
+          'Ragal lu xamul : jigéen yu bëgg a takk, dañuy ragal jaxaan bu njëkk ndax amuñu repères yu wér',
+        ],
+      },
+      {
+        type: 'quote',
+        fr: "La pudeur (haya) est une vertu magnifique, mais elle ne doit jamais devenir un mur qui t'empêche de te soigner.",
+        wo: 'Kersa (haya) mooy njariñ bu rafet, waaye warul mukk a doon bérab buy tere la faju.',
+      },
+      {
+        type: 'heading',
+        fr: 'Libérer la parole en couple',
+        wo: 'Ubbi baat ci séy',
+      },
+      {
+        type: 'text',
+        fr: "Oser exprimer ses besoins, ses peurs ou ses douleurs à son conjoint, avec douceur. La communication est un soin pour le couple : le silence protège rarement, il isole plutôt.",
+        wo: "Am fit ngir wax sa soxla, sa ragal walla sa metit ak sa jëkkër walla jabar, ak yërmande. Waxtaan mooy faju ngir séy : nëbb du aar, dafay tekki rekk.",
+      },
+      {
+        type: 'heading',
+        fr: 'Soigner les blocages du corps',
+        wo: 'Faju jafe-jafe yu yaram',
+      },
+      {
+        type: 'text',
+        fr: "Quand le corps se ferme (vaginisme) ou souffre, ce n'est ni un manque de foi ni une fatalité : un accompagnement thérapeutique — sage-femme, kinésithérapeute spécialisée ou sexologue — permet, dans la grande majorité des cas, de retrouver une intimité sereine. Pour aller plus loin, l'application propose un article dédié au vaginisme.",
+        wo: "Bu yaram tëjee boppam (vaginisme) walla feebar, du ñàkk ngëm, du itam dogal bu dul soppiku : ndimbal thérapeutique — sage-femme, kiné bu ci jàng walla sexologue — dafay tax jigéen yu bare delloosi jaxaan bu jàmm. Ngir gën a xam, application bi am na xët bu aju rekk ci vaginisme.",
+      },
+      {
+        type: 'warning',
+        fr: "Les positions religieuses peuvent varier selon les écoles et les savants. Cette page donne des repères généraux : pour une situation précise, rapproche-toi d'un guide religieux de confiance ET d'un professionnel de santé.",
+        wo: 'Positions yu diine mën nañu wuute ci écoles ak sëriñ yi. Xët wii ay repères yu yaatu la joxe : ngir sa mbir bu wóor, jegeñal kilifa diine bu la wóor AK professionnel de santé.',
+      },
+      {
+        type: 'heading',
+        fr: "En parler, sans avoir à choisir",
+        wo: 'Wax ko, te bul war a tànn',
+      },
+      {
+        type: 'text',
+        fr: "Pour concilier repères religieux et bien-être conjugal, deux interlocuteurs se complètent : un guide religieux de confiance pour la dimension spirituelle, et un professionnel de santé (sage-femme, médecin, sexologue) pour la dimension médicale. La carte des centres de santé et le répertoire de médecins de l'application peuvent t'aider à trouver une consultation où tu te sentiras à l'aise.",
+        wo: "Ngir méngale diine ak jàmmu séy, ñaari moroom ñoo koy mottali : kilifa diine bu la wóor ngir wàllu diine, ak professionnel santé (sage-femme, dokkeer, sexologue) ngir wàllu médical. Carte des centres de santé ak répertoire des médecins ci application bi mën nañu la dimbali gis consultation fu ngay yëg jàmm.",
+      },
+      {
+        type: 'tip',
+        fr: "L'intimité est un art de la préservation mutuelle. En prendre soin, à deux, n'a rien de honteux.",
+        wo: "Jaxaan mooy ab arts bu aar ñaari nit. Wóoral ko, ci ñaar, du dara lu rus.",
+      },
+    ],
+  },
 ];
 
 function heading(fr: string, wo: string): ArticleSection {

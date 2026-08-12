@@ -250,7 +250,14 @@ export default function LibraryScreen() {
     () => pickFeaturedArticle(ARTICLES, lifeSituation, selectedAge),
     [lifeSituation, selectedAge]
   );
-  const showFeatured = activeTab === 'Tout' && activeStage === 'all' && !!featuredArticle;
+  // Sans !tagFilter/!searchQuery, la mise en avant "vedette" restait active
+  // même en filtrant par tag ou en cherchant : elle affichait un article sans
+  // rapport avec la recherche, ET listArticles excluait de la liste TOUS les
+  // articles "featured" (pas seulement celui affiché en vedette) — un tag
+  // dont les seuls articles correspondants sont "featured" (ex. "Ovulation")
+  // se retrouvait donc sans aucun résultat visible malgré des correspondances réelles.
+  const showFeatured =
+    activeTab === 'Tout' && activeStage === 'all' && !tagFilter && !searchQuery && !!featuredArticle;
   const listArticles = filteredArticles.filter((a) => !(showFeatured && a.featured));
 
   const introCopy = wo
