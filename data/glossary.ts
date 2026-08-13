@@ -514,6 +514,116 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 		wo: 'Déséquilibre ci flore vaginale bu def pertes bu sàmm. Du IST. Safaraat ko ak traitement bu baax.',
 		category: 'pathologie',
 	},
+	hystérectomie: {
+		fr: "Opération chirurgicale qui retire l'utérus. Proposée dans certains cas de fibromes, d'adénomyose ou de cancer, souvent après avoir essayé d'autres traitements.",
+		wo: 'Opération bu dindi utérus bi. Dañu ko digal ci yenn cas fibromes, adénomyose walla cancer, souvent ginnaaw ñu jéem yeneen garab.',
+		category: 'pathologie',
+	},
+	myomectomie: {
+		fr: "Opération qui retire uniquement les fibromes, en conservant l'utérus et la fertilité. Souvent préférée à l'hystérectomie chez les femmes qui veulent encore des enfants.",
+		wo: 'Opération bu dindi fibromes yi rekk, te des ak utérus bi ak fertilité. Souvent ñu koy digal ci lu wuute ak hystérectomie ngir jigéen yu bëgg am doom.',
+		category: 'pathologie',
+	},
+	mastite: {
+		fr: "Inflammation du sein, parfois infectée, qui touche surtout les femmes qui allaitent. Continuer d'allaiter aide à guérir.",
+		wo: 'Inflammation sino bi, léegi ak infection, buy laal souvent jigéen yiy nàmpal. Sax nàmpal dafay dimbali wér.',
+		category: 'pathologie',
+	},
+	bartholinite: {
+		fr: "Infection d'une petite glande à l'entrée du vagin (glande de Bartholin), qui provoque une grosseur douloureuse d'un seul côté. Se soigne bien avec des antibiotiques.",
+		wo: 'Infection glande bu ndaw ci buntu vagin bi (glande Bartholin), buy indi boul bu metti ci wenn wàll. Dafay faju bu baax ak antibiotiques.',
+		category: 'pathologie',
+	},
+	'streptocoque B': {
+		fr: "Bactérie fréquente, sans danger pour la femme, dépistée en fin de grossesse car elle peut se transmettre au bébé pendant l'accouchement.",
+		wo: 'Bactérie bu bari, amul danger ngir jigéen ji, ñu koy dépister ci mujjug gàtt ndax mën na jëloo waxambaane bi ci accouchement.',
+		category: 'grossesse',
+	},
+	péridurale: {
+		fr: "Anesthésie posée dans le bas du dos pour soulager la douleur pendant l'accouchement. Un choix personnel, jamais une obligation.",
+		wo: 'Anesthésie buñ teg ci suuf ginnaaw bi ngir soulage mettit accouchement. Tànn bu sa bopp la, du mukk obligation.',
+		category: 'grossesse',
+	},
+	'involution utérine': {
+		fr: "Processus par lequel l'utérus retrouve sa taille normale après l'accouchement, en général en 6 à 8 semaines.",
+		wo: "Processus bi utérus bi di dellusi taille-am bu normal ginnaaw accouchement, souvent ci 6 ba 8 semaine.",
+		category: 'grossesse',
+	},
+	'retour de couches': {
+		fr: "Retour des règles après l'accouchement, généralement entre 6 et 8 semaines, mais retardé en cas d'allaitement exclusif.",
+		wo: 'Dellusi règles yi ginnaaw accouchement, souvent diggante 6 ak 8 semaine, waaye dafay yeex su nga nàmpal rekk.',
+		category: 'grossesse',
+	},
+	macrosomie: {
+		fr: "Poids de naissance élevé chez le bébé, parfois lié à un diabète gestationnel mal équilibré. Peut compliquer l'accouchement.",
+		wo: 'Diis bu réy ci juddu waxambaane bi, léegi aju ci diabète gestationnel buñ topptoowul bu baax. Mën na jafe accouchement bi.',
+		category: 'grossesse',
+	},
+	cœlioscopie: {
+		fr: "Technique chirurgicale par petites incisions, avec une caméra, au lieu d'ouvrir largement le ventre. Récupération généralement plus rapide.",
+		wo: 'Technique chirurgical bu petites incisions, ak caméra, ci lu wuute ak ubbi biir bi bu yaatu. Récupération souvent gën a gaaw.',
+		category: 'general',
+	},
+	ocytocine: {
+		fr: "Hormone qui provoque les contractions de l'utérus, libérée naturellement pendant l'accouchement et l'allaitement.",
+		wo: "Hormone buy waral contractions utérus bi, buy génn naturellement ci accouchement ak nàmpal.",
+		category: 'general',
+	},
+	prolactine: {
+		fr: "Hormone qui stimule la production de lait maternel. Elle peut aussi retarder le retour des règles pendant l'allaitement exclusif.",
+		wo: 'Hormone buy jógloo production meew bu yaay ji. Mën na itam yeexal dellusi règles yi ci diirub nàmpal rekk.',
+		category: 'grossesse',
+	},
+	'analogues de la GnRH': {
+		fr: "Médicaments qui mettent temporairement en pause les hormones féminines, utilisés pour réduire des fibromes ou une adénomyose avant une opération.",
+		wo: 'Garab yuy taxaw diirub tuuti hormones jigéen yi, ñuy jëfandikoo ngir wàññi fibromes walla adénomyose balaa opération.',
+		category: 'pathologie',
+	},
+	'salpingo-ovariectomie': {
+		fr: "Ablation chirurgicale des trompes de Fallope et des ovaires, parfois réalisée en même temps qu'une hystérectomie.",
+		wo: 'Ablation chirurgical trompes de Fallope ak ovaires yi, léegi ñu koy def ci benn waxtu ak hystérectomie.',
+		category: 'pathologie',
+	},
+	cytomégalovirus: {
+		fr: "Virus fréquent et généralement sans danger chez l'adulte, mais à surveiller pendant la grossesse car il peut affecter le fœtus dans de rares cas.",
+		wo: 'Virus bu bari te souvent baax ci nit ku mag, waaye war na topptoo ci diirub gàtt ndax mën na laal fœtus bi ci cas yu néew.',
+		category: 'grossesse',
+	},
+	diastasis: {
+		fr: "Étirement des muscles abdominaux, le plus souvent après une grossesse. Se résout souvent avec des exercices de rééducation adaptés.",
+		wo: 'Étirement muscles abdominaux yi, souvent ginnaaw gàtt. Souvent dafay des ak exercices rééducation yu dëppóo.',
+		category: 'pathologie',
+	},
+	'utérus rétroversé': {
+		fr: "Utérus basculé vers l'arrière plutôt que vers l'avant. Une variante anatomique normale, présente chez 20 à 30% des femmes, sans conséquence sur la fertilité.",
+		wo: 'Utérus bu tëf ci ginnaaw ci lu wuute ak ci kanam. Variante anatomique bu normal la, am ci 20 ba 30% jigéen yi, amul effet ci fertilité.',
+		category: 'anatomie',
+	},
+	hystéroscopie: {
+		fr: "Examen à la caméra qui permet de voir, et parfois de traiter directement, l'intérieur de l'utérus, sans ouvrir le ventre.",
+		wo: 'Examen ak caméra buy may gis, ak léegi faj directement, biir utérus bi, amul ubbi biir bi.',
+		category: 'depistage',
+	},
+	'anneau vaginal': {
+		fr: "Petit anneau souple inséré dans le vagin, qui libère en continu des hormones contraceptives pendant 3 semaines, avant d'être retiré pour la semaine des règles.",
+		wo: 'Anneau bu nooy buñ dugal ci vagin bi, buy génne bu sax hormones contraception diirub 3 semaine, gën na dañu koy génne ngir semaine règles yi.',
+		category: 'contraception',
+	},
+	sénologie: {
+		fr: "Spécialité médicale consacrée aux maladies du sein, bénignes ou malignes — prévention, dépistage (mammographie, échographie) et traitement.",
+		wo: 'Spécialité médical bu aju ci maladies sein yi, bu baax walla bu bon — prévention, dépistage (mammographie, échographie) ak garab.',
+		category: 'general',
+	},
+	amniocentèse: {
+		fr: "Prélèvement d'un peu de liquide amniotique à travers le ventre, proposé en cas de grossesse à risque pour vérifier la santé du fœtus.",
+		wo: 'Prélèvement liquide amniotique jaar ci biir bi, ñu koy digal ci gàtt bu risque ngir seetal wér fœtus bi.',
+		category: 'grossesse',
+	},
+	conisation: {
+		fr: "Petite opération qui retire une partie du col de l'utérus en cas de cellules anormales détectées par un frottis. Préserve généralement la fertilité.",
+		wo: "Opération bu ndaw buy dindi wàllu col utérus bi su cellules yu anormal ame ci frottis. Souvent dafay des ak fertilité.",
+		category: 'depistage',
+	},
 
 	// === GÉNÉRAL ===
 	hormones: {
