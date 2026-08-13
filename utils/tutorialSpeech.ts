@@ -1,18 +1,17 @@
-import * as Speech from 'expo-speech';
+import { speak, stopSpeech } from './speech';
 
 export function speakTutorialStep(enabled: boolean, title: string, description: string) {
   if (!enabled) {
     return;
   }
 
-  Speech.stop();
-  Speech.speak(`${title}. ${description}`, {
-    language: 'fr-FR',
+  stopSpeech();
+  speak(`${title}. ${description}`, {
     pitch: 1,
     rate: 0.95,
   });
 }
 
 export function stopTutorialSpeech() {
-  Speech.stop();
+  stopSpeech();
 }

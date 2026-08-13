@@ -1,9 +1,9 @@
 import { Feather } from "@expo/vector-icons";
-import * as Speech from "expo-speech";
 import React, { useCallback } from "react";
 import { Pressable, StyleProp, StyleSheet, View, ViewStyle } from "react-native";
 
 import { useApp } from "../context/appcontext";
+import { speak as speakFluent, stopSpeech } from "../utils/speech";
 
 const BASE = {
   copper: "#B5622A",
@@ -20,9 +20,9 @@ export function useOralSpeak() {
         return;
       }
 
-      Speech.stop();
-      Speech.speak(text, {
-        language: language === "wo" ? "fr-FR" : "fr-FR",
+      stopSpeech();
+      speakFluent(text, {
+        wo: language === "wo",
         rate: 0.85,
         onStart: () => setIsSpeaking(true),
         onDone: () => setIsSpeaking(false),
@@ -34,7 +34,7 @@ export function useOralSpeak() {
   );
 
   const stop = useCallback(() => {
-    Speech.stop();
+    stopSpeech();
     setIsSpeaking(false);
   }, []);
 

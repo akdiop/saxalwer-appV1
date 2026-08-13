@@ -1,6 +1,5 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import * as Speech from 'expo-speech';
 import React, { useEffect, useState } from 'react';
 import {
     ScrollView,
@@ -13,6 +12,7 @@ import {
 import { colors } from '../constants/colors';
 import { useActionTracking } from '../context/ActionTrackingContext';
 import { notify } from '../utils/confirm';
+import { speak as speakFluent, stopSpeech } from '../utils/speech';
 
 interface ConsultationPrepProps {
   articleTitle: string;
@@ -33,7 +33,7 @@ export default function ConsultationPrep({
 
   useEffect(
     () => () => {
-      void Speech.stop();
+      stopSpeech();
     },
     []
   );
@@ -71,14 +71,14 @@ export default function ConsultationPrep({
 
   const handleListen = () => {
     if (isSpeaking) {
-      Speech.stop();
+      stopSpeech();
       setIsSpeaking(false);
       return;
     }
-    Speech.stop();
+    stopSpeech();
     setIsSpeaking(true);
-    Speech.speak(buildSpokenSheet(), {
-      language: wo ? 'wo' : 'fr-FR',
+    speakFluent(buildSpokenSheet(), {
+      wo,
       rate: 0.88,
       onDone: () => setIsSpeaking(false),
       onStopped: () => setIsSpeaking(false),
