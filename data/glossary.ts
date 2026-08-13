@@ -584,6 +584,46 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 		wo: 'Ablation chirurgical trompes de Fallope ak ovaires yi, léegi ñu koy def ci benn waxtu ak hystérectomie.',
 		category: 'pathologie',
 	},
+	cytomégalovirus: {
+		fr: "Virus fréquent et généralement sans danger chez l'adulte, mais à surveiller pendant la grossesse car il peut affecter le fœtus dans de rares cas.",
+		wo: 'Virus bu bari te souvent baax ci nit ku mag, waaye war na topptoo ci diirub gàtt ndax mën na laal fœtus bi ci cas yu néew.',
+		category: 'grossesse',
+	},
+	diastasis: {
+		fr: "Étirement des muscles abdominaux, le plus souvent après une grossesse. Se résout souvent avec des exercices de rééducation adaptés.",
+		wo: 'Étirement muscles abdominaux yi, souvent ginnaaw gàtt. Souvent dafay des ak exercices rééducation yu dëppóo.',
+		category: 'pathologie',
+	},
+	'utérus rétroversé': {
+		fr: "Utérus basculé vers l'arrière plutôt que vers l'avant. Une variante anatomique normale, présente chez 20 à 30% des femmes, sans conséquence sur la fertilité.",
+		wo: 'Utérus bu tëf ci ginnaaw ci lu wuute ak ci kanam. Variante anatomique bu normal la, am ci 20 ba 30% jigéen yi, amul effet ci fertilité.',
+		category: 'anatomie',
+	},
+	hystéroscopie: {
+		fr: "Examen à la caméra qui permet de voir, et parfois de traiter directement, l'intérieur de l'utérus, sans ouvrir le ventre.",
+		wo: 'Examen ak caméra buy may gis, ak léegi faj directement, biir utérus bi, amul ubbi biir bi.',
+		category: 'depistage',
+	},
+	'anneau vaginal': {
+		fr: "Petit anneau souple inséré dans le vagin, qui libère en continu des hormones contraceptives pendant 3 semaines, avant d'être retiré pour la semaine des règles.",
+		wo: 'Anneau bu nooy buñ dugal ci vagin bi, buy génne bu sax hormones contraception diirub 3 semaine, gën na dañu koy génne ngir semaine règles yi.',
+		category: 'contraception',
+	},
+	sénologie: {
+		fr: "Spécialité médicale consacrée aux maladies du sein, bénignes ou malignes — prévention, dépistage (mammographie, échographie) et traitement.",
+		wo: 'Spécialité médical bu aju ci maladies sein yi, bu baax walla bu bon — prévention, dépistage (mammographie, échographie) ak garab.',
+		category: 'general',
+	},
+	amniocentèse: {
+		fr: "Prélèvement d'un peu de liquide amniotique à travers le ventre, proposé en cas de grossesse à risque pour vérifier la santé du fœtus.",
+		wo: 'Prélèvement liquide amniotique jaar ci biir bi, ñu koy digal ci gàtt bu risque ngir seetal wér fœtus bi.',
+		category: 'grossesse',
+	},
+	conisation: {
+		fr: "Petite opération qui retire une partie du col de l'utérus en cas de cellules anormales détectées par un frottis. Préserve généralement la fertilité.",
+		wo: "Opération bu ndaw buy dindi wàllu col utérus bi su cellules yu anormal ame ci frottis. Souvent dafay des ak fertilité.",
+		category: 'depistage',
+	},
 
 	// === GÉNÉRAL ===
 	hormones: {
