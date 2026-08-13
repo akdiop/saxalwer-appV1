@@ -514,6 +514,76 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 		wo: 'Déséquilibre ci flore vaginale bu def pertes bu sàmm. Du IST. Safaraat ko ak traitement bu baax.',
 		category: 'pathologie',
 	},
+	hystérectomie: {
+		fr: "Opération chirurgicale qui retire l'utérus. Proposée dans certains cas de fibromes, d'adénomyose ou de cancer, souvent après avoir essayé d'autres traitements.",
+		wo: 'Opération bu dindi utérus bi. Dañu ko digal ci yenn cas fibromes, adénomyose walla cancer, souvent ginnaaw ñu jéem yeneen garab.',
+		category: 'pathologie',
+	},
+	myomectomie: {
+		fr: "Opération qui retire uniquement les fibromes, en conservant l'utérus et la fertilité. Souvent préférée à l'hystérectomie chez les femmes qui veulent encore des enfants.",
+		wo: 'Opération bu dindi fibromes yi rekk, te des ak utérus bi ak fertilité. Souvent ñu koy digal ci lu wuute ak hystérectomie ngir jigéen yu bëgg am doom.',
+		category: 'pathologie',
+	},
+	mastite: {
+		fr: "Inflammation du sein, parfois infectée, qui touche surtout les femmes qui allaitent. Continuer d'allaiter aide à guérir.",
+		wo: 'Inflammation sino bi, léegi ak infection, buy laal souvent jigéen yiy nàmpal. Sax nàmpal dafay dimbali wér.',
+		category: 'pathologie',
+	},
+	bartholinite: {
+		fr: "Infection d'une petite glande à l'entrée du vagin (glande de Bartholin), qui provoque une grosseur douloureuse d'un seul côté. Se soigne bien avec des antibiotiques.",
+		wo: 'Infection glande bu ndaw ci buntu vagin bi (glande Bartholin), buy indi boul bu metti ci wenn wàll. Dafay faju bu baax ak antibiotiques.',
+		category: 'pathologie',
+	},
+	'streptocoque B': {
+		fr: "Bactérie fréquente, sans danger pour la femme, dépistée en fin de grossesse car elle peut se transmettre au bébé pendant l'accouchement.",
+		wo: 'Bactérie bu bari, amul danger ngir jigéen ji, ñu koy dépister ci mujjug gàtt ndax mën na jëloo waxambaane bi ci accouchement.',
+		category: 'grossesse',
+	},
+	péridurale: {
+		fr: "Anesthésie posée dans le bas du dos pour soulager la douleur pendant l'accouchement. Un choix personnel, jamais une obligation.",
+		wo: 'Anesthésie buñ teg ci suuf ginnaaw bi ngir soulage mettit accouchement. Tànn bu sa bopp la, du mukk obligation.',
+		category: 'grossesse',
+	},
+	'involution utérine': {
+		fr: "Processus par lequel l'utérus retrouve sa taille normale après l'accouchement, en général en 6 à 8 semaines.",
+		wo: "Processus bi utérus bi di dellusi taille-am bu normal ginnaaw accouchement, souvent ci 6 ba 8 semaine.",
+		category: 'grossesse',
+	},
+	'retour de couches': {
+		fr: "Retour des règles après l'accouchement, généralement entre 6 et 8 semaines, mais retardé en cas d'allaitement exclusif.",
+		wo: 'Dellusi règles yi ginnaaw accouchement, souvent diggante 6 ak 8 semaine, waaye dafay yeex su nga nàmpal rekk.',
+		category: 'grossesse',
+	},
+	macrosomie: {
+		fr: "Poids de naissance élevé chez le bébé, parfois lié à un diabète gestationnel mal équilibré. Peut compliquer l'accouchement.",
+		wo: 'Diis bu réy ci juddu waxambaane bi, léegi aju ci diabète gestationnel buñ topptoowul bu baax. Mën na jafe accouchement bi.',
+		category: 'grossesse',
+	},
+	cœlioscopie: {
+		fr: "Technique chirurgicale par petites incisions, avec une caméra, au lieu d'ouvrir largement le ventre. Récupération généralement plus rapide.",
+		wo: 'Technique chirurgical bu petites incisions, ak caméra, ci lu wuute ak ubbi biir bi bu yaatu. Récupération souvent gën a gaaw.',
+		category: 'general',
+	},
+	ocytocine: {
+		fr: "Hormone qui provoque les contractions de l'utérus, libérée naturellement pendant l'accouchement et l'allaitement.",
+		wo: "Hormone buy waral contractions utérus bi, buy génn naturellement ci accouchement ak nàmpal.",
+		category: 'general',
+	},
+	prolactine: {
+		fr: "Hormone qui stimule la production de lait maternel. Elle peut aussi retarder le retour des règles pendant l'allaitement exclusif.",
+		wo: 'Hormone buy jógloo production meew bu yaay ji. Mën na itam yeexal dellusi règles yi ci diirub nàmpal rekk.',
+		category: 'grossesse',
+	},
+	'analogues de la GnRH': {
+		fr: "Médicaments qui mettent temporairement en pause les hormones féminines, utilisés pour réduire des fibromes ou une adénomyose avant une opération.",
+		wo: 'Garab yuy taxaw diirub tuuti hormones jigéen yi, ñuy jëfandikoo ngir wàññi fibromes walla adénomyose balaa opération.',
+		category: 'pathologie',
+	},
+	'salpingo-ovariectomie': {
+		fr: "Ablation chirurgicale des trompes de Fallope et des ovaires, parfois réalisée en même temps qu'une hystérectomie.",
+		wo: 'Ablation chirurgical trompes de Fallope ak ovaires yi, léegi ñu koy def ci benn waxtu ak hystérectomie.',
+		category: 'pathologie',
+	},
 
 	// === GÉNÉRAL ===
 	hormones: {
