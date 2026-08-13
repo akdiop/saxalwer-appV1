@@ -236,33 +236,34 @@ const FLOW_CANCEL_PATTERN =
   /^\s*(stop|annuler?|laisse\s*tomber|non\s*merci|rien|c'est\s*bon|ça\s*va|autre\s*chose|bàyyi(\s*ko)?)\s*[.!]?\s*$/i;
 
 /**
- * Mots-marqueurs wolof suffisamment distinctifs pour ne quasiment jamais
- * apparaître dans une phrase française courante (pronoms/particules wolof,
- * pas des emprunts au français). Sert à détecter dans QUELLE langue
- * l'utilisatrice vient d'écrire, pour que l'assistante réponde dans cette
- * langue plutôt que de suivre uniquement le réglage global de l'application
- * — le français et le wolof se mélangeant souvent en pratique, un seul mot
- * isolé n'est pas un signal assez fort (cf. detectMessageLanguage).
+ * Mots-marqueurs wolof choisis pour ne quasiment jamais apparaître comme mot
+ * isolé dans une phrase française courante (pronoms/particules/verbes wolof
+ * de base, pas des emprunts au français) — y compris les tout premiers mots
+ * qu'on tape spontanément pour décrire un symptôme (« am naa... », « dama
+ * am... », « bu la metti... »), qui manquaient à une première version de
+ * cette liste et faisaient passer à tort des messages clairement wolof pour
+ * indétectables. Sert à détecter dans QUELLE langue l'utilisatrice vient
+ * d'écrire, pour que l'assistante réponde dans cette langue plutôt que de
+ * suivre uniquement le réglage global de l'application.
  */
 const WOLOF_MARKERS =
-  /\b(naka|dëgg|degg|jàng|jang|xamul|dama|damay|nga|nañu|ngeen|ndax|waaw|déedéet|deedeet|bëgg|begg|bëggoon|soxla|mën|men|dinaa|dinga|dafa|dañu|leegi|léegi|jigéen|jigeen|góor|goor|doom|yaram|feebar|garab|liggéey|jamono|kañ|xool|laaj|wax|waxtaan|sama|seen|bopp|kenn|lépp|itam|walla|rekk|ci\s+kaw|ci\s+suuf|bu\s+baax|bu\s+bon|lu\s+bon|lu\s+baax)\b/i;
+  /\b(naka|dëgg|degg|jàng|jang|xamul|xamuma|xam(?:oo|ngoo)?|dama|damay|dafa|dañu|nga|nañu|nanu|ngeen|moo|maa|ñu|ñoo|yaw|yow|ndax|waaw|déedéet|deedeet|bëgg|begg|bëggoon|soxla|mën|men|mënu|menu|dinaa|dinga|dina|leegi|léegi|jigéen|jigeen|góor|goor|doom|yaram|feebar|garab|liggéey|jamono|kañ|xool|laaj|wax|waxtaan|sama|seen|bopp|kenn|lépp|lepp|itam|walla|rekk|sax|ci|ak|bu|su|war|am|naa|koo|def|defal|mel|metti|metit|sonn|suba|guddi|demb|ëllëg|tey|bés|xale|jàpp|dëkk|dund|amul)\b/i;
 
 /**
  * Détection légère de la langue d'un message (français / wolof) : renvoie
  * `true` (wolof), `false` (français) ou `null` si le signal est trop faible
  * (message court, purement numérique, ou aucun marqueur net) — dans ce cas
  * l'appelant garde la langue de la conversation en cours plutôt que de
- * trancher à tort.
+ * trancher à tort. La liste évite volontairement tout mot qui existe aussi
+ * en français (la, du, le, un...) : un seul marqueur wolof reconnu suffit
+ * donc à trancher, sans risque de faux positif sur une phrase française.
  */
 function detectMessageLanguage(text: string): boolean | null {
   const trimmed = text.trim();
-  if (trimmed.length < 6 || /^[\d\s.,!?;:()%€/+-]+$/.test(trimmed)) {
+  if (trimmed.length < 4 || /^[\d\s.,!?;:()%€/+-]+$/.test(trimmed)) {
     return null;
   }
-  const woloMatches = trimmed.match(new RegExp(WOLOF_MARKERS, 'gi'))?.length ?? 0;
-  // Deux marqueurs distincts suffisent à conclure au wolof ; en dessous, on
-  // laisse l'appelant retomber sur la langue déjà en cours.
-  return woloMatches >= 2 ? true : null;
+  return WOLOF_MARKERS.test(trimmed) ? true : null;
 }
 
 /**
@@ -951,7 +952,9 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     // \b...\b avec "s?" : sans le pluriel, "douleurs"/"crampes" (formes les
     // plus courantes à l'écrit) ne matchaient pas le mot singulier et le
     // message sautait tout le questionnaire de triage.
-    trigger: /\b(douleurs?|mal|maux|crampes?|metti|yoor)\b/i,
+    // metti/metit/mettit : variantes d'orthographe wolof observées à l'écrit
+    // (pas de graphie unique standardisée côté utilisatrices) pour « douleur ».
+    trigger: /\b(douleurs?|mal|maux|crampes?|metti|metit|mettit|yoor)\b/i,
     // Trigger volontairement très large ("mal", "douleurs"...) : sans guard,
     // presque toute question générale sur les douleurs de règles ("qu'est-ce
     // qui cause...", "comment soulager...") tombait dans le questionnaire.
@@ -1014,7 +1017,9 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     // démangeaison/pertes plus bas le couvre déjà. Le garder ici faisait
     // gagner ce flux-ci sur tout message évoquant des pertes, même sans
     // aucun mot lié au sang.
-    trigger: /\b(saignements?|saigne|saigner|sang|hémorragies?|taches?|bleeding)\b/i,
+    // deret : mot wolof pour « sang », déjà utilisé dans tout le contenu
+    // éducatif de l'appli mais absent de ce trigger jusqu'ici.
+    trigger: /\b(saignements?|saigne|saigner|sang|deret|hémorragies?|taches?|bleeding)\b/i,
     informationalGuard: buildInfoGuard("causes?\\s+d[eu']|normal(?:es?)?"),
     problemSignal: FIRST_PERSON_SYMPTOM,
     questionsFr: [
@@ -1058,7 +1063,9 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
       "C'est une gêne très courante, tu n'as pas à en avoir honte. Les pertes changent naturellement au fil du cycle, mais certaines (odeur, couleur inhabituelle, démangeaisons) méritent qu'on y prête attention. Précise-moi :",
     leadWo:
       "Lii dafa bari, bul ci rus. Pertes yi dañuy soppiku ci cycle bi, waaye yenn (semm, couleur bu bees, yiir) dañu soxla teg-yëg. Wax ma :",
-    trigger: /\b(démangeaisons?|brûlures?|pertes?|odeurs?|gratte|irritations?|mycoses?)\b/i,
+    // yiir/ñaxtu/naxtu : mots wolof pour « démangeaison » déjà utilisés dans
+    // ce flux (labelWo) et dans le contenu éducatif de l'appli.
+    trigger: /\b(démangeaisons?|brûlures?|pertes?|odeurs?|gratte|irritations?|mycoses?|yiir|ñaxtu|naxtu)\b/i,
     informationalGuard: buildInfoGuard("causes?\\s+d[eu']|normal(?:es?)?"),
     problemSignal: FIRST_PERSON_SYMPTOM,
     questionsFr: [
@@ -1175,7 +1182,9 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
       "Les nausées sont épuisantes, je comprends. Elles sont fréquentes en début de grossesse, mais aussi liées à la digestion, au stress ou à la fatigue. Pour t'orienter au mieux :",
     leadWo:
       "Nausées yi dañuy sonal, dégg naa la. Dañu bari ci njàlbéenu ëmb waaye it man nañu jóge ci digestion, stress walla sonn. Ngir ma gëna la wër :",
-    trigger: /\b(nausées?|vomissements?|vomis|vomir)\b/i,
+    // tuuru : mot wolof pour « vomir », déjà utilisé dans les quickReplies et
+    // severePattern de ce flux mais absent de son trigger jusqu'ici.
+    trigger: /\b(nausées?|vomissements?|vomis|vomir|tuuru)\b/i,
     informationalGuard: buildInfoGuard("grossesse|enceinte"),
     problemSignal: FIRST_PERSON_SYMPTOM,
     questionsFr: [
