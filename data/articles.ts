@@ -5879,12 +5879,25 @@ const BASE_ARTICLES: Article[] = [
 		featured: false,
 		tags: ['Fibrome', 'Saignements', 'Douleurs pelviennes', 'Utérus'],
 		tagsWo: ['Fibrome', 'Deret', 'Mettit pelvienne', 'Utérus'],
+		sources: [
+			{ title: 'Elsan — Fibrome utérin : définition, causes, traitement', url: 'https://www.elsan.care/fr/pathologie-et-traitement/maladies-gynecologiques/fibrome-uterin-definition-causes-traitement' },
+		],
 		content: [
 			{ type: 'heading', fr: 'Que sont les fibromes ?', wo: 'Lan la fibromes yi ?' },
 			{
 				type: 'text',
-				fr: "Les fibromes (ou myomes) sont des masses bénignes qui se développent dans le muscle de l'utérus. Ils sont extrêmement fréquents : jusqu'à 70-80% des femmes en développent au moins un avant 50 ans, avec une fréquence et une précocité plus marquées chez les femmes d'ascendance africaine. Leur taille varie d'un petit pois à un pamplemousse, et leur nombre aussi : certaines femmes n'en ont qu'un seul, d'autres plusieurs. Beaucoup de femmes n'ont aucun symptôme et découvrent leurs fibromes par hasard lors d'une échographie ; d'autres ont des règles très abondantes, une sensation de pesanteur dans le bas-ventre, ou des douleurs. La bonne nouvelle : les fibromes sont bénins (non cancéreux) dans la très grande majorité des cas, et de nombreuses solutions existent selon la gêne ressentie et le projet de vie.",
-				wo: "Fibromes yi (ñu koy woowe itam myomes) ay masses yu baax lañu yuy sax ci sidit utérus bi. Dañu bari lool : ba 70-80% jigéen yi dañuy am lu mat benn balaa 50 at, te dafa gën a bari te gaaw ci jigéen yu asli Afrik. Seen taille dafay wuute li dale ndaw ba mag, seen lim itam : yenn jigéen amuñu ci kenn rekk, yeneen am nañu bare. Jigéen yu bari amuñu benn symptôme te dañuy gis seen fibromes ci hasard ci diirub échographie ; yeneen am nañu règles yu bari lool, biir buy diis, walla mettit. Xibaar bu baax bi : fibromes yi baax lañu (du cancer) ci li ëpp, te wàll yu bari am nañu ci njort mettit bi ak projet de vie.",
+				fr: "Les fibromes utérins — aussi appelés myomes ou léiomyomes, trois noms pour la même chose — sont des masses bénignes qui se développent à partir des cellules musculaires de la paroi de l'utérus. C'est la tumeur gynécologique bénigne la plus fréquente : selon l'âge, l'origine et la méthode de dépistage, 20 à 80% des femmes en développent au moins un, avec un pic entre 30 et 50 ans, et une fréquence et une précocité plus marquées chez les femmes d'ascendance africaine. Leur taille varie de moins d'un centimètre à plus de 20 cm, et leur nombre aussi : certaines femmes n'en ont qu'un seul, d'autres plusieurs (on parle alors d'utérus polymyomateux). 70 à 85% des femmes concernées n'ont aucun symptôme et découvrent leurs fibromes par hasard lors d'une échographie ; d'autres ont des règles très abondantes, une sensation de pesanteur dans le bas-ventre, ou des douleurs. La bonne nouvelle : les fibromes sont bénins et ne se transforment pour ainsi dire jamais en cancer, et de nombreuses solutions existent selon la gêne ressentie et le projet de vie.",
+				wo: "Fibromes utérins yi — ñu leen di woowe itam myomes walla léiomyomes, ñatti tur ngir benn mbir — ay masses yu baax lañu yuy sax ci cellules muscle yu paroi utérus bi. Mooy tumeur gynécologique bu baax bu gëna bari : ci lu dëppóo ak at, asli ak méthode dépistage, 20 ba 80% jigéen yi dañuy am lu mat benn, te dafa gën a bari diggante 30-50 at, te gën a bari te gaaw ci jigéen yu asli Afrik. Seen taille dafay wuute li dale ci ndaw lool ba lu mag lool (ëpp 20 cm), seen lim itam : yenn jigéen amuñu ci kenn rekk, yeneen am nañu bare (ñu koy wax utérus polymyomateux). 70 ba 85% jigéen yi ame ko amuñu benn symptôme te dañuy gis seen fibromes ci hasard ci diirub échographie ; yeneen am nañu règles yu bari lool, biir buy diis, walla mettit. Xibaar bu baax bi : fibromes yi baax lañu te duñu mukk soppiku cancer, te wàll yu bari am nañu ci njort mettit bi ak projet de vie.",
+			},
+			{
+				type: 'heading',
+				fr: 'Causes, facteurs de risque et types de fibromes',
+				wo: 'Cause yi, facteurs de risque ak seen xeet',
+			},
+			{
+				type: 'text',
+				fr: "Les causes exactes restent imprécises, mais les fibromes sont clairement hormono-dépendants : les œstrogènes et la progestérone stimulent leur croissance, ce qui explique qu'ils se développent surtout pendant la période d'activité génitale et régressent le plus souvent après la ménopause, quand ces hormones baissent (un traitement hormonal de la ménopause peut cependant ralentir cette régression). Les facteurs qui augmentent le risque : antécédents familiaux — mère ou sœur concernée, risque multiplié par 2 à 3 —, surpoids, origine africaine (risque également 2 à 3 fois plus élevé, avec des fibromes souvent plus précoces et plus volumineux), nulliparité (n'avoir jamais accouché), règles apparues avant 10-12 ans, et consommation d'alcool régulière. On les classe aussi selon leur position dans l'utérus (classification FIGO), ce qui influence beaucoup le choix du traitement : intramural — dans l'épaisseur du muscle, le type le plus fréquent —, sous-muqueux — vers l'intérieur de la cavité utérine, souvent responsable des saignements les plus abondants et de difficultés à concevoir —, sous-séreux — vers l'extérieur de l'utérus, pouvant comprimer les organes voisins (vessie, rectum) —, intracavitaire — faisant saillie dans la cavité utérine —, ou pédiculé — relié à l'utérus par une fine tige, avec un risque de torsion qui provoque une douleur brutale et intense. Quand l'utérus contient plusieurs fibromes à la fois, on parle d'utérus polymyomateux.",
+				wo: "Cause yu wóor yi xamuñu leen bu mat, waaye fibromes yi dañuy sukkandiku ci hormones : œstrogènes ak progestérone dañuy jógloo seen màggug, moo tax dañuy gën a sax ci diirub jamono génitale te wàññi ginnaaw ménopause, bu hormones yooyu wàccee (garab hormonal ménopause mën na wonewaat wàññi gi). Facteurs yiy yokk risque bi : antécédents familiaux — yaay walla rakk ju am ko, risque dafa yokku 2 ba 3 yoon —, diis, asli Afrik (risque itam 2 ba 3 yoon gën a kawe, ak fibromes yu gaaw te mag lool), nulliparité (bañ am doom mukk), règles yu feeñ balaa 10-12 at, ak naan sangara bu sax. Ñu ngi leen itam classer ci seen palaas ci utérus bi (classification FIGO), loolu dafay jubbanti tànn garab bi : intramural — ci sidit muscle bi, xeet bi gën a bari —, sous-muqueux — jëm ci biir cavité utérine bi, day gën a waral deret yu bari ak jafe-jafe ci am doom —, sous-séreux — jëm ci biti utérus bi, mën na compriimee organes yi ci wet (vessie, rectum) —, intracavitaire — feeñ ci biir cavité utérine bi —, walla pédiculé — jokkoo ak utérus bi ak ab tijax bu ndaw, ak risque torsion buy indi mettit bu gaaw te metti. Bu utérus bi ame fibromes yu bare ci benn yoon, ñu koy wax utérus polymyomateux.",
 			},
 			{
 				type: 'heading',
@@ -5894,21 +5907,23 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'list',
 				itemsFr: [
-					'Règles très abondantes et prolongées, parfois avec des caillots',
-					'Sensation de pesanteur ou de pression dans le bas-ventre',
-					'Envie fréquente d\'uriner (si le fibrome comprime la vessie)',
-					'Douleurs pendant les rapports sexuels',
+					'Règles très abondantes et prolongées (ménorragies), parfois avec des caillots',
+					'Saignements entre les règles (métrorragies), en particulier avec les fibromes sous-muqueux',
+					'Sensation de pesanteur, de boule dans le ventre, ou de pression dans le bas-ventre',
+					'Envie fréquente d\'uriner (si le fibrome comprime la vessie) ou constipation (s\'il comprime le rectum)',
+					'Douleurs pendant les rapports sexuels (dyspareunie)',
 					'Douleurs pelviennes ou dorsales',
-					'Anémie (fatigue, essoufflement) liée aux saignements abondants',
+					'Anémie liée aux saignements abondants : fatigue intense, essoufflement, vertiges, parfois perte de cheveux',
 					'Parfois, difficultés à concevoir ou fausses couches à répétition selon la localisation',
 				],
 				itemsWo: [
-					'Règles yu bari lool te yuy yàgg, léegi ak caillots',
-					'Biir buy diis walla pression ci suuf biir',
-					'Bëgg ci saw bu bari (su fibrome bi compriimee vessie bi)',
-					'Mettit ci diirub jaxaan',
+					'Règles yu bari lool te yuy yàgg (ménorragies), léegi ak caillots',
+					'Deret ci diggante règles yi (métrorragies), rawatina ak fibromes sous-muqueux',
+					'Biir buy diis, mel ni am boul, walla pression ci suuf biir',
+					'Bëgg ci saw bu bari (su fibrome bi compriimee vessie bi) walla constipation (su compriimee rectum bi)',
+					'Mettit ci diirub jaxaan (dyspareunie)',
 					'Mettit pelvienne walla ci ginnaaw',
-					'Anémie (sonn, souffler bu jafe) yu aju ci deret yu bari',
+					'Anémie yu aju ci deret yu bari : sonn bu réy, souffler bu jafe, xel buy wëndéelu, léegi kawar buy daanu',
 					'Léegi, jafe-jafe ci am doom walla fausses couches yuy delluwaat ci localisation bi',
 				],
 			},
@@ -5919,8 +5934,8 @@ const BASE_ARTICLES: Article[] = [
 			},
 			{
 				type: 'text',
-				fr: "Le diagnostic repose sur l'examen clinique et surtout l'échographie pelvienne, qui précise taille, nombre et localisation des fibromes. Si tu n'as aucun symptôme gênant, une simple surveillance régulière suffit souvent — pas besoin de traitement systématique. Si les symptômes gênent ta vie quotidienne, plusieurs options existent : traitements médicamenteux (pour réduire les saignements ou la taille avant une opération), techniques peu invasives (embolisation des artères utérines), et chirurgie (myomectomie pour retirer les fibromes en conservant l'utérus, ou hystérectomie dans certains cas). Le choix dépend de la taille et de la localisation des fibromes, de ton âge, et surtout de ton souhait ou non d'avoir des enfants — n'hésite pas à exprimer clairement ce souhait, il oriente fortement la décision.",
-				wo: "Diagnostic bi dafay tegu ci seetukaay clinique ak rawatina échographie pelvienne, buy leeral taille, lim ak localisation fibromes yi. Su amoo benn symptôme buy jafe la, benn surveillance bu sax doy na ci li ëpp — soxlawoo garab bu sax. Su symptômes yi jafe say dund gu bés bu nekk, wàll yu bari am nañu : garab (ngir wàññi deret walla taille balaa opération), techniques yu néew invasives (embolisation artères utérines), ak opération (myomectomie ngir dindi fibromes yi te des ak utérus bi, walla hystérectomie ci yenn cas). Tànn bi dafay aju ci taille ak localisation fibromes yi, sa at, te rawatina sa bëgg-bëgg am walla bañ am doom — bul werante ci wax bëgg-bëgg boobu bu leer, dafay jubbanti dogal bi lool.",
+				fr: "Le diagnostic repose sur l'examen clinique puis l'imagerie : l'échographie pelvienne (par voie abdominale ou endovaginale) est l'examen de première intention, qui précise taille, nombre et localisation des fibromes. En cas de doute ou avant une opération, une IRM pelvienne donne une cartographie plus précise ; une hystéroscopie permet d'explorer directement la cavité utérine, utile notamment pour les fibromes sous-muqueux. Si tu n'as aucun symptôme gênant, une simple surveillance régulière suffit souvent — pas besoin de traitement systématique. Si les symptômes gênent ta vie quotidienne, plusieurs options existent, en général en commençant par les moins invasives : des médicaments (progestatifs — en comprimé ou stérilet hormonal, pour réduire les saignements ; certains progestatifs oraux sont désormais limités à moins d'un an par précaution, ton médecin choisira l'option la plus adaptée —, pilule œstroprogestative, anti-inflammatoires, ou analogues de la GnRH qui réduisent temporairement les fibromes jusqu'à 50% en préparation d'une opération) ; une technique peu invasive (embolisation des artères utérines, qui interrompt l'irrigation du fibrome sans incision) ; ou une chirurgie (myomectomie pour retirer les fibromes en conservant l'utérus — le traitement de référence en cas de désir de grossesse, avec un risque de récidive d'environ 20% à long terme —, ou hystérectomie, seul traitement définitif, réservée aux femmes sans projet de grossesse ou en cas de fibromes très volumineux résistants aux autres traitements). Le choix dépend de la taille et de la localisation des fibromes, de ton âge, et surtout de ton souhait ou non d'avoir des enfants — n'hésite pas à exprimer clairement ce souhait, il oriente fortement la décision.",
+				wo: "Diagnostic bi dafay tegu ci seetukaay clinique te topp ci imagerie : échographie pelvienne (ci biir kaw bopp walla endovaginale) mooy seetukaay bu njëkk, buy leeral taille, lim ak localisation fibromes yi. Su amee doute walla balaa opération, IRM pelvienne dafay jox cartographie bu gëna wóor ; hystéroscopie dafay may seetu ci biir cavité utérine bi, jariñ na lool ngir fibromes sous-muqueux. Su amoo benn symptôme buy jafe la, benn surveillance bu sax doy na ci li ëpp — soxlawoo garab bu sax. Su symptômes yi jafe say dund gu bés bu nekk, wàll yu bari am nañu, ñu koy tàmbali ci lu néew a invasive : garab (progestatifs — comprimé walla stérilet hormonal, ngir wàññi deret ; yenn progestatifs comprimé ñu ngi leen léegi wàññi ba lu néew benn at ngir aar, sa dokkeer moo lay wone option bi gëna dëppóo — pilule œstroprogestative, anti-inflammatoires, walla analogues GnRH yuy wàññi fibromes yi ba 50% ci diirub waajal opération) ; technique bu néew a invasive (embolisation artères utérines, buy taxaw deret bi jëm ci fibrome bi te amul incision) ; walla opération (myomectomie ngir dindi fibromes yi te des ak utérus bi — garab bi ñu gëna digal su nga bëggee am doom, ak risque récidive ci 20% ci las yàgg —, walla hystérectomie, mooy garab bu dul dellu bi rekk, ci jigéen yu amul projet gàtt walla fibromes yu mag lool yu bañ a tontu ak yeneen garab). Tànn bi dafay aju ci taille ak localisation fibromes yi, sa at, te rawatina sa bëgg-bëgg am walla bañ am doom — bul werante ci wax bëgg-bëgg boobu bu leer, dafay jubbanti dogal bi lool.",
 			},
 			{
 				type: 'heading',
@@ -5946,8 +5961,18 @@ const BASE_ARTICLES: Article[] = [
 			},
 			{
 				type: 'text',
-				fr: "❌ Mythe : « Un fibrome, c'est le début d'un cancer. »\n✅ Réalité : Les fibromes sont bénins dans plus de 99% des cas. Le risque de transformation cancéreuse est extrêmement rare.\n\n❌ Mythe : « Avoir des fibromes signifie qu'il faut retirer l'utérus. »\n✅ Réalité : L'hystérectomie n'est qu'une option parmi d'autres, réservée à des cas précis. La myomectomie permet souvent de retirer les fibromes en conservant l'utérus et la fertilité.\n\n❌ Mythe : « Les fibromes empêchent toujours d'avoir des enfants. »\n✅ Réalité : Cela dépend de leur taille et surtout de leur localisation. Beaucoup de femmes avec des fibromes ont des grossesses sans problème.\n\n❌ Mythe : « Des règles très abondantes, c'est juste être une femme qui a des règles fortes. »\n✅ Réalité : Des règles qui trempent une protection en moins d'une heure ou qui durent plus de 7 jours ne sont pas juste « fortes » : elles méritent une consultation pour en chercher la cause.",
-				wo: "❌ Fen : « Fibrome, mooy tàmbalig cancer. »\n✅ Dëgg : Fibromes yi baax lañu ci ëpp 99% cas yi. Risque mu soppiku cancer, lu néew lool la.\n\n❌ Fen : « Am fibromes day tekki war nañu dindi utérus bi. »\n✅ Dëgg : Hystérectomie benn wàll rekk la ci yeneen, ci cas yu wóor rekk. Myomectomie dafay dimbali dindi fibromes yi te des ak utérus bi ak fertilité.\n\n❌ Fen : « Fibromes dañuy tere saa su ne am doom. »\n✅ Dëgg : Dafay aju ci seen taille ak rawatina seen localisation. Jigéen yu bari yu am fibromes dañuy am gàtt bu ñàkk problème.\n\n❌ Fen : « Règles yu bari lool, mooy rekk jigéen ju am règles yu am doole. »\n✅ Dëgg : Règles yuy fees protection ci lu néew ci benn waxtu walla yuy sax ëpp 7 fan, du rekk « am doole » : yelloo nañu consultation ngir wut siin bi.",
+				fr: "❌ Mythe : « Un fibrome, c'est le début d'un cancer. »\n✅ Réalité : Les fibromes sont bénins et ne se transforment pour ainsi dire jamais en cancer — d'où la règle, après une opération, de toujours faire analyser le fibrome retiré, par précaution systématique plutôt que par inquiétude particulière.\n\n❌ Mythe : « Avoir des fibromes signifie qu'il faut retirer l'utérus. »\n✅ Réalité : L'hystérectomie n'est qu'une option parmi d'autres, réservée à des cas précis. La myomectomie permet souvent de retirer les fibromes en conservant l'utérus et la fertilité.\n\n❌ Mythe : « Les fibromes empêchent toujours d'avoir des enfants. »\n✅ Réalité : Cela dépend de leur taille et surtout de leur localisation. Beaucoup de femmes avec des fibromes ont des grossesses sans problème.\n\n❌ Mythe : « Des règles très abondantes, c'est juste être une femme qui a des règles fortes. »\n✅ Réalité : Des règles qui trempent une protection en moins d'une heure ou qui durent plus de 7 jours ne sont pas juste « fortes » : elles méritent une consultation pour en chercher la cause.\n\n❌ Mythe : « Myome, fibrome, léiomyome : ce sont des maladies différentes. »\n✅ Réalité : Ce sont trois noms pour exactement la même chose — les médecins les utilisent de façon interchangeable.\n\n❌ Mythe : « Un fibrome peut disparaître tout seul si j'attends. »\n✅ Réalité : Avant la ménopause, un fibrome reste le plus souvent stable pendant des années sans disparaître spontanément (l'expulsion spontanée d'un fibrome pédiculé est rare). C'est surtout après la ménopause qu'une régression naturelle est habituelle.",
+				wo: "❌ Fen : « Fibrome, mooy tàmbalig cancer. »\n✅ Dëgg : Fibromes yi baax lañu te duñu mukk soppiku cancer — moo tax, ginnaaw opération, dañuy sax analysé fibrome bi ñu dindi, ngir aar rekk du ndax njort bu sax.\n\n❌ Fen : « Am fibromes day tekki war nañu dindi utérus bi. »\n✅ Dëgg : Hystérectomie benn wàll rekk la ci yeneen, ci cas yu wóor rekk. Myomectomie dafay dimbali dindi fibromes yi te des ak utérus bi ak fertilité.\n\n❌ Fen : « Fibromes dañuy tere saa su ne am doom. »\n✅ Dëgg : Dafay aju ci seen taille ak rawatina seen localisation. Jigéen yu bari yu am fibromes dañuy am gàtt bu ñàkk problème.\n\n❌ Fen : « Règles yu bari lool, mooy rekk jigéen ju am règles yu am doole. »\n✅ Dëgg : Règles yuy fees protection ci lu néew ci benn waxtu walla yuy sax ëpp 7 fan, du rekk « am doole » : yelloo nañu consultation ngir wut siin bi.\n\n❌ Fen : « Myome, fibrome, léiomyome : feebar yu wuute lañu. »\n✅ Dëgg : Ñatti tur lañu ngir benn mbir rekk — doktoor yi dañu leen jëfandikoo ci lu bokk.\n\n❌ Fen : « Fibrome mën na tas ci boppam su ma xaararee. »\n✅ Dëgg : Balaa ménopause, fibrome dafay sax stable diirub ay at te tasul ci boppam (génn ci boppam su fibrome pédiculé bare na ñàkk). Ginnaaw ménopause moo gën a am régression naturelle.",
+			},
+			{
+				type: 'heading',
+				fr: 'Fibromes, grossesse et ménopause',
+				wo: 'Fibromes, gàtt ak ménopause',
+			},
+			{
+				type: 'text',
+				fr: "Avoir un fibrome ne signifie pas renoncer à un projet de grossesse : dans la majorité des cas, les femmes concernées mènent leur grossesse à terme sans complication majeure, et beaucoup ne savent même pas qu'elles en portent un. Selon le type et la localisation, certains risques existent cependant : un fibrome sous-muqueux peut gêner la nidation de l'embryon et augmenter le risque de fausse couche précoce ; pendant la grossesse, les fibromes peuvent grossir sous l'effet des hormones, avec parfois des douleurs vives soudaines (nécrobiose aseptique), un risque d'accouchement prématuré ou de saignement après l'accouchement — surtout pour les fibromes sous-muqueux et intramuraux. Si tu as un projet de grossesse et des fibromes connus, ta gynécologue évaluera avec toi si une prise en charge est utile avant de concevoir, et un suivi rapproché sera mis en place. Après la ménopause, les fibromes régressent naturellement dans la plupart des cas, faute d'œstrogènes pour les stimuler — un traitement hormonal de la ménopause peut ralentir ce processus, ce qui vaut la peine d'en parler à ta gynécologue si tu y as recours.",
+				wo: "Am fibrome du tekki war a bàyyi projet gàtt : ci li ëpp, jigéen yi ame ko dañuy am gàtt gu mat te ñàkk njàqare bu réy, te bari ci ñoom xamuñu sax ne ame nañu ko. Ci lu dëppóo ak xeet ak localisation bi, yenn risque am nañu : fibrome sous-muqueux mën na jafe nidation embryon bi te yokk risque fausse couche bu gaaw ; ci diirub gàtt, fibromes yi mën nañu mag ci ndimbalu hormones, léegi ak mettit yu gaaw te metti (nécrobiose aseptique), risque accouchement bu gaaw walla deret ginnaaw accouchement — rawatina fibromes sous-muqueux ak intramurals. Su nga am projet gàtt te am fibromes, sa gynécologue dinga ko xool ak yaw ndax topptoo war na am balaa ëmb, te suivi bu jege dinañu ko def. Ginnaaw ménopause, fibromes yi dañuy wàññi ci seen bopp ci li ëpp, ndax amatuñu œstrogènes yuy leen jógloo — garab hormonal ménopause mën na wonewaat wàññi gi, moo tax baax na nga ko wax sa gynécologue su nga koy jëfandikoo.",
 			},
 			{
 				type: 'heading',
@@ -5960,9 +5985,24 @@ const BASE_ARTICLES: Article[] = [
 				wo: "Sage-femme walla médecin généraliste mën na la yóbbu ci échographie bu njëkk. Ngir topptoo ak dogal garab, consultation ak gynécologue lañu digal, rawatina su deret yi baree, su nga yëgee mettit, walla su nga am projet gàtt. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis consultation jege sa kër.",
 			},
 			{
+				type: 'list',
+				itemsFr: [
+					'Une anémie sévère liée à des saignements répétés : fatigue intense, vertiges, essoufflement, perte de cheveux',
+					'Une torsion d\'un fibrome pédiculé : douleur brutale et intense nécessitant une prise en charge en urgence',
+					'Une nécrobiose aseptique (nécrose d\'une partie du fibrome) : fièvre et douleurs vives',
+					'Une compression des organes voisins en cas de fibrome très volumineux (uretères, vessie)',
+				],
+				itemsWo: [
+					'Anémie bu metti yu aju ci deret yu delluwaat : sonn bu réy, xel buy wëndéelu, souffler bu jafe, kawar buy daanu',
+					'Torsion fibrome pédiculé : mettit bu gaaw te metti buy laaj jàppale bu gaaw',
+					'Nécrobiose aseptique (nécrose ci wenn wàllu fibrome bi) : tàngoor ak mettit yu gaaw',
+					'Compression organes yi ci wet su fibrome bi mag lool (uretères, vessie)',
+				],
+			},
+			{
 				type: 'warning',
-				fr: "Des saignements très abondants, une anémie (fatigue intense, essoufflement), un ventre qui grossit rapidement ou des douleurs persistantes méritent une consultation rapide.",
-				wo: "Deret bu bari lool, anémie (sonn bu réy, souffler bu jafe), biir buy rëy gaaw walla mettit buy yàgg war naa tax consultation bu gaaw.",
+				fr: "Des saignements très abondants, des signes d'anémie sévère, une douleur pelvienne brutale et intense, un ventre qui grossit rapidement ou une fièvre avec douleurs méritent une consultation rapide, voire un passage aux urgences.",
+				wo: "Deret bu bari lool, siin anémie bu metti, mettit pelvienne bu gaaw te metti, biir buy rëy gaaw walla tàngoor ak mettit war naa tax consultation bu gaaw, walla dem urgences.",
 			},
 		],
 	},
