@@ -38,6 +38,14 @@ export interface SavedQuestion {
   topicId?: number;
 }
 
+export interface DeclaredSymptom {
+  id: string;
+  timestamp: number;
+  flowId: string;
+  label: string;
+  qa: { question: string; answer: string }[];
+}
+
 interface ActionTrackingContextType {
   // Action tracking
   actions: TrackedAction[];
@@ -53,10 +61,15 @@ interface ActionTrackingContextType {
   addQuestion: (question: string, topic: string, topicId?: number) => void;
   removeQuestion: (id: string) => void;
   getQuestionsByTopic: (topic: string) => SavedQuestion[];
-  
+
+  // Symptômes déclarés dans le chatbot (une entrée par questionnaire de
+  // triage complété), pour la fiche de consultation.
+  declaredSymptoms: DeclaredSymptom[];
+  addDeclaredSymptom: (symptom: Omit<DeclaredSymptom, 'id' | 'timestamp'>) => void;
+
   // Next step
   nextStep: TrackedAction | Orientation | null;
-  
+
   // History
   clearHistory: () => void;
 }
@@ -67,27 +80,31 @@ export function ActionTrackingProvider({ children }: { children: React.ReactNode
   const [actions, setActions] = useState<TrackedAction[]>([]);
   const [orientations, setOrientations] = useState<Orientation[]>([]);
   const [savedQuestions, setSavedQuestions] = useState<SavedQuestion[]>([]);
+  const [declaredSymptoms, setDeclaredSymptoms] = useState<DeclaredSymptom[]>([]);
   const [isLoaded, setIsLoaded] = useState(false);
 
   const STORAGE_KEYS = {
     actions: 'saxalwer_tracked_actions',
     orientations: 'saxalwer_orientations',
     questions: 'saxalwer_saved_questions',
+    declaredSymptoms: 'saxalwer_declared_symptoms',
   };
 
   // Load from storage on mount
   useEffect(() => {
     const loadData = async () => {
       try {
-        const [actionsData, orientationsData, questionsData] = await Promise.all([
+        const [actionsData, orientationsData, questionsData, declaredSymptomsData] = await Promise.all([
           AsyncStorage.getItem(STORAGE_KEYS.actions),
           AsyncStorage.getItem(STORAGE_KEYS.orientations),
           AsyncStorage.getItem(STORAGE_KEYS.questions),
+          AsyncStorage.getItem(STORAGE_KEYS.declaredSymptoms),
         ]);
 
         if (actionsData) setActions(JSON.parse(actionsData));
         if (orientationsData) setOrientations(JSON.parse(orientationsData));
         if (questionsData) setSavedQuestions(JSON.parse(questionsData));
+        if (declaredSymptomsData) setDeclaredSymptoms(JSON.parse(declaredSymptomsData));
       } catch (error) {
         console.warn('Failed to load tracking data:', error);
       } finally {
@@ -170,6 +187,21 @@ export function ActionTrackingProvider({ children }: { children: React.ReactNode
     return savedQuestions.filter(q => q.topic === topic);
   };
 
+  const addDeclaredSymptom = async (symptom: Omit<DeclaredSymptom, 'id' | 'timestamp'>) => {
+    const newSymptom: DeclaredSymptom = {
+      ...symptom,
+      id: `symptom_${Date.now()}`,
+      timestamp: Date.now(),
+    };
+    const updated = [newSymptom, ...declaredSymptoms];
+    setDeclaredSymptoms(updated);
+    try {
+      await AsyncStorage.setItem(STORAGE_KEYS.declaredSymptoms, JSON.stringify(updated));
+    } catch (error) {
+      console.warn('Failed to save declared symptom:', error);
+    }
+  };
+
   // Calculate next step: prefer incomplete orientations, otherwise last action
   const nextStep = (() => {
     const incompleteOrientation = orientations.find(o => !o.completed);
@@ -181,11 +213,13 @@ export function ActionTrackingProvider({ children }: { children: React.ReactNode
     setActions([]);
     setOrientations([]);
     setSavedQuestions([]);
+    setDeclaredSymptoms([]);
     try {
       await Promise.all([
         AsyncStorage.removeItem(STORAGE_KEYS.actions),
         AsyncStorage.removeItem(STORAGE_KEYS.orientations),
         AsyncStorage.removeItem(STORAGE_KEYS.questions),
+        AsyncStorage.removeItem(STORAGE_KEYS.declaredSymptoms),
       ]);
     } catch (error) {
       console.warn('Failed to clear history:', error);
@@ -204,6 +238,8 @@ export function ActionTrackingProvider({ children }: { children: React.ReactNode
       addQuestion: () => {},
       removeQuestion: () => {},
       getQuestionsByTopic: () => [],
+      declaredSymptoms: [],
+      addDeclaredSymptom: () => {},
       nextStep: null,
       clearHistory: () => {},
     };
@@ -224,6 +260,8 @@ export function ActionTrackingProvider({ children }: { children: React.ReactNode
     addQuestion,
     removeQuestion,
     getQuestionsByTopic,
+    declaredSymptoms,
+    addDeclaredSymptom,
     nextStep,
     clearHistory,
   };
