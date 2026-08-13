@@ -37,11 +37,13 @@ import {
 import { ARTICLES, type Article } from '../data/articles';
 import { GLOSSARY } from '../data/glossary';
 import { PATHOLOGY_TRIGGERS } from '../data/pathologyTriggers';
+import { useActionTracking } from '../context/ActionTrackingContext';
 import {
     requestChatAssistantReply,
     streamChatAssistantReply,
     type ChatAssistantReply,
 } from '../utils/chatAssistantApi';
+import { downloadConsultationFiche } from '../utils/consultationFicheExport';
 import { transcribeAudio } from '../utils/transcribeAudio';
 import {
     detectSensitiveChatIntent,
@@ -115,6 +117,15 @@ type Message = {
   referToProfessional?: boolean;
   sources?: { title: string; url: string }[];
   urgencyLevel?: UrgencyLevel;
+  // Langue effective de CE message (détectée à partir du message de
+  // l'utilisatrice qui l'a déclenché), utilisée pour la lecture vocale et
+  // pour réafficher les puces de suivi dans la bonne langue quand elle
+  // diffère du réglage global de l'application. Absent sur les messages plus
+  // anciens (ex. message d'accueil) : on retombe alors sur le réglage global.
+  lang?: 'fr' | 'wo';
+  // Présent quand ce message propose de télécharger la fiche de consultation
+  // (symptômes + questions accumulés dans la conversation).
+  consultationFiche?: { symptomsCount: number; questionsCount: number };
 };
 
 type SymptomFlow = {
@@ -223,6 +234,88 @@ function advanceSymptomFlow(
  */
 const FLOW_CANCEL_PATTERN =
   /^\s*(stop|annuler?|laisse\s*tomber|non\s*merci|rien|c'est\s*bon|ça\s*va|autre\s*chose|bàyyi(\s*ko)?)\s*[.!]?\s*$/i;
+
+/**
+ * Mots-marqueurs wolof suffisamment distinctifs pour ne quasiment jamais
+ * apparaître dans une phrase française courante (pronoms/particules wolof,
+ * pas des emprunts au français). Sert à détecter dans QUELLE langue
+ * l'utilisatrice vient d'écrire, pour que l'assistante réponde dans cette
+ * langue plutôt que de suivre uniquement le réglage global de l'application
+ * — le français et le wolof se mélangeant souvent en pratique, un seul mot
+ * isolé n'est pas un signal assez fort (cf. detectMessageLanguage).
+ */
+const WOLOF_MARKERS =
+  /\b(naka|dëgg|degg|jàng|jang|xamul|dama|damay|nga|nañu|ngeen|ndax|waaw|déedéet|deedeet|bëgg|begg|bëggoon|soxla|mën|men|dinaa|dinga|dafa|dañu|leegi|léegi|jigéen|jigeen|góor|goor|doom|yaram|feebar|garab|liggéey|jamono|kañ|xool|laaj|wax|waxtaan|sama|seen|bopp|kenn|lépp|itam|walla|rekk|ci\s+kaw|ci\s+suuf|bu\s+baax|bu\s+bon|lu\s+bon|lu\s+baax)\b/i;
+
+/**
+ * Détection légère de la langue d'un message (français / wolof) : renvoie
+ * `true` (wolof), `false` (français) ou `null` si le signal est trop faible
+ * (message court, purement numérique, ou aucun marqueur net) — dans ce cas
+ * l'appelant garde la langue de la conversation en cours plutôt que de
+ * trancher à tort.
+ */
+function detectMessageLanguage(text: string): boolean | null {
+  const trimmed = text.trim();
+  if (trimmed.length < 6 || /^[\d\s.,!?;:()%€/+-]+$/.test(trimmed)) {
+    return null;
+  }
+  const woloMatches = trimmed.match(new RegExp(WOLOF_MARKERS, 'gi'))?.length ?? 0;
+  // Deux marqueurs distincts suffisent à conclure au wolof ; en dessous, on
+  // laisse l'appelant retomber sur la langue déjà en cours.
+  return woloMatches >= 2 ? true : null;
+}
+
+/**
+ * Le texte principal d'un message est déjà rédigé dans la langue détectée
+ * (generateResponse/generateLocalResponse en tiennent compte via leur
+ * paramètre overrideWo). Les puces de suivi et les cartes d'article, elles,
+ * stockent les DEUX langues et ne sont résolues qu'à l'affichage, avec le
+ * réglage global de l'application (`wo` du composant) — pas la langue de ce
+ * tour. Quand les deux diffèrent, on permute ici fr/wo sur une copie
+ * superficielle du message pour que l'affichage retombe quand même sur la
+ * bonne langue, sans toucher au code de rendu ni à getAdaptiveFollowUpOptions.
+ */
+function relabelMessageForLanguage(message: Message, turnWo: boolean, appWo: boolean): Message {
+  if (turnWo === appWo) {
+    return { ...message, lang: turnWo ? 'wo' : 'fr' };
+  }
+  return {
+    ...message,
+    lang: turnWo ? 'wo' : 'fr',
+    followUpOptions: message.followUpOptions?.map((option) => ({
+      ...option,
+      fr: option.wo,
+      wo: option.fr,
+    })),
+    articles: message.articles?.map((article) => ({
+      ...article,
+      title: article.titleWo,
+      titleWo: article.title,
+      category: article.categoryWo,
+      categoryWo: article.category,
+    })),
+  };
+}
+
+/**
+ * Déclenche le mode « fiche de consultation » : l'assistante liste les
+ * symptômes déjà calibrés (via le questionnaire habituel) et les questions
+ * libres accumulées, propose de les compléter, puis génère un PDF
+ * téléchargeable à présenter au médecin. FR + amorce wolof.
+ */
+const FICHE_REQUEST_PATTERN =
+  /\b(fiche( de)?( consultation| m[ée]decin)?|r[ée]sum[ée].*(m[ée]decin|consultation)|pr[ée]parer?.*(ma |une )?consultation|liste(r)?.*mes sympt[ôo]mes|carnet de (consultation|sant[ée])|pr[ée]senter?.*(m[ée]decin)|t[ée]l[ée]charger?.*(ma |la )?fiche|g[ée]n[èe]re?.*(ma |la )?fiche|ajouter?.*(un sympt[ôo]me|une question|une fiche)|bindal sama fiche|waajal sama xayma)\b/i;
+
+/**
+ * Message signalant la fin de la liste, dans le mode fiche : soit une clôture
+ * explicite (« terminé », « c'est tout »), soit un nouvel appel direct à
+ * générer la fiche.
+ */
+const FICHE_DONE_PATTERN =
+  /^\s*(c'est (tout|bon|pr[êe]t)|termin[ée]e?|voil[àa]|c'est fini|rien d'autre|non merci|set na)\s*[.!]?\s*$|g[ée]n[èe]re?.*(ma |la )?fiche|defar.*fiche/i;
+
+/** Topic (interne, non affiché) sous lequel les doutes/questions listés en mode fiche sont enregistrés. */
+const FICHE_QUESTION_TOPIC = 'Fiche de consultation';
 
 /**
  * Marqueur de signalement à la première personne : distingue « j'ai des
@@ -1973,6 +2066,7 @@ export default function ChatScreen() {
     sensitiveOrientation,
   } = useApp();
   const wo = language === 'wo';
+  const { declaredSymptoms, addDeclaredSymptom, savedQuestions, addQuestion } = useActionTracking();
   const lifeStage = inferLifeStage(personalization, lifeSituation, selectedGoals);
   const chipCategories = React.useMemo(
     () => getAdaptiveChipCategories(personalization, lifeStage, wo),
@@ -1991,6 +2085,7 @@ export default function ChatScreen() {
   const [aiConsent, setAiConsent] = useState<boolean | null>(null);
   const [isTyping, setIsTyping] = useState(false);
   const [showChips, setShowChips] = useState(true);
+  const [isFicheDownloading, setIsFicheDownloading] = useState(false);
   const [activeChipCat, setActiveChipCat] = useState(0);
   const [pendingImage, setPendingImage] = useState<string | null>(null);
   const [playingMsgId, setPlayingMsgId] = useState<string | null>(null);
@@ -2023,6 +2118,14 @@ export default function ChatScreen() {
     saved: { flow: SymptomFlow; answers: (string | null)[] };
   } | null>(null);
   const pendingTopicRef = useRef<string | null>(null);
+  // Mode « fiche de consultation » : tant qu'actif, tout message qui n'est
+  // ni un symptôme reconnu ni une clôture est mémorisé comme question/doute
+  // à ajouter à la fiche. ficheFlowResumeRef mémorise qu'il faut relancer ce
+  // mode juste après la fin d'un questionnaire de symptôme démarré pendant
+  // l'écoute (le symptôme lui-même est capté séparément, via
+  // addDeclaredSymptom, au moment où son questionnaire se termine).
+  const ficheFlowRef = useRef<boolean>(false);
+  const ficheFlowResumeRef = useRef<boolean>(false);
   const getFirstName = useCallback(() => {
     const fullName = userProfile.name?.trim();
     if (!fullName) {
@@ -2344,8 +2447,13 @@ export default function ChatScreen() {
 
       stopTTS();
       setPlayingMsgId(message.id);
+      // Accent adapté à la langue effective DE CE MESSAGE (détectée depuis le
+      // message de l'utilisatrice qui l'a déclenché) plutôt qu'au réglage
+      // global, quand elle est connue — les messages plus anciens (sans
+      // `lang`, ex. l'accueil) retombent sur le réglage de l'application.
+      const messageWo = message.lang ? message.lang === 'wo' : wo;
       Speech.speak(message.text, {
-        language: wo ? 'fr-SN' : 'fr-FR',
+        language: messageWo ? 'fr-SN' : 'fr-FR',
         rate: 0.9,
         onDone: () => setPlayingMsgId(null),
         onStopped: () => setPlayingMsgId(null),
@@ -2367,7 +2475,13 @@ export default function ChatScreen() {
   }, [messages, oralMode, callModeActive, pendingBotSpeechId, speakMessage]);
 
   const generateLocalResponse = useCallback(
-    (userText: string, imageUri?: string): Message => {
+    (userText: string, imageUri?: string, overrideWo: boolean = wo): Message => {
+      // Répond dans la langue détectée du message plutôt que d'imposer le
+      // réglage global de l'application (cf. detectMessageLanguage, appelé
+      // par appendUserMessage / le gestionnaire vocal) : cette ligne masque
+      // volontairement le `wo` du composant pour le reste de la fonction —
+      // toutes les branches ci-dessous en héritent sans autre changement.
+      const wo = overrideWo;
       const adaptText = (
         text: string,
         options?: Omit<AdaptiveResponseOptions, 'text'>
@@ -2446,6 +2560,102 @@ export default function ChatScreen() {
             sensitiveOrientation
           ),
         };
+      }
+
+      // Fiche de consultation : mode dédié pour lister symptômes et
+      // questions/doutes à présenter au médecin, puis générer un PDF
+      // téléchargeable. Toujours après la sécurité clinique (jamais
+      // prioritaire dessus) et désactivé tant qu'un questionnaire de
+      // symptôme est en cours, pour ne jamais lui couper la parole — cf.
+      // finalizeSymptomFlowWithFicheResume plus bas, qui relance ce mode une
+      // fois ce symptôme traité.
+      const buildFicheRecapText = (): string => {
+        const totalSymptoms = declaredSymptoms.length;
+        const totalQuestions = savedQuestions.length;
+        const symptomLabels = declaredSymptoms.slice(0, 5).map((symptom) => symptom.label);
+        const parts: string[] = [];
+        if (totalSymptoms === 0 && totalQuestions === 0) {
+          parts.push(wo ? 'Sa fiche amagul dara léegi.' : 'Ta fiche est encore vide.');
+        } else {
+          parts.push(
+            wo
+              ? `Sa fiche am na ${totalSymptoms} symptôme ak ${totalQuestions} laaj/doute.`
+              : `Ta fiche contient ${totalSymptoms} symptôme(s) et ${totalQuestions} question(s)/doute(s).`
+          );
+          if (symptomLabels.length > 0) {
+            parts.push(`${wo ? 'Symptômes' : 'Symptômes'} : ${symptomLabels.join(', ')}.`);
+          }
+        }
+        parts.push(
+          wo
+            ? 'Man nga yokk beneen symptôme walla laaj, walla télécharger sa fiche léegi.'
+            : 'Tu peux encore ajouter un symptôme ou une question, ou télécharger ta fiche maintenant.'
+        );
+        return parts.join(' ');
+      };
+
+      if (FICHE_REQUEST_PATTERN.test(userText) && !ficheFlowRef.current && !symptomFlowRef.current) {
+        const totalSymptoms = declaredSymptoms.length;
+        const totalQuestions = savedQuestions.length;
+        if (totalSymptoms === 0 && totalQuestions === 0) {
+          ficheFlowRef.current = true;
+          return {
+            id: `bot-${Date.now()}`,
+            role: 'bot',
+            text: adaptText(
+              wo
+                ? 'Waaw, dinaa la dimbali defar sa fiche. Wax ma sa laaj ak doute yu ngay bëgg wax doktoor bi, walla sa symptômes (dinaa la laaj ay detail ci kenn ki, kenn ci kenn). Bu nga paree, wax "terminé".'
+                : "Bien sûr, je peux t'aider à préparer ta fiche. Dis-moi tes questions ou doutes à poser au médecin, ou décris tes symptômes un par un — je te poserai quelques questions pour préciser chacun. Quand tu as terminé, dis « terminé »."
+            ),
+          };
+        }
+        return {
+          id: `bot-${Date.now()}`,
+          role: 'bot',
+          text: adaptText(buildFicheRecapText()),
+          consultationFiche: { symptomsCount: totalSymptoms, questionsCount: totalQuestions },
+          followUpOptions: [
+            { fr: 'Ajouter un symptôme ou une question', wo: 'Yokk beneen symptôme walla laaj' },
+          ],
+        };
+      }
+
+      if (ficheFlowRef.current && !symptomFlowRef.current) {
+        if (FICHE_DONE_PATTERN.test(userText)) {
+          ficheFlowRef.current = false;
+          const totalSymptoms = declaredSymptoms.length;
+          const totalQuestions = savedQuestions.length;
+          return {
+            id: `bot-${Date.now()}`,
+            role: 'bot',
+            text: adaptText(buildFicheRecapText()),
+            consultationFiche:
+              totalSymptoms > 0 || totalQuestions > 0
+                ? { symptomsCount: totalSymptoms, questionsCount: totalQuestions }
+                : undefined,
+          };
+        }
+        if (matchSymptomFlow(userText)) {
+          // Un symptôme précis est mieux traité par le questionnaire habituel
+          // (durée, intensité...) : on sort du mode d'écoute et on laisse la
+          // suite de la fonction matcher ce flux normalement plus bas — le
+          // mode fiche sera relancé une fois ce symptôme traité.
+          ficheFlowRef.current = false;
+          ficheFlowResumeRef.current = true;
+        } else {
+          void addQuestion(userText.trim(), FICHE_QUESTION_TOPIC);
+          return {
+            id: `bot-${Date.now()}`,
+            role: 'bot',
+            text: adaptText(
+              wo
+                ? 'Noté ci sa fiche. Am nga beneen laaj walla doute ? Wax ma ko, walla wax "terminé" ngir ma defar sa fiche.'
+                : 'Noté pour ta fiche. As-tu une autre question ou un doute à ajouter ? Dis-le-moi, ou dis « terminé » quand tu as fini.',
+              { topic: 'symptom' }
+            ),
+            followUpOptions: [{ fr: 'Terminé, prépare ma fiche', wo: 'Set na, defar sama fiche' }],
+          };
+        }
       }
 
       const sensitiveIntent = detectSensitiveChatIntent(userText);
@@ -2566,6 +2776,17 @@ export default function ChatScreen() {
       // soit après les avoir posées une à une, ou immédiatement si le
       // premier message les couvrait déjà toutes.
       const finalizeSymptomFlow = (flow: SymptomFlow, answers: (string | null)[]): Message => {
+        // Capture pour la fiche de consultation : dès que le questionnaire
+        // est complet, on mémorise le symptôme et ses réponses — quelle que
+        // soit l'issue calculée plus bas, y compris rassurante — pour que
+        // l'utilisatrice le retrouve dans sa fiche à présenter au médecin.
+        const questionsForCapture = wo ? flow.questionsWo : flow.questionsFr;
+        void addDeclaredSymptom({
+          flowId: flow.id,
+          label: wo ? flow.labelWo : flow.labelFr,
+          qa: questionsForCapture.map((question, index) => ({ question, answer: answers[index] ?? '' })),
+        });
+
         // Le parcours conception a sa propre synthèse, rassurante et graduée
         // dans le temps : la formule générique collerait « ressemble à
         // infertilité » même après 3 mois d'essais, ce qui est alarmiste et
@@ -2638,6 +2859,24 @@ export default function ChatScreen() {
         };
       };
 
+      // Enrobe finalizeSymptomFlow : si ce symptôme a été décrit pendant le
+      // mode « fiche de consultation » (ficheFlowResumeRef posé plus bas),
+      // relance ce mode juste après la synthèse habituelle, pour que
+      // l'utilisatrice puisse enchaîner sur un autre symptôme ou une autre
+      // question sans avoir à redire « fiche ».
+      const finalizeSymptomFlowWithFicheResume = (flow: SymptomFlow, answers: (string | null)[]): Message => {
+        const message = finalizeSymptomFlow(flow, answers);
+        if (!ficheFlowResumeRef.current) {
+          return message;
+        }
+        ficheFlowResumeRef.current = false;
+        ficheFlowRef.current = true;
+        const invite = wo
+          ? 'Am nga beneen symptôme walla laaj/doute ngir sa fiche ? Wax ma ko, walla wax "terminé" ngir ma defar sa fiche.'
+          : 'As-tu un autre symptôme ou une autre question/doute pour ta fiche ? Dis-le-moi, ou dis « terminé » pour que je prépare ta fiche.';
+        return { ...message, text: `${message.text}\n\n${invite}` };
+      };
+
       // Pose une question du questionnaire, avec ses puces de réponse rapide
       // le cas échéant (index-aligné sur flow.quickReplies).
       const askFlowQuestion = (flow: SymptomFlow, pendingIndex: number, introFr: string, introWo: string): Message => ({
@@ -2660,7 +2899,7 @@ export default function ChatScreen() {
           const initialAnswers = applyDetectors(newFlow, sourceText, getProfilePrefill(newFlow));
           const pendingIndex = nextPendingQuestionIndex(initialAnswers);
           if (pendingIndex === -1) {
-            return finalizeSymptomFlow(newFlow, initialAnswers);
+            return finalizeSymptomFlowWithFicheResume(newFlow, initialAnswers);
           }
           symptomFlowRef.current = { flow: newFlow, answers: initialAnswers };
           return askFlowQuestion(
@@ -2739,7 +2978,7 @@ export default function ChatScreen() {
         }
 
         symptomFlowRef.current = null;
-        return finalizeSymptomFlow(flow, updatedAnswers);
+        return finalizeSymptomFlowWithFicheResume(flow, updatedAnswers);
       }
 
       if (/\b(trouver.*professionnel|centre.*santé|tabax|médecin|gynéco|hôpital|seet.*kër|seet.*tabax)\b/i.test(userText)) {
@@ -2809,14 +3048,14 @@ export default function ChatScreen() {
         // aurait demandé (lieu, durée, intensité...) : on conclut directement.
         if (pendingIndex === -1) {
           symptomFlowRef.current = null;
-          return finalizeSymptomFlow(matchedFlow, initialAnswers);
+          return finalizeSymptomFlowWithFicheResume(matchedFlow, initialAnswers);
         }
 
         // Un signal de gravité est déjà présent dès le premier message : pas
         // de temporisation, on donne tout de suite la synthèse d'orientation.
         if (matchedFlow.severePattern.test(userText)) {
           symptomFlowRef.current = null;
-          return finalizeSymptomFlow(matchedFlow, initialAnswers);
+          return finalizeSymptomFlowWithFicheResume(matchedFlow, initialAnswers);
         }
 
         const questions = wo ? matchedFlow.questionsWo : matchedFlow.questionsFr;
@@ -3000,6 +3239,9 @@ export default function ChatScreen() {
       };
     },
     [
+      addDeclaredSymptom,
+      addQuestion,
+      declaredSymptoms,
       discreteMode,
       findRelevantArticles,
       getProfilePrefill,
@@ -3008,6 +3250,7 @@ export default function ChatScreen() {
       buildExplanationText,
       lifeStage,
       personalization,
+      savedQuestions,
       sensitiveOrientation,
       userProfile,
       wo,
@@ -3059,8 +3302,12 @@ export default function ChatScreen() {
     (
       reply: ChatAssistantReply,
       fallbackArticles: Article[],
-      fallbackLocationTags: string[] | null
+      fallbackLocationTags: string[] | null,
+      overrideWo: boolean = wo
     ): Message => {
+      // cf. generateLocalResponse : langue détectée du message plutôt que le
+      // réglage global.
+      const wo = overrideWo;
       const matchedArticles = reply.articleIds
         .map((id) => ARTICLES.find((article) => article.id === id))
         .filter((article): article is Article => Boolean(article));
@@ -3135,12 +3382,13 @@ export default function ChatScreen() {
     async (
       messageText: string,
       articleCandidates: Article[],
-      imageUri?: string
+      imageUri?: string,
+      overrideWo: boolean = wo
     ): Promise<ChatAssistantReply | null> => {
       try {
         return await requestChatAssistantReply({
           message: messageText,
-          language: wo ? 'wo' : 'fr',
+          language: overrideWo ? 'wo' : 'fr',
           lifeStage,
           discreteMode,
           recentMessages: buildRecentMessagesForAssistant(messageText, imageUri),
@@ -3175,13 +3423,14 @@ export default function ChatScreen() {
       messageText: string,
       articleCandidates: Article[],
       imageUri: string | undefined,
-      onDelta: (text: string) => void
+      onDelta: (text: string) => void,
+      overrideWo: boolean = wo
     ): Promise<ChatAssistantReply | null> => {
       try {
         return await streamChatAssistantReply(
           {
             message: messageText,
-            language: wo ? 'wo' : 'fr',
+            language: overrideWo ? 'wo' : 'fr',
             lifeStage,
             discreteMode,
             recentMessages: buildRecentMessagesForAssistant(messageText, imageUri),
@@ -3223,8 +3472,13 @@ export default function ChatScreen() {
     async (
       userText: string,
       imageUri?: string,
-      onDelta?: (text: string) => void
+      onDelta?: (text: string) => void,
+      overrideWo: boolean = wo
     ): Promise<Message> => {
+      // cf. generateLocalResponse : masque le `wo` du composant pour que
+      // toute cette fonction (et les appels qu'elle fait plus bas) réponde
+      // dans la langue détectée du message plutôt que le réglage global.
+      const wo = overrideWo;
       const sensitiveIntent = detectSensitiveChatIntent(userText);
       const matchedFlow = matchSymptomFlow(userText);
       const definition = findDefinition(userText);
@@ -3244,16 +3498,20 @@ export default function ChatScreen() {
         Boolean(pendingSwitchRef.current) ||
         Boolean(definition) ||
         isDirectLocationRequest ||
-        (symptomFlowRef.current && FLOW_CANCEL_PATTERN.test(userText))
+        (symptomFlowRef.current && FLOW_CANCEL_PATTERN.test(userText)) ||
+        // Fiche de consultation : mode déterministe (listing local, jamais
+        // envoyé à l'assistante distante) — cf. generateLocalResponse.
+        Boolean(ficheFlowRef.current) ||
+        FICHE_REQUEST_PATTERN.test(userText)
       ) {
-        return generateLocalResponse(userText, imageUri);
+        return generateLocalResponse(userText, imageUri, wo);
       }
 
       const activeFlow = symptomFlowRef.current;
       if (activeFlow && detectTopicSwitch(activeFlow.flow, activeFlow.answers, userText)) {
         // Changement de sujet : generateLocalResponse est seul dépositaire de
         // cette logique (offre de switch, état pendingSwitchRef).
-        return generateLocalResponse(userText, imageUri);
+        return generateLocalResponse(userText, imageUri, wo);
       }
       if (activeFlow) {
         const updatedAnswers = advanceSymptomFlow(activeFlow.flow, activeFlow.answers, userText);
@@ -3261,7 +3519,7 @@ export default function ChatScreen() {
         // on passe directement à la synthèse (assistante ou repli local) au
         // lieu de reposer les autres questions restées facultatives.
         if (!activeFlow.refineOnce && nextPendingQuestionIndex(updatedAnswers) !== -1) {
-          return generateLocalResponse(userText, imageUri);
+          return generateLocalResponse(userText, imageUri, wo);
         }
 
         // Toutes les questions sont couvertes : le palier local (pathologie
@@ -3288,24 +3546,44 @@ export default function ChatScreen() {
         ].join('\n');
 
         const reply = onDelta
-          ? (await tryAssistantReplyStreaming(synthesisMessage, flowArticles, imageUri, onDelta)) ??
-            (await tryAssistantReply(synthesisMessage, flowArticles, imageUri))
-          : await tryAssistantReply(synthesisMessage, flowArticles, imageUri);
+          ? (await tryAssistantReplyStreaming(synthesisMessage, flowArticles, imageUri, onDelta, wo)) ??
+            (await tryAssistantReply(synthesisMessage, flowArticles, imageUri, wo))
+          : await tryAssistantReply(synthesisMessage, flowArticles, imageUri, wo);
         if (reply) {
           symptomFlowRef.current = null;
+          // Capture pour la fiche de consultation, symétrique à
+          // finalizeSymptomFlow côté local : uniquement ici (issue confirmée
+          // via l'assistante), pas plus haut, pour ne jamais dupliquer
+          // l'entrée si l'appel échoue et retombe sur generateLocalResponse
+          // (qui capture alors lui-même via finalizeSymptomFlowWithFicheResume).
+          void addDeclaredSymptom({
+            flowId: activeFlow.flow.id,
+            label: wo ? activeFlow.flow.labelWo : activeFlow.flow.labelFr,
+            qa: questions.map((question, index) => ({ question, answer: updatedAnswers[index] ?? '' })),
+          });
           const flooredSeverity = maxUrgency(floorUrgency, reply.severity);
           const needsReferral =
             flooredSeverity === 'consultation' ||
             flooredSeverity === 'prioritaire' ||
             flooredSeverity === 'urgence';
-          return buildGenerativeMessage(
+          const message = buildGenerativeMessage(
             { ...reply, severity: flooredSeverity },
             flowArticles,
-            needsReferral ? activeFlow.flow.locationTags : null
+            needsReferral ? activeFlow.flow.locationTags : null,
+            wo
           );
+          if (!ficheFlowResumeRef.current) {
+            return message;
+          }
+          ficheFlowResumeRef.current = false;
+          ficheFlowRef.current = true;
+          const invite = wo
+            ? 'Am nga beneen symptôme walla laaj/doute ngir sa fiche ? Wax ma ko, walla wax "terminé" ngir ma defar sa fiche.'
+            : 'As-tu un autre symptôme ou une autre question/doute pour ta fiche ? Dis-le-moi, ou dis « terminé » pour que je prépare ta fiche.';
+          return { ...message, text: `${message.text}\n\n${invite}` };
         }
 
-        return generateLocalResponse(userText, imageUri);
+        return generateLocalResponse(userText, imageUri, wo);
       }
 
       if (matchedFlow) {
@@ -3316,23 +3594,24 @@ export default function ChatScreen() {
         // directement" ici revenait à citer des articles ciblés (ex.
         // endométriose) dès le premier message vague, sans avoir posé une
         // seule question — l'inverse de ce qu'un triage doit faire.
-        return generateLocalResponse(userText, imageUri);
+        return generateLocalResponse(userText, imageUri, wo);
       }
 
       const fallbackArticles = findRelevantArticles(userText);
       const fallbackLocationTags = detectLocationTags(userText);
 
       const reply = onDelta
-        ? (await tryAssistantReplyStreaming(userText, fallbackArticles, imageUri, onDelta)) ??
-          (await tryAssistantReply(userText, fallbackArticles, imageUri))
-        : await tryAssistantReply(userText, fallbackArticles, imageUri);
+        ? (await tryAssistantReplyStreaming(userText, fallbackArticles, imageUri, onDelta, wo)) ??
+          (await tryAssistantReply(userText, fallbackArticles, imageUri, wo))
+        : await tryAssistantReply(userText, fallbackArticles, imageUri, wo);
       if (reply) {
-        return buildGenerativeMessage(reply, fallbackArticles, fallbackLocationTags);
+        return buildGenerativeMessage(reply, fallbackArticles, fallbackLocationTags, wo);
       }
 
-      return generateLocalResponse(userText, imageUri);
+      return generateLocalResponse(userText, imageUri, wo);
     },
     [
+      addDeclaredSymptom,
       buildGenerativeMessage,
       tryAssistantReplyStreaming,
       findRelevantArticles,
@@ -3352,6 +3631,10 @@ export default function ChatScreen() {
         text: text || (wo ? 'Nataal yonnee' : 'Photo envoyee'),
         imageUri,
       };
+      // Répondre dans la langue employée par l'utilisatrice plutôt que
+      // suivre uniquement le réglage global : detectMessageLanguage retombe
+      // sur `wo` (langue de l'application) si le signal est trop faible.
+      const turnWo = detectMessageLanguage(text) ?? wo;
 
       setMessages((prev) => [...prev, userMessage]);
       setShowChips(false);
@@ -3379,7 +3662,8 @@ export default function ChatScreen() {
             );
           };
 
-          const botMessage = await generateResponse(text, imageUri, onDelta);
+          const rawBotMessage = await generateResponse(text, imageUri, onDelta, turnWo);
+          const botMessage = relabelMessageForLanguage(rawBotMessage, turnWo, wo);
           setPendingBotSpeechId(botMessage.id);
           setMessages((prev) =>
             streamId
@@ -3407,6 +3691,27 @@ export default function ChatScreen() {
       appendUserMessage(text || (wo ? 'Nataal' : 'Photo'), imageUri);
     },
     [appendUserMessage, input, pendingImage, wo]
+  );
+
+  const handleDownloadConsultationFiche = useCallback(
+    async (message: Message) => {
+      if (isFicheDownloading) {
+        return;
+      }
+      setIsFicheDownloading(true);
+      try {
+        const ficheWo = message.lang ? message.lang === 'wo' : wo;
+        await downloadConsultationFiche(declaredSymptoms, savedQuestions, ficheWo);
+      } catch {
+        notify(
+          wo ? 'Njumte' : 'Erreur',
+          wo ? 'Mënula defar fiche bi.' : 'Impossible de générer la fiche pour le moment.'
+        );
+      } finally {
+        setIsFicheDownloading(false);
+      }
+    },
+    [declaredSymptoms, isFicheDownloading, savedQuestions, wo]
   );
 
   const handlePickImage = useCallback(async () => {
@@ -3541,17 +3846,22 @@ export default function ChatScreen() {
               )
             );
 
-            const botMessage = await generateResponse(transcription);
-            const withSheetOption: Message = {
-              ...botMessage,
-              followUpOptions: [
-                {
-                  fr: 'Mets ma question par écrit pour ma consultation',
-                  wo: 'Bindal sama laaj ngir sama consultation',
-                },
-                ...(botMessage.followUpOptions ?? []),
-              ].slice(0, 4),
-            };
+            const turnWo = detectMessageLanguage(transcription) ?? wo;
+            const rawBotMessage = await generateResponse(transcription, undefined, undefined, turnWo);
+            const withSheetOption: Message = relabelMessageForLanguage(
+              {
+                ...rawBotMessage,
+                followUpOptions: [
+                  {
+                    fr: 'Mets ma question par écrit pour ma consultation',
+                    wo: 'Bindal sama laaj ngir sama consultation',
+                  },
+                  ...(rawBotMessage.followUpOptions ?? []),
+                ].slice(0, 4),
+              },
+              turnWo,
+              wo
+            );
             setPendingBotSpeechId(withSheetOption.id);
             setMessages((prev) => [...prev, withSheetOption]);
             setIsTyping(false);
@@ -3966,6 +4276,29 @@ export default function ChatScreen() {
                       <MaterialCommunityIcons name="stethoscope" size={14} color={C.terracotta} />
                       <Text style={styles.referralText}>Consultation médicale recommandée</Text>
                     </View>
+                  ) : null}
+
+                  {message.consultationFiche ? (
+                    <Pressable
+                      style={[styles.ficheDownloadButton, isFicheDownloading && styles.ficheDownloadButtonDisabled]}
+                      onPress={() => handleDownloadConsultationFiche(message)}
+                      disabled={isFicheDownloading}
+                      accessibilityRole="button"
+                      accessibilityLabel={wo ? 'Télécharger sama fiche' : 'Télécharger ma fiche'}
+                    >
+                      <MaterialCommunityIcons
+                        name={isFicheDownloading ? 'loading' : 'file-download-outline'}
+                        size={18}
+                        color={C.white}
+                      />
+                      <Text style={styles.ficheDownloadButtonText}>
+                        {isFicheDownloading
+                          ? (wo ? 'Ap defar...' : 'Génération...')
+                          : (wo
+                              ? `Télécharger sama fiche (${message.consultationFiche.symptomsCount + message.consultationFiche.questionsCount})`
+                              : `Télécharger ma fiche (${message.consultationFiche.symptomsCount + message.consultationFiche.questionsCount})`)}
+                      </Text>
+                    </Pressable>
                   ) : null}
 
                   {message.articles?.length ? (
@@ -4661,6 +4994,26 @@ const styles = StyleSheet.create({
     color: C.terracotta,
     fontSize: 11,
     fontWeight: '600',
+  },
+  ficheDownloadButton: {
+    marginTop: 8,
+    maxWidth: '90%',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    backgroundColor: C.copper,
+    borderRadius: 12,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+  },
+  ficheDownloadButtonDisabled: {
+    opacity: 0.6,
+  },
+  ficheDownloadButtonText: {
+    color: C.white,
+    fontSize: 13,
+    fontWeight: '700',
   },
   articleList: {
     marginTop: 8,
