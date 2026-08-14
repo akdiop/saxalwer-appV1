@@ -319,35 +319,51 @@ function getPersonalizedSuggestions(
   return [primary, ...pair].slice(0, 3);
 }
 
+// Témoignages anonymisés : pas de prénom ni d'initiale identifiante, seulement
+// un rôle générique + âge + ville. L'ordre est mélangé à chaque montée de
+// l'écran (voir shuffledTestimonials) pour ne pas toujours mettre le même
+// témoignage en avant.
 const TESTIMONIALS = [
   {
-    context: 'Étudiante, cycles irréguliers et douleurs difficiles à décrire',
+    id: 'cycle-symptomes',
     quote: 'Avant, je savais juste que j’avais mal, sans pouvoir l’expliquer. Avec SaxalWér, j’ai appris à observer mon cycle et à mettre des mots sur mes symptômes avant ma consultation.',
-    impact: 'Je me suis sentie plus écoutée, parce que j’arrivais enfin à raconter clairement ce que je vivais.',
-    author: 'Aminata',
-    initial: 'A',
+    quoteWo: 'Balaa, xamoon naa rekk ne dama’y metit, waaye mënuma ko leeral. Ak SaxalWér, jàng naa xool sama cycle ak wax sama symptôme yi bu baax balaa consultation bi.',
+    role: 'Étudiante',
+    roleWo: 'Jàngkat',
     age: '24 ans',
+    ageWo: '24 at',
     location: 'Dakar',
   },
   {
-    context: 'Mère de famille, téléphone souvent utilisé dans des espaces partagés',
+    id: 'mode-discret',
     quote: 'Le mode discret m’a beaucoup aidée pour consulter des sujets sensibles sans attirer l’attention, même quand je n’avais que quelques minutes seule.',
-    impact: 'J’ai retrouvé de l’intimité dans ma recherche d’informations et plus de liberté pour avancer à mon rythme.',
-    author: 'Fatou',
-    initial: 'F',
+    quoteWo: 'Mode nëbbu bi dimbali na ma lool ngir xool sujet yu sell te bañ a jàppandi, doonte dama amoon ay simili minit rekk sama bopp.',
+    role: 'Mère de famille',
+    roleWo: 'Yaay',
     age: '31 ans',
+    ageWo: '31 at',
     location: 'Thiès',
   },
   {
-    context: 'Commerçante, changements hormonaux et questions restées sans réponse',
+    id: 'menopause',
     quote: 'Quand la ménopause a commencé, j’étais perdue. SaxalWér m’a montré que c’est une transition, pas une fin. Les métaphores de la nature m’apaisent.',
-    impact: 'Je me sens moins seule, mieux préparée pour demander de l’aide et plus confiante dans mes décisions.',
-    author: 'Ndèye',
-    initial: 'N',
+    quoteWo: 'Bi ménopause tàmbalee, jaaxle naa. SaxalWér won na ma ne mooy transition, du muj. Léeral yu nature yi dana ma dal.',
+    role: 'Commerçante',
+    roleWo: 'Jaaykat',
     age: '42 ans',
+    ageWo: '42 at',
     location: 'Kaolack',
   },
 ];
+
+function shuffled<T>(items: T[]): T[] {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
 
 function firstName(fullName: string) {
   const trimmed = fullName.trim();
@@ -696,6 +712,10 @@ export default function HomeMainScreen() {
     [selectedAge, effectiveLifeSituation],
   );
   const lifeStageLabel = LIFE_STAGE_LABELS[lifeStage];
+
+  // Mélangé une seule fois par arrivée sur l'écran (pas à chaque re-render),
+  // pour ne pas toujours mettre le même témoignage en avant.
+  const visibleTestimonials = useMemo(() => shuffled(TESTIMONIALS), []);
 
   // Suggestions volontaires : jamais bloquantes, jamais répétées une fois
   // fermées. On ne les propose que si l'étape correspondante n'est ni
@@ -1240,16 +1260,20 @@ export default function HomeMainScreen() {
           </View>
         </View>
         <HorizontalScroll itemMinWidth={286} gap={14}>
-          {TESTIMONIALS.map((item) => (
-            <View key={item.author} style={[styles.testimonialCard, discreteMode && styles.discreteMask]}>
-              <Text style={styles.testimonialQuote}>&quot;{item.quote}&quot;</Text>
+          {visibleTestimonials.map((item) => (
+            <View key={item.id} style={[styles.testimonialCard, discreteMode && styles.discreteMask]}>
+              <Text style={styles.testimonialQuote}>
+                &quot;{language === 'wo' ? item.quoteWo : item.quote}&quot;
+              </Text>
               <View style={styles.testimonialFooter}>
                 <View style={styles.testimonialAvatar}>
-                  <Text style={styles.testimonialAvatarText}>{item.initial}</Text>
+                  <MaterialCommunityIcons name="account-outline" size={18} color="#FFFFFF" />
                 </View>
                 <View>
-                  <Text style={styles.testimonialAuthor}>{item.author} {item.initial}.</Text>
-                  <Text style={styles.testimonialMeta}>{item.age} · {item.location}</Text>
+                  <Text style={styles.testimonialAuthor}>{language === 'wo' ? item.roleWo : item.role}</Text>
+                  <Text style={styles.testimonialMeta}>
+                    {language === 'wo' ? item.ageWo : item.age} · {item.location}
+                  </Text>
                 </View>
               </View>
             </View>
@@ -1396,7 +1420,8 @@ export default function HomeMainScreen() {
                 accessibilityRole="button"
                 accessibilityLabel={language === 'wo' ? 'Bind' : 'Enregistrer'}
               >
-                <MaterialCommunityIcons name="content-save-outline" size={22} color={BASE.deepGreen} />
+                <MaterialCommunityIcons name="content-save-outline" size={18} color="#FFFFFF" />
+                <Text style={styles.sheetPrimaryText}>{language === 'wo' ? 'Bind' : 'Enregistrer'}</Text>
               </Pressable>
             </View>
           </View>
@@ -2028,11 +2053,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  testimonialAvatarText: {
-    color: '#FFFFFF',
-    fontSize: 14,
-    fontWeight: '700',
-  },
   testimonialAuthor: {
     fontSize: 13,
     color: BASE.deepGreen,
@@ -2238,6 +2258,9 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   sheetPrimaryButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
     paddingHorizontal: 16,
     paddingVertical: 10,
     borderRadius: 12,
