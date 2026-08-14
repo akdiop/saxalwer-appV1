@@ -14,7 +14,7 @@ import {
 } from 'react-native';
 
 import { Fonts } from '../constants/theme';
-import { useApp } from '../context/appcontext';
+import { useApp, type LifeSituation } from '../context/appcontext';
 import { ARTICLES, type Article } from '../data/articles';
 import { fetchArticleReadCounts } from '../utils/articleReads';
 import { getDiscreetTitle } from '../utils/discreetTitles';
@@ -33,12 +33,26 @@ const BASE = {
   softLine: 'rgba(26,60,52,0.08)',
 };
 
-const LIFE_STAGES = [
-  { label: 'Toutes', labelWo: 'Yépp', filter: 'all' },
-  { label: 'Découverte', labelWo: 'Sëttali', filter: 'young' },
-  { label: 'Maternité', labelWo: 'Yaay', filter: 'pregnant' },
-  { label: 'Plénitude', labelWo: 'Sellal', filter: 'mature' },
-] as const;
+// Remplace l'ancien filtre à 3 valeurs (article.stage: young/pregnant/mature),
+// bien trop grossier : une ado qui découvre son cycle, une utilisatrice de
+// contraception et une personne suivie pour une maladie chronique tombaient
+// toutes dans "Découverte", sans distinction. lifeSituations est le même
+// vocabulaire, déjà présent sur chaque article, qui pilote par ailleurs
+// l'onboarding et la personnalisation de l'accueil — donc déjà cohérent avec
+// le reste de l'appli plutôt qu'une nouvelle taxonomie inventée pour ce seul
+// filtre. 'prefer-not-say' est exclu : c'est une préférence de profil, pas
+// une situation de contenu.
+const LIFE_SITUATIONS: { fr: string; wo: string; value: LifeSituation | 'all' }[] = [
+  { fr: 'Toutes', wo: 'Yépp', value: 'all' },
+  { fr: 'Par curiosité', wo: 'Xam-xam', value: 'curious' },
+  { fr: 'Mon cycle', wo: 'Sama weer', value: 'cycles' },
+  { fr: 'Contraception', wo: 'Contraception', value: 'contraception' },
+  { fr: 'Projet bébé', wo: 'Bëgg am doom', value: 'trying' },
+  { fr: 'Grossesse', wo: 'Gàtt', value: 'pregnant' },
+  { fr: 'Post-partum', wo: 'Ginnaaw doom', value: 'postpartum' },
+  { fr: 'Ménopause', wo: 'Ménopause', value: 'menopause' },
+  { fr: 'Santé générale', wo: 'Wér gu yaatu', value: 'general' },
+];
 
 // Reflète le vrai statut de l'article (article.verified) au lieu d'un texte
 // figé "Vérification en cours" affiché sur toutes les fiches sans exception,
@@ -139,10 +153,11 @@ export default function LibraryScreen() {
   const wo = language === 'wo';
 
   const [activeTab, setActiveTab] = React.useState('Tout');
-  const [activeStage, setActiveStage] = React.useState('all');
+  const [activeSituation, setActiveSituation] = React.useState<LifeSituation | 'all'>('all');
   const [searchQuery, setSearchQuery] = React.useState(urlTag);
   const [searchFocused, setSearchFocused] = React.useState(false);
   const [categoryPickerOpen, setCategoryPickerOpen] = React.useState(false);
+  const [situationPickerOpen, setSituationPickerOpen] = React.useState(false);
   const blurTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Sur web, le blur de l'input se déclenche avant le clic sur une suggestion
@@ -228,7 +243,8 @@ export default function LibraryScreen() {
         return false;
       }
 
-      const matchesStage = activeStage === 'all' || a.stage === activeStage;
+      const matchesSituation =
+        activeSituation === 'all' || a.lifeSituations.includes(activeSituation);
       const normalizedTagFilter = normalizeSearchText(tagFilter);
       const normalizedSearch = normalizeSearchText(searchQuery);
       const matchesTag =
@@ -242,9 +258,9 @@ export default function LibraryScreen() {
         normalizeSearchText(a.description).includes(normalizedSearch) ||
         a.tags.some((t) => normalizeSearchText(t).includes(normalizedSearch));
 
-      return matchesStage && (tagFilter ? matchesTag : matchesSearch);
+      return matchesSituation && (tagFilter ? matchesTag : matchesSearch);
     });
-  }, [activeStage, activeTab, searchQuery, tagFilter, userProfile]);
+  }, [activeSituation, activeTab, searchQuery, tagFilter, userProfile]);
 
   const featuredArticle = React.useMemo(
     () => pickFeaturedArticle(ARTICLES, lifeSituation, selectedAge),
@@ -257,7 +273,7 @@ export default function LibraryScreen() {
   // dont les seuls articles correspondants sont "featured" (ex. "Ovulation")
   // se retrouvait donc sans aucun résultat visible malgré des correspondances réelles.
   const showFeatured =
-    activeTab === 'Tout' && activeStage === 'all' && !tagFilter && !searchQuery && !!featuredArticle;
+    activeTab === 'Tout' && activeSituation === 'all' && !tagFilter && !searchQuery && !!featuredArticle;
   const listArticles = filteredArticles.filter((a) => !(showFeatured && a.featured));
 
   const introCopy = wo
@@ -366,23 +382,45 @@ export default function LibraryScreen() {
         ) : null}
 
         <Text style={styles.filterLabel}>{wo ? 'Etapp ci dund' : 'Étape de vie'}</Text>
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.chipsRow}
+        <Pressable style={styles.categoryPicker} onPress={() => setSituationPickerOpen(true)}>
+          <Text style={styles.categoryPickerText}>
+            {getDiscreetTitle(wo ? (LIFE_SITUATIONS.find((s) => s.value === activeSituation)?.wo ?? activeSituation) : (LIFE_SITUATIONS.find((s) => s.value === activeSituation)?.fr ?? activeSituation), discreteMode)}
+          </Text>
+          <Ionicons name="chevron-down" size={18} color={BASE.cocoa} />
+        </Pressable>
+
+        <Modal
+          visible={situationPickerOpen}
+          transparent
+          animationType="fade"
+          onRequestClose={() => setSituationPickerOpen(false)}
         >
-          {LIFE_STAGES.map((ls) => (
-            <Pressable
-              key={ls.filter}
-              onPress={() => setActiveStage(ls.filter)}
-              style={[styles.chip, activeStage === ls.filter && styles.chipActive]}
-            >
-              <Text style={[styles.chipText, activeStage === ls.filter && styles.chipTextActive]}>
-                {wo ? ls.labelWo : ls.label}
-              </Text>
-            </Pressable>
-          ))}
-        </ScrollView>
+          <Pressable style={styles.categoryModalOverlay} onPress={() => setSituationPickerOpen(false)}>
+            <View style={styles.categoryModalCard}>
+              <Text style={styles.categoryModalTitle}>{wo ? 'Tànn etapp ci dund' : 'Choisir une étape de vie'}</Text>
+              <ScrollView style={styles.categoryModalList}>
+                {LIFE_SITUATIONS.map((sit) => {
+                  const selected = activeSituation === sit.value;
+                  return (
+                    <Pressable
+                      key={sit.value}
+                      style={[styles.categoryOption, selected && styles.categoryOptionActive]}
+                      onPress={() => {
+                        setActiveSituation(sit.value);
+                        setSituationPickerOpen(false);
+                      }}
+                    >
+                      <Text style={[styles.categoryOptionText, selected && styles.categoryOptionTextActive]}>
+                        {getDiscreetTitle(wo ? sit.wo : sit.fr, discreteMode)}
+                      </Text>
+                      {selected ? <Ionicons name="checkmark" size={18} color={BASE.copper} /> : null}
+                    </Pressable>
+                  );
+                })}
+              </ScrollView>
+            </View>
+          </Pressable>
+        </Modal>
 
         <Text style={styles.filterLabel}>{wo ? 'Xeetu bi' : 'Catégorie'}</Text>
         <Pressable style={styles.categoryPicker} onPress={() => setCategoryPickerOpen(true)}>
@@ -686,27 +724,6 @@ const styles = StyleSheet.create({
     letterSpacing: 1.2,
     color: 'rgba(74,47,39,0.72)',
     marginBottom: 8,
-  },
-  chipsRow: { gap: 8, paddingBottom: 6 },
-  chip: {
-    paddingHorizontal: 14,
-    paddingVertical: 8,
-    borderRadius: 999,
-    borderWidth: 1,
-    borderColor: BASE.softLine,
-    backgroundColor: BASE.white,
-  },
-  chipActive: {
-    backgroundColor: 'rgba(181,98,42,0.10)',
-    borderColor: BASE.line,
-  },
-  chipText: {
-    fontSize: 12,
-    fontWeight: '600',
-    color: BASE.cocoa,
-  },
-  chipTextActive: {
-    color: BASE.copper,
   },
   featuredCard: {
     borderRadius: 28,

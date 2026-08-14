@@ -1,6 +1,6 @@
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import * as Speech from 'expo-speech';
+import { speak as speakFluent, stopSpeech } from '../utils/speech';
 import React from 'react';
 import {
 	Animated,
@@ -403,14 +403,14 @@ export function MonContexteBody() {
 				? 'Mon contexte. Retrouve ici tes réglages de vie, de confidentialité et ton profil estimé.'
 				: 'Sama contexte. Fii nga mën a gis sa réglages dund, sutura ak profil bi ñu xalaat.';
 
-		Speech.stop();
-		Speech.speak(speechText, {
-			language: language === 'fr' ? 'fr-FR' : 'fr-SN',
+		stopSpeech();
+		speakFluent(speechText, {
+			wo: language !== 'fr',
 			rate: 0.92,
 		});
 
 		return () => {
-			Speech.stop();
+			stopSpeech();
 		};
 	}, [language, oralMode]);
 

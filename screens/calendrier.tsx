@@ -1,6 +1,6 @@
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import * as Speech from 'expo-speech';
+import { speak as speakFluent, stopSpeech } from '../utils/speech';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Modal,
@@ -281,9 +281,9 @@ export default function CalendrierScreen() {
           selectedDate ? formatSelectedDate(selectedDate) : 'Selectionne une date.'
         }`;
 
-    Speech.stop();
-    Speech.speak(text, {
-      language: wo ? 'fr-SN' : 'fr-FR',
+    stopSpeech();
+    speakFluent(text, {
+      wo,
       rate: 0.9,
     });
   };

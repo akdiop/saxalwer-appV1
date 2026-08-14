@@ -1,6 +1,6 @@
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import * as Speech from 'expo-speech';
+import { speak as speakFluent, stopSpeech } from '../utils/speech';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   Animated,
@@ -435,13 +435,11 @@ export default function FAQScreen() {
       return;
     }
 
-    Speech.stop();
-    Speech.speak(text, {
-      // 'wo' (wolof, code BCP-47) plutôt que 'fr-FR' pour un texte wolof —
-      // si l'appareil n'a pas de voix wolof installée, le moteur TTS
-      // retombe sur sa voix par défaut, mais on ne prétend plus qu'un
-      // texte wolof est lu avec une locale française.
-      language: lang === 'wo' ? 'wo' : 'fr-FR',
+    stopSpeech();
+    // resolveVoice (utils/speech.ts) essaie déjà une vraie voix wolof avant
+    // de retomber sur un accent français du Sénégal — cf. sa documentation.
+    speakFluent(text, {
+      wo: lang === 'wo',
       rate: 0.85,
       pitch: 1,
     });

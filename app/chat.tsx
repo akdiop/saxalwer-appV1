@@ -2,7 +2,7 @@ import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { Audio, InterruptionModeIOS } from 'expo-av';
 import * as ImagePicker from 'expo-image-picker';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import * as Speech from 'expo-speech';
+import { speak as speakFluent, stopSpeech } from '../utils/speech';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
     Animated,
@@ -2352,7 +2352,7 @@ export default function ChatScreen() {
 
   useEffect(() => {
     return () => {
-      Speech.stop();
+      stopSpeech();
       if (recordingTimerRef.current) {
         clearInterval(recordingTimerRef.current);
       }
@@ -2443,7 +2443,7 @@ export default function ChatScreen() {
   );
 
   const stopTTS = useCallback(() => {
-    Speech.stop();
+    stopSpeech();
     setPlayingMsgId(null);
   }, []);
 
@@ -2461,8 +2461,8 @@ export default function ChatScreen() {
       // global, quand elle est connue — les messages plus anciens (sans
       // `lang`, ex. l'accueil) retombent sur le réglage de l'application.
       const messageWo = message.lang ? message.lang === 'wo' : wo;
-      Speech.speak(message.text, {
-        language: messageWo ? 'fr-SN' : 'fr-FR',
+      speakFluent(message.text, {
+        wo: messageWo,
         rate: 0.9,
         onDone: () => setPlayingMsgId(null),
         onStopped: () => setPlayingMsgId(null),

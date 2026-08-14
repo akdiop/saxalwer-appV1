@@ -1,6 +1,6 @@
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import * as Speech from 'expo-speech';
+import { speak as speakFluent, stopSpeech } from '../utils/speech';
 import { useEffect, useRef } from 'react';
 import {
     Animated,
@@ -204,9 +204,9 @@ export default function AboutScreen() {
       ? 'Ci biir SaxalWér. Naka nyu jefandikoo, naka nyu defar. Benn jumtukaay bu jem ci gox yi, defar ak gox yi.'
       : "À propos. Notre méthodologie de co-conception. Par les communautés, pour les communautés.";
 
-    Speech.stop();
-    Speech.speak(text, {
-      language: wo ? 'fr-SN' : 'fr-FR',
+    stopSpeech();
+    speakFluent(text, {
+      wo,
       rate: 0.9,
     });
   };

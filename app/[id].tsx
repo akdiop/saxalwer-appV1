@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import * as Speech from 'expo-speech';
+import { speak as speakFluent, stopSpeech } from '../utils/speech';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
     Linking,
@@ -358,7 +358,7 @@ export default function ArticleDetailScreen() {
 
   const handleAudioToggle = () => {
     if (isAudioPlaying) {
-      Speech.stop();
+      stopSpeech();
       setIsAudioPlaying(false);
       return;
     }
@@ -377,9 +377,9 @@ export default function ArticleDetailScreen() {
       .join('. ');
 
     setIsAudioPlaying(true);
-    Speech.stop();
-    Speech.speak(`${displayTitle}. ${fullText}`, {
-      language: language === 'wo' ? 'fr-SN' : 'fr-FR',
+    stopSpeech();
+    speakFluent(`${displayTitle}. ${fullText}`, {
+      wo: language === 'wo',
       rate: 0.85,
       onDone: () => setIsAudioPlaying(false),
       onStopped: () => setIsAudioPlaying(false),

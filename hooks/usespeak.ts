@@ -1,7 +1,7 @@
-import * as Speech from 'expo-speech';
 import { useCallback, useRef } from 'react';
 
 import { useApp } from '../context/appcontext';
+import { speak as speakFluent, stopSpeech } from '../utils/speech';
 
 /**
  * useSpeak - TTS hook for oral mode using expo-speech.
@@ -14,11 +14,11 @@ export function useSpeak() {
 		(text: string) => {
 			if (!oralMode) return;
 
-			Speech.stop();
+			stopSpeech();
 			speakingRef.current = true;
 
-			Speech.speak(text, {
-				language: language === 'wo' ? 'fr-SN' : 'fr-FR',
+			speakFluent(text, {
+				wo: language === 'wo',
 				rate: 0.85,
 				pitch: 1.0,
 				onDone: () => {
@@ -36,7 +36,7 @@ export function useSpeak() {
 	);
 
 	const stop = useCallback(() => {
-		Speech.stop();
+		stopSpeech();
 		speakingRef.current = false;
 	}, []);
 
