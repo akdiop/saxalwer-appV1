@@ -83,7 +83,7 @@ export default function ModeToggle() {
                 <View style={styles.modeInfo}>
                   <Text style={styles.modeName}>Mode Simplifié</Text>
                   <Text style={styles.modeDescription}>
-                    Interface simplifiée{`\n`}Audio prioritaire{`\n`}Sans suivi de cycle, journal ni communauté
+                    Mêmes rubriques qu&apos;en mode complet{`\n`}Cartes plus grandes, moins de texte{`\n`}Audio prioritaire, sans personnalisation
                   </Text>
                 </View>
               </View>
@@ -97,7 +97,7 @@ export default function ModeToggle() {
                 <View style={styles.modeInfo}>
                   <Text style={styles.modeName}>Mode Complet</Text>
                   <Text style={styles.modeDescription}>
-                    Toutes les fonctionnalités{`\n`}Options avancées{`\n`}Personnalisation complète
+                    Toutes les rubriques{`\n`}Suggestions et contenus additionnels{`\n`}Personnalisation complète
                   </Text>
                 </View>
               </View>
