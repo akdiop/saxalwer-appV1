@@ -6,6 +6,11 @@ type LifeStagePosterProps = {
   title?: string;
   stage: ArticleStage;
   height?: number;
+  // Remplace le badge d'étape par défaut (STAGE_LABEL[stage]). À utiliser
+  // quand le poster sert de vignette thématique et non de représentation
+  // de l'étape de vie de l'utilisatrice — sinon le badge affiché ne
+  // correspond ni au contenu ciblé, ni à son profil.
+  label?: string;
 };
 
 // Tons chauds et moyens plutôt que des aplats sombres, pour rester dans
@@ -28,17 +33,17 @@ const STAGE_LABEL: Record<ArticleStage, string> = {
   mature: 'Plénitude',
 };
 
-export function LifeStagePoster({ title, stage, height = 280 }: LifeStagePosterProps) {
+export function LifeStagePoster({ title, stage, height = 280, label }: LifeStagePosterProps) {
   const theme = STAGE_COLORS[stage];
 
   return (
-    <View style={[styles.container, { height, backgroundColor: theme.bg }]}> 
+    <View style={[styles.container, { height, backgroundColor: theme.bg }]}>
       <View style={[styles.circleOne, { borderColor: `${theme.accent}66` }]} />
       <View style={[styles.circleTwo, { borderColor: `${theme.accent}55` }]} />
       <View style={[styles.blob, { backgroundColor: `${theme.accent}55` }]} />
 
       <View style={styles.content}>
-        <Text style={styles.stageText}>{STAGE_LABEL[stage]}</Text>
+        <Text style={styles.stageText}>{label ?? STAGE_LABEL[stage]}</Text>
         {!!title && <Text style={styles.titleText}>{title}</Text>}
       </View>
     </View>

@@ -17,6 +17,7 @@ import { GLOSSARY } from '../data/glossary';
 import { setPendingGlossaryTerm } from '../utils/pendingGlossaryTerm';
 import { getSituationTheme } from '../utils/situationAdaptation';
 import { getContextualMessage } from '../utils/situationMessages';
+import { speak as speakFluent, stopSpeech } from '../utils/speech';
 
 const BASE = {
   beige: '#F5F1E6',
@@ -80,6 +81,32 @@ const DEFAULT_QUICK_ACCESS: QuickAccessId[] = [
   'carte',
   'urgence',
 ];
+
+// Premier lancement : plutôt qu'un tableau de bord générique déjà rempli,
+// chaque situation de vie déclarée à l'onboarding reçoit un jeu de cartes
+// ciblé (toujours joignable en un clic reste possible via "Personnaliser").
+// 'general' et les situations non reconnues (dont 'prefer-not-say', pour
+// lequel on n'a aucun signal à exploiter) retombent sur DEFAULT_QUICK_ACCESS.
+const LIFE_SITUATION_QUICK_ACCESS: Partial<Record<string, QuickAccessId[]>> = {
+  curious: ['bibliotheque', 'chat', 'faq', 'glossaire'],
+  cycles: ['bibliotheque', 'chat', 'suivi', 'journal'],
+  contraception: ['bibliotheque', 'chat', 'mon-contexte', 'medecins'],
+  pregnant: ['bibliotheque', 'chat', 'suivi', 'urgence', 'medecins'],
+  trying: ['bibliotheque', 'chat', 'suivi', 'medecins'],
+  postpartum: ['bibliotheque', 'chat', 'journal', 'urgence', 'medecins'],
+  menopause: ['bibliotheque', 'chat', 'journal', 'medecins'],
+  general: ['bibliotheque', 'chat', 'orientation', 'urgence'],
+};
+
+function getDefaultQuickAccess(lifeSituation: string | null): QuickAccessId[] {
+  if (lifeSituation) {
+    const situationDefault = LIFE_SITUATION_QUICK_ACCESS[lifeSituation];
+    if (situationDefault) {
+      return situationDefault;
+    }
+  }
+  return DEFAULT_QUICK_ACCESS;
+}
 
 type SuggestionItem = {
   key: string;
@@ -319,35 +346,60 @@ function getPersonalizedSuggestions(
   return [primary, ...pair].slice(0, 3);
 }
 
+// Témoignages anonymisés : pas de prénom ni d'initiale identifiante, seulement
+// un rôle générique + âge + ville. L'ordre est mélangé à chaque montée de
+// l'écran (voir shuffledTestimonials) pour ne pas toujours mettre le même
+// témoignage en avant.
 const TESTIMONIALS = [
   {
-    context: 'Étudiante, cycles irréguliers et douleurs difficiles à décrire',
+    id: 'cycle-symptomes',
     quote: 'Avant, je savais juste que j’avais mal, sans pouvoir l’expliquer. Avec SaxalWér, j’ai appris à observer mon cycle et à mettre des mots sur mes symptômes avant ma consultation.',
-    impact: 'Je me suis sentie plus écoutée, parce que j’arrivais enfin à raconter clairement ce que je vivais.',
-    author: 'Aminata',
-    initial: 'A',
+    quoteWo: 'Balaa, xamoon naa rekk ne dama’y metit, waaye mënuma ko leeral. Ak SaxalWér, jàng naa xool sama cycle ak wax sama symptôme yi bu baax balaa consultation bi.',
+    role: 'Étudiante',
+    roleWo: 'Jàngkat',
     age: '24 ans',
+    ageWo: '24 at',
     location: 'Dakar',
   },
   {
-    context: 'Mère de famille, téléphone souvent utilisé dans des espaces partagés',
+    id: 'mode-discret',
     quote: 'Le mode discret m’a beaucoup aidée pour consulter des sujets sensibles sans attirer l’attention, même quand je n’avais que quelques minutes seule.',
-    impact: 'J’ai retrouvé de l’intimité dans ma recherche d’informations et plus de liberté pour avancer à mon rythme.',
-    author: 'Fatou',
-    initial: 'F',
+    quoteWo: 'Mode nëbbu bi dimbali na ma lool ngir xool sujet yu sell te bañ a jàppandi, doonte dama amoon ay simili minit rekk sama bopp.',
+    role: 'Mère de famille',
+    roleWo: 'Yaay',
     age: '31 ans',
+    ageWo: '31 at',
     location: 'Thiès',
   },
   {
-    context: 'Commerçante, changements hormonaux et questions restées sans réponse',
+    id: 'menopause',
     quote: 'Quand la ménopause a commencé, j’étais perdue. SaxalWér m’a montré que c’est une transition, pas une fin. Les métaphores de la nature m’apaisent.',
-    impact: 'Je me sens moins seule, mieux préparée pour demander de l’aide et plus confiante dans mes décisions.',
-    author: 'Ndèye',
-    initial: 'N',
+    quoteWo: 'Bi ménopause tàmbalee, jaaxle naa. SaxalWér won na ma ne mooy transition, du muj. Léeral yu nature yi dana ma dal.',
+    role: 'Commerçante',
+    roleWo: 'Jaaykat',
     age: '42 ans',
+    ageWo: '42 at',
     location: 'Kaolack',
   },
 ];
+
+function shuffled<T>(items: T[]): T[] {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+// Mode simplifié : aperçu court plutôt que la citation complète, avec un
+// bouton "Écouter" pour entendre le témoignage en entier sans le lire.
+function truncateQuote(text: string, maxLength = 72): string {
+  if (text.length <= maxLength) {
+    return text;
+  }
+  return `${text.slice(0, maxLength).trimEnd()}…`;
+}
 
 function firstName(fullName: string) {
   const trimmed = fullName.trim();
@@ -656,7 +708,9 @@ export default function HomeMainScreen() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [editingQuickAccess, setEditingQuickAccess] = useState<QuickAccessId[]>(
-    quickAccessItems.length ? quickAccessItems : DEFAULT_QUICK_ACCESS,
+    quickAccessItems.length
+      ? quickAccessItems
+      : getDefaultQuickAccess(getEffectiveLifeSituation(lifeSituation, selectedAge)),
   );
 
   // Situation retenue après garde-fou d'âge (ex. ménopause à 25-34 → général) :
@@ -677,8 +731,14 @@ export default function HomeMainScreen() {
     [language, lifeSituation, selectedAge],
   );
 
+  // Mode Simplifié : mêmes rubriques qu'en mode complet (rien n'est
+  // supprimé), mais cartes/icônes/texte agrandis et sections secondaires
+  // redondantes avec l'Accès rapide masquées, pour réduire le nombre de
+  // choix affichés sans réduire ce qui reste accessible.
+  const guided = experienceMode === 'guide';
+
   const visibleQuickAccess =
-    quickAccessItems.length > 0 ? quickAccessItems : DEFAULT_QUICK_ACCESS;
+    quickAccessItems.length > 0 ? quickAccessItems : getDefaultQuickAccess(effectiveLifeSituation);
 
   const greetingName = firstName(userProfile.name);
   const greetingPrefix =
@@ -696,6 +756,23 @@ export default function HomeMainScreen() {
     [selectedAge, effectiveLifeSituation],
   );
   const lifeStageLabel = LIFE_STAGE_LABELS[lifeStage];
+
+  // Mélangé une seule fois par arrivée sur l'écran (pas à chaque re-render),
+  // pour ne pas toujours mettre le même témoignage en avant.
+  const visibleTestimonials = useMemo(() => shuffled(TESTIMONIALS), []);
+
+  // En mode simplifié, l'accueil se lit à voix haute dès l'arrivée — mais
+  // seulement si l'audio a déjà été activé explicitement (oralMode) : on ne
+  // force jamais un son sans consentement, un sujet sensible pouvant
+  // s'afficher en public. Ne se redéclenche pas à chaque re-render (dép. sur
+  // le nom/préfixe uniquement), et se coupe si l'écran est quitté.
+  useEffect(() => {
+    if (!guided || !oralMode) {
+      return;
+    }
+    speakFluent(`${greetingPrefix} ${greetingName}`.trim(), { wo: language === 'wo' });
+    return () => stopSpeech();
+  }, [guided, oralMode, greetingPrefix, greetingName, language]);
 
   // Suggestions volontaires : jamais bloquantes, jamais répétées une fois
   // fermées. On ne les propose que si l'étape correspondante n'est ni
@@ -880,14 +957,16 @@ export default function HomeMainScreen() {
               ) : null}
             </Pressable>
 
-            <Pressable
-              onPress={openQuickAccessSettings}
-              style={({ pressed }) => [styles.headerIconButton, pressed && styles.headerPressed]}
-              accessibilityRole="button"
-              accessibilityLabel="Ouvrir les réglages du tableau de bord"
-            >
-              <MaterialCommunityIcons name="tune-variant" size={20} color={BASE.deepGreen} />
-            </Pressable>
+            {!guided ? (
+              <Pressable
+                onPress={openQuickAccessSettings}
+                style={({ pressed }) => [styles.headerIconButton, pressed && styles.headerPressed]}
+                accessibilityRole="button"
+                accessibilityLabel="Ouvrir les réglages du tableau de bord"
+              >
+                <MaterialCommunityIcons name="tune-variant" size={20} color={BASE.deepGreen} />
+              </Pressable>
+            ) : null}
 
             <Pressable
               onPress={() => setMenuOpen(true)}
@@ -900,15 +979,17 @@ export default function HomeMainScreen() {
           </View>
         </View>
 
-        <View
-          style={styles.serenityTicker}
-          accessibilityLabel={language === 'wo' ? serenityMessage.wo : serenityMessage.fr}
-        >
-          <MaterialCommunityIcons name="weather-night" size={16} color={BASE.deepGreen} />
-          <Text style={styles.serenityTickerText} numberOfLines={1}>
-            {language === 'wo' ? serenityMessage.wo : serenityMessage.fr}
-          </Text>
-        </View>
+        {!guided ? (
+          <View
+            style={styles.serenityTicker}
+            accessibilityLabel={language === 'wo' ? serenityMessage.wo : serenityMessage.fr}
+          >
+            <MaterialCommunityIcons name="weather-night" size={16} color={BASE.deepGreen} />
+            <Text style={styles.serenityTickerText} numberOfLines={1}>
+              {language === 'wo' ? serenityMessage.wo : serenityMessage.fr}
+            </Text>
+          </View>
+        ) : null}
 
         <View style={styles.lifeStageBadge}>
           <MaterialCommunityIcons name="compass-outline" size={13} color={BASE.deepGreen} />
@@ -972,23 +1053,25 @@ export default function HomeMainScreen() {
           </View>
         </SensitiveContent>
 
-        <SensitiveContent masked={discreteMode} label="Bannière masquée" style={styles.sensitiveBlock}>
-          <View style={styles.communityBanner}>
-            <View style={styles.communityBannerIcon}>
-              <MaterialCommunityIcons name="account-group-outline" size={20} color={BASE.deepGreen} />
+        {!guided ? (
+          <SensitiveContent masked={discreteMode} label="Bannière masquée" style={styles.sensitiveBlock}>
+            <View style={styles.communityBanner}>
+              <View style={styles.communityBannerIcon}>
+                <MaterialCommunityIcons name="account-group-outline" size={20} color={BASE.deepGreen} />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.communityBannerTitle}>Conçue avec et pour nos communautés</Text>
+                <Text style={styles.communityBannerText}>
+                  Une app culturellement ancrée, co-conçue avec les communautés locales pour briser le silence et naviguer les tabous autour de la santé reproductive.
+                </Text>
+                <Pressable onPress={() => router.push('/about' as never)} style={styles.communityBannerLink}>
+                  <Text style={styles.communityBannerLinkText}>En savoir plus</Text>
+                  <MaterialCommunityIcons name="arrow-right" size={14} color={BASE.copper} />
+                </Pressable>
+              </View>
             </View>
-            <View style={{ flex: 1 }}>
-              <Text style={styles.communityBannerTitle}>Conçue avec et pour nos communautés</Text>
-              <Text style={styles.communityBannerText}>
-                Une app culturellement ancrée, co-conçue avec les communautés locales pour briser le silence et naviguer les tabous autour de la santé reproductive.
-              </Text>
-              <Pressable onPress={() => router.push('/about' as never)} style={styles.communityBannerLink}>
-                <Text style={styles.communityBannerLinkText}>En savoir plus</Text>
-                <MaterialCommunityIcons name="arrow-right" size={14} color={BASE.copper} />
-              </Pressable>
-            </View>
-          </View>
-        </SensitiveContent>
+          </SensitiveContent>
+        ) : null}
 
         {profileHints.length > 0 ? (
           <View style={{ gap: 10 }}>
@@ -1031,23 +1114,27 @@ export default function HomeMainScreen() {
           </View>
         ) : null}
 
-        <Text style={styles.sectionTitle}>
-          {language === 'wo' ? 'Yeek sa soxla yi' : 'Adapté à tes besoins'}
-        </Text>
-        <View style={styles.needsPillRow}>
-          {getNeedsShortcuts(effectiveLifeSituation, userProfile.pregnancyStatus).map((item) => (
-            <Pressable
-              key={item.key}
-              onPress={() => router.push(item.route as never)}
-              style={({ pressed }) => [styles.needsPill, pressed && styles.cardPressed]}
-            >
-              <View style={styles.needsPillIcon}>
-                <MaterialCommunityIcons name={item.icon} size={18} color={BASE.deepGreen} />
-              </View>
-              <Text style={styles.needsPillLabel}>{item.label}</Text>
-            </Pressable>
-          ))}
-        </View>
+        {!guided ? (
+          <>
+            <Text style={styles.sectionTitle}>
+              {language === 'wo' ? 'Yeek sa soxla yi' : 'Adapté à tes besoins'}
+            </Text>
+            <View style={styles.needsPillRow}>
+              {getNeedsShortcuts(effectiveLifeSituation, userProfile.pregnancyStatus).map((item) => (
+                <Pressable
+                  key={item.key}
+                  onPress={() => router.push(item.route as never)}
+                  style={({ pressed }) => [styles.needsPill, pressed && styles.cardPressed]}
+                >
+                  <View style={styles.needsPillIcon}>
+                    <MaterialCommunityIcons name={item.icon} size={18} color={BASE.deepGreen} />
+                  </View>
+                  <Text style={styles.needsPillLabel}>{item.label}</Text>
+                </Pressable>
+              ))}
+            </View>
+          </>
+        ) : null}
 
         <View style={styles.modeToggleRow}>
           <ModeToggle />
@@ -1055,58 +1142,66 @@ export default function HomeMainScreen() {
 
         <NextStep onPress={() => router.push((lifeSituation === 'pregnant' ? '/grossesse' : '/suivi') as never)} />
 
-        <Text style={styles.sectionTitle}>
-          {language === 'wo' ? 'Yebbi bu tey' : 'Suggestions pour aujourd’hui'}
-        </Text>
-        <HorizontalScroll itemMinWidth={270} gap={14}>
-          {personalizedSuggestions.map((item) => (
-            <Pressable
-              key={item.key}
-              onPress={() =>
-                router.push((item.route === '/suivi' && lifeSituation === 'pregnant' ? '/grossesse' : item.route) as never)
-              }
-              style={({ pressed }) => [
-                styles.suggestionCard,
-                { backgroundColor: item.tone },
-                pressed && styles.cardPressed,
-                discreteMode && styles.discreteMask,
-              ]}
-            >
-              <View style={styles.suggestionIconWrap}>
-                <MaterialCommunityIcons name={item.icon as never} size={20} color={BASE.deepGreen} />
-              </View>
-              <Text style={styles.suggestionTitle}>{language === 'wo' ? item.titleWo : item.title}</Text>
-              <Text style={styles.suggestionSubtitle}>{language === 'wo' ? item.subtitleWo : item.subtitle}</Text>
-            </Pressable>
-          ))}
-        </HorizontalScroll>
+        {!guided ? (
+          <>
+            <Text style={styles.sectionTitle}>
+              {language === 'wo' ? 'Yebbi bu tey' : 'Suggestions pour aujourd’hui'}
+            </Text>
+            <HorizontalScroll itemMinWidth={270} gap={14}>
+              {personalizedSuggestions.map((item) => (
+                <Pressable
+                  key={item.key}
+                  onPress={() =>
+                    router.push((item.route === '/suivi' && lifeSituation === 'pregnant' ? '/grossesse' : item.route) as never)
+                  }
+                  style={({ pressed }) => [
+                    styles.suggestionCard,
+                    { backgroundColor: item.tone },
+                    pressed && styles.cardPressed,
+                    discreteMode && styles.discreteMask,
+                  ]}
+                >
+                  <View style={styles.suggestionIconWrap}>
+                    <MaterialCommunityIcons name={item.icon as never} size={20} color={BASE.deepGreen} />
+                  </View>
+                  <Text style={styles.suggestionTitle}>{language === 'wo' ? item.titleWo : item.title}</Text>
+                  <Text style={styles.suggestionSubtitle}>{language === 'wo' ? item.subtitleWo : item.subtitle}</Text>
+                </Pressable>
+              ))}
+            </HorizontalScroll>
 
-        {dailyArticle ? (
-          <Pressable
-            onPress={() => router.push(`/bibliotheque/${dailyArticle.id}` as never)}
-            style={({ pressed }) => [styles.dailyArticleCard, pressed && styles.cardPressed]}
-          >
-            <Text style={styles.dailyArticleEyebrow}>
-              {language === 'wo' ? 'Jàngale bu tey' : 'Suggestion de lecture du jour'}
-            </Text>
-            <Text style={styles.dailyArticleTitle}>
-              {language === 'wo' ? dailyArticle.titleWo : dailyArticle.title}
-            </Text>
-            <Text style={styles.dailyArticleDesc} numberOfLines={2}>
-              {language === 'wo' ? dailyArticle.descriptionWo : dailyArticle.description}
-            </Text>
-            <View style={styles.dailyArticleMetaRow}>
-              <Text style={styles.dailyArticleMetaText}>{dailyArticle.readTime}</Text>
-              <MaterialCommunityIcons name="arrow-right" size={16} color={BASE.deepGreen} />
-            </View>
-          </Pressable>
+            {dailyArticle ? (
+              <Pressable
+                onPress={() => router.push(`/bibliotheque/${dailyArticle.id}` as never)}
+                style={({ pressed }) => [styles.dailyArticleCard, pressed && styles.cardPressed]}
+              >
+                <Text style={styles.dailyArticleEyebrow}>
+                  {language === 'wo' ? 'Jàngale bu tey' : 'Suggestion de lecture du jour'}
+                </Text>
+                <Text style={styles.dailyArticleTitle}>
+                  {language === 'wo' ? dailyArticle.titleWo : dailyArticle.title}
+                </Text>
+                <Text style={styles.dailyArticleDesc} numberOfLines={2}>
+                  {language === 'wo' ? dailyArticle.descriptionWo : dailyArticle.description}
+                </Text>
+                <View style={styles.dailyArticleMetaRow}>
+                  <Text style={styles.dailyArticleMetaText}>{dailyArticle.readTime}</Text>
+                  <MaterialCommunityIcons name="arrow-right" size={16} color={BASE.deepGreen} />
+                </View>
+              </Pressable>
+            ) : null}
+          </>
         ) : null}
 
         {/* Champ de recherche intelligent */}
-        <View style={[styles.searchBar, searchFocused && styles.searchBarFocused]}>
+        <View style={[styles.searchBar, guided && styles.searchBarGuided, searchFocused && styles.searchBarFocused]}>
           <MaterialCommunityIcons name="magnify" size={20} color={BASE.deepGreen} />
           <TextInput
-            style={[styles.searchInput, Platform.OS === 'web' && ({ outlineStyle: 'none' } as never)]}
+            style={[
+              styles.searchInput,
+              guided && styles.searchInputGuided,
+              Platform.OS === 'web' && ({ outlineStyle: 'none' } as never),
+            ]}
             placeholder={language === 'wo' ? 'Seet ab xalaat, ab mbir...' : 'Rechercher un conseil, un sujet...'}
             placeholderTextColor="#8E766A"
             value={searchValue}
@@ -1156,26 +1251,30 @@ export default function HomeMainScreen() {
         ) : null}
 
         <View style={styles.sectionTitleRow}>
-          <Text style={styles.sectionTitle}>
+          <Text style={[styles.sectionTitle, guided && styles.sectionTitleGuided]}>
             {language === 'wo' ? 'Jotu gaaw' : 'Accès rapide'}
           </Text>
-          <Pressable
-            onPress={openQuickAccessSettings}
-            style={({ pressed }) => [styles.customizeButton, pressed && styles.headerPressed]}
-            accessibilityRole="button"
-            accessibilityLabel="Personnaliser les accès rapides"
-          >
-            <MaterialCommunityIcons name="pencil-outline" size={16} color={BASE.deepGreen} />
-            <Text style={styles.customizeButtonText}>
-              {language === 'wo' ? 'Soppi' : 'Personnaliser'}
-            </Text>
-          </Pressable>
+          {!guided ? (
+            <Pressable
+              onPress={openQuickAccessSettings}
+              style={({ pressed }) => [styles.customizeButton, pressed && styles.headerPressed]}
+              accessibilityRole="button"
+              accessibilityLabel="Personnaliser les accès rapides"
+            >
+              <MaterialCommunityIcons name="pencil-outline" size={16} color={BASE.deepGreen} />
+              <Text style={styles.customizeButtonText}>
+                {language === 'wo' ? 'Soppi' : 'Personnaliser'}
+              </Text>
+            </Pressable>
+          ) : null}
         </View>
-        <Text style={styles.sectionHint}>
-          {language === 'wo'
-            ? 'Bësal te yàgg ci benn carte ngir soppi sa dashboard.'
-            : 'Appui long sur une carte pour réorganiser ton tableau de bord.'}
-        </Text>
+        {!guided ? (
+          <Text style={styles.sectionHint}>
+            {language === 'wo'
+              ? 'Bësal te yàgg ci benn carte ngir soppi sa dashboard.'
+              : 'Appui long sur une carte pour réorganiser ton tableau de bord.'}
+          </Text>
+        ) : null}
         <View style={styles.quickGrid}>
           {visibleQuickAccess
             .map((id) => QUICK_ACCESS_CATALOG.find((item) => item.id === id))
@@ -1186,51 +1285,57 @@ export default function HomeMainScreen() {
                 <Pressable
                   key={item.id}
                   onPress={() => router.push(display.route as never)}
-                  onLongPress={openQuickAccessSettings}
+                  onLongPress={guided ? undefined : openQuickAccessSettings}
                   delayLongPress={420}
                   style={({ pressed }) => [
                     styles.quickCard,
+                    guided && styles.quickCardGuided,
                     pressed && styles.cardPressed,
                     (discreteMode && item.id === 'journal') || item.id === 'orientation-sensible'
                       ? styles.discreteMask
                       : null,
                   ]}
                 >
-                  <View style={styles.quickCardIconWrap}>
-                    <MaterialCommunityIcons name={item.icon} size={20} color={BASE.deepGreen} />
+                  <View style={[styles.quickCardIconWrap, guided && styles.quickCardIconWrapGuided]}>
+                    <MaterialCommunityIcons name={item.icon} size={guided ? 26 : 20} color={BASE.deepGreen} />
                   </View>
-                  <Text style={styles.quickCardLabel}>{display.label}</Text>
+                  <Text style={[styles.quickCardLabel, guided && styles.quickCardLabelGuided]}>{display.label}</Text>
                 </Pressable>
               );
             })}
         </View>
 
-        <Text style={styles.sectionTitle}>
+        <Text style={[styles.sectionTitle, guided && styles.sectionTitleGuided]}>
           {language === 'wo' ? 'Yoon ak jumtukaay yi' : 'Parcours & ressources'}
         </Text>
-        <HorizontalScroll itemMinWidth={292} gap={14}>
+        <HorizontalScroll itemMinWidth={guided ? 300 : 292} gap={14}>
           <Pressable onPress={() => router.push(`/etape/${lifeStage}` as never)}>
             <LifeStagePoster
               title={language === 'wo' ? 'Xam sama gëstu' : 'Découvrir mon rythme'}
               stage={lifeStage}
+              height={guided ? 320 : 280}
             />
           </Pressable>
           <Pressable onPress={() => router.push('/ressources?focus=consultation' as never)}>
             <LifeStagePoster
               title={language === 'wo' ? 'Waajal sama xayma' : 'Préparer ma consultation'}
               stage="young"
+              label={language === 'wo' ? 'Jumtukaay' : 'Ressource'}
+              height={guided ? 320 : 280}
             />
           </Pressable>
           <Pressable onPress={() => router.push('/ressources-de-faith' as never)}>
             <LifeStagePoster
               title={language === 'wo' ? 'Yaram, ngëm ak jàmm' : 'Corps, foi et équilibre'}
               stage="mature"
+              label={language === 'wo' ? 'Jumtukaay' : 'Ressource'}
+              height={guided ? 320 : 280}
             />
           </Pressable>
         </HorizontalScroll>
 
         <View style={styles.sectionHeaderRow}>
-          <Text style={styles.sectionTitle}>
+          <Text style={[styles.sectionTitle, guided && styles.sectionTitleGuided]}>
             {language === 'wo' ? 'Baatu mbootaay gi' : 'Voix de la communauté'}
           </Text>
           <View style={styles.paginationDots}>
@@ -1240,20 +1345,42 @@ export default function HomeMainScreen() {
           </View>
         </View>
         <HorizontalScroll itemMinWidth={286} gap={14}>
-          {TESTIMONIALS.map((item) => (
-            <View key={item.author} style={[styles.testimonialCard, discreteMode && styles.discreteMask]}>
-              <Text style={styles.testimonialQuote}>&quot;{item.quote}&quot;</Text>
-              <View style={styles.testimonialFooter}>
-                <View style={styles.testimonialAvatar}>
-                  <Text style={styles.testimonialAvatarText}>{item.initial}</Text>
-                </View>
-                <View>
-                  <Text style={styles.testimonialAuthor}>{item.author} {item.initial}.</Text>
-                  <Text style={styles.testimonialMeta}>{item.age} · {item.location}</Text>
+          {visibleTestimonials.map((item) => {
+            const fullQuote = language === 'wo' ? item.quoteWo : item.quote;
+            return (
+              <View key={item.id} style={[styles.testimonialCard, discreteMode && styles.discreteMask]}>
+                <Text style={[styles.testimonialQuote, guided && styles.testimonialQuoteGuided]}>
+                  &quot;{guided ? truncateQuote(fullQuote) : fullQuote}&quot;
+                </Text>
+                {guided ? (
+                  <Pressable
+                    onPress={() => speakFluent(fullQuote, { wo: language === 'wo' })}
+                    style={styles.testimonialListen}
+                    accessibilityRole="button"
+                    accessibilityLabel={language === 'wo' ? 'Déglu seede bi' : 'Écouter le témoignage'}
+                  >
+                    <MaterialCommunityIcons name="volume-high" size={16} color={BASE.deepGreen} />
+                    <Text style={styles.testimonialListenText}>
+                      {language === 'wo' ? 'Déglu' : 'Écouter'}
+                    </Text>
+                  </Pressable>
+                ) : null}
+                <View style={styles.testimonialFooter}>
+                  <View style={styles.testimonialAvatar}>
+                    <MaterialCommunityIcons name="account-outline" size={18} color="#FFFFFF" />
+                  </View>
+                  <View>
+                    <Text style={[styles.testimonialAuthor, guided && styles.testimonialAuthorGuided]}>
+                      {language === 'wo' ? item.roleWo : item.role}
+                    </Text>
+                    <Text style={styles.testimonialMeta}>
+                      {language === 'wo' ? item.ageWo : item.age} · {item.location}
+                    </Text>
+                  </View>
                 </View>
               </View>
-            </View>
-          ))}
+            );
+          })}
         </HorizontalScroll>
 
         <Pressable
@@ -1396,7 +1523,8 @@ export default function HomeMainScreen() {
                 accessibilityRole="button"
                 accessibilityLabel={language === 'wo' ? 'Bind' : 'Enregistrer'}
               >
-                <MaterialCommunityIcons name="content-save-outline" size={22} color={BASE.deepGreen} />
+                <MaterialCommunityIcons name="content-save-outline" size={18} color="#FFFFFF" />
+                <Text style={styles.sheetPrimaryText}>{language === 'wo' ? 'Bind' : 'Enregistrer'}</Text>
               </Pressable>
             </View>
           </View>
@@ -1431,6 +1559,9 @@ const styles = StyleSheet.create({
     paddingVertical: 0,
     paddingHorizontal: 6,
     backgroundColor: 'transparent',
+  },
+  searchInputGuided: {
+    fontSize: 16,
   },
   searchButton: {
     padding: 6,
@@ -1839,6 +1970,9 @@ const styles = StyleSheet.create({
     marginTop: 4,
     fontFamily: Platform.OS === 'ios' ? 'CormorantGaramond-Bold' : 'serif',
   },
+  sectionTitleGuided: {
+    fontSize: 32,
+  },
   sectionTitleRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -1953,6 +2087,10 @@ const styles = StyleSheet.create({
     shadowRadius: 18,
     elevation: 3,
   },
+  searchBarGuided: {
+    paddingVertical: 18,
+    borderWidth: 1.5,
+  },
   searchButtonText: {
     fontSize: 12,
     fontWeight: '700',
@@ -1980,6 +2118,10 @@ const styles = StyleSheet.create({
     shadowRadius: 16,
     elevation: 3,
   },
+  quickCardGuided: {
+    paddingVertical: 20,
+    borderWidth: 1.5,
+  },
   quickCardIconWrap: {
     width: 36,
     height: 36,
@@ -1988,11 +2130,19 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  quickCardIconWrapGuided: {
+    width: 46,
+    height: 46,
+    borderRadius: 23,
+  },
   quickCardLabel: {
     flex: 1,
     fontSize: 13,
     fontWeight: '600',
     color: BASE.deepGreen,
+  },
+  quickCardLabelGuided: {
+    fontSize: 16,
   },
   testimonialCard: {
     borderRadius: 22,
@@ -2015,6 +2165,27 @@ const styles = StyleSheet.create({
     color: BASE.cocoa,
     fontStyle: 'italic',
   },
+  testimonialQuoteGuided: {
+    fontSize: 16,
+    lineHeight: 23,
+    fontWeight: '600',
+    fontStyle: 'normal',
+  },
+  testimonialListen: {
+    alignSelf: 'flex-start',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    borderRadius: 999,
+    backgroundColor: 'rgba(26,60,52,0.08)',
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+  },
+  testimonialListenText: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: BASE.deepGreen,
+  },
   testimonialFooter: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -2028,15 +2199,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  testimonialAvatarText: {
-    color: '#FFFFFF',
-    fontSize: 14,
-    fontWeight: '700',
-  },
   testimonialAuthor: {
     fontSize: 13,
     color: BASE.deepGreen,
     fontWeight: '700',
+  },
+  testimonialAuthorGuided: {
+    fontSize: 15,
   },
   testimonialMeta: {
     fontSize: 12,
@@ -2238,6 +2407,9 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   sheetPrimaryButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
     paddingHorizontal: 16,
     paddingVertical: 10,
     borderRadius: 12,

@@ -62,6 +62,30 @@ const FAQ_ITEMS: Record<'fr' | 'wo', FaqCategory[]> = {
           q: 'Qui peut voir mon journal intime ?',
           a: "Personne. Votre journal est stocké uniquement sur votre appareil, jamais transmis ailleurs. Même nous, les créateurs de SaxalWér, ne pouvons pas y accéder. C'est votre espace sacré et privé.",
         },
+        {
+          q: 'Les témoignages affichés dans « Voix de la communauté » sont-ils anonymes ?',
+          a: "Oui. Aucun prénom n'est affiché — seulement un rôle général, un âge et une ville. L'ordre des témoignages change aussi à chaque visite. Si vous partagez votre propre témoignage, il est traité de la même façon avant publication.",
+        },
+        {
+          q: 'Mes échanges avec l’assistant IA sont-ils conservés ou partagés ?',
+          a: "Votre conversation reste sur votre téléphone. Les messages transitent par un service sécurisé uniquement pour générer la réponse, sans être associés à votre identité ni conservés à des fins commerciales. Aucune donnée n'est vendue ni partagée avec des tiers.",
+        },
+        {
+          q: 'Comment supprimer mes données de l’application ?',
+          a: 'Dans l’onglet Parcours, tout en bas de la page, touchez « Effacer mes données et quitter ». Cela supprime définitivement votre journal, votre historique et vos préférences de cet appareil — l’action est irréversible.',
+        },
+        {
+          q: 'Y a-t-il un âge minimum pour utiliser SaxalWér ?',
+          a: "SaxalWér s'adresse à toute personne concernée par la santé reproductive, y compris les adolescentes qui découvrent leurs premières règles. Le contenu s'adapte à l'âge indiqué, et les sujets sensibles restent toujours présentés avec dignité et sans jugement.",
+        },
+        {
+          q: 'Puis-je protéger l’application avec un code secret ?',
+          a: "Oui. Dans Parcours > Paramètres avancés > Code de l'application, active un code à 4 chiffres qui te sera demandé à chaque ouverture — utile si ton téléphone est partagé.",
+        },
+        {
+          q: 'Puis-je exporter ou sauvegarder mes données ?',
+          a: "Oui, depuis Profil > Exporter mes données : un fichier de sauvegarde est généré, à conserver ou transférer sur un nouvel appareil. Ce fichier n'est pas chiffré une fois partagé — choisis un moyen de partage que tu contrôles, pas un groupe public.",
+        },
       ],
     },
     {
@@ -109,6 +133,10 @@ const FAQ_ITEMS: Record<'fr' | 'wo', FaqCategory[]> = {
           q: "Je n'ai pas accès à un médecin spécialisé. Que faire ?",
           a: "SaxalWér peut vous aider à trouver le centre de santé le plus proche grâce à la carte interactive (centres à travers tout le Sénégal). Les sage-femmes, infirmières et agents communautaires de santé sont aussi des ressources précieuses. En attendant, nos articles vous fournissent des informations fiables et vérifiées pour mieux comprendre votre situation.",
         },
+        {
+          q: "Quelle est la différence entre « Orientation » et « Orientation Sensible » ?",
+          a: "L'Orientation évalue vos besoins généraux de santé reproductive pour vous proposer des ressources adaptées. L'Orientation Sensible va plus loin : elle prend en compte des situations délicates (pressions familiales, violences, accès limité aux soins) pour vous orienter vers un accompagnement approprié, toujours en toute confidentialité.",
+        },
       ],
     },
     {
@@ -132,6 +160,30 @@ const FAQ_ITEMS: Record<'fr' | 'wo', FaqCategory[]> = {
           q: 'Le tracker de cycle est-il une méthode de contraception ?',
           a: 'Non. Le tracker vous aide à mieux comprendre votre cycle, mais il ne doit PAS être utilisé comme seule méthode contraceptive. Consultez la section Contraception pour des méthodes fiables.',
         },
+        {
+          q: 'Le chatbot comprend-il et répond-il en wolof ?',
+          a: "Oui. Écrivez-lui simplement en wolof (ou passez la langue de l'app en wolof) : il détecte automatiquement la langue de votre message et répond dans la même langue, y compris pour les questions sur des symptômes.",
+        },
+        {
+          q: 'Qu’est-ce que la fiche de consultation, et comment l’envoyer à mon médecin ?',
+          a: "Pendant une conversation avec le chatbot, vous pouvez lister vos symptômes ou vos doutes ; SaxalWér génère alors une fiche PDF claire et récapitulative que vous pouvez imprimer, partager ou montrer directement à un professionnel de santé lors de votre consultation. Retrouvez-la ensuite dans Parcours > Mes fiches synthétiques.",
+        },
+        {
+          q: 'Comment personnaliser mon tableau de bord (Accès rapide) ?',
+          a: "Sur l'écran d'accueil, touchez « Personnaliser » au-dessus des cartes d'Accès rapide : vous pouvez ajouter, retirer ou réordonner les raccourcis (bibliothèque, cycle, chat…). Un appui long sur une carte ouvre aussi ce réglage. Par défaut, les cartes proposées correspondent à la situation choisie lors de votre parcours.",
+        },
+        {
+          q: 'Comment fonctionne le filtre « Étape de vie » dans la bibliothèque ?',
+          a: "Dans la Bibliothèque, ce filtre regroupe les articles selon votre situation réelle (par curiosité, mon cycle, contraception, grossesse, projet bébé, post-partum, ménopause, santé générale) plutôt que par tranche d'âge. Vous pouvez le changer à tout moment, indépendamment de ce que vous avez indiqué à l'inscription.",
+        },
+        {
+          q: 'À quoi sert « Mon contexte » ?',
+          a: "C'est un espace qui regroupe vos réglages de vie, d'apprentissage et de confidentialité (niveau de lecture, situation personnelle, préférences sensibles) pour que le contenu proposé vous corresponde mieux, sans avoir à tout ressaisir ailleurs.",
+        },
+        {
+          q: 'Comment gérer mes notifications ?',
+          a: "Touchez l'icône 🔔 sur l'écran d'accueil, ou passez par le menu ☰ > Notifications. Vous pouvez y choisir les rappels que vous voulez recevoir (suivi de cycle, article du jour, conseils) et à quelle fréquence, ou tout désactiver.",
+        },
       ],
     },
     {
@@ -145,7 +197,15 @@ const FAQ_ITEMS: Record<'fr' | 'wo', FaqCategory[]> = {
         },
         {
           q: 'Y a-t-il une version audio pour celles qui ne lisent pas ?',
-          a: "Nous travaillons activement sur une fonctionnalité audio en Wolof pour rendre l'app accessible à toutes, quelle que soit leur aisance avec la lecture. Cette fonction sera bientôt disponible.",
+          a: "Oui. Chaque article et chaque message du chatbot peuvent être lus à voix haute : activez le Mode Audio dans Parcours > Préférences, ou touchez l'icône 🔊 sur un article. La voix s'adapte à la langue choisie, français ou wolof.",
+        },
+        {
+          q: 'Qu’est-ce que le mode « explications simples » ?',
+          a: "Quand votre niveau de lecture est réglé sur « simple » (dans votre contexte / profil), les mots médicaux ou compliqués des articles s'affichent soulignés : touchez-les pour voir une explication courte, dans un langage de tous les jours, en français ou en wolof.",
+        },
+        {
+          q: 'Quelle est la différence entre Mode Complet et Mode Simplifié ?',
+          a: "Le Mode Complet donne accès à toutes les rubriques, filtres et détails. Le Mode Simplifié réduit l'interface à l'essentiel — gros boutons, peu de texte, audio mis en avant — pensé pour les personnes qui lisent peu ou pas du tout. Changez de mode à tout moment dans Parcours > Préférences.",
         },
       ],
     },
@@ -181,6 +241,14 @@ const FAQ_ITEMS: Record<'fr' | 'wo', FaqCategory[]> = {
           q: "Comment puis-je contribuer à améliorer l'app ?",
           a: 'Vos retours sont précieux ! Allez dans Parcours > Suggestions & Feedback pour partager vos idées, signaler des bugs ou proposer de nouvelles fonctionnalités. Vous co-construisez SaxalWér avec nous.',
         },
+        {
+          q: 'Le contenu est-il vérifié par des professionnels de santé ?',
+          a: "Les articles s'appuient sur des sources médicales reconnues, citées en bas de chaque article. Certains contenus récents affichent le statut « Vérification en cours » le temps d'être relus par des professionnels de santé partenaires — ce statut disparaît une fois la relecture terminée.",
+        },
+        {
+          q: 'Puis-je utiliser SaxalWér sans connexion internet ?',
+          a: "La bibliothèque, le glossaire, la carte des centres de santé, votre journal, votre cycle et vos favoris restent accessibles hors connexion, car tout est stocké sur votre téléphone. L'assistant IA (et la transcription des messages vocaux) a besoin d'internet pour fonctionner ; la Communauté, elle, met vos messages en attente et les envoie dès que la connexion revient.",
+        },
       ],
     },
   ],
@@ -201,6 +269,30 @@ const FAQ_ITEMS: Record<'fr' | 'wo', FaqCategory[]> = {
         {
           q: 'Kan moo man a xool sama journal intime ?',
           a: 'Kenn. Sa journal bi dafay des ci sa téléphone bi rekk, du ñu ko yónnee fenn. Waaye ñunu, ñi defar SaxalWér, du ñu man a gis. Sa boppu la, sutura bu mat.',
+        },
+        {
+          q: 'Ndax témoignages yi ci « Voix de la communauté » sutura la ?',
+          a: 'Waaw. Amul tur bu feeñ — rekk benn rôle général, at ak dëkk. Ndogalin témoignages yi dafay soppiku itam bu nekk ngay dellusi. Su nga wax sa témoignage boppam, ñu jëfandikoo ko ci fan bu mel noonu balaa mu feeñ.',
+        },
+        {
+          q: 'Ndax waxtaan ak assistant IA bi dañuy denc ko walla partager ko ?',
+          a: 'Sa waxtaan dafay des ci sa téléphone bi. Message yi dañuy jaar ci service bu sutura rekk ngir defar tontu bi, te du ñu ko jàppale ak sa identité walla denc ko ngir commerce. Amul xibaar bu ñu jaay walla partager ak ñeneen.',
+        },
+        {
+          q: 'Naka laa man a far sama données ci application bi ?',
+          a: 'Dem ci onglet Parcours, ci suuf page bi, bët ci « Far sama xibaar te génn ». Loolu dafay far ba fàww sa journal, sa historique ak sa préférences ci téléphone bi — jëf boobu du ñu ko man a delloosi.',
+        },
+        {
+          q: 'Ndax am na at bu ndaw ngir jëfandikoo SaxalWér ?',
+          a: 'SaxalWér jëm ci ku ci lépp lu jëm ci wér-gu-yaram bu jur, li ci bokk xale yu njëkk gis seen weer yi. Contenu bi dafay dëppóo ak at bi nga wax, te sujet yu am solo yépp dañuy feeñ ci teraanga te bu ñu ci àtte.',
+        },
+        {
+          q: 'Ndax mën naa aar application bi ak kod bu nëbbu ?',
+          a: 'Waaw. Ci Parcours > Paramètres avancés > Kod bu app bi, defaral kod bu 4 chiffres, dinañu la ko laaj bu nekk ngay ubbi app bi — sutura bu am solo su fekkee sa téléphone bokk nañu ko.',
+        },
+        {
+          q: 'Ndax mën naa export walla sauvegarder sama xibaar yi ?',
+          a: 'Waaw, dem ci Profil > Export sama xibaar yi : fichier bu sauvegarde dina defar, ngir denc ko walla yónnee ko ci téléphone bu bees. Fichier bii du chiffré bu nga ko partager — tànnal fan bu nga wóolu, bul ko def ci group public.',
         },
       ],
     },
@@ -249,6 +341,10 @@ const FAQ_ITEMS: Record<'fr' | 'wo', FaqCategory[]> = {
           q: 'Amuma médecin bu spécialisé. Naka laa def ?',
           a: 'SaxalWér man na la dimbali gis centre de santé bu jege sa wàllu ak carte interactive bi (centres ci Senegaal bu ëpp). Sage-femmes yi, infirmières yi ak agents communautaires de santé yi ëpp nañu nekk ressources yu am solo. Ci diggante, articles yi dinañu la jox xibaarkat yu dëgër ngir gën a dégg sa yaram.',
         },
+        {
+          q: 'Lu wuute diggante « Orientation » ak « Orientation Sensible » ?',
+          a: 'Orientation bi dafay seetlu sa besoins yu bare ci SSR ngir jox la ressources yu dëppóo. Orientation Sensible dafay dem ba ci kanam : dafay seetlu jafe-jafe yu am solo (pression ci kër, violence, jèle ci soins bu àmm) ngir yónnee la ci ndimbal bu jëm, ci sutura bu mat.',
+        },
       ],
     },
     {
@@ -268,6 +364,30 @@ const FAQ_ITEMS: Record<'fr' | 'wo', FaqCategory[]> = {
           q: 'Naka laa man a gis sama articles favoris ?',
           a: 'Lépp sa articles yi sauvegardé nekk na ci onglet "Parcours", section "Mes Favoris". Bët ci cœur bi ci article ngir sauvegarder.',
         },
+        {
+          q: 'Ndax assistant bi dégg na wolof te tontu ci wolof ?',
+          a: 'Waaw. Bindal ko ci wolof rekk (walla soppi làkk app bi ci wolof) : dina xam làkk bi nga jëfandikoo te tontu ci làkk boobule, li ci bokk laaj ci symptômes yi.',
+        },
+        {
+          q: 'Lan la fiche de consultation bi, ak naka laa ko yónnee sama médecin ?',
+          a: 'Ci diggante waxtaan ak assistant bi, mën nga bind sa symptômes walla sa xalaat yu jaaxle ; SaxalWér dina defar fiche PDF bu leer bu dajale lépp, ngir nga man ko imprimer, yónnee walla wone ko professionnel santé bi ci sa consultation. Gis ko ginnaaw ci Parcours > Mes fiches synthétiques.',
+        },
+        {
+          q: 'Naka laa man a soppi sama tableau de bord (Accès rapide) ?',
+          a: 'Ci écran d’accueil bi, bët ci « Personnaliser » ci kaw cartes Accès rapide yi : mën nga yokk, dindi walla soppi ndogalin raccourcis yi (bibliothèque, cycle, chat…). Appui bu yàgg ci carte bu nekk dana ubbi itam réglage bi. Ci njëkk, cartes yi feeñ dañuy dëppóo ak sa situation bu nga tànn ci sa parcours.',
+        },
+        {
+          q: 'Naka la filtre « Étape de vie » ci bibliothèque bi doxal ?',
+          a: 'Ci Bibliothèque bi, filtre bi dafay dajale articles yi ci sa situation bu dëgg (xam-xam, sama weer, contraception, gàtt, bëgg am doom, ginnaaw doom, ménopause, wér gu yaatu) te du ci sa at rekk. Mën nga ko soppi bu nekk, doonte lu nga wax ci njëkk bi.',
+        },
+        {
+          q: 'Lu « Mon contexte » (Sama xaalis) jariñ ?',
+          a: 'Mooy bérab bu dajale say réglages ci dund, jàng ak sutura (niveau lecture, situation personnelle, tànneef yu sell) ngir contenu yi dëppóo bu baax ak yaw, te doo ci war a bindaat fenn.',
+        },
+        {
+          q: 'Naka laa man a jappale sama notifications yi ?',
+          a: 'Bët ci ikon 🔔 ci écran d’accueil bi, walla ci menu ☰ bi, dem ci « Notifications ». Foofu mën nga tànn digalante yi nga bëgg (topptoo cycle, article bu bés bi, digalante yi) ak lu yagg, walla far lépp.',
+        },
       ],
     },
     {
@@ -281,7 +401,15 @@ const FAQ_ITEMS: Record<'fr' | 'wo', FaqCategory[]> = {
         },
         {
           q: 'Ndax am na version audio ?',
-          a: 'Danu liggéey ci fonctionnalité audio ci Wolof ngir app bi nekk accessible ci ñépp. Dina am ci kanam bu jot.',
+          a: 'Waaw. Article bu nekk ak message assistant bi mën nañu ko jàngal ci baat. Jëfandikoo Mode Audio bi ci Parcours > Préférences, walla bët ci ikon 🔊 bi ci article bi. Baat bi dafay dëppóo ak làkk bi nga tànn, français walla wolof.',
+        },
+        {
+          q: 'Lan la mode « xibaar yu woyof » mooy ?',
+          a: 'Bu sa niveau lecture nekkee « woyof » (ci sa contexte / profil), baat yu médical walla yu jafe ci articles yi dañuy feeñ ak trait ci suuf : bët ci ñoom ngir gis xibaar bu gàtt te woyof, ci français walla wolof.',
+        },
+        {
+          q: 'Lu wuute diggante Mode Complet ak Mode Simplifié ?',
+          a: 'Mode Complet moo la jox lépp rubrique yi, filtres yi ak détails yi. Mode Simplifié dafay wàññi interface bi ci li gën a am solo — bouton yu réy, tuuti bind, audio ci kanam — defar ngir ñi jàngul lool walla jàngunu dara. Soppi mode bi bu nekk ci Parcours > Préférences.',
         },
       ],
     },
@@ -316,6 +444,14 @@ const FAQ_ITEMS: Record<'fr' | 'wo', FaqCategory[]> = {
         {
           q: 'Naka laa man a dimbali ngir app bi gën a baax ?',
           a: 'Sa xalaat am na solo ! Dem ci Parcours > Suggestions & Feedback ngir wax sa xalaat, wone bug walla iñananal fonctionnalités yu bees. Yaw ak nun dañuy defar SaxalWér ci lu bokk.',
+        },
+        {
+          q: 'Ndax contenu bi seetu nañu ko professionnels santé ?',
+          a: 'Articles yi sukkandiku nañu ci sources médicales yu wóor, wone ci suuf article bu nekk. Yenn contenu yu bees dañuy wone statut « Vérification en cours » ba professionnels santé partenaires seetu ko — statut bi dana wàcc bu seetu bi jeexee.',
+        },
+        {
+          q: 'Ndax mën naa jëfandikoo SaxalWér su amul internet ?',
+          a: 'Bibliothèque bi, glossaire bi, carte centres de santé bi, sa journal, sa cycle ak sa favoris dañuy des ci sa téléphone bi rekk, mën nga ko jëfandikoo su amul internet. Assistant IA bi (ak transcription messages vocaux yi) soxla na internet ngir doxal ; Communauté bi mooy, dafay denc sa message yi ba internet dellusi, du ñu ko sanni.',
         },
       ],
     },
