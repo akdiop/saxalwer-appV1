@@ -1267,12 +1267,14 @@ export default function HomeMainScreen() {
             <LifeStagePoster
               title={language === 'wo' ? 'Waajal sama xayma' : 'Préparer ma consultation'}
               stage="young"
+              label={language === 'wo' ? 'Jumtukaay' : 'Ressource'}
             />
           </Pressable>
           <Pressable onPress={() => router.push('/ressources-de-faith' as never)}>
             <LifeStagePoster
               title={language === 'wo' ? 'Yaram, ngëm ak jàmm' : 'Corps, foi et équilibre'}
               stage="mature"
+              label={language === 'wo' ? 'Jumtukaay' : 'Ressource'}
             />
           </Pressable>
         </HorizontalScroll>
