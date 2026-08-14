@@ -10,7 +10,14 @@
     "web": "expo start --web",
     "lint": "expo lint",
     "build": "expo export --platform web",
-    "preview": "npx serve dist"
+    "preview": "npx serve dist",
+    "eas:login": "eas login",
+    "eas:init": "eas init",
+    "build:preview:ios": "eas build --profile preview --platform ios",
+    "build:preview:android": "eas build --profile preview --platform android",
+    "build:preview": "eas build --profile preview --platform all",
+    "submit:ios": "eas submit --profile production --platform ios",
+    "submit:android": "eas submit --profile production --platform android"
   },
   "dependencies": {
     "@expo/vector-icons": "^15.0.3",
@@ -58,6 +65,7 @@
   },
   "devDependencies": {
     "@types/react": "~19.2.0",
+    "eas-cli": "^21.8.0",
     "eslint": "^9.25.0",
     "eslint-config-expo": "~55.0.1",
     "typescript": "~5.9.2"
