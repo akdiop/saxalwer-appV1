@@ -5,7 +5,6 @@ import { Modal, Platform, Pressable, SafeAreaView, ScrollView, StyleSheet, Switc
 import { LifeStagePoster } from '../components/article/LifeStagePoster';
 import HamburgerMenu from '../components/HamburgerMenu';
 import { HorizontalScroll } from '../components/HorizontalScroll';
-import ModeToggle from '../components/ModeToggle';
 import NextStep from '../components/NextStep';
 import SensitiveContent from '../components/SensitiveContent';
 import { useApp, type QuickAccessId } from '../context/appcontext';
@@ -651,6 +650,7 @@ export default function HomeMainScreen() {
     toggleOralMode,
     toggleDiscreteMode,
     experienceMode,
+    setExperienceMode,
     orientationSession,
     sensitiveOrientation,
     dismissedSuggestionCards,
@@ -957,16 +957,14 @@ export default function HomeMainScreen() {
               ) : null}
             </Pressable>
 
-            {!guided ? (
-              <Pressable
-                onPress={openQuickAccessSettings}
-                style={({ pressed }) => [styles.headerIconButton, pressed && styles.headerPressed]}
-                accessibilityRole="button"
-                accessibilityLabel="Ouvrir les réglages du tableau de bord"
-              >
-                <MaterialCommunityIcons name="tune-variant" size={20} color={BASE.deepGreen} />
-              </Pressable>
-            ) : null}
+            <Pressable
+              onPress={openQuickAccessSettings}
+              style={({ pressed }) => [styles.headerIconButton, pressed && styles.headerPressed]}
+              accessibilityRole="button"
+              accessibilityLabel="Ouvrir les réglages du tableau de bord"
+            >
+              <MaterialCommunityIcons name="tune-variant" size={20} color={BASE.deepGreen} />
+            </Pressable>
 
             <Pressable
               onPress={() => setMenuOpen(true)}
@@ -1136,10 +1134,6 @@ export default function HomeMainScreen() {
           </>
         ) : null}
 
-        <View style={styles.modeToggleRow}>
-          <ModeToggle />
-        </View>
-
         <NextStep onPress={() => router.push((lifeSituation === 'pregnant' ? '/grossesse' : '/suivi') as never)} />
 
         {!guided ? (
@@ -1254,27 +1248,23 @@ export default function HomeMainScreen() {
           <Text style={[styles.sectionTitle, guided && styles.sectionTitleGuided]}>
             {language === 'wo' ? 'Jotu gaaw' : 'Accès rapide'}
           </Text>
-          {!guided ? (
-            <Pressable
-              onPress={openQuickAccessSettings}
-              style={({ pressed }) => [styles.customizeButton, pressed && styles.headerPressed]}
-              accessibilityRole="button"
-              accessibilityLabel="Personnaliser les accès rapides"
-            >
-              <MaterialCommunityIcons name="pencil-outline" size={16} color={BASE.deepGreen} />
-              <Text style={styles.customizeButtonText}>
-                {language === 'wo' ? 'Soppi' : 'Personnaliser'}
-              </Text>
-            </Pressable>
-          ) : null}
+          <Pressable
+            onPress={openQuickAccessSettings}
+            style={({ pressed }) => [styles.customizeButton, pressed && styles.headerPressed]}
+            accessibilityRole="button"
+            accessibilityLabel="Personnaliser les accès rapides"
+          >
+            <MaterialCommunityIcons name="pencil-outline" size={16} color={BASE.deepGreen} />
+            <Text style={styles.customizeButtonText}>
+              {language === 'wo' ? 'Soppi' : 'Personnaliser'}
+            </Text>
+          </Pressable>
         </View>
-        {!guided ? (
-          <Text style={styles.sectionHint}>
-            {language === 'wo'
-              ? 'Bësal te yàgg ci benn carte ngir soppi sa dashboard.'
-              : 'Appui long sur une carte pour réorganiser ton tableau de bord.'}
-          </Text>
-        ) : null}
+        <Text style={styles.sectionHint}>
+          {language === 'wo'
+            ? 'Bësal te yàgg ci benn carte ngir soppi sa dashboard.'
+            : 'Appui long sur une carte pour réorganiser ton tableau de bord.'}
+        </Text>
         <View style={styles.quickGrid}>
           {visibleQuickAccess
             .map((id) => QUICK_ACCESS_CATALOG.find((item) => item.id === id))
@@ -1285,7 +1275,7 @@ export default function HomeMainScreen() {
                 <Pressable
                   key={item.id}
                   onPress={() => router.push(display.route as never)}
-                  onLongPress={guided ? undefined : openQuickAccessSettings}
+                  onLongPress={openQuickAccessSettings}
                   delayLongPress={420}
                   style={({ pressed }) => [
                     styles.quickCard,
@@ -1543,6 +1533,7 @@ export default function HomeMainScreen() {
           oralMode={oralMode}
           onToggleOral={toggleOralMode}
           experienceMode={experienceMode}
+          onSetExperienceMode={setExperienceMode}
           language={language}
           lifeSituation={lifeSituation}
         />
@@ -2445,10 +2436,5 @@ const styles = StyleSheet.create({
     color: BASE.deepGreen,
     fontSize: 14,
     fontWeight: '600',
-  },
-  modeToggleRow: {
-    paddingHorizontal: 2,
-    paddingVertical: 8,
-    marginBottom: 12,
   },
   });

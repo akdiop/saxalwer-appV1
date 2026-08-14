@@ -153,7 +153,13 @@ export default function LibraryScreen() {
   const wo = language === 'wo';
 
   const [activeTab, setActiveTab] = React.useState('Tout');
-  const [activeSituation, setActiveSituation] = React.useState<LifeSituation | 'all'>('all');
+  // Par défaut, la bibliothèque filtre déjà sur la situation de vie choisie
+  // à l'onboarding plutôt que de tout afficher — cohérent avec l'Accès
+  // rapide de l'accueil. 'prefer-not-say' n'a pas d'entrée dans le picker
+  // (préférence de profil, pas situation de contenu) : on retombe sur 'all'.
+  const [activeSituation, setActiveSituation] = React.useState<LifeSituation | 'all'>(
+    lifeSituation && lifeSituation !== 'prefer-not-say' ? lifeSituation : 'all',
+  );
   const [searchQuery, setSearchQuery] = React.useState(urlTag);
   const [searchFocused, setSearchFocused] = React.useState(false);
   const [categoryPickerOpen, setCategoryPickerOpen] = React.useState(false);

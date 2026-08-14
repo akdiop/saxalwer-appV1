@@ -18,6 +18,7 @@ type HamburgerMenuProps = {
   onToggleOral?: () => void;
   /** Mode Simplifié masque les fonctionnalités avancées (feuille 11_Experience_Utilisatrice). */
   experienceMode?: 'guide' | 'complet';
+  onSetExperienceMode?: (mode: 'guide' | 'complet') => void;
   language?: 'fr' | 'wo';
   /** Adapte l'entrée "Suivi du Cycle" vers le suivi de grossesse dédié. */
   lifeSituation?: string | null;
@@ -129,6 +130,7 @@ export default function HamburgerMenu({
   oralMode,
   onToggleOral,
   experienceMode = 'complet',
+  onSetExperienceMode,
   language = 'fr',
   lifeSituation = null,
 }: HamburgerMenuProps) {
@@ -202,6 +204,17 @@ export default function HamburgerMenu({
             <Text style={styles.switchLabel}>{wo ? 'Mode déglu' : 'Mode écouter'}</Text>
             <View style={{ flex: 1 }} />
             <Switch value={!!oralMode} onValueChange={onToggleOral} trackColor={{ false: '#E6DED6', true: '#A7C2B6' }} thumbColor={oralMode ? C.deepGreen : '#FFF'} />
+          </View>
+          <View style={styles.switchRow}>
+            <MaterialCommunityIcons name="book-open-variant" size={20} color={C.cocoa} style={{ marginRight: 8 }} />
+            <Text style={styles.switchLabel}>{wo ? 'Mode Woyof' : 'Mode Simplifié'}</Text>
+            <View style={{ flex: 1 }} />
+            <Switch
+              value={experienceMode === 'guide'}
+              onValueChange={(value) => onSetExperienceMode?.(value ? 'guide' : 'complet')}
+              trackColor={{ false: '#E6DED6', true: '#0F3D2E' }}
+              thumbColor={experienceMode === 'guide' ? C.deepGreen : '#FFF'}
+            />
           </View>
         </View>
 
