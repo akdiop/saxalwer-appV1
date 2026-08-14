@@ -81,6 +81,32 @@ const DEFAULT_QUICK_ACCESS: QuickAccessId[] = [
   'urgence',
 ];
 
+// Premier lancement : plutôt qu'un tableau de bord générique déjà rempli,
+// chaque situation de vie déclarée à l'onboarding reçoit un jeu de cartes
+// ciblé (toujours joignable en un clic reste possible via "Personnaliser").
+// 'general' et les situations non reconnues (dont 'prefer-not-say', pour
+// lequel on n'a aucun signal à exploiter) retombent sur DEFAULT_QUICK_ACCESS.
+const LIFE_SITUATION_QUICK_ACCESS: Partial<Record<string, QuickAccessId[]>> = {
+  curious: ['bibliotheque', 'chat', 'faq', 'glossaire'],
+  cycles: ['bibliotheque', 'chat', 'suivi', 'journal'],
+  contraception: ['bibliotheque', 'chat', 'mon-contexte', 'medecins'],
+  pregnant: ['bibliotheque', 'chat', 'suivi', 'urgence', 'medecins'],
+  trying: ['bibliotheque', 'chat', 'suivi', 'medecins'],
+  postpartum: ['bibliotheque', 'chat', 'journal', 'urgence', 'medecins'],
+  menopause: ['bibliotheque', 'chat', 'journal', 'medecins'],
+  general: ['bibliotheque', 'chat', 'orientation', 'urgence'],
+};
+
+function getDefaultQuickAccess(lifeSituation: string | null): QuickAccessId[] {
+  if (lifeSituation) {
+    const situationDefault = LIFE_SITUATION_QUICK_ACCESS[lifeSituation];
+    if (situationDefault) {
+      return situationDefault;
+    }
+  }
+  return DEFAULT_QUICK_ACCESS;
+}
+
 type SuggestionItem = {
   key: string;
   title: string;
@@ -672,7 +698,9 @@ export default function HomeMainScreen() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [editingQuickAccess, setEditingQuickAccess] = useState<QuickAccessId[]>(
-    quickAccessItems.length ? quickAccessItems : DEFAULT_QUICK_ACCESS,
+    quickAccessItems.length
+      ? quickAccessItems
+      : getDefaultQuickAccess(getEffectiveLifeSituation(lifeSituation, selectedAge)),
   );
 
   // Situation retenue après garde-fou d'âge (ex. ménopause à 25-34 → général) :
@@ -694,7 +722,7 @@ export default function HomeMainScreen() {
   );
 
   const visibleQuickAccess =
-    quickAccessItems.length > 0 ? quickAccessItems : DEFAULT_QUICK_ACCESS;
+    quickAccessItems.length > 0 ? quickAccessItems : getDefaultQuickAccess(effectiveLifeSituation);
 
   const greetingName = firstName(userProfile.name);
   const greetingPrefix =
