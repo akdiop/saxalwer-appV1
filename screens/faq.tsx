@@ -78,6 +78,14 @@ const FAQ_ITEMS: Record<'fr' | 'wo', FaqCategory[]> = {
           q: 'Y a-t-il un âge minimum pour utiliser SaxalWér ?',
           a: "SaxalWér s'adresse à toute personne concernée par la santé reproductive, y compris les adolescentes qui découvrent leurs premières règles. Le contenu s'adapte à l'âge indiqué, et les sujets sensibles restent toujours présentés avec dignité et sans jugement.",
         },
+        {
+          q: 'Puis-je protéger l’application avec un code secret ?',
+          a: "Oui. Dans Parcours > Paramètres avancés > Code de l'application, active un code à 4 chiffres qui te sera demandé à chaque ouverture — utile si ton téléphone est partagé.",
+        },
+        {
+          q: 'Puis-je exporter ou sauvegarder mes données ?',
+          a: "Oui, depuis Profil > Exporter mes données : un fichier de sauvegarde est généré, à conserver ou transférer sur un nouvel appareil. Ce fichier n'est pas chiffré une fois partagé — choisis un moyen de partage que tu contrôles, pas un groupe public.",
+        },
       ],
     },
     {
@@ -125,6 +133,10 @@ const FAQ_ITEMS: Record<'fr' | 'wo', FaqCategory[]> = {
           q: "Je n'ai pas accès à un médecin spécialisé. Que faire ?",
           a: "SaxalWér peut vous aider à trouver le centre de santé le plus proche grâce à la carte interactive (centres à travers tout le Sénégal). Les sage-femmes, infirmières et agents communautaires de santé sont aussi des ressources précieuses. En attendant, nos articles vous fournissent des informations fiables et vérifiées pour mieux comprendre votre situation.",
         },
+        {
+          q: "Quelle est la différence entre « Orientation » et « Orientation Sensible » ?",
+          a: "L'Orientation évalue vos besoins généraux de santé reproductive pour vous proposer des ressources adaptées. L'Orientation Sensible va plus loin : elle prend en compte des situations délicates (pressions familiales, violences, accès limité aux soins) pour vous orienter vers un accompagnement approprié, toujours en toute confidentialité.",
+        },
       ],
     },
     {
@@ -163,6 +175,14 @@ const FAQ_ITEMS: Record<'fr' | 'wo', FaqCategory[]> = {
         {
           q: 'Comment fonctionne le filtre « Étape de vie » dans la bibliothèque ?',
           a: "Dans la Bibliothèque, ce filtre regroupe les articles selon votre situation réelle (par curiosité, mon cycle, contraception, grossesse, projet bébé, post-partum, ménopause, santé générale) plutôt que par tranche d'âge. Vous pouvez le changer à tout moment, indépendamment de ce que vous avez indiqué à l'inscription.",
+        },
+        {
+          q: 'À quoi sert « Mon contexte » ?',
+          a: "C'est un espace qui regroupe vos réglages de vie, d'apprentissage et de confidentialité (niveau de lecture, situation personnelle, préférences sensibles) pour que le contenu proposé vous corresponde mieux, sans avoir à tout ressaisir ailleurs.",
+        },
+        {
+          q: 'Comment gérer mes notifications ?',
+          a: "Touchez l'icône 🔔 sur l'écran d'accueil, ou passez par le menu ☰ > Notifications. Vous pouvez y choisir les rappels que vous voulez recevoir (suivi de cycle, article du jour, conseils) et à quelle fréquence, ou tout désactiver.",
         },
       ],
     },
@@ -266,6 +286,14 @@ const FAQ_ITEMS: Record<'fr' | 'wo', FaqCategory[]> = {
           q: 'Ndax am na at bu ndaw ngir jëfandikoo SaxalWér ?',
           a: 'SaxalWér jëm ci ku ci lépp lu jëm ci wér-gu-yaram bu jur, li ci bokk xale yu njëkk gis seen weer yi. Contenu bi dafay dëppóo ak at bi nga wax, te sujet yu am solo yépp dañuy feeñ ci teraanga te bu ñu ci àtte.',
         },
+        {
+          q: 'Ndax mën naa aar application bi ak kod bu nëbbu ?',
+          a: 'Waaw. Ci Parcours > Paramètres avancés > Kod bu app bi, defaral kod bu 4 chiffres, dinañu la ko laaj bu nekk ngay ubbi app bi — sutura bu am solo su fekkee sa téléphone bokk nañu ko.',
+        },
+        {
+          q: 'Ndax mën naa export walla sauvegarder sama xibaar yi ?',
+          a: 'Waaw, dem ci Profil > Export sama xibaar yi : fichier bu sauvegarde dina defar, ngir denc ko walla yónnee ko ci téléphone bu bees. Fichier bii du chiffré bu nga ko partager — tànnal fan bu nga wóolu, bul ko def ci group public.',
+        },
       ],
     },
     {
@@ -313,6 +341,10 @@ const FAQ_ITEMS: Record<'fr' | 'wo', FaqCategory[]> = {
           q: 'Amuma médecin bu spécialisé. Naka laa def ?',
           a: 'SaxalWér man na la dimbali gis centre de santé bu jege sa wàllu ak carte interactive bi (centres ci Senegaal bu ëpp). Sage-femmes yi, infirmières yi ak agents communautaires de santé yi ëpp nañu nekk ressources yu am solo. Ci diggante, articles yi dinañu la jox xibaarkat yu dëgër ngir gën a dégg sa yaram.',
         },
+        {
+          q: 'Lu wuute diggante « Orientation » ak « Orientation Sensible » ?',
+          a: 'Orientation bi dafay seetlu sa besoins yu bare ci SSR ngir jox la ressources yu dëppóo. Orientation Sensible dafay dem ba ci kanam : dafay seetlu jafe-jafe yu am solo (pression ci kër, violence, jèle ci soins bu àmm) ngir yónnee la ci ndimbal bu jëm, ci sutura bu mat.',
+        },
       ],
     },
     {
@@ -347,6 +379,14 @@ const FAQ_ITEMS: Record<'fr' | 'wo', FaqCategory[]> = {
         {
           q: 'Naka la filtre « Étape de vie » ci bibliothèque bi doxal ?',
           a: 'Ci Bibliothèque bi, filtre bi dafay dajale articles yi ci sa situation bu dëgg (xam-xam, sama weer, contraception, gàtt, bëgg am doom, ginnaaw doom, ménopause, wér gu yaatu) te du ci sa at rekk. Mën nga ko soppi bu nekk, doonte lu nga wax ci njëkk bi.',
+        },
+        {
+          q: 'Lu « Mon contexte » (Sama xaalis) jariñ ?',
+          a: 'Mooy bérab bu dajale say réglages ci dund, jàng ak sutura (niveau lecture, situation personnelle, tànneef yu sell) ngir contenu yi dëppóo bu baax ak yaw, te doo ci war a bindaat fenn.',
+        },
+        {
+          q: 'Naka laa man a jappale sama notifications yi ?',
+          a: 'Bët ci ikon 🔔 ci écran d’accueil bi, walla ci menu ☰ bi, dem ci « Notifications ». Foofu mën nga tànn digalante yi nga bëgg (topptoo cycle, article bu bés bi, digalante yi) ak lu yagg, walla far lépp.',
         },
       ],
     },
