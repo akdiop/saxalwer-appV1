@@ -247,7 +247,7 @@ const FAQ_ITEMS: Record<'fr' | 'wo', FaqCategory[]> = {
         },
         {
           q: 'Puis-je utiliser SaxalWér sans connexion internet ?',
-          a: "La bibliothèque, votre journal, votre cycle et vos favoris restent accessibles hors connexion, car tout est stocké sur votre téléphone. L'assistant IA, en revanche, a besoin d'internet pour vous répondre.",
+          a: "La bibliothèque, le glossaire, la carte des centres de santé, votre journal, votre cycle et vos favoris restent accessibles hors connexion, car tout est stocké sur votre téléphone. L'assistant IA (et la transcription des messages vocaux) a besoin d'internet pour fonctionner ; la Communauté, elle, met vos messages en attente et les envoie dès que la connexion revient.",
         },
       ],
     },
@@ -451,7 +451,7 @@ const FAQ_ITEMS: Record<'fr' | 'wo', FaqCategory[]> = {
         },
         {
           q: 'Ndax mën naa jëfandikoo SaxalWér su amul internet ?',
-          a: 'Bibliothèque bi, sa journal, sa cycle ak sa favoris dañuy des ci sa téléphone bi rekk, mën nga ko jëfandikoo su amul internet. Assistant IA bi mooy, soxla na internet ngir tontu la.',
+          a: 'Bibliothèque bi, glossaire bi, carte centres de santé bi, sa journal, sa cycle ak sa favoris dañuy des ci sa téléphone bi rekk, mën nga ko jëfandikoo su amul internet. Assistant IA bi (ak transcription messages vocaux yi) soxla na internet ngir doxal ; Communauté bi mooy, dafay denc sa message yi ba internet dellusi, du ñu ko sanni.',
         },
       ],
     },
