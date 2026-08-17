@@ -1,7 +1,7 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Modal, Platform, Pressable, SafeAreaView, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Modal, Platform, Pressable, SafeAreaView, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { LifeStagePoster } from '../components/article/LifeStagePoster';
 import HamburgerMenu from '../components/HamburgerMenu';
 import { HorizontalScroll } from '../components/HorizontalScroll';
@@ -10,6 +10,7 @@ import SensitiveContent from '../components/SensitiveContent';
 import { useApp, type QuickAccessId } from '../context/appcontext';
 import { ARTICLES } from '../data/articles';
 import { HEALTH_CENTERS } from '../data/healthcenters';
+import { useVoiceInput } from '../hooks/useVoiceInput';
 import { DOCTORS } from './providers-module';
 import { dayOfYear, pickFeaturedArticle } from '../utils/featuredArticle';
 import { GLOSSARY } from '../data/glossary';
@@ -657,6 +658,24 @@ export default function HomeMainScreen() {
     dismissSuggestionCard,
   } = useApp();
 
+  const voiceInput = useVoiceInput(language === 'wo');
+
+  // Micro de recherche (Mode Simplifié) : on lance la recherche directement
+  // avec le texte transcrit, pour éviter une étape de relecture/validation
+  // supplémentaire à une utilisatrice qui a justement choisi le mode simple.
+  async function handleVoiceSearch() {
+    if (voiceInput.isRecording) {
+      const transcription = await voiceInput.stop();
+      if (transcription && transcription.trim()) {
+        setSearchValue(transcription.trim());
+        setSearchError('');
+        setTimeout(handleSearch, 0);
+      }
+      return;
+    }
+    await voiceInput.start();
+  }
+
   // Suggestions de saisie automatique : des 2 lettres, propose des articles
   // (avec leur theme/categorie) et des termes du glossaire correspondants,
   // pour eviter d'attendre la validation "Rechercher" avant tout retour.
@@ -1206,6 +1225,32 @@ export default function HomeMainScreen() {
             returnKeyType="search"
             accessibilityLabel={language === 'wo' ? 'Barab bi seet ci mbir walla baat' : 'Champ de recherche de sujet ou terme'}
           />
+          {guided ? (
+            <Pressable
+              onPress={handleVoiceSearch}
+              style={[styles.voiceSearchBtn, voiceInput.isRecording && styles.voiceSearchBtnActive]}
+              accessibilityRole="button"
+              accessibilityLabel={
+                language === 'wo'
+                  ? voiceInput.isRecording
+                    ? 'Jeexal wax bi'
+                    : 'Waxal ngir seet'
+                  : voiceInput.isRecording
+                    ? "Arrêter l'enregistrement"
+                    : 'Chercher à la voix'
+              }
+            >
+              {voiceInput.isTranscribing ? (
+                <ActivityIndicator size="small" color={voiceInput.isRecording ? '#fff' : BASE.deepGreen} />
+              ) : (
+                <MaterialCommunityIcons
+                  name={voiceInput.isRecording ? 'stop' : 'microphone'}
+                  size={18}
+                  color={voiceInput.isRecording ? '#fff' : BASE.deepGreen}
+                />
+              )}
+            </Pressable>
+          ) : null}
           <Pressable
             onPress={handleSearch}
             style={styles.searchButton}
@@ -1557,6 +1602,18 @@ const styles = StyleSheet.create({
   searchButton: {
     padding: 6,
     borderRadius: 16,
+  },
+  voiceSearchBtn: {
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 2,
+    backgroundColor: 'rgba(45,106,79,0.08)',
+  },
+  voiceSearchBtnActive: {
+    backgroundColor: BASE.terracotta,
   },
   searchError: {
     color: BASE.terracotta,
