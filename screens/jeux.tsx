@@ -79,12 +79,16 @@ export default function JeuxScreen() {
 						: "Apprendre en s'amusant, à ton rythme."}
 				</Text>
 
-				<View style={styles.scoreBanner}>
+				<Pressable style={styles.scoreBanner} onPress={() => router.push('/tirage' as never)}>
 					<Feather name="award" size={18} color={colors.gold} />
-					<Text style={styles.scoreBannerText}>
-						{wo ? `${knowledgeScore} point xam-xam ci lépp` : `${knowledgeScore} points de connaissance au total`}
-					</Text>
-				</View>
+					<View style={{ flex: 1 }}>
+						<Text style={styles.scoreBannerText}>
+							{wo ? `${knowledgeScore} point xam-xam ci lépp` : `${knowledgeScore} points de connaissance au total`}
+						</Text>
+						<Text style={styles.scoreBannerLink}>{wo ? 'Xool sa chance ci bant bu ñuy defe' : 'Voir mes chances au tirage au sort'}</Text>
+					</View>
+					<Feather name="chevron-right" size={18} color={`${colors.cocoa}55`} />
+				</Pressable>
 
 				<View style={{ gap: 12 }}>
 					{games.map((game) => (
@@ -134,6 +138,7 @@ const styles = StyleSheet.create({
 		marginBottom: 18,
 	},
 	scoreBannerText: { fontSize: 13.5, fontWeight: '700', color: colors.deepGreen },
+	scoreBannerLink: { fontSize: 11.5, color: colors.terracotta, fontWeight: '600', marginTop: 2 },
 	gameCard: {
 		flexDirection: 'row',
 		alignItems: 'center',

@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, SafeAreaView, ScrollView, StyleSheet, Text, View } from 'react-native';
 
@@ -9,6 +10,7 @@ import { useApp } from '../context/appcontext';
 import { MYTHS_REALITIES } from '../data/mythsRealities';
 
 export default function MytheOuRealiteScreen() {
+	const router = useRouter();
 	const { recordMythAnswer, mythsAnswered, knowledgeScore, language } = useApp();
 	const wo = language === 'wo';
 
@@ -100,6 +102,9 @@ export default function MytheOuRealiteScreen() {
 							? "Point yi dinañu la may cëslaay ci bant bu ñuy defe (tirage au sort) : kits d'hygiène, consultations yu amul njëg, invitations, ak yeneen."
 							: "Tes points te donnent des chances au tirage au sort : kits d'hygiène, consultations gratuites, invitations, etc."}
 					</Text>
+					<Pressable onPress={() => router.push('/tirage' as never)}>
+						<Text style={styles.scoreBannerCta}>{wo ? 'Xool sa chance yi →' : 'Voir mes chances →'}</Text>
+					</Pressable>
 				</View>
 
 				{card ? (
@@ -186,5 +191,11 @@ const styles = StyleSheet.create({
 		fontSize: 12,
 		lineHeight: 17,
 		color: colors.mutedText,
+	},
+	scoreBannerCta: {
+		fontSize: 12,
+		fontWeight: '700',
+		color: colors.terracotta,
+		marginTop: 6,
 	},
 });
