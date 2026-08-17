@@ -876,10 +876,15 @@ const styles = StyleSheet.create({
     color: BASE.deepGreen,
     marginBottom: 12,
     fontFamily: Fonts.serif,
+    // Sans flexShrink, le titre garde sa largeur "naturelle" (celle qu'il
+    // aurait seul sur la ligne) et pousse les badges hors de l'écran au
+    // lieu de leur laisser de la place / passer à la ligne avec eux.
+    flexShrink: 1,
   },
   titleRow: {
     flexDirection: 'row',
     alignItems: 'flex-start',
+    flexWrap: 'wrap',
     gap: 10,
     marginBottom: 12,
   },
