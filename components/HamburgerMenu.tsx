@@ -82,7 +82,7 @@ function getMenuSections(wo: boolean, isPregnant: boolean) {
         { icon: <Feather name="help-circle" size={22} color={C.terracotta} />, label: wo ? 'Laaj yu bare' : 'Questions fréquentes', subtitle: wo ? 'Tontu ci laaj yu bare' : 'Réponses aux questions courantes', route: '/faq' },
         { icon: <Feather name="book-open" size={22} color={C.copper} />, label: wo ? 'Njàngale bi' : 'Tutoriel', subtitle: wo ? "Xam nan ñuy jëfandikoo app bi" : "Découvre comment utiliser l'app", route: '/tutoriel' },
         { icon: <Feather name="headphones" size={22} color={C.copper} />, label: wo ? 'Déglu (audio)' : 'Écouter (audio)', subtitle: wo ? 'Jataay audio yu jàng' : 'Contenus audio éducatifs', route: '/audio' },
-        { icon: <Feather name="help-circle" size={22} color={C.gold} />, label: wo ? 'Njaaxum walla dëgg' : 'Mythe ou réalité', subtitle: wo ? 'Xayma sa xam-xam' : 'Teste tes connaissances', route: '/mythe-ou-realite' },
+        { icon: <Feather name="award" size={22} color={C.gold} />, label: wo ? 'Fell yi' : 'Jeux', subtitle: wo ? 'Jàng ci lu neex' : "Apprendre en s'amusant", route: '/jeux' },
         { icon: <Feather name="file-text" size={22} color={C.deepGreen} />, label: wo ? 'Fiches jàng' : 'Fiches éducatives', subtitle: wo ? "Lu am solo ci benn xool" : "L'essentiel en un coup d'œil", route: '/fiches-educatives' },
       ],
     },
