@@ -172,6 +172,8 @@ export interface DailyLog {
 	symptoms?: SymptomEntry[];
 	flow?: number | null;
 	notes?: string;
+	weightKg?: number;
+	bloodPressure?: { systolic: number; diastolic: number };
 }
 
 export interface PillLog {
@@ -189,11 +191,29 @@ export interface CycleData {
 	periodDates: string[];
 }
 
+/** Une session de comptage de mouvements fœtaux (repère standard : ~10 mouvements en 2h). */
+export interface KickSession {
+	id: string;
+	date: string;
+	startedAt: number;
+	durationSec: number;
+	count: number;
+}
+
+/** Une contraction chronométrée (début + durée), pour repérer leur régularité en fin de grossesse. */
+export interface ContractionEntry {
+	id: string;
+	startedAt: number;
+	durationSec: number;
+}
+
 export interface PregnancyData {
 	dueDate: string | null;
 	dailyLogs: Record<string, DailyLog>;
 	/** Items cochés par checklist (ex. "monthly", "maternity-bag", "appointments"). */
 	checklists: Record<string, string[]>;
+	kickSessions: KickSession[];
+	contractions: ContractionEntry[];
 }
 
 interface AppState {
@@ -417,6 +437,8 @@ const defaultState: AppState = {
 		dueDate: null,
 		dailyLogs: {},
 		checklists: {},
+		kickSessions: [],
+		contractions: [],
 	},
 	personalization: {
 		ageRange: null,
