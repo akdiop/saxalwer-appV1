@@ -1,16 +1,16 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Modal, Platform, Pressable, SafeAreaView, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Modal, Platform, Pressable, SafeAreaView, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { LifeStagePoster } from '../components/article/LifeStagePoster';
 import HamburgerMenu from '../components/HamburgerMenu';
 import { HorizontalScroll } from '../components/HorizontalScroll';
-import ModeToggle from '../components/ModeToggle';
 import NextStep from '../components/NextStep';
 import SensitiveContent from '../components/SensitiveContent';
 import { useApp, type QuickAccessId } from '../context/appcontext';
 import { ARTICLES } from '../data/articles';
 import { HEALTH_CENTERS } from '../data/healthcenters';
+import { useVoiceInput } from '../hooks/useVoiceInput';
 import { DOCTORS } from './providers-module';
 import { dayOfYear, pickFeaturedArticle } from '../utils/featuredArticle';
 import { GLOSSARY } from '../data/glossary';
@@ -651,11 +651,30 @@ export default function HomeMainScreen() {
     toggleOralMode,
     toggleDiscreteMode,
     experienceMode,
+    setExperienceMode,
     orientationSession,
     sensitiveOrientation,
     dismissedSuggestionCards,
     dismissSuggestionCard,
   } = useApp();
+
+  const voiceInput = useVoiceInput(language === 'wo');
+
+  // Micro de recherche (Mode Simplifié) : on lance la recherche directement
+  // avec le texte transcrit, pour éviter une étape de relecture/validation
+  // supplémentaire à une utilisatrice qui a justement choisi le mode simple.
+  async function handleVoiceSearch() {
+    if (voiceInput.isRecording) {
+      const transcription = await voiceInput.stop();
+      if (transcription && transcription.trim()) {
+        setSearchValue(transcription.trim());
+        setSearchError('');
+        setTimeout(handleSearch, 0);
+      }
+      return;
+    }
+    await voiceInput.start();
+  }
 
   // Suggestions de saisie automatique : des 2 lettres, propose des articles
   // (avec leur theme/categorie) et des termes du glossaire correspondants,
@@ -957,16 +976,14 @@ export default function HomeMainScreen() {
               ) : null}
             </Pressable>
 
-            {!guided ? (
-              <Pressable
-                onPress={openQuickAccessSettings}
-                style={({ pressed }) => [styles.headerIconButton, pressed && styles.headerPressed]}
-                accessibilityRole="button"
-                accessibilityLabel="Ouvrir les réglages du tableau de bord"
-              >
-                <MaterialCommunityIcons name="tune-variant" size={20} color={BASE.deepGreen} />
-              </Pressable>
-            ) : null}
+            <Pressable
+              onPress={openQuickAccessSettings}
+              style={({ pressed }) => [styles.headerIconButton, pressed && styles.headerPressed]}
+              accessibilityRole="button"
+              accessibilityLabel="Ouvrir les réglages du tableau de bord"
+            >
+              <MaterialCommunityIcons name="tune-variant" size={20} color={BASE.deepGreen} />
+            </Pressable>
 
             <Pressable
               onPress={() => setMenuOpen(true)}
@@ -1136,10 +1153,6 @@ export default function HomeMainScreen() {
           </>
         ) : null}
 
-        <View style={styles.modeToggleRow}>
-          <ModeToggle />
-        </View>
-
         <NextStep onPress={() => router.push((lifeSituation === 'pregnant' ? '/grossesse' : '/suivi') as never)} />
 
         {!guided ? (
@@ -1212,6 +1225,32 @@ export default function HomeMainScreen() {
             returnKeyType="search"
             accessibilityLabel={language === 'wo' ? 'Barab bi seet ci mbir walla baat' : 'Champ de recherche de sujet ou terme'}
           />
+          {guided ? (
+            <Pressable
+              onPress={handleVoiceSearch}
+              style={[styles.voiceSearchBtn, voiceInput.isRecording && styles.voiceSearchBtnActive]}
+              accessibilityRole="button"
+              accessibilityLabel={
+                language === 'wo'
+                  ? voiceInput.isRecording
+                    ? 'Jeexal wax bi'
+                    : 'Waxal ngir seet'
+                  : voiceInput.isRecording
+                    ? "Arrêter l'enregistrement"
+                    : 'Chercher à la voix'
+              }
+            >
+              {voiceInput.isTranscribing ? (
+                <ActivityIndicator size="small" color={voiceInput.isRecording ? '#fff' : BASE.deepGreen} />
+              ) : (
+                <MaterialCommunityIcons
+                  name={voiceInput.isRecording ? 'stop' : 'microphone'}
+                  size={18}
+                  color={voiceInput.isRecording ? '#fff' : BASE.deepGreen}
+                />
+              )}
+            </Pressable>
+          ) : null}
           <Pressable
             onPress={handleSearch}
             style={styles.searchButton}
@@ -1254,27 +1293,23 @@ export default function HomeMainScreen() {
           <Text style={[styles.sectionTitle, guided && styles.sectionTitleGuided]}>
             {language === 'wo' ? 'Jotu gaaw' : 'Accès rapide'}
           </Text>
-          {!guided ? (
-            <Pressable
-              onPress={openQuickAccessSettings}
-              style={({ pressed }) => [styles.customizeButton, pressed && styles.headerPressed]}
-              accessibilityRole="button"
-              accessibilityLabel="Personnaliser les accès rapides"
-            >
-              <MaterialCommunityIcons name="pencil-outline" size={16} color={BASE.deepGreen} />
-              <Text style={styles.customizeButtonText}>
-                {language === 'wo' ? 'Soppi' : 'Personnaliser'}
-              </Text>
-            </Pressable>
-          ) : null}
+          <Pressable
+            onPress={openQuickAccessSettings}
+            style={({ pressed }) => [styles.customizeButton, pressed && styles.headerPressed]}
+            accessibilityRole="button"
+            accessibilityLabel="Personnaliser les accès rapides"
+          >
+            <MaterialCommunityIcons name="pencil-outline" size={16} color={BASE.deepGreen} />
+            <Text style={styles.customizeButtonText}>
+              {language === 'wo' ? 'Soppi' : 'Personnaliser'}
+            </Text>
+          </Pressable>
         </View>
-        {!guided ? (
-          <Text style={styles.sectionHint}>
-            {language === 'wo'
-              ? 'Bësal te yàgg ci benn carte ngir soppi sa dashboard.'
-              : 'Appui long sur une carte pour réorganiser ton tableau de bord.'}
-          </Text>
-        ) : null}
+        <Text style={styles.sectionHint}>
+          {language === 'wo'
+            ? 'Bësal te yàgg ci benn carte ngir soppi sa dashboard.'
+            : 'Appui long sur une carte pour réorganiser ton tableau de bord.'}
+        </Text>
         <View style={styles.quickGrid}>
           {visibleQuickAccess
             .map((id) => QUICK_ACCESS_CATALOG.find((item) => item.id === id))
@@ -1285,7 +1320,7 @@ export default function HomeMainScreen() {
                 <Pressable
                   key={item.id}
                   onPress={() => router.push(display.route as never)}
-                  onLongPress={guided ? undefined : openQuickAccessSettings}
+                  onLongPress={openQuickAccessSettings}
                   delayLongPress={420}
                   style={({ pressed }) => [
                     styles.quickCard,
@@ -1543,6 +1578,7 @@ export default function HomeMainScreen() {
           oralMode={oralMode}
           onToggleOral={toggleOralMode}
           experienceMode={experienceMode}
+          onSetExperienceMode={setExperienceMode}
           language={language}
           lifeSituation={lifeSituation}
         />
@@ -1566,6 +1602,18 @@ const styles = StyleSheet.create({
   searchButton: {
     padding: 6,
     borderRadius: 16,
+  },
+  voiceSearchBtn: {
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 2,
+    backgroundColor: 'rgba(45,106,79,0.08)',
+  },
+  voiceSearchBtnActive: {
+    backgroundColor: BASE.terracotta,
   },
   searchError: {
     color: BASE.terracotta,
@@ -2445,10 +2493,5 @@ const styles = StyleSheet.create({
     color: BASE.deepGreen,
     fontSize: 14,
     fontWeight: '600',
-  },
-  modeToggleRow: {
-    paddingHorizontal: 2,
-    paddingVertical: 8,
-    marginBottom: 12,
   },
   });

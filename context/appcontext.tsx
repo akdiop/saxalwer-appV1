@@ -172,6 +172,8 @@ export interface DailyLog {
 	symptoms?: SymptomEntry[];
 	flow?: number | null;
 	notes?: string;
+	weightKg?: number;
+	bloodPressure?: { systolic: number; diastolic: number };
 }
 
 export interface PillLog {
@@ -189,11 +191,29 @@ export interface CycleData {
 	periodDates: string[];
 }
 
+/** Une session de comptage de mouvements fœtaux (repère standard : ~10 mouvements en 2h). */
+export interface KickSession {
+	id: string;
+	date: string;
+	startedAt: number;
+	durationSec: number;
+	count: number;
+}
+
+/** Une contraction chronométrée (début + durée), pour repérer leur régularité en fin de grossesse. */
+export interface ContractionEntry {
+	id: string;
+	startedAt: number;
+	durationSec: number;
+}
+
 export interface PregnancyData {
 	dueDate: string | null;
 	dailyLogs: Record<string, DailyLog>;
 	/** Items cochés par checklist (ex. "monthly", "maternity-bag", "appointments"). */
 	checklists: Record<string, string[]>;
+	kickSessions: KickSession[];
+	contractions: ContractionEntry[];
 }
 
 interface AppState {
@@ -229,6 +249,12 @@ interface AppState {
 	biometricUnlockEnabled: boolean;
 	mythsAnswered: number[];
 	fichesRead: number[];
+	/** Termes de glossaire déjà bien répondus dans le jeu d'association. */
+	glossaryGameAnswered: string[];
+	/** Scénarios "Que ferais-tu ?" déjà explorés. */
+	scenariosAnswered: number[];
+	/** Cartes "Symptôme → bon réflexe" déjà bien répondues. */
+	symptomReflexAnswered: number[];
 	followedRooms: string[];
 	roomLastSeen: Record<string, number>;
 	dismissedSuggestionCards: string[];
@@ -256,6 +282,9 @@ export interface AppContextType extends AppState {
 	verifyAppLockCode: (code: string) => boolean;
 	recordMythAnswer: (id: number) => void;
 	recordFicheRead: (id: number) => void;
+	recordGlossaryGameAnswer: (term: string) => void;
+	recordScenarioAnswer: (id: number) => void;
+	recordSymptomReflexAnswer: (id: number) => void;
 	knowledgeScore: number;
 	toggleFollowRoom: (roomId: string) => void;
 	markRoomSeen: (roomId: string, timestamp: number) => void;
@@ -417,6 +446,8 @@ const defaultState: AppState = {
 		dueDate: null,
 		dailyLogs: {},
 		checklists: {},
+		kickSessions: [],
+		contractions: [],
 	},
 	personalization: {
 		ageRange: null,
@@ -434,6 +465,9 @@ const defaultState: AppState = {
 	biometricUnlockEnabled: false,
 	mythsAnswered: [],
 	fichesRead: [],
+	glossaryGameAnswered: [],
+	scenariosAnswered: [],
+	symptomReflexAnswered: [],
 	followedRooms: [],
 	roomLastSeen: {},
 	dismissedSuggestionCards: [],
@@ -1054,7 +1088,30 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		setState((prev) =>
 			prev.fichesRead.includes(id) ? prev : { ...prev, fichesRead: [...prev.fichesRead, id] }
 		);
-	const knowledgeScore = state.mythsAnswered.length + state.fichesRead.length;
+	const recordGlossaryGameAnswer = (term: string) =>
+		setState((prev) =>
+			prev.glossaryGameAnswered.includes(term)
+				? prev
+				: { ...prev, glossaryGameAnswered: [...prev.glossaryGameAnswered, term] }
+		);
+	const recordScenarioAnswer = (id: number) =>
+		setState((prev) =>
+			prev.scenariosAnswered.includes(id)
+				? prev
+				: { ...prev, scenariosAnswered: [...prev.scenariosAnswered, id] }
+		);
+	const recordSymptomReflexAnswer = (id: number) =>
+		setState((prev) =>
+			prev.symptomReflexAnswered.includes(id)
+				? prev
+				: { ...prev, symptomReflexAnswered: [...prev.symptomReflexAnswered, id] }
+		);
+	const knowledgeScore =
+		state.mythsAnswered.length +
+		state.fichesRead.length +
+		state.glossaryGameAnswered.length +
+		state.scenariosAnswered.length +
+		state.symptomReflexAnswered.length;
 	const toggleFollowRoom = (roomId: string) =>
 		setState((prev) => ({
 			...prev,
@@ -1480,6 +1537,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			verifyAppLockCode: (code: string) => appLockCode !== null && code === appLockCode,
 			recordMythAnswer,
 			recordFicheRead,
+			recordGlossaryGameAnswer,
+			recordScenarioAnswer,
+			recordSymptomReflexAnswer,
 			knowledgeScore,
 			toggleFollowRoom,
 			markRoomSeen,

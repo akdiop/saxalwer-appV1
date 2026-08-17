@@ -162,12 +162,20 @@ function CenterCard({
   wo: boolean;
   isOffline: boolean;
 }) {
+  const router = useRouter();
   const typeInfo = TYPE_LABELS[center.type] ?? TYPE_LABELS.public;
   const costHint = COST_HINT[center.type];
   const dist =
     userLat && userLng
       ? distanceKm(userLat, userLng, center.lat, center.lng).toFixed(1)
       : null;
+
+  const reportIssue = () => {
+    const prefill = wo
+      ? `Jubluwaay bu jubadi ci "${center.name}" (${center.city}) : `
+      : `Fiche incorrecte pour « ${center.name} » (${center.city}) : `;
+    router.push(`/feedback?type=bug&message=${encodeURIComponent(prefill)}` as never);
+  };
 
   return (
     <View style={styles.centerCard}>
@@ -249,6 +257,14 @@ function CenterCard({
           <Feather name="navigation" size={13} color={BASE.deepGreen} />
           <Text style={styles.navBtnText}>{wo ? 'Dem fii' : "Y aller"}</Text>
           <Feather name="external-link" size={11} color={`${BASE.deepGreen}70`} />
+        </Pressable>
+        <Pressable
+          onPress={reportIssue}
+          style={styles.reportBtn}
+          accessibilityRole="button"
+          accessibilityLabel={wo ? 'Wone njuumte ci xibaar bii' : 'Signaler une erreur sur cette fiche'}
+        >
+          <Feather name="flag" size={13} color={`${BASE.cocoa}80`} />
         </Pressable>
       </View>
     </View>
@@ -847,4 +863,10 @@ const styles = StyleSheet.create({
     borderWidth: 1, borderColor: `${BASE.deepGreen}14`,
   },
   navBtnText: { fontSize: 13, fontWeight: '600', color: BASE.deepGreen },
+  reportBtn: {
+    width: 36, height: 36, borderRadius: 12,
+    alignItems: 'center', justifyContent: 'center',
+    borderWidth: 1, borderColor: `${BASE.cocoa}14`,
+    backgroundColor: `${BASE.cocoa}08`,
+  },
 });

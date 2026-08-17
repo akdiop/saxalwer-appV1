@@ -18,6 +18,7 @@ type HamburgerMenuProps = {
   onToggleOral?: () => void;
   /** Mode Simplifié masque les fonctionnalités avancées (feuille 11_Experience_Utilisatrice). */
   experienceMode?: 'guide' | 'complet';
+  onSetExperienceMode?: (mode: 'guide' | 'complet') => void;
   language?: 'fr' | 'wo';
   /** Adapte l'entrée "Suivi du Cycle" vers le suivi de grossesse dédié. */
   lifeSituation?: string | null;
@@ -81,7 +82,7 @@ function getMenuSections(wo: boolean, isPregnant: boolean) {
         { icon: <Feather name="help-circle" size={22} color={C.terracotta} />, label: wo ? 'Laaj yu bare' : 'Questions fréquentes', subtitle: wo ? 'Tontu ci laaj yu bare' : 'Réponses aux questions courantes', route: '/faq' },
         { icon: <Feather name="book-open" size={22} color={C.copper} />, label: wo ? 'Njàngale bi' : 'Tutoriel', subtitle: wo ? "Xam nan ñuy jëfandikoo app bi" : "Découvre comment utiliser l'app", route: '/tutoriel' },
         { icon: <Feather name="headphones" size={22} color={C.copper} />, label: wo ? 'Déglu (audio)' : 'Écouter (audio)', subtitle: wo ? 'Jataay audio yu jàng' : 'Contenus audio éducatifs', route: '/audio' },
-        { icon: <Feather name="help-circle" size={22} color={C.gold} />, label: wo ? 'Njaaxum walla dëgg' : 'Mythe ou réalité', subtitle: wo ? 'Xayma sa xam-xam' : 'Teste tes connaissances', route: '/mythe-ou-realite' },
+        { icon: <Feather name="award" size={22} color={C.gold} />, label: wo ? 'Fell yi' : 'Jeux', subtitle: wo ? 'Jàng ci lu neex' : "Apprendre en s'amusant", route: '/jeux' },
         { icon: <Feather name="file-text" size={22} color={C.deepGreen} />, label: wo ? 'Fiches jàng' : 'Fiches éducatives', subtitle: wo ? "Lu am solo ci benn xool" : "L'essentiel en un coup d'œil", route: '/fiches-educatives' },
       ],
     },
@@ -129,6 +130,7 @@ export default function HamburgerMenu({
   oralMode,
   onToggleOral,
   experienceMode = 'complet',
+  onSetExperienceMode,
   language = 'fr',
   lifeSituation = null,
 }: HamburgerMenuProps) {
@@ -202,6 +204,17 @@ export default function HamburgerMenu({
             <Text style={styles.switchLabel}>{wo ? 'Mode déglu' : 'Mode écouter'}</Text>
             <View style={{ flex: 1 }} />
             <Switch value={!!oralMode} onValueChange={onToggleOral} trackColor={{ false: '#E6DED6', true: '#A7C2B6' }} thumbColor={oralMode ? C.deepGreen : '#FFF'} />
+          </View>
+          <View style={styles.switchRow}>
+            <MaterialCommunityIcons name="book-open-variant" size={20} color={C.cocoa} style={{ marginRight: 8 }} />
+            <Text style={styles.switchLabel}>{wo ? 'Mode Woyof' : 'Mode Simplifié'}</Text>
+            <View style={{ flex: 1 }} />
+            <Switch
+              value={experienceMode === 'guide'}
+              onValueChange={(value) => onSetExperienceMode?.(value ? 'guide' : 'complet')}
+              trackColor={{ false: '#E6DED6', true: '#0F3D2E' }}
+              thumbColor={experienceMode === 'guide' ? C.deepGreen : '#FFF'}
+            />
           </View>
         </View>
 

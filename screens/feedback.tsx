@@ -72,11 +72,12 @@ export default function FeedbackScreen() {
     typeof rawParams.type === 'string' && FEEDBACK_TYPES.some((t) => t.id === rawParams.type)
       ? rawParams.type
       : '';
+  const initialMessage = typeof rawParams.message === 'string' ? rawParams.message : '';
   const { language, addFeedback, userProfile } = useApp();
   const wo = language === 'wo';
 
   const [selectedType, setSelectedType] = React.useState(initialType);
-  const [message, setMessage] = React.useState('');
+  const [message, setMessage] = React.useState(initialMessage);
   const [rating, setRating] = React.useState(0);
   const [submitted, setSubmitted] = React.useState(false);
   const [photos, setPhotos] = React.useState<string[]>([]);

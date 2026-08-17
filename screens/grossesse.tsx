@@ -8,14 +8,17 @@ import {
   ScrollView,
   StyleSheet,
   Text,
+  TextInput,
   View,
 } from 'react-native';
 
+import { ContractionTimer } from '../components/ContractionTimer';
 import CycleCircle from '../components/CycleCircle';
 import { HorizontalScroll } from '../components/HorizontalScroll';
+import { KickCounter } from '../components/KickCounter';
 import { SymptomLogger } from '../components/SymptomLogger';
 import { Fonts } from '../constants/theme';
-import type { SymptomEntry } from '../context/appcontext';
+import type { ContractionEntry, SymptomEntry } from '../context/appcontext';
 import { useApp } from '../context/appcontext';
 import { countChecklistItems, PREGNANCY_CHECKLISTS, type ChecklistDef } from '../data/pregnancyChecklists';
 
@@ -66,8 +69,8 @@ const WEEK_MILESTONES: WeekMilestone[] = [
   },
   {
     weekMax: 10,
-    sizeFr: 'une framboise',
-    sizeWo: 'benn framboise',
+    sizeFr: 'une arachide',
+    sizeWo: 'benn arachide',
     titleFr: 'Les organes se mettent en place',
     titleWo: 'Xeetu yaram yi dañuy sos',
     textFr:
@@ -76,8 +79,8 @@ const WEEK_MILESTONES: WeekMilestone[] = [
   },
   {
     weekMax: 13,
-    sizeFr: 'une prune',
-    sizeWo: 'benn prune',
+    sizeFr: 'un ditakh',
+    sizeWo: 'benn ditakh',
     titleFr: 'Fin du premier trimestre',
     titleWo: 'Mujj bu njëkk trimestre bi',
     textFr:
@@ -86,8 +89,8 @@ const WEEK_MILESTONES: WeekMilestone[] = [
   },
   {
     weekMax: 17,
-    sizeFr: 'une poire',
-    sizeWo: 'benn poire',
+    sizeFr: 'un avocat',
+    sizeWo: 'benn avocat',
     titleFr: 'Le deuxième trimestre commence',
     titleWo: 'Ñaareelu trimestre bi tàmbali',
     textFr: 'Beaucoup ressentent un regain d’énergie et moins de nausées à ce stade. Profite de ce moment plus léger.',
@@ -488,6 +491,12 @@ export default function GrossesseScreen() {
   const [dueDatePickerSelected, setDueDatePickerSelected] = useState<string | null>(null);
   const [activeChecklistId, setActiveChecklistId] = useState<ChecklistDef['id'] | null>(null);
   const [activeCalendarMonthId, setActiveCalendarMonthId] = useState<CalendarMonth['id'] | null>(null);
+  const [showKickCounter, setShowKickCounter] = useState(false);
+  const [showContractionTimer, setShowContractionTimer] = useState(false);
+  const [showAlertSigns, setShowAlertSigns] = useState(false);
+  const [weightInput, setWeightInput] = useState('');
+  const [systolicInput, setSystolicInput] = useState('');
+  const [diastolicInput, setDiastolicInput] = useState('');
 
   const dueDate = userProfile.pregnancyDueDate || pregnancyData.dueDate;
   const isConfigured = Boolean(dueDate);
@@ -528,6 +537,38 @@ export default function GrossesseScreen() {
     setSelectedDateKey(key);
     const existing = pregnancyData.dailyLogs?.[key];
     setSelectedMood(existing?.mood ?? null);
+    setWeightInput(existing?.weightKg ? String(existing.weightKg) : '');
+    setSystolicInput(existing?.bloodPressure ? String(existing.bloodPressure.systolic) : '');
+    setDiastolicInput(existing?.bloodPressure ? String(existing.bloodPressure.diastolic) : '');
+  };
+
+  const saveVitals = () => {
+    const weightKg = weightInput ? Number(weightInput.replace(',', '.')) : undefined;
+    const systolic = systolicInput ? Number(systolicInput) : undefined;
+    const diastolic = diastolicInput ? Number(diastolicInput) : undefined;
+    const logs = { ...(pregnancyData.dailyLogs || {}) };
+    logs[selectedDateKey] = {
+      ...logs[selectedDateKey],
+      weightKg: weightKg && Number.isFinite(weightKg) ? weightKg : undefined,
+      bloodPressure:
+        systolic && diastolic && Number.isFinite(systolic) && Number.isFinite(diastolic)
+          ? { systolic, diastolic }
+          : undefined,
+    };
+    updatePregnancyData({ dailyLogs: logs });
+  };
+
+  const saveKickSession = (session: { count: number; durationSec: number }) => {
+    updatePregnancyData({
+      kickSessions: [
+        ...(pregnancyData.kickSessions || []),
+        { id: `${Date.now()}`, date: selectedDateKey, startedAt: Date.now(), ...session },
+      ],
+    });
+  };
+
+  const addContraction = (entry: ContractionEntry) => {
+    updatePregnancyData({ contractions: [...(pregnancyData.contractions || []), entry] });
   };
 
   useEffect(() => {
@@ -709,6 +750,40 @@ export default function GrossesseScreen() {
               <Feather name="chevron-right" size={18} color={`${BASE.cocoa}55`} />
             </Pressable>
 
+            {isConfigured ? (
+              <View style={styles.toolsRow}>
+                <Pressable style={styles.toolCard} onPress={() => setShowKickCounter(true)}>
+                  <View style={styles.journalShortcutIconWrap}>
+                    <Feather name="activity" size={18} color={BASE.deepGreen} />
+                  </View>
+                  <Text style={styles.toolCardTitle}>{wo ? 'Yëngu-yëngu' : 'Mouvements'}</Text>
+                  <Text style={styles.toolCardDesc}>{wo ? 'Xayma bi' : 'Compteur'}</Text>
+                </Pressable>
+                <Pressable style={styles.toolCard} onPress={() => setShowContractionTimer(true)}>
+                  <View style={styles.journalShortcutIconWrap}>
+                    <Feather name="clock" size={18} color={BASE.deepGreen} />
+                  </View>
+                  <Text style={styles.toolCardTitle}>{wo ? 'Contractions' : 'Contractions'}</Text>
+                  <Text style={styles.toolCardDesc}>{wo ? 'Minuteur bi' : 'Minuteur'}</Text>
+                </Pressable>
+              </View>
+            ) : null}
+
+            <Pressable style={[styles.journalShortcut, styles.alertShortcut]} onPress={() => setShowAlertSigns(true)}>
+              <View style={[styles.journalShortcutIconWrap, styles.alertIconWrap]}>
+                <Feather name="alert-triangle" size={18} color="#B23A2E" />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.journalShortcutTitle}>
+                  {wo ? 'Kañ nga war a jëm tabax' : 'Quand aller à la maternité'}
+                </Text>
+                <Text style={styles.journalShortcutDesc}>
+                  {wo ? 'Siin yu war a jaaxal' : 'Les signes qui doivent alerter'}
+                </Text>
+              </View>
+              <Feather name="chevron-right" size={18} color={`${BASE.cocoa}55`} />
+            </Pressable>
+
             <View style={{ gap: 10 }}>
               <Text style={styles.sectionHeading}>{wo ? 'Ñetti trimestre yi' : 'Les trois trimestres'}</Text>
               <HorizontalScroll itemMinWidth={230} gap={12}>
@@ -803,6 +878,56 @@ export default function GrossesseScreen() {
               ))}
             </View>
 
+            <Text style={styles.sectionTitle}>{wo ? 'Peesu ak tension' : 'Poids & tension'}</Text>
+            <View style={styles.vitalsRow}>
+              <View style={styles.vitalsField}>
+                <Text style={styles.vitalsLabel}>{wo ? 'Peesu (kg)' : 'Poids (kg)'}</Text>
+                <TextInput
+                  style={styles.vitalsInput}
+                  value={weightInput}
+                  onChangeText={setWeightInput}
+                  onBlur={saveVitals}
+                  keyboardType="decimal-pad"
+                  placeholder="—"
+                  placeholderTextColor={`${BASE.cocoa}55`}
+                />
+              </View>
+              <View style={styles.vitalsField}>
+                <Text style={styles.vitalsLabel}>{wo ? 'Tension' : 'Tension (mmHg)'}</Text>
+                <View style={styles.vitalsTensionRow}>
+                  <TextInput
+                    style={[styles.vitalsInput, { flex: 1 }]}
+                    value={systolicInput}
+                    onChangeText={setSystolicInput}
+                    onBlur={saveVitals}
+                    keyboardType="number-pad"
+                    placeholder="12"
+                    placeholderTextColor={`${BASE.cocoa}55`}
+                  />
+                  <Text style={styles.vitalsTensionSep}>/</Text>
+                  <TextInput
+                    style={[styles.vitalsInput, { flex: 1 }]}
+                    value={diastolicInput}
+                    onChangeText={setDiastolicInput}
+                    onBlur={saveVitals}
+                    keyboardType="number-pad"
+                    placeholder="8"
+                    placeholderTextColor={`${BASE.cocoa}55`}
+                  />
+                </View>
+              </View>
+            </View>
+            {Number(systolicInput) >= 140 || Number(diastolicInput) >= 90 ? (
+              <View style={styles.warningBox}>
+                <Feather name="alert-triangle" size={16} color={BASE.copper} />
+                <Text style={styles.warningBoxText}>
+                  {wo
+                    ? 'Tension bii dafa kawe. Waxal ko ak dokteur bi bu gaaw.'
+                    : "Cette tension est élevée. Mieux vaut en parler rapidement à ton soignant."}
+                </Text>
+              </View>
+            ) : null}
+
             <Pressable style={styles.primaryBtn} onPress={() => setShowSymptomLogger(true)}>
               <Feather name="check" size={16} color="#fff" />
               <Text style={styles.primaryText}>{wo ? 'Bindal jangoro yi' : 'Noter mes symptômes'}</Text>
@@ -859,6 +984,89 @@ export default function GrossesseScreen() {
               existingSymptoms={pregnancyData.dailyLogs?.[selectedDateKey]?.symptoms || []}
               existingNotes={pregnancyData.dailyLogs?.[selectedDateKey]?.notes}
             />
+          </View>
+        </View>
+      </Modal>
+
+      <Modal visible={showKickCounter} transparent animationType="slide" onRequestClose={() => setShowKickCounter(false)}>
+        <View style={styles.modalBg}>
+          <View style={styles.modalCard}>
+            <KickCounter wo={wo} onSave={saveKickSession} onClose={() => setShowKickCounter(false)} />
+          </View>
+        </View>
+      </Modal>
+
+      <Modal
+        visible={showContractionTimer}
+        transparent
+        animationType="slide"
+        onRequestClose={() => setShowContractionTimer(false)}
+      >
+        <View style={styles.modalBg}>
+          <View style={styles.modalCard}>
+            <ContractionTimer
+              wo={wo}
+              recent={pregnancyData.contractions || []}
+              onAdd={addContraction}
+              onClose={() => setShowContractionTimer(false)}
+            />
+          </View>
+        </View>
+      </Modal>
+
+      <Modal visible={showAlertSigns} transparent animationType="slide" onRequestClose={() => setShowAlertSigns(false)}>
+        <View style={styles.modalBg}>
+          <View style={[styles.modalCard, styles.alertModalCard]}>
+            <View style={styles.alertHeader}>
+              <Text style={styles.cardTitle}>{wo ? 'Kañ nga war a jëm tabax' : 'Quand aller à la maternité'}</Text>
+              <Pressable onPress={() => setShowAlertSigns(false)} accessibilityRole="button" accessibilityLabel={wo ? 'Tëj' : 'Fermer'}>
+                <Feather name="x" size={20} color={BASE.cocoa} />
+              </Pressable>
+            </View>
+            <Text style={styles.milestoneText}>
+              {wo
+                ? 'Su fekkee am nga benn ci siin yii, jëm gaaw tabax walla wax ak sa sage-femme :'
+                : 'Si tu remarques un de ces signes, contacte ta sage-femme ou rends-toi à la maternité sans attendre :'}
+            </Text>
+            <View style={{ gap: 10 }}>
+              {(wo
+                ? [
+                    'Deret bu bari buy génn ci sa wàll',
+                    'Ndox buy génn (perte des eaux)',
+                    'Metit bu tar te sax ci biir suuf',
+                    'Yëngu-yëngu doom ji néew lool walla amul',
+                    'Bopp buy metti lool, gis bu neex',
+                    'Tangoor bu kawe',
+                    'Newet buy feeñ gaaw ci kanam walla loxo',
+                    'Contractions yu dëgëër te sax laata 37 semaine',
+                  ]
+                : [
+                    'Saignements abondants',
+                    "Perte des eaux (liquide qui s'écoule)",
+                    'Douleurs abdominales intenses et continues',
+                    'Mouvements du bébé nettement diminués ou absents',
+                    'Maux de tête violents, troubles de la vision',
+                    'Fièvre élevée',
+                    'Gonflement soudain du visage ou des mains',
+                    'Contractions régulières avant 37 semaines',
+                  ]
+              ).map((item) => (
+                <View key={item} style={styles.alertItemRow}>
+                  <View style={styles.alertBullet} />
+                  <Text style={styles.alertItemText}>{item}</Text>
+                </View>
+              ))}
+            </View>
+            <Pressable
+              style={styles.primaryBtn}
+              onPress={() => {
+                setShowAlertSigns(false);
+                router.push('/urgence' as never);
+              }}
+            >
+              <Feather name="phone" size={16} color="#fff" />
+              <Text style={styles.primaryText}>{wo ? "Xool ndimbal bu gaaw" : "Voir les numéros d'urgence"}</Text>
+            </Pressable>
           </View>
         </View>
       </Modal>
@@ -1405,6 +1613,114 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: `${BASE.cocoa}88`,
     marginTop: 2,
+  },
+  toolsRow: {
+    flexDirection: 'row',
+    gap: 10,
+  },
+  toolCard: {
+    flex: 1,
+    gap: 8,
+    backgroundColor: '#fff',
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: `${BASE.cocoa}10`,
+    padding: 14,
+  },
+  toolCardTitle: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: BASE.deepGreen,
+  },
+  toolCardDesc: {
+    fontSize: 12,
+    color: `${BASE.cocoa}88`,
+  },
+  alertShortcut: {
+    borderColor: 'rgba(178,58,46,0.18)',
+    backgroundColor: 'rgba(178,58,46,0.05)',
+  },
+  alertIconWrap: {
+    backgroundColor: 'rgba(178,58,46,0.12)',
+  },
+  vitalsRow: {
+    flexDirection: 'row',
+    gap: 12,
+  },
+  vitalsField: {
+    flex: 1,
+    gap: 6,
+  },
+  vitalsLabel: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: `${BASE.cocoa}99`,
+    textTransform: 'uppercase',
+    letterSpacing: 0.4,
+  },
+  vitalsInput: {
+    borderWidth: 1,
+    borderColor: `${BASE.cocoa}20`,
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    fontSize: 15,
+    fontWeight: '600',
+    color: BASE.deepGreen,
+    backgroundColor: '#fff',
+  },
+  vitalsTensionRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  vitalsTensionSep: {
+    fontSize: 15,
+    fontWeight: '700',
+    color: `${BASE.cocoa}66`,
+  },
+  warningBox: {
+    flexDirection: 'row',
+    gap: 8,
+    alignItems: 'flex-start',
+    backgroundColor: `${BASE.copper}18`,
+    borderRadius: 14,
+    padding: 12,
+  },
+  warningBoxText: {
+    flex: 1,
+    fontSize: 12.5,
+    lineHeight: 18,
+    color: BASE.cocoa,
+  },
+  alertModalCard: {
+    backgroundColor: '#fff',
+    borderRadius: 22,
+    padding: 20,
+    gap: 14,
+  },
+  alertHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  alertItemRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 10,
+  },
+  alertBullet: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: '#B23A2E',
+    marginTop: 6,
+  },
+  alertItemText: {
+    flex: 1,
+    fontSize: 13.5,
+    lineHeight: 20,
+    color: BASE.cocoa,
   },
   calendarMonthCard: {
     backgroundColor: '#fff',
