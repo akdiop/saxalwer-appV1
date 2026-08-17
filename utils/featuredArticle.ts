@@ -9,7 +9,7 @@ const AGE_BUCKET_MIDPOINT: Record<string, number> = {
 	'50+': 55,
 };
 
-function ageRangeMatches(ageRange: string, selectedAge: string | null): boolean {
+export function ageRangeMatches(ageRange: string, selectedAge: string | null): boolean {
 	if (ageRange === 'all' || !selectedAge) return true;
 	const midpoint = AGE_BUCKET_MIDPOINT[selectedAge];
 	if (midpoint === undefined) return true;

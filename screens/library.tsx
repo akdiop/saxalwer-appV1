@@ -18,7 +18,7 @@ import { useApp, type LifeSituation } from '../context/appcontext';
 import { ARTICLES, type Article } from '../data/articles';
 import { fetchArticleReadCounts } from '../utils/articleReads';
 import { getDiscreetTitle } from '../utils/discreetTitles';
-import { pickFeaturedArticle } from '../utils/featuredArticle';
+import { ageRangeMatches, pickFeaturedArticle } from '../utils/featuredArticle';
 import { normalizeSearchText } from '../utils/normalizeSearchText';
 
 const BASE = {
@@ -228,7 +228,17 @@ export default function LibraryScreen() {
 
   const filteredArticles = React.useMemo(() => {
     return ARTICLES.filter((a) => {
+      const matchesSituation =
+        activeSituation === 'all' || a.lifeSituations.includes(activeSituation);
+
       if (activeTab === 'PourToi') {
+        // "Pour toi" doit se baser sur les signaux de profil qu'on a
+        // réellement pour tout le monde (étape de vie + âge, saisis à
+        // l'onboarding), pas seulement sur des champs optionnels rarement
+        // renseignés (pathologie, foi, contraception active) : avant, si
+        // aucun de ces 3 champs n'était rempli, l'onglet ne montrait jamais
+        // rien, même pour une utilisatrice avec étape de vie + âge connus.
+        const matchesAge = ageRangeMatches(a.ageRange, selectedAge);
         const healthMatches =
           (userProfile.healthConditions ?? []).length > 0 &&
           (userProfile.healthConditions ?? []).some(
@@ -244,13 +254,17 @@ export default function LibraryScreen() {
             a.category === 'Foi & Santé');
         const contraceptionMatches =
           userProfile.contraceptionActive && a.category === 'Contraception';
-        if (!healthMatches && !faithMatches && !contraceptionMatches) return false;
-      } else if (activeTab !== 'Tout' && a.category !== activeTab) {
-        return false;
+        // Un signal fort (pathologie/foi/contraception) fait remonter
+        // l'article même hors de l'étape de vie sélectionnée ; sinon on
+        // retombe sur étape de vie + âge, comme partout ailleurs.
+        if (!(matchesSituation && matchesAge) && !healthMatches && !faithMatches && !contraceptionMatches) {
+          return false;
+        }
+      } else {
+        if (activeTab !== 'Tout' && a.category !== activeTab) return false;
+        if (!matchesSituation) return false;
       }
 
-      const matchesSituation =
-        activeSituation === 'all' || a.lifeSituations.includes(activeSituation);
       const normalizedTagFilter = normalizeSearchText(tagFilter);
       const normalizedSearch = normalizeSearchText(searchQuery);
       const matchesTag =
@@ -264,9 +278,9 @@ export default function LibraryScreen() {
         normalizeSearchText(a.description).includes(normalizedSearch) ||
         a.tags.some((t) => normalizeSearchText(t).includes(normalizedSearch));
 
-      return matchesSituation && (tagFilter ? matchesTag : matchesSearch);
+      return tagFilter ? matchesTag : matchesSearch;
     });
-  }, [activeSituation, activeTab, searchQuery, tagFilter, userProfile]);
+  }, [activeSituation, activeTab, searchQuery, selectedAge, tagFilter, userProfile]);
 
   const featuredArticle = React.useMemo(
     () => pickFeaturedArticle(ARTICLES, lifeSituation, selectedAge),
