@@ -158,7 +158,7 @@ function GlossaryCard({
       <View style={[styles.cardTop, isExpanded && styles.cardTopExpanded]}>
         <Text style={styles.cardTerm}>{capitalizeGlossaryTerm(term)}</Text>
         <View style={styles.badge}>
-          <Text style={styles.badgeText}>
+          <Text style={styles.badgeText} numberOfLines={1} ellipsizeMode="tail">
             {wo ? GLOSSARY_CATEGORIES[entry.category].wo : GLOSSARY_CATEGORIES[entry.category].fr}
           </Text>
         </View>
@@ -742,6 +742,12 @@ const styles = StyleSheet.create({
   },
   cardTerm: { flex: 1, fontSize: 20, lineHeight: 26, fontWeight: '700', color: COLORS.deepGreen, fontFamily: Fonts.serif },
   badge: {
+    // Sans flexShrink/maxWidth, un intitulé de catégorie long ("Grossesse &
+    // Accouchement") gardait sa largeur naturelle et débordait de la carte
+    // blanche au lieu d'être tronqué avec ellipsis (numberOfLines sur le
+    // Text à l'intérieur).
+    flexShrink: 1,
+    maxWidth: '60%',
     paddingHorizontal: 10,
     paddingVertical: 5,
     borderRadius: 999,
