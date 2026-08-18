@@ -358,7 +358,11 @@ export const DOCTORS: Doctor[] = [
     id: 26,
     name: 'Dr. Fatou Mbaye Ndiaye',
     specialty: 'Gynécologie',
-    location: 'CHR de Saint-Louis',
+    // Localisation corrigée (août 2026) : le tableau de l'Ordre 2025 indiquait
+    // "CHR de Saint-Louis", mais les annuaires médicaux indépendants (med.tn)
+    // la situent de façon concordante à Guédiawaye, Dakar, sans lien avec le
+    // CHR de Saint-Louis dont l'équipe de maternité publiée ne la mentionne pas.
+    location: 'Guédiawaye, Dakar',
     themes: ['cycle', 'grossesse', 'contraception', 'ist', 'fertilite'],
     identityVerified: true,
     contactVerified: false,
@@ -496,7 +500,11 @@ export const DOCTORS: Doctor[] = [
     id: 39,
     name: 'Dr. Fatou Seck Sarr',
     specialty: 'Dermatologie',
-    location: 'Cabinet Médical SOS Dermatologie, Dakar',
+    // Ville corrigée (août 2026) : le tableau de l'Ordre 2025 indiquait
+    // "Dakar", mais son cabinet SOS Dermatologue est situé de façon
+    // concordante à Saly, M'bour (région de Thiès) — site officiel,
+    // Instagram et Waze du cabinet.
+    location: 'SOS Dermatologue, Saly, M\'bour',
     themes: ['cycle', 'menopause'],
     identityVerified: true,
     contactVerified: false,
@@ -576,7 +584,10 @@ export const DOCTORS: Doctor[] = [
   // --- Médecine générale (source : Réseau des Prestataires IPM, juillet 2026) ---
   {
     id: 47,
-    name: 'Dr Madji Kaoul',
+    // Nom corrigé (août 2026) : "Madji Kaoul" était une déformation ;
+    // les annuaires indépendants concordants (adresse+téléphone identiques)
+    // donnent "Kaouk Madji" / "Majdi Kaouk".
+    name: 'Dr Kaouk Madji',
     specialty: 'Médecine générale',
     location: '144, Rue Joseph Gomis, Dakar-Plateau',
     phone: '33 823 46 79',
@@ -592,16 +603,6 @@ export const DOCTORS: Doctor[] = [
     phone: '33 822 02 67',
     themes: ['cycle', 'ist', 'contraception'],
     identityVerified: true,
-    contactVerified: true,
-  },
-  {
-    id: 49,
-    name: 'Dr Ibrahima Mbengue',
-    specialty: 'Médecine générale',
-    location: '32, Rue Wagane Diouf, Dakar-Plateau',
-    phone: '33 842 88 00',
-    themes: ['cycle', 'ist', 'contraception'],
-    identityVerified: false,
     contactVerified: true,
   },
   {
@@ -638,11 +639,17 @@ export const DOCTORS: Doctor[] = [
     id: 53,
     name: 'Dr Papa Arona Sene',
     specialty: 'Médecine générale',
-    location: 'Clinique de l\'Amitié, Grand-Yoff',
-    phone: '33 827 00 97',
+    // Lieu et téléphone corrigés (août 2026) : la source IPM l'indiquait à
+    // "Clinique de l'Amitié, Grand-Yoff" avec le même téléphone que
+    // l'entrée id 99 (Dr Cheikhna Sylla) — doublon manifeste d'une erreur
+    // de saisie. Les sources indépendantes concordantes (LinkedIn, med.tn,
+    // Dikogo) le situent Rue 62, Gueule Tapée, Dakar. Aucun numéro de
+    // téléphone fiable trouvé pour cette adresse : champ retiré plutôt
+    // qu'inventé.
+    location: 'Rue 62, Gueule Tapée, Dakar',
     themes: ['cycle', 'ist', 'contraception'],
     identityVerified: true,
-    contactVerified: true,
+    contactVerified: false,
   },
   {
     id: 54,
@@ -698,7 +705,10 @@ export const DOCTORS: Doctor[] = [
     id: 59,
     name: 'Dr Mouhamadou Doudou Seck',
     specialty: 'Médecine générale',
-    location: 'Point E, Rue de Ziguinchor x Rue de Kaolack',
+    // Croisement corrigé (août 2026) : téléphone confirmé exact, mais un
+    // annuaire indépendant donne "Rue de Tambacounda x Rue de Kaolack",
+    // pas "Rue de Ziguinchor".
+    location: 'Point E, Rue de Tambacounda x Rue de Kaolack',
     phone: '33 824 66 60',
     themes: ['cycle', 'ist', 'contraception'],
     identityVerified: false,
@@ -736,13 +746,18 @@ export const DOCTORS: Doctor[] = [
   },
   {
     id: 63,
+    // ATTENTION (août 2026) : téléphone retiré — il était identique à
+    // celui de l'entrée id 84 (Dr Daniel Kouedou, autre médecin), signe
+    // probable d'une erreur de saisie plutôt que d'un cabinet partagé.
+    // Un annuaire mentionne ce médecin au Cabinet Soteria, Ngor-Almadies,
+    // mais le site actuel du cabinet ne le liste plus dans son équipe :
+    // localisation laissée en l'état faute de source fiable de remplacement.
     name: 'Dr Mamadou Korka Diallo',
     specialty: 'Médecine générale',
     location: 'Rue A x Allée Seydou Nourou Tall, Dakar-Plateau',
-    phone: '33 864 35 85',
     themes: ['cycle', 'ist', 'contraception'],
     identityVerified: false,
-    contactVerified: true,
+    contactVerified: false,
   },
   // --- Gynécologie (source : Réseau des Prestataires IPM, juillet 2026) ---
   {
@@ -779,8 +794,11 @@ export const DOCTORS: Doctor[] = [
     id: 67,
     name: 'Dr Aly Hojeige',
     specialty: 'Gynécologie',
-    location: 'Rue Félix Faure x Lamine Guèye, Dakar-Plateau',
-    phone: '33 823 86 70',
+    location: 'Clinique du Plateau, Rue Félix Faure x Lamine Guèye, Dakar-Plateau',
+    // Téléphone corrigé (août 2026) : la source IPM indiquait 33 823 86 70,
+    // mais les annuaires indépendants (SenPages, med.tn, Afridoctor)
+    // affichent de façon concordante 33 842 69 42 pour la Clinique du Plateau.
+    phone: '33 842 69 42',
     themes: ['cycle', 'grossesse', 'contraception', 'ist', 'fertilite'],
     identityVerified: true,
     contactVerified: true,
@@ -819,7 +837,10 @@ export const DOCTORS: Doctor[] = [
     id: 71,
     name: 'Dr René Beynis',
     specialty: 'Gynécologie',
-    location: 'Dieuppeul 2 (face Université Dakar) / Bourguiba 5e étage App B, Castor',
+    // Adresse corrigée (août 2026) : téléphone confirmé exact, mais les
+    // annuaires indépendants concordants donnent "70 Boulevard de la
+    // République, Dakar-Plateau", pas Dieuppeul/Castor.
+    location: '70 Boulevard de la République, Dakar-Plateau',
     phone: '33 822 59 74',
     themes: ['cycle', 'grossesse', 'contraception', 'ist', 'fertilite'],
     identityVerified: false,
@@ -839,7 +860,10 @@ export const DOCTORS: Doctor[] = [
     id: 73,
     name: 'Dr Bengaly Sissokho',
     specialty: 'Gynécologie',
-    location: 'Cabinet Mouna, Lot 112 Sacré-Cœur Pyrotechnie',
+    // Quartier corrigé (août 2026) : téléphone confirmé exact, mais les
+    // annuaires indépendants situent le Cabinet Mouna à Liberté 5, pas
+    // Sacré-Cœur Pyrotechnie.
+    location: 'Cabinet Mouna, Liberté 5',
     phone: '33 864 62 62',
     themes: ['cycle', 'grossesse', 'contraception', 'ist', 'fertilite'],
     identityVerified: false,
@@ -889,11 +913,16 @@ export const DOCTORS: Doctor[] = [
     id: 78,
     name: 'Dr Moustapha Thiam',
     specialty: 'Gynécologie',
-    location: 'Clinique de l\'Amitié, Grand-Yoff',
-    phone: '33 827 00 97',
+    // Lieu corrigé (août 2026) : "Clinique de l'Amitié" était erroné —
+    // même schéma de doublon que les ids 53/99. Ce médecin, président de
+    // la Société Sénégalaise de Fertilité, est situé de façon concordante
+    // au Plateau Médical Nafooré, Sacré-Cœur III (LinkedIn, SenPages,
+    // med.tn). Téléphone retiré faute de numéro fiable trouvé pour cette
+    // adresse plutôt que d'en inventer un.
+    location: 'Plateau Médical Nafooré, Sacré-Cœur III',
     themes: ['cycle', 'grossesse', 'contraception', 'ist', 'fertilite'],
     identityVerified: false,
-    contactVerified: true,
+    contactVerified: false,
   },
   {
     id: 79,
@@ -910,14 +939,19 @@ export const DOCTORS: Doctor[] = [
     name: 'Docteur Ndeye Magatte Ndiaye Ba',
     specialty: 'Gynécologie',
     location: '76 Rue Carnot, 2e étage, Dakar-Plateau',
-    phone: '33 823 37 37',
+    // Téléphone corrigé (août 2026) : les annuaires indépendants
+    // concordants (adresse identique) donnent 33 842 34 75.
+    phone: '33 842 34 75',
     themes: ['cycle', 'grossesse', 'contraception', 'ist', 'fertilite'],
     identityVerified: false,
     contactVerified: true,
   },
   {
     id: 81,
-    name: 'Dr Iklam Farid',
+    // Prénom corrigé (août 2026) : "Iklam" était une coquille du tableau
+    // de l'Ordre 2025 — les sources indépendantes concordantes (med.tn,
+    // SenPages, MAP Express) donnent "Ilham Farid" (Dr Ilham Farid Farssi).
+    name: 'Dr Ilham Farid',
     specialty: 'Gynécologie',
     location: 'Allées Papa Guèye Fall, Triangle Sud, Dakar-Plateau',
     phone: '33 823 68 37',
@@ -1009,8 +1043,13 @@ export const DOCTORS: Doctor[] = [
     id: 90,
     name: 'Pr Maguatte Mbaye',
     specialty: 'Gynécologie',
-    location: 'Clinique Nour Sacré-Cœur 3 (face Nice Cream), Mermoz-Sacré-Cœur',
-    phone: '33 825 67 76',
+    // Lieu et téléphone corrigés (août 2026) : ce professeur, chef du
+    // département de Gynécologie-Obstétrique et Médecine de la
+    // Reproduction, est situé de façon concordante (ResearchGate,
+    // Sénégal Online) à l'Hôpital Aristide Le Dantec, Avenue Pasteur —
+    // même téléphone que l'hôpital (déjà vérifié pour data/healthcenters.ts).
+    location: 'Hôpital Aristide Le Dantec, Avenue Pasteur, Dakar-Plateau',
+    phone: '33 889 38 00',
     themes: ['cycle', 'grossesse', 'contraception', 'ist', 'fertilite'],
     identityVerified: false,
     contactVerified: true,
@@ -1018,10 +1057,14 @@ export const DOCTORS: Doctor[] = [
   {
     id: 91,
     name: 'Docteur Habib Saad',
-    specialty: 'Gynécologie',
+    // Spécialité corrigée (août 2026) : le tableau de l'Ordre 2025 l'avait
+    // classé en Gynécologie, mais les annuaires médicaux indépendants
+    // (med.tn, Docteurbi) le listent de façon concordante comme généraliste
+    // à la Clinique La Sagesse, Thiès — même adresse, même établissement.
+    specialty: 'Médecine générale',
     location: 'Clinique La Sagesse, Thiès',
     phone: '33 951 45 45',
-    themes: ['cycle', 'grossesse', 'contraception', 'ist', 'fertilite'],
+    themes: ['cycle', 'ist', 'contraception'],
     identityVerified: true,
     contactVerified: true,
   },
@@ -1101,8 +1144,15 @@ export const DOCTORS: Doctor[] = [
     id: 99,
     name: 'Dr Cheikhna Sylla',
     specialty: 'Urologie',
-    location: 'Clinique de l\'Amitié, Grand-Yoff',
-    phone: '33 827 00 97',
+    // Lieu et téléphone corrigés (août 2026) : la source IPM l'indiquait à
+    // "Clinique de l'Amitié, Grand-Yoff" avec le même téléphone que
+    // l'entrée id 53 (Dr Papa Arona Sene) — doublon manifeste d'une erreur
+    // de saisie. L'annuaire officiel de l'Association Sénégalaise
+    // d'Urologie (asurologie.com/membres) le situe à l'Hôpital Abdoul
+    // Aziz Sy, Tivaouane, avec un téléphone concordant ; il est également
+    // rattaché à l'Hôpital Aristide Le Dantec à Dakar.
+    location: 'Hôpital Abdoul Aziz Sy, Tivaouane',
+    phone: '77 638 91 78',
     themes: ['ist', 'fertilite', 'contraception'],
     identityVerified: true,
     contactVerified: true,
