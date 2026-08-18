@@ -500,7 +500,11 @@ export const DOCTORS: Doctor[] = [
     id: 39,
     name: 'Dr. Fatou Seck Sarr',
     specialty: 'Dermatologie',
-    location: 'Cabinet Médical SOS Dermatologie, Dakar',
+    // Ville corrigée (août 2026) : le tableau de l'Ordre 2025 indiquait
+    // "Dakar", mais son cabinet SOS Dermatologue est situé de façon
+    // concordante à Saly, M'bour (région de Thiès) — site officiel,
+    // Instagram et Waze du cabinet.
+    location: 'SOS Dermatologue, Saly, M\'bour',
     themes: ['cycle', 'menopause'],
     identityVerified: true,
     contactVerified: false,
@@ -783,8 +787,11 @@ export const DOCTORS: Doctor[] = [
     id: 67,
     name: 'Dr Aly Hojeige',
     specialty: 'Gynécologie',
-    location: 'Rue Félix Faure x Lamine Guèye, Dakar-Plateau',
-    phone: '33 823 86 70',
+    location: 'Clinique du Plateau, Rue Félix Faure x Lamine Guèye, Dakar-Plateau',
+    // Téléphone corrigé (août 2026) : la source IPM indiquait 33 823 86 70,
+    // mais les annuaires indépendants (SenPages, med.tn, Afridoctor)
+    // affichent de façon concordante 33 842 69 42 pour la Clinique du Plateau.
+    phone: '33 842 69 42',
     themes: ['cycle', 'grossesse', 'contraception', 'ist', 'fertilite'],
     identityVerified: true,
     contactVerified: true,
@@ -921,7 +928,10 @@ export const DOCTORS: Doctor[] = [
   },
   {
     id: 81,
-    name: 'Dr Iklam Farid',
+    // Prénom corrigé (août 2026) : "Iklam" était une coquille du tableau
+    // de l'Ordre 2025 — les sources indépendantes concordantes (med.tn,
+    // SenPages, MAP Express) donnent "Ilham Farid" (Dr Ilham Farid Farssi).
+    name: 'Dr Ilham Farid',
     specialty: 'Gynécologie',
     location: 'Allées Papa Guèye Fall, Triangle Sud, Dakar-Plateau',
     phone: '33 823 68 37',
