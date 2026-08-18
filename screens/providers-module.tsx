@@ -606,23 +606,6 @@ export const DOCTORS: Doctor[] = [
     contactVerified: true,
   },
   {
-    id: 49,
-    // ATTENTION (août 2026) : adresse et téléphone confirmés exacts par
-    // plusieurs annuaires indépendants, mais ceux-ci le classent tous en
-    // Médecine du Travail (médecine d'entreprise), pas Médecine générale —
-    // spécialité absente de la liste de l'app. Laissé en l'état faute de
-    // catégorie adaptée ; à trancher (ajouter la catégorie ou retirer
-    // l'entrée, un médecin du travail n'étant pas un point d'entrée usuel
-    // pour des soins de santé reproductive).
-    name: 'Dr Ibrahima Mbengue',
-    specialty: 'Médecine générale',
-    location: '32, Rue Wagane Diouf, Dakar-Plateau',
-    phone: '33 842 88 00',
-    themes: ['cycle', 'ist', 'contraception'],
-    identityVerified: false,
-    contactVerified: true,
-  },
-  {
     id: 50,
     name: 'Dr Samba Wade',
     specialty: 'Médecine générale',
