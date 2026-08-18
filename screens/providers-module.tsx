@@ -358,7 +358,11 @@ export const DOCTORS: Doctor[] = [
     id: 26,
     name: 'Dr. Fatou Mbaye Ndiaye',
     specialty: 'Gynécologie',
-    location: 'CHR de Saint-Louis',
+    // Localisation corrigée (août 2026) : le tableau de l'Ordre 2025 indiquait
+    // "CHR de Saint-Louis", mais les annuaires médicaux indépendants (med.tn)
+    // la situent de façon concordante à Guédiawaye, Dakar, sans lien avec le
+    // CHR de Saint-Louis dont l'équipe de maternité publiée ne la mentionne pas.
+    location: 'Guédiawaye, Dakar',
     themes: ['cycle', 'grossesse', 'contraception', 'ist', 'fertilite'],
     identityVerified: true,
     contactVerified: false,
@@ -1018,10 +1022,14 @@ export const DOCTORS: Doctor[] = [
   {
     id: 91,
     name: 'Docteur Habib Saad',
-    specialty: 'Gynécologie',
+    // Spécialité corrigée (août 2026) : le tableau de l'Ordre 2025 l'avait
+    // classé en Gynécologie, mais les annuaires médicaux indépendants
+    // (med.tn, Docteurbi) le listent de façon concordante comme généraliste
+    // à la Clinique La Sagesse, Thiès — même adresse, même établissement.
+    specialty: 'Médecine générale',
     location: 'Clinique La Sagesse, Thiès',
     phone: '33 951 45 45',
-    themes: ['cycle', 'grossesse', 'contraception', 'ist', 'fertilite'],
+    themes: ['cycle', 'ist', 'contraception'],
     identityVerified: true,
     contactVerified: true,
   },
