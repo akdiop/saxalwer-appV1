@@ -4539,7 +4539,6 @@ export default function ChatScreen() {
             <TextInput
               value={input}
               onChangeText={setInput}
-              onFocus={() => setShowChips(true)}
               onKeyPress={(event) => {
                 if (Platform.OS !== 'web') {
                   return;

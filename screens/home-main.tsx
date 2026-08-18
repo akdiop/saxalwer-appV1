@@ -1590,6 +1590,11 @@ export default function HomeMainScreen() {
 const styles = StyleSheet.create({
   searchInput: {
     flex: 1,
+    // minWidth: 0 est nécessaire pour qu'un <input> flex puisse rétrécir
+    // sous sa largeur de contenu par défaut (placeholder) sur web — sans
+    // ça, le bouton "Rechercher" est repoussé hors de l'écran dès que la
+    // rangée s'agrandit un peu (mode Simplifié, ajout du micro).
+    minWidth: 0,
     fontSize: 13,
     color: BASE.deepGreen,
     paddingVertical: 0,
@@ -1949,10 +1954,18 @@ const styles = StyleSheet.create({
   },
   needsPillRow: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: 10,
   },
   needsPill: {
-    flex: 1,
+    // flexBasis/flexGrow (plutôt qu'un simple flex:1 sur une rangée figée à
+    // 3 colonnes) : avec 3 raccourcis, une colonne à ~115px de large ne
+    // laisse presque pas de place au texte, et un mot long ("grossesse")
+    // débordait carrément par-dessus la carte suivante faute de retour à la
+    // ligne possible. Ici 2 cartes par ligne (largeur confortable), et un
+    // 3e élément isolé s'étire sur toute la largeur de sa ligne.
+    flexGrow: 1,
+    flexBasis: '46%',
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,

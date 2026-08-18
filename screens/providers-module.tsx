@@ -1201,69 +1201,16 @@ export const DOCTORS: Doctor[] = [
 ];
 
 function ProvidersModuleContent() {
-  const { language, selectedNeeds, discreteMode, isOffline } = useApp();
+  const { language, discreteMode, isOffline } = useApp();
   const isWo = language === 'wo';
 
-  const getDefaultTheme = (): string => {
-    if (!selectedNeeds || selectedNeeds.length === 0) {
-      return 'all';
-    }
-
-    const needToTheme: Record<string, string> = {
-      'Cycle & Regles': 'cycle',
-      'Règles & Cycle': 'cycle',
-      'Grossesse & Maternite': 'grossesse',
-      'Grossesse & Maternité': 'grossesse',
-      'Suivi de grossesse': 'grossesse',
-      Contraception: 'contraception',
-      Menopause: 'menopause',
-      'Ménopause': 'menopause',
-      'Infos menopause 50+': 'menopause',
-      'Infos ménopause 50+': 'menopause',
-      'Bien-etre hormonal': 'menopause',
-      'Bien-être hormonal': 'menopause',
-      'Droit & Sante': 'all',
-      'Droit & Santé': 'all',
-    };
-
-    for (const need of selectedNeeds) {
-      if (needToTheme[need]) {
-        return needToTheme[need];
-      }
-    }
-
-    return 'all';
-  };
-
-  const getDefaultSpecialty = (): string => {
-    if (!selectedNeeds || selectedNeeds.length === 0) {
-      return 'Tous';
-    }
-
-    if (
-      selectedNeeds.includes('Grossesse & Maternite') ||
-      selectedNeeds.includes('Grossesse & Maternité') ||
-      selectedNeeds.includes('Suivi de grossesse')
-    ) {
-      return 'Sage-femme';
-    }
-
-    if (
-      selectedNeeds.includes('Menopause') ||
-      selectedNeeds.includes('Ménopause') ||
-      selectedNeeds.includes('Infos menopause 50+') ||
-      selectedNeeds.includes('Infos ménopause 50+') ||
-      selectedNeeds.includes('Bien-etre hormonal') ||
-      selectedNeeds.includes('Bien-être hormonal')
-    ) {
-      return 'Endocrinologie / Nutrition';
-    }
-
-    return 'Tous';
-  };
-
-  const [selectedSpecialty, setSelectedSpecialty] = useState<string>(getDefaultSpecialty);
-  const [selectedTheme, setSelectedTheme] = useState<string>(getDefaultTheme);
+  // Le thème/la spécialité par défaut se basaient auparavant sur les besoins
+  // choisis à l'onboarding, mais restreignaient silencieusement la liste dès
+  // l'arrivée sur l'écran : il fallait remarquer le badge de filtre actif
+  // puis le désactiver soi-même pour voir tout le répertoire. On démarre
+  // maintenant non filtré, comme pour la spécialité.
+  const [selectedSpecialty, setSelectedSpecialty] = useState<string>('Tous');
+  const [selectedTheme, setSelectedTheme] = useState<string>('all');
   const [selectedLang, setSelectedLang] = useState<string>('Tous');
   const [insuranceOnly, setInsuranceOnly] = useState(false);
   const [womanOnly, setWomanOnly] = useState(false);
@@ -1276,9 +1223,7 @@ function ProvidersModuleContent() {
   );
   const [showInfoBubble, setShowInfoBubble] = useState(false);
   const [reminderDoctor, setReminderDoctor] = useState<Doctor | null>(null);
-  const [showFilters, setShowFilters] = useState<boolean>(
-    () => getDefaultTheme() !== 'all' || getDefaultSpecialty() !== 'Tous'
-  );
+  const [showFilters, setShowFilters] = useState<boolean>(false);
 
   const activeFiltersCount = useMemo(() => {
     let count = 0;

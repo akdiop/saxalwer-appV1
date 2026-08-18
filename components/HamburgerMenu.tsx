@@ -284,7 +284,7 @@ const styles = StyleSheet.create({
   },
   menuHeader: {
     paddingHorizontal: 24,
-    paddingBottom: 8,
+    paddingBottom: 16,
     paddingTop: 8,
     backgroundColor: C.white,
     borderBottomWidth: 1,
@@ -318,7 +318,7 @@ const styles = StyleSheet.create({
   },
   switchBlock: {
     paddingHorizontal: 24,
-    paddingTop: 18,
+    paddingTop: 26,
     paddingBottom: 8,
     backgroundColor: '#F5F1E6',
     gap: 12,
