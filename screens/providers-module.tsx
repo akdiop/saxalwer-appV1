@@ -646,11 +646,17 @@ export const DOCTORS: Doctor[] = [
     id: 53,
     name: 'Dr Papa Arona Sene',
     specialty: 'Médecine générale',
-    location: 'Clinique de l\'Amitié, Grand-Yoff',
-    phone: '33 827 00 97',
+    // Lieu et téléphone corrigés (août 2026) : la source IPM l'indiquait à
+    // "Clinique de l'Amitié, Grand-Yoff" avec le même téléphone que
+    // l'entrée id 99 (Dr Cheikhna Sylla) — doublon manifeste d'une erreur
+    // de saisie. Les sources indépendantes concordantes (LinkedIn, med.tn,
+    // Dikogo) le situent Rue 62, Gueule Tapée, Dakar. Aucun numéro de
+    // téléphone fiable trouvé pour cette adresse : champ retiré plutôt
+    // qu'inventé.
+    location: 'Rue 62, Gueule Tapée, Dakar',
     themes: ['cycle', 'ist', 'contraception'],
     identityVerified: true,
-    contactVerified: true,
+    contactVerified: false,
   },
   {
     id: 54,
@@ -1119,8 +1125,15 @@ export const DOCTORS: Doctor[] = [
     id: 99,
     name: 'Dr Cheikhna Sylla',
     specialty: 'Urologie',
-    location: 'Clinique de l\'Amitié, Grand-Yoff',
-    phone: '33 827 00 97',
+    // Lieu et téléphone corrigés (août 2026) : la source IPM l'indiquait à
+    // "Clinique de l'Amitié, Grand-Yoff" avec le même téléphone que
+    // l'entrée id 53 (Dr Papa Arona Sene) — doublon manifeste d'une erreur
+    // de saisie. L'annuaire officiel de l'Association Sénégalaise
+    // d'Urologie (asurologie.com/membres) le situe à l'Hôpital Abdoul
+    // Aziz Sy, Tivaouane, avec un téléphone concordant ; il est également
+    // rattaché à l'Hôpital Aristide Le Dantec à Dakar.
+    location: 'Hôpital Abdoul Aziz Sy, Tivaouane',
+    phone: '77 638 91 78',
     themes: ['ist', 'fertilite', 'contraception'],
     identityVerified: true,
     contactVerified: true,
