@@ -9,7 +9,8 @@ export type RemoteFeedback = {
 };
 
 /**
- * Envoie le retour/témoignage à l'équipe (table insert-only).
+ * Envoie le retour/témoignage à l'équipe, via l'Edge Function qui relaie
+ * vers Airtable (tables Feedback / Bugs) - canal réservé aux testeuses.
  * Best-effort : le retour est de toute façon conservé localement par
  * addFeedback, donc un échec réseau est silencieux et non bloquant.
  */
@@ -20,18 +21,18 @@ export const submitFeedbackRemote = async (feedback: RemoteFeedback): Promise<bo
 
   try {
     const { data } = await supabase.auth.getSession();
-    const userId = data.session?.user?.id;
-    if (!userId) {
+    if (!data.session) {
       return false;
     }
 
-    const { error } = await supabase.from('user_feedback').insert({
-      type: feedback.type,
-      message: feedback.message.slice(0, 2000),
-      rating: feedback.rating ?? null,
-      display_name: feedback.displayName?.trim().slice(0, 40) || null,
-      language: feedback.language,
-      submitted_by: userId,
+    const { error } = await supabase.functions.invoke('submit-airtable-feedback', {
+      body: {
+        type: feedback.type,
+        message: feedback.message.slice(0, 2000),
+        rating: feedback.rating,
+        displayName: feedback.displayName?.trim().slice(0, 40) || undefined,
+        language: feedback.language,
+      },
     });
 
     return !error;
