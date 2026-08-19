@@ -18,6 +18,7 @@ import {
 
 import { colors } from '../constants/colors';
 import { CONTRACEPTION_METHODS } from '../constants/contraceptionMethods';
+import { LIFE_SITUATION_OPTIONS } from '../constants/lifeSituations';
 import { useApp, type LifeSituation } from '../context/appcontext';
 
 if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
@@ -222,11 +223,22 @@ function EditProfileContent() {
   const [educationLevel, setEducationLevel] = useState(userProfile.educationLevel || '');
   const [hobbies, setHobbies] = useState(userProfile.hobbies || []);
   const [aboutMe, setAboutMe] = useState(userProfile.aboutMe || '');
+  // Raccourci direct pour changer d'étape de vie (cycle/contraception/essai
+  // bébé/grossesse/post-partum/ménopause...) sans passer par le
+  // questionnaire "Orientation Santé" — utile pour une utilisatrice qui
+  // revient après des mois et dont le parcours a changé. Prioritaire sur la
+  // déduction historique via pregnancyStatus si elle est modifiée ici.
+  const [lifeSituationDraft, setLifeSituationDraft] = useState<LifeSituation | ''>(lifeSituation || '');
   const [pregnancyStatus, setPregnancyStatus] = useState(userProfile.pregnancyStatus || '');
   const [pregnancyWeeks, setPregnancyWeeks] = useState(userProfile.pregnancyWeeks || '');
   const [pregnancyDueDate, setPregnancyDueDate] = useState(userProfile.pregnancyDueDate || '');
   const [hobbyInput, setHobbyInput] = useState('');
   const [saved, setSaved] = useState(false);
+
+  const infoLifeSituation = useMemo(
+    () => LIFE_SITUATION_OPTIONS.map((item) => ({ id: item.value, label: wo ? item.wo : item.fr })),
+    [wo]
+  );
 
   const infoMarital = useMemo(
     () => MARITAL_OPTIONS.map((item) => ({ id: item.id, label: wo ? item.wo : item.fr })),
@@ -276,7 +288,16 @@ function EditProfileContent() {
       pregnancyDueDate,
     });
 
-    const nextLifeSituation = PREGNANCY_STATUS_TO_LIFE_SITUATION[pregnancyStatus];
+    // Le sélecteur "Étape de vie" est un choix explicite : s'il a été
+    // modifié, il prime sur la déduction historique via pregnancyStatus.
+    // Sinon on retombe sur cette déduction (ex. passer pregnancyStatus à
+    // "pregnant" sans toucher au nouveau sélecteur doit continuer à
+    // fonctionner comme avant).
+    const explicitLifeSituationChange =
+      lifeSituationDraft && lifeSituationDraft !== lifeSituation;
+    const nextLifeSituation = explicitLifeSituationChange
+      ? lifeSituationDraft
+      : PREGNANCY_STATUS_TO_LIFE_SITUATION[pregnancyStatus];
     if (nextLifeSituation && nextLifeSituation !== lifeSituation) {
       setLifeSituation(nextLifeSituation);
     }
@@ -420,6 +441,31 @@ function EditProfileContent() {
                 style={styles.input}
                 accessibilityLabel={wo ? 'Sa jikko' : 'Personnalité'}
               />
+            </View>
+          </View>
+
+          <SectionTitle
+            icon="compass-outline"
+            label={wo ? 'Sama waxtaan ci wér-gu-yaram' : 'Mon étape de vie'}
+            color={colors.gold}
+          />
+
+          <View style={styles.fieldsBlock}>
+            <View>
+              <Text style={styles.labelText}>
+                {wo ? 'Fooy nekk leegi' : 'Où tu en es actuellement'}
+              </Text>
+              <SelectField
+                value={lifeSituationDraft}
+                options={infoLifeSituation}
+                onChange={(value) => setLifeSituationDraft(value as LifeSituation)}
+                placeholder={wo ? 'Tànn' : 'Choisir'}
+              />
+              <Text style={styles.hintText}>
+                {wo
+                  ? 'Soppi bii bu sa dund soppiku (gàtt, ginnaaw doom, ménopause…) — dina soppi lu la app bi won.'
+                  : 'Change ceci si ton parcours évolue (grossesse, post-partum, ménopause...) — le contenu et les suggestions de l’app s’adaptent aussitôt.'}
+              </Text>
             </View>
           </View>
 
@@ -904,6 +950,12 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     letterSpacing: 0.5,
     marginBottom: 7,
+  },
+  hintText: {
+    marginTop: 8,
+    fontSize: 12,
+    lineHeight: 17,
+    color: 'rgba(74, 47, 39, 0.65)',
   },
   input: {
     width: '100%',

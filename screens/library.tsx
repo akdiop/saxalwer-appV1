@@ -13,6 +13,7 @@ import {
     View,
 } from 'react-native';
 
+import { LIFE_SITUATION_OPTIONS } from '../constants/lifeSituations';
 import { Fonts } from '../constants/theme';
 import { useApp, type LifeSituation } from '../context/appcontext';
 import { ARTICLES, type Article } from '../data/articles';
@@ -44,14 +45,7 @@ const BASE = {
 // une situation de contenu.
 const LIFE_SITUATIONS: { fr: string; wo: string; value: LifeSituation | 'all' }[] = [
   { fr: 'Toutes', wo: 'Yépp', value: 'all' },
-  { fr: 'Par curiosité', wo: 'Xam-xam', value: 'curious' },
-  { fr: 'Mon cycle', wo: 'Sama weer', value: 'cycles' },
-  { fr: 'Contraception', wo: 'Contraception', value: 'contraception' },
-  { fr: 'Projet bébé', wo: 'Bëgg am doom', value: 'trying' },
-  { fr: 'Grossesse', wo: 'Gàtt', value: 'pregnant' },
-  { fr: 'Post-partum', wo: 'Ginnaaw doom', value: 'postpartum' },
-  { fr: 'Ménopause', wo: 'Ménopause', value: 'menopause' },
-  { fr: 'Santé générale', wo: 'Wér gu yaatu', value: 'general' },
+  ...LIFE_SITUATION_OPTIONS.filter((option) => option.value !== 'prefer-not-say'),
 ];
 
 // Reflète le vrai statut de l'article (article.verified) au lieu d'un texte
