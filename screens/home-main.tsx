@@ -958,7 +958,7 @@ export default function HomeMainScreen() {
             >
               <MaterialCommunityIcons name="translate" size={16} color={BASE.deepGreen} />
               <Text style={styles.languageButtonText}>
-                {language === 'fr' ? 'Français' : 'Wolof'}
+                {language === 'fr' ? 'FR' : 'WO'}
               </Text>
             </Pressable>
 
