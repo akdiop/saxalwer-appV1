@@ -1,7 +1,15 @@
 import { Feather } from '@expo/vector-icons';
+import { Audio, type AVPlaybackStatus } from 'expo-av';
 import { useRouter } from 'expo-router';
-import React from 'react';
-import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  ActivityIndicator,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+  useWindowDimensions,
+} from 'react-native';
 
 import { SaxalHeroCard, SaxalPage, SaxalPageHeading } from '../components/ui/SaxalPage';
 import { colors } from '../constants/colors';
@@ -27,6 +35,58 @@ export default function AudioScreen() {
   const wo = language === 'wo';
   const guided = experienceMode === 'guide';
   const isWide = width >= 1080;
+
+  const soundRef = useRef<Audio.Sound | null>(null);
+  const [playingId, setPlayingId] = useState<string | null>(null);
+  const [loadingId, setLoadingId] = useState<string | null>(null);
+
+  useEffect(() => {
+    Audio.setAudioModeAsync({ playsInSilentModeIOS: true }).catch(() => {});
+    return () => {
+      soundRef.current?.unloadAsync().catch(() => {});
+    };
+  }, []);
+
+  const stopPlayback = useCallback(async () => {
+    const sound = soundRef.current;
+    soundRef.current = null;
+    setPlayingId(null);
+    if (sound) {
+      await sound.unloadAsync().catch(() => {});
+    }
+  }, []);
+
+  const handlePlayToggle = useCallback(
+    async (audio: AudioContent) => {
+      if (audio.status !== 'disponible' || !audio.source) return;
+
+      if (playingId === audio.id) {
+        await stopPlayback();
+        return;
+      }
+
+      await stopPlayback();
+      setLoadingId(audio.id);
+      try {
+        const { sound } = await Audio.Sound.createAsync(
+          { uri: audio.source },
+          { shouldPlay: true }
+        );
+        soundRef.current = sound;
+        setPlayingId(audio.id);
+        sound.setOnPlaybackStatusUpdate((status: AVPlaybackStatus) => {
+          if (status.isLoaded && status.didJustFinish) {
+            stopPlayback();
+          }
+        });
+      } catch {
+        await stopPlayback();
+      } finally {
+        setLoadingId(null);
+      }
+    },
+    [playingId, stopPlayback]
+  );
 
   return (
     <SaxalPage contentContainerStyle={styles.pageContent}>
@@ -92,6 +152,8 @@ export default function AudioScreen() {
       <View style={[styles.audioGrid, isWide && styles.audioGridWide]}>
         {AUDIO_CONTENTS.map((audio: AudioContent) => {
           const available = audio.status === 'disponible';
+          const isPlaying = playingId === audio.id;
+          const isLoading = loadingId === audio.id;
 
           return (
             <View
@@ -123,7 +185,8 @@ export default function AudioScreen() {
 
               <View style={styles.audioBody}>
                 <Pressable
-                  disabled={!available}
+                  disabled={!available || isLoading}
+                  onPress={() => handlePlayToggle(audio)}
                   style={[
                     styles.playButton,
                     guided && styles.playButtonGuided,
@@ -131,14 +194,20 @@ export default function AudioScreen() {
                   ]}
                   accessibilityRole="button"
                   accessibilityLabel={
-                    available ? `Lire ${audio.title}` : `${audio.title} bientôt disponible`
+                    available
+                      ? `${isPlaying ? 'Mettre en pause' : 'Lire'} ${audio.title}`
+                      : `${audio.title} bientôt disponible`
                   }
                 >
-                  <Feather
-                    name={available ? 'play' : 'clock'}
-                    size={guided ? 24 : 20}
-                    color={available ? colors.white : colors.copper}
-                  />
+                  {isLoading ? (
+                    <ActivityIndicator size="small" color={colors.white} />
+                  ) : (
+                    <Feather
+                      name={!available ? 'clock' : isPlaying ? 'pause' : 'play'}
+                      size={guided ? 24 : 20}
+                      color={available ? colors.white : colors.copper}
+                    />
+                  )}
                 </Pressable>
 
                 <View style={styles.audioCopy}>
@@ -152,9 +221,11 @@ export default function AudioScreen() {
                     <Feather name="headphones" size={14} color={colors.deepGreen} />
                     <Text style={styles.listenRowText}>
                       {available
-                        ? guided
-                          ? 'Prêt pour une écoute guidée'
-                          : 'Prêt à être écouté'
+                        ? isPlaying
+                          ? 'En cours de lecture'
+                          : guided
+                            ? 'Prêt pour une écoute guidée'
+                            : 'Prêt à être écouté'
                         : 'Publication en cours'}
                     </Text>
                   </View>
