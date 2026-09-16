@@ -224,6 +224,67 @@ const PHASE_SUGGESTIONS: Record<string, { articleId: number; tipFr: string; tipW
   },
 };
 
+type MicroTipCategory = 'food' | 'activity' | 'soin';
+
+interface MicroTip {
+  icon: keyof typeof MaterialCommunityIcons.glyphMap;
+  category: MicroTipCategory;
+  labelFr: string;
+  labelWo: string;
+}
+
+// Déclinaison en petites suggestions concrètes du conseil unique de
+// PHASE_SUGGESTIONS ci-dessus (même principe : bien-être général, non
+// médical, jamais un supplément/complément — seulement aliments, boissons
+// et activités). Ancré au Sénégal plutôt que sur des produits importés :
+// bissap, niébé, moringa (nébéday), mil/fonio, arachide sont des aliments
+// courants et déjà présents dans l'alimentation locale. Les traductions
+// wolof ci-dessous suivent le même style que PHASE_SUGGESTIONS mais n'ont
+// pas été relues par une locutrice native — à valider avant une mise en
+// avant plus large, comme le reste du contenu wolof de l'app.
+const PHASE_MICRO_TIPS: Record<string, MicroTip[]> = {
+  menstruation: [
+    { icon: 'leaf', category: 'food', labelFr: 'Bissap (vitamine C)', labelWo: 'Bisaap' },
+    { icon: 'sprout', category: 'food', labelFr: 'Niébé (riche en fer)', labelWo: 'Ñebbe' },
+    { icon: 'fish', category: 'food', labelFr: 'Poisson', labelWo: 'Jën' },
+    { icon: 'leaf', category: 'food', labelFr: 'Moringa (nébéday)', labelWo: 'Nebedaay' },
+    { icon: 'fire', category: 'soin', labelFr: 'Chaleur sur le ventre', labelWo: 'Yoot ci biir' },
+    { icon: 'cup-water', category: 'food', labelFr: 'Tisane de kinkeliba', labelWo: 'Kinkeliba' },
+    { icon: 'walk', category: 'activity', labelFr: 'Marche légère', labelWo: 'Dox bu ndaw' },
+    { icon: 'weather-night', category: 'soin', labelFr: 'Sommeil et repos', labelWo: 'Nelaw ak noflaay' },
+  ],
+  folliculaire: [
+    { icon: 'food-variant', category: 'food', labelFr: 'Mil ou fonio', labelWo: 'Dugub walla fonio' },
+    { icon: 'egg-outline', category: 'food', labelFr: 'Œufs', labelWo: 'Nen' },
+    { icon: 'sprout', category: 'food', labelFr: 'Arachide', labelWo: 'Gerte' },
+    { icon: 'food-apple', category: 'food', labelFr: 'Mangue ou orange', labelWo: 'Mango walla orange' },
+    { icon: 'run', category: 'activity', labelFr: 'Marche dynamique ou danse', labelWo: 'Dox bu gaaw walla fecc' },
+    { icon: 'weight-lifter', category: 'activity', labelFr: 'Sport un peu plus intense', labelWo: 'Sport bu doy waar' },
+    { icon: 'white-balance-sunny', category: 'soin', labelFr: 'Bon moment pour planifier', labelWo: 'Waxtu bu baax ngir waajal' },
+    { icon: 'emoticon-happy-outline', category: 'activity', labelFr: 'Sortir, voir du monde', labelWo: 'Génn, seetsi say xarit' },
+  ],
+  ovulation: [
+    { icon: 'water', category: 'food', labelFr: 'Bien s’hydrater', labelWo: 'Naan ndox bu bari' },
+    { icon: 'cup-water', category: 'food', labelFr: 'Bissap non sucré', labelWo: 'Bisaap bu amul suukar' },
+    { icon: 'food-apple', category: 'food', labelFr: 'Pastèque ou orange', labelWo: 'Xaal walla orange' },
+    { icon: 'sprout', category: 'food', labelFr: 'Légumes verts (jaxatu…)', labelWo: 'Ñam yu verdóo (jaxatu…)' },
+    { icon: 'walk', category: 'activity', labelFr: 'Natation ou marche', labelWo: 'Féey walla dox' },
+    { icon: 'white-balance-sunny', category: 'soin', labelFr: 'Prendre l’air', labelWo: 'Génn taxaw ci biti' },
+    { icon: 'emoticon-happy-outline', category: 'activity', labelFr: 'Moment social', labelWo: 'Waxtu ak sa gaa yi' },
+    { icon: 'heart-pulse', category: 'soin', labelFr: 'Écouter ton corps', labelWo: 'Déglu sa yaram' },
+  ],
+  luteale: [
+    { icon: 'food-apple', category: 'food', labelFr: 'Banane (magnésium)', labelWo: 'Banaana' },
+    { icon: 'food-variant', category: 'food', labelFr: 'Chocolat noir', labelWo: 'Chocolat noir' },
+    { icon: 'sprout', category: 'food', labelFr: 'Arachide ou oléagineux', labelWo: 'Gerte' },
+    { icon: 'leaf', category: 'food', labelFr: 'Gingembre (ballonnements)', labelWo: 'Gingembre' },
+    { icon: 'silverware-fork-knife', category: 'food', labelFr: 'Moins de sel ajouté', labelWo: 'Wàññi xorom' },
+    { icon: 'yoga', category: 'activity', labelFr: 'Étirements doux', labelWo: 'Tàggat bu woyof' },
+    { icon: 'walk', category: 'activity', labelFr: 'Marche calme', labelWo: 'Dox bu dal' },
+    { icon: 'weather-night', category: 'soin', labelFr: 'Prioriser le sommeil', labelWo: 'Jox nelaw bi solo' },
+  ],
+};
+
 // Une seule méthode (la pilule) a un rituel quotidien qui justifie un
 // streak ; les autres reçoivent un rappel adapté à leur propre rythme
 // plutôt qu'un mécanisme "prise du jour" qui n'aurait pas de sens pour elles.
@@ -715,6 +776,26 @@ export default function TrackerScreen() {
                   <Text style={styles.phaseSuggestionLink}>{wo ? 'Xool jàngale bi →' : 'Lire l’article →'}</Text>
                 </View>
               </Pressable>
+            ) : null}
+
+            {isCycleConfigured && currentPhase && PHASE_MICRO_TIPS[currentPhase.id] ? (
+              <View style={[{ gap: 8 }, discreteMode && styles.blurred]}>
+                <Text style={styles.microTipsHeading}>
+                  {wo ? `Ngir waxtu wii : ${currentPhase.labelWo}` : `Pour cette phase : ${currentPhase.label}`}
+                </Text>
+                <HorizontalScroll itemMinWidth={92} gap={10}>
+                  {PHASE_MICRO_TIPS[currentPhase.id].map((tip, index) => (
+                    <View key={`${currentPhase.id}-${index}`} style={styles.microTipChip}>
+                      <View style={[styles.microTipIconWrap, { backgroundColor: `${currentPhase.color}18` }]}>
+                        <MaterialCommunityIcons name={tip.icon} size={18} color={currentPhase.color} />
+                      </View>
+                      <Text style={styles.microTipLabel} numberOfLines={2}>
+                        {wo ? tip.labelWo : tip.labelFr}
+                      </Text>
+                    </View>
+                  ))}
+                </HorizontalScroll>
+              </View>
             ) : null}
 
             {!isCycleConfigured ? (
@@ -1670,6 +1751,35 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: BASE.copper,
     marginTop: 2,
+  },
+  microTipsHeading: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: BASE.deepGreen,
+    paddingHorizontal: 2,
+  },
+  microTipChip: {
+    width: 92,
+    backgroundColor: '#fff',
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: `${BASE.cocoa}10`,
+    padding: 10,
+    alignItems: 'center',
+    gap: 6,
+  },
+  microTipIconWrap: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  microTipLabel: {
+    fontSize: 10.5,
+    lineHeight: 13,
+    color: BASE.cocoa,
+    textAlign: 'center',
   },
   situationNoteCard: {
     borderRadius: 16,
