@@ -159,7 +159,7 @@ const CYCLE_PHASES = [
   {
     id: 'folliculaire',
     label: 'Phase Folliculaire',
-    labelWo: 'Phase Folliculaire',
+    labelWo: 'Waxtu Folliculaire',
     days: 'Jours 6-13',
     daysWo: 'Fan 6-13',
     icon: 'leaf' as const,
@@ -183,7 +183,7 @@ const CYCLE_PHASES = [
   {
     id: 'luteale',
     label: 'Phase Lutéale',
-    labelWo: 'Phase Lutéale',
+    labelWo: 'Waxtu Lutéale',
     days: 'Jours 17-28',
     daysWo: 'Fan 17-28',
     icon: 'weather-night' as const,
