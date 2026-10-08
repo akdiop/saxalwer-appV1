@@ -25,6 +25,7 @@ import { useApp } from '../context/appcontext';
 import { confirmAction, notify } from '../utils/confirm';
 import { normalizeSearchText } from '../utils/normalizeSearchText';
 import { ensureNotificationPermission } from '../utils/pushNotifications';
+import { trackEvent } from '../lib/datalab';
 
 if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
   UIManager.setLayoutAnimationEnabledExperimental(true);
@@ -1267,6 +1268,9 @@ function ProvidersModuleContent() {
     }
 
     const telUrl = 'tel:' + doctor.phone;
+    // Clic d'interface seulement : ni preuve de contact ni de consultation,
+    // et jamais le nom, le numéro ou la spécialité.
+    trackEvent('provider_contact_clicked', {});
     if (await Linking.canOpenURL(telUrl)) {
       await Linking.openURL(telUrl);
       return;

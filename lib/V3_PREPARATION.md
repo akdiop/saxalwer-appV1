@@ -12,5 +12,7 @@ Architecture amorcée, désactivée par défaut :
 - Feedback utilisatrice structuré.
 - Pipeline données anonymisées → laboratoire de données / préparation pilote-recherche.
 
-Garde-fous V2 : `SAMAWER_ENABLED = false`, `DATALAB_ENABLED = false`,
-collecte refusée par `canCollect()`. Sénégal uniquement.
+Garde-fous V2 : `SAMAWER_ENABLED = false`, `DATALAB_ENABLED = false`
+(`trackEvent()` ne fait rien), consentement statistiques requis et aucun
+transport branché. Spécification : `docs/datalab/EVENT_TRACKING_SPEC.md`.
+Sénégal uniquement.

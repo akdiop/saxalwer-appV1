@@ -5,6 +5,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
+import { newInstanceId, trackEvent } from '../lib/datalab';
 
 type SectionId = 'profil' | 'sante' | 'habitudes' | 'relationnel' | 'priorites';
 
@@ -119,6 +120,11 @@ const SITUATION_TO_CONCERN: Record<string, string> = {
 
 export default function OrientationPage() {
   const router = useRouter();
+  // Mesure d'usage : ni réponses, ni niveau, ni parcours précis transmis.
+  const orientationInstanceId = React.useRef(newInstanceId()).current;
+  React.useEffect(() => {
+    trackEvent('orientation_started', {}, { instanceId: orientationInstanceId });
+  }, [orientationInstanceId]);
   const {
     completeOnboarding,
     language,
@@ -198,6 +204,7 @@ export default function OrientationPage() {
         level: 'recommended',
       });
       completeOnboarding();
+      trackEvent('orientation_completed', { completed: true }, { instanceId: orientationInstanceId });
       // Avant : on repartait direct sur /about, une page de présentation
       // générique de l'app sans aucun lien avec les réponses de
       // l'utilisatrice. On affiche maintenant un aperçu de ce qu'on a

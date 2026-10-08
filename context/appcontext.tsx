@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import React from 'react';
 import { Platform, AppState as RNAppState } from 'react-native';
 
+import { endOnboardingAttempt, purgeDataLab, setDataLabLanguage, trackEvent } from '@/lib/datalab';
 import { notify } from '@/utils/confirm';
 import type { BackupData } from '@/utils/dataBackup';
 import { mapPersonalizationToProfile } from '@/utils/personalizationMapper';
@@ -809,11 +810,16 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 	]);
 
 	React.useEffect(() => {
+		setDataLabLanguage(state.language);
+	}, [state.language]);
+
+	React.useEffect(() => {
 		if (!isLoaded || state.discreteModeManual !== null) {
 			return;
 		}
 
 		if (state.privacyConcern && !state.discreteMode) {
+			trackEvent('app_mode_discret_enabled', {});
 			setState((prev) => ({ ...prev, discreteMode: true }));
 		}
 	}, [state.privacyConcern, state.discreteMode, state.discreteModeManual, isLoaded]);
@@ -830,6 +836,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			(p.privacyLevel === 'high' || p.privacyLevel === 'very-high') &&
 			!state.discreteMode
 		) {
+			trackEvent('app_mode_discret_enabled', {});
 			setState((prev) => ({ ...prev, discreteMode: true }));
 		}
 
@@ -1063,7 +1070,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 	const setGoals = (goals: GoalId[]) => setState((prev) => ({ ...prev, selectedGoals: goals }));
 	const setLifeSituation = (situation: LifeSituation) =>
 		setState((prev) => ({ ...prev, lifeSituation: situation }));
-	const toggleDiscreteMode = () =>
+	const toggleDiscreteMode = () => {
+		if (!state.discreteMode) trackEvent('app_mode_discret_enabled', {});
 		setState((prev) => {
 			const nextDiscreteMode = !prev.discreteMode;
 
@@ -1073,6 +1081,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 				discreteModeManual: nextDiscreteMode,
 			};
 		});
+	};
 	const toggleOralMode = () => setState((prev) => ({ ...prev, oralMode: !prev.oralMode }));
 	const setQuickHideActive = (active: boolean) =>
 		setState((prev) => ({ ...prev, quickHideActive: active }));
@@ -1147,7 +1156,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			...prev,
 			blockedUsers: prev.blockedUsers.filter((id) => id !== userId),
 		}));
-	const completeOnboarding = () => setState((prev) => ({ ...prev, isOnboarded: true }));
+	const completeOnboarding = () => {
+		setState((prev) => ({ ...prev, isOnboarded: true }));
+		// Seule une tentative ouverte par l'écran d'âge compte : refaire le
+		// questionnaire d'orientation plus tard n'est pas un onboarding.
+		void endOnboardingAttempt().then((attemptId) => {
+			if (attemptId) trackEvent('onboarding_completed', {}, { instanceId: attemptId });
+		});
+	};
 	const resetOnboarding = () =>
 		setState((prev) => ({
 			...prev,
@@ -1156,7 +1172,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			hasSeenWelcome: false,
 		}));
 	const completeTutorial = () => setState((prev) => ({ ...prev, hasCompletedTutorial: true }));
-	const setConsent = (consented: boolean) => setState((prev) => ({ ...prev, hasConsented: consented }));
+	const setConsent = (consented: boolean) => {
+		setState((prev) => ({ ...prev, hasConsented: consented }));
+		trackEvent('privacy_consent_changed', { scope: 'app_terms', granted: consented, notice_version: 'v1' });
+	};
 	const setLanguage = (lang: Language) => setState((prev) => ({ ...prev, language: lang }));
 	const setExperienceMode = (mode: ExperienceMode) =>
 		setState((prev) => ({ ...prev, experienceMode: mode }));
@@ -1415,6 +1434,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		]);
 		await secureStorage.removeItem(APP_LOCK_CODE_KEY);
 		await secureStorage.removeItem(SENSITIVE_STORAGE_KEY);
+		await purgeDataLab();
 		// L'historique de conversation avec l'Assistant IA (app/chat.tsx) est
 		// aussi une trace personnelle : sans ce removeItem, "Effacer mes
 		// données" laissait les échanges du chat intacts.

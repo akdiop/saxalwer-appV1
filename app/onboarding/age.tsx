@@ -15,6 +15,7 @@ import AgeCard from '../../components/onboarding/AgeCard';
 import StepIndicator from '../../components/onboarding/StepIndicator';
 import { useApp } from '../../context/appcontext';
 import { useOnboarding } from '../../context/OnboardingContext';
+import { getOnboardingAttemptId, trackEvent } from '../../lib/datalab';
 
 const AGE_OPTIONS = ['15-17', '18-24', '25-34', '35-49', '50+'];
 
@@ -25,6 +26,12 @@ export default function AgeScreen() {
   const wo = language === 'wo';
   const screenWidth = Dimensions.get('window').width;
   const translateX = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    void getOnboardingAttemptId().then((attemptId) =>
+      trackEvent('onboarding_started', {}, { instanceId: attemptId })
+    );
+  }, []);
 
   useEffect(() => {
     const fromValue = navigationDirection === 'back' ? -screenWidth : screenWidth;

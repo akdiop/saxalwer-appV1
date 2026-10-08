@@ -17,6 +17,7 @@ import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
 import { notify } from '../utils/confirm';
 import { submitFeedbackRemote, type RemoteFeedback } from '../utils/feedbackApi';
+import { FEEDBACK_TYPES as DATALAB_FEEDBACK_TYPES, newInstanceId, trackEvent } from '../lib/datalab';
 
 const BASE = {
   beige: '#F5F1E6',
@@ -126,12 +127,22 @@ export default function FeedbackScreen() {
 
     // Copie envoyée à l'équipe (best-effort, insert-only) : sans elle les
     // retours et témoignages resteraient uniquement sur le téléphone.
+    const feedbackType = selectedType as RemoteFeedback['type'];
     void submitFeedbackRemote({
-      type: selectedType as RemoteFeedback['type'],
+      type: feedbackType,
       message: message.trim(),
       rating: rating || undefined,
       displayName: userProfile.name || undefined,
       language: wo ? 'wo' : 'fr',
+    }).then((sent) => {
+      // Seuls le type générique et le statut d'envoi sont mesurés, jamais le texte.
+      if ((DATALAB_FEEDBACK_TYPES as readonly string[]).includes(feedbackType)) {
+        trackEvent(
+          'feedback_submitted',
+          { feedback_type: feedbackType, transmission_status: sent ? 'sent' : 'failed' },
+          { instanceId: newInstanceId() }
+        );
+      }
     });
 
     setSubmitted(true);
