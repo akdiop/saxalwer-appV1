@@ -186,6 +186,26 @@ describe('fonction serveur : authentification, quota, stockage', () => {
     expect((await handler(post(batch([event()])))).status).toBe(503);
   });
 
+  it('plafonne les compteurs cumulés par session, événement et semaine (client falsifié)', async () => {
+    const budget = new Map<string, number>();
+    const { handler, stored } = setup({
+      checkRateLimit: async (key, limit) => {
+        const used = (budget.get(key) ?? 0) + 1;
+        budget.set(key, used);
+        return used <= limit;
+      },
+    });
+    for (let i = 0; i < 6; i += 1) {
+      await handler(post(batch([], [aggregate({ event: 'provider_contact_clicked', counter_id: id(1000 + i), count: 100 })])));
+    }
+    const accepted = stored.flatMap((s) => s.aggregates);
+    expect(accepted).toHaveLength(3);
+    expect(accepted.reduce((total, a) => total + a.count, 0)).toBe(300);
+    expect([...budget.keys()].filter((k) => k.startsWith('datalab:agg:'))).toEqual([
+      'datalab:agg:user-123:provider_contact_clicked:2026-09-28',
+    ]);
+  });
+
   it('refuse les autres méthodes HTTP', async () => {
     const { handler } = setup();
     const res = await handler(new Request('https://example.test/x', { method: 'GET' }));

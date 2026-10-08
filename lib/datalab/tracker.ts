@@ -7,7 +7,6 @@ import {
   type EventEnvelope,
   type EventName,
   type EventProps,
-  type Stream,
   type UiLanguage,
 } from './events';
 import { isValidInstanceId, validateEventProps } from './validate';
@@ -75,6 +74,8 @@ export const STORE_KEY = 'saxalwer_datalab_v1';
 export const MAX_QUEUED_EVENTS = 500;
 export const MAX_LEDGER_ENTRIES = 1_000;
 export const BATCH_SIZE = 50;
+/** Doit rester ≤ MAX_AGGREGATES_PER_BATCH côté serveur (ingest.ts). */
+export const AGGREGATE_BATCH_SIZE = 20;
 const DAY_MS = 86_400_000;
 const INSTANCE_LEDGER_TTL_MS = 30 * DAY_MS;
 const PERIOD_LEDGER_TTL_MS = 8 * DAY_MS;
@@ -113,10 +114,18 @@ export const consentAllows = (requirement: ConsentRequirement, consent: ConsentS
   }
 };
 
-const streamAllowed = (stream: Stream, consent: ConsentSnapshot): boolean => {
-  if (stream === 'audit') return true;
-  if (stream === 'research') return consent.research;
-  return consent.analytics;
+/** Consentement propre à l'événement (le flux seul ne suffit pas : chatbot). */
+const eventAllowed = (event: EventEnvelope, consent: ConsentSnapshot): boolean => {
+  const spec = EVENT_CATALOGUE[event.event];
+  return spec ? consentAllows(spec.consent, consent) : false;
+};
+
+export type WithdrawalScope = 'analytics' | 'chatbot' | 'research';
+
+const REQUIREMENTS_LOST: Record<WithdrawalScope, ConsentRequirement[]> = {
+  analytics: ['analytics', 'chatbot_and_analytics'],
+  chatbot: ['chatbot_and_analytics'],
+  research: ['research'],
 };
 
 const parseState = (raw: string | null): PersistedState => {
@@ -271,7 +280,7 @@ export function createTracker(deps: TrackerDeps) {
       const state = await load();
       prune(state);
       const consent = deps.getConsent();
-      state.events = state.events.filter((event) => streamAllowed(event.stream, consent));
+      state.events = state.events.filter((event) => eventAllowed(event, consent));
       if (!consent.analytics) state.aggregates = [];
 
       let sentEvents = 0;
@@ -281,9 +290,10 @@ export function createTracker(deps: TrackerDeps) {
       const closedAggregates = state.aggregates.filter((c) => c.week_start < currentWeek);
 
       let pending = [...state.events];
-      let aggregates = closedAggregates;
-      while (pending.length > 0 || aggregates.length > 0) {
+      let pendingAggregates = closedAggregates;
+      while (pending.length > 0 || pendingAggregates.length > 0) {
         const events = pending.slice(0, BATCH_SIZE);
+        const aggregates = pendingAggregates.slice(0, AGGREGATE_BATCH_SIZE);
         let response: TransportResult;
         try {
           response = await transport.send({ events, aggregates });
@@ -299,7 +309,8 @@ export function createTracker(deps: TrackerDeps) {
           const sent = aggregates;
           state.aggregates = state.aggregates.filter((c) => !sent.includes(c));
         }
-        aggregates = [];
+        if (aggregates.length > 0 && !response.aggregatesAccepted) break;
+        pendingAggregates = pendingAggregates.slice(aggregates.length);
         pending = pending.slice(events.length);
         // Rejet partiel : on s'arrête et on retentera au prochain envoi.
         if (acceptedHere < events.length) break;
@@ -310,11 +321,14 @@ export function createTracker(deps: TrackerDeps) {
   };
 
   /** Arrêt effectif : supprime ce qui relève d'un consentement retiré. */
-  const applyConsentWithdrawal = (scope: 'analytics' | 'research'): Promise<void> =>
+  const applyConsentWithdrawal = (scope: WithdrawalScope): Promise<void> =>
     exclusive(async () => {
       const state = await load();
-      const stream: Stream = scope === 'analytics' ? 'usage' : 'research';
-      state.events = state.events.filter((event) => event.stream !== stream);
+      const lost = REQUIREMENTS_LOST[scope];
+      state.events = state.events.filter((event) => {
+        const spec = EVENT_CATALOGUE[event.event];
+        return spec ? !lost.includes(spec.consent) : false;
+      });
       if (scope === 'analytics') {
         state.aggregates = [];
         for (const key of Object.keys(state.ledger)) {

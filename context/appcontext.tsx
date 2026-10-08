@@ -580,6 +580,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 	const [state, setState] = React.useState<AppState>(defaultState);
 	const [isLoaded, setIsLoaded] = React.useState(false);
 	const hasWarnedPersistFailure = React.useRef(false);
+	// Le profil ne quitte le blob en clair qu'après une première écriture
+	// sécurisée réussie : si le trousseau ou le chiffrement échoue pendant la
+	// migration, la copie existante n'est pas perdue.
+	const [secureSliceSaved, setSecureSliceSaved] = React.useState(false);
 	const [networkStatus, setNetworkStatus] = React.useState<NetworkStatus>('unknown');
 	const [appLockCode, setAppLockCodeState] = React.useState<string | null>(null);
 	const [isAppLocked, setIsAppLocked] = React.useState(false);
@@ -747,7 +751,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 				// ils sont sauvegardés séparément via secureStorage (effet dédié
 				// ci-dessous), pour ne pas rester lisibles en clair sur l'appareil.
 				const { journalEntries, cycleData, pregnancyData, sensitiveOrientation, userProfile, ...rest } = state;
-				await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(rest));
+				await AsyncStorage.setItem(
+					STORAGE_KEY,
+					JSON.stringify(secureSliceSaved ? rest : { ...rest, userProfile })
+				);
 				hasWarnedPersistFailure.current = false;
 			} catch (error) {
 				console.error('Failed to save state', error);
@@ -767,7 +774,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		};
 
 		persistState();
-	}, [state, isLoaded]);
+	}, [state, isLoaded, secureSliceSaved]);
 
 	// (Re)programme les notifications locales (règles/ovulation à venir,
 	// rappel de pilule, orientation non complétée...) à chaque changement des
@@ -806,6 +813,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		// chiffrées (SecureStore) inutilement.
 		secureStorage
 			.setJSON(SENSITIVE_STORAGE_KEY, pickSensitiveSlice(state))
+			.then(() => setSecureSliceSaved(true))
 			.catch((error) => console.error('Failed to save sensitive state', error));
 	}, [
 		isLoaded,

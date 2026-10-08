@@ -159,6 +159,10 @@ export async function setChatbotConsent(granted: boolean): Promise<void> {
   }
   const changed = consent.chatbot !== granted;
   consent.chatbot = granted;
+  // Les événements chatbot en attente exigent cet accord : on les supprime.
+  if (!granted && DATALAB_ENABLED) {
+    await tracker.applyConsentWithdrawal('chatbot').catch(() => undefined);
+  }
   if (changed) recordConsentChange('chatbot', granted);
   notifyConsent();
 }

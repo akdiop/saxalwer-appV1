@@ -157,7 +157,6 @@ export interface Period {
 
 const DAY_MS = 86_400_000;
 const toDay = (ms: number) => new Date(ms).toISOString().slice(0, 10);
-const atMidnight = (day: string) => Date.parse(`${day}T00:00:00Z`);
 
 /** Périodes CLOSES les plus récentes (on ne publie jamais une période en cours). */
 export function closedPeriods(periodicity: Periodicity, now: number, count: number): Period[] {

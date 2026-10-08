@@ -18,6 +18,14 @@ export const MAX_AGGREGATE_AGE_WEEKS = 10;
 export const MAX_WEEKLY_COUNT = 100;
 export const INGEST_RATE_LIMIT = 30;
 export const INGEST_RATE_WINDOW_MS = 10 * 60 * 1000;
+/**
+ * Compteurs acceptés par session, par événement et par semaine : un appareil
+ * honnête n'en envoie qu'un par langue et version d'app. Sans ce plafond
+ * cumulé, un client falsifié pourrait multiplier les compteurs à 100 avec de
+ * nouveaux counter_id.
+ */
+export const MAX_COUNTERS_PER_CALLER_WEEK = 3;
+export const COUNTER_BUDGET_WINDOW_MS = 77 * 86_400_000;
 
 const DAY_MS = 86_400_000;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -253,6 +261,24 @@ export const createIngestHandler = (deps: IngestDeps) => async (request: Request
 
   const validation = validateIngestBatch(body, deps.now());
   if (!validation) return json(400, { error: 'invalid_batch' });
+
+  // L'identifiant de session ne sert qu'aux clés de quota (table
+  // opérationnelle api_rate_limits), jamais avec les données agrégées.
+  const withinBudget: StoredAggregate[] = [];
+  for (const aggregate of validation.aggregates) {
+    const allowed = await deps.checkRateLimit(
+      `datalab:agg:${userId}:${aggregate.event}:${aggregate.week_start}`,
+      MAX_COUNTERS_PER_CALLER_WEEK,
+      COUNTER_BUDGET_WINDOW_MS
+    );
+    if (allowed) {
+      withinBudget.push(aggregate);
+    } else {
+      validation.rejectedAggregates += 1;
+      validation.reasons.caller_cap = (validation.reasons.caller_cap ?? 0) + 1;
+    }
+  }
+  validation.aggregates = withinBudget;
 
   try {
     await deps.store(validation.events, validation.aggregates);

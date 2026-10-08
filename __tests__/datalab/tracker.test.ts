@@ -324,6 +324,20 @@ describe('hors ligne et envoi', () => {
     expect(transport.batches.map((b) => b.events.length)).toEqual([BATCH_SIZE, 5]);
   });
 
+  it('envoie un arriéré de compteurs par lots acceptés par le serveur (20 maximum)', async () => {
+    const transport = recordingTransport();
+    const { tracker, clock } = setup({ transport });
+    for (let week = 0; week < 45; week += 1) {
+      clock.now = T0 + week * 7 * DAY;
+      await tracker.track('provider_contact_clicked', {});
+    }
+    clock.now = T0 + 46 * 7 * DAY;
+    const result = await tracker.flush();
+    expect(transport.batches.map((b) => b.aggregates.length)).toEqual([20, 20, 5]);
+    expect(result.sentAggregates).toBe(45);
+    expect((await tracker.inspect()).aggregates).toHaveLength(0);
+  });
+
   it("n'envoie les compteurs agrégés qu'une fois la semaine terminée", async () => {
     const transport = recordingTransport();
     const { tracker, clock } = setup({ transport });
@@ -360,6 +374,24 @@ describe('hors ligne et envoi', () => {
 });
 
 describe('retrait du consentement', () => {
+  it("n'envoie pas les événements chatbot après retrait de l'accord chatbot, même avec les statistiques", async () => {
+    const transport = recordingTransport();
+    const { tracker, consent } = setup({ transport });
+    await tracker.track('chat_session_started', { chatbot_version: 'chat-v1', remote_available: true }, { instanceId: instance(1) });
+    await tracker.track('article_opened', {}, { instanceId: instance(2) });
+    consent.chatbot = false;
+    await tracker.flush();
+    expect(transport.batches.flatMap((b) => b.events.map((e) => e.event))).toEqual(['article_opened']);
+  });
+
+  it("purge les événements chatbot au retrait de l'accord chatbot et garde le reste", async () => {
+    const { tracker } = setup({ transport: null });
+    await tracker.track('chat_error', { error_code: 'network', chatbot_version: 'chat-v1' }, { instanceId: instance(1) });
+    await tracker.track('article_opened', {}, { instanceId: instance(2) });
+    await tracker.applyConsentWithdrawal('chatbot');
+    expect((await tracker.inspect()).events.map((e) => e.event)).toEqual(['article_opened']);
+  });
+
   it("purge immédiatement la file d'usage et les compteurs, garde l'audit", async () => {
     const { tracker } = setup();
     await tracker.track('article_opened', {}, { instanceId: instance(1) });
