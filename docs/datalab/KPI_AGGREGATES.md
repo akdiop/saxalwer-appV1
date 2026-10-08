@@ -1,8 +1,7 @@
 # Data Lab SaxalWér — Agrégats et correspondance KPI (Phase D)
 
-Aucune connexion à Airtable, aucune automatisation, aucune migration appliquée. Ce document
-décrit le calcul (codé et testé) et **propose** la synchronisation, qui reste soumise à
-validation.
+Aucune connexion active à Airtable, aucune automatisation planifiée, aucune migration
+appliquée. Ce document décrit le calcul et la synchronisation (codés et testés, non déployés).
 
 ## 1. Chaîne de traitement
 
@@ -13,7 +12,7 @@ Appareil (événements consentis, sans texte libre)
   → public.datalab_event_counts(début, fin)  : COMPTES par événement × langue, période close
   → lib/datalab/kpis.ts computeSnapshots()    : KPI, petits effectifs, masquage complémentaire
   → brouillons au format « Analytics KPI Aggregates »
-  → (proposition) synchronisation serveur → Airtable, après validation séparée
+  → datalab-airtable-sync (serveur, simulation par défaut) → Airtable    [non déployé]
 ```
 
 Aucune ligne d'événement individuelle ne sort de la base : la fonction SQL ne renvoie que des
@@ -119,28 +118,54 @@ Les champs formules et les cases de QA humaine n'en font pas partie.
   (`P-01`, `article_opened`). Aucun identifiant Airtable n'existe dans le code de l'application ;
   un test le vérifie.
 
-## 6. Proposition de synchronisation future (NON implémentée)
+## 6. Synchronisation vers Airtable (codée, NON déployée, simulation par défaut)
 
-À valider séparément avant toute connexion.
+Autorisée le 2026-10-08 (connexion et automatisation : « Oui »). Le code est prêt, mais rien
+n'est déployé, planifié ni connecté. La première écriture réelle attend une revue M&E
+d'une simulation.
 
-1. **Côté serveur uniquement** : une fonction planifiée (Supabase Edge Function + pg_cron, ou
-   tâche externe), jamais l'application.
-2. **Secret** : un jeton d'accès personnel Airtable limité en écriture à la seule table
-   « Analytics KPI Aggregates » (lecture des tables KPI Registry et App Event Catalogue pour
-   résoudre les liens), stocké dans les secrets Supabase. Il ne figure ni dans le dépôt, ni dans
-   l'application, ni dans les journaux.
-3. **Étapes** :
-   - lire `datalab_event_counts` pour les périodes closes ;
-   - lancer `computeSnapshots` ;
-   - résoudre les codes KPI et les clés d'événements vers leurs enregistrements Airtable ;
-   - faire un upsert par « Snapshot ID » (`performUpsert` sur ce champ), par lots de 10.
-4. **Idempotence** : relancer la synchronisation ne crée pas de doublon. Une valeur recalculée
-   remet le Statut QA à « À vérifier », et un enregistrement déjà « Validé » n'est jamais écrasé
-   sans signalement.
-5. **Mode simulation** par défaut : produit le JSON des brouillons sans écrire, pour revue
-   M&E avant la première écriture réelle.
-6. **Journalisation** : nombre d'enregistrements créés, mis à jour ou masqués ; jamais de
-   valeurs individuelles.
+- **Code** : `lib/datalab/airtableSync.ts` (logique pure, testée) et
+  `supabase/functions/datalab-airtable-sync/` (branchement serveur).
+- **Côté serveur uniquement** : la fonction exige la clé service_role (comparée en temps
+  constant). L'application ne peut pas l'appeler.
+- **Secrets Supabase** (à créer par la responsable, jamais dans le dépôt) :
+  - `AIRTABLE_DATALAB_TOKEN` : jeton personnel limité à la base, avec
+    `data.records:read` et `data.records:write` ;
+  - `AIRTABLE_DATALAB_BASE_ID`, `AIRTABLE_DATALAB_KPI_TABLE`, `AIRTABLE_DATALAB_EVENT_TABLE`,
+    `AIRTABLE_DATALAB_AGGREGATES_TABLE` ;
+  - `DATALAB_AIRTABLE_SYNC_MODE` : absent ou différent de `write` signifie simulation. Le corps
+    de la requête peut forcer la simulation (`{"mode":"dry_run"}`), jamais l'écriture.
+- **Étapes** :
+  1. périodes closes (une semaine, un mois) ;
+  2. `datalab_event_counts` ;
+  3. `computeSnapshots` ;
+  4. résolution des liens par « ID » (KPI Registry) et « Event key » (App Event Catalogue) ;
+  5. upsert sur « Snapshot ID » par lots de 10, `typecast: false`.
+- **Protections** :
+  - un agrégat « Validé » ou « Rejeté », ou dont la publication est autorisée, n'est jamais
+    écrasé ; il est signalé dans `protectedIds` ;
+  - un recalcul remet « À vérifier » ;
+  - un code KPI ou une clé d'événement absent d'Airtable bloque l'agrégat concerné
+    (`unresolved`), sans lien partiel ;
+  - une erreur Airtable (429, 401…) interrompt la synchronisation ;
+  - les valeurs insérées dans les formules de filtre sont contrôlées (anti-injection).
+- **Simulation** : la réponse contient les brouillons (`preview`), c'est-à-dire des
+  agrégats uniquement.
+- **Journal** : des nombres seulement (brouillons, masqués, créés, mis à jour, protégés,
+  non résolus).
+- **Aucune ligne d'événement** n'est envoyée (vérifié par test).
+
+### Activation (chaque étape demande une autorisation distincte)
+
+1. Appliquer les migrations `supabase/migrations_pending/` (aujourd'hui non appliquées).
+2. Déployer `datalab-airtable-sync` et créer les secrets, sans `DATALAB_AIRTABLE_SYNC_MODE`.
+3. Lancer une simulation, puis la faire revoir par l'équipe M&E.
+4. Passer `DATALAB_AIRTABLE_SYNC_MODE=write` pour une exécution manuelle.
+5. Planifier seulement ensuite (pg_cron : le lundi pour l'hebdomadaire, le 1er du mois pour le
+   mensuel).
+
+Sans données collectées (`DATALAB_ENABLED = false`), une synchronisation ne produirait que
+des agrégats vides et masqués.
 
 ## 7. Tests
 
@@ -154,6 +179,14 @@ Les champs formules et les cases de QA humaine n'en font pas partie.
   - seuil appliqué au numérateur, au dénominateur et au complément ;
   - masquage complémentaire, ratio impossible masqué ;
   - séparation des flux, périodes closes uniquement.
+- **Jest** (`__tests__/datalab/airtableSync.test.ts`) :
+  - simulation par défaut, sans aucune écriture ;
+  - upsert par lots de 10 sur « Snapshot ID », idempotence ;
+  - agrégats validés, rejetés ou publiés jamais écrasés ;
+  - liens non résolus bloquants ;
+  - aucune donnée d'événement envoyée, journal numérique seulement ;
+  - anti-injection ;
+  - aucun identifiant Airtable dans le code.
 - **SQL** (`supabase/tests/datalab_ingestion.test.sql`, section 5) : `datalab_event_counts`
   renvoie des comptes, exclut l'audit, refuse une période non close et est fermé à anon et
   authenticated. Une faille introduite volontairement (accès authenticated) est détectée.

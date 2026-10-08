@@ -15,4 +15,7 @@ Architecture amorcée, désactivée par défaut :
 Garde-fous V2 : `SAMAWER_ENABLED = false`, `DATALAB_ENABLED = false`
 (`trackEvent()` ne fait rien), consentement statistiques requis et aucun
 transport branché. Spécification : `docs/datalab/EVENT_TRACKING_SPEC.md`.
+Synchronisation Airtable : `docs/datalab/KPI_AGGREGATES.md` §6 (non déployée,
+simulation par défaut). Recherche : `lib/research/` (`RESEARCH_ENABLED = false`,
+aucun instrument), voir `docs/datalab/RESEARCH_MEASUREMENT.md`.
 Sénégal uniquement.
