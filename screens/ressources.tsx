@@ -68,9 +68,9 @@ const CONSULTATION_PROFILES: Partial<Record<LifeSituation, ConsultationProfile>>
     glossaryTerms: ['prénatal', 'échographie', 'grossesse extra-utérine', 'test de grossesse', 'consultation'],
   },
   trying: {
-    tags: ['Fertilité', 'Ovulation', 'Conception', 'SOPK'],
+    tags: ['Fertilité', 'Ovulation', 'Conception', 'SMOP'],
     articleIds: [3, 9, 6, 24, 26],
-    glossaryTerms: ['fertilité', 'ovulation', 'infertilité', 'SOPK', 'consultation'],
+    glossaryTerms: ['fertilité', 'ovulation', 'infertilité', 'SMOP', 'consultation'],
   },
   postpartum: {
     tags: ['Post-partum', 'Allaitement', 'Récupération', 'Baby blues'],

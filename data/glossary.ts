@@ -459,9 +459,14 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 		wo: 'Feebar bu tissu utérus bi dox ci biti, bu def metti bu bëri ci weer gi. Man na yàq fertilité.',
 		category: 'pathologie',
 	},
+	SMOP: {
+		fr: "Syndrome métabolique ovarien polyendocrinien, nouveau nom du SOPK depuis mai 2026. Trouble hormonal et métabolique pouvant causer cycles irréguliers, acné, prise de poids ou difficultés à ovuler.",
+		wo: 'Syndrome métabolique ovarien polyendocrinien, tur wu bees wu SOPK li dale mai 2026. Trouble hormonal ak métabolique bu mana def weer buy soppi, acné, yokkute tolluwaay walla jafe-jafe ci ovulation.',
+		category: 'pathologie',
+	},
 	SOPK: {
-		fr: "Syndrome des ovaires polykystiques. Trouble hormonal pouvant causer cycles irréguliers, acné, prise de poids ou difficultés à ovuler.",
-		wo: 'Syndrome des ovaires polykystiques. Trouble hormonal bu mana def weer buy soppi, acné, yokkute tolluwaay walla jafe-jafe ci ovulation.',
+		fr: "Ancien nom (syndrome des ovaires polykystiques) du SMOP, le syndrome métabolique ovarien polyendocrinien. Un diagnostic de SOPK reste valable : seul le nom change.",
+		wo: 'Tur wu njëkk (syndrome des ovaires polykystiques) wu SMOP, syndrome métabolique ovarien polyendocrinien. Diagnostic SOPK baax na rekk : tur wi rekk moo soppiku.',
 		category: 'pathologie',
 	},
 	adénomyose: {
@@ -702,8 +707,8 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 		category: 'pathologie',
 	},
 	'ovaires polykystiques': {
-		fr: "Déséquilibre hormonal fréquent (SOPK) pouvant donner des règles irrégulières, de l'acné, une pilosité marquée ou des difficultés à concevoir. Se gère bien avec un suivi.",
-		wo: 'Jubadi bu hormones bu bare (SOPK) bu mën a joxe weer yu jubadi, acné, karaw bu ëpp walla jafe-jafe ci ëmb. Mën nañu ko yóbbu bu baax ak topptoo.',
+		fr: "Ancienne appellation du SMOP (ex-SOPK), un déséquilibre hormonal fréquent pouvant donner des règles irrégulières, de l'acné, une pilosité marquée ou des difficultés à concevoir. Se gère bien avec un suivi.",
+		wo: 'Tur wu njëkk wu SMOP (ex-SOPK), jubadi bu hormones bu bare bu mën a joxe weer yu jubadi, acné, karaw bu ëpp walla jafe-jafe ci ëmb. Mën nañu ko yóbbu bu baax ak topptoo.',
 		category: 'pathologie',
 	},
 	papillomavirus: {

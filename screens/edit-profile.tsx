@@ -41,7 +41,7 @@ type HealthCondition = {
 
 const HEALTH_CONDITIONS: HealthCondition[] = [
   { id: 'endometriosis', fr: 'Endométriose', wo: 'Endométriose', icon: 'pulse', color: '#A65D40' },
-  { id: 'sopk', fr: 'SOPK', wo: 'SOPK', icon: 'pulse', color: '#B5622A' },
+  { id: 'sopk', fr: 'SMOP (ex-SOPK)', wo: 'SMOP (ex-SOPK)', icon: 'pulse', color: '#B5622A' },
   {
     id: 'fibromes',
     fr: 'Fibromes utérins',
