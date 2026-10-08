@@ -459,6 +459,11 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 		wo: 'Feebar bu tissu utérus bi dox ci biti, bu def metti bu bëri ci weer gi. Man na yàq fertilité.',
 		category: 'pathologie',
 	},
+	'triple négatif': {
+		fr: "Forme de cancer du sein dont les cellules n'ont aucune des trois cibles des traitements hormonaux et ciblés. Plus agressive, elle touche plus souvent des femmes jeunes et les femmes noires.",
+		wo: "Xeetu cancer sein bu cellules yi amul benn ci ñetti cibles yi garab hormonaux ak ciblés di jëfe. Dafa gëna tar, te dafay gëna laal jigéen yu ndaw ak jigéen ñu ñuul.",
+		category: 'pathologie',
+	},
 	SMOP: {
 		fr: "Syndrome métabolique ovarien polyendocrinien, nouveau nom du SOPK depuis mai 2026. Trouble hormonal et métabolique pouvant causer cycles irréguliers, acné, prise de poids ou difficultés à ovuler.",
 		wo: 'Syndrome métabolique ovarien polyendocrinien, tur wu bees wu SOPK li dale mai 2026. Trouble hormonal ak métabolique bu mana def weer buy soppi, acné, yokkute tolluwaay walla jafe-jafe ci ovulation.',

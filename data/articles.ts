@@ -14081,6 +14081,125 @@ const BASE_ARTICLES: Article[] = [
       },
     ],
   },
+  {
+    id: 240,
+    category: 'Cancers & SSR',
+    categoryWo: 'Cancers & Wér wi',
+    lifeStage: 'Prévention',
+    lifeStageWo: 'Aar',
+    lifeSituations: ['general', 'curious', 'cycles', 'menopause'],
+    ageRange: 'all',
+    title: 'Cancer du sein chez les femmes noires : un risque différent à connaître',
+    titleWo: 'Cancer sein ci jigéen ñu ñuul : risque bu wuute bu war a xam',
+    description:
+      "Moins de cancers, mais plus graves et plus jeunes : ce que la recherche dit du cancer du sein chez les femmes noires, du cancer triple négatif, et comment agir tôt.",
+    descriptionWo:
+      "Cancer yu néew, waaye yu gëna tar te ci at yu gëna ndaw : li gëstu yi wax ci cancer sein ci jigéen ñu ñuul, cancer triple négatif, ak naka ngay jëfe gaaw.",
+    stage: 'mature',
+    audio: true,
+    readTime: '8 min',
+    author: 'Équipe SaxalWér',
+    authorWo: 'Ekib SaxalWér',
+    rating: 4.6,
+    readers: 0,
+    featured: false,
+    tags: ['Cancer du sein', 'Triple négatif', 'Dépistage', 'Femmes noires'],
+    tagsWo: ['Cancer sein', 'Triple négatif', 'Dépistage', 'Jigéen ñu ñuul'],
+    sources: [
+      { title: 'Regional Cancer Care Associates — Ce que les femmes noires doivent savoir sur le risque de cancer du sein', url: 'https://www.regionalcancercare.org/fr/news/what-black-women-need-to-know-about-breast-cancer-risk/' },
+      { title: 'Gazette des femmes — Cancer du sein : un risque différencié chez les femmes noires', url: 'https://gazettedesfemmes.ca/24718/cancer-du-sein-un-risque-differencie-chez-les-femmes-noires/' },
+      { title: 'Sciences et Avenir — Pourquoi les femmes noires meurent plus du cancer du sein', url: 'https://www.sciencesetavenir.fr/sante/cancer/pourquoi-les-femmes-noires-meurent-plus-du-cancer-du-sein_161196' },
+    ],
+    content: [
+      {
+        type: 'heading',
+        fr: "Un risque différent, pas une fatalité",
+        wo: "Risque bu wuute, du fatalité",
+      },
+      {
+        type: 'text',
+        fr: "Les études menées aux États-Unis et au Canada révèlent une réalité importante : les femmes noires ne développent pas plus souvent un cancer du sein que les autres femmes, mais elles en meurent plus souvent, et plus jeunes. Une étude américaine montre par exemple qu'elles ont 42 % de risque en plus de mourir du cancer du sein le plus fréquent chez elles (dit « hormonosensible » ou ER+) que les femmes blanches. Comprendre pourquoi, c'est se donner les moyens d'agir tôt — et la grande majorité des cancers du sein repérés tôt se soignent bien.",
+        wo: "Gëstu yi ñu def ci États-Unis ak Canada dañuy won lu am solo : jigéen ñu ñuul yi duñu gëna faral a am cancer sein ci yeneen jigéen, waaye dañuy gëna faral a dee ci, te ci at yu gëna ndaw. Benn gëstu bu amerikain dafa won ne seen risque ngir dee ci cancer sein bi gëna bari ci ñoom (bi ñuy wax « hormonosensible » walla ER+) dafa ëpp 42 % ci jigéen ñu weex ñi. Xam lu ko waral, mooy am pexe ngir jëf gaaw — te li ëpp ci cancer sein yi ñu gis gaaw dañu koy faj bu baax.",
+      },
+      {
+        type: 'heading',
+        fr: "Le cancer « triple négatif », plus fréquent",
+        wo: "Cancer « triple négatif » bi, dafa gëna bari",
+      },
+      {
+        type: 'text',
+        fr: "Le cancer du sein triple négatif est une forme dont les cellules ne portent aucune des trois « cibles » sur lesquelles agissent les traitements hormonaux et ciblés. Il est plus agressif, se propage plus vite et touche plus souvent des femmes jeunes, avant 40 ans. Dans la population générale, il représente 10 à 15 % des cancers du sein ; chez les femmes afrodescendantes, ce chiffre monte autour de 30 %, soit près du double. Comme le résume la Fondation cancer du sein du Québec : « On a moins d'options de traitement ciblé pour ce type de cancer » — d'où l'importance de le repérer le plus tôt possible.",
+        wo: "Cancer sein triple négatif mooy benn xeet bu cellules yi amul benn ci ñetti « cibles » yi garab hormonaux ak garab ciblés yi di jëfe. Dafa gëna tar, dafay gëna gaaw a law te dafay gëna faral a laal jigéen yu ndaw, bala 40 at. Ci askan wi yépp, mooy 10 ba 15 % ci cancer sein yi ; ci jigéen ñu bokk ci askanu Afrig, mu tollu ci 30 %, mooy lu jege ñaari yoon. Ni ko Fondation cancer du sein du Québec waxe : « Garab ciblés yi néew nañu ngir xeetu cancer bii » — moo tax am solo ngir gis ko gaaw ba fu mën.",
+      },
+      {
+        type: 'heading',
+        fr: "Pourquoi cette différence ?",
+        wo: "Lu tax wuute bii ?",
+      },
+      {
+        type: 'list',
+        itemsFr: [
+          "Des différences biologiques : une étude publiée dans la revue Therapeutic Advances in Medical Oncology a montré que huit gènes liés à la réparation de l'ADN s'expriment différemment chez les femmes noires — y compris dans les tissus sains. La chercheuse Juliet Daniel (Université McMaster) a aussi identifié un gène, Kaiso, plus actif dans les tumeurs des femmes noires et associé à une survie moins bonne.",
+          "Un diagnostic souvent plus tardif : des obstacles à l'information, au dépistage et à l'accès aux soins font que le cancer est parfois découvert à un stade plus avancé.",
+          "Un manque de recherche : les femmes noires sont sous-représentées dans presque toutes les données sur les tumeurs et dans les essais cliniques, si bien que les traitements ont surtout été étudiés chez d'autres femmes.",
+          "Ce n'est pas « la faute » du mode de vie : les chercheuses insistent sur le fait que l'hygiène de vie et les facteurs économiques ne suffisent pas à expliquer cet écart. Si tu es concernée, tu n'as rien à te reprocher.",
+        ],
+        itemsWo: [
+          "Wuute ci biologie : benn gëstu bu ñu génne ci revue Therapeutic Advances in Medical Oncology dafa won ne juróom-ñetti gènes yu aju ci defar ADN dañuy jëf ci beneen anam ci jigéen ñu ñuul yi — ba ci tissus yu wér yi. Gëstukat bi Juliet Daniel (Université McMaster) gis na itam benn gène, Kaiso, bu gëna jëf ci tumeurs jigéen ñu ñuul yi te aju ci survie bu gëna néew.",
+          "Diagnostic bu faral di yéex : ay lal ci xibaar, ci dépistage ak ci jot faju yi tax ñu léegi gis cancer bi ci stade bu gëna yàgg.",
+          "Gëstu yu néew : jigéen ñu ñuul yi bariwuñu ci lu bari ci données yi ci tumeurs ak ci essais cliniques yi, moo tax ñu gëna gëstu garab yi ci yeneen jigéen.",
+          "Du « tooñu » dundin : gëstukat yi dañuy wax ne dundin ak mbiri koom duñu doy ngir leeral wuute bii. Su la laalee, amoo lenn lu nga war a yedd sa bopp.",
+        ],
+      },
+      {
+        type: 'didyouknow',
+        fr: "La recherche avance : en analysant les tissus de 185 femmes noires, des chercheuses américaines ont observé des taux plus élevés de certaines protéines (les CDK) dans leurs tumeurs. Elles suggèrent qu'utiliser plus tôt des médicaments qui existent déjà (les inhibiteurs de CDK) pourrait mieux soigner ces femmes — « simplement en changeant l'ordre des traitements ». Ce n'est pas encore une recommandation officielle, mais cela montre qu'étudier les femmes noires améliore les soins pour elles.",
+        wo: "Gëstu yi dañuy jëm kanam : ci seetlu tissus 185 jigéen ñu ñuul, ay gëstukat yu amerikain gis nañu ne yenn protéines (CDK) dañu ëpp ci seen tumeurs. Ñu ngi xalaat ne jëfandikoo gaaw garab yu fi am ba noppi (inhibiteurs de CDK) mën na gëna faj jigéen yooyu — « ci soppi rekk ndeyu garab yi ». Du ab digle bu wóor ba tey, waaye dafay won ne gëstu jigéen ñu ñuul dafay gëna rafetal seen faju.",
+      },
+      {
+        type: 'heading',
+        fr: "Ce que tu peux faire dès maintenant",
+        wo: "Li nga mën a def léegi",
+      },
+      {
+        type: 'list',
+        itemsFr: [
+          "Apprends à connaître tes seins : l'autopalpation une fois par mois t'aide à repérer un changement (voir notre article « Cancer du sein : autopalpation, dépistage et traitements »).",
+          "Surveille ces signes : une nouvelle boule dans le sein ou sous l'aisselle ; un épaississement ou un gonflement d'une partie du sein ; une peau qui prend un aspect « peau d'orange » ; une rougeur, des démangeaisons ou une irritation de la peau du sein ; un écoulement du mamelon qui n'est pas du lait maternel.",
+          "N'attends pas à cause de ton âge : le cancer triple négatif touche plus souvent des femmes de moins de 40 ans. Même jeune, un changement dans ton sein mérite une consultation.",
+          "Parle de ton histoire familiale : si ta mère, ta sœur ou une tante a eu un cancer du sein ou de l'ovaire, dis-le à ta sage-femme ou à ton médecin — certaines mutations génétiques (BRCA1, BRCA2) augmentent le risque.",
+          "Demande une évaluation de ton risque : certaines expertes conseillent aux femmes noires de faire le point avec une professionnelle dès 25-30 ans, pour décider ensemble quand et comment commencer le dépistage (examen des seins, échographie, mammographie).",
+        ],
+        itemsWo: [
+          "Jàngal xam say seins : autopalpation benn yoon ci weer dafay dimbali la gis coppite (xool sunu article « Cancer sein bi : autopalpation, dépistage ak traitements »).",
+          "Toppatool siin yii : boule bu bees ci sein bi walla ci suufu loxo ; sein bu dëgër walla bu newi ci benn wàll ; der bu mel ni « der orange » ; der bu xonq, bu yiir walla bu yàqu ci sein bi ; lu génne ci mamelon bi te du meew.",
+          "Bul xaar ndax sa at : cancer triple négatif dafay gëna faral a laal jigéen yu des 40 at. Doonte yaa ngi ndaw, coppite ci sa sein yelloo na consultation.",
+          "Waxal sa jaar-jaaru njaboot : su sa yaay, sa mag walla sa bàjjan amoon cancer sein walla ovaire, wax ko sa sage-femme walla sa doktoor — yenn mutations génétiques (BRCA1, BRCA2) dañuy yokk risque bi.",
+          "Laajal ñu natt sa risque : yenn xamkat dañuy digal jigéen ñu ñuul yi ñu waxtaan ak benn jiganaaw li dale 25-30 at, ngir dogal ñoom ñaar kañ ak naka ngay tàmbali dépistage (seetlu seins yi, échographie, mammographie).",
+        ],
+      },
+      {
+        type: 'warning',
+        fr: "Un sein qui devient rouge, gonflé, avec un aspect « peau d'orange », doit être montré à une professionnelle sans attendre : c'est l'un des signes d'une forme rare de cancer du sein (le cancer inflammatoire), plus fréquente chez les femmes noires. La plupart des boules et des changements sont bénins, mais seul un examen permet de le savoir.",
+        wo: "Sein bu xonq, bu newi, bu der bi mel ni « der orange », war nga ko won benn jiganaaw te bul xaar : benn la ci siin yi ci xeetu cancer sein bu néew (cancer inflammatoire), bu gëna bari ci jigéen ñu ñuul. Li ëpp ci boule yi ak coppite yi duñu lu bon, waaye seetlu rekk moo la koy xamal.",
+      },
+      {
+        type: 'text',
+        fr: "Une précision importante : la plupart de ces chiffres viennent d'études menées aux États-Unis et au Canada, auprès de femmes afrodescendantes. Ils ne se transposent pas forcément tels quels au Sénégal, et les données sur les femmes noires restent rares, même dans ces pays. Le message, lui, vaut partout : connaître ses seins, ne pas attendre devant un changement et parler de son risque avec une professionnelle.",
+        wo: "Lu am solo ngir xam : li ëpp ci chiffres yii dañu jóge ci gëstu yu ñu def ci États-Unis ak Canada, ci jigéen ñu bokk ci askanu Afrig. Duñu wóor ne dañuy dëppóo noonu ci Senegaal, te données yi ci jigéen ñu ñuul yi néew nañu ba tey, ba ci réew yooyu. Waaye xibaar bi baax na fépp : xam say seins, bul xaar su am coppite te waxtaanal sa risque ak benn jiganaaw.",
+      },
+      {
+        type: 'heading',
+        fr: "Où se tourner et qui consulter",
+        wo: "Fu nga war jëm ak kan nga war di woolu",
+      },
+      {
+        type: 'text',
+        fr: "Une sage-femme ou un médecin généraliste peut examiner tes seins et t'orienter. En cas de boule, de changement ou d'antécédents familiaux, une gynécologue ou une oncologue pourra prescrire une échographie ou une mammographie. Utilise la carte des centres de santé de l'application pour repérer les structures qui proposent la mammographie près de chez toi.",
+        wo: "Sage-femme walla médecin généraliste mën na seetlu say seins te jubal la. Su am boule, coppite walla jaar-jaaru njaboot, gynécologue walla oncologue mën na la bind échographie walla mammographie. Jëfandikoo carte des centres de santé ci application bi ngir gis structures yi am mammographie te jege sa kër.",
+      },
+    ],
+  },
 ];
 
 function heading(fr: string, wo: string): ArticleSection {
