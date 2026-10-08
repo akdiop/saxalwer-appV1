@@ -6,7 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Fonts } from '../constants/theme';
 import { useApp, type SensitiveOrientationLevel } from '../context/appcontext';
-import { submitOrientationStat } from '../utils/orientationStats';
+import { newInstanceId, trackEvent } from '../lib/datalab';
 
 type Step = 1 | 2 | 3 | 4 | 5;
 
@@ -293,6 +293,13 @@ function getLevel(answers: Record<string, string | null>): SensitiveOrientationL
 
 export default function OrientationSensiblePage() {
   const router = useRouter();
+  // Mesure d'usage : le parcours sensible n'est pas distingué du parcours
+  // général (catalogue : « parcours précis », « niveau de risque » et
+  // « catégories de violence » interdits).
+  const orientationInstanceId = React.useRef(newInstanceId()).current;
+  React.useEffect(() => {
+    trackEvent('orientation_started', {}, { instanceId: orientationInstanceId });
+  }, [orientationInstanceId]);
   const { language, saveSensitiveOrientation, discreteMode } = useApp();
   const wo = language === 'wo';
 
@@ -343,16 +350,7 @@ export default function OrientationSensiblePage() {
       privacyRisk,
     });
 
-    // Statistique anonymisée (niveau + dimensions, jamais les réponses ni
-    // d'identifiant) pour orienter contenu, chatbot et conseils de l'app.
-    if (level) {
-      void submitOrientationStat({
-        level,
-        riskDimensions,
-        privacyRisk,
-        language: wo ? 'wo' : 'fr',
-      });
-    }
+    trackEvent('orientation_completed', { completed: true }, { instanceId: orientationInstanceId });
 
     // Avant : on repartait direct sur l'accueil, sans jamais montrer à
     // l'utilisatrice ce qu'on avait compris de sa situation. On affiche

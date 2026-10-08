@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import React from 'react';
 import { Platform, AppState as RNAppState } from 'react-native';
 
+import { endOnboardingAttempt, purgeDataLab, setDataLabLanguage, trackEvent } from '@/lib/datalab';
 import { notify } from '@/utils/confirm';
 import type { BackupData } from '@/utils/dataBackup';
 import { mapPersonalizationToProfile } from '@/utils/personalizationMapper';
@@ -342,15 +343,21 @@ const APP_LOCK_CODE_KEY = 'saxalwer_app_lock_code';
 // clair de `samawer_state` — l'historique de chat et les rendez-vous sont
 // déjà traités ainsi, ce contenu-là ne devrait pas rester le seul en clair.
 const SENSITIVE_STORAGE_KEY = 'samawer_sensitive_state';
+// Le profil (pathologies, grossesse, contraception, religion, situation
+// familiale, date de naissance...) est aussi une donnée de santé : il quitte
+// le blob en clair. Les installations existantes le migrent au premier
+// chargement (le profil en clair sert de repli tant que la tranche
+// sécurisée ne le contient pas, puis disparaît à la sauvegarde suivante).
 type SensitiveStateSlice = Pick<
 	AppState,
-	'journalEntries' | 'cycleData' | 'pregnancyData' | 'sensitiveOrientation'
+	'journalEntries' | 'cycleData' | 'pregnancyData' | 'sensitiveOrientation' | 'userProfile'
 >;
 const pickSensitiveSlice = (state: AppState): SensitiveStateSlice => ({
 	journalEntries: state.journalEntries,
 	cycleData: state.cycleData,
 	pregnancyData: state.pregnancyData,
 	sensitiveOrientation: state.sensitiveOrientation,
+	userProfile: state.userProfile,
 });
 
 const defaultState: AppState = {
@@ -573,6 +580,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 	const [state, setState] = React.useState<AppState>(defaultState);
 	const [isLoaded, setIsLoaded] = React.useState(false);
 	const hasWarnedPersistFailure = React.useRef(false);
+	// Le profil ne quitte le blob en clair qu'après une première écriture
+	// sécurisée réussie : si le trousseau ou le chiffrement échoue pendant la
+	// migration, la copie existante n'est pas perdue.
+	const [secureSliceSaved, setSecureSliceSaved] = React.useState(false);
 	const [networkStatus, setNetworkStatus] = React.useState<NetworkStatus>('unknown');
 	const [appLockCode, setAppLockCodeState] = React.useState<string | null>(null);
 	const [isAppLocked, setIsAppLocked] = React.useState(false);
@@ -739,8 +750,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 				// sensible" (VBG) ne partent PAS dans ce blob AsyncStorage en clair :
 				// ils sont sauvegardés séparément via secureStorage (effet dédié
 				// ci-dessous), pour ne pas rester lisibles en clair sur l'appareil.
-				const { journalEntries, cycleData, pregnancyData, sensitiveOrientation, ...rest } = state;
-				await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(rest));
+				const { journalEntries, cycleData, pregnancyData, sensitiveOrientation, userProfile, ...rest } = state;
+				await AsyncStorage.setItem(
+					STORAGE_KEY,
+					JSON.stringify(secureSliceSaved ? rest : { ...rest, userProfile })
+				);
 				hasWarnedPersistFailure.current = false;
 			} catch (error) {
 				console.error('Failed to save state', error);
@@ -760,7 +774,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		};
 
 		persistState();
-	}, [state, isLoaded]);
+	}, [state, isLoaded, secureSliceSaved]);
 
 	// (Re)programme les notifications locales (règles/ovulation à venir,
 	// rappel de pilule, orientation non complétée...) à chaque changement des
@@ -799,6 +813,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		// chiffrées (SecureStore) inutilement.
 		secureStorage
 			.setJSON(SENSITIVE_STORAGE_KEY, pickSensitiveSlice(state))
+			.then(() => setSecureSliceSaved(true))
 			.catch((error) => console.error('Failed to save sensitive state', error));
 	}, [
 		isLoaded,
@@ -806,7 +821,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		state.cycleData,
 		state.pregnancyData,
 		state.sensitiveOrientation,
+		state.userProfile,
 	]);
+
+	React.useEffect(() => {
+		setDataLabLanguage(state.language);
+	}, [state.language]);
 
 	React.useEffect(() => {
 		if (!isLoaded || state.discreteModeManual !== null) {
@@ -814,6 +834,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		}
 
 		if (state.privacyConcern && !state.discreteMode) {
+			trackEvent('app_mode_discret_enabled', {});
 			setState((prev) => ({ ...prev, discreteMode: true }));
 		}
 	}, [state.privacyConcern, state.discreteMode, state.discreteModeManual, isLoaded]);
@@ -830,6 +851,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			(p.privacyLevel === 'high' || p.privacyLevel === 'very-high') &&
 			!state.discreteMode
 		) {
+			trackEvent('app_mode_discret_enabled', {});
 			setState((prev) => ({ ...prev, discreteMode: true }));
 		}
 
@@ -1063,7 +1085,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 	const setGoals = (goals: GoalId[]) => setState((prev) => ({ ...prev, selectedGoals: goals }));
 	const setLifeSituation = (situation: LifeSituation) =>
 		setState((prev) => ({ ...prev, lifeSituation: situation }));
-	const toggleDiscreteMode = () =>
+	const toggleDiscreteMode = () => {
+		if (!state.discreteMode) trackEvent('app_mode_discret_enabled', {});
 		setState((prev) => {
 			const nextDiscreteMode = !prev.discreteMode;
 
@@ -1073,6 +1096,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 				discreteModeManual: nextDiscreteMode,
 			};
 		});
+	};
 	const toggleOralMode = () => setState((prev) => ({ ...prev, oralMode: !prev.oralMode }));
 	const setQuickHideActive = (active: boolean) =>
 		setState((prev) => ({ ...prev, quickHideActive: active }));
@@ -1147,7 +1171,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			...prev,
 			blockedUsers: prev.blockedUsers.filter((id) => id !== userId),
 		}));
-	const completeOnboarding = () => setState((prev) => ({ ...prev, isOnboarded: true }));
+	const completeOnboarding = () => {
+		setState((prev) => ({ ...prev, isOnboarded: true }));
+		// Seule une tentative ouverte par l'écran d'âge compte : refaire le
+		// questionnaire d'orientation plus tard n'est pas un onboarding.
+		void endOnboardingAttempt().then((attemptId) => {
+			if (attemptId) trackEvent('onboarding_completed', {}, { instanceId: attemptId });
+		});
+	};
 	const resetOnboarding = () =>
 		setState((prev) => ({
 			...prev,
@@ -1156,7 +1187,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			hasSeenWelcome: false,
 		}));
 	const completeTutorial = () => setState((prev) => ({ ...prev, hasCompletedTutorial: true }));
-	const setConsent = (consented: boolean) => setState((prev) => ({ ...prev, hasConsented: consented }));
+	const setConsent = (consented: boolean) => {
+		setState((prev) => ({ ...prev, hasConsented: consented }));
+		trackEvent('privacy_consent_changed', { scope: 'app_terms', granted: consented, notice_version: 'v1' });
+	};
 	const setLanguage = (lang: Language) => setState((prev) => ({ ...prev, language: lang }));
 	const setExperienceMode = (mode: ExperienceMode) =>
 		setState((prev) => ({ ...prev, experienceMode: mode }));
@@ -1415,6 +1449,19 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		]);
 		await secureStorage.removeItem(APP_LOCK_CODE_KEY);
 		await secureStorage.removeItem(SENSITIVE_STORAGE_KEY);
+		// Historique d'actions, questions, symptômes déclarés et file de
+		// suggestions vivent dans le stockage sécurisé (trousseau natif), que
+		// multiRemove ci-dessus n'atteint pas.
+		for (const key of [
+			'saxalwer_tracked_actions',
+			'saxalwer_orientations',
+			'saxalwer_saved_questions',
+			'saxalwer_declared_symptoms',
+			'saxalwer_glossary_suggestions_pending',
+		]) {
+			await secureStorage.removeItem(key);
+		}
+		await purgeDataLab();
 		// L'historique de conversation avec l'Assistant IA (app/chat.tsx) est
 		// aussi une trace personnelle : sans ce removeItem, "Effacer mes
 		// données" laissait les échanges du chat intacts.

@@ -1,6 +1,6 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import type { UrgencyLevel } from '../constants/urgency';
+import { secureStorage } from '../utils/secureStorage';
 
 export interface TrackedAction {
   id: string;
@@ -83,6 +83,10 @@ export function ActionTrackingProvider({ children }: { children: React.ReactNode
   const [declaredSymptoms, setDeclaredSymptoms] = useState<DeclaredSymptom[]>([]);
   const [isLoaded, setIsLoaded] = useState(false);
 
+  // Questions, symptômes déclarés (questions/réponses du triage) et
+  // historique d'orientation : données de santé, donc stockage sécurisé
+  // (trousseau natif ou chiffrement web). Les anciennes valeurs en clair sont
+  // migrées automatiquement à la première lecture.
   const STORAGE_KEYS = {
     actions: 'saxalwer_tracked_actions',
     orientations: 'saxalwer_orientations',
@@ -95,10 +99,10 @@ export function ActionTrackingProvider({ children }: { children: React.ReactNode
     const loadData = async () => {
       try {
         const [actionsData, orientationsData, questionsData, declaredSymptomsData] = await Promise.all([
-          AsyncStorage.getItem(STORAGE_KEYS.actions),
-          AsyncStorage.getItem(STORAGE_KEYS.orientations),
-          AsyncStorage.getItem(STORAGE_KEYS.questions),
-          AsyncStorage.getItem(STORAGE_KEYS.declaredSymptoms),
+          secureStorage.getItem(STORAGE_KEYS.actions),
+          secureStorage.getItem(STORAGE_KEYS.orientations),
+          secureStorage.getItem(STORAGE_KEYS.questions),
+          secureStorage.getItem(STORAGE_KEYS.declaredSymptoms),
         ]);
 
         if (actionsData) setActions(JSON.parse(actionsData));
@@ -123,7 +127,7 @@ export function ActionTrackingProvider({ children }: { children: React.ReactNode
     const updated = [newAction, ...actions];
     setActions(updated);
     try {
-      await AsyncStorage.setItem(STORAGE_KEYS.actions, JSON.stringify(updated));
+      await secureStorage.setItem(STORAGE_KEYS.actions, JSON.stringify(updated));
     } catch (error) {
       console.warn('Failed to save action:', error);
     }
@@ -138,7 +142,7 @@ export function ActionTrackingProvider({ children }: { children: React.ReactNode
     const updated = [newOrientation, ...orientations];
     setOrientations(updated);
     try {
-      await AsyncStorage.setItem(STORAGE_KEYS.orientations, JSON.stringify(updated));
+      await secureStorage.setItem(STORAGE_KEYS.orientations, JSON.stringify(updated));
     } catch (error) {
       console.warn('Failed to save orientation:', error);
     }
@@ -150,7 +154,7 @@ export function ActionTrackingProvider({ children }: { children: React.ReactNode
     );
     setOrientations(updated);
     try {
-      await AsyncStorage.setItem(STORAGE_KEYS.orientations, JSON.stringify(updated));
+      await secureStorage.setItem(STORAGE_KEYS.orientations, JSON.stringify(updated));
     } catch (error) {
       console.warn('Failed to update orientation:', error);
     }
@@ -167,7 +171,7 @@ export function ActionTrackingProvider({ children }: { children: React.ReactNode
     const updated = [newQuestion, ...savedQuestions];
     setSavedQuestions(updated);
     try {
-      await AsyncStorage.setItem(STORAGE_KEYS.questions, JSON.stringify(updated));
+      await secureStorage.setItem(STORAGE_KEYS.questions, JSON.stringify(updated));
     } catch (error) {
       console.warn('Failed to save question:', error);
     }
@@ -177,7 +181,7 @@ export function ActionTrackingProvider({ children }: { children: React.ReactNode
     const updated = savedQuestions.filter(q => q.id !== id);
     setSavedQuestions(updated);
     try {
-      await AsyncStorage.setItem(STORAGE_KEYS.questions, JSON.stringify(updated));
+      await secureStorage.setItem(STORAGE_KEYS.questions, JSON.stringify(updated));
     } catch (error) {
       console.warn('Failed to remove question:', error);
     }
@@ -196,7 +200,7 @@ export function ActionTrackingProvider({ children }: { children: React.ReactNode
     const updated = [newSymptom, ...declaredSymptoms];
     setDeclaredSymptoms(updated);
     try {
-      await AsyncStorage.setItem(STORAGE_KEYS.declaredSymptoms, JSON.stringify(updated));
+      await secureStorage.setItem(STORAGE_KEYS.declaredSymptoms, JSON.stringify(updated));
     } catch (error) {
       console.warn('Failed to save declared symptom:', error);
     }
@@ -216,10 +220,10 @@ export function ActionTrackingProvider({ children }: { children: React.ReactNode
     setDeclaredSymptoms([]);
     try {
       await Promise.all([
-        AsyncStorage.removeItem(STORAGE_KEYS.actions),
-        AsyncStorage.removeItem(STORAGE_KEYS.orientations),
-        AsyncStorage.removeItem(STORAGE_KEYS.questions),
-        AsyncStorage.removeItem(STORAGE_KEYS.declaredSymptoms),
+        secureStorage.removeItem(STORAGE_KEYS.actions),
+        secureStorage.removeItem(STORAGE_KEYS.orientations),
+        secureStorage.removeItem(STORAGE_KEYS.questions),
+        secureStorage.removeItem(STORAGE_KEYS.declaredSymptoms),
       ]);
     } catch (error) {
       console.warn('Failed to clear history:', error);

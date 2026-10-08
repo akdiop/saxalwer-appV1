@@ -23,6 +23,7 @@ import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
 import { notify } from '../utils/confirm';
 import { normalizeSearchText } from '../utils/normalizeSearchText';
+import { trackEvent } from '../lib/datalab';
 import {
   HEALTH_CENTERS,
   type HealthCenter,
@@ -236,6 +237,7 @@ function CenterCard({
         {center.phone && (
           <Pressable
             onPress={() => {
+              trackEvent('provider_contact_clicked', {});
               void openPhoneDialer(center.phone!, wo);
             }}
             style={styles.callBtn}

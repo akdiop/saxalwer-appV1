@@ -860,6 +860,18 @@ function ProfilContent() {
           </View>
 
           <View style={styles.section}>
+            <Text style={styles.sectionTitle}>{wo ? 'Sutura' : 'Confidentialité'}</Text>
+            <View style={styles.groupCard}>
+              <ProfileRowItem
+                icon="shield-checkmark-outline"
+                title={wo ? 'Sama tànnéef ci sutura' : 'Mes choix de confidentialité'}
+                subtitle={wo ? 'Assistante, statistiques, gëstu' : 'Assistante IA, statistiques, recherche'}
+                onPress={() => router.push('/mes-choix' as never)}
+              />
+            </View>
+          </View>
+
+          <View style={styles.section}>
             <Text style={styles.sectionTitle}>{wo ? 'Ndimbal' : 'Aide et support'}</Text>
             <View style={styles.groupCard}>
               <ProfileRowItem

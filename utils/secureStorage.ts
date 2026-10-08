@@ -2,6 +2,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as SecureStore from 'expo-secure-store';
 import { Platform } from 'react-native';
 
+import { createWebCipher, type WebCipher } from './webCipher';
+
 // Keep chunks well below SecureStore's 2048-byte limit, even for multi-byte characters.
 const CHUNK_SIZE = 600;
 const SECURE_KEY_PREFIX = 'saxalwer.secure';
@@ -17,7 +19,11 @@ const SECURE_STORE_OPTIONS: SecureStore.SecureStoreOptions = {
 	keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY,
 };
 
-const isNativeSecureStorage = Platform.OS === 'ios' || Platform.OS === 'android';
+type KeyValue = {
+	getItem(key: string): Promise<string | null>;
+	setItem(key: string, value: string): Promise<void>;
+	removeItem(key: string): Promise<void>;
+};
 
 const sanitizeKey = (key: string) =>
 	key.replace(/[^A-Za-z0-9._-]/g, (character) => {
@@ -133,86 +139,131 @@ const setNativeSecureItem = async (key: string, value: string) => {
 	}
 };
 
-const migrateLegacyAsyncStorageItem = async (key: string) => {
-	const legacyValue = await AsyncStorage.getItem(key);
-
-	if (legacyValue == null) {
-		return null;
-	}
-
-	await setNativeSecureItem(key, legacyValue);
-	await AsyncStorage.removeItem(key);
-	return legacyValue;
-};
-
-export const secureStorage = {
-	async getItem(key: string) {
-		if (!isNativeSecureStorage) {
-			return AsyncStorage.getItem(key);
-		}
-
+const nativeBackend = (plain: KeyValue): KeyValue => ({
+	async getItem(key) {
 		try {
 			const secureValue = await getNativeSecureItem(key);
-
 			if (secureValue != null) {
 				return secureValue;
 			}
-
-			return migrateLegacyAsyncStorageItem(key);
+			// Ancienne installation : la valeur est encore dans AsyncStorage en
+			// clair. On la migre vers le trousseau puis on supprime l'original.
+			const legacyValue = await plain.getItem(key);
+			if (legacyValue == null) {
+				return null;
+			}
+			await setNativeSecureItem(key, legacyValue);
+			await plain.removeItem(key);
+			return legacyValue;
 		} catch (error) {
 			console.error(`Failed to read secure item "${key}"`, error);
-			return AsyncStorage.getItem(key);
+			return null;
 		}
 	},
-	async setItem(key: string, value: string) {
-		if (!isNativeSecureStorage) {
-			await AsyncStorage.setItem(key, value);
-			return;
-		}
-
-		try {
-			await setNativeSecureItem(key, value);
-			await AsyncStorage.removeItem(key);
-		} catch (error) {
-			console.error(`Failed to save secure item "${key}"`, error);
-			await AsyncStorage.setItem(key, value);
-		}
+	async setItem(key, value) {
+		// Pas de repli en clair : si le trousseau échoue, l'écriture échoue.
+		await setNativeSecureItem(key, value);
+		await plain.removeItem(key);
 	},
-	async removeItem(key: string) {
-		if (!isNativeSecureStorage) {
-			await AsyncStorage.removeItem(key);
-			return;
-		}
-
+	async removeItem(key) {
 		try {
 			await removeNativeSecureItem(key);
-		} catch (error) {
-			console.error(`Failed to remove secure item "${key}"`, error);
 		} finally {
-			await AsyncStorage.removeItem(key);
+			await plain.removeItem(key);
 		}
 	},
-	async getJSON<T>(key: string): Promise<T | null> {
-		const raw = await secureStorage.getItem(key);
+});
 
-		if (!raw) {
-			return null;
+/**
+ * Web : les valeurs sont chiffrées (AES-GCM, clé non exportable conservée
+ * dans IndexedDB) avant d'être écrites dans le stockage du navigateur.
+ * Si le chiffrement est indisponible, les données restent en mémoire pour la
+ * session au lieu d'être écrites en clair.
+ */
+export const webBackend = (plain: KeyValue, cipher: WebCipher): KeyValue => {
+	const memory = new Map<string, string>();
+	let warned = false;
+	const warnOnce = () => {
+		if (!warned) {
+			warned = true;
+			console.warn('Chiffrement indisponible : données sensibles conservées en mémoire seulement.');
 		}
+	};
 
-		try {
-			return JSON.parse(raw) as T;
-		} catch (error) {
-			console.error(`Failed to parse secure JSON item "${key}"`, error);
-			return null;
-		}
-	},
-	async setJSON(key: string, value: unknown) {
-		await secureStorage.setItem(key, JSON.stringify(value));
-	},
+	return {
+		async getItem(key) {
+			if (memory.has(key)) {
+				return memory.get(key) ?? null;
+			}
+			const raw = await plain.getItem(key);
+			if (raw == null) {
+				return null;
+			}
+			if (cipher.isEncrypted(raw)) {
+				return cipher.decrypt(raw);
+			}
+			// Valeur héritée écrite en clair : on la chiffre sur place.
+			if (await cipher.isAvailable()) {
+				await plain.setItem(key, await cipher.encrypt(raw));
+			}
+			return raw;
+		},
+		async setItem(key, value) {
+			if (await cipher.isAvailable()) {
+				memory.delete(key);
+				await plain.setItem(key, await cipher.encrypt(value));
+				return;
+			}
+			warnOnce();
+			memory.set(key, value);
+			await plain.removeItem(key);
+		},
+		async removeItem(key) {
+			memory.delete(key);
+			await plain.removeItem(key);
+		},
+	};
 };
 
+export const createSecureStorage = (backend: KeyValue) => {
+	const storage = {
+		getItem: (key: string) => backend.getItem(key),
+		setItem: (key: string, value: string) => backend.setItem(key, value),
+		removeItem: (key: string) => backend.removeItem(key),
+		async getJSON<T>(key: string): Promise<T | null> {
+			const raw = await backend.getItem(key);
+
+			if (!raw) {
+				return null;
+			}
+
+			try {
+				return JSON.parse(raw) as T;
+			} catch (error) {
+				console.error(`Failed to parse secure JSON item "${key}"`, error);
+				return null;
+			}
+		},
+		async setJSON(key: string, value: unknown) {
+			await backend.setItem(key, JSON.stringify(value));
+		},
+	};
+	return storage;
+};
+
+const isNativeSecureStorage = Platform.OS === 'ios' || Platform.OS === 'android';
+
+export const secureStorage = createSecureStorage(
+	isNativeSecureStorage ? nativeBackend(AsyncStorage) : webBackend(AsyncStorage, createWebCipher())
+);
+
+// Adaptateur de session Supabase : un échec d'écriture ne doit pas casser la
+// connexion anonyme (la session ne sera simplement pas conservée).
 export const secureStorageAdapter = {
 	getItem: (key: string) => secureStorage.getItem(key),
-	setItem: (key: string, value: string) => secureStorage.setItem(key, value),
-	removeItem: (key: string) => secureStorage.removeItem(key),
+	setItem: (key: string, value: string) =>
+		secureStorage.setItem(key, value).catch((error) => {
+			console.warn('Session non conservée', error instanceof Error ? error.message : error);
+		}),
+	removeItem: (key: string) => secureStorage.removeItem(key).catch(() => undefined),
 };

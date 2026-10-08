@@ -1,9 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { speak as speakFluent, stopSpeech } from '../utils/speech';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
     Linking,
+    type NativeScrollEvent,
+    type NativeSyntheticEvent,
     Pressable,
     SafeAreaView,
     ScrollView,
@@ -25,10 +27,27 @@ import type { PersonalizationContext } from '../context/appcontext';
 import { useApp } from '../context/appcontext';
 import { ARTICLES } from '../data/articles';
 import { fetchArticleReadCounts, recordArticleRead } from '../utils/articleReads';
+import {
+  AUDIO_COMPLETION_RULE,
+  READ_COMPLETION_RULE,
+  audioDurationBand,
+  newInstanceId,
+  trackEvent,
+} from '../lib/datalab';
 import { confirmAction } from '../utils/confirm';
 import { saveMyFiche } from '../utils/myFiches';
 import { getFicheHighlight } from '../data/ficheHighlights';
 import { getFaithCrossLink } from '../data/faithCrossLinks';
+
+// Critère « lecture terminée » (READ_COMPLETION_RULE = end_reached_20s_v1) :
+// bas de l'article atteint (90 % de la hauteur) après au moins 20 s d'ouverture.
+const READ_END_RATIO = 0.9;
+const READ_MIN_DWELL_MS = 20_000;
+
+// Estimation de la durée d'écoute (≈ 150 mots/min à vitesse normale), pour
+// ne transmettre qu'une tranche de durée, jamais le texte lu.
+const estimateSpeechSeconds = (text: string, rate: number) =>
+  (text.split(/\s+/).filter(Boolean).length / (150 * rate)) * 60;
 
 const BASE = {
   beige: '#F5F1E6',
@@ -239,6 +258,53 @@ export default function ArticleDetailScreen() {
     return () => clearTimeout(timer);
   }, [params.focus, article]);
 
+  // Mesure d'usage (Data Lab) : aucune donnée d'article n'est transmise —
+  // ni identifiant, ni titre, ni catégorie (catalogue : « identifiant de
+  // pathologie, titre d'article intime » interdits). Seule l'ouverture est
+  // comptée, avec un identifiant d'instance aléatoire pour le dédoublonnage.
+  const openInstanceRef = useRef<string | null>(null);
+  const openedAtRef = useRef(0);
+  const endReachedRef = useRef(false);
+  const readCompletedRef = useRef(false);
+
+  const maybeCompleteRead = useCallback(() => {
+    if (
+      !readCompletedRef.current &&
+      endReachedRef.current &&
+      openInstanceRef.current &&
+      Date.now() - openedAtRef.current >= READ_MIN_DWELL_MS
+    ) {
+      readCompletedRef.current = true;
+      trackEvent(
+        'article_read_completed',
+        { completion_rule: READ_COMPLETION_RULE },
+        { instanceId: openInstanceRef.current }
+      );
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!article) {
+      return;
+    }
+    const instanceId = newInstanceId();
+    openInstanceRef.current = instanceId;
+    openedAtRef.current = Date.now();
+    endReachedRef.current = false;
+    readCompletedRef.current = false;
+    trackEvent('article_opened', {}, { instanceId });
+    const timer = setTimeout(maybeCompleteRead, READ_MIN_DWELL_MS);
+    return () => clearTimeout(timer);
+  }, [article, maybeCompleteRead]);
+
+  const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const { contentOffset, contentSize, layoutMeasurement } = event.nativeEvent;
+    if (contentSize.height > 0 && contentOffset.y + layoutMeasurement.height >= contentSize.height * READ_END_RATIO) {
+      endReachedRef.current = true;
+      maybeCompleteRead();
+    }
+  };
+
   // Compteur de lectrices réel : incrément (une fois par installation) puis
   // lecture du total agrégé ; sans donnée réelle, le chiffre est masqué.
   const [realReaders, setRealReaders] = useState<number | null>(null);
@@ -376,12 +442,24 @@ export default function ArticleDetailScreen() {
       })
       .join('. ');
 
+    const spokenText = `${displayTitle}. ${fullText}`;
+    const audioInstanceId = newInstanceId();
+    const durationBand = audioDurationBand(estimateSpeechSeconds(spokenText, 0.85));
+    trackEvent('audio_started', { duration_band: durationBand }, { instanceId: audioInstanceId });
+
     setIsAudioPlaying(true);
     stopSpeech();
-    speakFluent(`${displayTitle}. ${fullText}`, {
+    speakFluent(spokenText, {
       wo: language === 'wo',
       rate: 0.85,
-      onDone: () => setIsAudioPlaying(false),
+      onDone: () => {
+        setIsAudioPlaying(false);
+        trackEvent(
+          'audio_completed',
+          { duration_band: durationBand, completion_rule: AUDIO_COMPLETION_RULE },
+          { instanceId: audioInstanceId }
+        );
+      },
       onStopped: () => setIsAudioPlaying(false),
       onError: () => setIsAudioPlaying(false),
     });
@@ -389,7 +467,13 @@ export default function ArticleDetailScreen() {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <ScrollView ref={scrollViewRef} showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
+      <ScrollView
+        ref={scrollViewRef}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.scrollContent}
+        onScroll={handleScroll}
+        scrollEventThrottle={250}
+      >
         <View style={styles.pageHeader}>
           <Pressable onPress={() => router.back()} style={styles.textButton}>
             <Text style={styles.textButtonLabel}>{wo ? 'Dellu' : 'Retour'}</Text>

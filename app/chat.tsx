@@ -39,10 +39,20 @@ import { GLOSSARY } from '../data/glossary';
 import { PATHOLOGY_TRIGGERS } from '../data/pathologyTriggers';
 import { useActionTracking } from '../context/ActionTrackingContext';
 import {
+    chatAssistantHasRemoteApi,
     requestChatAssistantReply,
     streamChatAssistantReply,
     type ChatAssistantReply,
 } from '../utils/chatAssistantApi';
+import {
+    CHATBOT_VERSION,
+    getConsentState,
+    latencyBand,
+    newInstanceId,
+    setChatbotConsent,
+    trackEvent,
+    type ChatErrorCode,
+} from '../lib/datalab';
 import { downloadConsultationFiche } from '../utils/consultationFicheExport';
 import { transcribeAudio } from '../utils/transcribeAudio';
 import {
@@ -80,10 +90,6 @@ const QUICK_ACTIONS: {
 
 const CHAT_HISTORY_KEY = 'saxalwer_chat_history';
 const CHAT_HISTORY_MAX_MESSAGES = 60;
-// Consentement explicite au traitement des messages par une IA tierce, exigé
-// une seule fois (donnée de santé → base légale nécessaire). Le versionnage de
-// la clé permettra de redemander le consentement si la politique change.
-const AI_CONSENT_KEY = 'saxalwer_ai_consent_v1';
 
 const C = {
   deepGreen: '#1A3C34',
@@ -126,6 +132,19 @@ type Message = {
   // Présent quand ce message propose de télécharger la fiche de consultation
   // (symptômes + questions accumulés dans la conversation).
   consultationFiche?: { symptomsCount: number; questionsCount: number };
+  /** Origine de la réponse, pour la mesure d'usage (jamais le contenu). */
+  engine?: 'generative' | 'rules';
+};
+
+// Catégorie générique d'échec (catalogue chat_error : « code générique
+// erreur »). Le message d'erreur lui-même n'est jamais transmis.
+const classifyChatError = (error: unknown): ChatErrorCode => {
+  const message = error instanceof Error ? error.message : '';
+  const status = Number(message.match(/status (\d{3})/)?.[1]);
+  if (status === 429) return 'rate_limited';
+  if (status >= 500) return 'server';
+  if (error instanceof TypeError || /network|fetch|timeout|abort/i.test(message)) return 'network';
+  return 'unknown';
 };
 
 type SymptomFlow = {
@@ -2266,10 +2285,9 @@ export default function ChatScreen() {
   // bloquante est affichée avant de pouvoir écrire à l'assistante.
   useEffect(() => {
     let cancelled = false;
-    secureStorage
-      .getItem(AI_CONSENT_KEY)
-      .then((value) => {
-        if (!cancelled) setAiConsent(value === 'true');
+    getConsentState()
+      .then((snapshot) => {
+        if (!cancelled) setAiConsent(snapshot.chatbot);
       })
       .catch(() => {
         if (!cancelled) setAiConsent(false);
@@ -2281,8 +2299,20 @@ export default function ChatScreen() {
 
   const acceptAiConsent = useCallback(() => {
     setAiConsent(true);
-    secureStorage.setItem(AI_CONSENT_KEY, 'true').catch(() => undefined);
+    setChatbotConsent(true).catch(() => undefined);
   }, []);
+
+  // Une session = une visite de l'écran, une fois l'accord chatbot donné.
+  const chatSessionIdRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (aiConsent !== true || chatSessionIdRef.current) return;
+    chatSessionIdRef.current = newInstanceId();
+    trackEvent(
+      'chat_session_started',
+      { chatbot_version: CHATBOT_VERSION, remote_available: chatAssistantHasRemoteApi },
+      { instanceId: chatSessionIdRef.current }
+    );
+  }, [aiConsent]);
 
   // Effacer la conversation : contrôle utilisateur sur ses données de santé
   // (l'historique est stocké sur l'appareil). Purge le stockage et l'état en
@@ -3387,6 +3417,7 @@ export default function ChatScreen() {
         urgencyLevel: reply.severity,
         followUpOptions,
         sources: reply.sources && reply.sources.length > 0 ? reply.sources : undefined,
+        engine: 'generative',
       };
     },
     [discreteMode, lifeStage, personalization, sensitiveOrientation, userProfile, wo]
@@ -3400,7 +3431,7 @@ export default function ChatScreen() {
       overrideWo: boolean = wo
     ): Promise<ChatAssistantReply | null> => {
       try {
-        return await requestChatAssistantReply({
+        const reply = await requestChatAssistantReply({
           message: messageText,
           language: overrideWo ? 'wo' : 'fr',
           lifeStage,
@@ -3412,8 +3443,21 @@ export default function ChatScreen() {
           userProfile,
           sensitiveOrientation,
         });
+        if (!reply && chatAssistantHasRemoteApi) {
+          trackEvent(
+            'chat_error',
+            { error_code: 'invalid_response', chatbot_version: CHATBOT_VERSION },
+            { instanceId: newInstanceId() }
+          );
+        }
+        return reply;
       } catch (error) {
         console.error('Failed to generate remote chat response', error);
+        trackEvent(
+          'chat_error',
+          { error_code: classifyChatError(error), chatbot_version: CHATBOT_VERSION },
+          { instanceId: newInstanceId() }
+        );
         return null;
       }
     },
@@ -3649,6 +3693,7 @@ export default function ChatScreen() {
       // suivre uniquement le réglage global : detectMessageLanguage retombe
       // sur `wo` (langue de l'application) si le signal est trop faible.
       const turnWo = detectMessageLanguage(text) ?? wo;
+      const sentAt = Date.now();
 
       setMessages((prev) => [...prev, userMessage]);
       setShowChips(false);
@@ -3679,6 +3724,17 @@ export default function ChatScreen() {
           const rawBotMessage = await generateResponse(text, imageUri, onDelta, turnWo);
           const botMessage = relabelMessageForLanguage(rawBotMessage, turnWo, wo);
           setPendingBotSpeechId(botMessage.id);
+          const engine = botMessage.engine ?? 'rules';
+          trackEvent(
+            'chat_response_delivered',
+            {
+              success_code: engine === 'generative' ? 'ok_generative' : 'ok_local',
+              latency_band: latencyBand(Date.now() - sentAt),
+              engine,
+              chatbot_version: CHATBOT_VERSION,
+            },
+            { instanceId: newInstanceId() }
+          );
           setMessages((prev) =>
             streamId
               ? prev.map((m) => (m.id === streamId ? { ...botMessage, id: streamId as string } : m))
