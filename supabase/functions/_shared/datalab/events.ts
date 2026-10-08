@@ -1,7 +1,7 @@
 // FICHIER GÉNÉRÉ — ne pas modifier. Source : lib/datalab/events.ts (npm run sync:datalab)
 /**
  * Contrat d'événements du Data Lab — aligné sur la table Airtable
- * « App Event Catalogue » (base appXMF9cGz2rgksQ6, table tblIE0uzCHEnp0QSP).
+ * « App Event Catalogue » (base « SaxalWér - Pilot & Research Operations »).
  *
  * Règle de conception : aucune propriété n'accepte de texte libre. Chaque
  * valeur est une énumération fermée, un booléen ou une chaîne au format
@@ -95,8 +95,6 @@ export interface EventSpec {
   kpis: readonly string[];
   /** Lien cadre logique (champ « Lien cadre logique »). */
   logframe: string;
-  /** Identifiant de l'enregistrement dans App Event Catalogue. */
-  catalogueRecordId: string;
   /** Durée de conservation locale maximale d'une occurrence non transmise. */
   localRetentionDays: number;
 }
@@ -117,7 +115,6 @@ export const EVENT_CATALOGUE = {
     required: [],
     kpis: ['P-01'],
     logframe: 'R2',
-    catalogueRecordId: 'rec91Ua40JFDvqhpU',
     localRetentionDays: LOCAL_RETENTION_DAYS,
   },
   onboarding_completed: {
@@ -129,7 +126,6 @@ export const EVENT_CATALOGUE = {
     required: [],
     kpis: ['P-01'],
     logframe: 'R2',
-    catalogueRecordId: 'rec0kg05llK4Crk44',
     localRetentionDays: LOCAL_RETENTION_DAYS,
   },
   article_opened: {
@@ -141,7 +137,6 @@ export const EVENT_CATALOGUE = {
     required: [],
     kpis: ['IND-11'],
     logframe: 'R1/R2',
-    catalogueRecordId: 'rec1zlSwGpViyLyu4',
     localRetentionDays: LOCAL_RETENTION_DAYS,
   },
   article_read_completed: {
@@ -153,7 +148,6 @@ export const EVENT_CATALOGUE = {
     required: ['completion_rule'],
     kpis: ['IND-11'],
     logframe: 'R1/OS1',
-    catalogueRecordId: 'recZilyzNY9OAERBj',
     localRetentionDays: LOCAL_RETENTION_DAYS,
   },
   audio_started: {
@@ -165,7 +159,6 @@ export const EVENT_CATALOGUE = {
     required: ['duration_band'],
     kpis: ['P-07', 'IND-11'],
     logframe: 'R1/R2',
-    catalogueRecordId: 'recjASo3gCUNIetM9',
     localRetentionDays: LOCAL_RETENTION_DAYS,
   },
   audio_completed: {
@@ -180,7 +173,6 @@ export const EVENT_CATALOGUE = {
     required: ['duration_band', 'completion_rule'],
     kpis: ['P-07'],
     logframe: 'R1/R2',
-    catalogueRecordId: 'recZ2MQd6NtN3v0Bc',
     localRetentionDays: LOCAL_RETENTION_DAYS,
   },
   chat_session_started: {
@@ -195,7 +187,6 @@ export const EVENT_CATALOGUE = {
     required: ['chatbot_version', 'remote_available'],
     kpis: ['IND-09'],
     logframe: 'R2',
-    catalogueRecordId: 'recguBZ0gEnj7sVgS',
     localRetentionDays: LOCAL_RETENTION_DAYS,
   },
   chat_response_delivered: {
@@ -212,7 +203,6 @@ export const EVENT_CATALOGUE = {
     required: ['success_code', 'latency_band', 'engine', 'chatbot_version'],
     kpis: ['IND-09', 'P-04'],
     logframe: 'R2',
-    catalogueRecordId: 'recD29GWxjEvSgKEC',
     localRetentionDays: LOCAL_RETENTION_DAYS,
   },
   chat_error: {
@@ -227,7 +217,6 @@ export const EVENT_CATALOGUE = {
     required: ['error_code', 'chatbot_version'],
     kpis: ['P-04'],
     logframe: 'R2',
-    catalogueRecordId: 'reccm0iTm3JnCdyqH',
     localRetentionDays: LOCAL_RETENTION_DAYS,
   },
   orientation_started: {
@@ -239,7 +228,6 @@ export const EVENT_CATALOGUE = {
     required: [],
     kpis: ['P-06'],
     logframe: 'OS2/R2',
-    catalogueRecordId: 'recs0oOgDWktJGhz9',
     localRetentionDays: LOCAL_RETENTION_DAYS,
   },
   orientation_completed: {
@@ -251,7 +239,6 @@ export const EVENT_CATALOGUE = {
     required: ['completed'],
     kpis: ['P-06'],
     logframe: 'OS2/R2',
-    catalogueRecordId: 'recsaavEWGDjd3LwL',
     localRetentionDays: LOCAL_RETENTION_DAYS,
   },
   provider_contact_clicked: {
@@ -263,7 +250,6 @@ export const EVENT_CATALOGUE = {
     required: [],
     kpis: ['P-18'],
     logframe: 'OS2',
-    catalogueRecordId: 'recPZx9kiyAx25qLv',
     localRetentionDays: LOCAL_RETENTION_DAYS,
   },
   assessment_started: {
@@ -279,7 +265,6 @@ export const EVENT_CATALOGUE = {
     required: ['instrument_type', 'instrument_version', 'period'],
     kpis: ['P-11', 'P-12'],
     logframe: 'R3',
-    catalogueRecordId: 'reccRZRrG3MGbjqSu',
     localRetentionDays: LOCAL_RETENTION_DAYS,
   },
   assessment_completed: {
@@ -294,7 +279,6 @@ export const EVENT_CATALOGUE = {
     required: ['status', 'instrument_version'],
     kpis: ['P-11', 'P-12', 'IND-01', 'IND-02'],
     logframe: 'OS1/OS2',
-    catalogueRecordId: 'recUoylgDcJAk4wrw',
     localRetentionDays: LOCAL_RETENTION_DAYS,
   },
   feedback_submitted: {
@@ -309,7 +293,6 @@ export const EVENT_CATALOGUE = {
     required: ['feedback_type', 'transmission_status'],
     kpis: ['IND-10'],
     logframe: 'R3',
-    catalogueRecordId: 'recbEqv2IbotJhumL',
     localRetentionDays: LOCAL_RETENTION_DAYS,
   },
   privacy_consent_changed: {
@@ -325,7 +308,6 @@ export const EVENT_CATALOGUE = {
     required: ['scope', 'granted', 'notice_version'],
     kpis: ['P-02', 'P-26'],
     logframe: 'A5.1',
-    catalogueRecordId: 'rec1BGaDVhkmffCHr',
     localRetentionDays: LOCAL_RETENTION_DAYS,
   },
   app_mode_discret_enabled: {
@@ -337,7 +319,6 @@ export const EVENT_CATALOGUE = {
     required: [],
     kpis: ['P-10'],
     logframe: 'R2',
-    catalogueRecordId: 'recJzcBJkTwEq6tId',
     localRetentionDays: LOCAL_RETENTION_DAYS,
   },
 } as const satisfies Record<string, EventSpec>;

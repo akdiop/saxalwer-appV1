@@ -94,3 +94,35 @@ begin
 end $$;
 
 select 'datalab_ingestion.test.sql : OK' as result;
+
+-- 5. Comptes pour les KPI (migration 20261009100000) : agrégés, réservés à service_role
+do $$
+declare
+  role_name text;
+  total bigint;
+begin
+  set local role service_role;
+  select sum(n) into total from public.datalab_event_counts('2026-10-01', '2026-10-07');
+  reset role;
+  if total is distinct from 1 then raise exception 'comptes KPI : % au lieu de 1', total; end if;
+
+  if exists (
+    select 1 from public.datalab_event_counts('2026-10-01', '2026-10-07') where event = 'privacy_consent_changed'
+  ) then raise exception 'audit des consentements mélangé aux comptes d''usage'; end if;
+
+  if exists (select 1 from public.datalab_event_counts(current_date - 1, current_date)) then
+    raise exception 'période non close acceptée';
+  end if;
+
+  foreach role_name in array array['anon', 'authenticated'] loop
+    execute format('set local role %I', role_name);
+    begin
+      perform public.datalab_event_counts('2026-10-01', '2026-10-07');
+      raise exception '% peut lire les comptes KPI', role_name;
+    exception when insufficient_privilege then null;
+    end;
+    reset role;
+  end loop;
+end $$;
+
+select 'datalab_kpi_counts : OK' as result;

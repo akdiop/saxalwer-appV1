@@ -11,7 +11,7 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const SOURCE_DIR = path.join(ROOT, 'lib', 'datalab');
 const TARGET_DIR = path.join(ROOT, 'supabase', 'functions', '_shared', 'datalab');
-const FILES = ['events.ts', 'validate.ts', 'ingest.ts'];
+const FILES = ['events.ts', 'validate.ts', 'ingest.ts', 'kpis.ts'];
 
 const render = (file) => {
   const source = fs.readFileSync(path.join(SOURCE_DIR, file), 'utf8');

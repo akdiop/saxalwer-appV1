@@ -110,11 +110,19 @@ describe('catalogue', () => {
     }
   });
 
-  it('relie chaque événement à un KPI et à un enregistrement du catalogue', () => {
+  it('relie chaque événement à au moins un KPI du registre', () => {
     for (const name of EVENT_NAMES) {
-      const spec = EVENT_CATALOGUE[name];
-      expect(spec.kpis.length).toBeGreaterThan(0);
-      expect(spec.catalogueRecordId).toMatch(/^rec[A-Za-z0-9]{14}$/);
+      expect(EVENT_CATALOGUE[name].kpis.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("n'embarque aucun identifiant Airtable dans le code de l'application", () => {
+    const fs = require('fs');
+    const path = require('path');
+    const dir = path.resolve(__dirname, '../../lib/datalab');
+    for (const file of fs.readdirSync(dir)) {
+      const text = fs.readFileSync(path.join(dir, file), 'utf8');
+      expect(text).not.toMatch(/\b(app|tbl|rec|fld|sel)[A-Za-z0-9]{14}\b/);
     }
   });
 
