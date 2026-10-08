@@ -249,9 +249,9 @@ export const FICHE_HIGHLIGHTS: FicheHighlight[] = [
 		subtitle: 'Reconnaître et vivre avec le syndrome métabolique ovarien polyendocrinien.',
 		subtitleWo: 'Xam te dund ak SMOP bi.',
 		intro:
-			"Le SMOP (nouveau nom du SOPK) touche une femme sur dix. Cycles irréguliers, acné, pilosité inhabituelle : des signes fréquents qui se gèrent bien une fois identifiés.",
+			"Le SMOP (nouveau nom du SOPK) touche environ une femme sur huit. Cycles irréguliers, acné, pilosité inhabituelle : des signes fréquents qui se gèrent bien une fois identifiés.",
 		introWo:
-			"SMOP (tur wu bees wu SOPK) dafay dëgg ci benn jigéen ci fukk. Weer yu wóoraatul, acné, kawar bu bees : xàmmiukaay yu bare yu ñu mën a fajal bu ñu ko xamee.",
+			"SMOP (tur wu bees wu SOPK) dafay dëgg ci benn jigéen ci juróom-ñett. Weer yu wóoraatul, acné, kawar bu bees : xàmmiukaay yu bare yu ñu mën a fajal bu ñu ko xamee.",
 		points: [
 			{ icon: 'calendar-outline', text: 'Cycles irréguliers ou absents, parfois pendant des mois.', textWo: 'Weer yu wóoraatul walla amul, léegi-léegi diirub ay weer.' },
 			{ icon: 'body-outline', text: "Acné, prise de poids ou pilosité inhabituelle liées aux hormones.", textWo: "Acné, yokk tolluwaay walla kawar bu bees, jóge ci hormones." },
