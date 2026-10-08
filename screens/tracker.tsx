@@ -18,6 +18,8 @@ import { CONTRACEPTION_METHODS } from '../constants/contraceptionMethods';
 import { Fonts } from '../constants/theme';
 import type { SymptomEntry } from '../context/appcontext';
 import { useApp } from '../context/appcontext';
+import { ARTICLES } from '../data/articles';
+import { MYTHS_REALITIES } from '../data/mythsRealities';
 import { usePredictiveNotifications } from '../hooks/usepredictivenotification';
 import { getNextPeriodDate, getPredictedOvulationDate, isOvulationDay as isOvulationDayShared } from '../utils/cyclePredictions';
 
@@ -159,7 +161,7 @@ const CYCLE_PHASES = [
   {
     id: 'folliculaire',
     label: 'Phase Folliculaire',
-    labelWo: 'Phase Folliculaire',
+    labelWo: 'Waxtu Folliculaire',
     days: 'Jours 6-13',
     daysWo: 'Fan 6-13',
     icon: 'leaf' as const,
@@ -183,7 +185,7 @@ const CYCLE_PHASES = [
   {
     id: 'luteale',
     label: 'Phase Lutéale',
-    labelWo: 'Phase Lutéale',
+    labelWo: 'Waxtu Lutéale',
     days: 'Jours 17-28',
     daysWo: 'Fan 17-28',
     icon: 'weather-night' as const,
@@ -318,6 +320,23 @@ function getContraceptionMethodNote(methodId: string, wo: boolean): string {
   }
 }
 
+// Associe chaque méthode à sa fiche bibliothèque dédiée (pilule, implant,
+// DIU, préservatif) quand elle existe, sinon à la fiche générale "Choisir
+// sa méthode contraceptive" plutôt que de ne rien montrer. mythId ne
+// renvoie que vers un mythe déjà écrit spécifiquement pour cette méthode
+// dans MYTHS_REALITIES — on n'en invente pas pour les méthodes qui n'en
+// ont pas encore (implant, injection, préservatif, naturelle, autre).
+const CONTRACEPTION_METHOD_CONTENT: Record<string, { articleId: number; mythId?: number }> = {
+  pilule: { articleId: 202, mythId: 12 },
+  implant: { articleId: 217 },
+  'diu-cuivre': { articleId: 216, mythId: 5 },
+  'diu-hormonal': { articleId: 216, mythId: 5 },
+  injection: { articleId: 1 },
+  preservatif: { articleId: 218 },
+  naturelle: { articleId: 1 },
+  autre: { articleId: 1 },
+};
+
 function PhaseIcon({ icon, iconSet, color, size = 20 }: { icon: string; iconSet: 'feather' | 'mci'; color: string; size?: number }) {
   if (iconSet === 'mci') {
     return <MaterialCommunityIcons name={icon as never} size={size} color={color} />;
@@ -354,6 +373,10 @@ export default function TrackerScreen() {
   const [selectedFlow, setSelectedFlow] = useState<number | null>(null);
   const [showSymptomLogger, setShowSymptomLogger] = useState(false);
   const [showPeriodModal, setShowPeriodModal] = useState(false);
+  const [methodMythRevealed, setMethodMythRevealed] = useState(false);
+  useEffect(() => {
+    setMethodMythRevealed(false);
+  }, [userProfile.contraceptionMethod]);
   const [periodPickerMonth, setPeriodPickerMonth] = useState(new Date(today.getFullYear(), today.getMonth(), 1));
   const [periodSelectedDateKey, setPeriodSelectedDateKey] = useState<string | null>(null);
   const [viewMonth, setViewMonth] = useState(new Date(today.getFullYear(), today.getMonth(), 1));
@@ -602,6 +625,19 @@ export default function TrackerScreen() {
     const method = CONTRACEPTION_METHODS.find((item) => item.id === userProfile.contraceptionMethod);
     return method ? (wo ? method.wo : method.fr) : null;
   }, [userProfile.contraceptionMethod, wo]);
+
+  // Article et mythe liés à la méthode choisie (voir CONTRACEPTION_METHOD_CONTENT) :
+  // contenu réellement présent dans la bibliothèque, jamais généré à la volée.
+  const methodContentArticle = useMemo(() => {
+    const config = CONTRACEPTION_METHOD_CONTENT[userProfile.contraceptionMethod];
+    if (!config) return null;
+    return ARTICLES.find((a) => a.id === config.articleId) ?? null;
+  }, [userProfile.contraceptionMethod]);
+  const methodContentMyth = useMemo(() => {
+    const config = CONTRACEPTION_METHOD_CONTENT[userProfile.contraceptionMethod];
+    if (!config?.mythId) return null;
+    return MYTHS_REALITIES.find((m) => m.id === config.mythId) ?? null;
+  }, [userProfile.contraceptionMethod]);
 
   // Message chaleureux et contextuel selon le parcours, affiché sous la
   // carte principale plutôt que de réécrire tout le texte du prompt : les
@@ -1230,6 +1266,61 @@ export default function TrackerScreen() {
             </Text>
           </View>
         ) : null}
+
+        {view === 'pilule' &&
+        (userProfile.contraceptionActive || cd.pillTracking) &&
+        userProfile.contraceptionMethod &&
+        methodContentArticle ? (
+          <Pressable
+            style={[styles.card, discreteMode && styles.blurred]}
+            onPress={() => router.push(`/${methodContentArticle.id}` as never)}
+          >
+            <View style={styles.cardTitleRow}>
+              <Text style={styles.cardTitle}>{wo ? 'Jáng ci sa methode' : 'À lire sur ta méthode'}</Text>
+              <Feather name="arrow-right" size={18} color={BASE.copper} />
+            </View>
+            <Text style={styles.cardLine}>{wo ? methodContentArticle.titleWo : methodContentArticle.title}</Text>
+            <Text style={styles.methodNote}>
+              {wo ? methodContentArticle.descriptionWo : methodContentArticle.description}
+            </Text>
+          </Pressable>
+        ) : null}
+
+        {view === 'pilule' &&
+        (userProfile.contraceptionActive || cd.pillTracking) &&
+        userProfile.contraceptionMethod &&
+        methodContentMyth ? (
+          <Pressable
+            style={[styles.card, discreteMode && styles.blurred]}
+            onPress={() => setMethodMythRevealed(true)}
+          >
+            <Text style={styles.cardTitle}>{wo ? 'Dëgg walla njaaxum ?' : 'Vrai ou faux ?'}</Text>
+            <Text style={styles.cardLine}>
+              {wo ? methodContentMyth.statementWo : methodContentMyth.statementFr}
+            </Text>
+            {methodMythRevealed ? (
+              <>
+                <Text
+                  style={[
+                    styles.methodMythVerdict,
+                    methodContentMyth.verdict === 'realite'
+                      ? styles.methodMythVerdictTrue
+                      : styles.methodMythVerdictFalse,
+                  ]}
+                >
+                  {methodContentMyth.verdict === 'realite'
+                    ? (wo ? 'DËGG' : 'RÉALITÉ')
+                    : (wo ? 'NJAAXUM' : 'MYTHE')}
+                </Text>
+                <Text style={styles.methodNote}>
+                  {wo ? methodContentMyth.explanationWo : methodContentMyth.explanationFr}
+                </Text>
+              </>
+            ) : (
+              <Text style={styles.changeMethodText}>{wo ? 'Bëjjal ngir xam' : 'Toucher pour révéler'}</Text>
+            )}
+          </Pressable>
+        ) : null}
       </ScrollView>
 
       <Modal visible={showSymptomLogger} transparent animationType="slide" onRequestClose={() => setShowSymptomLogger(false)}>
@@ -1404,6 +1495,9 @@ const styles = StyleSheet.create({
   changeMethodText: { fontSize: 13, fontWeight: '600', color: BASE.copper },
   cardLine: { fontSize: 14, color: BASE.cocoa },
   methodNote: { fontSize: 13, color: `${BASE.cocoa}CC`, lineHeight: 19 },
+  methodMythVerdict: { fontSize: 13, fontWeight: '700', letterSpacing: 0.5 },
+  methodMythVerdictTrue: { color: BASE.deepGreen },
+  methodMythVerdictFalse: { color: BASE.terracotta },
   chipsWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   methodChip: {
     paddingHorizontal: 14,

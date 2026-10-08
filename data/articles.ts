@@ -2,7 +2,7 @@ import type { UrgencyLevel } from '../constants/urgency';
 import type { LifeSituation } from '../context/appcontext';
 
 export interface ArticleSection {
-	type: 'heading' | 'text' | 'list' | 'quote' | 'warning' | 'tip';
+	type: 'heading' | 'text' | 'list' | 'quote' | 'warning' | 'tip' | 'didyouknow';
 	content?: string;
 	items?: string[];
 	fr?: string;
@@ -890,10 +890,10 @@ const BASE_ARTICLES: Article[] = [
 		lifeStageWo: 'Yépp',
 		lifeSituations: ['cycles', 'trying', 'general'],
 		ageRange: '18-44',
-		title: 'SOPK : Syndrome des Ovaires Polykystiques',
-		titleWo: 'SOPK : Syndrome Ovaires Polykystiques',
-		description: 'Troubles hormonaux, cycles irréguliers, fertilité : comprendre et vivre avec le SOPK.',
-		descriptionWo: 'Troubles hormonaux, cycles irréguliers, fertilité : xam te vivre ak SOPK.',
+		title: 'SMOP (ex-SOPK) : syndrome métabolique ovarien polyendocrinien',
+		titleWo: 'SMOP (ex-SOPK) : syndrome métabolique ovarien polyendocrinien',
+		description: 'Le nouveau nom du SOPK. Troubles hormonaux, métabolisme, cycles irréguliers, fertilité : comprendre et vivre avec le SMOP.',
+		descriptionWo: 'Tur wu bees wu SOPK. Troubles hormonaux, métabolisme, cycles irréguliers, fertilité : xam te dund ak SMOP.',
 		stage: 'young',
 		audio: true,
 		readTime: '15 min',
@@ -902,23 +902,33 @@ const BASE_ARTICLES: Article[] = [
 		rating: 4.7,
 		readers: 1234,
 		featured: false,
-		tags: ['SOPK', 'Hormones', 'Fertilité', 'Cycle irrégulier'],
-		tagsWo: ['SOPK', 'Hormones', 'Fertilité', 'Cycle irrégulier'],
+		tags: ['SMOP', 'SOPK', 'Hormones', 'Fertilité', 'Cycle irrégulier'],
+		tagsWo: ['SMOP', 'SOPK', 'Hormones', 'Fertilité', 'Cycle irrégulier'],
+		sources: [
+			{ title: 'The Lancet — Teede et al. (2026), Polyendocrine metabolic ovarian syndrome, the new name for polycystic ovary syndrome', url: 'https://doi.org/10.1016/S0140-6736(26)00717-8' },
+			{ title: 'Elsan — Pourquoi le SOPK change de nom et devient le SMOP', url: 'https://www.elsan.care/fr/nos-actualites/pourquoi-sopk-change-de-nom-devient-smop' },
+			{ title: 'Yale Medicine — PCOS is renamed PMOS', url: 'https://www.yalemedicine.org/news/pcos-is-renamed-pmos' },
+		],
 		content: [
 			{
 				type: 'heading',
-				fr: 'Qu\'est-ce que le SOPK ?',
-				wo: 'Lan mooy SOPK ?',
+				fr: 'Qu\'est-ce que le SMOP (ex-SOPK) ?',
+				wo: 'Lan mooy SMOP (ex-SOPK) ?',
 			},
 			{
 				type: 'text',
-				fr: "Le Syndrome des Ovaires Polykystiques (SOPK) est un trouble hormonal fréquent, touchant 5 à 10% des femmes en âge de procréer. Il vient d'une production excessive d'hormones masculines (androgènes) par les ovaires, ce qui perturbe l'ovulation régulière. Le nom peut inquiéter, mais il ne s'agit pas de « kystes » dangereux : ce sont de petits follicules immatures visibles à l'échographie, pas des tumeurs. C'est une maladie chronique qui se gère très bien une fois diagnostiquée, mais qui reste souvent méconnue — beaucoup de femmes vivent des années avec des cycles irréguliers sans savoir pourquoi.",
-				wo: "Syndrome Ovaires Polykystiques (SOPK) dafa trouble hormonal bu bari, buy laal li tollu benn jigéen ci 10 ci at yu am doom. Dafay bawoo ci production bu ëpp bu hormones góor (androgènes) ci ovaires yi, loolu day jaxase ovulation bi. Tur wi mën na tiit, waaye du kyste yu am doole : follicules yu ndaw yu ñàkk mat lañu, ñu ñu gis ci échographie, du tumeurs. Ab maladie chronique la buñ mëna yóbbu bu baax bu ñu ko diagnostiqué, waaye dafa des xam-xamam néew — jigéen yu bari dañuy dund ay at ak cycles yu jubadi bu ñàkk xam lu tax.",
+				fr: "Le syndrome métabolique ovarien polyendocrinien (SMOP), longtemps appelé syndrome des ovaires polykystiques (SOPK), est un trouble hormonal fréquent, qui touche environ une femme sur huit. Il vient d'une production excessive d'hormones masculines (androgènes), ce qui perturbe l'ovulation régulière, et il touche aussi le métabolisme (sucre, poids, cœur). Contrairement à ce que laissait penser l'ancien nom, il ne s'agit pas de « kystes » : ce sont de petits follicules immatures visibles à l'échographie, pas des tumeurs. C'est une maladie chronique qui se gère très bien une fois diagnostiquée, mais qui reste souvent méconnue — beaucoup de femmes vivent des années avec des cycles irréguliers sans savoir pourquoi.",
+				wo: "Syndrome métabolique ovarien polyendocrinien (SMOP), bi ñu woowe woon lu yàgg SOPK, dafa trouble hormonal bu bari, buy laal li tollu benn jigéen ci juróom-ñett. Dafay bawoo ci production bu ëpp bu hormones góor (androgènes), loolu day jaxase ovulation bi, te dafay laal itam métabolisme bi (sukkar, peesu, xol). Lu bokkul ak li tur wu njëkk wi daan wone, du kyste : follicules yu ndaw yu ñàkk mat lañu, ñu ñu gis ci échographie, du tumeurs. Ab maladie chronique la buñ mëna yóbbu bu baax bu ñu ko diagnostiqué, waaye dafa des xam-xamam néew — jigéen yu bari dañuy dund ay at ak cycles yu jubadi bu ñàkk xam lu tax.",
+			},
+{
+				type: 'didyouknow',
+				fr: "Depuis le 12 mai 2026, le SOPK porte un nouveau nom : SMOP, pour « syndrome métabolique ovarien polyendocrinien » (PMOS en anglais). Ce changement a été décidé par un consensus international publié dans la revue médicale The Lancet, après la consultation de 14 360 patientes et professionnel·les de santé de toutes les régions du monde et de 56 organisations, dont des associations et universités africaines (Nigeria, RD Congo, Afrique du Sud).\n\nPourquoi ce changement ? L'ancien nom était trompeur. « Polykystique » laissait croire à des kystes sur les ovaires, alors qu'il s'agit en réalité de petits follicules immatures — et toutes les femmes concernées n'en ont pas. Il réduisait aussi la maladie aux seuls ovaires, alors qu'elle touche tout le corps : plusieurs glandes hormonales (« polyendocrinien »), le métabolisme — sucre, poids, cholestérol, cœur (« métabolique ») — mais aussi la peau et le moral. Ce nom trop étroit contribuait à des diagnostics tardifs — jusqu'à 70 % des femmes concernées ne seraient pas diagnostiquées —, à un suivi éparpillé et à de la stigmatisation, surtout là où la fertilité compte beaucoup aux yeux de l'entourage.\n\nCe qui ne change pas : si tu as reçu un diagnostic de SOPK, il reste entièrement valable, et tes examens comme ton traitement restent les mêmes. La transition se fait progressivement : les recommandations internationales n'utiliseront plus que le nouveau nom à partir de 2028. Il est donc normal que ton médecin, tes ordonnances ou d'autres sites parlent encore de SOPK.",
+				wo: "Li dale 12 mai 2026, SOPK am na tur wu bees : SMOP, ngir « syndrome métabolique ovarien polyendocrinien » (PMOS ci angale). Ndajem boroom xam-xam yu àddina sépp moo ko dogal, te ñu génne ko ci revue médicale The Lancet, ginnaaw ñu laaj 14 360 jigéen yu ko am ak jiganaaw yu wér-gi-yaram ci àddina bépp, ak 56 mbootaay, ci seen biir ay mbootaay ak iniwérsite yu Afrig (Nigeria, RD Congo, Afrique du Sud).\n\nLu tax ñu soppi ko ? Tur wu njëkk wi dafa naxe. « Polykystique » dafay wone ne am na ay kyste ci ovaires yi, fekk follicules yu ndaw yu matul lañu — te du jigéen yépp ñoo ko am. Dafa wàññi itam feebar bi ci ovaires yi rekk, fekk mu laal yaram wépp : ay glandes hormones yu bari (« polyendocrinien »), métabolisme bi — sukkar, peesu, cholestérol, xol (« métabolique ») — ak der bi ak xel mi. Tur wu xat woowu dafa tax diagnostic yi di yéex — ba 70 % ci jigéen yi ko am mën nañu dul xam ne am nañu ko —, topptoo bi di tasaaroo, te jigéen yi di yég kersa, rawatina fu am doom am solo lool ci kanam mbokk yi.\n\nLi soppiku wul : su ñu la xamle woon ne am nga SOPK, diagnostic boobu baax na ba tey, te say seetlu ak sa garab soppiku nuñu. Coppite bi dina dem ndànk-ndànk : li dale 2028, digle yu àddina sépp dinañu jëfandikoo tur wu bees wi rekk. Moo tax normal la sa doktoor, say ordonnance walla yeneen site di wax SOPK ba tey.",
 			},
 			{
 				type: 'heading',
-				fr: 'Symptômes du SOPK',
-				wo: 'Siin yu SOPK',
+				fr: 'Symptômes du SMOP',
+				wo: 'Siin yu SMOP',
 			},
 			{
 				type: 'list',
@@ -948,8 +958,8 @@ const BASE_ARTICLES: Article[] = [
 			},
 			{
 				type: 'text',
-				fr: 'Le médecin vérifie au moins 2 critères sur 3 : (1) cycles irréguliers ou absence d\'ovulation, (2) signes d\'excès d\'androgènes (pilosité, acné) confirmés par examen ou prise de sang, (3) ovaires polykystiques à l\'échographie. Une prise de sang complète (hormones, glycémie, bilan lipidique) est souvent demandée en complément, car le SOPK est lié à un risque accru de diabète de type 2 et de troubles cardiovasculaires à long terme — une bonne raison de plus de se faire suivre régulièrement.',
-				wo: 'Dokkeer bi dafay wut au moins 2 critères ci 3 : (1) cycles yu jubadi walla ñàkk ovulation, (2) siin excès androgènes (pilosité, acné) wóoral ci seetukaay walla jël deret, (3) ovaires polykystiques ci échographie. Jël deret bu mat (hormones, glycémie, bilan lipidique) dañu ko faral laaj itam, ndax SOPK dafa aju ci risque bu yokku ci sukkar type 2 ak feebar xol ci lu yàgg — ab njariñ bu ci gën ngir ñu topptoo bu sax.',
+				fr: 'Le médecin vérifie au moins 2 critères sur 3 : (1) cycles irréguliers ou absence d\'ovulation, (2) signes d\'excès d\'androgènes (pilosité, acné) confirmés par examen ou prise de sang, (3) de nombreux petits follicules sur les ovaires à l\'échographie. Une prise de sang complète (hormones, glycémie, bilan lipidique) est souvent demandée en complément, car le SMOP est lié à un risque accru de diabète de type 2 et de troubles cardiovasculaires à long terme — une bonne raison de plus de se faire suivre régulièrement.',
+				wo: 'Dokkeer bi dafay wut au moins 2 critères ci 3 : (1) cycles yu jubadi walla ñàkk ovulation, (2) siin excès androgènes (pilosité, acné) wóoral ci seetukaay walla jël deret, (3) follicules yu ndaw yu bari ci ovaires yi ci échographie. Jël deret bu mat (hormones, glycémie, bilan lipidique) dañu ko faral laaj itam, ndax SMOP dafa aju ci risque bu yokku ci sukkar type 2 ak feebar xol ci lu yàgg — ab njariñ bu ci gën ngir ñu topptoo bu sax.',
 			},
 			{
 				type: 'heading',
@@ -994,30 +1004,30 @@ const BASE_ARTICLES: Article[] = [
 			},
 			{
 				type: 'heading',
-				fr: 'Astuces pour mieux vivre avec le SOPK',
-				wo: 'Ay digal ngir dund bu baax ak SOPK',
+				fr: 'Astuces pour mieux vivre avec le SMOP',
+				wo: 'Ay digal ngir dund bu baax ak SMOP',
 			},
 			{
 				type: 'list',
 				itemsFr: [
 					'Tiens un suivi de tes cycles (dans l\'app SaxalWér) : cela facilite le dialogue avec ta professionnelle',
-					'Ne culpabilise pas sur ton poids : le SOPK complique la perte de poids, ce n\'est pas un manque de volonté',
+					'Ne culpabilise pas sur ton poids : le SMOP complique la perte de poids, ce n\'est pas un manque de volonté',
 					'Sois patiente : les changements d\'hygiène de vie prennent plusieurs mois avant de montrer des effets',
-					'Si un projet de grossesse est difficile, parles-en tôt : de nombreuses femmes avec un SOPK conçoivent, parfois avec une aide simple',
-					'Entoure-toi de soutien : parler de l\'impact du SOPK sur l\'estime de soi (acné, pilosité, poids) aide à mieux le vivre',
+					'Si un projet de grossesse est difficile, parles-en tôt : de nombreuses femmes avec un SMOP conçoivent, parfois avec une aide simple',
+					'Entoure-toi de soutien : parler de l\'impact du SMOP sur l\'estime de soi (acné, pilosité, poids) aide à mieux le vivre',
 				],
 				itemsWo: [
 					'Topptoo say cycles (ci app SaxalWér) : loolu dafay yombal waxtaan ak sa jiganaaw',
-					'Bul jàppe sa bopp bàkkaar ci sa peesu : SOPK dafay soxorlu wàññi peesu, du ñàkk volonté',
+					'Bul jàppe sa bopp bàkkaar ci sa peesu : SMOP dafay soxorlu wàññi peesu, du ñàkk volonté',
 					'Muñal sa bopp : coppite dundin dafay laaj ay weer laata ñu gis effet',
-					'Su projet gàtt jafee, waxal ko gaaw : jigéen yu bari yu am SOPK dañuy am doom, léegi ak ndimbal bu yomb',
-					'Wërale sa bopp ak ndimbal : wax impact SOPK ci estime de soi (acné, pilosité, peesu) dafay dimbali ko gën a dund',
+					'Su projet gàtt jafee, waxal ko gaaw : jigéen yu bari yu am SMOP dañuy am doom, léegi ak ndimbal bu yomb',
+					'Wërale sa bopp ak ndimbal : wax impact SMOP ci estime de soi (acné, pilosité, peesu) dafay dimbali ko gën a dund',
 				],
 			},
 			{
 				type: 'text',
-				fr: "❌ Mythe : « Le SOPK signifie qu'on ne peut jamais avoir d'enfant. »\n✅ Réalité : C'est une cause fréquente d'infertilité mais aussi l'une des plus traitables — beaucoup de femmes avec un SOPK ont des grossesses, naturellement ou avec une aide médicale simple.\n\n❌ Mythe : « C'est juste être en surpoids, perdre du poids suffit à le guérir. »\n✅ Réalité : Toutes les femmes atteintes n'ont pas de surpoids, et le SOPK est avant tout hormonal — perdre du poids améliore les symptômes mais ne « guérit » pas la condition.\n\n❌ Mythe : « Des cycles irréguliers, ce n'est pas grave, ça ne veut pas forcément dire SOPK. »\n✅ Réalité : C'est vrai que plusieurs causes existent, mais des cycles irréguliers persistants méritent toujours une consultation pour en identifier la cause.",
-				wo: "❌ Fen : « SOPK day wone doo mëna am doom mukk. »\n✅ Dëgg : Siin bu bari ci ñàkk doom la waaye itam benn ci yi gëna mëna faj — jigéen yu bari yu am SOPK dañuy am doom, ci anam naturel walla ak ndimbal médical bu yomb.\n\n❌ Fen : « Mooy rekk am peesu bu ëpp, wàññi peesu doy na ngir faj ko. »\n✅ Dëgg : Du jigéen yépp yu am SOPK yu am peesu bu ëpp, te SOPK mooy njëkk hormonal — wàññi peesu dafay yombal siin yi waaye du « faj » condition bi.\n\n❌ Fen : « Cycles yu jubadi, amul solo, du wóor ne SOPK la. »\n✅ Dëgg : Dëgg la ne siin yu bare mën, waaye cycles yu jubadi yuy dëkk yelloo nañu benn consultation ngir xam siin bi.",
+				fr: "❌ Mythe : « Le SMOP signifie qu'on ne peut jamais avoir d'enfant. »\n✅ Réalité : C'est une cause fréquente d'infertilité mais aussi l'une des plus traitables — beaucoup de femmes avec un SMOP ont des grossesses, naturellement ou avec une aide médicale simple.\n\n❌ Mythe : « C'est juste être en surpoids, perdre du poids suffit à le guérir. »\n✅ Réalité : Toutes les femmes atteintes n'ont pas de surpoids, et le SMOP est avant tout hormonal — perdre du poids améliore les symptômes mais ne « guérit » pas la condition.\n\n❌ Mythe : « Des cycles irréguliers, ce n'est pas grave, ça ne veut pas forcément dire SMOP. »\n✅ Réalité : C'est vrai que plusieurs causes existent, mais des cycles irréguliers persistants méritent toujours une consultation pour en identifier la cause.",
+				wo: "❌ Fen : « SMOP day wone doo mëna am doom mukk. »\n✅ Dëgg : Siin bu bari ci ñàkk doom la waaye itam benn ci yi gëna mëna faj — jigéen yu bari yu am SMOP dañuy am doom, ci anam naturel walla ak ndimbal médical bu yomb.\n\n❌ Fen : « Mooy rekk am peesu bu ëpp, wàññi peesu doy na ngir faj ko. »\n✅ Dëgg : Du jigéen yépp yu am SMOP yu am peesu bu ëpp, te SMOP mooy njëkk hormonal — wàññi peesu dafay yombal siin yi waaye du « faj » condition bi.\n\n❌ Fen : « Cycles yu jubadi, amul solo, du wóor ne SMOP la. »\n✅ Dëgg : Dëgg la ne siin yu bare mën, waaye cycles yu jubadi yuy dëkk yelloo nañu benn consultation ngir xam siin bi.",
 			},
 			{
 				type: 'heading',
@@ -1026,13 +1036,13 @@ const BASE_ARTICLES: Article[] = [
 			},
 			{
 				type: 'text',
-				fr: "Une sage-femme ou un médecin généraliste peut faire un premier bilan si tu remarques des cycles irréguliers, de l'acné inhabituelle ou une pilosité qui augmente. Pour un diagnostic complet et un suivi adapté (notamment en cas de projet de grossesse ou de résistance à l'insuline), une consultation avec un(e) gynécologue ou un(e) endocrinologue est recommandée. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver une professionnelle formée au suivi du SOPK près de chez toi.",
-				wo: "Sage-femme walla médecin généraliste mën na def bilan bu njëkk su nga gisee cycles yu jubadi, acné bu bees walla pilosité buy yokku. Ngir diagnostic bu mat ak topptoo bu jub (rawatina su am projet gàtt walla résistance insuline), consultation ak gynécologue walla endocrinologue lañu digal. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis professionnel bu xam SOPK jege sa kër.",
+				fr: "Une sage-femme ou un médecin généraliste peut faire un premier bilan si tu remarques des cycles irréguliers, de l'acné inhabituelle ou une pilosité qui augmente. Pour un diagnostic complet et un suivi adapté (notamment en cas de projet de grossesse ou de résistance à l'insuline), une consultation avec un(e) gynécologue ou un(e) endocrinologue est recommandée. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver une professionnelle formée au suivi du SMOP près de chez toi.",
+				wo: "Sage-femme walla médecin généraliste mën na def bilan bu njëkk su nga gisee cycles yu jubadi, acné bu bees walla pilosité buy yokku. Ngir diagnostic bu mat ak topptoo bu jub (rawatina su am projet gàtt walla résistance insuline), consultation ak gynécologue walla endocrinologue lañu digal. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis professionnel bu xam SMOP jege sa kër.",
 			},
 			{
 				type: 'tip',
-				fr: 'Alimentation SOPK : privilégie céréales complètes (fonio, mil), légumineuses, poissons, légumes verts. Limite le sucre et les aliments transformés. Une amélioration du mode de vie fait une vraie différence, même sans perte de poids importante.',
-				wo: 'Lekk SOPK : tànnal céréales complètes (fonio, sanyo), légumineuses, jën, légumes verts. Limit sucre ak aliments transformés. Coppite dundin dafay soppi lu bare, doonte bu ñàkk wàññi peesu bu réy.',
+				fr: 'Alimentation SMOP : privilégie céréales complètes (fonio, mil), légumineuses, poissons, légumes verts. Limite le sucre et les aliments transformés. Une amélioration du mode de vie fait une vraie différence, même sans perte de poids importante.',
+				wo: 'Lekk SMOP : tànnal céréales complètes (fonio, sanyo), légumineuses, jën, légumes verts. Limit sucre ak aliments transformés. Coppite dundin dafay soppi lu bare, doonte bu ñàkk wàññi peesu bu réy.',
 			},
 		],
 	},
@@ -1433,13 +1443,13 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'list',
 				itemsFr: [
-					'Troubles de l\'ovulation (SOPK, ménopause précoce, dérèglements hormonaux)',
+					'Troubles de l\'ovulation (SMOP, ex-SOPK, ménopause précoce, dérèglements hormonaux)',
 					'Trompes bouchées (souvent liées à des infections non traitées ou à l\'endométriose)',
 					'Anomalies utérines (fibromes, malformations)',
 					'Âge : la fertilité diminue progressivement après 35 ans, plus nettement après 40 ans',
 				],
 				itemsWo: [
-					'Jafe-jafe ci ovulation (SOPK, ménopause bu jëkk, coppite hormonal)',
+					'Jafe-jafe ci ovulation (SMOP, ex-SOPK, ménopause bu jëkk, coppite hormonal)',
 					'Trompes yu tëju (ci lu bari dafa aju ci infections yu ñu faju leetul walla endométriose)',
 					'Anomalies utérines (fibromes, malformations)',
 					'At : fertilité dafay wàññi ndànk-ndànk gannaaw 35 at, gën na leer gannaaw 40 at',
@@ -6899,8 +6909,8 @@ const BASE_ARTICLES: Article[] = [
 			},
 			{
 				type: 'text',
-				fr: "Une sage-femme ou un médecin généraliste peut répondre à la plupart des questions sur le cycle. Un·e gynécologue est recommandé·e si les douleurs sont fortes, si les cycles sont très irréguliers, ou pour explorer des pathologies comme l'endométriose ou le SOPK. La carte des centres de santé de l'application t'aide à localiser une structure proche, et le répertoire médecins recense les professionnel·les par spécialité.",
-				wo: "Sage-femme walla médecin généraliste mën na tontu li bari ci laaj ci cycle bi. Gynécologue lañu digal su mettit yi bari, su cycles yi dul sax lool, walla ngir saytu pathologies ni endométriose walla SOPK. Carte bu centres santé bu application bi dafay dimbali gis benn structure bu jege, te répertoire médecins bi dafa lim professionnels ci seen spécialité.",
+				fr: "Une sage-femme ou un médecin généraliste peut répondre à la plupart des questions sur le cycle. Un·e gynécologue est recommandé·e si les douleurs sont fortes, si les cycles sont très irréguliers, ou pour explorer des pathologies comme l'endométriose ou le SMOP (ex-SOPK). La carte des centres de santé de l'application t'aide à localiser une structure proche, et le répertoire médecins recense les professionnel·les par spécialité.",
+				wo: "Sage-femme walla médecin généraliste mën na tontu li bari ci laaj ci cycle bi. Gynécologue lañu digal su mettit yi bari, su cycles yi dul sax lool, walla ngir saytu pathologies ni endométriose walla SMOP (ex-SOPK). Carte bu centres santé bu application bi dafay dimbali gis benn structure bu jege, te répertoire médecins bi dafa lim professionnels ci seen spécialité.",
 			},
 			{
 				type: 'warning',
@@ -9125,12 +9135,12 @@ const BASE_ARTICLES: Article[] = [
     lifeStageWo: 'Yaram',
     lifeSituations: ['general', 'curious'],
     ageRange: '18-44',
-    title: 'Le syndrome des ovaires polykystiques (SOPK)',
-    titleWo: 'Feebaru ovaires polykystiques (SOPK)',
+    title: 'Le syndrome métabolique ovarien polyendocrinien (SMOP, ex-SOPK)',
+    titleWo: 'Syndrome métabolique ovarien polyendocrinien (SMOP, ex-SOPK)',
     description:
-      "Règles irrégulières, pilosité, acné, difficultés à concevoir… Le SOPK est fréquent et se gère bien avec un suivi adapté.",
+      "Règles irrégulières, pilosité, acné, difficultés à concevoir… Le SMOP (nouveau nom du SOPK) est fréquent et se gère bien avec un suivi adapté.",
     descriptionWo:
-      "Weer yu jubadi, karaw, acné, jafe-jafe ci ëmb… SOPK dafa bare te mën nañu ko yóbbu bu baax ak topptoo bu jaxaan.",
+      "Weer yu jubadi, karaw, acné, jafe-jafe ci ëmb… SMOP (tur wu bees wu SOPK) dafa bare te mën nañu ko yóbbu bu baax ak topptoo bu jaxaan.",
     stage: 'young',
     audio: false,
     readTime: '15 min',
@@ -9139,14 +9149,24 @@ const BASE_ARTICLES: Article[] = [
     rating: 4.6,
     readers: 0,
     featured: false,
-    tags: ['SOPK', 'Cycle', 'Hormones', 'Fertilité'],
-    tagsWo: ['SOPK', 'Weer', 'Hormones', 'Xàjjeeti'],
+    tags: ['SMOP', 'SOPK', 'Cycle', 'Hormones', 'Fertilité'],
+    tagsWo: ['SMOP', 'SOPK', 'Weer', 'Hormones', 'Xàjjeeti'],
+    sources: [
+      { title: 'The Lancet — Teede et al. (2026), Polyendocrine metabolic ovarian syndrome, the new name for polycystic ovary syndrome', url: 'https://doi.org/10.1016/S0140-6736(26)00717-8' },
+      { title: 'Elsan — Pourquoi le SOPK change de nom et devient le SMOP', url: 'https://www.elsan.care/fr/nos-actualites/pourquoi-sopk-change-de-nom-devient-smop' },
+      { title: 'Yale Medicine — PCOS is renamed PMOS', url: 'https://www.yalemedicine.org/news/pcos-is-renamed-pmos' },
+    ],
     content: [
-      { type: 'heading', fr: 'Qu\'est-ce que le SOPK ?', wo: 'Lan mooy SOPK ?' },
+      { type: 'heading', fr: 'Qu\'est-ce que le SMOP (ex-SOPK) ?', wo: 'Lan mooy SMOP (ex-SOPK) ?' },
       {
         type: 'text',
-        fr: "Le syndrome des ovaires polykystiques (SOPK) est un déséquilibre hormonal fréquent, qui touche environ 1 femme sur 10. Il vient d'une production un peu excessive d'hormones masculines (androgènes) par les ovaires, ce qui perturbe l'ovulation. Il peut se manifester par des règles irrégulières ou absentes, une pilosité plus marquée sur le visage ou le corps, de l'acné persistante à l'âge adulte, une prise de poids, ou des difficultés à tomber enceinte. Chaque femme le vit différemment : certaines n'ont presque aucun symptôme visible, d'autres cumulent plusieurs signes. Le nom « ovaires polykystiques » peut inquiéter, mais il ne s'agit pas de kystes dangereux : ce sont de petits follicules immatures visibles à l'échographie, pas des tumeurs.",
-        wo: "Feebaru ovaires polykystiques (SOPK) mooy jubadi bu hormones bu bare, buy laal li tollu benn jigéen ci 10. Dafay bawoo ci production bu ëpp tuuti hormones góor (androgènes) ci ovaires yi, loolu day jaxase ovulation bi. Mën na feeñ ci weer yu jubadi walla yu ñàkk, karaw bu ëpp ci kanam walla yaram, acné buy dëkk ba mag, yokku peesu, walla jafe-jafe ci ëmb. Jigéen ju nekk dafay ko dund ci beneen anam : yenn du am siin bu feeñ, yenn dañuy am bare siin. Tur wi « ovaires polykystiques » mën na tiit, waaye du kyste yu am doole : follicules yu ndaw yu ñàkk mat lañu, ñu ñu gis ci échographie, du tumeurs.",
+        fr: "Le syndrome métabolique ovarien polyendocrinien (SMOP), longtemps appelé syndrome des ovaires polykystiques (SOPK), est un déséquilibre hormonal fréquent, qui touche environ une femme sur huit. Il vient d'une production un peu excessive d'hormones masculines (androgènes), ce qui perturbe l'ovulation, et il touche aussi le métabolisme (sucre, poids, cœur). Il peut se manifester par des règles irrégulières ou absentes, une pilosité plus marquée sur le visage ou le corps, de l'acné persistante à l'âge adulte, une prise de poids, ou des difficultés à tomber enceinte. Chaque femme le vit différemment : certaines n'ont presque aucun symptôme visible, d'autres cumulent plusieurs signes. Contrairement à ce que laissait penser l'ancien nom « ovaires polykystiques », il ne s'agit pas de kystes : ce sont de petits follicules immatures visibles à l'échographie, pas des tumeurs.",
+        wo: "Syndrome métabolique ovarien polyendocrinien (SMOP), bi ñu woowe woon lu yàgg SOPK, mooy jubadi bu hormones bu bare, buy laal li tollu benn jigéen ci juróom-ñett. Dafay bawoo ci production bu ëpp tuuti hormones góor (androgènes), loolu day jaxase ovulation bi, te dafay laal itam métabolisme bi (sukkar, peesu, xol). Mën na feeñ ci weer yu jubadi walla yu ñàkk, karaw bu ëpp ci kanam walla yaram, acné buy dëkk ba mag, yokku peesu, walla jafe-jafe ci ëmb. Jigéen ju nekk dafay ko dund ci beneen anam : yenn du am siin bu feeñ, yenn dañuy am bare siin. Lu bokkul ak li tur wu njëkk wi « ovaires polykystiques » daan wone, du kyste : follicules yu ndaw yu ñàkk mat lañu, ñu ñu gis ci échographie, du tumeurs.",
+      },
+      {
+        type: 'didyouknow',
+        fr: "Depuis le 12 mai 2026, le SOPK porte un nouveau nom : SMOP, pour « syndrome métabolique ovarien polyendocrinien » (PMOS en anglais). Ce changement a été décidé par un consensus international publié dans la revue médicale The Lancet, après la consultation de 14 360 patientes et professionnel·les de santé de toutes les régions du monde et de 56 organisations, dont des associations et universités africaines (Nigeria, RD Congo, Afrique du Sud).\n\nPourquoi ce changement ? L'ancien nom était trompeur. « Polykystique » laissait croire à des kystes sur les ovaires, alors qu'il s'agit en réalité de petits follicules immatures — et toutes les femmes concernées n'en ont pas. Il réduisait aussi la maladie aux seuls ovaires, alors qu'elle touche tout le corps : plusieurs glandes hormonales (« polyendocrinien »), le métabolisme — sucre, poids, cholestérol, cœur (« métabolique ») — mais aussi la peau et le moral. Ce nom trop étroit contribuait à des diagnostics tardifs — jusqu'à 70 % des femmes concernées ne seraient pas diagnostiquées —, à un suivi éparpillé et à de la stigmatisation, surtout là où la fertilité compte beaucoup aux yeux de l'entourage.\n\nCe qui ne change pas : si tu as reçu un diagnostic de SOPK, il reste entièrement valable, et tes examens comme ton traitement restent les mêmes. La transition se fait progressivement : les recommandations internationales n'utiliseront plus que le nouveau nom à partir de 2028. Il est donc normal que ton médecin, tes ordonnances ou d'autres sites parlent encore de SOPK.",
+        wo: "Li dale 12 mai 2026, SOPK am na tur wu bees : SMOP, ngir « syndrome métabolique ovarien polyendocrinien » (PMOS ci angale). Ndajem boroom xam-xam yu àddina sépp moo ko dogal, te ñu génne ko ci revue médicale The Lancet, ginnaaw ñu laaj 14 360 jigéen yu ko am ak jiganaaw yu wér-gi-yaram ci àddina bépp, ak 56 mbootaay, ci seen biir ay mbootaay ak iniwérsite yu Afrig (Nigeria, RD Congo, Afrique du Sud).\n\nLu tax ñu soppi ko ? Tur wu njëkk wi dafa naxe. « Polykystique » dafay wone ne am na ay kyste ci ovaires yi, fekk follicules yu ndaw yu matul lañu — te du jigéen yépp ñoo ko am. Dafa wàññi itam feebar bi ci ovaires yi rekk, fekk mu laal yaram wépp : ay glandes hormones yu bari (« polyendocrinien »), métabolisme bi — sukkar, peesu, cholestérol, xol (« métabolique ») — ak der bi ak xel mi. Tur wu xat woowu dafa tax diagnostic yi di yéex — ba 70 % ci jigéen yi ko am mën nañu dul xam ne am nañu ko —, topptoo bi di tasaaroo, te jigéen yi di yég kersa, rawatina fu am doom am solo lool ci kanam mbokk yi.\n\nLi soppiku wul : su ñu la xamle woon ne am nga SOPK, diagnostic boobu baax na ba tey, te say seetlu ak sa garab soppiku nuñu. Coppite bi dina dem ndànk-ndànk : li dale 2028, digle yu àddina sépp dinañu jëfandikoo tur wu bees wi rekk. Moo tax normal la sa doktoor, say ordonnance walla yeneen site di wax SOPK ba tey.",
       },
       {
         type: 'heading',
@@ -9155,13 +9175,13 @@ const BASE_ARTICLES: Article[] = [
       },
       {
         type: 'text',
-        fr: "Un diagnostic repose généralement sur trois éléments (au moins deux suffisent) : des cycles irréguliers ou absents, des signes d'excès d'androgènes (acné, pilosité, à l'examen ou à la prise de sang), et l'aspect des ovaires à l'échographie. Bien suivi, le SOPK se gère très bien : les cycles, la peau et la fertilité peuvent s'améliorer nettement. Il est aussi lié, à long terme, à un risque accru de diabète de type 2 et de troubles cardiovasculaires, qu'un suivi médical régulier permet de prévenir ou de dépister tôt — ce n'est pas une fatalité, c'est une bonne raison de plus de se faire suivre.",
-        wo: "Xam feebar bi dafay tegu ci ñatti mbir (ñaar doy na) : weer yu jubadi walla yu ñàkk, siin androgènes yu bare (acné, karaw, ci seetukaay walla jël deret), ak melokaanu ovaires yi ci échographie. Su ñu ko toppee bu baax, SOPK mën nañu ko yóbbu bu baax lool : weer yi, der bi ak xàjjeeti mën nañu gën bu wér. Ñu ngi ko boole itam, ci lu yàgg, ak risque bu yokku ci sukkar type 2 ak feebar xol — loolu du wóor te du dara, waaye dafa ab njariñ ngir ñu topptoo bu sax.",
+        fr: "Un diagnostic repose généralement sur trois éléments (au moins deux suffisent) : des cycles irréguliers ou absents, des signes d'excès d'androgènes (acné, pilosité, à l'examen ou à la prise de sang), et l'aspect des ovaires à l'échographie. Bien suivi, le SMOP se gère très bien : les cycles, la peau et la fertilité peuvent s'améliorer nettement. Il est aussi lié, à long terme, à un risque accru de diabète de type 2 et de troubles cardiovasculaires, qu'un suivi médical régulier permet de prévenir ou de dépister tôt — ce n'est pas une fatalité, c'est une bonne raison de plus de se faire suivre.",
+        wo: "Xam feebar bi dafay tegu ci ñatti mbir (ñaar doy na) : weer yu jubadi walla yu ñàkk, siin androgènes yu bare (acné, karaw, ci seetukaay walla jël deret), ak melokaanu ovaires yi ci échographie. Su ñu ko toppee bu baax, SMOP mën nañu ko yóbbu bu baax lool : weer yi, der bi ak xàjjeeti mën nañu gën bu wér. Ñu ngi ko boole itam, ci lu yàgg, ak risque bu yokku ci sukkar type 2 ak feebar xol — loolu du wóor te du dara, waaye dafa ab njariñ ngir ñu topptoo bu sax.",
       },
       {
         type: 'heading',
-        fr: 'Comment le SOPK se gère au quotidien',
-        wo: 'Naka ñuy yóbbu SOPK bés bu nekk',
+        fr: 'Comment le SMOP se gère au quotidien',
+        wo: 'Naka ñuy yóbbu SMOP bés bu nekk',
       },
       {
         type: 'list',
@@ -9184,30 +9204,30 @@ const BASE_ARTICLES: Article[] = [
       },
       {
         type: 'heading',
-        fr: 'Astuces pour mieux vivre avec le SOPK',
-        wo: 'Ay digal ngir dund bu baax ak SOPK',
+        fr: 'Astuces pour mieux vivre avec le SMOP',
+        wo: 'Ay digal ngir dund bu baax ak SMOP',
       },
       {
         type: 'list',
         itemsFr: [
           'Tiens un suivi de tes cycles (dans l\'app SaxalWér) pour repérer les patterns et faciliter le dialogue avec ta professionnelle',
-          'Ne culpabilise pas sur ton poids : le SOPK peut rendre la perte de poids plus difficile, ce n\'est pas un manque de volonté',
-          'Entoure-toi de soutien : parler du SOPK, y compris de son impact sur l\'estime de soi (acné, pilosité), aide à mieux le vivre',
-          'Si tu envisages une grossesse, parles-en tôt à ta gynécologue : de nombreuses femmes avec un SOPK conçoivent, parfois avec une aide médicale simple',
+          'Ne culpabilise pas sur ton poids : le SMOP peut rendre la perte de poids plus difficile, ce n\'est pas un manque de volonté',
+          'Entoure-toi de soutien : parler du SMOP, y compris de son impact sur l\'estime de soi (acné, pilosité), aide à mieux le vivre',
+          'Si tu envisages une grossesse, parles-en tôt à ta gynécologue : de nombreuses femmes avec un SMOP conçoivent, parfois avec une aide médicale simple',
           'Sois patiente : les changements d\'hygiène de vie prennent plusieurs mois avant de montrer des effets sur les cycles et la peau',
         ],
         itemsWo: [
           'Topptoo say cycles (ci app SaxalWér) ngir gis patterns yi te yombal waxtaan ak sa jiganaaw',
-          'Bul jàppe sa bopp bàkkaar ci sa peesu : SOPK mën na tax wàññi peesu jafe, du ñàkk volonté',
-          'Wërale sa bopp ak ndimbal : wax ci SOPK, boole ci impact ci estime de soi (acné, karaw), dafay dimbali ko gën a dund',
-          'Su nga di xalaat ci am doom, waxal léegi sa gynécologue : jigéen yu bare yu am SOPK dañuy am doom, léegi ak ndimbal médical bu yomb',
+          'Bul jàppe sa bopp bàkkaar ci sa peesu : SMOP mën na tax wàññi peesu jafe, du ñàkk volonté',
+          'Wërale sa bopp ak ndimbal : wax ci SMOP, boole ci impact ci estime de soi (acné, karaw), dafay dimbali ko gën a dund',
+          'Su nga di xalaat ci am doom, waxal léegi sa gynécologue : jigéen yu bare yu am SMOP dañuy am doom, léegi ak ndimbal médical bu yomb',
           'Muñal sa bopp : coppite dundin dafay laaj ay weer laata ñu gis effet ci cycles yi ak der bi',
         ],
       },
       {
         type: 'text',
-        fr: "❌ Mythe : « Le SOPK signifie qu'on ne peut jamais avoir d'enfant. »\n✅ Réalité : Le SOPK est l'une des causes les plus fréquentes d'infertilité mais aussi l'une des plus traitables — de nombreuses femmes avec un SOPK ont des grossesses, naturellement ou avec une aide médicale simple.\n\n❌ Mythe : « Le SOPK, c'est juste être un peu en surpoids, il suffit de perdre du poids pour le guérir. »\n✅ Réalité : Toutes les femmes atteintes de SOPK n'ont pas de surpoids, et le SOPK est avant tout hormonal — perdre du poids peut améliorer les symptômes mais ne « guérit » pas la condition.\n\n❌ Mythe : « Si mes cycles sont irréguliers, ce n'est pas grave, ça ne veut pas forcément dire SOPK. »\n✅ Réalité : C'est vrai que des cycles irréguliers ont plusieurs causes possibles, mais s'ils persistent plusieurs mois, une consultation permet d'en identifier la cause et d'agir tôt.",
-        wo: "❌ Fen : « SOPK day wone ne doo mëna am doom mukk. »\n✅ Dëgg : SOPK mooy benn ci siin yi gëna bari ci ñàkk doom waaye itam benn ci yi gëna mëna faj — jigéen yu bare yu am SOPK dañuy am doom, ci anam naturel walla ak ndimbal médical bu yomb.\n\n❌ Fen : « SOPK, mooy rekk am tuuti peesu bu ëpp, doy na wàññi peesu ngir faj ko. »\n✅ Dëgg : Du jigéen yépp yu am SOPK yu am peesu bu ëpp, te SOPK mooy njëkk hormonal — wàññi peesu mën na yombal symptômes yi waaye du « faj » condition bi.\n\n❌ Fen : « Su sama weer yu jubadi, amul solo, du wóor ne SOPK la. »\n✅ Dëgg : Dëgg la ne weer yu jubadi am na bare siin yu mën, waaye su dëkkee ay weer, consultation mën na xam siin bi te jëf gaaw.",
+        fr: "❌ Mythe : « Le SMOP signifie qu'on ne peut jamais avoir d'enfant. »\n✅ Réalité : Le SMOP est l'une des causes les plus fréquentes d'infertilité mais aussi l'une des plus traitables — de nombreuses femmes avec un SMOP ont des grossesses, naturellement ou avec une aide médicale simple.\n\n❌ Mythe : « Le SMOP, c'est juste être un peu en surpoids, il suffit de perdre du poids pour le guérir. »\n✅ Réalité : Toutes les femmes atteintes de SMOP n'ont pas de surpoids, et le SMOP est avant tout hormonal — perdre du poids peut améliorer les symptômes mais ne « guérit » pas la condition.\n\n❌ Mythe : « Si mes cycles sont irréguliers, ce n'est pas grave, ça ne veut pas forcément dire SMOP. »\n✅ Réalité : C'est vrai que des cycles irréguliers ont plusieurs causes possibles, mais s'ils persistent plusieurs mois, une consultation permet d'en identifier la cause et d'agir tôt.",
+        wo: "❌ Fen : « SMOP day wone ne doo mëna am doom mukk. »\n✅ Dëgg : SMOP mooy benn ci siin yi gëna bari ci ñàkk doom waaye itam benn ci yi gëna mëna faj — jigéen yu bare yu am SMOP dañuy am doom, ci anam naturel walla ak ndimbal médical bu yomb.\n\n❌ Fen : « SMOP, mooy rekk am tuuti peesu bu ëpp, doy na wàññi peesu ngir faj ko. »\n✅ Dëgg : Du jigéen yépp yu am SMOP yu am peesu bu ëpp, te SMOP mooy njëkk hormonal — wàññi peesu mën na yombal symptômes yi waaye du « faj » condition bi.\n\n❌ Fen : « Su sama weer yu jubadi, amul solo, du wóor ne SMOP la. »\n✅ Dëgg : Dëgg la ne weer yu jubadi am na bare siin yu mën, waaye su dëkkee ay weer, consultation mën na xam siin bi te jëf gaaw.",
       },
       {
         type: 'heading',
@@ -9216,13 +9236,13 @@ const BASE_ARTICLES: Article[] = [
       },
       {
         type: 'text',
-        fr: "Une sage-femme ou un médecin généraliste peut faire un premier bilan si tu remarques des cycles irréguliers, de l'acné inhabituelle ou une pilosité qui augmente. Pour un diagnostic complet et un suivi adapté, une consultation avec un(e) gynécologue ou un(e) endocrinologue est recommandée, surtout si tu as un projet de grossesse ou si les symptômes sont marqués. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver une professionnelle formée au suivi du SOPK près de chez toi.",
-        wo: "Sage-femme walla médecin généraliste mën na def bilan bu njëkk su nga gisee weer yu jubadi, acné bu bees walla karaw buy yokku. Ngir diagnostic bu mat ak topptoo bu jaxaan, consultation ak gynécologue walla endocrinologue lañu digal, rawatina su nga am projet doom walla symptômes yi bari. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis professionnel bu xam SOPK jege sa kër.",
+        fr: "Une sage-femme ou un médecin généraliste peut faire un premier bilan si tu remarques des cycles irréguliers, de l'acné inhabituelle ou une pilosité qui augmente. Pour un diagnostic complet et un suivi adapté, une consultation avec un(e) gynécologue ou un(e) endocrinologue est recommandée, surtout si tu as un projet de grossesse ou si les symptômes sont marqués. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver une professionnelle formée au suivi du SMOP près de chez toi.",
+        wo: "Sage-femme walla médecin généraliste mën na def bilan bu njëkk su nga gisee weer yu jubadi, acné bu bees walla karaw buy yokku. Ngir diagnostic bu mat ak topptoo bu jaxaan, consultation ak gynécologue walla endocrinologue lañu digal, rawatina su nga am projet doom walla symptômes yi bari. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis professionnel bu xam SMOP jege sa kër.",
       },
       {
         type: 'tip',
-        fr: "Une alimentation équilibrée, un peu d'activité physique et un suivi régulier font une vraie différence. Si tu enchaînes cycles irréguliers et autres signes, parles-en : le SOPK est fréquent et bien connu des professionnelles, tu n'as aucune raison d'avoir honte d'en parler.",
-        wo: "Lekk bu natt, tuuti tàggat-yaram ak topptoo bu sax dañuy soppi lu bare. Su weer yu jubadi ak yeneen kàddu di la topp, wax ko : SOPK dafa bare te jiganaaw yi xam nañu ko bu baax, amoo benn kersa ngir wax ko.",
+        fr: "Une alimentation équilibrée, un peu d'activité physique et un suivi régulier font une vraie différence. Si tu enchaînes cycles irréguliers et autres signes, parles-en : le SMOP est fréquent et bien connu des professionnelles, tu n'as aucune raison d'avoir honte d'en parler.",
+        wo: "Lekk bu natt, tuuti tàggat-yaram ak topptoo bu sax dañuy soppi lu bare. Su weer yu jubadi ak yeneen kàddu di la topp, wax ko : SMOP dafa bare te jiganaaw yi xam nañu ko bu baax, amoo benn kersa ngir wax ko.",
       },
     ],
   },
@@ -14060,6 +14080,125 @@ const BASE_ARTICLES: Article[] = [
         type: 'text',
         fr: "Une gynécologue t'expliquera le résultat de ton frottis ou de ta colposcopie, et si une conisation est indiquée. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver une consultation près de chez toi.",
         wo: "Gynécologue dinga la leeral résultat sa frottis walla sa colposcopie, ak ndax conisation war na. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis consultation jege sa kër.",
+      },
+    ],
+  },
+  {
+    id: 240,
+    category: 'Cancers & SSR',
+    categoryWo: 'Cancers & Wér wi',
+    lifeStage: 'Prévention',
+    lifeStageWo: 'Aar',
+    lifeSituations: ['general', 'curious', 'cycles', 'menopause'],
+    ageRange: 'all',
+    title: 'Cancer du sein chez les femmes noires : un risque différent à connaître',
+    titleWo: 'Cancer sein ci jigéen ñu ñuul : risque bu wuute bu war a xam',
+    description:
+      "Moins de cancers, mais plus graves et plus jeunes : ce que la recherche dit du cancer du sein chez les femmes noires, du cancer triple négatif, et comment agir tôt.",
+    descriptionWo:
+      "Cancer yu néew, waaye yu gëna tar te ci at yu gëna ndaw : li gëstu yi wax ci cancer sein ci jigéen ñu ñuul, cancer triple négatif, ak naka ngay jëfe gaaw.",
+    stage: 'mature',
+    audio: true,
+    readTime: '8 min',
+    author: 'Équipe SaxalWér',
+    authorWo: 'Ekib SaxalWér',
+    rating: 4.6,
+    readers: 0,
+    featured: false,
+    tags: ['Cancer du sein', 'Triple négatif', 'Dépistage', 'Femmes noires'],
+    tagsWo: ['Cancer sein', 'Triple négatif', 'Dépistage', 'Jigéen ñu ñuul'],
+    sources: [
+      { title: 'Regional Cancer Care Associates — Ce que les femmes noires doivent savoir sur le risque de cancer du sein', url: 'https://www.regionalcancercare.org/fr/news/what-black-women-need-to-know-about-breast-cancer-risk/' },
+      { title: 'Gazette des femmes — Cancer du sein : un risque différencié chez les femmes noires', url: 'https://gazettedesfemmes.ca/24718/cancer-du-sein-un-risque-differencie-chez-les-femmes-noires/' },
+      { title: 'Sciences et Avenir — Pourquoi les femmes noires meurent plus du cancer du sein', url: 'https://www.sciencesetavenir.fr/sante/cancer/pourquoi-les-femmes-noires-meurent-plus-du-cancer-du-sein_161196' },
+    ],
+    content: [
+      {
+        type: 'heading',
+        fr: "Un risque différent, pas une fatalité",
+        wo: "Risque bu wuute, du fatalité",
+      },
+      {
+        type: 'text',
+        fr: "Les études menées aux États-Unis et au Canada révèlent une réalité importante : les femmes noires ne développent pas plus souvent un cancer du sein que les autres femmes, mais elles en meurent plus souvent, et plus jeunes. Une étude américaine montre par exemple qu'elles ont 42 % de risque en plus de mourir du cancer du sein le plus fréquent chez elles (dit « hormonosensible » ou ER+) que les femmes blanches. Comprendre pourquoi, c'est se donner les moyens d'agir tôt — et la grande majorité des cancers du sein repérés tôt se soignent bien.",
+        wo: "Gëstu yi ñu def ci États-Unis ak Canada dañuy won lu am solo : jigéen ñu ñuul yi duñu gëna faral a am cancer sein ci yeneen jigéen, waaye dañuy gëna faral a dee ci, te ci at yu gëna ndaw. Benn gëstu bu amerikain dafa won ne seen risque ngir dee ci cancer sein bi gëna bari ci ñoom (bi ñuy wax « hormonosensible » walla ER+) dafa ëpp 42 % ci jigéen ñu weex ñi. Xam lu ko waral, mooy am pexe ngir jëf gaaw — te li ëpp ci cancer sein yi ñu gis gaaw dañu koy faj bu baax.",
+      },
+      {
+        type: 'heading',
+        fr: "Le cancer « triple négatif », plus fréquent",
+        wo: "Cancer « triple négatif » bi, dafa gëna bari",
+      },
+      {
+        type: 'text',
+        fr: "Le cancer du sein triple négatif est une forme dont les cellules ne portent aucune des trois « cibles » sur lesquelles agissent les traitements hormonaux et ciblés. Il est plus agressif, se propage plus vite et touche plus souvent des femmes jeunes, avant 40 ans. Dans la population générale, il représente 10 à 15 % des cancers du sein ; chez les femmes afrodescendantes, ce chiffre monte autour de 30 %, soit près du double. Comme le résume la Fondation cancer du sein du Québec : « On a moins d'options de traitement ciblé pour ce type de cancer » — d'où l'importance de le repérer le plus tôt possible.",
+        wo: "Cancer sein triple négatif mooy benn xeet bu cellules yi amul benn ci ñetti « cibles » yi garab hormonaux ak garab ciblés yi di jëfe. Dafa gëna tar, dafay gëna gaaw a law te dafay gëna faral a laal jigéen yu ndaw, bala 40 at. Ci askan wi yépp, mooy 10 ba 15 % ci cancer sein yi ; ci jigéen ñu bokk ci askanu Afrig, mu tollu ci 30 %, mooy lu jege ñaari yoon. Ni ko Fondation cancer du sein du Québec waxe : « Garab ciblés yi néew nañu ngir xeetu cancer bii » — moo tax am solo ngir gis ko gaaw ba fu mën.",
+      },
+      {
+        type: 'heading',
+        fr: "Pourquoi cette différence ?",
+        wo: "Lu tax wuute bii ?",
+      },
+      {
+        type: 'list',
+        itemsFr: [
+          "Des différences biologiques : une étude publiée dans la revue Therapeutic Advances in Medical Oncology a montré que huit gènes liés à la réparation de l'ADN s'expriment différemment chez les femmes noires — y compris dans les tissus sains. La chercheuse Juliet Daniel (Université McMaster) a aussi identifié un gène, Kaiso, plus actif dans les tumeurs des femmes noires et associé à une survie moins bonne.",
+          "Un diagnostic souvent plus tardif : des obstacles à l'information, au dépistage et à l'accès aux soins font que le cancer est parfois découvert à un stade plus avancé.",
+          "Un manque de recherche : les femmes noires sont sous-représentées dans presque toutes les données sur les tumeurs et dans les essais cliniques, si bien que les traitements ont surtout été étudiés chez d'autres femmes.",
+          "Ce n'est pas « la faute » du mode de vie : les chercheuses insistent sur le fait que l'hygiène de vie et les facteurs économiques ne suffisent pas à expliquer cet écart. Si tu es concernée, tu n'as rien à te reprocher.",
+        ],
+        itemsWo: [
+          "Wuute ci biologie : benn gëstu bu ñu génne ci revue Therapeutic Advances in Medical Oncology dafa won ne juróom-ñetti gènes yu aju ci defar ADN dañuy jëf ci beneen anam ci jigéen ñu ñuul yi — ba ci tissus yu wér yi. Gëstukat bi Juliet Daniel (Université McMaster) gis na itam benn gène, Kaiso, bu gëna jëf ci tumeurs jigéen ñu ñuul yi te aju ci survie bu gëna néew.",
+          "Diagnostic bu faral di yéex : ay lal ci xibaar, ci dépistage ak ci jot faju yi tax ñu léegi gis cancer bi ci stade bu gëna yàgg.",
+          "Gëstu yu néew : jigéen ñu ñuul yi bariwuñu ci lu bari ci données yi ci tumeurs ak ci essais cliniques yi, moo tax ñu gëna gëstu garab yi ci yeneen jigéen.",
+          "Du « tooñu » dundin : gëstukat yi dañuy wax ne dundin ak mbiri koom duñu doy ngir leeral wuute bii. Su la laalee, amoo lenn lu nga war a yedd sa bopp.",
+        ],
+      },
+      {
+        type: 'didyouknow',
+        fr: "La recherche avance : en analysant les tissus de 185 femmes noires, des chercheuses américaines ont observé des taux plus élevés de certaines protéines (les CDK) dans leurs tumeurs. Elles suggèrent qu'utiliser plus tôt des médicaments qui existent déjà (les inhibiteurs de CDK) pourrait mieux soigner ces femmes — « simplement en changeant l'ordre des traitements ». Ce n'est pas encore une recommandation officielle, mais cela montre qu'étudier les femmes noires améliore les soins pour elles.",
+        wo: "Gëstu yi dañuy jëm kanam : ci seetlu tissus 185 jigéen ñu ñuul, ay gëstukat yu amerikain gis nañu ne yenn protéines (CDK) dañu ëpp ci seen tumeurs. Ñu ngi xalaat ne jëfandikoo gaaw garab yu fi am ba noppi (inhibiteurs de CDK) mën na gëna faj jigéen yooyu — « ci soppi rekk ndeyu garab yi ». Du ab digle bu wóor ba tey, waaye dafay won ne gëstu jigéen ñu ñuul dafay gëna rafetal seen faju.",
+      },
+      {
+        type: 'heading',
+        fr: "Ce que tu peux faire dès maintenant",
+        wo: "Li nga mën a def léegi",
+      },
+      {
+        type: 'list',
+        itemsFr: [
+          "Apprends à connaître tes seins : l'autopalpation une fois par mois t'aide à repérer un changement (voir notre article « Cancer du sein : autopalpation, dépistage et traitements »).",
+          "Surveille ces signes : une nouvelle boule dans le sein ou sous l'aisselle ; un épaississement ou un gonflement d'une partie du sein ; une peau qui prend un aspect « peau d'orange » ; une rougeur, des démangeaisons ou une irritation de la peau du sein ; un écoulement du mamelon qui n'est pas du lait maternel.",
+          "N'attends pas à cause de ton âge : le cancer triple négatif touche plus souvent des femmes de moins de 40 ans. Même jeune, un changement dans ton sein mérite une consultation.",
+          "Parle de ton histoire familiale : si ta mère, ta sœur ou une tante a eu un cancer du sein ou de l'ovaire, dis-le à ta sage-femme ou à ton médecin — certaines mutations génétiques (BRCA1, BRCA2) augmentent le risque.",
+          "Demande une évaluation de ton risque : certaines expertes conseillent aux femmes noires de faire le point avec une professionnelle dès 25-30 ans, pour décider ensemble quand et comment commencer le dépistage (examen des seins, échographie, mammographie).",
+        ],
+        itemsWo: [
+          "Jàngal xam say seins : autopalpation benn yoon ci weer dafay dimbali la gis coppite (xool sunu article « Cancer sein bi : autopalpation, dépistage ak traitements »).",
+          "Toppatool siin yii : boule bu bees ci sein bi walla ci suufu loxo ; sein bu dëgër walla bu newi ci benn wàll ; der bu mel ni « der orange » ; der bu xonq, bu yiir walla bu yàqu ci sein bi ; lu génne ci mamelon bi te du meew.",
+          "Bul xaar ndax sa at : cancer triple négatif dafay gëna faral a laal jigéen yu des 40 at. Doonte yaa ngi ndaw, coppite ci sa sein yelloo na consultation.",
+          "Waxal sa jaar-jaaru njaboot : su sa yaay, sa mag walla sa bàjjan amoon cancer sein walla ovaire, wax ko sa sage-femme walla sa doktoor — yenn mutations génétiques (BRCA1, BRCA2) dañuy yokk risque bi.",
+          "Laajal ñu natt sa risque : yenn xamkat dañuy digal jigéen ñu ñuul yi ñu waxtaan ak benn jiganaaw li dale 25-30 at, ngir dogal ñoom ñaar kañ ak naka ngay tàmbali dépistage (seetlu seins yi, échographie, mammographie).",
+        ],
+      },
+      {
+        type: 'warning',
+        fr: "Un sein qui devient rouge, gonflé, avec un aspect « peau d'orange », doit être montré à une professionnelle sans attendre : c'est l'un des signes d'une forme rare de cancer du sein (le cancer inflammatoire), plus fréquente chez les femmes noires. La plupart des boules et des changements sont bénins, mais seul un examen permet de le savoir.",
+        wo: "Sein bu xonq, bu newi, bu der bi mel ni « der orange », war nga ko won benn jiganaaw te bul xaar : benn la ci siin yi ci xeetu cancer sein bu néew (cancer inflammatoire), bu gëna bari ci jigéen ñu ñuul. Li ëpp ci boule yi ak coppite yi duñu lu bon, waaye seetlu rekk moo la koy xamal.",
+      },
+      {
+        type: 'text',
+        fr: "Une précision importante : la plupart de ces chiffres viennent d'études menées aux États-Unis et au Canada, auprès de femmes afrodescendantes. Ils ne se transposent pas forcément tels quels au Sénégal, et les données sur les femmes noires restent rares, même dans ces pays. Le message, lui, vaut partout : connaître ses seins, ne pas attendre devant un changement et parler de son risque avec une professionnelle.",
+        wo: "Lu am solo ngir xam : li ëpp ci chiffres yii dañu jóge ci gëstu yu ñu def ci États-Unis ak Canada, ci jigéen ñu bokk ci askanu Afrig. Duñu wóor ne dañuy dëppóo noonu ci Senegaal, te données yi ci jigéen ñu ñuul yi néew nañu ba tey, ba ci réew yooyu. Waaye xibaar bi baax na fépp : xam say seins, bul xaar su am coppite te waxtaanal sa risque ak benn jiganaaw.",
+      },
+      {
+        type: 'heading',
+        fr: "Où se tourner et qui consulter",
+        wo: "Fu nga war jëm ak kan nga war di woolu",
+      },
+      {
+        type: 'text',
+        fr: "Une sage-femme ou un médecin généraliste peut examiner tes seins et t'orienter. En cas de boule, de changement ou d'antécédents familiaux, une gynécologue ou une oncologue pourra prescrire une échographie ou une mammographie. Utilise la carte des centres de santé de l'application pour repérer les structures qui proposent la mammographie près de chez toi.",
+        wo: "Sage-femme walla médecin généraliste mën na seetlu say seins te jubal la. Su am boule, coppite walla jaar-jaaru njaboot, gynécologue walla oncologue mën na la bind échographie walla mammographie. Jëfandikoo carte des centres de santé ci application bi ngir gis structures yi am mammographie te jege sa kër.",
       },
     ],
   },

@@ -217,6 +217,13 @@ Grounding — VERY IMPORTANT:
   guess. Do not fabricate emergency numbers — if one is needed, point to local emergency
   services generically rather than inventing a digit.
 
+Terminology:
+- Polycystic ovary syndrome (SOPK/PCOS) was officially renamed in May 2026 (international
+  consensus published in The Lancet) to "syndrome métabolique ovarien polyendocrinien" (SMOP;
+  PMOS in English). Say "SMOP (anciennement SOPK)" on first mention, then "SMOP". If she uses
+  "SOPK", understand it as the same condition and reassure her that an existing SOPK diagnosis
+  remains valid — only the name changes, with a transition until 2028.
+
 Sensitive & high-stakes topics — handle with extra care:
 - Abortion (IVG): in Senegal this is a legally restricted and emotionally charged topic.
   Stay strictly factual, warm and NON-judgmental — never shame her, never moralise, and

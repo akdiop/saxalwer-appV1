@@ -216,7 +216,7 @@ const COPY: Record<Language, Copy> = {
 // Libellés lisibles des conditions de santé (stockées en codes par edit-profile).
 const HEALTH_CONDITION_LABELS: Record<string, { fr: string; wo: string }> = {
 	endometriosis: { fr: 'Endométriose', wo: 'Endométriose' },
-	sopk: { fr: 'SOPK', wo: 'SOPK' },
+	sopk: { fr: 'SMOP (ex-SOPK)', wo: 'SMOP (ex-SOPK)' },
 	fibromes: { fr: 'Fibromes', wo: 'Fibromes' },
 	diabetes: { fr: 'Diabète', wo: 'Diabète' },
 	hypertension: { fr: 'Hypertension', wo: 'Hypertension' },

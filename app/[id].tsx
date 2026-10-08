@@ -588,6 +588,16 @@ export default function ArticleDetailScreen() {
                     <GlossaryText text={text} language={language} style={styles.tipText} allowedTerms={glossaryAllowed[index]?.text} showInlineDefinitions={showInlineDefinitions} />
                   </View>
                 )}
+
+                {section.type === 'didyouknow' && !!text && (
+                  <View style={styles.didYouKnowCard}>
+                    <View style={styles.didYouKnowLabelRow}>
+                      <Ionicons name="bulb-outline" size={14} color={BASE.copper} />
+                      <Text style={styles.didYouKnowLabel}>{wo ? 'Ndax xam nga ?' : 'Le saviez-vous ?'}</Text>
+                    </View>
+                    <GlossaryText text={text} language={language} style={styles.tipText} allowedTerms={glossaryAllowed[index]?.text} showInlineDefinitions={showInlineDefinitions} />
+                  </View>
+                )}
               </View>
             );
           })}
@@ -1137,6 +1147,22 @@ const styles = StyleSheet.create({
     fontSize: 15,
     lineHeight: 25,
     color: BASE.cocoa,
+  },
+  didYouKnowCard: {
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: 'rgba(181,98,42,0.22)',
+    backgroundColor: 'rgba(181,98,42,0.07)',
+    paddingHorizontal: 18,
+    paddingVertical: 16,
+  },
+  didYouKnowLabelRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 8 },
+  didYouKnowLabel: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: BASE.copper,
+    textTransform: 'uppercase',
+    letterSpacing: 1,
   },
   tagsWrap: {
     marginTop: 18,

@@ -102,114 +102,11 @@ const THEMES: ThemeOption[] = [
 const LANGUAGES_FILTER = ['Tous', 'Wolof', 'Français', 'Sérère', 'Peul', 'Anglais'];
 
 export const DOCTORS: Doctor[] = [
-  // Entrées 1-11 : profils d'exemple illustrant la diversité des
-  // spécialités avant que des données réelles ne soient disponibles pour
-  // Sage-femme et Psychologie. Contrairement aux entrées suivantes, aucun
-  // numéro, note, distance, horaire ou langue n'est inventé ici — inventer
-  // un numéro plausible pour un nom réaliste serait risqué (numéro erroné
-  // associé à une vraie personne homonyme).
-  {
-    id: 1,
-    name: 'Dr. Aissatou Diallo',
-    specialty: 'Gynécologie',
-    location: 'Dakar - Plateau',
-    themes: ['cycle', 'grossesse', 'contraception', 'ist'],
-    identityVerified: false,
-    contactVerified: false,
-  },
-  {
-    id: 2,
-    name: 'Mme. Fatou Sall',
-    specialty: 'Sage-femme',
-    location: 'Dakar - Medina',
-    themes: ['grossesse', 'cycle', 'contraception'],
-    identityVerified: false,
-    contactVerified: false,
-  },
-  {
-    id: 3,
-    name: 'Dr. Khady Ndiaye',
-    specialty: 'Endocrinologie / Nutrition',
-    location: 'Dakar - Almadies',
-    themes: ['menopause', 'fertilite', 'cycle'],
-    identityVerified: false,
-    contactVerified: false,
-  },
-  {
-    id: 4,
-    name: 'Dr. Marie-Claire Faye',
-    specialty: 'Psychologie',
-    location: 'Dakar - Mermoz',
-    themes: ['mental', 'grossesse'],
-    identityVerified: false,
-    contactVerified: false,
-  },
-  {
-    id: 5,
-    name: 'Dr. Aminata Toure',
-    specialty: 'Médecine générale',
-    location: 'Dakar - Ouakam',
-    themes: ['cycle', 'ist', 'contraception'],
-    identityVerified: false,
-    contactVerified: false,
-  },
-  {
-    id: 6,
-    name: 'Mme. Mariama Ba',
-    specialty: 'Endocrinologie / Nutrition',
-    location: 'Dakar - Point E',
-    themes: ['grossesse', 'menopause', 'fertilite'],
-    identityVerified: false,
-    contactVerified: false,
-  },
-  {
-    id: 7,
-    name: 'Dr. Yaye Soukeye Diop',
-    specialty: 'Gynécologie',
-    location: 'Dakar - Sacre-Coeur',
-    themes: ['cycle', 'grossesse', 'ist', 'fertilite', 'contraception'],
-    identityVerified: false,
-    contactVerified: false,
-  },
-  {
-    id: 8,
-    name: 'Dr. Oumy Dieng',
-    specialty: 'Dermatologie',
-    location: 'Dakar - Fann',
-    themes: ['cycle', 'menopause'],
-    identityVerified: false,
-    contactVerified: false,
-  },
-  {
-    id: 9,
-    name: 'Dr. Awa Ndiaye',
-    specialty: 'Gynécologie',
-    location: 'Dakar',
-    themes: ['cycle', 'grossesse', 'contraception'],
-    identityVerified: false,
-    contactVerified: false,
-    womanProvider: true,
-  },
-  {
-    id: 10,
-    name: 'Mme Fatou Sow',
-    specialty: 'Psychologie',
-    location: 'Dakar',
-    themes: ['mental', 'vbg'],
-    identityVerified: false,
-    contactVerified: false,
-    womanProvider: true,
-  },
-  {
-    id: 11,
-    name: 'Dr. Moussa Ba',
-    specialty: 'Gynécologie',
-    location: 'Thiès',
-    themes: ['cycle', 'grossesse'],
-    identityVerified: false,
-    contactVerified: false,
-    womanProvider: false,
-  },
+  // Les entrées 1-11 (profils d'exemple fictifs illustrant la diversité des
+  // spécialités, jamais de personnes réelles) ont été retirées avant
+  // l'ouverture aux premières testeuses — les afficher à côté de vrais
+  // professionnels sourcés du tableau de l'Ordre risquait de faire croire
+  // à un annuaire complet alors que ces profils n'existent pas.
   // Entrées suivantes (id 12-29) : identité sourcée du tableau public de
   // l'Ordre des Médecins du Sénégal 2025 (spécialité Gynécologie-Obstétrique).
   // Aucun téléphone, horaire, note ou langue n'existe dans cette source :
