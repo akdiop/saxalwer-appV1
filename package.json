@@ -19,7 +19,8 @@
     "build:preview": "eas build --profile preview --platform all",
     "submit:ios": "eas submit --profile production --platform ios",
     "submit:android": "eas submit --profile production --platform android",
-    "test": "jest"
+    "test": "jest",
+    "sync:datalab": "node scripts/sync-datalab-shared.js"
   },
   "dependencies": {
     "@expo/vector-icons": "^15.0.3",

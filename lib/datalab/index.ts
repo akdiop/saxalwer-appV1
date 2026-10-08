@@ -18,17 +18,21 @@ import type { EventName, EventProps } from './events';
 import { createTracker, type ConsentSnapshot, type TrackOptions, type Transport } from './tracker';
 
 export * from './events';
+export type { ConsentSnapshot } from './tracker';
 
 export const DATALAB_ENABLED = false;
 
 export const ANALYTICS_CONSENT_KEY = 'saxalwer_analytics_consent_v1';
 export const RESEARCH_CONSENT_KEY = 'saxalwer_research_consent_v1';
-const CHATBOT_CONSENT_KEY = 'saxalwer_ai_consent_v1';
+export const CHATBOT_CONSENT_KEY = 'saxalwer_ai_consent_v1';
+/** Version de la notice de confidentialité à laquelle se rapportent les choix. */
+export const CONSENT_NOTICE_VERSION = 'v1';
 const ONBOARDING_ATTEMPT_KEY = 'saxalwer_datalab_onboarding_attempt';
 
 const consent: ConsentSnapshot = { analytics: false, chatbot: false, research: false };
 let uiLanguage: string = 'fr';
 let consentLoaded: Promise<void> | null = null;
+const consentListeners = new Set<(snapshot: ConsentSnapshot) => void>();
 
 const transport: Transport | null = null;
 
@@ -56,8 +60,7 @@ const loadConsent = () => {
         ]);
         consent.analytics = analytics === 'true';
         consent.research = research === 'true';
-        // Ne pas écraser un accord donné pendant la lecture (setChatbotConsent).
-        consent.chatbot = consent.chatbot || chatbot === 'true';
+        consent.chatbot = chatbot === 'true';
       } catch {
         // Lecture impossible : on reste sur « aucun consentement ».
       }
@@ -88,10 +91,91 @@ export const setDataLabLanguage = (language: string) => {
   uiLanguage = language;
 };
 
-/** Tenu à jour par l'écran chatbot quand l'accord chatbot est donné. */
-export const setChatbotConsent = (granted: boolean) => {
-  consent.chatbot = granted;
+// ---------------------------------------------------------------------------
+// Consentements — quatre niveaux distincts :
+//   1. app_terms : utilisation nécessaire de l'application (écran d'accueil) ;
+//   2. chatbot   : envoi des messages à l'assistante IA (fournisseur tiers) ;
+//   3. analytics : statistiques d'usage facultatives, DÉSACTIVÉES par défaut ;
+//   4. research  : participation volontaire à une étude, sur invitation
+//                  uniquement (le recueil relève du protocole, phase E).
+// Refuser 2, 3 ou 4 n'empêche aucune fonctionnalité essentielle.
+// ---------------------------------------------------------------------------
+
+const notifyConsent = () => {
+  const snapshot = { ...consent };
+  consentListeners.forEach((listener) => listener(snapshot));
 };
+
+export async function getConsentState(): Promise<ConsentSnapshot> {
+  await loadConsent();
+  return { ...consent };
+}
+
+export function subscribeConsent(listener: (snapshot: ConsentSnapshot) => void): () => void {
+  consentListeners.add(listener);
+  return () => {
+    consentListeners.delete(listener);
+  };
+}
+
+export async function hasAnalyticsConsent(): Promise<boolean> {
+  await loadConsent();
+  return consent.analytics;
+}
+
+// Collecte désactivée : rien ne doit être écrit, on efface seulement ce qui
+// subsisterait d'une version antérieure.
+const purgeAfterWithdrawal = (scope: 'analytics' | 'research') =>
+  (DATALAB_ENABLED ? tracker.applyConsentWithdrawal(scope) : tracker.purgeAll()).catch(() => undefined);
+
+const recordConsentChange = (scope: 'chatbot' | 'analytics' | 'research', granted: boolean) => {
+  trackEvent('privacy_consent_changed', { scope, granted, notice_version: CONSENT_NOTICE_VERSION });
+};
+
+/** Statistiques facultatives. Le retrait purge immédiatement ce qui est en attente. */
+export async function setAnalyticsConsent(granted: boolean): Promise<void> {
+  await loadConsent();
+  if (granted) {
+    await AsyncStorage.setItem(ANALYTICS_CONSENT_KEY, 'true');
+  } else {
+    await AsyncStorage.removeItem(ANALYTICS_CONSENT_KEY);
+  }
+  const changed = consent.analytics !== granted;
+  consent.analytics = granted;
+  if (!granted) {
+    await purgeAfterWithdrawal('analytics');
+  }
+  if (changed) recordConsentChange('analytics', granted);
+  notifyConsent();
+}
+
+/** Accord pour l'assistante IA. Le retrait réaffiche la notice avant tout nouvel envoi. */
+export async function setChatbotConsent(granted: boolean): Promise<void> {
+  await loadConsent();
+  if (granted) {
+    await secureStorage.setItem(CHATBOT_CONSENT_KEY, 'true');
+  } else {
+    await secureStorage.removeItem(CHATBOT_CONSENT_KEY);
+  }
+  const changed = consent.chatbot !== granted;
+  consent.chatbot = granted;
+  if (changed) recordConsentChange('chatbot', granted);
+  notifyConsent();
+}
+
+/**
+ * Retrait de la participation à la recherche. L'accord lui-même ne peut être
+ * donné que par le parcours d'inclusion d'une étude validée (phase E).
+ */
+export async function withdrawResearchConsent(): Promise<void> {
+  await loadConsent();
+  await AsyncStorage.removeItem(RESEARCH_CONSENT_KEY);
+  const changed = consent.research;
+  consent.research = false;
+  await purgeAfterWithdrawal('research');
+  if (changed) recordConsentChange('research', false);
+  notifyConsent();
+}
 
 /**
  * Tentative d'onboarding : un identifiant temporaire partagé entre le début

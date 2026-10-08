@@ -229,6 +229,7 @@ export function createTracker(deps: TrackerDeps) {
           existing.count += 1;
         } else {
           state.aggregates.push({
+            counter_id: deps.uuid(),
             event: name,
             week_start: weekStart,
             ui_language: ctx.uiLanguage,

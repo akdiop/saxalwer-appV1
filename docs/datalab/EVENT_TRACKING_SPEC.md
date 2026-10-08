@@ -105,13 +105,13 @@ consentement (phase C) et un point d'ingestion serveur authentifié (phase C/D).
 2. **Lecture terminée** : un article assez court pour tenir à l'écran sans défilement ne
    déclenche pas `article_read_completed`.
 3. **Durée audio** : la tranche est estimée (≈ 150 mots/min ajustés à la vitesse de lecture).
-4. **Collectes antérieures** : `utils/articleReads.ts` et `utils/orientationStats.ts`
-   fonctionnent toujours sans consentement statistiques ; leur mise sous consentement relève de la
-   phase C.
+4. **Collectes antérieures** : traitées en phase C (compteur de lectures soumis au consentement
+   statistiques, envoi des statistiques d'orientation sensible supprimé). Voir
+   `docs/datalab/CONSENT_AND_SECURITY.md`.
 
 ## 6. Tests
 
-`npm test` — `__tests__/datalab/` (40 tests) : catalogue et absence de texte libre, interrupteur
+`npm test` — `__tests__/datalab/` (40 tests en phase B ; 96 au total avec la phase C) : catalogue et absence de texte libre, interrupteur
 global, consentement refusé et retiré, audit séparé, non-transmission de données sensibles,
 dédoublonnage (instance, période, anti-rebond, appels simultanés), hors ligne, lots, rejet
 partiel, conservation locale, taille de file, stockage corrompu, purge, et cohérence du code

@@ -370,6 +370,8 @@ export interface EventEnvelope {
 }
 
 export interface AggregateCounter {
+  /** Identifiant aléatoire du compteur, pour un envoi idempotent. */
+  counter_id: string;
   event: EventName;
   /** Lundi de la semaine ISO (AAAA-MM-JJ). */
   week_start: string;

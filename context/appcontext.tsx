@@ -343,15 +343,21 @@ const APP_LOCK_CODE_KEY = 'saxalwer_app_lock_code';
 // clair de `samawer_state` — l'historique de chat et les rendez-vous sont
 // déjà traités ainsi, ce contenu-là ne devrait pas rester le seul en clair.
 const SENSITIVE_STORAGE_KEY = 'samawer_sensitive_state';
+// Le profil (pathologies, grossesse, contraception, religion, situation
+// familiale, date de naissance...) est aussi une donnée de santé : il quitte
+// le blob en clair. Les installations existantes le migrent au premier
+// chargement (le profil en clair sert de repli tant que la tranche
+// sécurisée ne le contient pas, puis disparaît à la sauvegarde suivante).
 type SensitiveStateSlice = Pick<
 	AppState,
-	'journalEntries' | 'cycleData' | 'pregnancyData' | 'sensitiveOrientation'
+	'journalEntries' | 'cycleData' | 'pregnancyData' | 'sensitiveOrientation' | 'userProfile'
 >;
 const pickSensitiveSlice = (state: AppState): SensitiveStateSlice => ({
 	journalEntries: state.journalEntries,
 	cycleData: state.cycleData,
 	pregnancyData: state.pregnancyData,
 	sensitiveOrientation: state.sensitiveOrientation,
+	userProfile: state.userProfile,
 });
 
 const defaultState: AppState = {
@@ -740,7 +746,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 				// sensible" (VBG) ne partent PAS dans ce blob AsyncStorage en clair :
 				// ils sont sauvegardés séparément via secureStorage (effet dédié
 				// ci-dessous), pour ne pas rester lisibles en clair sur l'appareil.
-				const { journalEntries, cycleData, pregnancyData, sensitiveOrientation, ...rest } = state;
+				const { journalEntries, cycleData, pregnancyData, sensitiveOrientation, userProfile, ...rest } = state;
 				await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(rest));
 				hasWarnedPersistFailure.current = false;
 			} catch (error) {
@@ -807,6 +813,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		state.cycleData,
 		state.pregnancyData,
 		state.sensitiveOrientation,
+		state.userProfile,
 	]);
 
 	React.useEffect(() => {
@@ -1434,6 +1441,18 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		]);
 		await secureStorage.removeItem(APP_LOCK_CODE_KEY);
 		await secureStorage.removeItem(SENSITIVE_STORAGE_KEY);
+		// Historique d'actions, questions, symptômes déclarés et file de
+		// suggestions vivent dans le stockage sécurisé (trousseau natif), que
+		// multiRemove ci-dessus n'atteint pas.
+		for (const key of [
+			'saxalwer_tracked_actions',
+			'saxalwer_orientations',
+			'saxalwer_saved_questions',
+			'saxalwer_declared_symptoms',
+			'saxalwer_glossary_suggestions_pending',
+		]) {
+			await secureStorage.removeItem(key);
+		}
 		await purgeDataLab();
 		// L'historique de conversation avec l'Assistant IA (app/chat.tsx) est
 		// aussi une trace personnelle : sans ce removeItem, "Effacer mes

@@ -46,6 +46,7 @@ import {
 } from '../utils/chatAssistantApi';
 import {
     CHATBOT_VERSION,
+    getConsentState,
     latencyBand,
     newInstanceId,
     setChatbotConsent,
@@ -89,10 +90,6 @@ const QUICK_ACTIONS: {
 
 const CHAT_HISTORY_KEY = 'saxalwer_chat_history';
 const CHAT_HISTORY_MAX_MESSAGES = 60;
-// Consentement explicite au traitement des messages par une IA tierce, exigé
-// une seule fois (donnée de santé → base légale nécessaire). Le versionnage de
-// la clé permettra de redemander le consentement si la politique change.
-const AI_CONSENT_KEY = 'saxalwer_ai_consent_v1';
 
 const C = {
   deepGreen: '#1A3C34',
@@ -2288,10 +2285,9 @@ export default function ChatScreen() {
   // bloquante est affichée avant de pouvoir écrire à l'assistante.
   useEffect(() => {
     let cancelled = false;
-    secureStorage
-      .getItem(AI_CONSENT_KEY)
-      .then((value) => {
-        if (!cancelled) setAiConsent(value === 'true');
+    getConsentState()
+      .then((snapshot) => {
+        if (!cancelled) setAiConsent(snapshot.chatbot);
       })
       .catch(() => {
         if (!cancelled) setAiConsent(false);
@@ -2303,14 +2299,12 @@ export default function ChatScreen() {
 
   const acceptAiConsent = useCallback(() => {
     setAiConsent(true);
-    secureStorage.setItem(AI_CONSENT_KEY, 'true').catch(() => undefined);
-    trackEvent('privacy_consent_changed', { scope: 'chatbot', granted: true, notice_version: 'v1' });
+    setChatbotConsent(true).catch(() => undefined);
   }, []);
 
   // Une session = une visite de l'écran, une fois l'accord chatbot donné.
   const chatSessionIdRef = useRef<string | null>(null);
   useEffect(() => {
-    setChatbotConsent(aiConsent === true);
     if (aiConsent !== true || chatSessionIdRef.current) return;
     chatSessionIdRef.current = newInstanceId();
     trackEvent(
