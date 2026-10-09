@@ -151,6 +151,25 @@ describe('fonction serveur : authentification, quota, stockage', () => {
     expect(INGEST_RATE_LIMIT).toBeGreaterThan(0);
   });
 
+  it('ne consomme les quotas partagés (IP, global) qu’après authentification et quota de session', async () => {
+    const shared: Request[] = [];
+    const checkSharedLimits = async (req: Request) => (shared.push(req), true);
+    const anon = setup({ checkSharedLimits });
+    expect((await anon.handler(post(batch([event()]), 'cle-publique-anon'))).status).toBe(401);
+    const userLimited = setup({ checkSharedLimits, checkRateLimit: async () => false });
+    expect((await userLimited.handler(post(batch([event()])))).status).toBe(429);
+    expect(shared).toHaveLength(0);
+
+    const ok = setup({ checkSharedLimits });
+    expect((await ok.handler(post(batch([event()])))).status).toBe(200);
+    expect(shared).toHaveLength(1);
+
+    const full = setup({ checkSharedLimits: async () => false });
+    const res = await full.handler(post(batch([event()])));
+    expect(res.status).toBe(429);
+    expect(full.stored).toHaveLength(0);
+  });
+
   it('refuse les corps trop volumineux et le JSON invalide', async () => {
     const { handler } = setup();
     expect((await handler(post('x'.repeat(MAX_BODY_BYTES + 1)))).status).toBe(413);

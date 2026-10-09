@@ -108,6 +108,18 @@ sont pas des instruments de recherche.
   saisie.
 - **Contenu** : Research Measures contient un enregistrement vide (créé le 2026-10-08).
 
+**Suites données le 2026-10-09** (ajouts sans rien supprimer ni renommer) :
+- La plupart des consignes de saisie avaient déjà été posées par ChatGPT le 2026-10-08.
+- **Consignes ajoutées** : description « quasi-identifiant » sur « Tranche d'âge », « Région » et
+  « Milieu » (Participants), et une description sur « Facilitatrice / enquêteuse » (Sessions).
+- **Nouveau champ « Code enquêtrice »** (Sessions) : un code non nominatif, à utiliser à la
+  place du nom.
+- **Nouveau champ « Barrières aux soins (catégories) »** (Research Measures) : choix
+  multiples **provisoires**, à remplacer par les catégories du questionnaire validé.
+- **Reste à faire à la main** : l'API ne permet de créer ni vues ni droits d'accès. Il faut
+  créer une vue Participants sans quasi-identifiants pour les exports, et limiter l'accès aux
+  tables Participants et Research Measures.
+
 ## 6. Tests
 
 `__tests__/research/research.test.ts` vérifie :

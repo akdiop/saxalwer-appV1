@@ -8,7 +8,8 @@
 // sert au quota, il n'est jamais transmis au stockage ni journalisé.
 import { corsHeaders } from '../_shared/cors.ts';
 import { getCallerUserId } from '../_shared/auth.ts';
-import { checkRateLimit } from '../_shared/rateLimit.ts';
+import { checkRateLimit, getClientIp } from '../_shared/rateLimit.ts';
+import { layeredRules, withinAll } from '../_shared/limits.ts';
 import { createIngestHandler } from '../_shared/datalab/ingest.ts';
 
 const store = async (events, aggregates) => {
@@ -32,6 +33,15 @@ Deno.serve(
   createIngestHandler({
     getCallerUserId,
     checkRateLimit,
+    // Quotas par IP et global, après authentification (voir IngestDeps) :
+    // créer de nouvelles sessions anonymes ne suffit pas à les contourner.
+    checkSharedLimits: async (request) =>
+      (
+        await withinAll(
+          layeredRules('datalab-ingest', { userId: null, ip: getClientIp(request) }, { includeUser: false }),
+          checkRateLimit
+        )
+      ).ok,
     store,
     now: () => Date.now(),
     log: (entry) => {

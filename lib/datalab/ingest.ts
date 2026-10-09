@@ -223,6 +223,12 @@ export interface IngestDeps {
   /** Identité vérifiée auprès de Supabase Auth ; null si absente ou invalide. */
   getCallerUserId(request: Request): Promise<string | null>;
   checkRateLimit(bucketKey: string, limit: number, windowMs: number): Promise<boolean>;
+  /**
+   * Quotas partagés (par IP, global), vérifiés seulement APRÈS
+   * l'authentification et le quota par session : un appel non authentifié
+   * ne doit pas pouvoir épuiser le quota global des appels légitimes.
+   */
+  checkSharedLimits?(request: Request): Promise<boolean>;
   /** Stockage idempotent (événements par event_id, compteurs par counter_id). */
   store(events: StoredEvent[], aggregates: StoredAggregate[]): Promise<void>;
   now(): number;
@@ -244,6 +250,9 @@ export const createIngestHandler = (deps: IngestDeps) => async (request: Request
   if (!userId) return json(401, { error: 'unauthenticated' });
 
   if (!(await deps.checkRateLimit(`datalab:user:${userId}`, INGEST_RATE_LIMIT, INGEST_RATE_WINDOW_MS))) {
+    return json(429, { error: 'rate_limited' });
+  }
+  if (deps.checkSharedLimits && !(await deps.checkSharedLimits(request))) {
     return json(429, { error: 'rate_limited' });
   }
 

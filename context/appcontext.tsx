@@ -8,6 +8,17 @@ import type { BackupData } from '@/utils/dataBackup';
 import { mapPersonalizationToProfile } from '@/utils/personalizationMapper';
 import { clearAllNotifications, scheduleAllNotifications } from '@/utils/pushNotifications';
 import { secureStorage } from '@/utils/secureStorage';
+import * as ExpoCrypto from 'expo-crypto';
+import {
+	NO_ATTEMPTS,
+	hashLockCode,
+	isLockHash,
+	isThrottled,
+	parseAttemptState,
+	registerFailure,
+	verifyLockCode,
+	type AttemptState,
+} from '@/utils/lockCode';
 
 export type GoalId = 'cycle' | 'contraception' | 'grossesse' | 'menopause' | 'bienetre';
 export type Language = 'fr' | 'wo';
@@ -280,7 +291,8 @@ export interface AppContextType extends AppState {
 	toggleOralMode: () => void;
 	setQuickHideActive: (active: boolean) => void;
 	setQuickHideRequireCode: (value: boolean) => void;
-	verifyAppLockCode: (code: string) => boolean;
+	/** Vérifie le code (soumis à la limitation des essais). */
+	verifyAppLockCode: (code: string) => Promise<boolean>;
 	recordMythAnswer: (id: number) => void;
 	recordFicheRead: (id: number) => void;
 	recordGlossaryGameAnswer: (term: string) => void;
@@ -329,6 +341,8 @@ export interface AppContextType extends AppState {
 	isAppLocked: boolean;
 	lockApp: () => Promise<boolean>;
 	unlockApp: (code: string) => Promise<boolean>;
+	/** Heure (ms) avant laquelle aucun essai de code n'est accepté, ou null. */
+	appLockRetryAt: number | null;
 	unlockAppWithBiometrics: () => void;
 	setAppLockCode: (code: string) => Promise<boolean>;
 	disableAppLock: (code: string) => Promise<boolean>;
@@ -337,6 +351,8 @@ export interface AppContextType extends AppState {
 
 const STORAGE_KEY = 'samawer_state';
 const APP_LOCK_CODE_KEY = 'saxalwer_app_lock_code';
+const APP_LOCK_ATTEMPTS_KEY = 'saxalwer_app_lock_attempts_v1';
+const lockRandomBytes = (n: number) => ExpoCrypto.getRandomBytes(n);
 // Contenu le plus intime de l'app (journal, cycle, grossesse, questionnaire
 // VBG "orientation sensible") : stocké séparément via secureStorage
 // (Keychain/Keystore côté natif) plutôt que dans le blob AsyncStorage en
@@ -585,7 +601,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 	// migration, la copie existante n'est pas perdue.
 	const [secureSliceSaved, setSecureSliceSaved] = React.useState(false);
 	const [networkStatus, setNetworkStatus] = React.useState<NetworkStatus>('unknown');
+	// Empreinte du code (utils/lockCode.ts), jamais le code lui-même.
 	const [appLockCode, setAppLockCodeState] = React.useState<string | null>(null);
+	const [lockAttempts, setLockAttempts] = React.useState<AttemptState>(NO_ATTEMPTS);
 	const [isAppLocked, setIsAppLocked] = React.useState(false);
 	const [appLockReady, setAppLockReady] = React.useState(false);
 	const appLockEnabled = appLockCode !== null;
@@ -651,12 +669,25 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
 		(async () => {
 			try {
-				const savedCode = await secureStorage.getItem(APP_LOCK_CODE_KEY);
+				let savedCode = await secureStorage.getItem(APP_LOCK_CODE_KEY);
+				const savedAttempts = await secureStorage.getItem(APP_LOCK_ATTEMPTS_KEY);
 
 				if (!active) {
 					return;
 				}
 
+				// Ancien code stocké en clair : converti en empreinte au premier lancement.
+				if (savedCode && !isLockHash(savedCode)) {
+					const hashed = hashLockCode(savedCode, lockRandomBytes);
+					try {
+						await secureStorage.setItem(APP_LOCK_CODE_KEY, hashed);
+						savedCode = hashed;
+					} catch (error) {
+						console.error('Failed to migrate app lock code', error);
+					}
+				}
+
+				setLockAttempts(parseAttemptState(savedAttempts));
 				if (savedCode) {
 					setAppLockCodeState(savedCode);
 					setIsAppLocked(true);
@@ -1448,6 +1479,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			'saxalwer_my_fiches',
 		]);
 		await secureStorage.removeItem(APP_LOCK_CODE_KEY);
+		await secureStorage.removeItem(APP_LOCK_ATTEMPTS_KEY);
 		await secureStorage.removeItem(SENSITIVE_STORAGE_KEY);
 		// Historique d'actions, questions, symptômes déclarés et file de
 		// suggestions vivent dans le stockage sécurisé (trousseau natif), que
@@ -1470,6 +1502,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		// à l'effacement des données jusqu'à leur prochaine échéance.
 		await clearAllNotifications();
 		setAppLockCodeState(null);
+		setLockAttempts(NO_ATTEMPTS);
 		setIsAppLocked(false);
 		setState(defaultState);
 		setAppLockCodeState(null);
@@ -1490,6 +1523,33 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		// sont jamais lus sans garde ailleurs dans l'app).
 		setState((prev) => ({ ...prev, ...data }) as AppState);
 	}, []);
+
+	const saveLockAttempts = React.useCallback(async (next: AttemptState) => {
+		setLockAttempts(next);
+		try {
+			await secureStorage.setItem(APP_LOCK_ATTEMPTS_KEY, JSON.stringify(next));
+		} catch (error) {
+			console.error('Failed to save app lock attempts', error);
+		}
+	}, []);
+
+	// Seul point de vérification du code : déverrouillage, levée du masquage
+	// rapide et désactivation passent tous par la même limitation des essais.
+	const checkLockCode = React.useCallback(
+		async (code: string) => {
+			const now = Date.now();
+			if (appLockCode === null || isThrottled(lockAttempts, now)) {
+				return false;
+			}
+			if (verifyLockCode(code, appLockCode)) {
+				if (lockAttempts.failures > 0) await saveLockAttempts(NO_ATTEMPTS);
+				return true;
+			}
+			await saveLockAttempts(registerFailure(lockAttempts, now));
+			return false;
+		},
+		[appLockCode, lockAttempts, saveLockAttempts]
+	);
 
 	const value = React.useMemo<AppContextType>(
 		() => ({
@@ -1545,27 +1605,30 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 				return true;
 			},
 			unlockApp: async (code: string) => {
-				if (code === appLockCode) {
+				if (await checkLockCode(code)) {
 					setIsAppLocked(false);
 					return true;
 				}
 				return false;
 			},
+			appLockRetryAt: lockAttempts.lockedUntil > 0 ? lockAttempts.lockedUntil : null,
 			unlockAppWithBiometrics: () => {
 				setIsAppLocked(false);
 			},
 			setAppLockCode: async (code: string) => {
+				const hashed = hashLockCode(code, lockRandomBytes);
 				try {
-					await secureStorage.setItem(APP_LOCK_CODE_KEY, code);
+					await secureStorage.setItem(APP_LOCK_CODE_KEY, hashed);
 				} catch (error) {
 					console.error('Failed to save app lock code', error);
 					return false;
 				}
-				setAppLockCodeState(code);
+				setAppLockCodeState(hashed);
+				await saveLockAttempts(NO_ATTEMPTS);
 				return true;
 			},
 			disableAppLock: async (code: string) => {
-				if (code === appLockCode) {
+				if (await checkLockCode(code)) {
 					try {
 						await secureStorage.removeItem(APP_LOCK_CODE_KEY);
 					} catch (error) {
@@ -1581,7 +1644,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 				setState((prev) => ({ ...prev, biometricUnlockEnabled: !prev.biometricUnlockEnabled })),
 			setQuickHideActive,
 			setQuickHideRequireCode,
-			verifyAppLockCode: (code: string) => appLockCode !== null && code === appLockCode,
+			verifyAppLockCode: checkLockCode,
 			recordMythAnswer,
 			recordFicheRead,
 			recordGlossaryGameAnswer,
@@ -1594,7 +1657,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			blockCommunityUser,
 			unblockCommunityUser,
 		}),
-		[state, unreadCount, isFavorite, resetAppState, restoreFromBackup, networkStatus, refreshNetworkStatus, appLockEnabled, appLockReady, isAppLocked, appLockCode, knowledgeScore]
+		[state, unreadCount, isFavorite, resetAppState, restoreFromBackup, networkStatus, refreshNetworkStatus, appLockEnabled, appLockReady, isAppLocked, lockAttempts, checkLockCode, saveLockAttempts, knowledgeScore]
 	);
 
 	return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
