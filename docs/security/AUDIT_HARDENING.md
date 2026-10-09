@@ -148,3 +148,24 @@ pas déployée.
   - `__tests__/security/limits.test.ts`
 - **Schéma** : migrations appliquées sur une base locale vierge, puis empreintes comparées à
   la production.
+
+## 7. Conseiller de sécurité Supabase (90 avertissements, 2026-10-09)
+
+Migration préparée et non appliquée : `supabase/migrations_pending/20261009120000_security_advisor_fixes.sql`.
+Testée sur une base locale (`supabase/tests/security_advisor_fixes.test.sql`) ; le test échoue
+bien sur le schéma actuel de production et passe avec la migration.
+
+| Avertissement | Nombre | Traitement |
+|---|---|---|
+| RLS Policy Always True : `health_professionals` | 1 | **Faille corrigée.** Une inscription publique pouvait arriver déjà « approuvée » avec consentement d'annuaire, donc publiée sans vérification. Toute inscription arrive maintenant « en attente ». L'annuaire de production est vide : la faille n'a pas été exploitée |
+| RLS Policy Always True : formulaires du site (contact, newsletter, participation, partenariat) | 4 | Champs requis, longueurs bornées, e-mail valide. Les formulaires restent ouverts aux visiteurs |
+| RLS Policy Always True : `sensitive_orientation_stats` | 1 | Politique d'insertion retirée : l'application n'envoie plus ces statistiques |
+| Public Bucket Allows Listing : `audio-content` | 1 | Politique de lecture retirée. Les URL publiques des audios fonctionnent sans elle ; seul le listage de tous les fichiers disparaît |
+| Public / Signed-In Users Can See Object in GraphQL Schema | 60 | Extension `pg_graphql` retirée : l'application et le site utilisent uniquement l'API REST. Réversible avec `create extension pg_graphql;` |
+| Anonymous Access Policies | ~19 | **Voulu.** L'application fonctionne avec des sessions anonymes ; chaque politique se limite aux lignes de leur propriétaire |
+| SECURITY DEFINER exécutable : `increment_article_read` | 1 | **Voulu.** Appelée par l'application (session anonyme), uniquement si les statistiques sont acceptées |
+| Leaked Password Protection | 1 | Réglage du tableau de bord (Authentication → Passwords). Sans effet aujourd'hui, car l'application n'utilise pas de mots de passe ; option réservée aux offres payantes |
+| Info : RLS sans politique (`datalab.*`, `api_rate_limits`) | 5 | **Voulu.** Tables réservées au serveur (service_role) |
+
+**À vérifier avant d'appliquer** : le formulaire d'adhésion du site doit envoyer un nom et un
+e-mail, et ne doit pas fixer `status` lui-même.
