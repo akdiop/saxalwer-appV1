@@ -29,35 +29,28 @@ const store = async (events, aggregates) => {
   if (!response.ok) throw new Error(`store_${response.status}`);
 };
 
-const handler = createIngestHandler({
-  getCallerUserId,
-  checkRateLimit,
-  store,
-  now: () => Date.now(),
-  log: (entry) => {
-    try {
-      console.log(JSON.stringify({ fn: 'datalab-ingest', ...entry }));
-    } catch {
-      // Un échec de journalisation ne doit pas interrompre la requête.
-    }
-  },
-  corsHeaders,
-});
-
-// Quotas par IP et global en plus du quota par session (dans le handler) :
-// créer de nouvelles sessions anonymes ne suffit pas à les contourner.
-Deno.serve(async (request) => {
-  if (request.method === 'POST') {
-    const limits = await withinAll(
-      layeredRules('datalab-ingest', { userId: null, ip: getClientIp(request) }, { includeUser: false }),
-      checkRateLimit
-    );
-    if (!limits.ok) {
-      return new Response(JSON.stringify({ error: 'rate_limited' }), {
-        status: 429,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
-    }
-  }
-  return handler(request);
-});
+Deno.serve(
+  createIngestHandler({
+    getCallerUserId,
+    checkRateLimit,
+    // Quotas par IP et global, après authentification (voir IngestDeps) :
+    // créer de nouvelles sessions anonymes ne suffit pas à les contourner.
+    checkSharedLimits: async (request) =>
+      (
+        await withinAll(
+          layeredRules('datalab-ingest', { userId: null, ip: getClientIp(request) }, { includeUser: false }),
+          checkRateLimit
+        )
+      ).ok,
+    store,
+    now: () => Date.now(),
+    log: (entry) => {
+      try {
+        console.log(JSON.stringify({ fn: 'datalab-ingest', ...entry }));
+      } catch {
+        // Un échec de journalisation ne doit pas interrompre la requête.
+      }
+    },
+    corsHeaders,
+  })
+);

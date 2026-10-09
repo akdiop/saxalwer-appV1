@@ -49,7 +49,12 @@ export default function AppLockGate({ children }: { children: React.ReactNode })
   React.useEffect(() => {
     if (!locked || appLockRetryAt === null || appLockRetryAt <= Date.now()) return;
     setNow(Date.now());
-    const timer = setInterval(() => setNow(Date.now()), 1000);
+    const timer = setInterval(() => {
+      const current = Date.now();
+      setNow(current);
+      // Attente terminée : on arrête le compte à rebours.
+      if (current >= appLockRetryAt) clearInterval(timer);
+    }, 1000);
     return () => clearInterval(timer);
   }, [locked, appLockRetryAt]);
   const waitSeconds = throttled ? Math.ceil((appLockRetryAt - now) / 1000) : 0;
