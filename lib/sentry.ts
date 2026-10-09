@@ -1,5 +1,7 @@
 import * as Sentry from '@sentry/react-native';
 
+import { scrubBreadcrumb, scrubEvent } from './sentryScrub';
+
 // Même logique défensive que lib/supabase.ts : un DSN absent ou mal formé
 // (variable non définie, copier-coller avec des guillemets en trop) ne doit
 // jamais empêcher l'app de démarrer — on désactive juste le suivi d'erreurs
@@ -28,6 +30,15 @@ if (sentryEnabled) {
 		tracesSampleRate: 0,
 		enableAutoSessionTracking: false,
 		sendDefaultPii: false,
+		// Ni capture d'écran ni arbre des composants : ils montreraient le
+		// contenu affiché (journal, symptômes, conversation).
+		attachScreenshot: false,
+		attachViewHierarchy: false,
+		maxBreadcrumbs: 30,
+		// Filtrage avant envoi (lib/sentryScrub.ts) : pile d'appels et
+		// contexte technique seulement.
+		beforeBreadcrumb: (breadcrumb) => scrubBreadcrumb(breadcrumb),
+		beforeSend: (event) => scrubEvent(event as unknown as Parameters<typeof scrubEvent>[0]) as unknown as typeof event,
 	});
 }
 

@@ -3,9 +3,7 @@
 import { corsHeaders } from '../_shared/cors.ts';
 import { getCallerUserId } from '../_shared/auth.ts';
 import { checkRateLimit, getClientIp } from '../_shared/rateLimit.ts';
-
-const CHAT_RATE_LIMIT = 20;
-const CHAT_RATE_WINDOW_MS = 10 * 60 * 1000;
+import { layeredRules, withinAll } from '../_shared/limits.ts';
 
 // Fournisseur IA configurable par variables d'environnement, sans toucher au
 // code. Par défaut : l'endpoint compatible OpenAI de Gemini, dont le palier
@@ -406,14 +404,14 @@ Deno.serve(async (request) => {
 
   try {
     const callerUserId = await getCallerUserId(request);
-    const bucketKey = callerUserId
-      ? `chat-assistant:user:${callerUserId}`
-      : `chat-assistant:ip:${getClientIp(request)}`;
-    const principal = callerUserId ? 'user' : 'ip';
-    const withinLimit = await checkRateLimit(bucketKey, CHAT_RATE_LIMIT, CHAT_RATE_WINDOW_MS);
+    // Quotas par session, par IP et global (_shared/limits.ts).
+    const limits = await withinAll(
+      layeredRules('chat-assistant', { userId: callerUserId, ip: getClientIp(request) }),
+      checkRateLimit
+    );
 
-    if (!withinLimit) {
-      logEvent({ evt: 'ratelimited', principal, ms: Date.now() - startedAt });
+    if (!limits.ok) {
+      logEvent({ evt: 'ratelimited', principal: limits.scope, ms: Date.now() - startedAt });
       return new Response(JSON.stringify({ error: 'Too many requests, please try again later' }), {
         status: 429,
         headers: {
