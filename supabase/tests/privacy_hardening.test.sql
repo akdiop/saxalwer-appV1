@@ -44,6 +44,9 @@ insert into public.community_room_memberships (room_id, participant_key, user_id
   ('soutien', 'pk-1', '11111111-1111-1111-1111-111111111111', 'Baobab');
 insert into public.health_professionals (full_name, email, phone, status, consent_directory, consent_contact_display)
   values ('Dr Fictif', 'dr@exemple.sn', '770000000', 'approved', true, false);
+insert into public.health_professionals (full_name, email, status, consent_directory, created_at) values
+  ('Demande ancienne', 'old@exemple.sn', 'pending', true, now() - interval '13 months'),
+  ('Demande récente', 'new@exemple.sn', 'pending', true, now());
 insert into public.api_rate_limits (bucket_key, window_start, request_count, updated_at) values
   ('chat-assistant:ip:192.0.2.1', now() - interval '3 days', 1, now() - interval '3 days'),
   ('chat-assistant:ip:192.0.2.2', now(), 1, now());
@@ -110,6 +113,9 @@ begin
   end if;
   if (select count(*) from public.api_rate_limits) <> 1 then raise exception 'purge des compteurs IP'; end if;
   if (select count(*) from public.contact_messages) <> 1 then raise exception 'purge des messages de contact'; end if;
+  if (select count(*) from public.health_professionals) <> 2 then
+    raise exception 'purge annuaire : la fiche publiée et la demande récente doivent rester';
+  end if;
 end $$;
 
 \echo 'privacy_hardening : toutes les vérifications passent'

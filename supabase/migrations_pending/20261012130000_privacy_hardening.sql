@@ -93,6 +93,7 @@ declare
   contact_rows int;
   partner_rows int;
   participation_rows int;
+  professional_rows int;
 begin
   -- Comptes anonymes sans activité depuis 12 mois (ni connexion, ni
   -- rafraîchissement de session).
@@ -122,13 +123,18 @@ begin
   get diagnostics partner_rows = row_count;
   delete from public.participation_requests where created_at < now() - interval '12 months';
   get diagnostics participation_rows = row_count;
+  -- Demandes de professionnel·les non publiées : 12 mois.
+  delete from public.health_professionals
+  where coalesce(status, 'pending') <> 'approved' and created_at < now() - interval '12 months';
+  get diagnostics professional_rows = row_count;
 
   return jsonb_build_object(
     'accounts', accounts,
     'rate_limits', rate_rows,
     'contact_messages', contact_rows,
     'partner_requests', partner_rows,
-    'participation_requests', participation_rows
+    'participation_requests', participation_rows,
+    'health_professionals', professional_rows
   );
 end;
 $$;

@@ -39,6 +39,11 @@ const NOTIF_IDS = {
 const CYCLE_HINT_DAYS = 7;
 const CYCLE_HINT_IDS = Array.from({ length: CYCLE_HINT_DAYS }, (_, i) => `saxalwer-cycle-hint-${i}`);
 
+// Deux canaux Android : la visibilité sur l'écran verrouillé d'un canal ne
+// peut plus changer une fois créé, d'où un canal par choix de l'utilisatrice.
+const CHANNEL_PRIVATE = 'saxalwer-private';
+const CHANNEL_DETAILS = 'saxalwer-details';
+
 const ALL_IDS = [...Object.values(NOTIF_IDS), ...CYCLE_HINT_IDS];
 
 /**
@@ -93,13 +98,22 @@ export async function ensureNotificationPermission(): Promise<boolean> {
 	if (Platform.OS === 'web') return false;
 
 	if (Platform.OS === 'android') {
-		await Notifications.setNotificationChannelAsync('default', {
-			name: 'SaxalWér',
+		const channel = {
 			importance: Notifications.AndroidImportance.DEFAULT,
 			vibrationPattern: [0, 200],
 			lightColor: '#A65D40',
-			// Contenu masqué sur l'écran verrouillé : seul « SaxalWér » apparaît.
+		};
+		// Par défaut, contenu masqué sur l'écran verrouillé : seul « SaxalWér » apparaît.
+		await Notifications.setNotificationChannelAsync(CHANNEL_PRIVATE, {
+			...channel,
+			name: 'SaxalWér',
 			lockscreenVisibility: Notifications.AndroidNotificationVisibility.PRIVATE,
+		});
+		// Rappels détaillés, seulement si l'utilisatrice les a activés.
+		await Notifications.setNotificationChannelAsync(CHANNEL_DETAILS, {
+			...channel,
+			name: 'SaxalWér — rappels détaillés',
+			lockscreenVisibility: Notifications.AndroidNotificationVisibility.PUBLIC,
 		});
 	}
 	const existing = await Notifications.getPermissionsAsync();
@@ -148,6 +162,12 @@ export async function scheduleAllNotifications(params: {
 
 	const { cycleData, pregnancyData, notificationPreferences: prefs, lifeSituation, orientationCompleted, discreteMode, wo } = params;
 	const detailed = shouldShowNotificationDetails(prefs.showDetails, discreteMode);
+	const channelId = detailed ? CHANNEL_DETAILS : CHANNEL_PRIVATE;
+	const schedule = (request: Notifications.NotificationRequestInput) =>
+		Notifications.scheduleNotificationAsync({
+			...request,
+			trigger: { ...(request.trigger as object), channelId } as Notifications.NotificationTriggerInput,
+		});
 
 	await cancelAll();
 
@@ -165,7 +185,7 @@ export async function scheduleAllNotifications(params: {
 			const reminderDate = new Date(nextPeriod.getTime() - 2 * 86400000);
 			reminderDate.setHours(9, 0, 0, 0);
 			if (reminderDate.getTime() > Date.now()) {
-				await Notifications.scheduleNotificationAsync({
+				await schedule({
 					identifier: NOTIF_IDS.periodSoon,
 					content: {
 						title: wo ? 'SaxalWér' : 'SaxalWér',
@@ -189,7 +209,7 @@ export async function scheduleAllNotifications(params: {
 			fireDate.setHours(8, 0, 0, 0);
 			if (fireDate.getTime() <= Date.now()) continue;
 
-			await Notifications.scheduleNotificationAsync({
+			await schedule({
 				identifier: CYCLE_HINT_IDS[offset],
 				content: { title: 'SaxalWér', body: sensitiveNotificationBody('cycleHint', { wo, detailed, hint }) },
 				trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: fireDate },
@@ -204,7 +224,7 @@ export async function scheduleAllNotifications(params: {
 			const reminderDate = new Date(ovulationDate);
 			reminderDate.setHours(9, 0, 0, 0);
 			if (reminderDate.getTime() > Date.now()) {
-				await Notifications.scheduleNotificationAsync({
+				await schedule({
 					identifier: NOTIF_IDS.ovulation,
 					content: {
 						title: wo ? 'SaxalWér' : 'SaxalWér',
@@ -217,7 +237,7 @@ export async function scheduleAllNotifications(params: {
 	}
 
 	if (prefs.contraception && cycleData.pillTracking) {
-		await Notifications.scheduleNotificationAsync({
+		await schedule({
 			identifier: NOTIF_IDS.pillReminder,
 			content: {
 				title: wo ? 'SaxalWér' : 'SaxalWér',
@@ -228,7 +248,7 @@ export async function scheduleAllNotifications(params: {
 	}
 
 	if (prefs.articleOfDay) {
-		await Notifications.scheduleNotificationAsync({
+		await schedule({
 			identifier: NOTIF_IDS.articleOfDay,
 			content: {
 				title: wo ? 'SaxalWér' : 'SaxalWér',
@@ -241,7 +261,7 @@ export async function scheduleAllNotifications(params: {
 	}
 
 	if (prefs.dailyTip) {
-		await Notifications.scheduleNotificationAsync({
+		await schedule({
 			identifier: NOTIF_IDS.dailyTip,
 			content: {
 				title: wo ? 'SaxalWér' : 'SaxalWér',
@@ -252,7 +272,7 @@ export async function scheduleAllNotifications(params: {
 	}
 
 	if (prefs.symptomLog) {
-		await Notifications.scheduleNotificationAsync({
+		await schedule({
 			identifier: NOTIF_IDS.symptomLog,
 			content: {
 				title: wo ? 'SaxalWér' : 'SaxalWér',
@@ -263,7 +283,7 @@ export async function scheduleAllNotifications(params: {
 	}
 
 	if (prefs.dailyTip && lifeSituation === 'pregnant' && pregnancyData.dueDate) {
-		await Notifications.scheduleNotificationAsync({
+		await schedule({
 			identifier: NOTIF_IDS.pregnancyWeekly,
 			content: {
 				title: wo ? 'SaxalWér' : 'SaxalWér',
@@ -276,7 +296,7 @@ export async function scheduleAllNotifications(params: {
 	if (prefs.orientation && !orientationCompleted) {
 		const reminderDate = new Date(Date.now() + 2 * 86400000);
 		reminderDate.setHours(11, 0, 0, 0);
-		await Notifications.scheduleNotificationAsync({
+		await schedule({
 			identifier: NOTIF_IDS.orientationReminder,
 			content: {
 				title: wo ? 'SaxalWér' : 'SaxalWér',
