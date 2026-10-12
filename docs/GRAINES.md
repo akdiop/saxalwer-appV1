@@ -53,9 +53,19 @@ tirage. Types retenus :
 - crédit téléphonique ;
 - consultations offertes chez un partenaire.
 
-Préalable : les tables du tirage n'existent pas encore en production
-(`supabase/migrations/20260817090000_create_raffle_tables.sql`, à appliquer avec autorisation),
-et la fonction `run-raffle-draw` doit être déployée.
+Production (2026-10-12) : tables du tirage créées (20 tickets au plus par utilisatrice et par
+tirage), fonction `run-raffle-draw` déployée (hasard cryptographique, refus avant la clôture).
+
+Pour lancer un tirage :
+1. Créer le secret `RAFFLE_ADMIN_KEY` (Supabase → Edge Functions → Secrets) ; sans lui, la
+   fonction refuse tout appel.
+2. Créer le tirage dans le SQL Editor (exemple dans la migration du tirage), avec le lot.
+3. Après la date de clôture, appeler la fonction avec l'en-tête `x-raffle-admin-key`.
+   La gagnante voit son code de retrait dans l'application.
+
+Limite connue : les graines étant calculées sur le téléphone, une personne qui modifierait
+l'application pourrait s'attribuer des tickets, au plus 20 par tirage. C'est proportionné à des
+lots modestes ; un contrôle côté serveur viendra avec l'option C.
 
 ## Garde-fous
 
@@ -68,5 +78,5 @@ et la fonction `run-raffle-draw` doit être déployée.
 
 ## À relire
 
-Textes wolof de l'écran et noms des niveaux (Jiwu, Saxaay, Garab, Guy) : à faire valider par une
-locutrice native.
+Nom wolof du programme : « Jiwu » (validé). Les autres textes wolof de l'écran et les noms des
+niveaux (Saxaay, Garab, Guy) sont à faire valider par une locutrice native.

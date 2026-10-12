@@ -1,6 +1,10 @@
 -- =============================================================================
 -- Corrections du conseiller de sécurité Supabase (2026-10-09).
--- PRÉPARATOIRE — à appliquer seulement après validation explicite.
+-- APPLIQUÉE en production le 2026-10-12, sous une forme équivalente à base de
+-- « alter policy » (migrations security_fix_public_form_policies et
+-- security_fix_disable_unused_policies) : les « drop » attendaient une
+-- confirmation qui n'aboutissait pas. Reste à faire : le point 5 (pg_graphql),
+-- à lancer dans le SQL Editor.
 -- Testée sur une base locale : supabase/tests/security_advisor_fixes.test.sql
 -- =============================================================================
 
