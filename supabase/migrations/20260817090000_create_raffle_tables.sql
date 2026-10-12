@@ -7,9 +7,9 @@
 -- raffle_draws       : un tirage (lot, période, lieu de retrait). Lecture
 --                      publique (aucune donnée sensible), écriture réservée
 --                      à l'équipe (dashboard Supabase / service role).
--- raffle_entries     : nombre de chances par utilisatrice et par tirage.
---                      Écrite directement par le client (son propre score
---                      local, plafonné) — même niveau de confiance que
+-- raffle_entries     : nombre de tickets par utilisatrice et par tirage
+--                      (graines échangées, 20 au plus). Écrite directement
+--                      par le client — même niveau de confiance que
 --                      article_reads déjà en place, proportionné à des lots
 --                      communautaires non monétaires.
 -- raffle_winners      : résultat d'un tirage. Écriture réservée à la edge
@@ -43,7 +43,7 @@ create table if not exists public.raffle_entries (
   id uuid primary key default gen_random_uuid(),
   draw_id uuid not null references public.raffle_draws (id) on delete cascade,
   user_id uuid not null references auth.users (id) on delete cascade,
-  entries integer not null check (entries > 0 and entries <= 500),
+  entries integer not null check (entries > 0 and entries <= 20),
   updated_at timestamptz not null default now(),
   unique (draw_id, user_id)
 );
