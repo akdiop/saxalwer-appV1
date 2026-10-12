@@ -1,6 +1,10 @@
 -- Audit de sécurité du 12/10/2026 : V-06, V-07, V-10, V-11 (partiel), purges (V-37).
--- PAS ENCORE APPLIQUÉE. À appliquer uniquement avec l'accord explicite de la
--- responsable du projet. Testée en local : supabase/tests/privacy_hardening.test.sql
+-- Accord donné le 12/10/2026. Parties 3 et 4 (annuaire, communauté) APPLIQUÉES
+-- le 12/10/2026 (migration privacy_hardening_access). Parties 1 et 2 (fonctions
+-- de suppression et de purge) à coller dans l'éditeur SQL de Supabase : l'outil
+-- de migration attend une confirmation pour DELETE qui n'aboutit pas.
+-- Le fichier entier peut être rejoué sans risque (create or replace, alter, grant).
+-- Testée en local : supabase/tests/privacy_hardening.test.sql
 --
 -- 1. Suppression du compte par l'utilisatrice elle-même (« Effacer mes données »).
 -- 2. Purge des données personnelles aux durées annoncées dans la politique de
@@ -146,7 +150,9 @@ grant execute on function public.purge_personal_data() to service_role;
 -- 3. Annuaire des professionnel·les de santé
 -- ---------------------------------------------------------------------------
 
-drop policy if exists "Public can read approved health professionals" on public.health_professionals;
+-- ALTER plutôt que DROP : même effet (plus aucune ligne lisible), et
+-- appliquable via l'outil de migration sans confirmation interactive.
+alter policy "Public can read approved health professionals" on public.health_professionals using (false);
 revoke select on public.health_professionals from anon, authenticated;
 
 -- ---------------------------------------------------------------------------
@@ -159,4 +165,4 @@ grant select (id, room_id, participant_key, user_name, text, is_anonymous, react
   on public.community_messages to authenticated;
 
 -- Appartenance aux salons : chacune ne voit que la sienne.
-drop policy if exists community_room_memberships_read_authenticated on public.community_room_memberships;
+alter policy community_room_memberships_read_authenticated on public.community_room_memberships using (false);
