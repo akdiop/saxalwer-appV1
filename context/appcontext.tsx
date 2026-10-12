@@ -2,7 +2,10 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import React from 'react';
 import { Platform, AppState as RNAppState } from 'react-native';
 
-import { endOnboardingAttempt, purgeDataLab, setDataLabLanguage, trackEvent } from '@/lib/datalab';
+import { clearAllConsents, endOnboardingAttempt, purgeDataLab, setDataLabLanguage, trackEvent } from '@/lib/datalab';
+import { deleteMyAccount } from '@/lib/supabase';
+import { clearConsentRecord } from '@/utils/consentRecord';
+import { pickClearSlice, pickSensitiveSlice, type SensitiveStateSlice } from '@/utils/sensitiveState';
 import { notify } from '@/utils/confirm';
 import type { BackupData } from '@/utils/dataBackup';
 import { mapPersonalizationToProfile } from '@/utils/personalizationMapper';
@@ -101,6 +104,8 @@ export interface NotificationPreferences {
 	symptomLog: boolean;
 	orientation: boolean;
 	predictive: boolean;
+	/** Détail (règles, pilule, grossesse…) visible dans les notifications. Désactivé par défaut. */
+	showDetails?: boolean;
 	frequencies: Record<NotifCategory, NotifFrequency>;
 	lastSent: Record<NotifCategory, number>;
 }
@@ -229,7 +234,7 @@ export interface PregnancyData {
 	contractions: ContractionEntry[];
 }
 
-interface AppState {
+export interface AppState {
 	selectedAge: string | null;
 	selectedNeeds: string[];
 	selectedGoals: GoalId[];
@@ -365,17 +370,12 @@ const SENSITIVE_STORAGE_KEY = 'samawer_sensitive_state';
 // le blob en clair. Les installations existantes le migrent au premier
 // chargement (le profil en clair sert de repli tant que la tranche
 // sécurisée ne le contient pas, puis disparaît à la sauvegarde suivante).
-type SensitiveStateSlice = Pick<
-	AppState,
-	'journalEntries' | 'cycleData' | 'pregnancyData' | 'sensitiveOrientation' | 'userProfile'
->;
-const pickSensitiveSlice = (state: AppState): SensitiveStateSlice => ({
-	journalEntries: state.journalEntries,
-	cycleData: state.cycleData,
-	pregnancyData: state.pregnancyData,
-	sensitiveOrientation: state.sensitiveOrientation,
-	userProfile: state.userProfile,
-});
+//
+// Même traitement (audit d'octobre 2026, V-09) pour ce qui révèle aussi la
+// santé ou la situation : réponses et niveau du questionnaire d'orientation,
+// situation de vie (enceinte, essaie de concevoir...), tranche d'âge,
+// besoins et objectifs, contexte de vie, notifications de cycle, retours.
+// Liste et sélection : utils/sensitiveState.ts.
 
 const defaultState: AppState = {
 	selectedAge: null,
@@ -436,6 +436,7 @@ const defaultState: AppState = {
 		symptomLog: true,
 		orientation: true,
 		predictive: true,
+		showDetails: false,
 		frequencies: {
 			cycles: 'weekly',
 			contraception: 'monthly',
@@ -782,10 +783,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 				// sensible" (VBG) ne partent PAS dans ce blob AsyncStorage en clair :
 				// ils sont sauvegardés séparément via secureStorage (effet dédié
 				// ci-dessous), pour ne pas rester lisibles en clair sur l'appareil.
-				const { journalEntries, cycleData, pregnancyData, sensitiveOrientation, userProfile, ...rest } = state;
+				// Tant que la tranche chiffrée n'a pas été écrite une première fois
+				// (installation existante), le blob garde les champs migrés comme
+				// repli, sauf le journal, le cycle, la grossesse et le questionnaire
+				// sensible, déjà chiffrés depuis longtemps.
+				const { journalEntries, cycleData, pregnancyData, sensitiveOrientation, ...legacy } = state;
 				await AsyncStorage.setItem(
 					STORAGE_KEY,
-					JSON.stringify(secureSliceSaved ? rest : { ...rest, userProfile })
+					JSON.stringify(secureSliceSaved ? pickClearSlice(state) : legacy)
 				);
 				hasWarnedPersistFailure.current = false;
 			} catch (error) {
@@ -822,6 +827,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			notificationPreferences: state.notificationPreferences,
 			lifeSituation: state.lifeSituation,
 			orientationCompleted: Boolean(state.orientationSession?.completedAt),
+			discreteMode: state.discreteMode,
 			wo: state.language === 'wo',
 		}).catch(() => undefined);
 	}, [
@@ -831,6 +837,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		state.notificationPreferences,
 		state.lifeSituation,
 		state.orientationSession,
+		state.discreteMode,
 		state.language,
 	]);
 
@@ -854,6 +861,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		state.pregnancyData,
 		state.sensitiveOrientation,
 		state.userProfile,
+		state.orientationSession,
+		state.lifeSituation,
+		state.personalization,
+		state.cycleNotifications,
+		state.feedbackEntries,
+		state.selectedAge,
+		state.selectedNeeds,
+		state.selectedGoals,
 	]);
 
 	React.useEffect(() => {
@@ -1487,6 +1502,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			'saxalwer_counted_articles',
 			'saxalwer_glossary_suggestions_pending',
 			'saxalwer_my_fiches',
+			'saxalwer_appointments',
+			'saxalwer_community_profile',
+			'saxalwer_community_user_id',
+			'saxalwer_community_messages',
+			'saxalwer_community_message_queue',
 		]);
 		await secureStorage.removeItem(APP_LOCK_CODE_KEY);
 		await secureStorage.removeItem(APP_LOCK_ATTEMPTS_KEY);
@@ -1501,10 +1521,20 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			'saxalwer_declared_symptoms',
 			'saxalwer_seeds_v1',
 			'saxalwer_glossary_suggestions_pending',
+			'saxalwer_appointments',
+			'saxalwer_community_profile',
+			'saxalwer_community_user_id',
+			'saxalwer_community_messages',
+			'saxalwer_community_message_queue',
 		]) {
 			await secureStorage.removeItem(key);
 		}
+		await clearAllConsents();
+		await clearConsentRecord();
 		await purgeDataLab();
+		// Compte anonyme et données associées côté serveur (tickets, messages
+		// de la communauté...), puis fermeture de la session sur l'appareil.
+		await deleteMyAccount();
 		resetSeeds();
 		// L'historique de conversation avec l'Assistant IA (app/chat.tsx) est
 		// aussi une trace personnelle : sans ce removeItem, "Effacer mes

@@ -2,6 +2,7 @@ import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 import type { CycleData, LifeSituation, NotificationPreferences, NotifFrequency, PregnancyData } from '../context/appcontext';
 import { dayInCycle, getNextPeriodDate, getPredictedOvulationDate } from './cyclePredictions';
+import { sensitiveNotificationBody, shouldShowNotificationDetails } from './notificationText';
 
 // Le web n'a pas d'implémentation native pour ce module ; l'appeler tout de
 // même au chargement y ferait planter l'app entière (effet de bord au niveau
@@ -37,6 +38,11 @@ const NOTIF_IDS = {
 // que reprogrammer remplace toujours la même notification au lieu d'empiler.
 const CYCLE_HINT_DAYS = 7;
 const CYCLE_HINT_IDS = Array.from({ length: CYCLE_HINT_DAYS }, (_, i) => `saxalwer-cycle-hint-${i}`);
+
+// Deux canaux Android : la visibilité sur l'écran verrouillé d'un canal ne
+// peut plus changer une fois créé, d'où un canal par choix de l'utilisatrice.
+const CHANNEL_PRIVATE = 'saxalwer-private';
+const CHANNEL_DETAILS = 'saxalwer-details';
 
 const ALL_IDS = [...Object.values(NOTIF_IDS), ...CYCLE_HINT_IDS];
 
@@ -92,11 +98,22 @@ export async function ensureNotificationPermission(): Promise<boolean> {
 	if (Platform.OS === 'web') return false;
 
 	if (Platform.OS === 'android') {
-		await Notifications.setNotificationChannelAsync('default', {
-			name: 'SaxalWér',
+		const channel = {
 			importance: Notifications.AndroidImportance.DEFAULT,
 			vibrationPattern: [0, 200],
 			lightColor: '#A65D40',
+		};
+		// Par défaut, contenu masqué sur l'écran verrouillé : seul « SaxalWér » apparaît.
+		await Notifications.setNotificationChannelAsync(CHANNEL_PRIVATE, {
+			...channel,
+			name: 'SaxalWér',
+			lockscreenVisibility: Notifications.AndroidNotificationVisibility.PRIVATE,
+		});
+		// Rappels détaillés, seulement si l'utilisatrice les a activés.
+		await Notifications.setNotificationChannelAsync(CHANNEL_DETAILS, {
+			...channel,
+			name: 'SaxalWér — rappels détaillés',
+			lockscreenVisibility: Notifications.AndroidNotificationVisibility.PUBLIC,
 		});
 	}
 	const existing = await Notifications.getPermissionsAsync();
@@ -138,11 +155,19 @@ export async function scheduleAllNotifications(params: {
 	notificationPreferences: NotificationPreferences;
 	lifeSituation: LifeSituation | null;
 	orientationCompleted: boolean;
+	discreteMode: boolean;
 	wo: boolean;
 }): Promise<void> {
 	if (Platform.OS === 'web') return;
 
-	const { cycleData, pregnancyData, notificationPreferences: prefs, lifeSituation, orientationCompleted, wo } = params;
+	const { cycleData, pregnancyData, notificationPreferences: prefs, lifeSituation, orientationCompleted, discreteMode, wo } = params;
+	const detailed = shouldShowNotificationDetails(prefs.showDetails, discreteMode);
+	const channelId = detailed ? CHANNEL_DETAILS : CHANNEL_PRIVATE;
+	const schedule = (request: Notifications.NotificationRequestInput) =>
+		Notifications.scheduleNotificationAsync({
+			...request,
+			trigger: { ...(request.trigger as object), channelId } as Notifications.NotificationTriggerInput,
+		});
 
 	await cancelAll();
 
@@ -160,13 +185,11 @@ export async function scheduleAllNotifications(params: {
 			const reminderDate = new Date(nextPeriod.getTime() - 2 * 86400000);
 			reminderDate.setHours(9, 0, 0, 0);
 			if (reminderDate.getTime() > Date.now()) {
-				await Notifications.scheduleNotificationAsync({
+				await schedule({
 					identifier: NOTIF_IDS.periodSoon,
 					content: {
 						title: wo ? 'SaxalWér' : 'SaxalWér',
-						body: wo
-							? 'Sa règles yi war nañu ñëw ci ñaari fan. Waajal sa serviette/tampon.'
-							: 'Tes règles sont prévues dans 2 jours. Pense à préparer de quoi te protéger.',
+						body: sensitiveNotificationBody('periodSoon', { wo, detailed }),
 					},
 					trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: reminderDate },
 				});
@@ -186,9 +209,9 @@ export async function scheduleAllNotifications(params: {
 			fireDate.setHours(8, 0, 0, 0);
 			if (fireDate.getTime() <= Date.now()) continue;
 
-			await Notifications.scheduleNotificationAsync({
+			await schedule({
 				identifier: CYCLE_HINT_IDS[offset],
-				content: { title: wo ? 'SaxalWér' : 'SaxalWér', body: hint },
+				content: { title: 'SaxalWér', body: sensitiveNotificationBody('cycleHint', { wo, detailed, hint }) },
 				trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: fireDate },
 			});
 		}
@@ -201,13 +224,11 @@ export async function scheduleAllNotifications(params: {
 			const reminderDate = new Date(ovulationDate);
 			reminderDate.setHours(9, 0, 0, 0);
 			if (reminderDate.getTime() > Date.now()) {
-				await Notifications.scheduleNotificationAsync({
+				await schedule({
 					identifier: NOTIF_IDS.ovulation,
 					content: {
 						title: wo ? 'SaxalWér' : 'SaxalWér',
-						body: wo
-							? 'Tey mooy sa bésu fécondité bu gëna réy, ci sa suivi de cycle.'
-							: "Aujourd'hui est ton jour de fécondité la plus élevée d'après ton suivi de cycle.",
+						body: sensitiveNotificationBody('ovulation', { wo, detailed }),
 					},
 					trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: reminderDate },
 				});
@@ -216,18 +237,18 @@ export async function scheduleAllNotifications(params: {
 	}
 
 	if (prefs.contraception && cycleData.pillTracking) {
-		await Notifications.scheduleNotificationAsync({
+		await schedule({
 			identifier: NOTIF_IDS.pillReminder,
 			content: {
 				title: wo ? 'SaxalWér' : 'SaxalWér',
-				body: wo ? "Waxtu wi ngir jël sa pilule." : 'Heure de prendre ta pilule.',
+				body: sensitiveNotificationBody('pillReminder', { wo, detailed }),
 			},
 			trigger: dailyTriggerAt(20, 0),
 		});
 	}
 
 	if (prefs.articleOfDay) {
-		await Notifications.scheduleNotificationAsync({
+		await schedule({
 			identifier: NOTIF_IDS.articleOfDay,
 			content: {
 				title: wo ? 'SaxalWér' : 'SaxalWér',
@@ -240,7 +261,7 @@ export async function scheduleAllNotifications(params: {
 	}
 
 	if (prefs.dailyTip) {
-		await Notifications.scheduleNotificationAsync({
+		await schedule({
 			identifier: NOTIF_IDS.dailyTip,
 			content: {
 				title: wo ? 'SaxalWér' : 'SaxalWér',
@@ -251,24 +272,22 @@ export async function scheduleAllNotifications(params: {
 	}
 
 	if (prefs.symptomLog) {
-		await Notifications.scheduleNotificationAsync({
+		await schedule({
 			identifier: NOTIF_IDS.symptomLog,
 			content: {
 				title: wo ? 'SaxalWér' : 'SaxalWér',
-				body: wo ? 'Bind say symptômes bés bii.' : "Prends un instant pour noter tes symptômes aujourd'hui.",
+				body: sensitiveNotificationBody('symptomLog', { wo, detailed }),
 			},
 			trigger: repeatingTriggerForFrequency(freqs.symptomLog || 'daily', 20, 30),
 		});
 	}
 
 	if (prefs.dailyTip && lifeSituation === 'pregnant' && pregnancyData.dueDate) {
-		await Notifications.scheduleNotificationAsync({
+		await schedule({
 			identifier: NOTIF_IDS.pregnancyWeekly,
 			content: {
 				title: wo ? 'SaxalWér' : 'SaxalWér',
-				body: wo
-					? 'Xool sa suivi de grossesse bu bees bii ayu-bis.'
-					: 'Ton suivi de grossesse de la semaine est à jour — jette un œil.',
+				body: sensitiveNotificationBody('pregnancyWeekly', { wo, detailed }),
 			},
 			trigger: weeklyTriggerAt(2, 9, 0),
 		});
@@ -277,7 +296,7 @@ export async function scheduleAllNotifications(params: {
 	if (prefs.orientation && !orientationCompleted) {
 		const reminderDate = new Date(Date.now() + 2 * 86400000);
 		reminderDate.setHours(11, 0, 0, 0);
-		await Notifications.scheduleNotificationAsync({
+		await schedule({
 			identifier: NOTIF_IDS.orientationReminder,
 			content: {
 				title: wo ? 'SaxalWér' : 'SaxalWér',

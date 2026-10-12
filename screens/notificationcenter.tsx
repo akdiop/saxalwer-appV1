@@ -430,6 +430,36 @@ export default function NotificationCenterPage() {
                 </View>
               );
             })}
+
+            <View style={[styles.prefRow, styles.detailsRow]}>
+              <View style={styles.prefRowMain}>
+                <View style={[styles.prefIconWrap, { backgroundColor: `${C.deepGreen}15` }]}>
+                  <Feather name="eye-off" size={14} color={C.deepGreen} />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.prefTitle}>
+                    {wo ? 'Wone xibaar yi ci fattali yi' : 'Afficher le détail dans les notifications'}
+                  </Text>
+                  <Text style={styles.detailsHint}>
+                    {discreteMode
+                      ? wo
+                        ? 'Mode discret dafa ubbeeku : fattali yi dañuy des ci lu ñu xamul.'
+                        : 'Mode discret actif : les notifications restent neutres.'
+                      : wo
+                        ? 'Bu tëddee, fattali yi duñu wone règles, pilule walla grossesse ci ekraan bi.'
+                        : "Désactivé, une notification n'indique jamais règles, pilule ou grossesse sur l'écran verrouillé."}
+                  </Text>
+                </View>
+              </View>
+              <Switch
+                value={notificationPreferences.showDetails === true}
+                disabled={discreteMode}
+                onValueChange={(value) => setNotificationPreferences({ ...notificationPreferences, showDetails: value })}
+                trackColor={{ false: 'rgba(74,47,39,0.15)', true: `${C.deepGreen}80` }}
+                thumbColor={notificationPreferences.showDetails ? C.deepGreen : '#FFFFFF'}
+                accessibilityLabel={wo ? 'Wone xibaar yi ci fattali yi' : 'Afficher le détail dans les notifications'}
+              />
+            </View>
           </View>
         ) : null}
 
@@ -631,6 +661,8 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   prefRowWrap: { paddingVertical: 2 },
+  detailsRow: { marginTop: 6, paddingTop: 10, borderTopWidth: 1, borderTopColor: 'rgba(74,47,39,0.08)' },
+  detailsHint: { fontSize: 11, lineHeight: 15, color: 'rgba(74,47,39,0.6)', marginTop: 2 },
   prefRowDivider: { borderBottomWidth: 1, borderBottomColor: 'rgba(26,60,52,0.06)' },
   prefRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 9, paddingVertical: 7 },
   prefRowMain: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 9 },

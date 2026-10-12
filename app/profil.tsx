@@ -34,6 +34,7 @@ import { ARTICLES } from '../data/articles';
 import { confirmAction, notify } from '../utils/confirm';
 import { buildBackupPayload, parseBackupPayload } from '../utils/dataBackup';
 import { secureStorage } from '../utils/secureStorage';
+import { getAnonUserId } from '../lib/supabase';
 
 type StoredAppointment = { date: string; reminder?: boolean };
 
@@ -300,12 +301,23 @@ function ProfilContent() {
     }
   };
 
+  const [anonUserId, setAnonUserId] = useState<string | null>(null);
+  useEffect(() => {
+    let active = true;
+    getAnonUserId().then((id) => {
+      if (active) setAnonUserId(id);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const handleEraseData = async () => {
     const confirmed = await confirmAction({
       title: wo ? 'Fassal lépp xibaar yi ?' : 'Effacer toutes les données ?',
       message: wo
-        ? 'Lii dina fàggu sa profil, sa yoon, say bànneex ak say tànneef yi bind ci telefon bi.'
-        : 'Cela supprimera ton profil, ton parcours, tes favoris et tes préférences enregistrées sur cet appareil.',
+        ? 'Lii dina far sa xibaar yépp ci telefon bi (profil, topp, journal, rendez-vous, waxtaan) ak sa identifiant ak sa xibaar ci sunu serveur.'
+        : 'Cela supprimera toutes tes données sur cet appareil (profil, suivis, journal, rendez-vous, conversations) ainsi que ton identifiant et tes données sur nos serveurs.',
       confirmLabel: wo ? 'Fassal te génn' : 'Effacer et quitter',
       destructive: true,
     });
@@ -937,6 +949,32 @@ function ProfilContent() {
                     : 'Nous écrire — contact@saxalwer.com'
                 }
                 onPress={() => Linking.openURL('mailto:contact@saxalwer.com')}
+              />
+              <View style={styles.rowDivider} />
+              <ProfileRowItem
+                icon="finger-print-outline"
+                title={wo ? 'Sama identifiant technique' : 'Mon identifiant technique'}
+                subtitle={
+                  anonUserId
+                    ? `${anonUserId.slice(0, 8)}… — ${wo ? 'ngir say laaj ci xibaar yi' : 'pour tes demandes sur tes données'}`
+                    : wo
+                      ? 'Amul fii'
+                      : 'Aucun identifiant sur cet appareil'
+                }
+                onPress={() =>
+                  notify(
+                    wo ? 'Sama identifiant' : 'Mon identifiant',
+                    anonUserId
+                      ? `${anonUserId}\n\n${
+                          wo
+                            ? 'Yónnee ko contact@saxalwer.com ngir laaj gis walla far sa xibaar yi nekk ci sunu serveur.'
+                            : "Indique-le à contact@saxalwer.com pour demander l'accès ou la suppression de tes données sur nos serveurs."
+                        }`
+                      : wo
+                        ? 'App bi amul benn identifiant ci serveur bi ci telefon bii.'
+                        : "L'application n'a aucun identifiant serveur sur cet appareil."
+                  )
+                }
               />
             </View>
           </View>

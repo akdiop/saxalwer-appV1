@@ -3440,8 +3440,6 @@ export default function ChatScreen() {
           articleCandidates,
           glossaryCandidates: buildGlossaryCandidates(messageText),
           personalization,
-          userProfile,
-          sensitiveOrientation,
         });
         if (!reply && chatAssistantHasRemoteApi) {
           trackEvent(
@@ -3495,8 +3493,6 @@ export default function ChatScreen() {
             articleCandidates,
             glossaryCandidates: buildGlossaryCandidates(messageText),
             personalization,
-            userProfile,
-            sensitiveOrientation,
           },
           onDelta
         );
@@ -4065,16 +4061,16 @@ export default function ChatScreen() {
             </Text>
             <Text style={styles.consentBody}>
               {wo
-                ? "Ngir tontu la, say bataaxal yi ñu leen di yónnee ci benn IA (partenaire tekno) bu leen di traité. Bul ci wax say xibaar yu am solo yu la mën a xàmme (tur, adresse). Assistant bii dana la jox xam-xam rekk, du diagnostic, te du wuutu benn doktoor."
-                : "Pour te répondre, tes messages sont traités par une intelligence artificielle (prestataire technique). Évite d'y indiquer des informations qui t'identifient directement (nom, adresse). L'assistant fournit des informations, jamais un diagnostic, et ne remplace pas un professionnel de santé."}
+                ? "Ngir tontu la, sunu serveur dafay yónnee Gemini, IA bu Google : sa laaj, waxtaan yi mujj (ak say tontu ci laaj yi assistant bi la laaj ci say metit) ak fan nga tollu ci sa dund (misaal biir, contraception, ménopause), ngir jubluji tontu bi. Sa journal, sa topp weer, sa profil bu mat ak laaj yu nëbbu yi duñu leen yónnee. Bataaxal yu baat yi, Whisper bu OpenAI moo leen di bind. Prestataire yooyu nekkuñu ci Senegaal. Bul bind sa tur, sa adres walla sa nimero. Assistant bi dafay jox xibaar rekk, du diagnostic, te du wuutu benn doktoor."
+                : "Pour te répondre, nos serveurs envoient à Gemini, l'intelligence artificielle de Google : ta question, les derniers échanges (y compris tes réponses aux questions de l'assistant sur tes symptômes) et ton étape de vie (par exemple grossesse, contraception, ménopause), pour adapter la réponse. Ton journal, ton suivi de cycle, ton profil détaillé et le questionnaire d'orientation sensible ne sont pas envoyés. Les messages vocaux sont transcrits par Whisper (OpenAI). Ces prestataires sont situés hors du Sénégal. N'écris pas ton nom, ton adresse ou ton numéro. L'assistant donne des informations, jamais un diagnostic, et ne remplace pas une professionnelle de santé."}
             </Text>
             <Pressable style={styles.consentAccept} onPress={acceptAiConsent} accessibilityRole="button">
               <Text style={styles.consentAcceptText}>
-                {wo ? "Dégg naa ko, ma tàmbali" : "J'ai compris, continuer"}
+                {wo ? 'Nangu naa, ma tàmbali' : "J'accepte, continuer"}
               </Text>
             </Pressable>
             <Pressable style={styles.consentDecline} onPress={() => router.back()} accessibilityRole="button">
-              <Text style={styles.consentDeclineText}>{wo ? 'Dellu ginnaaw' : 'Retour'}</Text>
+              <Text style={styles.consentDeclineText}>{wo ? 'Nanguwuma, dellu ginnaaw' : 'Je refuse, retour'}</Text>
             </Pressable>
           </View>
         </View>

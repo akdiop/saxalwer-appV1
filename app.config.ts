@@ -21,6 +21,9 @@ const config: ExpoConfig = {
       foregroundImage: './app/assets/images/logo-saxalwer.png',
     },
     predictiveBackGestureEnabled: false,
+    // Les données de l'app (dont la partie non chiffrée d'AsyncStorage) ne
+    // partent pas dans les sauvegardes Google ni via adb backup.
+    allowBackup: false,
   },
   web: {
     output: 'single',
