@@ -36,56 +36,113 @@ export default function AudioScreen() {
   const guided = experienceMode === 'guide';
   const isWide = width >= 1080;
 
-  const soundRef = useRef<Audio.Sound | null>(null);
+  // Une seule piste chargée à la fois. La pause garde la piste chargée ;
+  // changer de piste retient la position de la précédente, pour reprendre
+  // là où on s'était arrêtée plutôt qu'au début.
+  const currentRef = useRef<{ id: string; sound: Audio.Sound } | null>(null);
+  const positionsRef = useRef<Map<string, number>>(new Map());
   const [playingId, setPlayingId] = useState<string | null>(null);
+  const [pausedId, setPausedId] = useState<string | null>(null);
   const [loadingId, setLoadingId] = useState<string | null>(null);
+  const [, setPositionsVersion] = useState(0);
 
   useEffect(() => {
     Audio.setAudioModeAsync({ playsInSilentModeIOS: true }).catch(() => {});
     return () => {
-      soundRef.current?.unloadAsync().catch(() => {});
+      currentRef.current?.sound.unloadAsync().catch(() => {});
     };
   }, []);
 
-  const stopPlayback = useCallback(async () => {
-    const sound = soundRef.current;
-    soundRef.current = null;
+  const rememberPosition = (id: string, positionMillis: number) => {
+    if (positionMillis > 1000) positionsRef.current.set(id, positionMillis);
+    else positionsRef.current.delete(id);
+    setPositionsVersion((v) => v + 1);
+  };
+
+  /** Décharge la piste en cours en retenant sa position. */
+  const unloadCurrent = useCallback(async () => {
+    const current = currentRef.current;
+    currentRef.current = null;
     setPlayingId(null);
-    if (sound) {
-      await sound.unloadAsync().catch(() => {});
+    setPausedId(null);
+    if (!current) return;
+    try {
+      const status = await current.sound.getStatusAsync();
+      if (status.isLoaded) rememberPosition(current.id, status.positionMillis);
+    } catch {
+      // Position perdue : la piste reprendra au début.
     }
+    await current.sound.unloadAsync().catch(() => {});
   }, []);
 
-  const handlePlayToggle = useCallback(
-    async (audio: AudioContent) => {
-      if (audio.status !== 'disponible' || !audio.source) return;
-
-      if (playingId === audio.id) {
-        await stopPlayback();
-        return;
-      }
-
-      await stopPlayback();
+  const loadAndPlay = useCallback(
+    async (audio: AudioContent, fromStart = false) => {
+      await unloadCurrent();
+      if (fromStart) rememberPosition(audio.id, 0);
       setLoadingId(audio.id);
       try {
         const { sound } = await Audio.Sound.createAsync(
-          { uri: audio.source },
-          { shouldPlay: true }
+          { uri: audio.source! },
+          { shouldPlay: true, positionMillis: positionsRef.current.get(audio.id) ?? 0 }
         );
-        soundRef.current = sound;
+        currentRef.current = { id: audio.id, sound };
         setPlayingId(audio.id);
         sound.setOnPlaybackStatusUpdate((status: AVPlaybackStatus) => {
           if (status.isLoaded && status.didJustFinish) {
-            stopPlayback();
+            // Écoute terminée : la prochaine lecture repart du début.
+            rememberPosition(audio.id, 0);
+            currentRef.current = null;
+            setPlayingId(null);
+            setPausedId(null);
+            sound.unloadAsync().catch(() => {});
           }
         });
       } catch {
-        await stopPlayback();
+        await unloadCurrent();
       } finally {
         setLoadingId(null);
       }
     },
-    [playingId, stopPlayback]
+    [unloadCurrent]
+  );
+
+  /** Lecture → pause ; pause → reprise ; autre piste → reprise à sa position retenue. */
+  const handlePlayToggle = useCallback(
+    async (audio: AudioContent) => {
+      if (audio.status !== 'disponible' || !audio.source) return;
+      const current = currentRef.current;
+      if (current?.id === audio.id) {
+        if (playingId === audio.id) {
+          await current.sound.pauseAsync().catch(() => {});
+          setPlayingId(null);
+          setPausedId(audio.id);
+        } else {
+          await current.sound.playAsync().catch(() => {});
+          setPausedId(null);
+          setPlayingId(audio.id);
+        }
+        return;
+      }
+      await loadAndPlay(audio);
+    },
+    [playingId, loadAndPlay]
+  );
+
+  const handleRestart = useCallback(
+    async (audio: AudioContent) => {
+      if (audio.status !== 'disponible' || !audio.source) return;
+      const current = currentRef.current;
+      if (current?.id === audio.id) {
+        await current.sound.setPositionAsync(0).catch(() => {});
+        await current.sound.playAsync().catch(() => {});
+        rememberPosition(audio.id, 0);
+        setPausedId(null);
+        setPlayingId(audio.id);
+        return;
+      }
+      await loadAndPlay(audio, true);
+    },
+    [loadAndPlay]
   );
 
   return (
@@ -154,6 +211,8 @@ export default function AudioScreen() {
           const available = audio.status === 'disponible';
           const isPlaying = playingId === audio.id;
           const isLoading = loadingId === audio.id;
+          const savedMillis = positionsRef.current.get(audio.id) ?? 0;
+          const canResume = !isPlaying && (pausedId === audio.id || savedMillis > 0);
 
           return (
             <View
@@ -195,7 +254,7 @@ export default function AudioScreen() {
                   accessibilityRole="button"
                   accessibilityLabel={
                     available
-                      ? `${isPlaying ? 'Mettre en pause' : 'Lire'} ${audio.title}`
+                      ? `${isPlaying ? 'Mettre en pause' : canResume ? 'Reprendre' : 'Lire'} ${audio.title}`
                       : `${audio.title} bientôt disponible`
                   }
                 >
@@ -222,13 +281,31 @@ export default function AudioScreen() {
                     <Text style={styles.listenRowText}>
                       {available
                         ? isPlaying
-                          ? 'En cours de lecture'
-                          : guided
+                          ? wo
+                            ? 'Dafay dox'
+                            : 'En cours de lecture'
+                          : canResume
+                            ? wo
+                              ? 'Taxaw na — bësal ngir kontine'
+                              : 'En pause — touche pour reprendre'
+                            : guided
                             ? 'Prêt pour une écoute guidée'
                             : 'Prêt à être écouté'
                         : 'Publication en cours'}
                     </Text>
                   </View>
+
+                  {canResume ? (
+                    <Pressable
+                      onPress={() => handleRestart(audio)}
+                      style={styles.restartButton}
+                      accessibilityRole="button"
+                      accessibilityLabel={`Recommencer ${audio.title}`}
+                    >
+                      <Feather name="rotate-ccw" size={13} color={colors.deepGreen} />
+                      <Text style={styles.restartButtonText}>{wo ? 'Tàmbali' : 'Recommencer'}</Text>
+                    </Pressable>
+                  ) : null}
                 </View>
               </View>
             </View>
@@ -248,6 +325,23 @@ export default function AudioScreen() {
 }
 
 const styles = StyleSheet.create({
+  restartButton: {
+    alignSelf: 'flex-start',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    marginTop: 8,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
+  restartButtonText: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: colors.deepGreen,
+  },
   pageContent: {
     gap: 24,
   },

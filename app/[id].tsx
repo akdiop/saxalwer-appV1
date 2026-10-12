@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { speak as speakFluent, stopSpeech } from '../utils/speech';
+import { createSpeechReader, splitForSpeech, type ReaderState, type SpeechReader } from '../utils/speechReader';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
     Linking,
@@ -208,7 +209,18 @@ export default function ArticleDetailScreen() {
     appOpenCount,
     userProfile,
   } = useApp();
-  const [isAudioPlaying, setIsAudioPlaying] = useState(false);
+  // Lecture vocale phrase par phrase : pause et reprise là où on s'est arrêté
+  // (utils/speechReader.ts), au lieu de repartir du début à chaque fois.
+  const [audioState, setAudioState] = useState<ReaderState>('idle');
+  const isAudioPlaying = audioState === 'playing';
+  const readerRef = useRef<SpeechReader | null>(null);
+  // Changer d'article ou de langue, ou quitter l'écran, arrête la lecture.
+  useEffect(() => {
+    return () => {
+      readerRef.current?.dispose();
+      readerRef.current = null;
+    };
+  }, [params.id, language]);
   const scrollViewRef = useRef<ScrollView>(null);
   const sectionOffsets = useRef<Record<string, number>>({});
 
@@ -422,13 +434,7 @@ export default function ArticleDetailScreen() {
   const faithCrossLink = getFaithCrossLink(article.id, userProfile.religiousFaith);
   const faithLinkedArticle = faithCrossLink ? ARTICLES.find((a) => a.id === faithCrossLink.articleId) : null;
 
-  const handleAudioToggle = () => {
-    if (isAudioPlaying) {
-      stopSpeech();
-      setIsAudioPlaying(false);
-      return;
-    }
-
+  const buildSpokenText = () => {
     const fullText = article.content
       .map((section) => {
         const sectionBaseText = language === 'wo' ? section.wo || section.content : section.fr || section.content;
@@ -441,29 +447,75 @@ export default function ArticleDetailScreen() {
         return [adaptedText, ...adaptedItems].filter(Boolean).join('. ');
       })
       .join('. ');
+    return `${displayTitle}. ${fullText}`;
+  };
 
-    const spokenText = `${displayTitle}. ${fullText}`;
+  const startNewReading = () => {
+    const spokenText = buildSpokenText();
     const audioInstanceId = newInstanceId();
     const durationBand = audioDurationBand(estimateSpeechSeconds(spokenText, 0.85));
     trackEvent('audio_started', { duration_band: durationBand }, { instanceId: audioInstanceId });
 
-    setIsAudioPlaying(true);
+    readerRef.current?.dispose();
     stopSpeech();
-    speakFluent(spokenText, {
-      wo: language === 'wo',
-      rate: 0.85,
-      onDone: () => {
-        setIsAudioPlaying(false);
-        trackEvent(
-          'audio_completed',
-          { duration_band: durationBand, completion_rule: AUDIO_COMPLETION_RULE },
-          { instanceId: audioInstanceId }
-        );
+    const reader = createSpeechReader(
+      splitForSpeech(spokenText),
+      {
+        speak: (text, callbacks) =>
+          speakFluent(text, {
+            wo: language === 'wo',
+            rate: 0.85,
+            onDone: callbacks.onDone,
+            onError: callbacks.onError,
+          }),
+        stop: stopSpeech,
       },
-      onStopped: () => setIsAudioPlaying(false),
-      onError: () => setIsAudioPlaying(false),
-    });
+      {
+        onStateChange: setAudioState,
+        onFinished: () => {
+          readerRef.current = null;
+          trackEvent(
+            'audio_completed',
+            { duration_band: durationBand, completion_rule: AUDIO_COMPLETION_RULE },
+            { instanceId: audioInstanceId }
+          );
+        },
+      }
+    );
+    readerRef.current = reader;
+    reader.play();
   };
+
+  /** Lecture → pause ; pause → reprise à la phrase en cours ; sinon nouvelle lecture. */
+  const handleAudioToggle = () => {
+    const reader = readerRef.current;
+    if (reader?.state === 'playing') {
+      reader.pause();
+      return;
+    }
+    if (reader?.state === 'paused') {
+      reader.play();
+      return;
+    }
+    startNewReading();
+  };
+
+  const handleAudioRestart = () => {
+    if (readerRef.current) readerRef.current.restart();
+    else startNewReading();
+  };
+
+  const audioToggleLabel = isAudioPlaying
+    ? wo
+      ? 'Taxaw'
+      : 'Pause'
+    : audioState === 'paused'
+      ? wo
+        ? 'Kontine'
+        : 'Reprendre'
+      : wo
+        ? 'Déglu'
+        : 'Audio';
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -488,7 +540,7 @@ export default function ArticleDetailScreen() {
             </Pressable>
             <Pressable onPress={handleAudioToggle} style={styles.secondaryButton}>
               <Text style={styles.secondaryButtonText}>
-                {isAudioPlaying ? (wo ? 'Taxaw' : 'Stop') : wo ? 'Déglu' : 'Audio'}
+                {audioToggleLabel}
               </Text>
             </Pressable>
             <Pressable
@@ -561,25 +613,56 @@ export default function ArticleDetailScreen() {
         ) : null}
 
         {(article.audio || oralMode) && (
-          <Pressable onPress={handleAudioToggle} style={styles.audioCard}>
-            <View style={styles.audioBadge}>
-              <Text style={styles.audioBadgeText}>{isAudioPlaying ? '...' : 'Audio'}</Text>
-            </View>
-            <View style={styles.audioBody}>
-              <Text style={styles.audioTitle}>
-                {isAudioPlaying
-                  ? wo
-                    ? 'Dafay jàng leegi'
-                    : 'Lecture en cours'
-                  : wo
-                    ? 'Déglu article bi'
-                    : 'Écouter cet article'}
-              </Text>
-              <Text style={styles.audioSubtitle}>
-                {wo ? 'Version audio am na' : 'Version audio disponible'}
-              </Text>
-            </View>
-          </Pressable>
+          <View style={styles.audioCardWrap}>
+            <Pressable
+              onPress={handleAudioToggle}
+              style={styles.audioCard}
+              accessibilityRole="button"
+              accessibilityLabel={audioToggleLabel}
+            >
+              <View style={styles.audioBadge}>
+                <Ionicons
+                  name={isAudioPlaying ? 'pause' : 'play'}
+                  size={18}
+                  color={BASE.surface}
+                />
+              </View>
+              <View style={styles.audioBody}>
+                <Text style={styles.audioTitle}>
+                  {isAudioPlaying
+                    ? wo
+                      ? 'Dafay jàng leegi'
+                      : 'Lecture en cours'
+                    : audioState === 'paused'
+                      ? wo
+                        ? 'Taxaw na'
+                        : 'En pause'
+                      : wo
+                        ? 'Déglu article bi'
+                        : 'Écouter cet article'}
+                </Text>
+                <Text style={styles.audioSubtitle}>
+                  {isAudioPlaying
+                    ? wo
+                      ? 'Bësal ngir taxaw'
+                      : 'Touche pour mettre en pause'
+                    : audioState === 'paused'
+                      ? wo
+                        ? 'Bësal ngir kontine fi nga taxaw'
+                        : 'Touche pour reprendre là où tu t’es arrêtée'
+                      : wo
+                        ? 'Version audio am na'
+                        : 'Version audio disponible'}
+                </Text>
+              </View>
+            </Pressable>
+            {audioState === 'paused' ? (
+              <Pressable onPress={handleAudioRestart} style={styles.audioRestart} accessibilityRole="button">
+                <Ionicons name="refresh" size={14} color={BASE.deepGreen} />
+                <Text style={styles.audioRestartText}>{wo ? 'Tàmbali' : 'Recommencer'}</Text>
+              </Pressable>
+            ) : null}
+          </View>
         )}
 
         {ficheHighlight && (
@@ -1123,6 +1206,25 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: BASE.cocoa,
     opacity: 0.68,
+  },
+  audioCardWrap: {
+    gap: 8,
+  },
+  audioRestart: {
+    alignSelf: 'flex-start',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: BASE.softLine,
+  },
+  audioRestartText: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: BASE.deepGreen,
   },
   articleCard: {
     borderRadius: 26,
