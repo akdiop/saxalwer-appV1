@@ -101,6 +101,8 @@ export interface NotificationPreferences {
 	symptomLog: boolean;
 	orientation: boolean;
 	predictive: boolean;
+	/** Détail (règles, pilule, grossesse…) visible dans les notifications. Désactivé par défaut. */
+	showDetails?: boolean;
 	frequencies: Record<NotifCategory, NotifFrequency>;
 	lastSent: Record<NotifCategory, number>;
 }
@@ -436,6 +438,7 @@ const defaultState: AppState = {
 		symptomLog: true,
 		orientation: true,
 		predictive: true,
+		showDetails: false,
 		frequencies: {
 			cycles: 'weekly',
 			contraception: 'monthly',
@@ -822,6 +825,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			notificationPreferences: state.notificationPreferences,
 			lifeSituation: state.lifeSituation,
 			orientationCompleted: Boolean(state.orientationSession?.completedAt),
+			discreteMode: state.discreteMode,
 			wo: state.language === 'wo',
 		}).catch(() => undefined);
 	}, [
@@ -831,6 +835,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		state.notificationPreferences,
 		state.lifeSituation,
 		state.orientationSession,
+		state.discreteMode,
 		state.language,
 	]);
 

@@ -3440,8 +3440,6 @@ export default function ChatScreen() {
           articleCandidates,
           glossaryCandidates: buildGlossaryCandidates(messageText),
           personalization,
-          userProfile,
-          sensitiveOrientation,
         });
         if (!reply && chatAssistantHasRemoteApi) {
           trackEvent(
@@ -3495,8 +3493,6 @@ export default function ChatScreen() {
             articleCandidates,
             glossaryCandidates: buildGlossaryCandidates(messageText),
             personalization,
-            userProfile,
-            sensitiveOrientation,
           },
           onDelta
         );

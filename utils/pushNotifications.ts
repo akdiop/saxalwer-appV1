@@ -2,6 +2,7 @@ import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 import type { CycleData, LifeSituation, NotificationPreferences, NotifFrequency, PregnancyData } from '../context/appcontext';
 import { dayInCycle, getNextPeriodDate, getPredictedOvulationDate } from './cyclePredictions';
+import { sensitiveNotificationBody, shouldShowNotificationDetails } from './notificationText';
 
 // Le web n'a pas d'implémentation native pour ce module ; l'appeler tout de
 // même au chargement y ferait planter l'app entière (effet de bord au niveau
@@ -97,6 +98,8 @@ export async function ensureNotificationPermission(): Promise<boolean> {
 			importance: Notifications.AndroidImportance.DEFAULT,
 			vibrationPattern: [0, 200],
 			lightColor: '#A65D40',
+			// Contenu masqué sur l'écran verrouillé : seul « SaxalWér » apparaît.
+			lockscreenVisibility: Notifications.AndroidNotificationVisibility.PRIVATE,
 		});
 	}
 	const existing = await Notifications.getPermissionsAsync();
@@ -138,11 +141,13 @@ export async function scheduleAllNotifications(params: {
 	notificationPreferences: NotificationPreferences;
 	lifeSituation: LifeSituation | null;
 	orientationCompleted: boolean;
+	discreteMode: boolean;
 	wo: boolean;
 }): Promise<void> {
 	if (Platform.OS === 'web') return;
 
-	const { cycleData, pregnancyData, notificationPreferences: prefs, lifeSituation, orientationCompleted, wo } = params;
+	const { cycleData, pregnancyData, notificationPreferences: prefs, lifeSituation, orientationCompleted, discreteMode, wo } = params;
+	const detailed = shouldShowNotificationDetails(prefs.showDetails, discreteMode);
 
 	await cancelAll();
 
@@ -164,9 +169,7 @@ export async function scheduleAllNotifications(params: {
 					identifier: NOTIF_IDS.periodSoon,
 					content: {
 						title: wo ? 'SaxalWér' : 'SaxalWér',
-						body: wo
-							? 'Sa règles yi war nañu ñëw ci ñaari fan. Waajal sa serviette/tampon.'
-							: 'Tes règles sont prévues dans 2 jours. Pense à préparer de quoi te protéger.',
+						body: sensitiveNotificationBody('periodSoon', { wo, detailed }),
 					},
 					trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: reminderDate },
 				});
@@ -188,7 +191,7 @@ export async function scheduleAllNotifications(params: {
 
 			await Notifications.scheduleNotificationAsync({
 				identifier: CYCLE_HINT_IDS[offset],
-				content: { title: wo ? 'SaxalWér' : 'SaxalWér', body: hint },
+				content: { title: 'SaxalWér', body: sensitiveNotificationBody('cycleHint', { wo, detailed, hint }) },
 				trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: fireDate },
 			});
 		}
@@ -205,9 +208,7 @@ export async function scheduleAllNotifications(params: {
 					identifier: NOTIF_IDS.ovulation,
 					content: {
 						title: wo ? 'SaxalWér' : 'SaxalWér',
-						body: wo
-							? 'Tey mooy sa bésu fécondité bu gëna réy, ci sa suivi de cycle.'
-							: "Aujourd'hui est ton jour de fécondité la plus élevée d'après ton suivi de cycle.",
+						body: sensitiveNotificationBody('ovulation', { wo, detailed }),
 					},
 					trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: reminderDate },
 				});
@@ -220,7 +221,7 @@ export async function scheduleAllNotifications(params: {
 			identifier: NOTIF_IDS.pillReminder,
 			content: {
 				title: wo ? 'SaxalWér' : 'SaxalWér',
-				body: wo ? "Waxtu wi ngir jël sa pilule." : 'Heure de prendre ta pilule.',
+				body: sensitiveNotificationBody('pillReminder', { wo, detailed }),
 			},
 			trigger: dailyTriggerAt(20, 0),
 		});
@@ -255,7 +256,7 @@ export async function scheduleAllNotifications(params: {
 			identifier: NOTIF_IDS.symptomLog,
 			content: {
 				title: wo ? 'SaxalWér' : 'SaxalWér',
-				body: wo ? 'Bind say symptômes bés bii.' : "Prends un instant pour noter tes symptômes aujourd'hui.",
+				body: sensitiveNotificationBody('symptomLog', { wo, detailed }),
 			},
 			trigger: repeatingTriggerForFrequency(freqs.symptomLog || 'daily', 20, 30),
 		});
@@ -266,9 +267,7 @@ export async function scheduleAllNotifications(params: {
 			identifier: NOTIF_IDS.pregnancyWeekly,
 			content: {
 				title: wo ? 'SaxalWér' : 'SaxalWér',
-				body: wo
-					? 'Xool sa suivi de grossesse bu bees bii ayu-bis.'
-					: 'Ton suivi de grossesse de la semaine est à jour — jette un œil.',
+				body: sensitiveNotificationBody('pregnancyWeekly', { wo, detailed }),
 			},
 			trigger: weeklyTriggerAt(2, 9, 0),
 		});

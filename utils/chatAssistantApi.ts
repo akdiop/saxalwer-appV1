@@ -1,8 +1,4 @@
-import type {
-  PersonalizationContext,
-  SensitiveOrientationSession,
-  UserProfile,
-} from '../context/appcontext';
+import type { PersonalizationContext } from '../context/appcontext';
 import type { Article } from '../data/articles';
 import { ensureAnonSession, supabaseConfig } from '../lib/supabase';
 
@@ -63,31 +59,9 @@ type ChatAssistantRequest = {
     verdict: 'mythe' | 'realite';
     explanation: string;
   }>;
-  personalization: Pick<
-    PersonalizationContext,
-    | 'ageRange'
-    | 'privacyLevel'
-    | 'socialNorms'
-    | 'educationLevel'
-    | 'preferredTone'
-    | 'needsSupport'
-    | 'audioPreference'
-  >;
-  userProfile: Pick<
-    UserProfile,
-    | 'pregnancyStatus'
-    | 'pregnancyWeeks'
-    | 'pregnancyDueDate'
-    | 'contraceptionActive'
-    | 'contraceptionMethod'
-    | 'healthConditions'
-    | 'educationLevel'
-    | 'religiousFaith'
-  >;
-  sensitiveOrientation: Pick<
-    SensitiveOrientationSession,
-    'privacyRisk' | 'riskDimensions' | 'level'
-  >;
+  // Seulement le registre de langue : aucune donnée de santé, de profil ni du
+  // questionnaire sensible ne part chez le fournisseur du modèle.
+  personalization: Pick<PersonalizationContext, 'educationLevel' | 'preferredTone'>;
 };
 
 const CHAT_ASSISTANT_FUNCTION_NAME = 'chat-assistant';
@@ -234,11 +208,16 @@ export type AssistantInput = {
   glossaryCandidates?: { term: string; definition: string; definitionWo: string }[];
   mythCandidates?: { statement: string; verdict: 'mythe' | 'realite'; explanation: string }[];
   personalization: PersonalizationContext;
-  userProfile: UserProfile;
-  sensitiveOrientation: SensitiveOrientationSession;
 };
 
-const buildPayload = (input: AssistantInput): ChatAssistantRequest => ({
+/**
+ * Corps envoyé à la fonction chat-assistant, puis au fournisseur du modèle.
+ * Minimisation : le message (déjà nettoyé des coordonnées), l'étape de vie
+ * grossière, le mode discret et le registre de langue. Le profil de santé
+ * (pathologies, grossesse, contraception, religion) et les réponses du
+ * questionnaire sensible restent sur le téléphone.
+ */
+export const buildPayload = (input: AssistantInput): ChatAssistantRequest => ({
   message: scrubPii(input.message.trim()),
   language: input.language,
   lifeStage: input.lifeStage,
@@ -248,28 +227,8 @@ const buildPayload = (input: AssistantInput): ChatAssistantRequest => ({
   glossaryCandidates: (input.glossaryCandidates ?? []).slice(0, 5),
   mythCandidates: (input.mythCandidates ?? []).slice(0, 3),
   personalization: {
-    ageRange: input.personalization.ageRange,
-    privacyLevel: input.personalization.privacyLevel,
-    socialNorms: input.personalization.socialNorms,
     educationLevel: input.personalization.educationLevel,
     preferredTone: input.personalization.preferredTone,
-    needsSupport: input.personalization.needsSupport,
-    audioPreference: input.personalization.audioPreference,
-  },
-  userProfile: {
-    pregnancyStatus: input.userProfile.pregnancyStatus,
-    pregnancyWeeks: input.userProfile.pregnancyWeeks,
-    pregnancyDueDate: input.userProfile.pregnancyDueDate,
-    contraceptionActive: input.userProfile.contraceptionActive,
-    contraceptionMethod: input.userProfile.contraceptionMethod,
-    healthConditions: input.userProfile.healthConditions.slice(0, 6),
-    educationLevel: input.userProfile.educationLevel,
-    religiousFaith: input.userProfile.religiousFaith,
-  },
-  sensitiveOrientation: {
-    privacyRisk: input.sensitiveOrientation.privacyRisk,
-    riskDimensions: input.sensitiveOrientation.riskDimensions.slice(0, 6),
-    level: input.sensitiveOrientation.level,
   },
 });
 
