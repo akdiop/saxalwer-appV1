@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Modal, Platform, Pressable, SafeAreaView, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { LifeStagePoster } from '../components/article/LifeStagePoster';
 import AwarenessBanner from '../components/AwarenessBanner';
+import SeedsHomeCard from '../components/SeedsHomeCard';
 import HamburgerMenu from '../components/HamburgerMenu';
 import { HorizontalScroll } from '../components/HorizontalScroll';
 import NextStep from '../components/NextStep';
@@ -1073,6 +1074,9 @@ export default function HomeMainScreen() {
 
         {/* Campagne du mois (Octobre rose…) : masquée en mode discret. */}
         {!discreteMode ? <AwarenessBanner wo={language === 'wo'} /> : null}
+
+        {/* Programme Graines : solde et niveau, accès direct. */}
+        <SeedsHomeCard wo={language === 'wo'} />
 
         {!guided ? (
           <SensitiveContent masked={discreteMode} label="Bannière masquée" style={styles.sensitiveBlock}>
