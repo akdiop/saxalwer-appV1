@@ -20,6 +20,8 @@ import { ARTICLES, type Article } from '../data/articles';
 import { fetchArticleReadCounts } from '../utils/articleReads';
 import { getDiscreetTitle } from '../utils/discreetTitles';
 import { ageRangeMatches, pickFeaturedArticle } from '../utils/featuredArticle';
+import { isNewContent } from '../utils/newContent';
+import NewBadge from '../components/NewBadge';
 import { normalizeSearchText } from '../utils/normalizeSearchText';
 
 const BASE = {
@@ -99,7 +101,10 @@ function ArticleRow({
     <Pressable onPress={onNavigate} style={styles.articleCard}>
       <View style={styles.articleTop}>
         <View style={styles.articleTopLeft}>
-          <Text style={styles.articleCategory}>{wo ? article.categoryWo : article.category}</Text>
+          <View style={styles.categoryRow}>
+            <Text style={styles.articleCategory}>{wo ? article.categoryWo : article.category}</Text>
+            {isNewContent(article.addedAt) ? <NewBadge wo={wo} /> : null}
+          </View>
           <Text style={styles.articleMeta}>
             {article.readTime} • {getVerificationLabel(article.verified, wo)}
           </Text>
@@ -482,7 +487,10 @@ export default function LibraryScreen() {
             onPress={() => router.push(`/bibliotheque/${featuredArticle.id}` as any)}
             style={styles.featuredCard}
           >
-            <Text style={styles.featuredEyebrow}>{wo ? 'Ngir jàng tey' : 'A lire en ce moment'}</Text>
+            <View style={styles.categoryRow}>
+              <Text style={styles.featuredEyebrow}>{wo ? 'Ngir jàng tey' : 'A lire en ce moment'}</Text>
+              {isNewContent(featuredArticle.addedAt) ? <NewBadge wo={wo} /> : null}
+            </View>
             <Text style={styles.featuredTitle}>
               {wo ? featuredArticle.titleWo : featuredArticle.title}
             </Text>
@@ -527,6 +535,12 @@ export default function LibraryScreen() {
 }
 
 const styles = StyleSheet.create({
+  categoryRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
   safe: { flex: 1, backgroundColor: BASE.bg },
   content: { padding: 20, paddingBottom: 110 },
   header: {

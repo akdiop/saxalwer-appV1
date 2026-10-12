@@ -78,10 +78,20 @@ export type SpeakOptions = {
  * immédiatement — les callbacks onStart/onDone restent le seul moyen de
  * suivre l'état, comme avant.
  */
+// Chaque arrêt invalide les lectures encore en attente de la résolution de
+// voix : sinon une phrase demandée juste avant une pause (ou un changement
+// d'écran) démarrerait quand même, une fois la voix trouvée.
+let generation = 0;
+
 export function speak(text: string, options: SpeakOptions = {}): void {
   const { wo = false, rate = 0.95, pitch = 1.0, onStart, onDone, onStopped, onError } = options;
+  const mine = generation;
 
   void resolveVoice(wo).then(({ language, voice }) => {
+    if (mine !== generation) {
+      onStopped?.();
+      return;
+    }
     Speech.speak(text, {
       language,
       voice,
@@ -96,5 +106,6 @@ export function speak(text: string, options: SpeakOptions = {}): void {
 }
 
 export function stopSpeech(): void {
+  generation += 1;
   Speech.stop();
 }

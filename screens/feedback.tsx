@@ -14,6 +14,7 @@ import {
     View,
 } from 'react-native';
 import { Fonts } from '../constants/theme';
+import { earnSeeds } from '../utils/seedsEvents';
 import { useApp } from '../context/appcontext';
 import { notify } from '../utils/confirm';
 import { submitFeedbackRemote, type RemoteFeedback } from '../utils/feedbackApi';
@@ -145,6 +146,9 @@ export default function FeedbackScreen() {
       }
     });
 
+    // Un avis par mois rapporte des graines.
+    const now = new Date();
+    earnSeeds('feedback', `${now.getFullYear()}-${now.getMonth() + 1}`);
     setSubmitted(true);
     setTimeout(() => {
       setSubmitted(false);

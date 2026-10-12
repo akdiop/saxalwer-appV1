@@ -29,6 +29,7 @@ import ProfileStatCard from '../components/profile/ProfileStatCard';
 import { colors } from '../constants/colors';
 import { Fonts } from '../constants/theme';
 import { useApp, type NotifFrequency } from '../context/appcontext';
+import { useSeeds } from '../context/SeedsContext';
 import { ARTICLES } from '../data/articles';
 import { confirmAction, notify } from '../utils/confirm';
 import { buildBackupPayload, parseBackupPayload } from '../utils/dataBackup';
@@ -50,6 +51,7 @@ if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental
 function ProfilContent() {
   const router = useRouter();
   const app = useApp();
+  const seeds = useSeeds();
   const {
     language,
     setLanguage,
@@ -857,6 +859,18 @@ function ProfilContent() {
               {wo ? "Taariix jubluwaay yi" : "Historique d'orientation"}
             </Text>
             <OrientationHistory maxItems={5} />
+          </View>
+
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>{wo ? 'Sama jiwu' : 'Mes graines'}</Text>
+            <View style={styles.groupCard}>
+              <ProfileRowItem
+                icon="leaf-outline"
+                title={wo ? `${seeds.balance} jiwu · ${seeds.level.current.wo}` : `${seeds.balance} graines · niveau ${seeds.level.current.fr}`}
+                subtitle={wo ? 'Gis naka ngay am jiwu ak li ngay ci def' : 'Voir comment en gagner et les échanger'}
+                onPress={() => router.push('/graines' as never)}
+              />
+            </View>
           </View>
 
           <View style={styles.section}>
