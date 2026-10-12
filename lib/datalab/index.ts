@@ -27,6 +27,7 @@ export const RESEARCH_CONSENT_KEY = 'saxalwer_research_consent_v1';
 // v2 : notice d'octobre 2026 qui nomme Google et OpenAI ; l'accord donné
 // sur l'ancienne notice (v1) n'est plus repris et la question est reposée.
 export const CHATBOT_CONSENT_KEY = 'saxalwer_ai_consent_v2';
+const LEGACY_CHATBOT_CONSENT_KEY = 'saxalwer_ai_consent_v1';
 /** Version de la notice de confidentialité à laquelle se rapportent les choix. */
 export const CONSENT_NOTICE_VERSION = 'v1';
 const ONBOARDING_ATTEMPT_KEY = 'saxalwer_datalab_onboarding_attempt';
@@ -212,6 +213,21 @@ export async function endOnboardingAttempt(): Promise<string | null> {
 }
 
 /** « Effacer mes données » : supprime toute trace locale du Data Lab. */
+/** Retire tous les accords (statistiques, recherche, assistant), y compris ceux d'anciennes notices. */
+export async function clearAllConsents(): Promise<void> {
+  await loadConsent();
+  await Promise.all([
+    AsyncStorage.removeItem(ANALYTICS_CONSENT_KEY),
+    AsyncStorage.removeItem(RESEARCH_CONSENT_KEY),
+    secureStorage.removeItem(CHATBOT_CONSENT_KEY),
+    secureStorage.removeItem(LEGACY_CHATBOT_CONSENT_KEY),
+  ]).catch(() => undefined);
+  consent.analytics = false;
+  consent.research = false;
+  consent.chatbot = false;
+  notifyConsent();
+}
+
 export async function purgeDataLab(): Promise<void> {
   await tracker.purgeAll().catch(() => undefined);
   await AsyncStorage.removeItem(ONBOARDING_ATTEMPT_KEY).catch(() => undefined);

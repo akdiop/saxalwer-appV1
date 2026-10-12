@@ -1,3 +1,6 @@
+jest.mock('@react-native-async-storage/async-storage', () =>
+  require('@react-native-async-storage/async-storage/jest/async-storage-mock')
+);
 jest.mock('../../lib/supabase', () => ({
   ensureAnonSession: async () => null,
   supabaseConfig: { functionsBaseUrl: null, publicKey: null, isConfigured: false },
@@ -10,6 +13,13 @@ import {
   shouldShowNotificationDetails,
   type SensitiveNotificationKind,
 } from '../../utils/notificationText';
+import { pickClearSlice, pickSensitiveSlice, SENSITIVE_STATE_FIELDS } from '../../utils/sensitiveState';
+import {
+  buildConsentRecord,
+  CURRENT_CONSENT_VERSION,
+  isConsentCurrent,
+  parseConsentRecord,
+} from '../../utils/consentRecord';
 
 const SENSITIVE_KINDS: SensitiveNotificationKind[] = [
   'periodSoon',
@@ -87,5 +97,48 @@ describe('chatbot : seules les données nécessaires partent chez le fournisseur
 
   it('retire les coordonnées du message', () => {
     expect(serialized).not.toContain('awa@example.com');
+  });
+});
+
+
+describe('stockage local : les données qui révèlent la santé sont dans la tranche chiffrée', () => {
+  const state = {
+    language: 'fr',
+    orientationSession: { answers: { douleur: 'forte' }, currentStep: 3, completedAt: 1, level: 'urgent' },
+    lifeSituation: 'pregnant',
+    personalization: { ageRange: '15-17' },
+    cycleNotifications: [{ message: 'Tes règles arrivent' }],
+    selectedAge: '15-17',
+    favorites: [1, 2],
+  } as never;
+
+  it('aucun champ sensible ne reste dans le blob en clair', () => {
+    const clear = JSON.stringify(pickClearSlice(state));
+    expect(clear).not.toMatch(/pregnant|urgent|douleur|15-17|règles/);
+    expect(clear).toContain('favorites');
+  });
+
+  it('la tranche chiffrée contient tous les champs listés', () => {
+    expect(Object.keys(pickSensitiveSlice(state)).sort()).toEqual([...SENSITIVE_STATE_FIELDS].sort());
+  });
+});
+
+describe('consentement à l’accueil', () => {
+  it('exige les deux accords et la notice en vigueur', () => {
+    expect(isConsentCurrent(buildConsentRecord(['terms', 'health_data']))).toBe(true);
+    expect(isConsentCurrent(buildConsentRecord(['terms']))).toBe(false);
+    expect(isConsentCurrent({ version: '2026-05', acceptedAt: 'x', scopes: ['terms', 'health_data'] })).toBe(false);
+    expect(isConsentCurrent(null)).toBe(false);
+  });
+
+  it('garde la date et la version', () => {
+    const record = buildConsentRecord(['health_data', 'terms'], new Date('2026-10-12T10:00:00Z'));
+    expect(record).toEqual({
+      version: CURRENT_CONSENT_VERSION,
+      acceptedAt: '2026-10-12T10:00:00.000Z',
+      scopes: ['health_data', 'terms'],
+    });
+    expect(parseConsentRecord(JSON.parse(JSON.stringify(record)))).toEqual(record);
+    expect(parseConsentRecord('n’importe quoi')).toBeNull();
   });
 });

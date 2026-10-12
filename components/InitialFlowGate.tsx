@@ -5,6 +5,13 @@ import { SafeAreaView, StyleSheet, Text, View } from 'react-native';
 import { colors } from '../constants/colors';
 import { useApp } from '../context/appcontext';
 import { LEGAL_ROUTES } from '../data/legalContent';
+import {
+  isConsentCurrent,
+  loadConsentRecord,
+  saveConsentRecord,
+  type ConsentRecord,
+  type ConsentScope,
+} from '../utils/consentRecord';
 import WelcomeScreen from './WelcomeScreen';
 
 export default function InitialFlowGate({ children }: { children: React.ReactNode }) {
@@ -20,10 +27,27 @@ export default function InitialFlowGate({ children }: { children: React.ReactNod
   // compris pour un accès direct/deep-link à /cgu ou /confidentialite.
   const isOnLegalRoute = LEGAL_ROUTES.includes(`/${segments.join('/')}` as (typeof LEGAL_ROUTES)[number]);
 
-  const enterApp = () => {
+  // Trace datée et versionnée des accords. undefined : lecture en cours.
+  const [consentRecord, setConsentRecord] = React.useState<ConsentRecord | null | undefined>(undefined);
+  React.useEffect(() => {
+    let active = true;
+    loadConsentRecord().then((record) => {
+      if (active) setConsentRecord(record);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const enterApp = async (scopes: ConsentScope[]) => {
+    setConsentRecord(await saveConsentRecord(scopes));
     setConsent(true);
     setHasSeenWelcome();
-    router.replace('/onboarding/age');
+    // Une utilisatrice déjà installée qui confirme une nouvelle version de la
+    // notice reste où elle était ; seul le premier lancement passe par l'accueil.
+    if (!isOnboarded) {
+      router.replace('/onboarding/age');
+    }
   };
 
   // Le profilage minimal (âge, objectifs...) doit se faire au premier
@@ -37,7 +61,7 @@ export default function InitialFlowGate({ children }: { children: React.ReactNod
     }
   }, [isLoaded, hasConsented, hasSeenWelcome, isOnboarded, isOnOnboardingRoute, isOnLegalRoute, router]);
 
-  if (!isLoaded) {
+  if (!isLoaded || consentRecord === undefined) {
     return (
       <SafeAreaView style={styles.safeArea}>
         <View style={styles.centered}>
@@ -48,7 +72,7 @@ export default function InitialFlowGate({ children }: { children: React.ReactNod
     );
   }
 
-  if (!hasConsented || !hasSeenWelcome) {
+  if (!hasConsented || !hasSeenWelcome || !isConsentCurrent(consentRecord)) {
     return <WelcomeScreen onEnter={enterApp} />;
   }
 
