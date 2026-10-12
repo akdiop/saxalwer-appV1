@@ -41,6 +41,8 @@ export interface Article {
 	// vaut aucune source affichée qu'une URL inventée. N'ajouter une entrée
 	// ici que pour une source réelle et stable dont l'URL est vérifiée.
 	sources?: { title: string; url: string }[];
+	/** Date d'ajout (AAAA-MM-JJ) : affiche la vignette « Nouveau » 30 jours (utils/newContent.ts). */
+	addedAt?: string;
 }
 
 const BASE_ARTICLES: Article[] = [
@@ -14085,6 +14087,7 @@ const BASE_ARTICLES: Article[] = [
   },
   {
     id: 240,
+    addedAt: '2026-10-08',
     category: 'Cancers & SSR',
     categoryWo: 'Cancers & Wér wi',
     lifeStage: 'Prévention',

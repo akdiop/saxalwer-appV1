@@ -11,6 +11,8 @@ export interface GlossaryEntry {
 		| 'menstruation'
 		| 'fertilite'
 		| 'pathologie';
+	/** Date d'ajout (AAAA-MM-JJ) : affiche la vignette « Nouveau » 30 jours (utils/newContent.ts). */
+	addedAt?: string;
 }
 
 export const GLOSSARY: Record<string, GlossaryEntry> = {
@@ -463,11 +465,13 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 		fr: "Forme de cancer du sein dont les cellules n'ont aucune des trois cibles des traitements hormonaux et ciblés. Plus agressive, elle touche plus souvent des femmes jeunes et les femmes noires.",
 		wo: "Xeetu cancer sein bu cellules yi amul benn ci ñetti cibles yi garab hormonaux ak ciblés di jëfe. Dafa gëna tar, te dafay gëna laal jigéen yu ndaw ak jigéen ñu ñuul.",
 		category: 'pathologie',
+		addedAt: '2026-10-08',
 	},
 	SMOP: {
 		fr: "Syndrome métabolique ovarien polyendocrinien, nouveau nom du SOPK depuis mai 2026. Trouble hormonal et métabolique pouvant causer cycles irréguliers, acné, prise de poids ou difficultés à ovuler.",
 		wo: 'Syndrome métabolique ovarien polyendocrinien, tur wu bees wu SOPK li dale mai 2026. Trouble hormonal ak métabolique bu mana def weer buy soppi, acné, yokkute tolluwaay walla jafe-jafe ci ovulation.',
 		category: 'pathologie',
+		addedAt: '2026-10-08',
 	},
 	SOPK: {
 		fr: "Ancien nom (syndrome des ovaires polykystiques) du SMOP, le syndrome métabolique ovarien polyendocrinien. Un diagnostic de SOPK reste valable : seul le nom change.",

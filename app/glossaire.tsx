@@ -4,6 +4,7 @@ import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import NewBadge from '../components/NewBadge';
 import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
 import {
@@ -14,6 +15,7 @@ import {
 } from '../data/glossary';
 import { submitGlossarySuggestion } from '../utils/glossarySuggestions';
 import { consumePendingGlossaryTerm } from '../utils/pendingGlossaryTerm';
+import { isNewContent } from '../utils/newContent';
 
 const COLORS = {
   bg: '#F5F1E6',
@@ -157,6 +159,7 @@ function GlossaryCard({
     <Pressable onPress={onPress} style={styles.card}>
       <View style={[styles.cardTop, isExpanded && styles.cardTopExpanded]}>
         <Text style={styles.cardTerm}>{capitalizeGlossaryTerm(term)}</Text>
+        {isNewContent(entry.addedAt) ? <NewBadge wo={wo} /> : null}
         <View style={styles.badge}>
           <Text style={styles.badgeText} numberOfLines={1} ellipsizeMode="tail">
             {wo ? GLOSSARY_CATEGORIES[entry.category].wo : GLOSSARY_CATEGORIES[entry.category].fr}
