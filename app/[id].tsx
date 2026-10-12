@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { speak as speakFluent, stopSpeech } from '../utils/speech';
 import { createSpeechReader, splitForSpeech, type ReaderState, type SpeechReader } from '../utils/speechReader';
+import { earnSeeds } from '../utils/seedsEvents';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
     Linking,
@@ -287,6 +288,7 @@ export default function ArticleDetailScreen() {
       Date.now() - openedAtRef.current >= READ_MIN_DWELL_MS
     ) {
       readCompletedRef.current = true;
+      if (article) earnSeeds('article_read', String(article.id));
       trackEvent(
         'article_read_completed',
         { completion_rule: READ_COMPLETION_RULE },
@@ -474,6 +476,7 @@ export default function ArticleDetailScreen() {
         onStateChange: setAudioState,
         onFinished: () => {
           readerRef.current = null;
+          earnSeeds('audio_completed', `article:${article.id}`);
           trackEvent(
             'audio_completed',
             { duration_band: durationBand, completion_rule: AUDIO_COMPLETION_RULE },

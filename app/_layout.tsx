@@ -5,6 +5,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ActionTrackingProvider } from '../context/ActionTrackingContext';
 import { AppProvider } from '../context/appcontext';
 import { OnboardingProvider } from '../context/OnboardingContext';
+import { SeedsProvider } from '../context/SeedsContext';
 import { SupabaseAuthProvider } from '../context/SupabaseAuthContext';
 import { RootLayout } from './layouts/rootlayout';
 
@@ -15,7 +16,9 @@ export default function Layout() {
         <AppProvider>
           <OnboardingProvider>
             <ActionTrackingProvider>
-              <RootLayout />
+              <SeedsProvider>
+                <RootLayout />
+              </SeedsProvider>
             </ActionTrackingProvider>
           </OnboardingProvider>
         </AppProvider>

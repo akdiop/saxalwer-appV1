@@ -14,6 +14,7 @@ import {
 import { SaxalHeroCard, SaxalPage, SaxalPageHeading } from '../components/ui/SaxalPage';
 import { colors } from '../constants/colors';
 import { Fonts } from '../constants/theme';
+import { earnSeeds } from '../utils/seedsEvents';
 import { useApp } from '../context/appcontext';
 import {
   AUDIO_CONTENTS,
@@ -90,6 +91,7 @@ export default function AudioScreen() {
         sound.setOnPlaybackStatusUpdate((status: AVPlaybackStatus) => {
           if (status.isLoaded && status.didJustFinish) {
             // Écoute terminée : la prochaine lecture repart du début.
+            earnSeeds('audio_completed', `audio:${audio.id}`);
             rememberPosition(audio.id, 0);
             currentRef.current = null;
             setPlayingId(null);

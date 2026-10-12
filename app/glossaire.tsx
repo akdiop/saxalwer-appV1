@@ -16,6 +16,7 @@ import {
 import { submitGlossarySuggestion } from '../utils/glossarySuggestions';
 import { consumePendingGlossaryTerm } from '../utils/pendingGlossaryTerm';
 import { isNewContent } from '../utils/newContent';
+import { earnSeeds } from '../utils/seedsEvents';
 
 const COLORS = {
   bg: '#F5F1E6',
@@ -524,6 +525,7 @@ export default function GlossaireScreen() {
                     isExpanded={expandedTerm === term}
                     onPress={() => {
                       trackGlossaryView(term);
+                      if (expandedTerm !== term) earnSeeds('glossary_term', term);
                       setExpandedTerm(expandedTerm === term ? null : term);
                     }}
                   />
@@ -540,7 +542,8 @@ export default function GlossaireScreen() {
                 isExpanded={expandedTerm === term}
                 onPress={() => {
                   trackGlossaryView(term);
-                  setExpandedTerm(expandedTerm === term ? null : term);
+                  if (expandedTerm !== term) earnSeeds('glossary_term', term);
+                      setExpandedTerm(expandedTerm === term ? null : term);
                 }}
               />
             ))
