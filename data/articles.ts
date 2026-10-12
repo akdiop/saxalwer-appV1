@@ -14542,6 +14542,119 @@ const BASE_ARTICLES: Article[] = [
       },
     ],
   },
+  {
+    id: 245,
+    addedAt: '2026-10-12',
+    category: 'Cancers & SSR',
+    categoryWo: 'Cancers & Wér wi',
+    lifeStage: 'Prévention',
+    lifeStageWo: 'Aar',
+    lifeSituations: ['general', 'curious', 'cycles', 'postpartum', 'menopause'],
+    ageRange: 'all',
+    title: "L'autopalpation des seins, pas à pas",
+    titleWo: "Autopalpation sein yi, ndànk-ndànk",
+    description:
+      "Un geste de quelques minutes, une fois par mois, pour connaître tes seins et repérer tôt ce qui change. Comment faire, quand, et ce qui doit amener à consulter.",
+    descriptionWo:
+      "Jëf bu gàtt, benn yoon ci weer, ngir xam say sein te gis ci teel li soppiku. Naka ngay def, kañ, ak lan mooy war a la indi ci dokkeer.",
+    stage: 'young',
+    audio: true,
+    readTime: '6 min',
+    author: 'Équipe SaxalWér',
+    authorWo: 'Ekib SaxalWér',
+    rating: 4.6,
+    readers: 0,
+    featured: false,
+    tags: ["Autopalpation", "Cancer du sein", "Octobre rose", "Dépistage"],
+    tagsWo: ["Autopalpation", "Cancer sein", "Octobre rose", "Dépistage"],
+    sources: [
+      { title: "Organisation mondiale de la santé — Cancer du sein (aide-mémoire)", url: "https://www.who.int/fr/news-room/fact-sheets/detail/breast-cancer" },
+      { title: "Ligue contre le cancer — Autoexamen des seins", url: "https://www.ligue-cancer.net/sites/default/files/media/downloadable-files/2026-01/LigueContreLeCancer%20-%20autoexamen%20des%20seins%20-%20lecture.pdf" },
+      { title: "Hôpitaux universitaires de Genève — Auto-examen des seins", url: "https://www.hug.ch/node/24588" },
+    ],
+    content: [
+      {
+        type: 'heading',
+        fr: "Connaître ses seins pour repérer ce qui change",
+        wo: "Xam say sein ngir gis li soppiku",
+      },
+      {
+        type: 'text',
+        fr: "Le cancer du sein est le cancer le plus fréquent chez les femmes dans le monde : environ 2,4 millions de nouveaux cas en 2024 selon l'OMS. Une masse dans le sein n'est le plus souvent pas un cancer, mais quand c'en est un, il se soigne beaucoup mieux s'il est petit et pris tôt. L'autopalpation ne remplace pas un examen médical : elle t'aide surtout à connaître l'aspect et la texture habituels de tes seins, pour remarquer vite un changement et consulter.",
+        wo: "Cancer sein mooy cancer bi gëna bari ci jigéen ñi ci àddina si : lu tollu ci 2,4 milyoŋ ci 2024 ci li OMS wax. Bopp bu nekk ci sein du cancer ci li ëpp, waaye su dee cancer, dañu koy gëna faj bu baax su ndawee te ñu jàpp ko ci teel. Autopalpation du wuutu seetukaayu dokkeer : dafay la dimbali rawatina ngir xam naka say sein di mel bés bu nekk, ngir gis gaaw lu soppiku te seeti dokkeer.",
+      },
+      {
+        type: 'heading',
+        fr: "Quand la faire ?",
+        wo: "Kañ ngay ko def ?",
+      },
+      {
+        type: 'list',
+        itemsFr: ["Une fois par mois, à partir de 25 ans environ", "Quelques jours après la fin des règles, quand les seins sont moins tendus", "Après la ménopause, pendant la grossesse ou si tes règles sont irrégulières : choisis une date fixe, par exemple le 1er du mois"],
+        itemsWo: ["Benn yoon ci weer, dale ci 25 at", "Ay fan ginnaaw bu weer gi jeexee, bu sein yi gëna woyof", "Ginnaaw ménopause, ci grossesse walla su sa weer jubadi : tànnal bés bu sax, ni 1er ci weer wi"],
+      },
+      {
+        type: 'heading',
+        fr: "1. Regarder, devant un miroir",
+        wo: "1. Xool, ci kanam seetu",
+      },
+      {
+        type: 'text',
+        fr: "Torse nu, debout devant un miroir, les bras le long du corps puis les mains sur les hanches, puis les bras levés. Observe la forme, la taille et la peau de chaque sein, et compare les deux. Une petite différence de taille entre les deux seins est normale : ce qui compte, c'est ce qui change par rapport à d'habitude.",
+        wo: "Dënn bu rafle, taxaw ci kanam seetu, loxo yi wàcc, ginnaaw ga loxo yi ci ndigg, ginnaaw ga loxo yi yéeg. Xoolal melo, réy ak deru sein bu nekk, te méngale ñaar ñi. Wuute bu tuuti ci réyaay diggante ñaari sein yi dafa normal : li am solo mooy li soppiku ci li nga baaxoo gis.",
+      },
+      {
+        type: 'heading',
+        fr: "2. Palper, debout ou sous la douche",
+        wo: "2. Laal, taxaw walla ci sangu",
+      },
+      {
+        type: 'text',
+        fr: "Lève un bras derrière la tête. Avec les trois doigts du milieu de l'autre main, à plat, fais de petits cercles en appuyant d'abord doucement, puis plus fermement. Parcours tout le sein, de l'extérieur vers le mamelon, sans oublier le haut du sein vers la clavicule. Recommence de l'autre côté. Sur une peau savonnée, les doigts glissent plus facilement.",
+        wo: "Yéegal benn loxo ginnaaw sa bopp. Ak ñetti baaraam yu diggu beneen loxo bi, tëralal, defal ay ndaw wërngal, nga bës ndànk, ginnaaw ga gëna dëgër. Wëral sein bi yépp, dale ci biti ba ci bopp sein bi, te bul fàtte kaw sein bi ba ci yaxu baat bi. Defaatal ci beneen wet bi. Su der bi am saabu, baaraam yi dañuy gëna rëcc.",
+      },
+      {
+        type: 'heading',
+        fr: "3. Palper, allongée",
+        wo: "3. Laal, tëdd",
+      },
+      {
+        type: 'text',
+        fr: "Allonge-toi sur le dos, un petit coussin sous l'épaule, le bras du même côté derrière la tête : le sein s'étale et se palpe plus facilement. Refais les mêmes petits cercles sur tout le sein.",
+        wo: "Tëddal ci sa ginnaaw, ndaw coussin ci suufu sa wet, loxo bu wet boobu ginnaaw sa bopp : sein bi dafay tasaaroo te dafay gëna yomb ci laal. Defaatal ndaw wërngal yooyu ci sein bi yépp.",
+      },
+      {
+        type: 'heading',
+        fr: "4. Les aisselles et le mamelon",
+        wo: "4. Poqotaan yi ak bopp sein bi",
+      },
+      {
+        type: 'text',
+        fr: "Palpe le creux de chaque aisselle, où se trouvent des ganglions. Puis presse doucement chaque mamelon entre deux doigts pour vérifier qu'aucun liquide ne s'écoule.",
+        wo: "Laal biir poqotaan bu nekk, fu ganglions yi nekk. Ginnaaw ga bësal ndànk bopp sein bu nekk diggante ñaari baaraam ngir xool ndax dara du génn.",
+      },
+      {
+        type: 'warning',
+        fr: "Consulte sans attendre si tu remarques : une boule ou un épaississement, même sans douleur ; un changement de forme ou de taille ; une peau qui se creuse, rougit ou prend un aspect de peau d'orange ; un mamelon qui rentre vers l'intérieur ou change d'aspect ; un écoulement, surtout s'il contient du sang ; une boule sous l'aisselle.",
+        wo: "Seetil dokkeer te bul xaar su nga gisee : bopp walla bérab bu dëgër, bu sax metitul ; melo walla réy bu soppiku ; der buy suux, xonq walla mel ni deru orange ; bopp sein buy dugg ci biir walla soppiku ; lu génn, rawatina su am deret ; bopp ci suufu poqotaan.",
+      },
+      {
+        type: 'tip',
+        fr: "Pas de panique si tu sens une boule : la grande majorité des masses du sein ne sont pas des cancers (kystes, adénofibromes). Seul un examen permet de le savoir, alors consulte rapidement plutôt que d'attendre.",
+        wo: "Bul tiit su nga laalee bopp : li ëpp ci bopp yi ci sein du cancer (kystes, adénofibromes). Seetukaay rekk moo koy xamle, kon seetil dokkeer ci gaaw te bul xaar.",
+      },
+      {
+        type: 'heading',
+        fr: "Et le dépistage médical ?",
+        wo: "Ak dépistage médical bi ?",
+      },
+      {
+        type: 'text',
+        fr: "Une sage-femme ou un médecin peut examiner tes seins lors d'une consultation : n'hésite pas à le demander, surtout si une proche a eu un cancer du sein. L'OMS recommande une mammographie de dépistage pour les femmes de 50 à 69 ans sans symptômes ; en cas d'antécédents familiaux, un suivi peut commencer plus tôt. Les femmes noires ont plus souvent des cancers du sein jeunes et agressifs : connaître ses seins dès 25 ans est d'autant plus utile.",
+        wo: "Sage-femme walla dokkeer mën na seet say sein ci consultation : bul ragal a ko laaj, rawatina su benn mbokk amoon cancer sein. OMS dafa digal mammographie dépistage ngir jigéen yu am 50 ba 69 at yu amul benn siin ; su am lu jóge ci njaboot, topp mën na tàmbali ci teel. Jigéen ñu ñuul dañuy gëna faral am cancer sein bu ndaw te tar : xam say sein dale 25 at dafa gëna am njariñ.",
+      },
+    ],
+  },
 ];
 
 function heading(fr: string, wo: string): ArticleSection {
