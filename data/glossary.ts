@@ -962,6 +962,36 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 		category: 'grossesse',
 		addedAt: '2026-10-12',
 	},
+	"hCG": {
+		fr: "Hormone de grossesse, fabriquée par le placenta. C'est elle que détectent les tests de grossesse ; son dosage dans le sang sert aussi à surveiller une grossesse molaire.",
+		wo: "Hormone grossesse, placenta bi moo koy def. Mooy li test grossesse yi di gis ; natt ko ci deret dafay itam dimbali ngir topp grossesse molaire.",
+		category: 'grossesse',
+		addedAt: '2026-10-12',
+	},
+	"môle hydatiforme": {
+		fr: "Grossesse anormale où le tissu du futur placenta se développe en petites vésicules, sans bébé viable. Elle se traite par aspiration puis demande un suivi de l'hCG jusqu'à guérison.",
+		wo: "Grossesse bu baaxul fu der bi waroon a def placenta di màgg ni ay ndaw bulles, te amul xale bu mën a dund. Dañu koy faj ak aspiration, te war nañu topp hCG ba mu wér.",
+		category: 'grossesse',
+		addedAt: '2026-10-12',
+	},
+	"choriocarcinome": {
+		fr: "Cancer rare qui peut apparaître après une grossesse, le plus souvent une grossesse molaire. Repéré grâce au suivi de l'hCG, il guérit dans la grande majorité des cas avec une chimiothérapie.",
+		wo: "Cancer bu néew bu mën a feeñ ginnaaw grossesse, faral ginnaaw grossesse molaire. Bu ñu ko gisee ndax topp hCG, dafay wér ci li ëpp ak chimiothérapie.",
+		category: 'pathologie',
+		addedAt: '2026-10-12',
+	},
+	"lichen scléreux": {
+		fr: "Maladie de peau chronique de la vulve qui gratte et blanchit la peau. Ce n'est pas une infection ni une IST ; bien traitée par une crème à la cortisone et suivie, elle réduit le risque de cancer de la vulve.",
+		wo: "Feebaru der bu yàgg ci vulve buy xaw te di weexal der bi. Du infection te du IST ; bu ñu ko fajee bu baax ak crème cortisone te topp ko, dafay wàññi risque cancer vulve.",
+		category: 'pathologie',
+		addedAt: '2026-10-12',
+	},
+	"syndrome de Lynch": {
+		fr: "Prédisposition héréditaire qui augmente le risque de plusieurs cancers, notamment de l'endomètre, du côlon et de l'ovaire. Elle se recherche par un test génétique quand plusieurs proches ont eu ces cancers.",
+		wo: "Risque bu jóge ci njaboot buy yokk risque ay cancers, rawatina endomètre, côlon ak ovaire. Dañu koy wut ak test génétique su ay mbokk amoon cancers yii.",
+		category: 'pathologie',
+		addedAt: '2026-10-12',
+	},
 };
 
 // Catégories avec libellés bilingues
