@@ -8,6 +8,7 @@ import type { BackupData } from '@/utils/dataBackup';
 import { mapPersonalizationToProfile } from '@/utils/personalizationMapper';
 import { clearAllNotifications, scheduleAllNotifications } from '@/utils/pushNotifications';
 import { secureStorage } from '@/utils/secureStorage';
+import { earnSeeds, resetSeeds } from '@/utils/seedsEvents';
 import * as ExpoCrypto from 'expo-crypto';
 import {
 	NO_ATTEMPTS,
@@ -1133,34 +1134,43 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		setState((prev) => ({ ...prev, quickHideActive: active }));
 	const setQuickHideRequireCode = (value: boolean) =>
 		setState((prev) => ({ ...prev, quickHideRequireCode: value }));
-	const recordMythAnswer = (id: number) =>
+	// Chaque nouvelle réponse de quiz rapporte des graines (une fois par question, plafond par jour).
+	const recordMythAnswer = (id: number) => {
+		earnSeeds('quiz_answer', `myth:${id}`);
 		setState((prev) =>
 			prev.mythsAnswered.includes(id)
 				? prev
 				: { ...prev, mythsAnswered: [...prev.mythsAnswered, id] }
 		);
+	};
 	const recordFicheRead = (id: number) =>
 		setState((prev) =>
 			prev.fichesRead.includes(id) ? prev : { ...prev, fichesRead: [...prev.fichesRead, id] }
 		);
-	const recordGlossaryGameAnswer = (term: string) =>
+	const recordGlossaryGameAnswer = (term: string) => {
+		earnSeeds('quiz_answer', `glossary:${term}`);
 		setState((prev) =>
 			prev.glossaryGameAnswered.includes(term)
 				? prev
 				: { ...prev, glossaryGameAnswered: [...prev.glossaryGameAnswered, term] }
 		);
-	const recordScenarioAnswer = (id: number) =>
+	};
+	const recordScenarioAnswer = (id: number) => {
+		earnSeeds('quiz_answer', `scenario:${id}`);
 		setState((prev) =>
 			prev.scenariosAnswered.includes(id)
 				? prev
 				: { ...prev, scenariosAnswered: [...prev.scenariosAnswered, id] }
 		);
-	const recordSymptomReflexAnswer = (id: number) =>
+	};
+	const recordSymptomReflexAnswer = (id: number) => {
+		earnSeeds('quiz_answer', `reflex:${id}`);
 		setState((prev) =>
 			prev.symptomReflexAnswered.includes(id)
 				? prev
 				: { ...prev, symptomReflexAnswered: [...prev.symptomReflexAnswered, id] }
 		);
+	};
 	const knowledgeScore =
 		state.mythsAnswered.length +
 		state.fichesRead.length +
@@ -1489,11 +1499,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			'saxalwer_orientations',
 			'saxalwer_saved_questions',
 			'saxalwer_declared_symptoms',
+			'saxalwer_seeds_v1',
 			'saxalwer_glossary_suggestions_pending',
 		]) {
 			await secureStorage.removeItem(key);
 		}
 		await purgeDataLab();
+		resetSeeds();
 		// L'historique de conversation avec l'Assistant IA (app/chat.tsx) est
 		// aussi une trace personnelle : sans ce removeItem, "Effacer mes
 		// données" laissait les échanges du chat intacts.

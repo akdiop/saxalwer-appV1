@@ -13,8 +13,8 @@ import { corsHeaders } from '../_shared/cors.ts';
 // Appel prévu depuis un outil interne (Postman/curl), pas depuis l'app
 // mobile — il n'existe pas d'interface d'administration dans ce projet.
 //
-// Tirage pondéré par le nombre d'entrées (auto-déclarées côté client,
-// plafonnées à 500 par la contrainte de la table) : proportionné à des lots
+// Tirage pondéré par le nombre de tickets (obtenus en échangeant des graines
+// sur le téléphone, plafonnés à 20 par la contrainte de la table) : proportionné à des lots
 // communautaires non monétaires, pas un système anti-fraude strict.
 //
 // Aucune coordonnée (email/téléphone) n'est jamais utilisée : la gagnante
@@ -25,11 +25,29 @@ type RunDrawRequest = {
   draw_id?: string;
 };
 
+// Hasard cryptographique (crypto.getRandomValues) : un tirage équitable ne
+// doit pas reposer sur Math.random, prévisible.
+const randomBelow = (max: number): number => {
+  const limit = Math.floor(0x100000000 / max) * max;
+  const buf = new Uint32Array(1);
+  do {
+    crypto.getRandomValues(buf);
+  } while (buf[0] >= limit);
+  return buf[0] % max;
+};
+
+const sameSecret = (a: string, b: string): boolean => {
+  if (!a || !b || a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i += 1) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+};
+
 const generateRedemptionCode = (): string => {
   const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // sans caractères ambigus (0/O, 1/I/L)
   let code = '';
   for (let i = 0; i < 8; i += 1) {
-    code += alphabet[Math.floor(Math.random() * alphabet.length)];
+    code += alphabet[randomBelow(alphabet.length)];
     if (i === 3) code += '-';
   }
   return code;
@@ -50,7 +68,7 @@ Deno.serve(async (request: Request) => {
   const adminKey = Deno.env.get('RAFFLE_ADMIN_KEY');
   const providedKey = request.headers.get('x-raffle-admin-key');
 
-  if (!adminKey || !providedKey || providedKey !== adminKey) {
+  if (!adminKey || !providedKey || !sameSecret(providedKey, adminKey)) {
     return new Response(JSON.stringify({ error: 'Unauthorized' }), {
       status: 401,
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
@@ -100,6 +118,12 @@ Deno.serve(async (request: Request) => {
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
+    if (new Date(draw.closes_at).getTime() > Date.now()) {
+      return new Response(JSON.stringify({ error: 'This draw is still open' }), {
+        status: 409,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
     if (draw.drawn_at) {
       return new Response(JSON.stringify({ error: 'This draw has already been run' }), {
         status: 409,
@@ -124,7 +148,7 @@ Deno.serve(async (request: Request) => {
     }
 
     const totalWeight = entries.reduce((sum, e) => sum + e.entries, 0);
-    let ticket = Math.random() * totalWeight;
+    let ticket = randomBelow(totalWeight) + 1;
     let winnerUserId = entries[entries.length - 1].user_id;
     for (const entry of entries) {
       ticket -= entry.entries;

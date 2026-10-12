@@ -6,8 +6,9 @@ import BackButton from '../components/BackButton';
 import { colors } from '../constants/colors';
 import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
+import { useSeeds } from '../context/SeedsContext';
 import { supabaseConfig } from '../lib/supabase';
-import { fetchMyEntries, fetchMyWins, fetchOpenDraw, syncMyEntries, type RaffleDraw, type RaffleWin } from '../utils/raffleApi';
+import { fetchMyEntries, fetchMyWins, fetchOpenDraw, type RaffleDraw, type RaffleWin } from '../utils/raffleApi';
 
 function formatDate(iso: string, wo: boolean): string {
 	const d = new Date(iso);
@@ -15,11 +16,13 @@ function formatDate(iso: string, wo: boolean): string {
 }
 
 export default function TirageScreen() {
-	const { language, knowledgeScore } = useApp();
+	const { language } = useApp();
+	const seeds = useSeeds();
 	const wo = language === 'wo';
 
 	const [loading, setLoading] = useState(true);
 	const [draw, setDraw] = useState<RaffleDraw | null>(null);
+	const tickets = draw ? seeds.ticketsFor(draw.id) : 0;
 	const [myEntries, setMyEntries] = useState<number | null>(null);
 	const [wins, setWins] = useState<RaffleWin[]>([]);
 	const [syncing, setSyncing] = useState(false);
@@ -42,10 +45,9 @@ export default function TirageScreen() {
 	const handleSync = async () => {
 		if (!draw) return;
 		setSyncing(true);
-		const ok = await syncMyEntries(draw.id, knowledgeScore);
-		if (ok) {
-			setMyEntries(await fetchMyEntries(draw.id));
-		}
+		// Tickets obtenus en échangeant des graines (écran Mes graines).
+		await seeds.syncTickets();
+		setMyEntries(await fetchMyEntries(draw.id));
 		setSyncing(false);
 	};
 
@@ -106,8 +108,8 @@ export default function TirageScreen() {
 									</Text>
 									<Text style={styles.entriesHint}>
 										{wo
-											? `Sa point tey : ${knowledgeScore}`
-											: `Ton score aujourd'hui : ${knowledgeScore} points`}
+											? `Sa ticket : ${tickets} (weccee jiwu ci « Sama jiwu »)`
+											: `Tes tickets : ${tickets} (échange tes graines dans « Mes graines »)`}
 									</Text>
 								</View>
 
