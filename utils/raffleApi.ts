@@ -57,8 +57,8 @@ export const fetchOpenDraw = async (): Promise<RaffleDraw | null> => {
 
 /**
  * Enregistre (ou met à jour) le nombre de chances de l'utilisatrice pour ce
- * tirage, à partir de son score de connaissance local. Le plafond de 500 est
- * appliqué côté base (contrainte CHECK), en filet de sécurité supplémentaire.
+ * tirage (graines échangées sur le téléphone). Le plafond de 20 tickets est
+ * aussi appliqué côté base (contrainte CHECK).
  */
 export const syncMyEntries = async (drawId: string, entries: number): Promise<boolean> => {
 	if (!supabaseConfig.isConfigured || entries <= 0) return false;
@@ -70,7 +70,7 @@ export const syncMyEntries = async (drawId: string, entries: number): Promise<bo
 		const { error } = await supabase
 			.from('raffle_entries')
 			.upsert(
-				{ draw_id: drawId, user_id: userId, entries: Math.min(entries, 500), updated_at: new Date().toISOString() },
+				{ draw_id: drawId, user_id: userId, entries: Math.min(entries, 20), updated_at: new Date().toISOString() },
 				{ onConflict: 'draw_id,user_id' }
 			);
 		return !error;

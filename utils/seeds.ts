@@ -69,6 +69,8 @@ export interface SeedState {
   /** Jours d'ouverture récents, pour la série de 7 jours. */
   openDays: string[];
   ticketsByDraw: Record<string, number>;
+  /** Tickets déjà transmis au serveur, par tirage (pour renvoyer ceux en attente). */
+  syncedByDraw: Record<string, number>;
 }
 
 export const EMPTY_SEEDS: SeedState = {
@@ -82,6 +84,7 @@ export const EMPTY_SEEDS: SeedState = {
   dayCounts: {},
   openDays: [],
   ticketsByDraw: {},
+  syncedByDraw: {},
 };
 
 const MAX_REWARDED = 5000;
@@ -136,6 +139,7 @@ export function parseSeedState(raw: string | null): SeedState {
         rewarded: Array.isArray(value.rewarded) ? value.rewarded.filter((k: unknown) => typeof k === 'string') : [],
         openDays: Array.isArray(value.openDays) ? value.openDays : [],
         ticketsByDraw: value.ticketsByDraw && typeof value.ticketsByDraw === 'object' ? value.ticketsByDraw : {},
+        syncedByDraw: value.syncedByDraw && typeof value.syncedByDraw === 'object' ? value.syncedByDraw : {},
         dayCounts: value.dayCounts && typeof value.dayCounts === 'object' ? value.dayCounts : {},
       };
     }
@@ -209,6 +213,15 @@ export function buyTicket(state: SeedState, drawId: string): { state: SeedState;
     ok: true,
   };
 }
+
+/** Tirages dont des tickets n'ont pas encore été transmis au serveur. */
+export const pendingDraws = (state: SeedState): string[] =>
+  Object.keys(state.ticketsByDraw).filter((id) => (state.ticketsByDraw[id] ?? 0) > (state.syncedByDraw[id] ?? 0));
+
+export const markSynced = (state: SeedState, drawId: string, count: number): SeedState => ({
+  ...state,
+  syncedByDraw: { ...state.syncedByDraw, [drawId]: Math.max(state.syncedByDraw[drawId] ?? 0, count) },
+});
 
 /** Le profil compte comme complété avec un prénom (ou surnom) et une date de naissance, jamais des données de santé. */
 export const isProfileComplete = (profile: { name?: string; birthdate?: string }) =>

@@ -8,7 +8,7 @@ import { colors } from '../constants/colors';
 import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
 import { useSeeds } from '../context/SeedsContext';
-import { fetchOpenDraw, syncMyEntries, type RaffleDraw } from '../utils/raffleApi';
+import { fetchOpenDraw, type RaffleDraw } from '../utils/raffleApi';
 import { LEVELS, MAX_TICKETS_PER_DRAW, SEED_RULES, TICKET_COST, type SeedAction } from '../utils/seeds';
 
 const formatDay = (day: string, wo: boolean) => {
@@ -62,17 +62,17 @@ export default function GrainesScreen() {
     if (!draw || !canBuy) return;
     setBusy(true);
     setMessage(null);
-    const count = await seeds.buyTicket(draw.id);
-    if (count !== null) {
-      const synced = await syncMyEntries(draw.id, count);
+    const result = await seeds.buyTicket(draw.id);
+    if (result !== null) {
+      const { count, synced } = result;
       setMessage(
         synced
           ? wo
             ? `Ticket am na ! Am nga ${count} ticket ci bant bii.`
             : `Ticket obtenu ! Tu as ${count} ticket${count > 1 ? 's' : ''} pour ce tirage.`
           : wo
-            ? 'Ticket bi denc nañu ko ci sa téléphone ; dina yónnee bu internet dellusee.'
-            : 'Ticket enregistré sur ton téléphone ; il sera transmis au retour de la connexion.'
+            ? 'Ticket bi denc nañu ko ci sa téléphone ; dinañu ko yónnee ci boppam bu internet dellusee.'
+            : 'Ticket enregistré sur ton téléphone ; il sera transmis automatiquement dès le retour de la connexion.'
       );
     }
     setBusy(false);

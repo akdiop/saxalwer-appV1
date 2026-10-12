@@ -8,7 +8,7 @@ import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
 import { useSeeds } from '../context/SeedsContext';
 import { supabaseConfig } from '../lib/supabase';
-import { fetchMyEntries, fetchMyWins, fetchOpenDraw, syncMyEntries, type RaffleDraw, type RaffleWin } from '../utils/raffleApi';
+import { fetchMyEntries, fetchMyWins, fetchOpenDraw, type RaffleDraw, type RaffleWin } from '../utils/raffleApi';
 
 function formatDate(iso: string, wo: boolean): string {
 	const d = new Date(iso);
@@ -46,10 +46,8 @@ export default function TirageScreen() {
 		if (!draw) return;
 		setSyncing(true);
 		// Tickets obtenus en échangeant des graines (écran Mes graines).
-		const ok = await syncMyEntries(draw.id, tickets);
-		if (ok) {
-			setMyEntries(await fetchMyEntries(draw.id));
-		}
+		await seeds.syncTickets();
+		setMyEntries(await fetchMyEntries(draw.id));
 		setSyncing(false);
 	};
 

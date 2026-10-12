@@ -1,9 +1,10 @@
 import { usePathname } from 'expo-router';
 import React from 'react';
-import { Animated, StyleSheet, Text } from 'react-native';
+import { Animated, AppState, StyleSheet, Text } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { colors } from '../constants/colors';
+import { syncMyEntries } from '../utils/raffleApi';
 import { secureStorage } from '../utils/secureStorage';
 import {
   DISCOVERY_ROUTES,
@@ -15,6 +16,8 @@ import {
   expiresOn,
   isProfileComplete,
   levelOf,
+  markSynced,
+  pendingDraws,
   parseSeedState,
   recordOpen,
   type SeedAction,
@@ -34,8 +37,10 @@ interface SeedsContextValue {
   ticketsFor(drawId: string): number;
   /** Date d'expiration du solde (AAAA-MM-JJ), repoussée de 3 mois à chaque gain. */
   expiresOn: string | null;
-  /** Échange 100 graines contre un ticket ; renvoie le nouveau nombre de tickets, ou null. */
-  buyTicket(drawId: string): Promise<number | null>;
+  /** Échange 100 graines contre un ticket ; renvoie le nombre de tickets et s'il est déjà transmis, ou null. */
+  buyTicket(drawId: string): Promise<{ count: number; synced: boolean } | null>;
+  /** Transmet les tickets en attente (sans connexion au moment de l'échange). */
+  syncTickets(): Promise<void>;
 }
 
 const SeedsContext = React.createContext<SeedsContextValue | null>(null);
@@ -129,6 +134,38 @@ export function SeedsProvider({ children }: { children: React.ReactNode }) {
     if (route) earnSeeds('rubric_discovered', route);
   }, [ready, pathname]);
 
+  // Tickets échangés sans connexion : renvoyés au démarrage, au retour dans
+  // l'application et toutes les 2 minutes tant qu'il en reste.
+  const syncingRef = React.useRef(false);
+  const syncTickets = React.useCallback(async () => {
+    if (syncingRef.current) return;
+    syncingRef.current = true;
+    try {
+      for (const drawId of pendingDraws(stateRef.current)) {
+        const count = stateRef.current.ticketsByDraw[drawId] ?? 0;
+        if (await syncMyEntries(drawId, count)) {
+          commit(markSynced(stateRef.current, drawId, count));
+        }
+      }
+    } finally {
+      syncingRef.current = false;
+    }
+  }, [commit]);
+
+  const hasPending = pendingDraws(state).length > 0;
+  React.useEffect(() => {
+    if (!ready) return;
+    void syncTickets();
+    const sub = AppState.addEventListener('change', (next) => {
+      if (next === 'active') void syncTickets();
+    });
+    const timer = hasPending ? setInterval(() => void syncTickets(), 120_000) : null;
+    return () => {
+      sub.remove();
+      if (timer) clearInterval(timer);
+    };
+  }, [ready, hasPending, syncTickets]);
+
   const value = React.useMemo<SeedsContextValue>(
     () => ({
       ready,
@@ -142,10 +179,13 @@ export function SeedsProvider({ children }: { children: React.ReactNode }) {
         const result = buyTicketPure(stateRef.current, drawId);
         if (!result.ok) return null;
         commit(result.state);
-        return result.state.ticketsByDraw[drawId];
+        await syncTickets();
+        const count = stateRef.current.ticketsByDraw[drawId] ?? 0;
+        return { count, synced: (stateRef.current.syncedByDraw[drawId] ?? 0) >= count };
       },
+      syncTickets,
     }),
-    [ready, state, commit]
+    [ready, state, commit, syncTickets]
   );
 
   return (

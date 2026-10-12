@@ -10,6 +10,8 @@ import {
   levelOf,
   parseSeedState,
   recordOpen,
+  pendingDraws,
+  markSynced,
   applyExpiry,
   expiresOn,
   DISCOVERY_ROUTES,
@@ -121,5 +123,17 @@ describe('expiration', () => {
     const r = applyExpiry(state, new Date(2026, 4, 1));
     expect(r.lost).toBe(150);
     expect(r.state.ticketsByDraw.d).toBe(1);
+  });
+});
+
+describe('transmission des tickets', () => {
+  it('un ticket non transmis reste en attente jusqu’à confirmation du serveur', () => {
+    let state = buyTicket({ ...EMPTY_SEEDS, earned: 300 }, 'd1').state;
+    state = buyTicket(state, 'd1').state;
+    expect(pendingDraws(state)).toEqual(['d1']);
+    state = markSynced(state, 'd1', 1);
+    expect(pendingDraws(state)).toEqual(['d1']);
+    state = markSynced(state, 'd1', 2);
+    expect(pendingDraws(state)).toEqual([]);
   });
 });
