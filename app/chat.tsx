@@ -4061,16 +4061,16 @@ export default function ChatScreen() {
             </Text>
             <Text style={styles.consentBody}>
               {wo
-                ? "Ngir tontu la, say bataaxal yi ñu leen di yónnee ci benn IA (partenaire tekno) bu leen di traité. Bul ci wax say xibaar yu am solo yu la mën a xàmme (tur, adresse). Assistant bii dana la jox xam-xam rekk, du diagnostic, te du wuutu benn doktoor."
-                : "Pour te répondre, tes messages sont traités par une intelligence artificielle (prestataire technique). Évite d'y indiquer des informations qui t'identifient directement (nom, adresse). L'assistant fournit des informations, jamais un diagnostic, et ne remplace pas un professionnel de santé."}
+                ? "Ngir tontu la, sa laaj ak waxtaan yi mujj dañu leen di yónnee Gemini, IA bu Google, jaare ci sunu serveur. Sa profil, sa weer, sa journal ak sa tontu ci laaj yi duñu leen yónnee. Bataaxal yu baat yi, Whisper bu OpenAI moo leen di bind. Prestataire yooyu nekkuñu ci Senegaal. Bul bind sa tur, sa adres walla sa nimero. Assistant bi dafay jox xibaar rekk, du diagnostic, te du wuutu benn doktoor."
+                : "Pour te répondre, ta question et les derniers échanges de la conversation sont envoyés à Gemini, l'intelligence artificielle de Google, en passant par nos serveurs. Ton profil, ton cycle, ton journal et tes réponses aux questionnaires ne sont pas envoyés. Les messages vocaux sont transcrits par Whisper (OpenAI). Ces prestataires sont situés hors du Sénégal. N'écris pas ton nom, ton adresse ou ton numéro. L'assistant donne des informations, jamais un diagnostic, et ne remplace pas une professionnelle de santé."}
             </Text>
             <Pressable style={styles.consentAccept} onPress={acceptAiConsent} accessibilityRole="button">
               <Text style={styles.consentAcceptText}>
-                {wo ? "Dégg naa ko, ma tàmbali" : "J'ai compris, continuer"}
+                {wo ? 'Nangu naa, ma tàmbali' : "J'accepte, continuer"}
               </Text>
             </Pressable>
             <Pressable style={styles.consentDecline} onPress={() => router.back()} accessibilityRole="button">
-              <Text style={styles.consentDeclineText}>{wo ? 'Dellu ginnaaw' : 'Retour'}</Text>
+              <Text style={styles.consentDeclineText}>{wo ? 'Nanguwuma, dellu ginnaaw' : 'Je refuse, retour'}</Text>
             </Pressable>
           </View>
         </View>

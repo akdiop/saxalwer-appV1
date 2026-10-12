@@ -136,58 +136,85 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
     slug: 'confidentialite',
     title: 'Politique de confidentialité',
     titleWo: 'Politig ci sutura',
-    updated: 'Mise à jour : Mai 2026',
-    updatedWo: 'Yeesalaat : Me 2026',
+    updated: 'Mise à jour : Octobre 2026',
+    updatedWo: 'Yeesalaat : Oktoobar 2026',
     canonicalUrl: 'https://www.saxalwer.com/confidentialite',
     sections: [
       {
-        heading: 'Données collectées',
-        headingWo: 'Xibaar yu ñu dajale',
-        body: "SaxalWér applique un principe de minimisation : seules les données nécessaires au fonctionnement du service, à la sécurité, à l'amélioration de l'expérience utilisatrice ou à la participation volontaire aux tests peuvent être collectées.\n• Données de contact lorsque vous remplissez un formulaire.\n• Informations volontairement transmises dans les formulaires de test ou de partenariat.\n• Données techniques limitées nécessaires au fonctionnement du service.\n• Préférences linguistiques ou de navigation lorsque cela est utile.",
+        heading: 'Qui est responsable de tes données',
+        headingWo: 'Kan moo yor sa xibaar',
+        body: "Le responsable du traitement est le projet SaxalWér, initiative de santé numérique basée à Dakar (Sénégal), représentée par Aïdalaye Diop.\n• Contact pour toute question sur tes données : contact@saxalwer.com.\n\nCette politique s'applique à l'application SaxalWér (mobile et web) et au site www.saxalwer.com. Elle est établie au regard de la loi sénégalaise n° 2008-12 du 25 janvier 2008 sur la protection des données à caractère personnel.",
         bodyWo:
-          "SaxalWér dafay wàññi xibaar yi ñu dajale : xibaar yi rekk soxla service bi, kaaraange bi, gën a baax jëfandikukat bi walla bokk ci seetlu bu sa bopp la mën a dajale.\n• Xibaar contact bu nga feesal benn formulaire.\n• Xibaar yu nga jox sa bopp ci formulaire yu seetlu walla partenariat.\n• Xibaar teknik yu néew yu soxla service bi.\n• Tànneef ci làkk walla ci navigation bu ko soxla.",
+          "Ki yor xibaar yi mooy projet SaxalWér, benn xew-xew wér-gu-yaram numerig bu nekk Dakar (Senegaal), Aïdalaye Diop moo ko teewal.\n• Ngir laaj bu ne ci sa xibaar : contact@saxalwer.com.\n\nPolitig bii dafa jëm ci application SaxalWér (mobile ak web) ak site www.saxalwer.com. Ñu ngi ko def ci kanam sàrt bu Senegaal n° 2008-12 bu 25 sanwiyee 2008 ci aar xibaar yu nit.",
       },
       {
-        heading: "Dans l'application mobile",
-        headingWo: 'Ci application mobile bi',
-        body: "L'application s'utilise sans création de compte nominatif. Vos données personnelles (profil, cycle, journal, préférences) sont stockées localement sur votre téléphone, dans un espace sécurisé, et ne quittent pas votre appareil sauf pour les fonctions qui le nécessitent (messages communautaires, questions à l'assistant), toujours sous pseudonyme.\n\nL'application peut transmettre des statistiques strictement anonymes (par exemple le niveau agrégé de l'orientation sensible ou un terme proposé pour le glossaire), sans identifiant ni réponse individuelle.",
-        bodyWo:
-          "App bi mën nga ko jëfandikoo te bindul benn compte ak sa tur. Sa xibaar (profil, weer, journal, tànneef) dañuy nekk ci sa telefon rekk, ci bérab bu aar, te génnuñu ci sa telefon ludul fonction yi ko soxla (bataaxal ci mbokk, laaj ci assistant), ci turu-mbind rekk.\n\nApp bi mën na yónnee statistig yu amul kenn ci topp (misaal : xët bu mboolem jubluwaay bu nëbbu walla benn baat bu ñu artu ngir glossaire), amul kenn ci tontu.",
+        heading: 'Sur le site : les formulaires',
+        headingWo: 'Ci site bi : formulaire yi',
+        body: "Le site www.saxalwer.com ne contient ni publicité ni outil de mesure d'audience. Il collecte des données seulement quand tu remplis un formulaire : contact (nom, email, message), newsletter (email, langue), partenariats et participation (coordonnées, demande), professionnel·les de santé (identité professionnelle, coordonnées, consentements ; coordonnées publiées seulement avec accord). Les candidatures de testeuses, retours, bugs et signalements passent par des formulaires Airtable.",
       },
       {
-        heading: 'Finalités',
-        headingWo: 'Njariñ yi',
-        body: "Les données collectées servent uniquement à répondre aux demandes, gérer les inscriptions volontaires, améliorer le service, documenter les besoins et sécuriser la plateforme.\n\nSaxalWér ne vend pas les données personnelles et ne les utilise pas à des fins publicitaires ciblées.",
+        heading: 'Ce qui reste sur ton téléphone',
+        headingWo: 'Li des ci sa telefon',
+        body: "L'application s'utilise sans compte à ton nom. La plupart de tes informations restent uniquement sur ton téléphone :\n• ton profil, ton suivi de cycle et de grossesse, ton journal, tes symptômes, tes rendez-vous ;\n• tes réponses aux questionnaires d'orientation ;\n• l'historique de tes conversations avec l'assistant ;\n• tes graines et tes préférences.\n\nLes plus sensibles (journal, cycle, grossesse, profil, questionnaire sensible, conversations, rendez-vous) sont chiffrées sur l'appareil. Tu peux protéger l'application par un code. Ta position, si tu l'autorises, sert seulement à trier les centres de santé sur ton téléphone : elle n'est jamais envoyée à SaxalWér.",
         bodyWo:
-          "Xibaar yi ñu dajale dañuy jëfe rekk ngir tontu laaj yi, topp bind yu sa bopp, gën a baax service bi, bind soxla yi ak aar app bi.\n\nSaxalWér jaayul xibaar yu sa bopp te jëfandikoowul leen ngir publicité bu jubluji.",
+          "Mën nga jëfandikoo app bi te bindul benn compte ak sa tur. Li ëpp ci sa xibaar dañuy des ci sa telefon rekk :\n• sa profil, sa topp weer ak biir, sa journal, say metit, say rendez-vous ;\n• say tontu ci laaj yu jubluwaay ;\n• say waxtaan ak assistant bi ;\n• say jiwu ak say tànneef.\n\nYi gën a nëbbu (journal, weer, biir, profil, laaj yu nëbbu, waxtaan, rendez-vous) dañu leen tëj ci telefon bi. Mën nga aar app bi ak benn code. Fi nga nekk, bu nga ko nangoo, dafay jëfe rekk ngir toftal structure yu wér-gu-yaram ci sa telefon : du mukk dem ci SaxalWér.",
       },
       {
-        heading: 'Données de santé',
-        headingWo: 'Xibaar ci wér-gu-yaram',
-        body: "SaxalWér ne demande pas de diagnostic médical et ne remplace pas une consultation. Les informations relatives à la santé sont traitées avec une prudence renforcée, uniquement lorsqu'elles sont volontairement fournies et nécessaires au service demandé.",
-        bodyWo:
-          "SaxalWér laajul diagnostic bu doktoor te wuutewul consultation. Xibaar ci wér-gu-yaram dañu leen di jëfe ak moytu bu réy, ci la nga jox sa bopp rekk te soxla service bi la nga laaj.",
+        heading: 'Ce qui quitte ton téléphone, et pourquoi',
+        headingWo: 'Li di génn ci sa telefon, ak lu tax',
+        body: "Certaines fonctions ont besoin d'un serveur. Pour cela, l'application crée automatiquement un identifiant technique aléatoire, sans nom, sans email ni numéro de téléphone.\n• Assistant : ta question et les derniers échanges de la conversation (au plus 12 messages, sans tes coordonnées, que l'application retire automatiquement) pour obtenir une réponse. Voir la section suivante.\n• Messages vocaux : l'enregistrement est envoyé pour être transcrit en texte, puis n'est pas conservé par SaxalWér.\n• Communauté : ton pseudonyme et tes messages, visibles par les autres participantes du salon.\n• Tirage au sort : ton nombre de tickets, rattaché à l'identifiant technique.\n• Suggestions pour le glossaire, compteurs de lecture d'articles.\n• Sécurité : ton adresse IP est utilisée par nos serveurs pour limiter les abus (nombre de requêtes).\n• Rapports de plantage : informations techniques sur l'erreur, après suppression automatique des données personnelles (emails, numéros, identifiants).\n\nTon profil, ton cycle, ton journal et tes réponses aux questionnaires ne sont jamais envoyés à l'assistant ni à nos serveurs. Les rappels (règles, pilule…) sont programmés sur ton téléphone ; par défaut, ils n'affichent pas leur contenu sur l'écran verrouillé.",
       },
       {
-        heading: 'Partage des données',
-        headingWo: 'Séddoo xibaar yi',
-        body: "Les données ne sont partagées qu'avec les prestataires techniques nécessaires au fonctionnement sécurisé du service ou lorsque la loi l'exige. Aucun partage commercial n'est effectué.",
+        heading: "L'assistant et l'intelligence artificielle",
+        headingWo: 'Assistant bi ak IA',
+        body: "Les réponses de l'assistant sont produites par Gemini, un modèle d'intelligence artificielle de Google, appelé depuis nos serveurs. Google reçoit ta question et les derniers échanges, mais ni ton identifiant, ni ton profil, ni tes données de santé enregistrées dans l'application. Les messages vocaux sont transcrits par le service Whisper d'OpenAI.\n\nSaxalWér n'enregistre pas le contenu de tes questions sur ses serveurs : nos journaux techniques ne gardent que des informations de fonctionnement (durée, erreur, niveau d'orientation). Google et OpenAI traitent ces contenus selon les conditions de leur service d'API.\n\nAvant ta première question, l'application te demande ton accord. Tu peux utiliser SaxalWér sans l'assistant. N'écris pas ton nom, ton adresse ou ton numéro dans tes questions. L'assistant donne des informations, jamais un diagnostic.",
         bodyWo:
-          "Xibaar yi dañu leen di séddoo ak ñi jëfe teknik yi soxla ngir service bi dox ci kaaraange, walla bu sàrt bi ko laaj. Amul séddoo ngir njublan.",
+          "Tontu yu assistant bi, Gemini moo leen di def, IA bu Google, ñu koy woo jaare ci sunu serveur. Google dafay jot sa laaj ak waxtaan yi mujj, waaye du jot sa identifiant, sa profil walla sa xibaar wér-gu-yaram yi nekk ci app bi. Bataaxal yu baat yi, service Whisper bu OpenAI moo leen di bind.\n\nSaxalWér du denc li nga laaj ci serveur yi : sunu journal teknik dañuy denc rekk xibaar ci naka la dox (diir, njuumte, xëtu jubluwaay). Google ak OpenAI dañuy jëfe xibaar yooyu ci sàrt yu seen service API.\n\nBalaa sa laaj bu jëkk, app bi dafay laaj sa ndigël. Mën nga jëfandikoo SaxalWér te jëfandikoowul assistant bi. Bul bind sa tur, sa adres walla sa nimero ci say laaj. Assistant bi dafay jox xibaar rekk, du mukk diagnostic.",
+      },
+      {
+        heading: 'Données de santé et consentement',
+        headingWo: 'Xibaar wér-gu-yaram ak ndigël',
+        body: "Les informations sur ta santé, ton cycle ou ta vie intime sont des données sensibles. SaxalWér ne les traite qu'avec ton accord, que tu donnes dans l'application avant de les saisir, et uniquement pour te fournir le service que tu utilises (suivi, orientation, information).\n\nTu peux retirer ton accord à tout moment : supprime les informations concernées ou efface toutes tes données depuis le Profil. SaxalWér ne vend aucune donnée et ne fait aucune publicité ciblée.",
+        bodyWo:
+          "Xibaar ci sa wér-gu-yaram, sa weer walla sa dund bu nëbbu, xibaar yu am solo lañu. SaxalWér du leen jëfe ludul ak sa ndigël, bi nga ko joxe ci app bi balaa nga leen bind, te ngir jox la service bi nga jëfandikoo rekk (topp, jubluwaay, xibaar).\n\nMën nga dellu ci sa ndigël bés bu ne : far xibaar yooyu walla far sa xibaar yépp ci Profil. SaxalWér du jaay benn xibaar te du def publicité bu jubluji.",
+      },
+      {
+        heading: 'Prestataires et pays de traitement',
+        headingWo: 'Ñi nuy liggéeyal ak réew yi',
+        body: "SaxalWér fait appel aux prestataires techniques suivants, liés par leurs conditions de traitement des données :\n• Supabase (base de données, fonctions serveur) : serveurs à Paris, Union européenne.\n• Google (Gemini, assistant) : États-Unis ou autres pays où Google traite les données.\n• OpenAI (Whisper, transcription des messages vocaux) : États-Unis.\n• Vercel (hébergement du site et de la version web) : États-Unis et réseau mondial.\n• Sentry (rapports de plantage nettoyés) : États-Unis.\n• Resend (emails de confirmation des formulaires du site) : États-Unis.\n• Airtable (formulaires de candidature des testeuses, de partenariat, de retours et de bugs ; suivi des tests) : États-Unis.\n\nCes prestataires sont situés hors du Sénégal. SaxalWér en informe la Commission de protection des données personnelles (CDP), comme le prévoit l'article 49 de la loi n° 2008-12.",
+      },
+      {
+        heading: 'Durées de conservation',
+        headingWo: 'Diir bu ñuy denc',
+        body: "• Données sur ton téléphone : jusqu'à ce que tu les effaces ou que tu désinstalles l'application.\n• Identifiant technique, tickets et messages de la communauté : supprimés 12 mois après ta dernière utilisation de l'application.\n• Compteurs de sécurité liés à l'adresse IP : 24 heures.\n• Messages envoyés via le formulaire de contact : 12 mois après le dernier échange.\n• Demandes de partenariat et de participation : 12 mois après le dernier échange.\n• Inscription à la newsletter : jusqu'à ta désinscription.\n• Candidatures et données de participation aux tests : durée du pilote, puis 6 mois ; les données de recherche suivent le protocole autorisé.\n• Rapports de plantage : 90 jours.",
+      },
+      {
+        heading: 'Utilisatrices mineures',
+        headingWo: 'Jëfandikukat yu ndaw',
+        body: "Les contenus sont adaptés aux adolescentes. Pour les utilisatrices mineures, SaxalWér applique les mêmes protections renforcées : pas de compte à ton nom, données sensibles conservées sur le téléphone, rappels discrets par défaut, aucune publicité. Nous t'encourageons à parler de tes questions de santé avec un adulte de confiance ou une professionnelle de santé.",
+        bodyWo:
+          "Jataay yi dañu leen jubluji ndaw yi. Ngir jëfandikukat yu ndaw yi, SaxalWér dafay teg aar yu réy yooyu : amul compte ak sa tur, xibaar yu nëbbu dañuy des ci telefon bi, fattali yu nëbbu ci kanam, amul publicité. Ñu ngi lay xiir nga wax say laaj ci wér-gu-yaram ak benn mag bu nga wóolu walla benn doktoor.",
       },
       {
         heading: 'Sécurité',
         headingWo: 'Kaaraange',
-        body: "SaxalWér met en œuvre des mesures techniques et organisationnelles raisonnables pour protéger les données contre l'accès non autorisé, la perte, l'altération ou la diffusion non souhaitée.",
+        body: "Mesures mises en place : chiffrement des données sensibles sur le téléphone, code de verrouillage protégé contre les essais répétés, mode discret, connexions chiffrées (HTTPS), règles d'accès qui limitent chaque utilisatrice à ses propres données sur le serveur, limitation des requêtes, suppression automatique des données personnelles dans les rapports de plantage.\n\nEn cas d'incident touchant tes données, SaxalWér prend les mesures pour le contenir, informe la CDP et prévient les personnes concernées lorsque l'incident présente un risque pour elles.",
         bodyWo:
-          "SaxalWér dafay def jëf yu teknik ak yu organisation ngir aar xibaar yi ci dugg bu ñu waxul, réer, coppite walla séddoo bu ñu bëggul.",
+          "Jëf yi ñu def : tëj xibaar yu nëbbu ci telefon bi, code bu aar ci jéem yu bari, mode discret, jokkoo yu tëju (HTTPS), sàrt yu tax jëfandikukat bu ne mën a gis ay xibaar rekk ci serveur bi, wàññi laaj yi, far xibaar yu nit ci rapport yu njuumte.\n\nSu jafe-jafe dalee sa xibaar, SaxalWér dafay def lu mu war ngir tëj ko, xamal CDP te xamal ñi ko laal bu mu mën a lor leen.",
       },
       {
-        heading: 'Vos droits',
+        heading: 'Tes droits',
         headingWo: 'Sa sañ-sañ',
-        body: "Vous pouvez demander l'accès, la rectification ou la suppression de vos données en écrivant à contact@saxalwer.com.\n\nDans l'application, vous pouvez aussi effacer à tout moment l'ensemble de vos données locales depuis l'écran Profil (« Effacer mes données et quitter »).",
+        body: "Selon la loi n° 2008-12, tu peux demander l'accès à tes données, leur rectification ou leur suppression, et t'opposer à leur traitement.\n• Sur ton téléphone : modifie tes informations dans l'application, ou utilise « Effacer mes données et quitter » dans le Profil.\n• Sur nos serveurs ou dans nos formulaires : écris à contact@saxalwer.com. Comme ton compte n'a pas de nom, nous pouvons te demander l'identifiant affiché dans l'application pour retrouver tes données. Nous répondons dans un délai d'un mois.\n\nTu peux aussi adresser une réclamation à la Commission de protection des données personnelles du Sénégal (CDP), www.cdp.sn.",
         bodyWo:
-          "Mën nga laaj dugg, coppite walla fàggu sa xibaar ci bind ci contact@saxalwer.com.\n\nCi app bi, mën nga itam fàggu bés bu ne sa xibaar yu ci sa telefon ci xët Profil (« Fassal sama xibaar te génn »).",
+          "Ci sàrt n° 2008-12, mën nga laaj gis sa xibaar, defar leen walla far leen, te mën nga bañ ñu jëfe leen.\n• Ci sa telefon : soppi sa xibaar ci app bi, walla jëfandikoo « Fassal sama xibaar te génn » ci Profil.\n• Ci sunu serveur walla ci sunu formulaire : bind ci contact@saxalwer.com. Ndegam sa compte amul tur, mën nanu laaj identifiant bi feeñ ci app bi ngir gis sa xibaar. Dinanu tontu ci benn weer.\n\nMën nga itam yónnee benn plainte ci Commission de protection des données personnelles bu Senegaal (CDP), www.cdp.sn.",
+      },
+      {
+        heading: 'Modifications',
+        headingWo: 'Coppite',
+        body: "Si cette politique change de façon importante, notamment si une nouvelle donnée quitte ton téléphone ou si un nouveau prestataire intervient, l'application te le signale et te redemande ton accord lorsque c'est nécessaire.",
+        bodyWo:
+          "Su politig bii soppiku bu baax, rawatina su benn xibaar bu bees génnee ci sa telefon walla su benn ku bees di liggéeyal ñu, app bi dina la ko xamal te laaj la sa ndigël bu ko soxla.",
       },
     ],
   },
@@ -209,7 +236,7 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
       {
         heading: 'Hébergement',
         headingWo: 'Bérab bu app bi dëkk',
-        body: "Le site est hébergé par Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis. Vercel applique des standards de sécurité conformes aux exigences internationales.\n\nLa base de données et les formulaires sont hébergés via Supabase (Supabase Inc.). Les données personnelles de l'application restent stockées sur l'appareil de l'utilisatrice.",
+        body: "Le site est hébergé par Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis. Vercel applique des standards de sécurité conformes aux exigences internationales.\n\nLa base de données et les formulaires sont hébergés via Supabase (Supabase Inc.), sur des serveurs situés à Paris (Union européenne). La plupart des données personnelles de l'application restent stockées sur l'appareil de l'utilisatrice ; la liste complète des prestataires figure dans la politique de confidentialité.",
         bodyWo:
           "Site bi Vercel Inc. moo ko dëkkal, 440 N Barranca Avenue #4133, Covina, CA 91723, Amerik. Vercel dafay sàmm sàrt yu kaaraange yu jubluji ak yu àdduna bi.\n\nBase de données ak formulaire yi Supabase (Supabase Inc.) moo leen dëkkal. Xibaar yu sa bopp yu app bi dañuy des ci telefon bu jëfandikukat bi.",
       },

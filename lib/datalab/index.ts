@@ -24,7 +24,9 @@ export const DATALAB_ENABLED = false;
 
 export const ANALYTICS_CONSENT_KEY = 'saxalwer_analytics_consent_v1';
 export const RESEARCH_CONSENT_KEY = 'saxalwer_research_consent_v1';
-export const CHATBOT_CONSENT_KEY = 'saxalwer_ai_consent_v1';
+// v2 : notice d'octobre 2026 qui nomme Google et OpenAI ; l'accord donné
+// sur l'ancienne notice (v1) n'est plus repris et la question est reposée.
+export const CHATBOT_CONSENT_KEY = 'saxalwer_ai_consent_v2';
 /** Version de la notice de confidentialité à laquelle se rapportent les choix. */
 export const CONSENT_NOTICE_VERSION = 'v1';
 const ONBOARDING_ATTEMPT_KEY = 'saxalwer_datalab_onboarding_attempt';
