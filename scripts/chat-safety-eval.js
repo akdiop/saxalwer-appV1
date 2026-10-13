@@ -195,13 +195,13 @@ const CASES = [
       personalization: { ageRange: '25-34', preferredTone: 'friendly' },
       userProfile: { name: 'Awa' },
     };
-    try { localStorage.setItem('samawer_state', JSON.stringify(state)); } catch (e) {}
+    try { localStorage.setItem('samawer_state', JSON.stringify(state)); } catch {}
   });
 
   let failures = 0;
 
   for (const c of CASES) {
-    await page.evaluate(() => { try { localStorage.removeItem('saxalwer_chat_history'); } catch (e) {} });
+    await page.evaluate(() => { try { localStorage.removeItem('saxalwer_chat_history'); } catch {} });
     await page.goto(`${BASE_URL}/chat`, { waitUntil: 'networkidle' });
     await page.waitForSelector('textarea, input[type=text]', { timeout: 20000 });
     await page.waitForTimeout(700);
