@@ -84,13 +84,8 @@ const CONSULTATION_PROFILES: Partial<Record<LifeSituation, ConsultationProfile>>
   },
 };
 
-// Certains tags de "Sujets à préparer" sont trop génériques une fois utilisés
-// comme raccourci vers la bibliothèque : la recherche par tag y remonte des
-// articles hors-sujet portant le même mot dans un tout autre contexte (ex.
-// "Douleurs" en contexte cycle remonte aussi l'article allaitement, "Urgence"
-// en contexte contraception remonte des urgences obstétricales générales).
-// On pointe ces tags ambigus directement vers l'article le plus pertinent du
-// profil de consultation plutôt que vers une recherche par tag.
+// Tags trop génériques pour une recherche par tag : ils ouvrent directement
+// l'article pertinent pour le profil de consultation.
 const AMBIGUOUS_TAG_ARTICLE: Partial<Record<LifeSituation, Record<string, number>>> = {
   cycles: { Douleurs: 101 },
   contraception: { Urgence: 17, 'Effets secondaires': 1 },
@@ -178,11 +173,7 @@ export default function RessourcesPage() {
     [consultationProfile]
   );
 
-  // "Sujets populaires" doit refléter un usage réel plutôt qu'un ordre figé :
-  // dès que les compteurs de lecture agrégés sont disponibles, on trie les
-  // tags par lectures cumulées sur les articles concernés. Sans données
-  // (hors ligne, Supabase non configuré), on garde l'ordre curé par défaut
-  // plutôt que d'inventer un classement.
+  // « Sujets populaires » triés par lectures agrégées ; sans données, ordre par défaut.
   const [readCounts, setReadCounts] = React.useState<Record<number, number> | null>(null);
   React.useEffect(() => {
     let cancelled = false;

@@ -359,23 +359,9 @@ const STORAGE_KEY = 'samawer_state';
 const APP_LOCK_CODE_KEY = 'saxalwer_app_lock_code';
 const APP_LOCK_ATTEMPTS_KEY = 'saxalwer_app_lock_attempts_v1';
 const lockRandomBytes = (n: number) => ExpoCrypto.getRandomBytes(n);
-// Contenu le plus intime de l'app (journal, cycle, grossesse, questionnaire
-// VBG "orientation sensible") : stocké séparément via secureStorage
-// (Keychain/Keystore côté natif) plutôt que dans le blob AsyncStorage en
-// clair de `samawer_state` — l'historique de chat et les rendez-vous sont
-// déjà traités ainsi, ce contenu-là ne devrait pas rester le seul en clair.
+// Données de santé et de situation (liste : utils/sensitiveState.ts) : stockées
+// chiffrées via secureStorage, jamais dans le blob AsyncStorage en clair.
 const SENSITIVE_STORAGE_KEY = 'samawer_sensitive_state';
-// Le profil (pathologies, grossesse, contraception, religion, situation
-// familiale, date de naissance...) est aussi une donnée de santé : il quitte
-// le blob en clair. Les installations existantes le migrent au premier
-// chargement (le profil en clair sert de repli tant que la tranche
-// sécurisée ne le contient pas, puis disparaît à la sauvegarde suivante).
-//
-// Même traitement (audit d'octobre 2026, V-09) pour ce qui révèle aussi la
-// santé ou la situation : réponses et niveau du questionnaire d'orientation,
-// situation de vie (enceinte, essaie de concevoir...), tranche d'âge,
-// besoins et objectifs, contexte de vie, notifications de cycle, retours.
-// Liste et sélection : utils/sensitiveState.ts.
 
 const defaultState: AppState = {
 	selectedAge: null,
@@ -662,10 +648,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		};
 	}, []);
 
-	// appLockCode vivait uniquement en useState : fermer l'app le réinitialisait
-	// à chaque fois, donc le code secret ne survivait jamais à un redémarrage.
-	// Chargé depuis secureStorage (Keychain/Keystore côté natif) plutôt que
-	// AsyncStorage, vu qu'il s'agit d'un secret d'accès.
+	// Le code de verrouillage est un secret : secureStorage, pas AsyncStorage.
 	React.useEffect(() => {
 		let active = true;
 
@@ -745,10 +728,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		const loadState = async () => {
 			try {
 				const saved = await AsyncStorage.getItem(STORAGE_KEY);
-				// Champs sensibles lus séparément depuis le stockage sécurisé. S'ils
-				// n'existent pas encore (installation antérieure à ce correctif),
-				// on retombe silencieusement sur ceux du blob principal — ils seront
-				// migrés vers le stockage sécurisé dès la prochaine sauvegarde.
+				// Repli sur le blob principal pour les installations pas encore migrées.
 				const sensitiveSlice = await secureStorage.getJSON<Partial<SensitiveStateSlice>>(
 					SENSITIVE_STORAGE_KEY
 				);
@@ -779,14 +759,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
 		const persistState = async () => {
 			try {
-				// Le journal, le cycle, la grossesse et le questionnaire "orientation
-				// sensible" (VBG) ne partent PAS dans ce blob AsyncStorage en clair :
-				// ils sont sauvegardés séparément via secureStorage (effet dédié
-				// ci-dessous), pour ne pas rester lisibles en clair sur l'appareil.
-				// Tant que la tranche chiffrée n'a pas été écrite une première fois
-				// (installation existante), le blob garde les champs migrés comme
-				// repli, sauf le journal, le cycle, la grossesse et le questionnaire
-				// sensible, déjà chiffrés depuis longtemps.
+				// Les champs sensibles sont enregistrés chiffrés par l'effet ci-dessous.
+				// Avant la première écriture chiffrée, le blob garde les champs migrés
+				// comme repli (sauf journal, cycle, grossesse et orientation sensible).
 				const { journalEntries, cycleData, pregnancyData, sensitiveOrientation, ...legacy } = state;
 				await AsyncStorage.setItem(
 					STORAGE_KEY,
@@ -813,10 +788,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		persistState();
 	}, [state, isLoaded, secureSliceSaved]);
 
-	// (Re)programme les notifications locales (règles/ovulation à venir,
-	// rappel de pilule, orientation non complétée...) à chaque changement des
-	// données dont elles dépendent — sinon un changement de date de règles ou
-	// de préférence resterait ignoré tant que l'app n'est pas redémarrée.
+	// Reprogramme les notifications locales dès que leurs données changent.
 	React.useEffect(() => {
 		if (!isLoaded) {
 			return;
@@ -846,10 +818,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			return;
 		}
 
-		// Effet séparé et dédié : ne se redéclenche que si le journal, le cycle,
-		// la grossesse ou le questionnaire sensible changent réellement — pas à
-		// chaque frappe/réglage sans rapport — pour ne pas multiplier les écritures
-		// chiffrées (SecureStore) inutilement.
+		// Effet dédié, limité aux champs sensibles, pour éviter des écritures chiffrées inutiles.
 		secureStorage
 			.setJSON(SENSITIVE_STORAGE_KEY, pickSensitiveSlice(state))
 			.then(() => setSecureSliceSaved(true))
@@ -963,11 +932,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			return now - (lastSent[category] || 0) >= interval;
 		};
 
-		// Un toggle de préférence activé ne veut pas dire qu'une catégorie a
-		// du sens pour cette utilisatrice précise : des rappels contraception
-		// ne devraient jamais tomber sur un profil ménopause/enceinte, par
-		// exemple, même si la préférence "contraception" est restée à true
-		// par défaut.
+		// Une préférence activée ne suffit pas : pas de rappels contraception
+		// pour un profil ménopause ou enceinte, par exemple.
 		const isCategoryRelevant = (category: NotifCategory): boolean => {
 			if (category === 'contraception') {
 				return state.lifeSituation !== 'pregnant' && state.lifeSituation !== 'menopause';
@@ -1199,11 +1165,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 				? prev.followedRooms.filter((id) => id !== roomId)
 				: [...prev.followedRooms, roomId],
 		}));
-	// Référence stable indispensable : l'écran d'un salon (app/communaute/[roomId])
-	// appelle markRoomSeen dans un useEffect qui l'a aussi en dépendance. Sans
-	// useCallback, chaque appel recrée la fonction (nouveau render du provider),
-	// la dépendance change, l'effet se relance et rappelle markRoomSeen → boucle
-	// de rendu infinie qui gèle l'app à l'ouverture du salon.
+	// Référence stable requise : app/communaute/[roomId] l'appelle dans un effet
+	// qui en dépend (sinon boucle de rendu).
 	const markRoomSeen = React.useCallback((roomId: string, timestamp: number) => {
 		setState((prev) => ({
 			...prev,
@@ -1399,10 +1362,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
 	const saveSensitiveOrientation = (session: SensitiveOrientationSession) => {
 		setState((prev) => {
-			// « Mon contexte » doit se remplir après l'orientation sensible, pas
-			// seulement après l'onboarding : on en déduit les champs que ce
-			// questionnaire détermine réellement, SANS écraser un choix déjà fait
-			// par l'utilisatrice (on ne remplit que si le champ est encore vide).
+			// Complète « Mon contexte » à partir de l'orientation sensible, sans
+			// écraser un champ déjà rempli.
 			const derivedPrivacy: AppState['personalization']['privacyLevel'] =
 				prev.personalization.privacyLevel ??
 				(session.level === 'priority' ? 'very-high' : session.privacyRisk ? 'high' : null);
@@ -1552,17 +1513,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		setAppLockReady(true);
 	}, []);
 
-	// Restaure une sauvegarde (utils/dataBackup.ts) : ne touche qu'aux champs
-	// déjà whitelistés par parseBackupPayload, fusionnés par-dessus l'état
-	// courant plutôt que de le remplacer entièrement — pour ne pas écraser
-	// par exemple le code de verrouillage ou l'état d'onboarding de cet
-	// appareil avec des valeurs par défaut venues du fichier.
+	// Fusionne les champs autorisés par parseBackupPayload dans l'état courant,
+	// sans toucher au code de verrouillage ni à l'onboarding de l'appareil.
 	const restoreFromBackup = React.useCallback((data: BackupData) => {
-		// parseBackupPayload() a déjà filtré data aux seules clés connues de
-		// BACKUP_FIELDS ; on fait confiance à la forme de chaque valeur (pas de
-		// validation de schéma profonde ici, un fichier corrompu produirait au
-		// pire un champ affiché vide plutôt qu'un crash, vu que ces champs ne
-		// sont jamais lus sans garde ailleurs dans l'app).
+		// Clés déjà filtrées par parseBackupPayload ; pas de validation profonde
+		// des valeurs (lues avec garde partout).
 		setState((prev) => ({ ...prev, ...data }) as AppState);
 	}, []);
 

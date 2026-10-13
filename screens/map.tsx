@@ -56,12 +56,8 @@ const TYPE_LABELS: Record<string, { fr: string; wo: string; color: string; bg: s
   laboratoire:{ fr: 'Laboratoire', wo: 'Laboratoire seetu', color: BASE.deepGreen, bg: `${BASE.deepGreen}12` },
 };
 
-// Indication générale de coût par type de structure — le coût réel est
-// souvent le premier frein à l'accès aux soins, mais aucune donnée de prix
-// fiable par centre n'est disponible ici : plutôt que d'inventer un tarif,
-// on donne un repère honnête et prudent ("généralement", "à confirmer"),
-// cohérent avec les politiques publiques connues (planning familial et
-// consultations prénatales subventionnés dans les structures publiques).
+// Repère de coût prudent par type de structure : aucune donnée de prix
+// fiable par centre, donc pas de tarif inventé.
 const COST_HINT: Record<string, { fr: string; wo: string }> = {
   public: {
     fr: 'Tarifs publics réglementés · planning familial souvent gratuit ou à prix réduit',
@@ -385,13 +381,8 @@ export default function MapScreen() {
     setShowFilters(true);
   }
 
-  // Écran le plus rendu de l'app pour la volumétrie (jusqu'à ~340 centres
-  // de santé) : un FlatList évite de monter toutes les cartes d'un coup,
-  // contrairement au ScrollView + .map() précédent, qui ralentissait les
-  // appareils d'entrée de gamme une fois le répertoire étoffé avec les
-  // données du réseau IPM. Tout ce qui précède la liste (en-tête, recherche,
-  // filtres) devient l'en-tête du FlatList plutôt qu'un frère de la liste,
-  // pour ne pas imbriquer deux listes défilantes.
+  // FlatList (~340 centres) ; en-tête, recherche et filtres forment son
+  // ListHeaderComponent pour éviter deux listes défilantes imbriquées.
   const listHeader = (
     <>
       {/* Header */}

@@ -1,13 +1,9 @@
 // @ts-nocheck
 // Notification e-mail des nouvelles entrées du site (contact, newsletter,
-// participation, partenariat, annuaire des professionnel·les).
-//
-// Code jusqu'ici présent seulement en production (version 35, verify_jwt
-// désactivé) : n'importe qui pouvait faire envoyer un e-mail depuis
-// contact@saxalwer.com à l'adresse de son choix. Cette version :
-// - n'accepte que les appels des déclencheurs de la base : jeton
-//   service_role (ce qu'ils envoient aujourd'hui) ou, en option, le secret
-//   NOTIFY_WEBHOOK_SECRET dans l'en-tête x-saxalwer-webhook-secret ;
+// participation, partenariat, annuaire des professionnel·les). La fonction :
+// - n'accepte que les appels des déclencheurs de la base : secret
+//   NOTIFY_WEBHOOK_SECRET dans l'en-tête x-saxalwer-webhook-secret (envoyé
+//   par les déclencheurs depuis le 13/10/2026) ou jeton service_role ;
 // - n'accepte que des webhooks d'insertion sur les tables connues ;
 // - limite les accusés de réception par destinataire et les notifications
 //   internes par jour ;

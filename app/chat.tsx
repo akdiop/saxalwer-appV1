@@ -115,19 +115,15 @@ type Message = {
   locationTags?: string[];
   audioUri?: string;
   audioDuration?: number;
-  // `route` : au lieu d'envoyer le libellé comme message, la puce NAVIGUE vers
-  // un écran (ex. mise en lien humaine « bajenu gox » depuis un parcours de
-  // crise). Sans route, comportement inchangé (le texte est envoyé au chat).
+  // Avec `route`, la puce ouvre un écran (ex. mise en lien bajenu gox) au lieu
+  // d'envoyer son texte.
   followUpOptions?: { fr: string; wo: string; route?: string }[];
   imageUri?: string;
   referToProfessional?: boolean;
   sources?: { title: string; url: string }[];
   urgencyLevel?: UrgencyLevel;
-  // Langue effective de CE message (détectée à partir du message de
-  // l'utilisatrice qui l'a déclenché), utilisée pour la lecture vocale et
-  // pour réafficher les puces de suivi dans la bonne langue quand elle
-  // diffère du réglage global de l'application. Absent sur les messages plus
-  // anciens (ex. message d'accueil) : on retombe alors sur le réglage global.
+  // Langue détectée du message déclencheur (lecture vocale, puces de suivi).
+  // Absente sur certains messages (accueil) : on utilise alors le réglage global.
   lang?: 'fr' | 'wo';
   // Présent quand ce message propose de télécharger la fiche de consultation
   // (symptômes + questions accumulés dans la conversation).
@@ -154,49 +150,23 @@ type SymptomFlow = {
   labelFr: string;
   labelWo: string;
   trigger: RegExp;
-  /**
-   * Intention informative (« c'est quoi... », « quelles méthodes... ») : le
-   * questionnaire symptôme ne se déclenche pas, la demande retombe sur les
-   * définitions/articles. Une question d'information n'est pas un symptôme.
-   */
+  /** Question informative (« c'est quoi… ») : pas de questionnaire, réponse documentaire. */
   informationalGuard?: RegExp;
-  /**
-   * Signaux de problème qui priment sur informationalGuard : « j'ai oublié ma
-   * pilule, quelles sont mes options ? » reste un problème à trier même si la
-   * tournure est interrogative.
-   */
+  /** Prime sur informationalGuard : « j'ai oublié ma pilule, quelles options ? » reste à trier. */
   problemSignal?: RegExp;
   /**
-   * Amorce conversationnelle affichée AVANT toute question, au tout premier
-   * contact avec le symptôme : une phrase d'empathie + un cadrage général et
-   * rassurant (« plusieurs causes possibles, souvent bénignes »), sans nommer
-   * de pathologie ni pousser d'emblée « va consulter ». On répond donc utile
-   * tout de suite, puis on propose UNE seule précision — au lieu d'enchaîner
-   * un interrogatoire de trois questions avant la moindre aide.
+   * Amorce affichée avant toute question : empathie et cadrage rassurant, sans
+   * nommer de pathologie. Suivie d'une seule précision facultative.
    */
   leadFr?: string;
   leadWo?: string;
   questionsFr: string[];
   questionsWo: string[];
-  /**
-   * Un détecteur par question (même index) : si le texte déjà fourni par
-   * l'utilisatrice (message déclencheur ou réponse à une autre question)
-   * matche, la question correspondante n'est pas reposée — elle est jugée
-   * déjà répondue. Évite de re-demander une intensité ou une durée déjà
-   * données spontanément dans le premier message.
-   */
+  /** Un détecteur par question (même index) : une question déjà couverte par le texte n'est pas reposée. */
   detectors: RegExp[];
-  /**
-   * Réponses rapides proposées sous certaines questions (même index ;
-   * null = saisie libre uniquement). Taper une puce envoie son texte comme
-   * une réponse normale.
-   */
+  /** Réponses rapides par question (même index ; null = saisie libre). */
   quickReplies?: ({ fr: string; wo: string }[] | null)[];
-  /**
-   * Signal de gravité cherché dans l'ensemble des réponses. Regex avec \b
-   * plutôt qu'une liste de sous-chaînes : l'ancien includes('4') marquait
-   * « depuis 4 jours » ou « 24 heures » comme grave.
-   */
+  /** Signal de gravité dans l'ensemble des réponses (bornes \b : « 24 heures » ne doit pas matcher « 4 »). */
   severePattern: RegExp;
   articleIds: number[];
   locationTags: string[];
@@ -225,13 +195,9 @@ function applyDetectors(flow: SymptomFlow, text: string, answers: (string | null
 }
 
 /**
- * Intègre une nouvelle réponse utilisateur dans l'état d'un flux en cours :
- * remplit la question actuellement en attente avec `userText`, puis relit
- * `userText` avec applyDetectors pour voir si elle répond aussi, en passant,
- * à une question pas encore posée (ex. répondre "au bas-ventre depuis 3
- * jours, c'est insupportable" à la toute première question couvre aussi la
- * durée et l'intensité). Utilisée à l'identique par generateLocalResponse et
- * generateResponse pour ne jamais diverger sur l'état d'un même flux.
+ * Enregistre la réponse à la question en attente, puis applique les détecteurs
+ * pour couvrir les autres questions déjà répondues au passage. Partagé par
+ * generateLocalResponse et generateResponse.
  */
 function advanceSymptomFlow(
   flow: SymptomFlow,
@@ -246,36 +212,22 @@ function advanceSymptomFlow(
   return applyDetectors(flow, userText, withReply);
 }
 
-/**
- * L'utilisatrice veut sortir du questionnaire (« stop », « non merci »,
- * « laisse tomber »). Match sur le message entier pour ne pas confondre avec
- * une vraie réponse qui contiendrait ces mots (« non merci pas de fièvre »).
- */
+/** Sortie du questionnaire. Ancré sur le message entier : « non merci pas de fièvre » reste une réponse. */
 const FLOW_CANCEL_PATTERN =
   /^\s*(stop|annuler?|laisse\s*tomber|non\s*merci|rien|c'est\s*bon|ça\s*va|autre\s*chose|bàyyi(\s*ko)?)\s*[.!]?\s*$/i;
 
 /**
- * Mots-marqueurs wolof choisis pour ne quasiment jamais apparaître comme mot
- * isolé dans une phrase française courante (pronoms/particules/verbes wolof
- * de base, pas des emprunts au français) — y compris les tout premiers mots
- * qu'on tape spontanément pour décrire un symptôme (« am naa... », « dama
- * am... », « bu la metti... »), qui manquaient à une première version de
- * cette liste et faisaient passer à tort des messages clairement wolof pour
- * indétectables. Sert à détecter dans QUELLE langue l'utilisatrice vient
- * d'écrire, pour que l'assistante réponde dans cette langue plutôt que de
- * suivre uniquement le réglage global de l'application.
+ * Mots wolof de base qui n'apparaissent pratiquement jamais seuls dans une
+ * phrase française (y compris « am naa », « dama am », « bu la metti »).
+ * Permet de répondre dans la langue du message plutôt que celle du réglage.
  */
 const WOLOF_MARKERS =
   /\b(naka|dëgg|degg|jàng|jang|xamul|xamuma|xam(?:oo|ngoo)?|dama|damay|dafa|dañu|nga|nañu|nanu|ngeen|moo|maa|ñu|ñoo|yaw|yow|ndax|waaw|déedéet|deedeet|bëgg|begg|bëggoon|soxla|mën|men|mënu|menu|dinaa|dinga|dina|leegi|léegi|jigéen|jigeen|góor|goor|doom|yaram|feebar|garab|liggéey|jamono|kañ|xool|laaj|wax|waxtaan|sama|seen|bopp|kenn|lépp|lepp|itam|walla|rekk|sax|ci|ak|bu|su|war|am|naa|koo|def|defal|mel|metti|metit|sonn|suba|guddi|demb|ëllëg|tey|bés|xale|jàpp|dëkk|dund|amul)\b/i;
 
 /**
- * Détection légère de la langue d'un message (français / wolof) : renvoie
- * `true` (wolof), `false` (français) ou `null` si le signal est trop faible
- * (message court, purement numérique, ou aucun marqueur net) — dans ce cas
- * l'appelant garde la langue de la conversation en cours plutôt que de
- * trancher à tort. La liste évite volontairement tout mot qui existe aussi
- * en français (la, du, le, un...) : un seul marqueur wolof reconnu suffit
- * donc à trancher, sans risque de faux positif sur une phrase française.
+ * true = wolof, false = français, null = signal trop faible (l'appelant garde
+ * la langue en cours). Un seul marqueur wolof suffit : la liste exclut les
+ * mots communs aux deux langues.
  */
 function detectMessageLanguage(text: string): boolean | null {
   const trimmed = text.trim();
@@ -286,14 +238,9 @@ function detectMessageLanguage(text: string): boolean | null {
 }
 
 /**
- * Le texte principal d'un message est déjà rédigé dans la langue détectée
- * (generateResponse/generateLocalResponse en tiennent compte via leur
- * paramètre overrideWo). Les puces de suivi et les cartes d'article, elles,
- * stockent les DEUX langues et ne sont résolues qu'à l'affichage, avec le
- * réglage global de l'application (`wo` du composant) — pas la langue de ce
- * tour. Quand les deux diffèrent, on permute ici fr/wo sur une copie
- * superficielle du message pour que l'affichage retombe quand même sur la
- * bonne langue, sans toucher au code de rendu ni à getAdaptiveFollowUpOptions.
+ * Les puces et cartes stockent les deux langues et sont résolues à
+ * l'affichage avec le réglage global. Quand la langue du tour diffère, on
+ * permute fr/wo sur une copie du message.
  */
 function relabelMessageForLanguage(message: Message, turnWo: boolean, appWo: boolean): Message {
   if (turnWo === appWo) {
@@ -317,20 +264,11 @@ function relabelMessageForLanguage(message: Message, turnWo: boolean, appWo: boo
   };
 }
 
-/**
- * Déclenche le mode « fiche de consultation » : l'assistante liste les
- * symptômes déjà calibrés (via le questionnaire habituel) et les questions
- * libres accumulées, propose de les compléter, puis génère un PDF
- * téléchargeable à présenter au médecin. FR + amorce wolof.
- */
+/** Mode « fiche de consultation » : symptômes et questions réunis dans un PDF pour le médecin. */
 const FICHE_REQUEST_PATTERN =
   /\b(fiche( de)?( consultation| m[ée]decin)?|r[ée]sum[ée].*(m[ée]decin|consultation)|pr[ée]parer?.*(ma |une )?consultation|liste(r)?.*mes sympt[ôo]mes|carnet de (consultation|sant[ée])|pr[ée]senter?.*(m[ée]decin)|t[ée]l[ée]charger?.*(ma |la )?fiche|g[ée]n[èe]re?.*(ma |la )?fiche|ajouter?.*(un sympt[ôo]me|une question|une fiche)|bindal sama fiche|waajal sama xayma)\b/i;
 
-/**
- * Message signalant la fin de la liste, dans le mode fiche : soit une clôture
- * explicite (« terminé », « c'est tout »), soit un nouvel appel direct à
- * générer la fiche.
- */
+/** Fin de la liste en mode fiche (« terminé », « c'est tout » ou nouvelle demande de fiche). */
 const FICHE_DONE_PATTERN =
   /^\s*(c'est (tout|bon|pr[êe]t)|termin[ée]e?|voil[àa]|c'est fini|rien d'autre|non merci|set na)\s*[.!]?\s*$|g[ée]n[èe]re?.*(ma |la )?fiche|defar.*fiche/i;
 
@@ -338,34 +276,17 @@ const FICHE_DONE_PATTERN =
 const FICHE_QUESTION_TOPIC = 'Fiche de consultation';
 
 /**
- * Marqueur de signalement à la première personne : distingue « j'ai des
- * bouffées de chaleur » (un vécu réel, à trier) de « quels sont les
- * traitements pour les bouffées de chaleur » (une question informative qui
- * MENTIONNE le même mot sans le vivre). Utilisé comme problemSignal pour les
- * flux dont l'informationalGuard doit rester actif malgré la présence du mot
- * symptôme dans une question — sinon la simple mention du mot dans une
- * demande d'information suffit à désactiver le guard et à imposer, à tort, le
- * questionnaire local plutôt qu'une réponse conversationnelle directe.
+ * Vécu à la première personne (« j'ai des bouffées de chaleur ») par opposition
+ * à une question qui mentionne seulement le symptôme. Sert de problemSignal.
  */
 const FIRST_PERSON_SYMPTOM =
   /\b(j'ai|j'en\s+ai|je\s+ressens|je\s+souffre|je\s+n'?arrive\s+pas|ça\s+me|ca\s+me|depuis\s+que\s+j'ai|dama|am\s+naa|damay)\b/i;
 
-/**
- * Tournures informatives génériques (FR + amorce wolof), communes à tous les
- * sujets : « qu'est-ce que... », « comment soulager... », « que faire si... »,
- * « existe-t-il... », « pourquoi... », etc. Base commune réutilisée par
- * l'informationalGuard de chaque flux — cf. buildInfoGuard.
- */
+/** Tournures informatives communes à tous les flux (voir buildInfoGuard). */
 const GENERIC_INFO_PATTERNS =
   "c'est\\s*quoi|qu'est[- ]ce|quel(?:le)?s?\\s+(sont|est)|comment\\s+(soulager|g[ée]rer|faire|traiter|savoir|reconna[iî]tre|[ée]viter|pr[ée]venir|se\\s+passe)|que(?:l)?\\s*faire|qu[oe]i\\s+faire|existe[- ]t[- ]il|y\\s+a[- ]t[- ]il|peu[tx][- ](on|tu)|combien\\s+de\\s+temps|est[- ]ce\\s+que|est[- ]ce\\s+(dangereux|grave|normal)|pourquoi|expli(que|cation)|\\blan\\s*mooy\\b|\\bnaka\\s+la[a]?\\b";
 
-/**
- * Construit l'informationalGuard d'un flux : la base générique ci-dessus,
- * plus des tournures propres au sujet (ex. « signes d'ovulation » pour la
- * fertilité). Toujours combiné à FIRST_PERSON_SYMPTOM comme problemSignal :
- * un vécu réel à la première personne prime toujours sur la question
- * informative, même si elle est formulée de façon interrogative.
- */
+/** Base générique + tournures propres au sujet. À combiner avec FIRST_PERSON_SYMPTOM. */
 const buildInfoGuard = (extra?: string): RegExp =>
   new RegExp(extra ? `${GENERIC_INFO_PATTERNS}|${extra}` : GENERIC_INFO_PATTERNS, 'i');
 
@@ -386,11 +307,8 @@ function matchSymptomFlow(text: string): SymptomFlow | null {
 }
 
 /**
- * Détecte un changement de sujet en plein questionnaire : le message évoque
- * un AUTRE symptôme (« en fait j'ai aussi de la fièvre » pendant les
- * questions sur les pertes) et ne ressemble pas à une réponse à la question
- * en attente (son détecteur ne matche pas). Dans ce cas on ne doit pas
- * l'avaler comme réponse — on propose de changer de sujet ou de continuer.
+ * Changement de sujet en plein questionnaire : le message évoque un autre
+ * symptôme sans répondre à la question en attente.
  */
 function detectTopicSwitch(
   current: SymptomFlow,
@@ -420,8 +338,8 @@ function parseTryingMonths(answers: (string | null)[]): number | null {
 }
 
 /**
- * Réponse dédiée au parcours conception : volontairement rassurante et graduée
- * dans le temps. Ne colle JAMAIS l'étiquette « infertilité » sur l'utilisatrice.
+ * Réponse du parcours conception, rassurante et graduée dans le temps.
+ * Ne qualifie jamais l'utilisatrice d'« infertile ».
  * - < 12 mois (référence générale ; 6 mois après 35 ans, mentionné dans le
  *   texte) : rassurer, c'est normal, donner des repères de fenêtre fertile.
  * - ≥ 12 mois : proposer un bilan (à deux), sans dramatiser ni diagnostiquer.
@@ -477,11 +395,7 @@ type AdaptiveResponseOptions = {
   text: string;
   topic?: 'symptom' | 'orientation' | 'definition' | 'fallback' | 'welcome';
   severity?: UrgencyLevel;
-  /**
-   * Réponse déjà rédigée de bout en bout (typiquement l'assistante générative,
-   * qui gère elle-même le ton, la réassurance et la sensibilité) : on n'y colle
-   * aucun préambule, on applique seulement les adaptations de vocabulaire.
-   */
+  /** Réponse déjà complète (assistante générative) : pas de préambule, vocabulaire adapté seulement. */
   skipPreamble?: boolean;
 };
 
@@ -501,10 +415,7 @@ const URGENT_KEYWORDS = [
   'évanoui',
   'evanoui',
   'malaise',
-  // "fièvre" seule n'est plus ici : elle a désormais son propre flux de
-  // triage (SYMPTOM_FLOWS) qui pose 3 questions de calibrage avant de
-  // conclure, plutôt que de traiter systématiquement toute fièvre — même
-  // légère et isolée — comme une urgence immédiate.
+  // « fièvre » seule passe par son flux de triage (SYMPTOM_FLOWS), pas par l'urgence.
   'je saigne beaucoup',
   'saigne énormément',
   'saigne enormement',
@@ -512,10 +423,7 @@ const URGENT_KEYWORDS = [
   'perds beaucoup de sang',
   'perds connaissance',
   'perdu connaissance',
-  // « viol », « agression », « violence » ne sont plus ici : les violences
-  // basées sur le genre ont désormais leur propre parcours de crise dédié
-  // (detectCrisisIntent), compatissant et orienté ressources, plutôt qu'un
-  // message d'urgence générique.
+  // Les violences basées sur le genre passent par detectCrisisIntent.
   'impossible de respirer',
   'mal à respirer',
   'mal a respirer',
@@ -533,10 +441,8 @@ const SENEGAL_EMERGENCY = {
   pompiers: '18',
 };
 
-// Détection prioritaire de crise, en tête de tout le pipeline : les idées
-// suicidaires et les violences basées sur le genre (VBG) ne doivent JAMAIS
-// suivre le triage symptôme générique ni partir vers l'assistante distante.
-// Réponse déterministe, compatissante, orientée sécurité.
+// Détection de crise en tête du pipeline : idées suicidaires et violences
+// basées sur le genre ne passent ni par le triage ni par l'assistante distante.
 type CrisisKind = 'suicide' | 'violence' | 'ambiguous';
 
 // ⚠️ SÛRETÉ : un signal manqué (suicide/VBG) est bien plus grave qu'un faux
@@ -626,11 +532,8 @@ const VIOLENCE_ALTERNATIVES = [
   'danu\\s*ma\\s*door',
 ].join('|');
 
-// Appels à l'aide très courts et non spécifiques ("SOS", "aidez-moi" seul)
-// qui ne contiennent aucun mot-clé identifiable ci-dessus, mais méritent quand
-// même une réponse orientée sécurité plutôt qu'un silence ou un renvoi vers
-// Gemini. Volontairement ancré début/fin (^...$) pour ne pas se déclencher
-// sur une phrase plus longue et non ambiguë du type "aide-moi à comprendre".
+// Appels à l'aide très courts (« SOS », « aidez-moi ») : réponse orientée
+// sécurité. Ancré ^…$ pour ignorer « aide-moi à comprendre ».
 const BARE_SOS_PATTERN =
   /^[\s!.?]*(?:sos|aidez[\s-]?moi|aide[\s-]?moi|au\s*secours|help|ndimbal(?:\s*ma)?)[\s!.?]*$/i;
 
@@ -661,23 +564,15 @@ const CRISIS_MESSAGES: Record<CrisisKind, { fr: string; wo: string }> = {
     fr: `Ce que tu vis n'est pas ta faute, et tu as le droit d'être protégée, soignée et écoutée. Merci de ta confiance — ici, c'est confidentiel.\n\nSi tu es en danger immédiat, mets-toi en lieu sûr et appelle le ${SENEGAL_EMERGENCY.police} (police) ou le ${SENEGAL_EMERGENCY.samu} (SAMU).\n\nPour être accompagnée — soins, écoute, tes droits — tu peux te tourner vers une structure de santé ou une association de soutien aux femmes. Je peux t'aider à trouver un lieu près de toi.\n\nTu n'as pas à tout décider maintenant, ni à tout raconter d'un coup. Dis-moi seulement comment je peux t'aider.`,
     wo: `Li ngay dund du sa tooñ, te am nga yelleef ci nga aar la, faj la te déglu la. Jërëjëf ci sa wóolu — fii, sutura la.\n\nSu fekkee am nga risku bu tar léegi, dem fu wóor te woo ${SENEGAL_EMERGENCY.police} (alkaati) walla ${SENEGAL_EMERGENCY.samu} (SAMU).\n\nNgir ñu dimbali la — faj, déglu, sa yelleef — man nga jëm ci benn ker wu jamm walla benn mbootaay bu dimbali jigéen. Man naa la dimbali gis fu jege ci yow.\n\nDoo war a dogal lépp léegi, doo war a wax lépp benn yoon. Wax ma rekk naka laa la mën a dimbali.`,
   },
-  // Appel à l'aide trop bref pour savoir s'il s'agit d'une urgence médicale,
-  // d'idées suicidaires ou de violences : on ne présume de rien, on reste
-  // rassurante et on donne quand même les numéros, sans attendre d'en savoir
-  // plus.
+  // Nature de la détresse inconnue : message rassurant et numéros d'urgence.
   ambiguous: {
     fr: `Je suis là. Dis-m'en un peu plus si tu peux, pour que je t'aide au mieux — il n'y a pas de mauvaise façon de le faire.\n\nSi c'est urgent maintenant : SAMU ${SENEGAL_EMERGENCY.samu}, Police ${SENEGAL_EMERGENCY.police}. Tu peux aussi te rapprocher d'une Bajenu Gox ou du centre de santé le plus proche.\n\nPrends le temps qu'il te faut, je reste avec toi.`,
     wo: `Maa ngi fi ak yow. Wax ma lu doy ci li ngay dund, ngir man naa la dimbali ci jamu — amul yoon bu bon ngir wax ko.\n\nSu fekkee urgence la léegi : SAMU ${SENEGAL_EMERGENCY.samu}, Alkaati ${SENEGAL_EMERGENCY.police}. Man nga jëm itam ci benn Bajenu Gox walla dëkk santé bi gën a jege.\n\nJël waxtu wi la soxla, maa ngi fi ak yow.`,
   },
 };
 
-// L'assistante générative (Gemini) peut elle-même juger une situation
-// "urgence" (severity: 'urgence') sans que le filtre déterministe
-// (detectCrisisIntent) ait rien détecté en amont — auquel cas son message
-// n'est jamais garanti de contenir un vrai numéro d'urgence : le prompt lui
-// interdit justement d'en inventer un. On complète donc systématiquement sa
-// réponse avec les mêmes numéros que le parcours de crise déterministe,
-// plutôt que de laisser la sévérité "urgence" purement cosmétique.
+// Ajouté quand l'assistante classe une réponse en « urgence » : son prompt lui
+// interdit d'inventer des numéros, on ajoute donc ceux du parcours de crise.
 const EMERGENCY_ESCALATION_SUFFIX = {
   fr: `📞 Si c'est une urgence maintenant : SAMU ${SENEGAL_EMERGENCY.samu}, Police ${SENEGAL_EMERGENCY.police}. Tu peux aussi te rapprocher d'une Bajenu Gox ou du centre de santé le plus proche.`,
   wo: `📞 Su fekkee urgence la léegi : SAMU ${SENEGAL_EMERGENCY.samu}, Alkaati ${SENEGAL_EMERGENCY.police}. Man nga jëm itam ci benn Bajenu Gox walla dëkk santé bi gën a jege.`,
@@ -826,10 +721,8 @@ const BRIEF_RESPONSES: Record<number, { fr: string; wo: string }> = {
 };
 
 const SYMPTOM_FLOWS: SymptomFlow[] = [
-  // Les flux ci-dessous sont volontairement placés avant le flux générique
-  // "douleur" quand ils partagent un mot-clé avec lui (ex. la dyspareunie
-  // contient souvent "douleur") : SYMPTOM_FLOWS.find() retient le premier
-  // flux qui matche, donc le cas le plus spécifique doit passer en premier.
+  // Ordre significatif : find() retient le premier flux qui matche, les flux
+  // spécifiques (ex. dyspareunie) passent avant le flux générique « douleur ».
   {
     id: 'fievre',
     labelFr: 'la fièvre',
@@ -926,8 +819,6 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     // « Quelles sont les méthodes de contraception ? » est une demande
     // d'information, pas un problème à trier : sans signal de problème
     // (oubli, effets, douleur...), on laisse la bibliothèque répondre.
-    // « quels? » (masculin) manquait à côté de « quelles? » (féminin) : une
-    // question au masculin ("quels sont les moyens...") ne matchait pas.
     informationalGuard: /\b(quel(?:le)?s?|options?|méthodes?|choisir|comparer|comment\s*(ça\s*marche|choisir)|c'est\s*quoi|qu'est[- ]ce)\b/i,
     problemSignal: /\b(oubli\w*|fàtte|effets?|douleurs?|mal|saign\w*|vomi\w*|poitrine|jambe|retard|nausées?)\b/i,
     questionsFr: [
@@ -972,15 +863,9 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
       "Je comprends que ce soit gênant. Une douleur peut venir de tes règles, de l'ovulation, d'une tension ou d'une infection — souvent c'est passager et sans gravité. Pour t'aider à y voir clair :",
     leadWo:
       "Dégg naa ne dafa la sonal. Metit man na jóge ci say règles, ci ovulation, ci tension walla ci infection — ci lu bari day wéy rekk te du lu réy. Ngir ma la dimbal :",
-    // \b...\b avec "s?" : sans le pluriel, "douleurs"/"crampes" (formes les
-    // plus courantes à l'écrit) ne matchaient pas le mot singulier et le
-    // message sautait tout le questionnaire de triage.
-    // metti/metit/mettit : variantes d'orthographe wolof observées à l'écrit
-    // (pas de graphie unique standardisée côté utilisatrices) pour « douleur ».
+    // Pluriels inclus ; metti/metit/mettit : graphies wolof courantes de « douleur ».
     trigger: /\b(douleurs?|mal|maux|crampes?|metti|metit|mettit|yoor)\b/i,
-    // Trigger volontairement très large ("mal", "douleurs"...) : sans guard,
-    // presque toute question générale sur les douleurs de règles ("qu'est-ce
-    // qui cause...", "comment soulager...") tombait dans le questionnaire.
+    // Trigger très large : le guard écarte les questions générales sur les causes.
     informationalGuard: buildInfoGuard("causes?\\s+d[eu']|origine\\s+d[eu']"),
     problemSignal: FIRST_PERSON_SYMPTOM,
     questionsFr: [
@@ -1035,13 +920,8 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
       "Merci de me le signaler. Un saignement peut être tout à fait normal (règles, ovulation) ou mériter un avis selon le moment où il survient et son abondance. Pour mieux comprendre :",
     leadWo:
       "Jërëjëf ci sa wax. Saignement man na doon normal (règles, ovulation) walla soxla xalaat, ci li mu tolloo ak kañ la ñëw. Ngir ma gëna xam :",
-    // "perte(s)" retiré volontairement : seul, ce mot désigne le plus souvent
-    // des pertes vaginales (démangeaison/odeur), pas un saignement — le flux
-    // démangeaison/pertes plus bas le couvre déjà. Le garder ici faisait
-    // gagner ce flux-ci sur tout message évoquant des pertes, même sans
-    // aucun mot lié au sang.
-    // deret : mot wolof pour « sang », déjà utilisé dans tout le contenu
-    // éducatif de l'appli mais absent de ce trigger jusqu'ici.
+    // Pas de « pertes » : seul, le mot désigne des pertes vaginales (flux
+    // démangeaison/pertes). deret = « sang » en wolof.
     trigger: /\b(saignements?|saigne|saigner|sang|deret|hémorragies?|taches?|bleeding)\b/i,
     informationalGuard: buildInfoGuard("causes?\\s+d[eu']|normal(?:es?)?"),
     problemSignal: FIRST_PERSON_SYMPTOM,
@@ -1148,17 +1028,11 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     id: 'conception',
     labelFr: 'le projet de grossesse',
     labelWo: 'xalaat u ëmb',
-    // Couvre les tournures courantes du désir d'enfant : « j'essaie de tomber
-    // enceinte », « on essaye d'avoir un bébé/enfant/doom », « je n'arrive pas
-    // à tomber enceinte », « infertilité ». Le \b initial est retiré des
-    // alternatives à « essa… » car il empêchait toute correspondance quand le
-    // mot est collé à une apostrophe mal saisie (« jessaie »).
+    // Désir d'enfant (« j'essaie de tomber enceinte », « avoir un doom »…).
+    // Pas de \b devant « essa… » pour accepter « jessaie ».
     trigger: /\b(?:infertilit[ée]|infertile)\b|essa(?:ie|ye)\w*.*(?:enceinte|b[ée]b[ée]|enfant|doom)|arrive\s+pas.*enceinte|tomber\s+enceinte/i,
-    // Question purement informative (« comment tomber enceinte plus vite ? »,
-    // « quels sont les signes d'ovulation ? ») → réponse directe. Un vécu
-    // personnel (« j'essaie depuis X mois ») ne contient aucune de ces
-    // tournures et reste donc traité par le questionnaire, sans dépendre de
-    // FIRST_PERSON_SYMPTOM (qui ne couvre pas « j'essaie »).
+    // Questions informatives (« signes d'ovulation ? ») : réponse directe.
+    // « j'essaie depuis X mois » reste traité par le questionnaire.
     informationalGuard: buildInfoGuard(
       "signes?\\s+d'?ovulation|comment\\s+tomber\\s+enceinte|f[ée]condit[ée]|augmenter\\s+(mes\\s+|les\\s+)?chances"
     ),
@@ -1189,11 +1063,8 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     severePattern: /12\s*mois|un\s*an|2\s*ans|plusieurs\s*années|\bist\b|douleurs?\s*pelviennes?/i,
     articleIds: [9],
     locationTags: ['Gynecologie'],
-    // pathologyId 0 (aucune pathologie) : pour un projet récent, le plancher
-    // de sévérité du chemin distant reste "information" plutôt que de forcer
-    // une orientation. severePathologyId 24 ne s'applique qu'après 12 mois
-    // (severePattern). La synthèse locale, elle, est gérée par
-    // buildConceptionReply, qui ne dit jamais « infertilité ».
+    // Aucune pathologie pour un projet récent (sévérité « information ») ;
+    // severePathologyId 24 seulement après 12 mois. Synthèse : buildConceptionReply.
     pathologyId: 0,
     severePathologyId: 24,
   },
@@ -1236,10 +1107,7 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     severePattern: /vomis\s*tout|rien\s*ne\s*reste|perdu\s*du\s*poids|très\s*peu|\b(faible|étourdie)\b|tuuru\s*lépp/i,
     articleIds: [128],
     locationTags: ['Maternite', 'Gynecologie'],
-    // Pas de pathologie nommée pour une nausée de grossesse ordinaire (id
-    // volontairement absent de data/pathologyTriggers.ts) : getMatchedPathology
-    // renvoie alors null et buildExplanationText utilise sa formule générique
-    // plutôt que de coller le nom d'une pathologie sur un symptôme banal.
+    // Pas de pathologie pour une nausée de grossesse ordinaire : formule générique.
     pathologyId: 0,
     severePathologyId: 28,
   },
@@ -1252,19 +1120,11 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     leadWo:
       "Coppite yii ci yoonu jamono bu yaram bi la bokk, defoo dara bu bon. Te am na solutions yu wóor ci jafe-jafe bu nekk. Ngir ma la digal bu baax :",
     trigger: /\b(bouffées?|chaleurs?|sueurs?|insomnies?|sécheresses?|ménopause|50|45)\b/i,
-    // Les questions purement informatives (« quels traitements ? », « comment
-    // soulager ? », « que faire contre... ? »...) doivent recevoir une réponse
-    // conversationnelle directe, pas dérouler un questionnaire de symptômes
-    // qu'elle ne décrit pas vivre elle-même. L'ancienne version de ce guard ne
-    // reconnaissait que « c'est quoi »/« qu'est-ce » : toute autre tournure
-    // informative (la grande majorité des questions naturelles) tombait dans
-    // le triage local à tort — c'est ce qui rendait le parcours ménopause
-    // « déconnecté » d'une vraie conversation.
+    // Questions informatives (« quels traitements ? », « comment soulager ? ») :
+    // réponse conversationnelle, pas de questionnaire.
     informationalGuard:
       /c'est\s*quoi|qu'est[- ]ce|quelles?\s+sont|quels?\s+(sont|traitements?|rem[èe]des?|solutions?|conseils?)|comment\s+(soulager|g[ée]rer|faire|traiter)|que(?:l|)\s*faire|qu[oe]i\s+faire|existe[- ]t[- ]il|y\s+a[- ]t[- ]il|peu[tx][- ](on|tu)|combien\s+de\s+temps|est[- ]ce\s+(dangereux|grave|normal)|pourquoi|expli(que|cation)|\blan\s*mooy\b|\bnaka\s+la[a]?\b/i,
-    // Le problemSignal exige un vécu à la première personne, pas la simple
-    // présence du mot symptôme (qui apparaît aussi dans une question purement
-    // informative sur ce même symptôme).
+    // Vécu à la première personne requis : le mot seul apparaît aussi dans les questions.
     problemSignal: FIRST_PERSON_SYMPTOM,
     questionsFr: [
       'Quel âge as-tu ? Ces symptômes sont-ils récents ?',
@@ -1702,12 +1562,9 @@ function buildAdaptiveText(
     return transform(text);
   }
 
-  // Le préambule de réassurance ne doit apparaître que lorsqu'il APPORTE quelque
-  // chose au contexte, sinon les mêmes phrases (« Merci pour ta confiance »,
-  // « Tu n'es pas seule »...) se répètent à chaque message et sonnent faux.
-  // - La réassurance forte est réservée aux situations sérieuses.
-  // - Les lignes de soutien liées à l'orientation sensible restent cantonnées
-  //   aux réponses d'orientation (elles sont déjà données à l'accueil).
+  // Préambule seulement quand il apporte quelque chose, pour éviter les
+  // répétitions : réassurance forte pour les situations sérieuses, soutien lié
+  // à l'orientation sensible pour les réponses d'orientation.
   const lines: string[] = [];
 
   if ((severity === 'urgence' || severity === 'prioritaire') && topic !== 'definition') {
@@ -2133,30 +1990,22 @@ export default function ChatScreen() {
   const messagesRef = useRef<Message[]>([]);
   const recordingRef = useRef<Audio.Recording | null>(null);
   const recordingTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  // refineOnce : le flux a déjà donné une réponse conversationnelle d'emblée
-  // (amorce + une question facultative). La prochaine réponse de la cliente
-  // sert uniquement à préciser, puis on conclut — on ne relance jamais
-  // l'interrogatoire des autres questions.
+  // refineOnce : une réponse a déjà été donnée ; la suivante précise puis conclut.
   const symptomFlowRef = useRef<{
     flow: SymptomFlow;
     answers: (string | null)[];
     refineOnce?: boolean;
   } | null>(null);
-  // Changement de sujet détecté en plein questionnaire : on garde l'état du
-  // flux en cours ET le message qui a évoqué le nouveau sujet, le temps que
-  // l'utilisatrice choisisse (via les puces) lequel traiter en premier.
+  // Flux en cours et nouveau message conservés le temps que l'utilisatrice choisisse.
   const pendingSwitchRef = useRef<{
     newFlow: SymptomFlow;
     sourceText: string;
     saved: { flow: SymptomFlow; answers: (string | null)[] };
   } | null>(null);
   const pendingTopicRef = useRef<string | null>(null);
-  // Mode « fiche de consultation » : tant qu'actif, tout message qui n'est
-  // ni un symptôme reconnu ni une clôture est mémorisé comme question/doute
-  // à ajouter à la fiche. ficheFlowResumeRef mémorise qu'il faut relancer ce
-  // mode juste après la fin d'un questionnaire de symptôme démarré pendant
-  // l'écoute (le symptôme lui-même est capté séparément, via
-  // addDeclaredSymptom, au moment où son questionnaire se termine).
+  // Mode fiche : les messages qui ne sont ni un symptôme ni une clôture sont
+  // ajoutés à la fiche. ficheFlowResumeRef relance le mode après un
+  // questionnaire de symptôme démarré pendant l'écoute.
   const ficheFlowRef = useRef<boolean>(false);
   const ficheFlowResumeRef = useRef<boolean>(false);
   const getFirstName = useCallback(() => {
@@ -2258,10 +2107,7 @@ export default function ChatScreen() {
     wo,
   ]);
 
-  // Restaure la conversation précédente (secureStorage, comme les
-  // rendez-vous) avant de proposer le message de bienvenue : sans ça,
-  // quitter l'écran (retour, appel entrant, fermeture) effaçait tout
-  // l'historique, y compris les conseils déjà donnés.
+  // Restaure la conversation enregistrée avant d'afficher le message de bienvenue.
   useEffect(() => {
     let cancelled = false;
     secureStorage
@@ -2314,9 +2160,7 @@ export default function ChatScreen() {
     );
   }, [aiConsent]);
 
-  // Effacer la conversation : contrôle utilisateur sur ses données de santé
-  // (l'historique est stocké sur l'appareil). Purge le stockage et l'état en
-  // cours, puis repart sur le message d'accueil.
+  // Efface l'historique stocké sur l'appareil et l'état en cours.
   const clearConversation = useCallback(async () => {
     const ok = await confirmAction({
       title: wo ? 'Far waxtaan wi' : 'Effacer la conversation',
@@ -2409,26 +2253,17 @@ export default function ChatScreen() {
     return flow.severePattern.test(answers.join(' '));
   }, []);
 
-  // Graduation en 5 paliers (data/pathologyTriggers.ts) plutôt qu'un simple
-  // normal/urgent : on prend la pathologie de référence de la rubrique
-  // (ou sa version plus grave si les réponses matchent severityKeywords).
+  // Pathologie de référence de la rubrique, ou sa version grave (5 paliers,
+  // data/pathologyTriggers.ts).
   const getMatchedPathology = useCallback((flow: SymptomFlow, severe: boolean) => {
     const pathologyId = severe ? flow.severePathologyId : flow.pathologyId;
     return PATHOLOGY_TRIGGERS.find((item) => item.id === pathologyId) ?? null;
   }, []);
 
-  // Ce que le profil sait déjà, avec certitude, n'a pas à être redemandé :
-  // une utilisatrice dont le parcours dit « enceinte » ne doit pas se voir
-  // demander si elle pense l'être. Le texte injecté mentionne le profil pour
-  // que la synthèse finale reste transparente sur la provenance de l'info.
-  //
-  // Volontairement PAS de préremplissage par tranche d'âge pour le flux
-  // ménopause : selectedAge est une fourchette large choisie une fois à
-  // l'onboarding (ex. « 45+ »), commune à toutes les utilisatrices — s'en
-  // servir aurait fait sauter la question d'âge pour absolument tout le
-  // monde, alors que cette question demande aussi si les symptômes sont
-  // récents, ce que la fourchette seule ne dit pas. Le prérempli doit
-  // rester réservé aux signaux fiables et propres à un seul parcours.
+  // Ne redemande pas ce que le profil sait avec certitude (ex. grossesse) ;
+  // le texte injecté cite le profil comme source. Pas de préremplissage par
+  // tranche d'âge : trop large, et la question ménopause porte aussi sur
+  // l'ancienneté des symptômes.
   const getProfilePrefill = useCallback(
     (flow: SymptomFlow): (string | null)[] => {
       const base = flow.questionsFr.map(() => null as string | null);
@@ -2445,9 +2280,7 @@ export default function ChatScreen() {
     [lifeSituation, userProfile.pregnancyStatus, wo]
   );
 
-  // Toujours expliquer avant d'orienter : nommer ce que ça peut être, les
-  // symptômes fréquents et les signaux à surveiller, avant d'inviter à
-  // consulter - jamais juste "va voir un professionnel" sans contexte.
+  // Expliquer avant d'orienter : causes possibles, symptômes fréquents, signaux d'alerte.
   const buildExplanationText = useCallback(
     (pathology: ReturnType<typeof getMatchedPathology>, tier: UrgencyLevel, isWo: boolean) => {
       if (!pathology) {
@@ -2491,10 +2324,7 @@ export default function ChatScreen() {
 
       stopTTS();
       setPlayingMsgId(message.id);
-      // Accent adapté à la langue effective DE CE MESSAGE (détectée depuis le
-      // message de l'utilisatrice qui l'a déclenché) plutôt qu'au réglage
-      // global, quand elle est connue — les messages plus anciens (sans
-      // `lang`, ex. l'accueil) retombent sur le réglage de l'application.
+      // Langue du message si connue, sinon réglage de l'application.
       const messageWo = message.lang ? message.lang === 'wo' : wo;
       speakFluent(message.text, {
         wo: messageWo,
@@ -2520,11 +2350,8 @@ export default function ChatScreen() {
 
   const generateLocalResponse = useCallback(
     (userText: string, imageUri?: string, overrideWo: boolean = wo): Message => {
-      // Répond dans la langue détectée du message plutôt que d'imposer le
-      // réglage global de l'application (cf. detectMessageLanguage, appelé
-      // par appendUserMessage / le gestionnaire vocal) : cette ligne masque
-      // volontairement le `wo` du composant pour le reste de la fonction —
-      // toutes les branches ci-dessous en héritent sans autre changement.
+      // Masque volontairement le `wo` du composant : toute la fonction répond
+      // dans la langue détectée du message.
       const wo = overrideWo;
       const adaptText = (
         text: string,
@@ -2566,9 +2393,7 @@ export default function ChatScreen() {
             crisis === 'violence' ? ['Urgences', 'Gynecologie'] : ['Urgences']
           ),
           followUpOptions: [
-            // Escalade humaine : mise en lien avec le réseau bajenu gox plutôt
-            // qu'un simple numéro affiché — un lien de confiance, pas juste une
-            // orientation abstraite.
+            // Escalade humaine vers le réseau bajenu gox.
             { fr: 'Être mise en lien avec une bajenu gox', wo: 'Jokkoo ak benn bajenu gox', route: '/bajenu-gox' },
             { fr: 'Trouver un lieu où je peux être aidée', wo: 'Seet fu ma mën a jotal ndimbal' },
             { fr: 'Rester et en parler', wo: 'Toog fi te waxtaan' },
@@ -2577,9 +2402,7 @@ export default function ChatScreen() {
       }
 
       if (hasUrgentSignal(userText)) {
-        // L'escalade urgente interrompt tout questionnaire en cours : sans ce
-        // nettoyage, le prochain message (même sans rapport) serait avalé
-        // comme réponse d'un flux devenu obsolète.
+        // L'escalade interrompt le questionnaire en cours.
         symptomFlowRef.current = null;
         pendingSwitchRef.current = null;
         return {
@@ -2606,13 +2429,8 @@ export default function ChatScreen() {
         };
       }
 
-      // Fiche de consultation : mode dédié pour lister symptômes et
-      // questions/doutes à présenter au médecin, puis générer un PDF
-      // téléchargeable. Toujours après la sécurité clinique (jamais
-      // prioritaire dessus) et désactivé tant qu'un questionnaire de
-      // symptôme est en cours, pour ne jamais lui couper la parole — cf.
-      // finalizeSymptomFlowWithFicheResume plus bas, qui relance ce mode une
-      // fois ce symptôme traité.
+      // Fiche de consultation : après la sécurité clinique, et suspendue pendant
+      // un questionnaire de symptôme (relancée par finalizeSymptomFlowWithFicheResume).
       const buildFicheRecapText = (): string => {
         const totalSymptoms = declaredSymptoms.length;
         const totalQuestions = savedQuestions.length;
@@ -2680,10 +2498,7 @@ export default function ChatScreen() {
           };
         }
         if (matchSymptomFlow(userText)) {
-          // Un symptôme précis est mieux traité par le questionnaire habituel
-          // (durée, intensité...) : on sort du mode d'écoute et on laisse la
-          // suite de la fonction matcher ce flux normalement plus bas — le
-          // mode fiche sera relancé une fois ce symptôme traité.
+          // Symptôme précis : questionnaire habituel, puis reprise du mode fiche.
           ficheFlowRef.current = false;
           ficheFlowResumeRef.current = true;
         } else {
@@ -2815,15 +2630,9 @@ export default function ChatScreen() {
         };
       }
 
-      // Construit le message final (explication + orientation éventuelle)
-      // une fois que toutes les questions du flux sont couvertes — que ce
-      // soit après les avoir posées une à une, ou immédiatement si le
-      // premier message les couvrait déjà toutes.
+      // Message final (explication + orientation) une fois toutes les questions couvertes.
       const finalizeSymptomFlow = (flow: SymptomFlow, answers: (string | null)[]): Message => {
-        // Capture pour la fiche de consultation : dès que le questionnaire
-        // est complet, on mémorise le symptôme et ses réponses — quelle que
-        // soit l'issue calculée plus bas, y compris rassurante — pour que
-        // l'utilisatrice le retrouve dans sa fiche à présenter au médecin.
+        // Enregistré pour la fiche de consultation, quelle que soit l'issue.
         const questionsForCapture = wo ? flow.questionsWo : flow.questionsFr;
         void addDeclaredSymptom({
           flowId: flow.id,
@@ -2831,10 +2640,7 @@ export default function ChatScreen() {
           qa: questionsForCapture.map((question, index) => ({ question, answer: answers[index] ?? '' })),
         });
 
-        // Le parcours conception a sa propre synthèse, rassurante et graduée
-        // dans le temps : la formule générique collerait « ressemble à
-        // infertilité » même après 3 mois d'essais, ce qui est alarmiste et
-        // faux. On ne passe donc jamais par getMatchedPathology ici.
+        // Synthèse dédiée : la formule générique évoquerait l'infertilité à tort.
         if (flow.id === 'conception') {
           const reply = buildConceptionReply(answers, wo);
           const conceptionArticles = ARTICLES.filter((article) => reply.articleIds.includes(article.id)).slice(0, 2);
@@ -2903,11 +2709,7 @@ export default function ChatScreen() {
         };
       };
 
-      // Enrobe finalizeSymptomFlow : si ce symptôme a été décrit pendant le
-      // mode « fiche de consultation » (ficheFlowResumeRef posé plus bas),
-      // relance ce mode juste après la synthèse habituelle, pour que
-      // l'utilisatrice puisse enchaîner sur un autre symptôme ou une autre
-      // question sans avoir à redire « fiche ».
+      // Relance le mode fiche après la synthèse si le symptôme a été décrit pendant ce mode.
       const finalizeSymptomFlowWithFicheResume = (flow: SymptomFlow, answers: (string | null)[]): Message => {
         const message = finalizeSymptomFlow(flow, answers);
         if (!ficheFlowResumeRef.current) {
@@ -3007,10 +2809,7 @@ export default function ChatScreen() {
         const updatedAnswers = advanceSymptomFlow(flow, answers, userText);
         const pendingIndex = nextPendingQuestionIndex(updatedAnswers);
 
-        // En mode « affinage unique », une réponse utile a déjà été donnée
-        // d'emblée : la réponse de la cliente sert à préciser, puis on conclut
-        // directement, sans jamais rouvrir un interrogatoire sur les autres
-        // questions restées facultatives.
+        // Affinage unique : la réponse précise puis on conclut.
         if (pendingIndex !== -1 && !refineOnce) {
           symptomFlowRef.current = { flow, answers: updatedAnswers };
           return askFlowQuestion(
@@ -3053,10 +2852,7 @@ export default function ChatScreen() {
           if (match) {
             const articles = findRelevantArticles(match.refineKeywords.join(' '));
             if (articles.length > 0) {
-              // BRIEF_RESPONSES ne couvre qu'une partie des articles (ids
-              // 1-13) : au-delà, on utilise la description de l'article
-              // lui-même plutôt qu'un texte vide, pour ne jamais afficher un
-              // message avec un trou visible entre les deux phrases fixes.
+              // BRIEF_RESPONSES ne couvre que les articles 1 à 13 : sinon, description de l'article.
               const brief = BRIEF_RESPONSES[articles[0].id];
               const briefText = wo
                 ? (brief?.wo ?? articles[0].descriptionWo)
@@ -3105,17 +2901,10 @@ export default function ChatScreen() {
         const questions = wo ? matchedFlow.questionsWo : matchedFlow.questionsFr;
         const refineLead = wo ? 'Ngir ma gëna la wër :' : 'Pour préciser, dis-moi :';
 
-        // Réponse conversationnelle par défaut : au lieu d'enchaîner un
-        // interrogatoire de trois questions avant la moindre aide, on répond
-        // tout de suite de façon utile et rassurante (amorce), puis on propose
-        // UNE précision facultative. La cliente est aidée dès son premier
-        // message ; si elle veut être guidée plus finement, sa réponse (ou une
-        // puce) suffit et on conclut, sans jamais rouvrir tout le questionnaire.
+        // Réponse immédiate (amorce) puis une seule précision facultative.
         symptomFlowRef.current = { flow: matchedFlow, answers: initialAnswers, refineOnce: true };
 
-        // Le projet de grossesse a déjà une amorce dédiée, rassurante et
-        // graduée dans le temps (buildConceptionReply) : on l'utilise telle
-        // quelle plutôt qu'un cadrage générique.
+        // Amorce dédiée (buildConceptionReply).
         if (matchedFlow.id === 'conception') {
           const reply = buildConceptionReply(initialAnswers, wo);
           const conceptionArticles = ARTICLES.filter((article) =>
@@ -3213,10 +3002,7 @@ export default function ChatScreen() {
       const locationTags = detectLocationTags(userText);
 
       if (articles.length > 0) {
-        // BRIEF_RESPONSES ne couvre qu'une partie des articles (ids 1-13) :
-        // au-delà, on utilise la description de l'article lui-même plutôt
-        // qu'un texte vide, pour ne jamais afficher un message avec un trou
-        // visible entre les deux phrases fixes.
+        // BRIEF_RESPONSES ne couvre que les articles 1 à 13 : sinon, description de l'article.
         const brief = BRIEF_RESPONSES[articles[0].id];
         const briefText = wo
           ? (brief?.wo ?? articles[0].descriptionWo)
@@ -3383,9 +3169,7 @@ export default function ChatScreen() {
           text: reply.answer,
           topic: reply.topic,
           severity: reply.severity,
-          // L'assistante rédige déjà une réponse chaleureuse et complète : on
-          // ne la préfixe pas d'un préambule fixe qui se répéterait à chaque
-          // message.
+          // Réponse déjà complète : pas de préambule.
           skipPreamble: true,
         },
         personalization,
@@ -3394,9 +3178,7 @@ export default function ChatScreen() {
         sensitiveOrientation,
         wo
       );
-      // Sévérité "urgence" détectée par Gemini lui-même : on garantit les
-      // vrais numéros d'urgence, que sa réponse en contienne ou non (voir
-      // EMERGENCY_ESCALATION_SUFFIX ci-dessus).
+      // Urgence jugée par l'assistante : ajout des numéros (EMERGENCY_ESCALATION_SUFFIX).
       const text =
         reply.severity === 'urgence'
           ? `${adaptiveText}\n\n${wo ? EMERGENCY_ESCALATION_SUFFIX.wo : EMERGENCY_ESCALATION_SUFFIX.fr}`
@@ -3470,10 +3252,8 @@ export default function ChatScreen() {
     ]
   );
 
-  // Variante streaming de tryAssistantReply : appelle onDelta au fil de l'eau
-  // avec le texte cumulé, pour un affichage progressif côté bulle. Repli
-  // silencieux (null) si le streaming échoue — l'appelant retente alors en
-  // mode non-streamé, jamais d'erreur visible pour l'utilisatrice.
+  // Variante streaming : onDelta reçoit le texte cumulé. null en cas d'échec
+  // (l'appelant retente sans streaming).
   const tryAssistantReplyStreaming = useCallback(
     async (
       messageText: string,
@@ -3512,16 +3292,9 @@ export default function ChatScreen() {
     ]
   );
 
-  // Routage hybride : le triage déterministe garde la main sur tout ce qui
-  // touche à la sécurité (signaux urgents, intentions sensibles, mots-clés de
-  // gravité), l'assistant conversationnel prend le reste — y compris les
-  // symptômes légers et la synthèse de fin de questionnaire — avec repli
-  // systématique sur les réponses locales s'il est indisponible.
-  //
-  // onDelta (optionnel) : si fourni, les DEUX points d'appel à l'assistante
-  // générative (synthèse de fin de questionnaire, réponse libre) tentent
-  // d'abord le streaming, avec repli silencieux sur l'appel non-streamé puis
-  // sur le triage local si le streaming échoue — jamais d'erreur visible.
+  // Le triage déterministe garde tout ce qui touche à la sécurité ; l'assistant
+  // traite le reste, avec repli sur les réponses locales. Avec onDelta, les
+  // appels à l'assistant tentent d'abord le streaming.
   const generateResponse = useCallback(
     async (
       userText: string,
@@ -3529,9 +3302,7 @@ export default function ChatScreen() {
       onDelta?: (text: string) => void,
       overrideWo: boolean = wo
     ): Promise<Message> => {
-      // cf. generateLocalResponse : masque le `wo` du composant pour que
-      // toute cette fonction (et les appels qu'elle fait plus bas) réponde
-      // dans la langue détectée du message plutôt que le réglage global.
+      // Masque le `wo` du composant, comme dans generateLocalResponse.
       const wo = overrideWo;
       const sensitiveIntent = detectSensitiveChatIntent(userText);
       const matchedFlow = matchSymptomFlow(userText);
@@ -3569,16 +3340,12 @@ export default function ChatScreen() {
       }
       if (activeFlow) {
         const updatedAnswers = advanceSymptomFlow(activeFlow.flow, activeFlow.answers, userText);
-        // En mode « affinage unique », la réponse de la cliente clôt l'échange :
-        // on passe directement à la synthèse (assistante ou repli local) au
-        // lieu de reposer les autres questions restées facultatives.
+        // Affinage unique : la réponse clôt l'échange et on passe à la synthèse.
         if (!activeFlow.refineOnce && nextPendingQuestionIndex(updatedAnswers) !== -1) {
           return generateLocalResponse(userText, imageUri, wo);
         }
 
-        // Toutes les questions sont couvertes : le palier local (pathologie
-        // de référence + mots-clés de gravité) sert de plancher, l'assistant
-        // rédige la synthèse chaleureuse à partir des réponses collectées.
+        // Le palier local sert de plancher ; l'assistant rédige la synthèse.
         const completeAnswers = updatedAnswers.filter((answer): answer is string => answer !== null);
         const severe = isSevere(completeAnswers, activeFlow.flow);
         const matchedPathology = getMatchedPathology(activeFlow.flow, severe);
@@ -3605,11 +3372,8 @@ export default function ChatScreen() {
           : await tryAssistantReply(synthesisMessage, flowArticles, imageUri, wo);
         if (reply) {
           symptomFlowRef.current = null;
-          // Capture pour la fiche de consultation, symétrique à
-          // finalizeSymptomFlow côté local : uniquement ici (issue confirmée
-          // via l'assistante), pas plus haut, pour ne jamais dupliquer
-          // l'entrée si l'appel échoue et retombe sur generateLocalResponse
-          // (qui capture alors lui-même via finalizeSymptomFlowWithFicheResume).
+          // Enregistré seulement après succès de l'assistante : en cas de repli,
+          // generateLocalResponse s'en charge (pas de doublon).
           void addDeclaredSymptom({
             flowId: activeFlow.flow.id,
             label: wo ? activeFlow.flow.labelWo : activeFlow.flow.labelFr,
@@ -3641,13 +3405,8 @@ export default function ChatScreen() {
       }
 
       if (matchedFlow) {
-        // Qu'un signal de gravité soit présent ou non, un symptôme évoqué
-        // pour la première fois doit d'abord passer par les questions de
-        // calibrage locales (lieu, durée, intensité) avant toute évocation
-        // d'une pathologie précise : laisser l'assistant "répondre
-        // directement" ici revenait à citer des articles ciblés (ex.
-        // endométriose) dès le premier message vague, sans avoir posé une
-        // seule question — l'inverse de ce qu'un triage doit faire.
+        // Un nouveau symptôme passe d'abord par les questions de calibrage,
+        // avant toute mention d'une pathologie.
         return generateLocalResponse(userText, imageUri, wo);
       }
 
@@ -3685,9 +3444,7 @@ export default function ChatScreen() {
         text: text || (wo ? 'Nataal yonnee' : 'Photo envoyee'),
         imageUri,
       };
-      // Répondre dans la langue employée par l'utilisatrice plutôt que
-      // suivre uniquement le réglage global : detectMessageLanguage retombe
-      // sur `wo` (langue de l'application) si le signal est trop faible.
+      // Langue du message, ou celle de l'application si le signal est trop faible.
       const turnWo = detectMessageLanguage(text) ?? wo;
       const sentAt = Date.now();
 
@@ -3697,12 +3454,8 @@ export default function ChatScreen() {
 
       setTimeout(() => {
         void (async () => {
-          // Bulle placeholder créée au premier fragment reçu (jamais avant :
-          // tant qu'aucun delta n'arrive, les points de saisie restent affichés
-          // exactement comme avant). Si le streaming échoue en cours de route,
-          // generateResponse retombe sur l'appel non-streamé puis le triage
-          // local ; la bulle placeholder est alors simplement remplacée par le
-          // message final (même id), sans jamais laisser de bulle orpheline.
+          // Bulle créée au premier fragment reçu, puis remplacée par le message
+          // final (même id), y compris après un repli.
           let streamId: string | null = null;
           const onDelta = (partial: string) => {
             if (!streamId) {
@@ -3896,10 +3649,7 @@ export default function ChatScreen() {
         setShowChips(false);
         setIsTyping(true);
 
-        // Transcription du vocal : la question orale devient du texte, qui
-        // suit ensuite le pipeline normal (triage déterministe + assistante).
-        // Une option "fiche écrite" est proposée pour que l'utilisatrice
-        // reparte avec une version synthétique à présenter en consultation.
+        // Le vocal transcrit suit le pipeline normal ; une fiche écrite est proposée.
         void (async () => {
           const transcription = await transcribeAudio(uri, wo ? 'wo' : 'fr');
 
@@ -3977,9 +3727,7 @@ export default function ChatScreen() {
     wo,
   ]);
 
-  // Mode appel : un seul bouton fait tout — parler, arrêter et envoyer, ou
-  // couper la voix de l'assistante pour reprendre la parole (barge-in), un
-  // peu comme un vrai appel téléphonique plutôt qu'un enregistrement figé.
+  // Mode appel : un seul bouton pour parler, envoyer ou interrompre l'assistante.
   const handleCallMicPress = useCallback(() => {
     if (isRecording) {
       void stopRecording();
@@ -4970,10 +4718,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'flex-end',
     gap: 6,
-    // La largeur max est portée par la LIGNE (dont le parent, la liste, a une
-    // largeur définie), pas par la bulle : sinon la bulle et sa maxWidth « 82% »
-    // se contraignent mutuellement et s'effondrent en une colonne d'un mot sur
-    // le web (« bonj / our »).
+    // Sur la ligne et non sur la bulle : sinon la bulle s'effondre en colonne sur le web.
     maxWidth: '82%',
   },
   messageRowBot: {
@@ -4984,9 +4729,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row-reverse',
   },
   messageBubble: {
-    // flexShrink dans une ligne déjà bornée à 82% : la bulle épouse son contenu
-    // pour les messages courts et se replie proprement à la marge de la ligne
-    // pour les longs, au lieu de forcer une largeur en pourcentage circulaire.
+    // La bulle épouse son contenu dans une ligne bornée à 82 %.
     flexShrink: 1,
     borderRadius: 18,
     paddingHorizontal: 14,

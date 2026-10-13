@@ -107,13 +107,8 @@ const PREGNANCY_STATUS_OPTIONS: OptionItem[] = [
   { id: 'prefer-not-say', fr: 'Je préfère ne pas dire', wo: 'Begguma wax' },
 ];
 
-// Ce statut a un équivalent direct dans le parcours de vie global : le
-// changer ici doit aussi mettre à jour lifeSituation, sinon le reste de
-// l'app (accueil, suggestions, fiche de consultation...) continue d'afficher
-// l'ancien parcours alors que le profil dit autre chose. Les statuts
-// ambigus ('not-pregnant', 'prefer-not-say', '') ne touchent à rien : on ne
-// veut pas réinitialiser un parcours cycle/ménopause/contraception en cours
-// juste parce que ce champ a été laissé vide ou décliné.
+// Statuts de grossesse qui mettent aussi à jour lifeSituation. Les statuts
+// ambigus ('not-pregnant', 'prefer-not-say', '') ne changent pas le parcours.
 const PREGNANCY_STATUS_TO_LIFE_SITUATION: Partial<Record<string, LifeSituation>> = {
   pregnant: 'pregnant',
   trying: 'trying',
@@ -223,11 +218,8 @@ function EditProfileContent() {
   const [educationLevel, setEducationLevel] = useState(userProfile.educationLevel || '');
   const [hobbies, setHobbies] = useState(userProfile.hobbies || []);
   const [aboutMe, setAboutMe] = useState(userProfile.aboutMe || '');
-  // Raccourci direct pour changer d'étape de vie (cycle/contraception/essai
-  // bébé/grossesse/post-partum/ménopause...) sans passer par le
-  // questionnaire "Orientation Santé" — utile pour une utilisatrice qui
-  // revient après des mois et dont le parcours a changé. Prioritaire sur la
-  // déduction historique via pregnancyStatus si elle est modifiée ici.
+  // Changement direct d'étape de vie, sans le questionnaire d'orientation.
+  // Prioritaire sur la déduction via pregnancyStatus.
   const [lifeSituationDraft, setLifeSituationDraft] = useState<LifeSituation | ''>(lifeSituation || '');
   const [pregnancyStatus, setPregnancyStatus] = useState(userProfile.pregnancyStatus || '');
   const [pregnancyWeeks, setPregnancyWeeks] = useState(userProfile.pregnancyWeeks || '');
@@ -288,11 +280,7 @@ function EditProfileContent() {
       pregnancyDueDate,
     });
 
-    // Le sélecteur "Étape de vie" est un choix explicite : s'il a été
-    // modifié, il prime sur la déduction historique via pregnancyStatus.
-    // Sinon on retombe sur cette déduction (ex. passer pregnancyStatus à
-    // "pregnant" sans toucher au nouveau sélecteur doit continuer à
-    // fonctionner comme avant).
+    // Choix explicite d'étape de vie prioritaire, sinon déduction via pregnancyStatus.
     const explicitLifeSituationChange =
       lifeSituationDraft && lifeSituationDraft !== lifeSituation;
     const nextLifeSituation = explicitLifeSituationChange

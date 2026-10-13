@@ -1152,11 +1152,7 @@ function ProvidersModuleContent() {
   const { language, discreteMode, isOffline } = useApp();
   const isWo = language === 'wo';
 
-  // Le thème/la spécialité par défaut se basaient auparavant sur les besoins
-  // choisis à l'onboarding, mais restreignaient silencieusement la liste dès
-  // l'arrivée sur l'écran : il fallait remarquer le badge de filtre actif
-  // puis le désactiver soi-même pour voir tout le répertoire. On démarre
-  // maintenant non filtré, comme pour la spécialité.
+  // Répertoire affiché non filtré à l'arrivée.
   const [selectedSpecialty, setSelectedSpecialty] = useState<string>('Tous');
   const [selectedTheme, setSelectedTheme] = useState<string>('all');
   const [selectedLang, setSelectedLang] = useState<string>('Tous');
@@ -1306,11 +1302,8 @@ function ProvidersModuleContent() {
     );
   };
 
-  // Rappel de rendez-vous : jusqu'ici, "Appeler" était la seule action
-  // possible sur une fiche — rien pour se relancer soi-même après avoir pris
-  // rendez-vous par téléphone. Une notification locale ponctuelle, sans
-  // dépendre du système cyclique de scheduleAllNotifications (qui ne
-  // concerne que le cycle/grossesse/orientation).
+  // Rappel de rendez-vous : notification locale ponctuelle, indépendante de
+  // scheduleAllNotifications.
   const handleScheduleReminder = async (doctor: Doctor, days: number) => {
     setReminderDoctor(null);
 

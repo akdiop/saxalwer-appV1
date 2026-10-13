@@ -36,15 +36,8 @@ const BASE = {
   softLine: 'rgba(26,60,52,0.08)',
 };
 
-// Remplace l'ancien filtre à 3 valeurs (article.stage: young/pregnant/mature),
-// bien trop grossier : une ado qui découvre son cycle, une utilisatrice de
-// contraception et une personne suivie pour une maladie chronique tombaient
-// toutes dans "Découverte", sans distinction. lifeSituations est le même
-// vocabulaire, déjà présent sur chaque article, qui pilote par ailleurs
-// l'onboarding et la personnalisation de l'accueil — donc déjà cohérent avec
-// le reste de l'appli plutôt qu'une nouvelle taxonomie inventée pour ce seul
-// filtre. 'prefer-not-say' est exclu : c'est une préférence de profil, pas
-// une situation de contenu.
+// Filtre par situation de vie (même vocabulaire que l'onboarding et
+// l'accueil). 'prefer-not-say' est une préférence de profil : exclu.
 const LIFE_SITUATIONS: { fr: string; wo: string; value: LifeSituation | 'all' }[] = [
   { fr: 'Toutes', wo: 'Yépp', value: 'all' },
   ...LIFE_SITUATION_OPTIONS.filter((option) => option.value !== 'prefer-not-say'),
@@ -231,12 +224,8 @@ export default function LibraryScreen() {
         activeSituation === 'all' || a.lifeSituations.includes(activeSituation);
 
       if (activeTab === 'PourToi') {
-        // "Pour toi" doit se baser sur les signaux de profil qu'on a
-        // réellement pour tout le monde (étape de vie + âge, saisis à
-        // l'onboarding), pas seulement sur des champs optionnels rarement
-        // renseignés (pathologie, foi, contraception active) : avant, si
-        // aucun de ces 3 champs n'était rempli, l'onglet ne montrait jamais
-        // rien, même pour une utilisatrice avec étape de vie + âge connus.
+        // « Pour toi » s'appuie d'abord sur l'étape de vie et l'âge, toujours
+        // renseignés, puis sur les champs optionnels.
         const matchesAge = ageRangeMatches(a.ageRange, selectedAge);
         const healthMatches =
           (userProfile.healthConditions ?? []).length > 0 &&
@@ -285,12 +274,8 @@ export default function LibraryScreen() {
     () => pickFeaturedArticle(ARTICLES, lifeSituation, selectedAge),
     [lifeSituation, selectedAge]
   );
-  // Sans !tagFilter/!searchQuery, la mise en avant "vedette" restait active
-  // même en filtrant par tag ou en cherchant : elle affichait un article sans
-  // rapport avec la recherche, ET listArticles excluait de la liste TOUS les
-  // articles "featured" (pas seulement celui affiché en vedette) — un tag
-  // dont les seuls articles correspondants sont "featured" (ex. "Ovulation")
-  // se retrouvait donc sans aucun résultat visible malgré des correspondances réelles.
+  // Pas de vedette pendant un filtre par tag ou une recherche : sinon les
+  // articles « featured » disparaîtraient des résultats.
   const showFeatured =
     activeTab === 'Tout' && activeSituation === 'all' && !tagFilter && !searchQuery && !!featuredArticle;
   const listArticles = filteredArticles.filter((a) => !(showFeatured && a.featured));

@@ -84,11 +84,8 @@ const DEFAULT_QUICK_ACCESS: QuickAccessId[] = [
   'urgence',
 ];
 
-// Premier lancement : plutôt qu'un tableau de bord générique déjà rempli,
-// chaque situation de vie déclarée à l'onboarding reçoit un jeu de cartes
-// ciblé (toujours joignable en un clic reste possible via "Personnaliser").
-// 'general' et les situations non reconnues (dont 'prefer-not-say', pour
-// lequel on n'a aucun signal à exploiter) retombent sur DEFAULT_QUICK_ACCESS.
+// Raccourcis par situation de vie déclarée à l'onboarding. Les autres
+// situations ('general', 'prefer-not-say'…) utilisent DEFAULT_QUICK_ACCESS.
 const LIFE_SITUATION_QUICK_ACCESS: Partial<Record<string, QuickAccessId[]>> = {
   curious: ['bibliotheque', 'chat', 'faq', 'glossaire'],
   cycles: ['bibliotheque', 'chat', 'suivi', 'journal'],
@@ -154,11 +151,7 @@ const FALLBACK_SUGGESTIONS: SuggestionItem[] = [
   },
 ];
 
-// Réservoir de suggestions génériques mais utiles, qui font tourner les deux
-// cartes de remplissage de « Suggestions pour aujourd'hui » — avant, ces deux
-// places affichaient toujours les deux mêmes cartes (fallback-consultation,
-// fallback-suivi), quel que soit le jour ou le profil : la section ne
-// changeait donc jamais une fois la carte de situation de vie fixée.
+// Suggestions génériques qui tournent chaque jour dans « Suggestions pour aujourd'hui ».
 function buildRotatingSuggestionPool(profileIncomplete: boolean): SuggestionItem[] {
   const pool: SuggestionItem[] = [
     FALLBACK_SUGGESTIONS[2], // suivre son cycle aujourd'hui
@@ -234,14 +227,8 @@ function pickDailyPair(pool: SuggestionItem[], primaryRoute: string, seed: numbe
   return rotated.slice(0, 2);
 }
 
-// « Suggestions pour aujourd'hui » doit vraiment suivre le profil : la
-// première carte combine la situation de vie, les besoins choisis à
-// l'onboarding, et — quand elle existe — la réponse "objectif" de
-// l'orientation santé. Les deux autres cartes tournaient jusqu'ici sur un
-// contenu figé (toujours les deux mêmes) ; elles piochent maintenant chaque
-// jour une paire différente dans un réservoir de suggestions génériques
-// (suivi, consultation, rendez-vous, mythe ou réalité, glossaire, article,
-// et — si le profil est vide — compléter son profil).
+// Première carte : situation de vie, besoins et objectif de l'orientation.
+// Les deux suivantes changent chaque jour (buildRotatingSuggestionPool).
 function getPersonalizedSuggestions(
   lifeSituation: string | null,
   selectedNeeds: string[],
@@ -430,18 +417,11 @@ function getSerenityMessage(): { fr: string; wo: string } {
 
 type LifeStageKey = 'young' | 'autonomie' | 'fertilite' | 'pregnant' | 'postpartum' | 'mature';
 
-// Une situation "ménopause" pour un âge de moins de 35 ans n'est pas
-// plausible par défaut (choix explicite via l'option flexible de
-// l'onboarding, ou ancien profil) : on ne l'affiche que si l'âge la
-// corrobore, pour éviter le badge "Plénitude" sur un profil 25-34 ans.
+// Ménopause affichée seulement si l'âge la rend plausible.
 const MENOPAUSE_IMPLAUSIBLE_AGES = new Set(['15-17', '18-24', '25-34']);
 
-// Situation de vie "effective" : applique le même garde-fou d'âge que le
-// badge d'accueil (getSituationTheme) et le poster (getLifeStageKey), pour que
-// les raccourcis et suggestions ne montrent pas de contenu ménopause quand le
-// badge et le poster, eux, sont déjà retombés sur le parcours général. Sans
-// ça, un profil "ménopause à 25-34" voyait badge "Bien-être" mais raccourcis
-// "Vivre la ménopause" — des signaux contradictoires.
+// Même garde-fou d'âge que getSituationTheme et getLifeStageKey, pour que
+// raccourcis et suggestions restent cohérents avec le badge et le poster.
 function getEffectiveLifeSituation(lifeSituation: string | null, selectedAge: string | null): string | null {
   if (lifeSituation === 'menopause' && selectedAge && MENOPAUSE_IMPLAUSIBLE_AGES.has(selectedAge)) {
     return 'general';
@@ -450,10 +430,8 @@ function getEffectiveLifeSituation(lifeSituation: string | null, selectedAge: st
 }
 
 function getLifeStageKey(selectedAge: string | null, lifeSituation: string | null): LifeStageKey {
-  // Le parcours "projet bébé" ne doit pas afficher du contenu prénatal : une
-  // femme qui essaie de concevoir (a fortiori depuis longtemps) n'est pas
-  // enceinte, et une femme en post-partum n'a plus besoin de préparation à la
-  // naissance. Chaque étape maternelle a donc son propre poster + détail.
+  // Un poster par étape maternelle : pas de contenu prénatal pour un projet
+  // bébé ni pour le post-partum.
   if (lifeSituation === 'trying') {
     return 'fertilite';
   }
@@ -488,10 +466,7 @@ const LIFE_STAGE_LABELS: Record<LifeStageKey, string> = {
 function getNeedsShortcuts(lifeSituation: string | null, pregnancyStatus?: string | null) {
   switch (lifeSituation) {
     case 'trying':
-      // Deux personas derrière un même parcours : celle qui commence à essayer
-      // (repères positifs sur la conception) et celle qui a des difficultés
-      // depuis un moment (investigation médicale + soutien, sans injonction à
-      // "préparer son corps" ni promesse d'optimisation).
+      // Difficultés à concevoir : bilan et soutien plutôt que conseils d'optimisation.
       if (pregnancyStatus === 'difficulty') {
         return [
           { key: 'infertilite', label: 'Comprendre l’infertilité', icon: 'clipboard-search-outline' as const, route: '/bibliotheque/9' },
@@ -558,10 +533,8 @@ export default function HomeMainScreen() {
     const [searchFocused, setSearchFocused] = useState(false);
     const searchBlurTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-    // Sur web, le blur de l'input se declenche avant le clic sur une
-    // suggestion (mousedown perd le focus avant que le press ne soit
-    // traite) : on retarde la fermeture pour laisser le temps au tap
-    // d'etre recu, meme pattern que screens/library.tsx.
+    // Sur web, le blur précède le clic sur une suggestion : fermeture retardée
+    // (comme dans screens/library.tsx).
     const handleSearchBlur = () => {
       searchBlurTimer.current = setTimeout(() => setSearchFocused(false), 150);
     };
@@ -607,11 +580,7 @@ export default function HomeMainScreen() {
         return;
       }
 
-      // Recherche dans le répertoire médecins (nom/spécialité/lieu) : avant,
-      // chercher "gynécologue" ou "Dakar Plateau" depuis l'accueil ne
-      // remontait jamais rien puisque seuls articles et glossaire étaient
-      // couverts, alors que la recherche du répertoire couvre exactement
-      // ces champs.
+      // Recherche aussi dans le répertoire médecins (nom, spécialité, lieu).
       const foundDoctor = DOCTORS.find(
         (d) =>
           normalize(d.name).includes(query) ||
@@ -752,10 +721,8 @@ export default function HomeMainScreen() {
     [language, lifeSituation, selectedAge],
   );
 
-  // Mode Simplifié : mêmes rubriques qu'en mode complet (rien n'est
-  // supprimé), mais cartes/icônes/texte agrandis et sections secondaires
-  // redondantes avec l'Accès rapide masquées, pour réduire le nombre de
-  // choix affichés sans réduire ce qui reste accessible.
+  // Mode simplifié : mêmes rubriques, éléments agrandis, sections redondantes
+  // avec l'accès rapide masquées.
   const guided = experienceMode === 'guide';
 
   const visibleQuickAccess =
@@ -782,11 +749,8 @@ export default function HomeMainScreen() {
   // pour ne pas toujours mettre le même témoignage en avant.
   const visibleTestimonials = useMemo(() => shuffled(TESTIMONIALS), []);
 
-  // En mode simplifié, l'accueil se lit à voix haute dès l'arrivée — mais
-  // seulement si l'audio a déjà été activé explicitement (oralMode) : on ne
-  // force jamais un son sans consentement, un sujet sensible pouvant
-  // s'afficher en public. Ne se redéclenche pas à chaque re-render (dép. sur
-  // le nom/préfixe uniquement), et se coupe si l'écran est quitté.
+  // Lecture de l'accueil en mode simplifié, seulement si l'audio a été activé
+  // (oralMode). Coupée en quittant l'écran.
   useEffect(() => {
     if (!guided || !oralMode) {
       return;
@@ -885,12 +849,7 @@ export default function HomeMainScreen() {
     [effectiveLifeSituation, selectedNeeds, orientationGoal, userProfile.pregnancyStatus, isProfileEmpty],
   );
 
-  // Suggestion de lecture qui change chaque jour, filtrée par parcours et
-  // tranche d'âge (même logique que "À lire en ce moment" dans la
-  // bibliothèque) — pour donner une raison d'ouvrir l'app même sans besoin
-  // précis, contrairement aux raccourcis fixes de "Suggestions pour
-  // aujourd'hui" ci-dessus qui ne changent jamais tant que le parcours reste
-  // le même.
+  // Lecture du jour, filtrée par parcours et tranche d'âge (même logique que la bibliothèque).
   const dailyArticle = useMemo(
     () => pickFeaturedArticle(ARTICLES, lifeSituation, selectedAge),
     [lifeSituation, selectedAge],
@@ -1598,10 +1557,7 @@ export default function HomeMainScreen() {
 const styles = StyleSheet.create({
   searchInput: {
     flex: 1,
-    // minWidth: 0 est nécessaire pour qu'un <input> flex puisse rétrécir
-    // sous sa largeur de contenu par défaut (placeholder) sur web — sans
-    // ça, le bouton "Rechercher" est repoussé hors de l'écran dès que la
-    // rangée s'agrandit un peu (mode Simplifié, ajout du micro).
+    // Permet à l'input de rétrécir sur web sans repousser le bouton hors de l'écran.
     minWidth: 0,
     fontSize: 13,
     color: BASE.deepGreen,
@@ -1966,12 +1922,7 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   needsPill: {
-    // flexBasis/flexGrow (plutôt qu'un simple flex:1 sur une rangée figée à
-    // 3 colonnes) : avec 3 raccourcis, une colonne à ~115px de large ne
-    // laisse presque pas de place au texte, et un mot long ("grossesse")
-    // débordait carrément par-dessus la carte suivante faute de retour à la
-    // ligne possible. Ici 2 cartes par ligne (largeur confortable), et un
-    // 3e élément isolé s'étire sur toute la largeur de sa ligne.
+    // Deux cartes par ligne ; un élément seul occupe toute la ligne.
     flexGrow: 1,
     flexBasis: '46%',
     flexDirection: 'row',

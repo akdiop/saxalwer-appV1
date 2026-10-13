@@ -61,16 +61,9 @@ type BoundaryState = {
 	hasError: boolean;
 };
 
-// Boundary de secours : sans elle, une erreur de rendu non gerée n'importe où
-// dans l'arbre (donnee mal formee, référence nulle dans un écran rarement
-// atteint) fait planter l'app entière vers un écran blanc, sans recours, pour
-// n'importe quelle utilisatrice. Volontairement place juste sous <Slot />
-// (voir rootlayout.tsx) plutôt qu'au-dessus de AppProvider : ça permet de
-// lire la langue via useApp() dans le wrapper fonctionnel ci-dessous, et la
-// nav globale (BottomNav, QuickHideOverlay, AppAlertHost) reste hors de la
-// zone surveillée car ce sont des composants simples, déjà éprouvés — si l'un
-// d'eux plantait, ce serait un signal qu'il faut corriger la cause plutôt que
-// la masquer.
+// Évite l'écran blanc en cas d'erreur de rendu. Placée sous <Slot />
+// (rootlayout.tsx), dans AppProvider pour lire la langue via useApp() ; la
+// navigation globale reste hors de la zone surveillée.
 class ErrorBoundaryClass extends React.Component<BoundaryProps, BoundaryState> {
 	constructor(props: BoundaryProps) {
 		super(props);

@@ -1,13 +1,8 @@
 import * as Speech from 'expo-speech';
 
 /**
- * Lecture vocale centralisée. Avant ce fichier, chaque écran appelait
- * Speech.speak() directement avec ses propres réglages (langue, débit),
- * sans jamais préciser de voix — ce qui laisse l'appareil choisir sa voix
- * "Default" (souvent la plus robotique), même quand une voix nettement plus
- * fluide est installée sur l'appareil mais simplement pas sélectionnée par
- * défaut. resolveVoice() cherche la meilleure voix disponible pour la
- * langue demandée et la préselectionne explicitement.
+ * Lecture vocale centralisée : resolveVoice() choisit explicitement la
+ * meilleure voix installée pour la langue, plutôt que la voix par défaut.
  */
 
 let voicesPromise: Promise<Speech.Voice[]> | null = null;
@@ -39,10 +34,8 @@ function pickBestVoice(voices: Speech.Voice[], languagePrefix: string): Speech.V
 }
 
 /**
- * Résout la langue et la voix à utiliser. Pour le wolof, essaie d'abord une
- * vraie voix wolof (rare, mais possible si l'utilisatrice en a installé
- * une) ; à défaut, retombe sur un accent français du Sénégal plutôt qu'un
- * français générique — plus proche de l'oral wolof réellement entendu.
+ * Résout la langue et la voix. Wolof : voix wolof si installée, sinon
+ * français du Sénégal.
  */
 async function resolveVoice(wo: boolean): Promise<{ language: string; voice?: string }> {
   const voices = await getVoices();
@@ -71,16 +64,10 @@ export type SpeakOptions = {
 };
 
 /**
- * Remplace les appels directs à Speech.speak() dans tout le reste de
- * l'appli : même API (texte + callbacks), mais sélectionne la meilleure
- * voix disponible plutôt que de laisser l'appareil retomber sur sa voix
- * "Default". Asynchrone (résolution de la voix), mais renvoie
- * immédiatement — les callbacks onStart/onDone restent le seul moyen de
- * suivre l'état, comme avant.
+ * Même API que Speech.speak(), avec sélection de la voix. Renvoie
+ * immédiatement : l'état se suit via onStart/onDone.
  */
-// Chaque arrêt invalide les lectures encore en attente de la résolution de
-// voix : sinon une phrase demandée juste avant une pause (ou un changement
-// d'écran) démarrerait quand même, une fois la voix trouvée.
+// Chaque arrêt invalide les lectures en attente de résolution de voix.
 let generation = 0;
 
 export function speak(text: string, options: SpeakOptions = {}): void {

@@ -1,11 +1,5 @@
-// Calcul du jour d'ovulation / fenêtre fertile, partagé entre le suivi de
-// cycle (screens/tracker.tsx) et le calendrier (screens/calendrier.tsx), qui
-// affichaient auparavant deux logiques différentes : le suivi de cycle tient
-// compte de la longueur réelle du cycle (modulo cycleLength, donc valable
-// aussi bien pour le cycle en cours que pour les mois suivants), tandis que
-// le calendrier ne regardait que diffDays entre 12 et 16 depuis la dernière
-// date de règles connue — juste pour le premier cycle, faux pour les mois
-// suivants ou pour un cycle plus court/long que 28 jours.
+// Jour d'ovulation et fenêtre fertile (modulo cycleLength), partagés par le
+// suivi de cycle (screens/tracker.tsx) et le calendrier (screens/calendrier.tsx).
 const OVULATION_DAY_RANGE: [number, number] = [14, 16];
 
 export function dayInCycle(date: Date, lastPeriodDate: string, cycleLength: number): number | null {

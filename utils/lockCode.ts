@@ -1,8 +1,8 @@
 /**
  * Code de verrouillage : empreinte salée et itérée, et limitation des essais.
  *
- * Le code n'est plus conservé tel quel : seule une empreinte (SHA-256 répété
- * avec un sel aléatoire) est stockée, dans le stockage sécurisé. Limite
+ * Seule une empreinte (SHA-256 répété avec un sel aléatoire) est stockée,
+ * dans le stockage sécurisé. Limite
  * honnête : un code à 4 chiffres n'a que 10 000 valeurs ; quelqu'un qui a déjà
  * extrait les fichiers du téléphone peut toutes les essayer. Le stockage
  * sécurisé (trousseau / keystore) et la limitation des essais restent la vraie

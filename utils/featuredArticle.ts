@@ -29,12 +29,8 @@ export function dayOfYear(date: Date): number {
 }
 
 /**
- * Choisit l'article "À lire en ce moment" parmi les articles marqués
- * `featured`. Priorise ceux qui correspondent à la situation de vie et à la
- * tranche d'âge de la personne, puis fait tourner le choix chaque jour au
- * sein de ce sous-ensemble (ou de tous les articles vedettes si aucun ne
- * correspond), pour que la mise en avant ne reste jamais figée sur le même
- * article — contrairement à un simple `.find(a => a.featured)`.
+ * Choisit l'article « À lire en ce moment » parmi les articles `featured`,
+ * en priorisant situation de vie et tranche d'âge, avec rotation quotidienne.
  */
 export function pickFeaturedArticle(
 	articles: Article[],

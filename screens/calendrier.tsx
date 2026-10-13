@@ -209,13 +209,8 @@ export default function CalendrierScreen() {
     [appointments],
   );
 
-  // Jours de règles réellement notés par l'utilisatrice (mêmes données que
-  // screens/tracker.tsx), et fenêtre fertile calculée avec la même logique
-  // tenant compte de la longueur du cycle (utils/cyclePredictions.ts) —
-  // auparavant ce calendrier utilisait un simple "12 à 16 jours après la
-  // dernière date de règles", valable uniquement pour le tout premier cycle
-  // et faux pour les cycles suivants ou une longueur de cycle différente
-  // de ~28 jours.
+  // Jours de règles notés (mêmes données que screens/tracker.tsx) et fenêtre
+  // fertile selon la longueur du cycle (utils/cyclePredictions.ts).
   const periodDatesSet = useMemo(
     () => new Set(cycleData.periodDates || []),
     [cycleData.periodDates],
