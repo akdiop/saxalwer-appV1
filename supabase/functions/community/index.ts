@@ -315,6 +315,7 @@ Deno.serve(async (request) => {
 
     return json({ error: 'Not found' }, 404);
   } catch (error) {
-    return json({ error: 'Unexpected community API error', details: String(error) }, 500);
+    console.error('community: unexpected error', String(error));
+    return json({ error: 'Unexpected community API error' }, 500);
   }
 });

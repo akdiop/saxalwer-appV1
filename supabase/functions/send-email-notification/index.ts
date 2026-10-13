@@ -1,13 +1,13 @@
+import { corsHeaders } from '../_shared/cors.ts';
+import { getCallerUserId } from '../_shared/auth.ts';
+import { checkRateLimit, getClientIp } from '../_shared/rateLimit.ts';
+
 declare const Deno: {
   serve: (handler: (request: Request) => Promise<Response>) => void;
   env: {
     get: (key: string) => string | undefined;
   };
 };
-
-import { corsHeaders } from '../_shared/cors.ts';
-import { getCallerUserId } from '../_shared/auth.ts';
-import { checkRateLimit, getClientIp } from '../_shared/rateLimit.ts';
 
 const EMAIL_RATE_LIMIT = 5;
 const EMAIL_RATE_WINDOW_MS = 60 * 60 * 1000;
@@ -119,8 +119,9 @@ Deno.serve(async (request: Request) => {
     const resendData = await resendResponse.json().catch(() => ({}));
 
     if (!resendResponse.ok) {
+      console.error('send-email-notification: Resend request failed', resendResponse.status);
       return new Response(
-        JSON.stringify({ error: 'Resend request failed', details: resendData }),
+        JSON.stringify({ error: 'Resend request failed' }),
         {
           status: 502,
           headers: { ...corsHeaders, 'Content-Type': 'application/json' },
@@ -133,8 +134,9 @@ Deno.serve(async (request: Request) => {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });
   } catch (error) {
+    console.error('send-email-notification: unexpected error', String(error));
     return new Response(
-      JSON.stringify({ error: 'Unexpected email notification error', details: String(error) }),
+      JSON.stringify({ error: 'Unexpected email notification error' }),
       {
         status: 500,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },

@@ -44,7 +44,7 @@ export const checkRateLimit = async (
     );
 
     const rows = selectResponse.ok
-      ? ((await selectResponse.json()) as Array<{ window_start: string; request_count: number }>)
+      ? ((await selectResponse.json()) as { window_start: string; request_count: number }[])
       : [];
     const existing = rows[0];
     const now = Date.now();
