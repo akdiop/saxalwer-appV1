@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
+import { hasAnalyticsConsent } from '../lib/datalab';
 import { supabase, supabaseConfig } from '../lib/supabase';
 
 const COUNTED_ARTICLES_KEY = 'saxalwer_counted_articles';
@@ -27,12 +28,16 @@ const writeCountedSet = async (counted: Set<number>) => {
 };
 
 /**
- * Comptabilise une lecture d'article, une seule fois par installation.
+ * Comptabilise une lecture d'article, une seule fois par installation, et
+ * seulement avec le consentement « statistiques » (désactivé par défaut).
  * Best-effort : sans réseau ou sans session, on n'enregistre rien et on
  * réessaiera à la prochaine ouverture de l'article.
  */
 export const recordArticleRead = async (articleId: number): Promise<void> => {
   if (!supabaseConfig.isConfigured || !Number.isFinite(articleId)) {
+    return;
+  }
+  if (!(await hasAnalyticsConsent())) {
     return;
   }
 

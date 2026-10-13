@@ -1,1 +1,1 @@
-export { default } from './pages/tutorial';
+export { default } from '../screens/tutorial';

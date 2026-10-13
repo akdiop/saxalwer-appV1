@@ -13,6 +13,7 @@ import {
 } from 'react-native';
 
 import { Fonts, Palette } from '../constants/theme';
+import type { ConsentScope } from '../utils/consentRecord';
 import { useApp } from '../context/appcontext';
 import { LEGAL_DOCUMENTS } from '../data/legalContent';
 
@@ -72,14 +73,16 @@ function useEntrance(delay: number) {
 }
 
 type WelcomeScreenProps = {
-  /** Appelé quand la personne a coché le consentement et appuyé sur le CTA. */
-  onEnter: () => void;
+  /** Appelé quand la personne a coché les deux accords et appuyé sur le CTA. */
+  onEnter: (scopes: ConsentScope[]) => void;
 };
 
 export default function WelcomeScreen({ onEnter }: WelcomeScreenProps) {
   const { language, setLanguage } = useApp();
   const [selectedLang, setSelectedLang] = useState<'fr' | 'wo'>(language);
-  const [hasConsented, setHasConsented] = useState(false);
+  const [termsAccepted, setTermsAccepted] = useState(false);
+  const [healthAccepted, setHealthAccepted] = useState(false);
+  const hasConsented = termsAccepted && healthAccepted;
 
   const pulse = useRef(new Animated.Value(0)).current;
   useEffect(() => {
@@ -109,7 +112,7 @@ export default function WelcomeScreen({ onEnter }: WelcomeScreenProps) {
 
   const handleStart = () => {
     if (!hasConsented) return;
-    onEnter();
+    onEnter(['terms', 'health_data']);
   };
 
   const wo = selectedLang === 'wo';
@@ -229,20 +232,40 @@ export default function WelcomeScreen({ onEnter }: WelcomeScreenProps) {
           <Pressable
             style={({ pressed }) => [
               styles.checkboxRow,
-              hasConsented && styles.checkboxRowActive,
+              termsAccepted && styles.checkboxRowActive,
               pressed && styles.pressed,
             ]}
-            onPress={() => setHasConsented((current) => !current)}
+            onPress={() => setTermsAccepted((current) => !current)}
             accessibilityRole="checkbox"
-            accessibilityState={{ checked: hasConsented }}
+            accessibilityState={{ checked: termsAccepted }}
           >
-            <View style={[styles.checkbox, hasConsented && styles.checkboxChecked]}>
-              {hasConsented ? <Feather name="check" size={14} color="#FFFFFF" /> : null}
+            <View style={[styles.checkbox, termsAccepted && styles.checkboxChecked]}>
+              {termsAccepted ? <Feather name="check" size={14} color="#FFFFFF" /> : null}
             </View>
             <Text style={styles.checkboxText}>
               {wo
-                ? 'Dama accepte ay njariñ yi ci sutura'
-                : "J'accepte les conditions de confidentialité"}
+                ? "Nangu naa yoon yu jëfandikoo ak politig sutura bi"
+                : "J'accepte les conditions d'utilisation et la politique de confidentialité"}
+            </Text>
+          </Pressable>
+
+          <Pressable
+            style={({ pressed }) => [
+              styles.checkboxRow,
+              healthAccepted && styles.checkboxRowActive,
+              pressed && styles.pressed,
+            ]}
+            onPress={() => setHealthAccepted((current) => !current)}
+            accessibilityRole="checkbox"
+            accessibilityState={{ checked: healthAccepted }}
+          >
+            <View style={[styles.checkbox, healthAccepted && styles.checkboxChecked]}>
+              {healthAccepted ? <Feather name="check" size={14} color="#FFFFFF" /> : null}
+            </View>
+            <Text style={styles.checkboxText}>
+              {wo
+                ? 'Nangu naa SaxalWér denc ci sama telefon xibaar yi ma bind ci sama wér-gu-yaram (weer, metit, journal, biir) ngir topp leen. Mën naa leen far bés bu ne.'
+                : "J'accepte que SaxalWér enregistre sur mon téléphone les informations de santé que je saisis (cycle, symptômes, journal, grossesse) pour mon suivi. Je peux les effacer à tout moment."}
             </Text>
           </Pressable>
         </Animated.View>

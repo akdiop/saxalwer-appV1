@@ -2,9 +2,27 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import React from 'react';
 import { Platform, AppState as RNAppState } from 'react-native';
 
+import { clearAllConsents, endOnboardingAttempt, purgeDataLab, setDataLabLanguage, trackEvent } from '@/lib/datalab';
+import { deleteMyAccount } from '@/lib/supabase';
+import { clearConsentRecord } from '@/utils/consentRecord';
+import { pickClearSlice, pickSensitiveSlice, type SensitiveStateSlice } from '@/utils/sensitiveState';
 import { notify } from '@/utils/confirm';
+import type { BackupData } from '@/utils/dataBackup';
 import { mapPersonalizationToProfile } from '@/utils/personalizationMapper';
+import { clearAllNotifications, scheduleAllNotifications } from '@/utils/pushNotifications';
 import { secureStorage } from '@/utils/secureStorage';
+import { earnSeeds, resetSeeds } from '@/utils/seedsEvents';
+import * as ExpoCrypto from 'expo-crypto';
+import {
+	NO_ATTEMPTS,
+	hashLockCode,
+	isLockHash,
+	isThrottled,
+	parseAttemptState,
+	registerFailure,
+	verifyLockCode,
+	type AttemptState,
+} from '@/utils/lockCode';
 
 export type GoalId = 'cycle' | 'contraception' | 'grossesse' | 'menopause' | 'bienetre';
 export type Language = 'fr' | 'wo';
@@ -86,6 +104,8 @@ export interface NotificationPreferences {
 	symptomLog: boolean;
 	orientation: boolean;
 	predictive: boolean;
+	/** Détail (règles, pilule, grossesse…) visible dans les notifications. Désactivé par défaut. */
+	showDetails?: boolean;
 	frequencies: Record<NotifCategory, NotifFrequency>;
 	lastSent: Record<NotifCategory, number>;
 }
@@ -170,6 +190,8 @@ export interface DailyLog {
 	symptoms?: SymptomEntry[];
 	flow?: number | null;
 	notes?: string;
+	weightKg?: number;
+	bloodPressure?: { systolic: number; diastolic: number };
 }
 
 export interface PillLog {
@@ -187,14 +209,32 @@ export interface CycleData {
 	periodDates: string[];
 }
 
+/** Une session de comptage de mouvements fœtaux (repère standard : ~10 mouvements en 2h). */
+export interface KickSession {
+	id: string;
+	date: string;
+	startedAt: number;
+	durationSec: number;
+	count: number;
+}
+
+/** Une contraction chronométrée (début + durée), pour repérer leur régularité en fin de grossesse. */
+export interface ContractionEntry {
+	id: string;
+	startedAt: number;
+	durationSec: number;
+}
+
 export interface PregnancyData {
 	dueDate: string | null;
 	dailyLogs: Record<string, DailyLog>;
 	/** Items cochés par checklist (ex. "monthly", "maternity-bag", "appointments"). */
 	checklists: Record<string, string[]>;
+	kickSessions: KickSession[];
+	contractions: ContractionEntry[];
 }
 
-interface AppState {
+export interface AppState {
 	selectedAge: string | null;
 	selectedNeeds: string[];
 	selectedGoals: GoalId[];
@@ -227,9 +267,19 @@ interface AppState {
 	biometricUnlockEnabled: boolean;
 	mythsAnswered: number[];
 	fichesRead: number[];
+	/** Termes de glossaire déjà bien répondus dans le jeu d'association. */
+	glossaryGameAnswered: string[];
+	/** Scénarios "Que ferais-tu ?" déjà explorés. */
+	scenariosAnswered: number[];
+	/** Cartes "Symptôme → bon réflexe" déjà bien répondues. */
+	symptomReflexAnswered: number[];
 	followedRooms: string[];
 	roomLastSeen: Record<string, number>;
 	dismissedSuggestionCards: string[];
+	/** userId (communautaire, stable par appareil) des personnes bloquées : leurs messages sont masqués dans tous les salons. */
+	blockedUsers: string[];
+	/** Nombre de démarrages de l'app (incrémenté une fois par chargement à froid) — sert à faire varier certains contenus (ex. mythe/réalité) d'une connexion à l'autre. */
+	appOpenCount: number;
 }
 
 export interface AppContextType extends AppState {
@@ -247,13 +297,19 @@ export interface AppContextType extends AppState {
 	toggleOralMode: () => void;
 	setQuickHideActive: (active: boolean) => void;
 	setQuickHideRequireCode: (value: boolean) => void;
-	verifyAppLockCode: (code: string) => boolean;
+	/** Vérifie le code (soumis à la limitation des essais). */
+	verifyAppLockCode: (code: string) => Promise<boolean>;
 	recordMythAnswer: (id: number) => void;
 	recordFicheRead: (id: number) => void;
+	recordGlossaryGameAnswer: (term: string) => void;
+	recordScenarioAnswer: (id: number) => void;
+	recordSymptomReflexAnswer: (id: number) => void;
 	knowledgeScore: number;
 	toggleFollowRoom: (roomId: string) => void;
 	markRoomSeen: (roomId: string, timestamp: number) => void;
 	dismissSuggestionCard: (id: string) => void;
+	blockCommunityUser: (userId: string) => void;
+	unblockCommunityUser: (userId: string) => void;
 	completeOnboarding: () => void;
 	resetOnboarding: () => void;
 	completeTutorial: () => void;
@@ -285,11 +341,14 @@ export interface AppContextType extends AppState {
 	updatePregnancyData: (data: Partial<PregnancyData>) => void;
 	setPersonalization: (context: PersonalizationContext) => void;
 	resetAppState: () => Promise<void>;
+	restoreFromBackup: (data: BackupData) => void;
 	appLockEnabled: boolean;
 	appLockReady: boolean;
 	isAppLocked: boolean;
 	lockApp: () => Promise<boolean>;
 	unlockApp: (code: string) => Promise<boolean>;
+	/** Heure (ms) avant laquelle aucun essai de code n'est accepté, ou null. */
+	appLockRetryAt: number | null;
 	unlockAppWithBiometrics: () => void;
 	setAppLockCode: (code: string) => Promise<boolean>;
 	disableAppLock: (code: string) => Promise<boolean>;
@@ -298,6 +357,11 @@ export interface AppContextType extends AppState {
 
 const STORAGE_KEY = 'samawer_state';
 const APP_LOCK_CODE_KEY = 'saxalwer_app_lock_code';
+const APP_LOCK_ATTEMPTS_KEY = 'saxalwer_app_lock_attempts_v1';
+const lockRandomBytes = (n: number) => ExpoCrypto.getRandomBytes(n);
+// Données de santé et de situation (liste : utils/sensitiveState.ts) : stockées
+// chiffrées via secureStorage, jamais dans le blob AsyncStorage en clair.
+const SENSITIVE_STORAGE_KEY = 'samawer_sensitive_state';
 
 const defaultState: AppState = {
 	selectedAge: null,
@@ -358,6 +422,7 @@ const defaultState: AppState = {
 		symptomLog: true,
 		orientation: true,
 		predictive: true,
+		showDetails: false,
 		frequencies: {
 			cycles: 'weekly',
 			contraception: 'monthly',
@@ -392,6 +457,8 @@ const defaultState: AppState = {
 		dueDate: null,
 		dailyLogs: {},
 		checklists: {},
+		kickSessions: [],
+		contractions: [],
 	},
 	personalization: {
 		ageRange: null,
@@ -409,9 +476,14 @@ const defaultState: AppState = {
 	biometricUnlockEnabled: false,
 	mythsAnswered: [],
 	fichesRead: [],
+	glossaryGameAnswered: [],
+	scenariosAnswered: [],
+	symptomReflexAnswered: [],
 	followedRooms: [],
 	roomLastSeen: {},
 	dismissedSuggestionCards: [],
+	blockedUsers: [],
+	appOpenCount: 0,
 };
 
 const AppContext = React.createContext<AppContextType | undefined>(undefined);
@@ -512,8 +584,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 	const [state, setState] = React.useState<AppState>(defaultState);
 	const [isLoaded, setIsLoaded] = React.useState(false);
 	const hasWarnedPersistFailure = React.useRef(false);
+	// Le profil ne quitte le blob en clair qu'après une première écriture
+	// sécurisée réussie : si le trousseau ou le chiffrement échoue pendant la
+	// migration, la copie existante n'est pas perdue.
+	const [secureSliceSaved, setSecureSliceSaved] = React.useState(false);
 	const [networkStatus, setNetworkStatus] = React.useState<NetworkStatus>('unknown');
+	// Empreinte du code (utils/lockCode.ts), jamais le code lui-même.
 	const [appLockCode, setAppLockCodeState] = React.useState<string | null>(null);
+	const [lockAttempts, setLockAttempts] = React.useState<AttemptState>(NO_ATTEMPTS);
 	const [isAppLocked, setIsAppLocked] = React.useState(false);
 	const [appLockReady, setAppLockReady] = React.useState(false);
 	const appLockEnabled = appLockCode !== null;
@@ -570,21 +648,31 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		};
 	}, []);
 
-	// appLockCode vivait uniquement en useState : fermer l'app le réinitialisait
-	// à chaque fois, donc le code secret ne survivait jamais à un redémarrage.
-	// Chargé depuis secureStorage (Keychain/Keystore côté natif) plutôt que
-	// AsyncStorage, vu qu'il s'agit d'un secret d'accès.
+	// Le code de verrouillage est un secret : secureStorage, pas AsyncStorage.
 	React.useEffect(() => {
 		let active = true;
 
 		(async () => {
 			try {
-				const savedCode = await secureStorage.getItem(APP_LOCK_CODE_KEY);
+				let savedCode = await secureStorage.getItem(APP_LOCK_CODE_KEY);
+				const savedAttempts = await secureStorage.getItem(APP_LOCK_ATTEMPTS_KEY);
 
 				if (!active) {
 					return;
 				}
 
+				// Ancien code stocké en clair : converti en empreinte au premier lancement.
+				if (savedCode && !isLockHash(savedCode)) {
+					const hashed = hashLockCode(savedCode, lockRandomBytes);
+					try {
+						await secureStorage.setItem(APP_LOCK_CODE_KEY, hashed);
+						savedCode = hashed;
+					} catch (error) {
+						console.error('Failed to migrate app lock code', error);
+					}
+				}
+
+				setLockAttempts(parseAttemptState(savedAttempts));
 				if (savedCode) {
 					setAppLockCodeState(savedCode);
 					setIsAppLocked(true);
@@ -640,9 +728,19 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		const loadState = async () => {
 			try {
 				const saved = await AsyncStorage.getItem(STORAGE_KEY);
+				// Repli sur le blob principal pour les installations pas encore migrées.
+				const sensitiveSlice = await secureStorage.getJSON<Partial<SensitiveStateSlice>>(
+					SENSITIVE_STORAGE_KEY
+				);
 				if (saved) {
 					const parsed = JSON.parse(saved) as Partial<AppState>;
-					setState(mergeLoadedState(parsed));
+					const merged = mergeLoadedState({ ...parsed, ...(sensitiveSlice ?? {}) });
+					setState({ ...merged, appOpenCount: merged.appOpenCount + 1 });
+				} else if (sensitiveSlice) {
+					const merged = mergeLoadedState(sensitiveSlice);
+					setState({ ...merged, appOpenCount: merged.appOpenCount + 1 });
+				} else {
+					setState((prev) => ({ ...prev, appOpenCount: prev.appOpenCount + 1 }));
 				}
 			} catch (error) {
 				console.error('Failed to load state', error);
@@ -661,7 +759,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
 		const persistState = async () => {
 			try {
-				await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+				// Les champs sensibles sont enregistrés chiffrés par l'effet ci-dessous.
+				// Avant la première écriture chiffrée, le blob garde les champs migrés
+				// comme repli (sauf journal, cycle, grossesse et orientation sensible).
+				const { journalEntries, cycleData, pregnancyData, sensitiveOrientation, ...legacy } = state;
+				await AsyncStorage.setItem(
+					STORAGE_KEY,
+					JSON.stringify(secureSliceSaved ? pickClearSlice(state) : legacy)
+				);
 				hasWarnedPersistFailure.current = false;
 			} catch (error) {
 				console.error('Failed to save state', error);
@@ -681,7 +786,63 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		};
 
 		persistState();
-	}, [state, isLoaded]);
+	}, [state, isLoaded, secureSliceSaved]);
+
+	// Reprogramme les notifications locales dès que leurs données changent.
+	React.useEffect(() => {
+		if (!isLoaded) {
+			return;
+		}
+		scheduleAllNotifications({
+			cycleData: state.cycleData,
+			pregnancyData: state.pregnancyData,
+			notificationPreferences: state.notificationPreferences,
+			lifeSituation: state.lifeSituation,
+			orientationCompleted: Boolean(state.orientationSession?.completedAt),
+			discreteMode: state.discreteMode,
+			wo: state.language === 'wo',
+		}).catch(() => undefined);
+	}, [
+		isLoaded,
+		state.cycleData,
+		state.pregnancyData,
+		state.notificationPreferences,
+		state.lifeSituation,
+		state.orientationSession,
+		state.discreteMode,
+		state.language,
+	]);
+
+	React.useEffect(() => {
+		if (!isLoaded) {
+			return;
+		}
+
+		// Effet dédié, limité aux champs sensibles, pour éviter des écritures chiffrées inutiles.
+		secureStorage
+			.setJSON(SENSITIVE_STORAGE_KEY, pickSensitiveSlice(state))
+			.then(() => setSecureSliceSaved(true))
+			.catch((error) => console.error('Failed to save sensitive state', error));
+	}, [
+		isLoaded,
+		state.journalEntries,
+		state.cycleData,
+		state.pregnancyData,
+		state.sensitiveOrientation,
+		state.userProfile,
+		state.orientationSession,
+		state.lifeSituation,
+		state.personalization,
+		state.cycleNotifications,
+		state.feedbackEntries,
+		state.selectedAge,
+		state.selectedNeeds,
+		state.selectedGoals,
+	]);
+
+	React.useEffect(() => {
+		setDataLabLanguage(state.language);
+	}, [state.language]);
 
 	React.useEffect(() => {
 		if (!isLoaded || state.discreteModeManual !== null) {
@@ -689,6 +850,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		}
 
 		if (state.privacyConcern && !state.discreteMode) {
+			trackEvent('app_mode_discret_enabled', {});
 			setState((prev) => ({ ...prev, discreteMode: true }));
 		}
 	}, [state.privacyConcern, state.discreteMode, state.discreteModeManual, isLoaded]);
@@ -705,6 +867,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			(p.privacyLevel === 'high' || p.privacyLevel === 'very-high') &&
 			!state.discreteMode
 		) {
+			trackEvent('app_mode_discret_enabled', {});
 			setState((prev) => ({ ...prev, discreteMode: true }));
 		}
 
@@ -769,11 +932,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			return now - (lastSent[category] || 0) >= interval;
 		};
 
-		// Un toggle de préférence activé ne veut pas dire qu'une catégorie a
-		// du sens pour cette utilisatrice précise : des rappels contraception
-		// ne devraient jamais tomber sur un profil ménopause/enceinte, par
-		// exemple, même si la préférence "contraception" est restée à true
-		// par défaut.
+		// Une préférence activée ne suffit pas : pas de rappels contraception
+		// pour un profil ménopause ou enceinte, par exemple.
 		const isCategoryRelevant = (category: NotifCategory): boolean => {
 			if (category === 'contraception') {
 				return state.lifeSituation !== 'pregnant' && state.lifeSituation !== 'menopause';
@@ -938,7 +1098,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 	const setGoals = (goals: GoalId[]) => setState((prev) => ({ ...prev, selectedGoals: goals }));
 	const setLifeSituation = (situation: LifeSituation) =>
 		setState((prev) => ({ ...prev, lifeSituation: situation }));
-	const toggleDiscreteMode = () =>
+	const toggleDiscreteMode = () => {
+		if (!state.discreteMode) trackEvent('app_mode_discret_enabled', {});
 		setState((prev) => {
 			const nextDiscreteMode = !prev.discreteMode;
 
@@ -948,22 +1109,55 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 				discreteModeManual: nextDiscreteMode,
 			};
 		});
+	};
 	const toggleOralMode = () => setState((prev) => ({ ...prev, oralMode: !prev.oralMode }));
 	const setQuickHideActive = (active: boolean) =>
 		setState((prev) => ({ ...prev, quickHideActive: active }));
 	const setQuickHideRequireCode = (value: boolean) =>
 		setState((prev) => ({ ...prev, quickHideRequireCode: value }));
-	const recordMythAnswer = (id: number) =>
+	// Chaque nouvelle réponse de quiz rapporte des graines (une fois par question, plafond par jour).
+	const recordMythAnswer = (id: number) => {
+		earnSeeds('quiz_answer', `myth:${id}`);
 		setState((prev) =>
 			prev.mythsAnswered.includes(id)
 				? prev
 				: { ...prev, mythsAnswered: [...prev.mythsAnswered, id] }
 		);
+	};
 	const recordFicheRead = (id: number) =>
 		setState((prev) =>
 			prev.fichesRead.includes(id) ? prev : { ...prev, fichesRead: [...prev.fichesRead, id] }
 		);
-	const knowledgeScore = state.mythsAnswered.length + state.fichesRead.length;
+	const recordGlossaryGameAnswer = (term: string) => {
+		earnSeeds('quiz_answer', `glossary:${term}`);
+		setState((prev) =>
+			prev.glossaryGameAnswered.includes(term)
+				? prev
+				: { ...prev, glossaryGameAnswered: [...prev.glossaryGameAnswered, term] }
+		);
+	};
+	const recordScenarioAnswer = (id: number) => {
+		earnSeeds('quiz_answer', `scenario:${id}`);
+		setState((prev) =>
+			prev.scenariosAnswered.includes(id)
+				? prev
+				: { ...prev, scenariosAnswered: [...prev.scenariosAnswered, id] }
+		);
+	};
+	const recordSymptomReflexAnswer = (id: number) => {
+		earnSeeds('quiz_answer', `reflex:${id}`);
+		setState((prev) =>
+			prev.symptomReflexAnswered.includes(id)
+				? prev
+				: { ...prev, symptomReflexAnswered: [...prev.symptomReflexAnswered, id] }
+		);
+	};
+	const knowledgeScore =
+		state.mythsAnswered.length +
+		state.fichesRead.length +
+		state.glossaryGameAnswered.length +
+		state.scenariosAnswered.length +
+		state.symptomReflexAnswered.length;
 	const toggleFollowRoom = (roomId: string) =>
 		setState((prev) => ({
 			...prev,
@@ -971,18 +1165,39 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 				? prev.followedRooms.filter((id) => id !== roomId)
 				: [...prev.followedRooms, roomId],
 		}));
-	const markRoomSeen = (roomId: string, timestamp: number) =>
+	// Référence stable requise : app/communaute/[roomId] l'appelle dans un effet
+	// qui en dépend (sinon boucle de rendu).
+	const markRoomSeen = React.useCallback((roomId: string, timestamp: number) => {
 		setState((prev) => ({
 			...prev,
 			roomLastSeen: { ...prev.roomLastSeen, [roomId]: timestamp },
 		}));
+	}, []);
 	const dismissSuggestionCard = (id: string) =>
 		setState((prev) =>
 			prev.dismissedSuggestionCards.includes(id)
 				? prev
 				: { ...prev, dismissedSuggestionCards: [...prev.dismissedSuggestionCards, id] }
 		);
-	const completeOnboarding = () => setState((prev) => ({ ...prev, isOnboarded: true }));
+	const blockCommunityUser = (userId: string) =>
+		setState((prev) =>
+			prev.blockedUsers.includes(userId)
+				? prev
+				: { ...prev, blockedUsers: [...prev.blockedUsers, userId] }
+		);
+	const unblockCommunityUser = (userId: string) =>
+		setState((prev) => ({
+			...prev,
+			blockedUsers: prev.blockedUsers.filter((id) => id !== userId),
+		}));
+	const completeOnboarding = () => {
+		setState((prev) => ({ ...prev, isOnboarded: true }));
+		// Seule une tentative ouverte par l'écran d'âge compte : refaire le
+		// questionnaire d'orientation plus tard n'est pas un onboarding.
+		void endOnboardingAttempt().then((attemptId) => {
+			if (attemptId) trackEvent('onboarding_completed', {}, { instanceId: attemptId });
+		});
+	};
 	const resetOnboarding = () =>
 		setState((prev) => ({
 			...prev,
@@ -991,7 +1206,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			hasSeenWelcome: false,
 		}));
 	const completeTutorial = () => setState((prev) => ({ ...prev, hasCompletedTutorial: true }));
-	const setConsent = (consented: boolean) => setState((prev) => ({ ...prev, hasConsented: consented }));
+	const setConsent = (consented: boolean) => {
+		setState((prev) => ({ ...prev, hasConsented: consented }));
+		trackEvent('privacy_consent_changed', { scope: 'app_terms', granted: consented, notice_version: 'v1' });
+	};
 	const setLanguage = (lang: Language) => setState((prev) => ({ ...prev, language: lang }));
 	const setExperienceMode = (mode: ExperienceMode) =>
 		setState((prev) => ({ ...prev, experienceMode: mode }));
@@ -1143,7 +1361,28 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 	};
 
 	const saveSensitiveOrientation = (session: SensitiveOrientationSession) => {
-		setState((prev) => ({ ...prev, sensitiveOrientation: session }));
+		setState((prev) => {
+			// Complète « Mon contexte » à partir de l'orientation sensible, sans
+			// écraser un champ déjà rempli.
+			const derivedPrivacy: AppState['personalization']['privacyLevel'] =
+				prev.personalization.privacyLevel ??
+				(session.level === 'priority' ? 'very-high' : session.privacyRisk ? 'high' : null);
+			const flagsSocialTaboos = session.riskDimensions.some((dimension) =>
+				/tabou|norme/i.test(dimension)
+			);
+			const derivedNorms: AppState['personalization']['socialNorms'] =
+				prev.personalization.socialNorms ?? (flagsSocialTaboos ? 'conservative' : null);
+
+			return {
+				...prev,
+				sensitiveOrientation: session,
+				personalization: {
+					...prev.personalization,
+					privacyLevel: derivedPrivacy,
+					socialNorms: derivedNorms,
+				},
+			};
+		});
 	};
 
 	const clearSensitiveOrientation = () => {
@@ -1224,15 +1463,90 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			'saxalwer_counted_articles',
 			'saxalwer_glossary_suggestions_pending',
 			'saxalwer_my_fiches',
+			'saxalwer_appointments',
+			'saxalwer_community_profile',
+			'saxalwer_community_user_id',
+			'saxalwer_community_messages',
+			'saxalwer_community_message_queue',
 		]);
 		await secureStorage.removeItem(APP_LOCK_CODE_KEY);
+		await secureStorage.removeItem(APP_LOCK_ATTEMPTS_KEY);
+		await secureStorage.removeItem(SENSITIVE_STORAGE_KEY);
+		// Historique d'actions, questions, symptômes déclarés et file de
+		// suggestions vivent dans le stockage sécurisé (trousseau natif), que
+		// multiRemove ci-dessus n'atteint pas.
+		for (const key of [
+			'saxalwer_tracked_actions',
+			'saxalwer_orientations',
+			'saxalwer_saved_questions',
+			'saxalwer_declared_symptoms',
+			'saxalwer_seeds_v1',
+			'saxalwer_glossary_suggestions_pending',
+			'saxalwer_appointments',
+			'saxalwer_community_profile',
+			'saxalwer_community_user_id',
+			'saxalwer_community_messages',
+			'saxalwer_community_message_queue',
+		]) {
+			await secureStorage.removeItem(key);
+		}
+		await clearAllConsents();
+		await clearConsentRecord();
+		await purgeDataLab();
+		// Compte anonyme et données associées côté serveur (tickets, messages
+		// de la communauté...), puis fermeture de la session sur l'appareil.
+		await deleteMyAccount();
+		resetSeeds();
+		// L'historique de conversation avec l'Assistant IA (app/chat.tsx) est
+		// aussi une trace personnelle : sans ce removeItem, "Effacer mes
+		// données" laissait les échanges du chat intacts.
+		await secureStorage.removeItem('saxalwer_chat_history');
+		// Sinon les rappels programmés (règles à venir, pilule...) survivent
+		// à l'effacement des données jusqu'à leur prochaine échéance.
+		await clearAllNotifications();
 		setAppLockCodeState(null);
+		setLockAttempts(NO_ATTEMPTS);
 		setIsAppLocked(false);
 		setState(defaultState);
 		setAppLockCodeState(null);
 		setIsAppLocked(false);
 		setAppLockReady(true);
 	}, []);
+
+	// Fusionne les champs autorisés par parseBackupPayload dans l'état courant,
+	// sans toucher au code de verrouillage ni à l'onboarding de l'appareil.
+	const restoreFromBackup = React.useCallback((data: BackupData) => {
+		// Clés déjà filtrées par parseBackupPayload ; pas de validation profonde
+		// des valeurs (lues avec garde partout).
+		setState((prev) => ({ ...prev, ...data }) as AppState);
+	}, []);
+
+	const saveLockAttempts = React.useCallback(async (next: AttemptState) => {
+		setLockAttempts(next);
+		try {
+			await secureStorage.setItem(APP_LOCK_ATTEMPTS_KEY, JSON.stringify(next));
+		} catch (error) {
+			console.error('Failed to save app lock attempts', error);
+		}
+	}, []);
+
+	// Seul point de vérification du code : déverrouillage, levée du masquage
+	// rapide et désactivation passent tous par la même limitation des essais.
+	const checkLockCode = React.useCallback(
+		async (code: string) => {
+			const now = Date.now();
+			if (appLockCode === null || isThrottled(lockAttempts, now)) {
+				return false;
+			}
+			if (verifyLockCode(code, appLockCode)) {
+				if (lockAttempts.failures > 0) await saveLockAttempts(NO_ATTEMPTS);
+				return true;
+			}
+			await saveLockAttempts(registerFailure(lockAttempts, now));
+			return false;
+		},
+		[appLockCode, lockAttempts, saveLockAttempts]
+	);
 
 	const value = React.useMemo<AppContextType>(
 		() => ({
@@ -1279,6 +1593,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			updatePregnancyData,
 			setPersonalization,
 			resetAppState,
+			restoreFromBackup,
 			appLockEnabled,
 			appLockReady,
 			isAppLocked,
@@ -1287,27 +1602,30 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 				return true;
 			},
 			unlockApp: async (code: string) => {
-				if (code === appLockCode) {
+				if (await checkLockCode(code)) {
 					setIsAppLocked(false);
 					return true;
 				}
 				return false;
 			},
+			appLockRetryAt: lockAttempts.lockedUntil > 0 ? lockAttempts.lockedUntil : null,
 			unlockAppWithBiometrics: () => {
 				setIsAppLocked(false);
 			},
 			setAppLockCode: async (code: string) => {
+				const hashed = hashLockCode(code, lockRandomBytes);
 				try {
-					await secureStorage.setItem(APP_LOCK_CODE_KEY, code);
+					await secureStorage.setItem(APP_LOCK_CODE_KEY, hashed);
 				} catch (error) {
 					console.error('Failed to save app lock code', error);
 					return false;
 				}
-				setAppLockCodeState(code);
+				setAppLockCodeState(hashed);
+				await saveLockAttempts(NO_ATTEMPTS);
 				return true;
 			},
 			disableAppLock: async (code: string) => {
-				if (code === appLockCode) {
+				if (await checkLockCode(code)) {
 					try {
 						await secureStorage.removeItem(APP_LOCK_CODE_KEY);
 					} catch (error) {
@@ -1323,15 +1641,20 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 				setState((prev) => ({ ...prev, biometricUnlockEnabled: !prev.biometricUnlockEnabled })),
 			setQuickHideActive,
 			setQuickHideRequireCode,
-			verifyAppLockCode: (code: string) => appLockCode !== null && code === appLockCode,
+			verifyAppLockCode: checkLockCode,
 			recordMythAnswer,
 			recordFicheRead,
+			recordGlossaryGameAnswer,
+			recordScenarioAnswer,
+			recordSymptomReflexAnswer,
 			knowledgeScore,
 			toggleFollowRoom,
 			markRoomSeen,
 			dismissSuggestionCard,
+			blockCommunityUser,
+			unblockCommunityUser,
 		}),
-		[state, unreadCount, isFavorite, resetAppState, networkStatus, refreshNetworkStatus, appLockEnabled, appLockReady, isAppLocked, appLockCode, knowledgeScore]
+		[state, unreadCount, isFavorite, resetAppState, restoreFromBackup, networkStatus, refreshNetworkStatus, appLockEnabled, appLockReady, isAppLocked, lockAttempts, checkLockCode, saveLockAttempts, knowledgeScore]
 	);
 
 	return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

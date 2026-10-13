@@ -244,21 +244,21 @@ export const FICHE_HIGHLIGHTS: FicheHighlight[] = [
 	},
 	{
 		articleId: 6,
-		pill: 'SOPK',
-		pillWo: 'SOPK',
-		subtitle: 'Reconnaître et vivre avec le syndrome des ovaires polykystiques.',
-		subtitleWo: 'Xam te dund ak SOPK bi.',
+		pill: 'SMOP (ex-SOPK)',
+		pillWo: 'SMOP (ex-SOPK)',
+		subtitle: 'Reconnaître et vivre avec le syndrome métabolique ovarien polyendocrinien.',
+		subtitleWo: 'Xam te dund ak SMOP bi.',
 		intro:
-			"Le SOPK touche une femme sur dix. Cycles irréguliers, acné, pilosité inhabituelle : des signes fréquents qui se gèrent bien une fois identifiés.",
+			"Le SMOP (nouveau nom du SOPK) touche environ une femme sur huit. Cycles irréguliers, acné, pilosité inhabituelle : des signes fréquents qui se gèrent bien une fois identifiés.",
 		introWo:
-			"SOPK dafay dëgg ci benn jigéen ci fukk. Weer yu wóoraatul, acné, kawar bu bees : xàmmiukaay yu bare yu ñu mën a fajal bu ñu ko xamee.",
+			"SMOP (tur wu bees wu SOPK) dafay dëgg ci benn jigéen ci juróom-ñett. Weer yu wóoraatul, acné, kawar bu bees : xàmmiukaay yu bare yu ñu mën a fajal bu ñu ko xamee.",
 		points: [
 			{ icon: 'calendar-outline', text: 'Cycles irréguliers ou absents, parfois pendant des mois.', textWo: 'Weer yu wóoraatul walla amul, léegi-léegi diirub ay weer.' },
 			{ icon: 'body-outline', text: "Acné, prise de poids ou pilosité inhabituelle liées aux hormones.", textWo: "Acné, yokk tolluwaay walla kawar bu bees, jóge ci hormones." },
 			{ icon: 'heart-outline', text: "Peut compliquer la fertilité, sans jamais l'empêcher définitivement.", textWo: "Mën na jafeel am doom, waaye du ko tere ba fàww." },
 		],
-		retain: "Le SOPK se gère durablement par l'hygiène de vie et, si besoin, un traitement hormonal adapté.",
-		retainWo: "SOPK dañu koy fajal ak dund gu baax ak, su ko soxlaa, ay garab hormon yu jubluji.",
+		retain: "Le SMOP se gère durablement par l'hygiène de vie et, si besoin, un traitement hormonal adapté.",
+		retainWo: "SMOP dañu koy fajal ak dund gu baax ak, su ko soxlaa, ay garab hormon yu jubluji.",
 		consult:
 			"Cycles absents plusieurs mois, désir de grossesse qui n'aboutit pas, ou symptômes qui gênent le quotidien : consulte une gynécologue.",
 		consultWo:

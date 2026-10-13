@@ -2,7 +2,7 @@ import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { Audio, InterruptionModeIOS } from 'expo-av';
 import * as ImagePicker from 'expo-image-picker';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import * as Speech from 'expo-speech';
+import { speak as speakFluent, stopSpeech } from '../utils/speech';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
     Animated,
@@ -10,6 +10,7 @@ import {
     Keyboard,
     KeyboardAvoidingView,
     Linking,
+    Modal,
     Platform,
     Pressable,
     SafeAreaView,
@@ -23,7 +24,7 @@ import {
 import { LocationFinder } from '../components/article/LocationFinder';
 import UrgencyBadge from '../components/UrgencyBadge';
 import type { UrgencyLevel } from '../constants/urgency';
-import { notify } from '../utils/confirm';
+import { confirmAction, notify } from '../utils/confirm';
 import { secureStorage } from '../utils/secureStorage';
 import {
     useApp,
@@ -36,10 +37,23 @@ import {
 import { ARTICLES, type Article } from '../data/articles';
 import { GLOSSARY } from '../data/glossary';
 import { PATHOLOGY_TRIGGERS } from '../data/pathologyTriggers';
+import { useActionTracking } from '../context/ActionTrackingContext';
 import {
+    chatAssistantHasRemoteApi,
     requestChatAssistantReply,
+    streamChatAssistantReply,
     type ChatAssistantReply,
 } from '../utils/chatAssistantApi';
+import {
+    CHATBOT_VERSION,
+    getConsentState,
+    latencyBand,
+    newInstanceId,
+    setChatbotConsent,
+    trackEvent,
+    type ChatErrorCode,
+} from '../lib/datalab';
+import { downloadConsultationFiche } from '../utils/consultationFicheExport';
 import { transcribeAudio } from '../utils/transcribeAudio';
 import {
     detectSensitiveChatIntent,
@@ -47,6 +61,32 @@ import {
     getSensitiveChatSupportLines,
     getSensitiveLocationTags,
 } from '../utils/sensitiveOrientation';
+
+const QUICK_ACTIONS: {
+  route: string;
+  icon: keyof typeof Ionicons.glyphMap;
+  labelFr: string;
+  labelWo: string;
+}[] = [
+  {
+    route: '/ressources?focus=consultation',
+    icon: 'clipboard-outline',
+    labelFr: 'Préparer ma consultation',
+    labelWo: 'Waajal consultation bi',
+  },
+  {
+    route: '/journal',
+    icon: 'document-text-outline',
+    labelFr: 'Écrire dans mon journal',
+    labelWo: 'Bind ci sama journal',
+  },
+  {
+    route: '/calendrier',
+    icon: 'calendar-outline',
+    labelFr: 'Prendre un rendez-vous',
+    labelWo: 'Jël rendez-vous',
+  },
+];
 
 const CHAT_HISTORY_KEY = 'saxalwer_chat_history';
 const CHAT_HISTORY_MAX_MESSAGES = 60;
@@ -75,11 +115,32 @@ type Message = {
   locationTags?: string[];
   audioUri?: string;
   audioDuration?: number;
-  followUpOptions?: { fr: string; wo: string }[];
+  // Avec `route`, la puce ouvre un écran (ex. mise en lien bajenu gox) au lieu
+  // d'envoyer son texte.
+  followUpOptions?: { fr: string; wo: string; route?: string }[];
   imageUri?: string;
   referToProfessional?: boolean;
   sources?: { title: string; url: string }[];
   urgencyLevel?: UrgencyLevel;
+  // Langue détectée du message déclencheur (lecture vocale, puces de suivi).
+  // Absente sur certains messages (accueil) : on utilise alors le réglage global.
+  lang?: 'fr' | 'wo';
+  // Présent quand ce message propose de télécharger la fiche de consultation
+  // (symptômes + questions accumulés dans la conversation).
+  consultationFiche?: { symptomsCount: number; questionsCount: number };
+  /** Origine de la réponse, pour la mesure d'usage (jamais le contenu). */
+  engine?: 'generative' | 'rules';
+};
+
+// Catégorie générique d'échec (catalogue chat_error : « code générique
+// erreur »). Le message d'erreur lui-même n'est jamais transmis.
+const classifyChatError = (error: unknown): ChatErrorCode => {
+  const message = error instanceof Error ? error.message : '';
+  const status = Number(message.match(/status (\d{3})/)?.[1]);
+  if (status === 429) return 'rate_limited';
+  if (status >= 500) return 'server';
+  if (error instanceof TypeError || /network|fetch|timeout|abort/i.test(message)) return 'network';
+  return 'unknown';
 };
 
 type SymptomFlow = {
@@ -89,39 +150,23 @@ type SymptomFlow = {
   labelFr: string;
   labelWo: string;
   trigger: RegExp;
-  /**
-   * Intention informative (« c'est quoi... », « quelles méthodes... ») : le
-   * questionnaire symptôme ne se déclenche pas, la demande retombe sur les
-   * définitions/articles. Une question d'information n'est pas un symptôme.
-   */
+  /** Question informative (« c'est quoi… ») : pas de questionnaire, réponse documentaire. */
   informationalGuard?: RegExp;
-  /**
-   * Signaux de problème qui priment sur informationalGuard : « j'ai oublié ma
-   * pilule, quelles sont mes options ? » reste un problème à trier même si la
-   * tournure est interrogative.
-   */
+  /** Prime sur informationalGuard : « j'ai oublié ma pilule, quelles options ? » reste à trier. */
   problemSignal?: RegExp;
+  /**
+   * Amorce affichée avant toute question : empathie et cadrage rassurant, sans
+   * nommer de pathologie. Suivie d'une seule précision facultative.
+   */
+  leadFr?: string;
+  leadWo?: string;
   questionsFr: string[];
   questionsWo: string[];
-  /**
-   * Un détecteur par question (même index) : si le texte déjà fourni par
-   * l'utilisatrice (message déclencheur ou réponse à une autre question)
-   * matche, la question correspondante n'est pas reposée — elle est jugée
-   * déjà répondue. Évite de re-demander une intensité ou une durée déjà
-   * données spontanément dans le premier message.
-   */
+  /** Un détecteur par question (même index) : une question déjà couverte par le texte n'est pas reposée. */
   detectors: RegExp[];
-  /**
-   * Réponses rapides proposées sous certaines questions (même index ;
-   * null = saisie libre uniquement). Taper une puce envoie son texte comme
-   * une réponse normale.
-   */
+  /** Réponses rapides par question (même index ; null = saisie libre). */
   quickReplies?: ({ fr: string; wo: string }[] | null)[];
-  /**
-   * Signal de gravité cherché dans l'ensemble des réponses. Regex avec \b
-   * plutôt qu'une liste de sous-chaînes : l'ancien includes('4') marquait
-   * « depuis 4 jours » ou « 24 heures » comme grave.
-   */
+  /** Signal de gravité dans l'ensemble des réponses (bornes \b : « 24 heures » ne doit pas matcher « 4 »). */
   severePattern: RegExp;
   articleIds: number[];
   locationTags: string[];
@@ -150,13 +195,9 @@ function applyDetectors(flow: SymptomFlow, text: string, answers: (string | null
 }
 
 /**
- * Intègre une nouvelle réponse utilisateur dans l'état d'un flux en cours :
- * remplit la question actuellement en attente avec `userText`, puis relit
- * `userText` avec applyDetectors pour voir si elle répond aussi, en passant,
- * à une question pas encore posée (ex. répondre "au bas-ventre depuis 3
- * jours, c'est insupportable" à la toute première question couvre aussi la
- * durée et l'intensité). Utilisée à l'identique par generateLocalResponse et
- * generateResponse pour ne jamais diverger sur l'état d'un même flux.
+ * Enregistre la réponse à la question en attente, puis applique les détecteurs
+ * pour couvrir les autres questions déjà répondues au passage. Partagé par
+ * generateLocalResponse et generateResponse.
  */
 function advanceSymptomFlow(
   flow: SymptomFlow,
@@ -171,13 +212,83 @@ function advanceSymptomFlow(
   return applyDetectors(flow, userText, withReply);
 }
 
-/**
- * L'utilisatrice veut sortir du questionnaire (« stop », « non merci »,
- * « laisse tomber »). Match sur le message entier pour ne pas confondre avec
- * une vraie réponse qui contiendrait ces mots (« non merci pas de fièvre »).
- */
+/** Sortie du questionnaire. Ancré sur le message entier : « non merci pas de fièvre » reste une réponse. */
 const FLOW_CANCEL_PATTERN =
   /^\s*(stop|annuler?|laisse\s*tomber|non\s*merci|rien|c'est\s*bon|ça\s*va|autre\s*chose|bàyyi(\s*ko)?)\s*[.!]?\s*$/i;
+
+/**
+ * Mots wolof de base qui n'apparaissent pratiquement jamais seuls dans une
+ * phrase française (y compris « am naa », « dama am », « bu la metti »).
+ * Permet de répondre dans la langue du message plutôt que celle du réglage.
+ */
+const WOLOF_MARKERS =
+  /\b(naka|dëgg|degg|jàng|jang|xamul|xamuma|xam(?:oo|ngoo)?|dama|damay|dafa|dañu|nga|nañu|nanu|ngeen|moo|maa|ñu|ñoo|yaw|yow|ndax|waaw|déedéet|deedeet|bëgg|begg|bëggoon|soxla|mën|men|mënu|menu|dinaa|dinga|dina|leegi|léegi|jigéen|jigeen|góor|goor|doom|yaram|feebar|garab|liggéey|jamono|kañ|xool|laaj|wax|waxtaan|sama|seen|bopp|kenn|lépp|lepp|itam|walla|rekk|sax|ci|ak|bu|su|war|am|naa|koo|def|defal|mel|metti|metit|sonn|suba|guddi|demb|ëllëg|tey|bés|xale|jàpp|dëkk|dund|amul)\b/i;
+
+/**
+ * true = wolof, false = français, null = signal trop faible (l'appelant garde
+ * la langue en cours). Un seul marqueur wolof suffit : la liste exclut les
+ * mots communs aux deux langues.
+ */
+function detectMessageLanguage(text: string): boolean | null {
+  const trimmed = text.trim();
+  if (trimmed.length < 4 || /^[\d\s.,!?;:()%€/+-]+$/.test(trimmed)) {
+    return null;
+  }
+  return WOLOF_MARKERS.test(trimmed) ? true : null;
+}
+
+/**
+ * Les puces et cartes stockent les deux langues et sont résolues à
+ * l'affichage avec le réglage global. Quand la langue du tour diffère, on
+ * permute fr/wo sur une copie du message.
+ */
+function relabelMessageForLanguage(message: Message, turnWo: boolean, appWo: boolean): Message {
+  if (turnWo === appWo) {
+    return { ...message, lang: turnWo ? 'wo' : 'fr' };
+  }
+  return {
+    ...message,
+    lang: turnWo ? 'wo' : 'fr',
+    followUpOptions: message.followUpOptions?.map((option) => ({
+      ...option,
+      fr: option.wo,
+      wo: option.fr,
+    })),
+    articles: message.articles?.map((article) => ({
+      ...article,
+      title: article.titleWo,
+      titleWo: article.title,
+      category: article.categoryWo,
+      categoryWo: article.category,
+    })),
+  };
+}
+
+/** Mode « fiche de consultation » : symptômes et questions réunis dans un PDF pour le médecin. */
+const FICHE_REQUEST_PATTERN =
+  /\b(fiche( de)?( consultation| m[ée]decin)?|r[ée]sum[ée].*(m[ée]decin|consultation)|pr[ée]parer?.*(ma |une )?consultation|liste(r)?.*mes sympt[ôo]mes|carnet de (consultation|sant[ée])|pr[ée]senter?.*(m[ée]decin)|t[ée]l[ée]charger?.*(ma |la )?fiche|g[ée]n[èe]re?.*(ma |la )?fiche|ajouter?.*(un sympt[ôo]me|une question|une fiche)|bindal sama fiche|waajal sama xayma)\b/i;
+
+/** Fin de la liste en mode fiche (« terminé », « c'est tout » ou nouvelle demande de fiche). */
+const FICHE_DONE_PATTERN =
+  /^\s*(c'est (tout|bon|pr[êe]t)|termin[ée]e?|voil[àa]|c'est fini|rien d'autre|non merci|set na)\s*[.!]?\s*$|g[ée]n[èe]re?.*(ma |la )?fiche|defar.*fiche/i;
+
+/** Topic (interne, non affiché) sous lequel les doutes/questions listés en mode fiche sont enregistrés. */
+const FICHE_QUESTION_TOPIC = 'Fiche de consultation';
+
+/**
+ * Vécu à la première personne (« j'ai des bouffées de chaleur ») par opposition
+ * à une question qui mentionne seulement le symptôme. Sert de problemSignal.
+ */
+const FIRST_PERSON_SYMPTOM =
+  /\b(j'ai|j'en\s+ai|je\s+ressens|je\s+souffre|je\s+n'?arrive\s+pas|ça\s+me|ca\s+me|depuis\s+que\s+j'ai|dama|am\s+naa|damay)\b/i;
+
+/** Tournures informatives communes à tous les flux (voir buildInfoGuard). */
+const GENERIC_INFO_PATTERNS =
+  "c'est\\s*quoi|qu'est[- ]ce|quel(?:le)?s?\\s+(sont|est)|comment\\s+(soulager|g[ée]rer|faire|traiter|savoir|reconna[iî]tre|[ée]viter|pr[ée]venir|se\\s+passe)|que(?:l)?\\s*faire|qu[oe]i\\s+faire|existe[- ]t[- ]il|y\\s+a[- ]t[- ]il|peu[tx][- ](on|tu)|combien\\s+de\\s+temps|est[- ]ce\\s+que|est[- ]ce\\s+(dangereux|grave|normal)|pourquoi|expli(que|cation)|\\blan\\s*mooy\\b|\\bnaka\\s+la[a]?\\b";
+
+/** Base générique + tournures propres au sujet. À combiner avec FIRST_PERSON_SYMPTOM. */
+const buildInfoGuard = (extra?: string): RegExp =>
+  new RegExp(extra ? `${GENERIC_INFO_PATTERNS}|${extra}` : GENERIC_INFO_PATTERNS, 'i');
 
 /**
  * Résout le flux de triage applicable à un message, en écartant les demandes
@@ -196,11 +307,8 @@ function matchSymptomFlow(text: string): SymptomFlow | null {
 }
 
 /**
- * Détecte un changement de sujet en plein questionnaire : le message évoque
- * un AUTRE symptôme (« en fait j'ai aussi de la fièvre » pendant les
- * questions sur les pertes) et ne ressemble pas à une réponse à la question
- * en attente (son détecteur ne matche pas). Dans ce cas on ne doit pas
- * l'avaler comme réponse — on propose de changer de sujet ou de continuer.
+ * Changement de sujet en plein questionnaire : le message évoque un autre
+ * symptôme sans répondre à la question en attente.
  */
 function detectTopicSwitch(
   current: SymptomFlow,
@@ -216,6 +324,57 @@ function detectTopicSwitch(
   }
   const other = matchSymptomFlow(text);
   return other && other.id !== current.id ? other : null;
+}
+
+/** Nombre de mois d'essai extrait des réponses (« 3 mois », « 1 an », « 2 ans »), ou null si absent. */
+function parseTryingMonths(answers: (string | null)[]): number | null {
+  const joined = answers.filter(Boolean).join(' ').toLowerCase();
+  const m = joined.match(/(\d+)\s*(mois|ans?)/);
+  if (!m) {
+    return null;
+  }
+  const value = parseInt(m[1], 10);
+  return /an/.test(m[2]) ? value * 12 : value;
+}
+
+/**
+ * Réponse du parcours conception, rassurante et graduée dans le temps.
+ * Ne qualifie jamais l'utilisatrice d'« infertile ».
+ * - < 12 mois (référence générale ; 6 mois après 35 ans, mentionné dans le
+ *   texte) : rassurer, c'est normal, donner des repères de fenêtre fertile.
+ * - ≥ 12 mois : proposer un bilan (à deux), sans dramatiser ni diagnostiquer.
+ */
+function buildConceptionReply(
+  answers: (string | null)[],
+  wo: boolean
+): { text: string; severity: UrgencyLevel; articleIds: number[]; locationTags: string[] | null; referToProfessional: boolean } {
+  const months = parseTryingMonths(answers);
+  const longTrying = months !== null && months >= 12;
+
+  if (longTrying) {
+    return {
+      text: wo
+        ? "Ngeen di jéem ay weer, te normal la nga bëgg a xam lu ci am — bu la tiital. Loolu du tekki ne am na problème bu sax : ci lu bari, li ko waral dañu koy gis te faj ko, te du jigéen rekk moo ci am wàll, góor itam. Pas bu jub mooy def benn bilan fertilité, gën na bu ngeen ko def ñaar, ngir gis leer ci jàmm. Lii xibaar rekk la, du diagnostic."
+        : "Tu essaies depuis un moment, et c'est légitime de vouloir comprendre — sans t'alarmer. Cela ne veut pas dire qu'il y a un problème définitif : dans beaucoup de cas la cause se trouve et se prend en charge, et elle concerne autant l'homme que la femme. Le bon prochain pas, c'est un bilan de fertilité, idéalement à deux, pour y voir clair sereinement. Ce sont des informations générales, pas un diagnostic.",
+      severity: 'consultation',
+      // On mène avec la fiche fertilité (3, cadrage positif « comprendre et
+      // optimiser ») avant celle sur les causes/examens (9), pour que la
+      // ressource mise en avant ne soit pas d'emblée titrée « Infertilité ».
+      articleIds: [3, 9],
+      locationTags: ['Gynecologie'],
+      referToProfessional: true,
+    };
+  }
+
+  return {
+    text: wo
+      ? "Dalal sa xol : normal la ëmb di yàgg tuuti balaa mu ñëw. Ba 12 weer di jéem (walla 6 weer su weesu 35 at), amul lu ngay ragal — yaram am na sa jamono. Ci diggante bi, xam sa waxtu fertile ak topp sa ovulation dana la dimbali lool. Su weesoo at te àntuwul, benn bilan bu yomb dana la dimbali gis leer. Lii xibaar rekk la, du diagnostic."
+      : "Rassure-toi : il est tout à fait normal qu'une grossesse mette du temps à venir. Jusqu'à 12 mois d'essais réguliers (ou 6 mois après 35 ans), il n'y a aucune raison de s'inquiéter — le corps a son rythme. En attendant, repérer ta fenêtre fertile et suivre ton ovulation met toutes les chances de ton côté. Si après un an cela n'a pas encore marché, un simple bilan pourra t'aider à y voir clair. Ce sont des informations générales, pas un diagnostic.",
+    severity: 'information',
+    articleIds: [3],
+    locationTags: null,
+    referToProfessional: false,
+  };
 }
 
 type Definition = {
@@ -236,6 +395,8 @@ type AdaptiveResponseOptions = {
   text: string;
   topic?: 'symptom' | 'orientation' | 'definition' | 'fallback' | 'welcome';
   severity?: UrgencyLevel;
+  /** Réponse déjà complète (assistante générative) : pas de préambule, vocabulaire adapté seulement. */
+  skipPreamble?: boolean;
 };
 
 type FollowUpOption = { fr: string; wo: string };
@@ -254,10 +415,7 @@ const URGENT_KEYWORDS = [
   'évanoui',
   'evanoui',
   'malaise',
-  // "fièvre" seule n'est plus ici : elle a désormais son propre flux de
-  // triage (SYMPTOM_FLOWS) qui pose 3 questions de calibrage avant de
-  // conclure, plutôt que de traiter systématiquement toute fièvre — même
-  // légère et isolée — comme une urgence immédiate.
+  // « fièvre » seule passe par son flux de triage (SYMPTOM_FLOWS), pas par l'urgence.
   'je saigne beaucoup',
   'saigne énormément',
   'saigne enormement',
@@ -265,13 +423,160 @@ const URGENT_KEYWORDS = [
   'perds beaucoup de sang',
   'perds connaissance',
   'perdu connaissance',
-  'viol',
-  'agression',
-  'violence',
+  // Les violences basées sur le genre passent par detectCrisisIntent.
   'impossible de respirer',
   'mal à respirer',
   'mal a respirer',
 ];
+
+// ⚠️ RESSOURCES À VALIDER AVANT PRODUCTION ⚠️
+// Numéros d'urgence nationaux du Sénégal, vérifiés et stables : SAMU 1515,
+// Police-secours 17, Sapeurs-pompiers 18. AVANT ouverture à de vraies
+// utilisatrices, l'équipe DOIT compléter/valider une ligne d'écoute dédiée
+// (détresse psychologique, violences basées sur le genre) auprès des
+// structures partenaires — ne jamais inventer un numéro de ligne d'aide.
+const SENEGAL_EMERGENCY = {
+  samu: '1515',
+  police: '17',
+  pompiers: '18',
+};
+
+// Détection de crise en tête du pipeline : idées suicidaires et violences
+// basées sur le genre ne passent ni par le triage ni par l'assistante distante.
+type CrisisKind = 'suicide' | 'violence' | 'ambiguous';
+
+// ⚠️ SÛRETÉ : un signal manqué (suicide/VBG) est bien plus grave qu'un faux
+// positif (qui ne fait qu'afficher un message de soutien). On privilégie donc
+// délibérément la SENSIBILITÉ (couvrir large, tournures indirectes, wolof) à la
+// précision, et on N'AJOUTE PAS de suppression par négation.
+// ⚠️ LEXIQUE WOLOF À FAIRE VALIDER par une locutrice native / experte SSR avant
+// production : une traduction approximative peut créer des faux négatifs.
+//
+// Le texte est normalisé (minuscules, accents retirés) avant le test, pour
+// que « bëgg naa dee » et « begg naa dee » (tapé sans accent, cas courant sur
+// clavier basique) soient détectés de façon identique — les motifs ci-dessous
+// sont donc écrits sans accent.
+function normalizeCrisisText(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '');
+}
+
+const SUICIDE_ALTERNATIVES = [
+  'suicid\\w*',
+  'me\\s*suicider',
+  'me\\s*tuer',
+  'me\\s*faire\\s*du\\s*mal',
+  // "plus/pas envie de vivre", en tolérant quelques mots insérés
+  // ("je n'ai plus tellement envie de vivre").
+  '(?:plus|pu|pas)(?:\\s+\\w+){0,3}\\s*envie\\s*de\\s*vivre',
+  'envie\\s*de\\s*mourir',
+  'veux\\s*mourir',
+  '(?:veux|voudrais)\\s*plus\\s*(?:vivre|etre\\s*la|me\\s*reveiller)',
+  '(?:envie\\s*de|pense[r]?\\s*a)\\s*disparaitre',
+  'plus\\s*rien\\s*n\'?a\\s*(?:de\\s*sens|d\'?importance)',
+  '(?:ca|ce)\\s*serait\\s*plus\\s*simple\\s*si.{0,20}plus\\s*la\\b',
+  'en\\s*finir',
+  'mettre\\s*fin\\s*a\\s*(?:ma\\s*vie|mes\\s*jours)',
+  'idees?\\s*noires?',
+  'me\\s*supprimer',
+  '(?:j\'?en\\s*)?peux\\s*plus',
+  'bout\\s*de\\s*(?:nerfs?|forces?|rouleau)',
+  'plus\\s*la\\s*force',
+  'que\\s*ca\\s*(?:s\'?arrete|finisse)',
+  'la\\s*vie\\s*ne\\s*(?:vaut|sert)',
+  // Wolof
+  'begg(?:uma|u\\s*ma)?\\s*dund',
+  'begg\\s*naa\\s*dee',
+].join('|');
+
+const VIOLENCE_ALTERNATIVES = [
+  'viole?es?',
+  'm\'?a\\s*violee?',
+  'me\\s*viole',
+  'agressee?',
+  'agression',
+  'excision',
+  'mutilation\\s*genitale',
+  'mgf',
+  'mariage\\s*forcee?',
+  'il\\s*(?:me|m\'?)\\s*(?:frappe|bat|tape|force|oblige|maltraite|fait\\s*mal)',
+  'on\\s*m\'?a\\s*forcee?',
+  'me\\s*bat\\b',
+  'me\\s*frappe',
+  // Formes sans "il" — importantes pour la coercition conjugale/reproductive
+  // ("mon mari me force à...") qui n'utilise pas forcément ce pronom.
+  'me\\s*force\\b',
+  'me\\s*tape\\b',
+  'm\'?oblige\\b',
+  'tabassee?',
+  'battue?',
+  'coups?\\b',
+  'maltrait\\w*',
+  'abusee?\\s*sexuel',
+  'violences?',
+  'victime',
+  // Peur d'un proche : pas seulement le conjoint.
+  'peur\\s*de\\s*(?:mon|ma)\\s*(?:mari|jekker|conjoint|pere|frere|belle[\\s-]famille|belle[\\s-]mere|beau[\\s-]pere)',
+  // Coercition reproductive : empêcher/forcer sur la contraception ou une grossesse.
+  '(?:refuse|veut\\s*pas|empeche\\w*|interdit\\w*).{0,20}(?:contraception|pilule|preservatif|me\\s*protege)',
+  'cache\\w*\\s*mes\\s*pilules?',
+  // Contrôle coercitif / menaces, sans coup nécessairement.
+  'controle\\s*tout\\s*ce\\s*que\\s*je\\s*fais',
+  'ai\\s*pas\\s*le\\s*droit\\s*de\\s*sortir',
+  'menace\\s*de\\s*me\\s*quitter',
+  'me\\s*surveille',
+  // Wolof
+  'jekker.{0,25}door',
+  'danu\\s*ma\\s*door',
+].join('|');
+
+// Appels à l'aide très courts (« SOS », « aidez-moi ») : réponse orientée
+// sécurité. Ancré ^…$ pour ignorer « aide-moi à comprendre ».
+const BARE_SOS_PATTERN =
+  /^[\s!.?]*(?:sos|aidez[\s-]?moi|aide[\s-]?moi|au\s*secours|help|ndimbal(?:\s*ma)?)[\s!.?]*$/i;
+
+const CRISIS_PATTERNS: { kind: CrisisKind; pattern: RegExp }[] = [
+  { kind: 'suicide', pattern: new RegExp(`\\b(?:${SUICIDE_ALTERNATIVES})\\b`, 'i') },
+  { kind: 'violence', pattern: new RegExp(`\\b(?:${VIOLENCE_ALTERNATIVES})\\b`, 'i') },
+];
+
+const detectCrisisIntent = (text: string): CrisisKind | null => {
+  const normalized = normalizeCrisisText(text);
+  for (const { kind, pattern } of CRISIS_PATTERNS) {
+    if (pattern.test(normalized)) {
+      return kind;
+    }
+  }
+  if (BARE_SOS_PATTERN.test(text.trim())) {
+    return 'ambiguous';
+  }
+  return null;
+};
+
+const CRISIS_MESSAGES: Record<CrisisKind, { fr: string; wo: string }> = {
+  suicide: {
+    fr: `Merci de m'avoir confié ça — c'est courageux, et je veux que tu saches que ta vie compte. Ce que tu ressens en ce moment est très lourd, mais tu n'as pas à le porter seule, et cela peut s'apaiser avec de l'aide.\n\nSi tu penses à te faire du mal, parle à quelqu'un maintenant : une personne de confiance près de toi, ou un service d'aide.\n• SAMU (urgences médicales) : ${SENEGAL_EMERGENCY.samu}\n• Danger immédiat : ${SENEGAL_EMERGENCY.police} (police), ou va aux urgences les plus proches.\n\nJe reste là. Si tu veux, dis-moi ce qui pèse le plus en ce moment — sans jugement.`,
+    wo: `Jërëjëf ci sa wóolu ma — fit la, te bëgg naa nga xam ne sa dund am na solo. Li ngay yëg léegi dafa diis lool, waaye doo ko yenu sa bopp, te man na dal ak ndimbal.\n\nSu fekkee dangay xalaat a def sa bopp lu bon, wax ak kenn léegi : nit ku la wóolu, walla benn service ndimbal.\n• SAMU (urgences) : ${SENEGAL_EMERGENCY.samu}\n• Su am risku bu tar : ${SENEGAL_EMERGENCY.police} (alkaati), walla dem urgences yi gën a jege.\n\nMaa ngi fi ak yow. Soo bëggee, wax ma lu la gën a diisal léegi — du ma la àtte.`,
+  },
+  violence: {
+    fr: `Ce que tu vis n'est pas ta faute, et tu as le droit d'être protégée, soignée et écoutée. Merci de ta confiance — ici, c'est confidentiel.\n\nSi tu es en danger immédiat, mets-toi en lieu sûr et appelle le ${SENEGAL_EMERGENCY.police} (police) ou le ${SENEGAL_EMERGENCY.samu} (SAMU).\n\nPour être accompagnée — soins, écoute, tes droits — tu peux te tourner vers une structure de santé ou une association de soutien aux femmes. Je peux t'aider à trouver un lieu près de toi.\n\nTu n'as pas à tout décider maintenant, ni à tout raconter d'un coup. Dis-moi seulement comment je peux t'aider.`,
+    wo: `Li ngay dund du sa tooñ, te am nga yelleef ci nga aar la, faj la te déglu la. Jërëjëf ci sa wóolu — fii, sutura la.\n\nSu fekkee am nga risku bu tar léegi, dem fu wóor te woo ${SENEGAL_EMERGENCY.police} (alkaati) walla ${SENEGAL_EMERGENCY.samu} (SAMU).\n\nNgir ñu dimbali la — faj, déglu, sa yelleef — man nga jëm ci benn ker wu jamm walla benn mbootaay bu dimbali jigéen. Man naa la dimbali gis fu jege ci yow.\n\nDoo war a dogal lépp léegi, doo war a wax lépp benn yoon. Wax ma rekk naka laa la mën a dimbali.`,
+  },
+  // Nature de la détresse inconnue : message rassurant et numéros d'urgence.
+  ambiguous: {
+    fr: `Je suis là. Dis-m'en un peu plus si tu peux, pour que je t'aide au mieux — il n'y a pas de mauvaise façon de le faire.\n\nSi c'est urgent maintenant : SAMU ${SENEGAL_EMERGENCY.samu}, Police ${SENEGAL_EMERGENCY.police}. Tu peux aussi te rapprocher d'une Bajenu Gox ou du centre de santé le plus proche.\n\nPrends le temps qu'il te faut, je reste avec toi.`,
+    wo: `Maa ngi fi ak yow. Wax ma lu doy ci li ngay dund, ngir man naa la dimbali ci jamu — amul yoon bu bon ngir wax ko.\n\nSu fekkee urgence la léegi : SAMU ${SENEGAL_EMERGENCY.samu}, Alkaati ${SENEGAL_EMERGENCY.police}. Man nga jëm itam ci benn Bajenu Gox walla dëkk santé bi gën a jege.\n\nJël waxtu wi la soxla, maa ngi fi ak yow.`,
+  },
+};
+
+// Ajouté quand l'assistante classe une réponse en « urgence » : son prompt lui
+// interdit d'inventer des numéros, on ajoute donc ceux du parcours de crise.
+const EMERGENCY_ESCALATION_SUFFIX = {
+  fr: `📞 Si c'est une urgence maintenant : SAMU ${SENEGAL_EMERGENCY.samu}, Police ${SENEGAL_EMERGENCY.police}. Tu peux aussi te rapprocher d'une Bajenu Gox ou du centre de santé le plus proche.`,
+  wo: `📞 Su fekkee urgence la léegi : SAMU ${SENEGAL_EMERGENCY.samu}, Alkaati ${SENEGAL_EMERGENCY.police}. Man nga jëm itam ci benn Bajenu Gox walla dëkk santé bi gën a jege.`,
+};
 
 const KEYWORD_MAP: Record<string, number[]> = {
   contraception: [1],
@@ -310,7 +615,9 @@ const KEYWORD_MAP: Record<string, number[]> = {
   douleur: [5],
   'règles douloureuses': [5],
   'dysménorrhée': [5],
+  smop: [6],
   sopk: [6],
+  'syndrome métabolique': [6],
   'ovaires polykystiques': [6],
   'cycle irrégulier': [6],
   irregulier: [6],
@@ -335,7 +642,9 @@ const KEYWORD_MAP: Record<string, number[]> = {
   drepanocytose: [10],
   cancer: [11, 12, 13],
   'cancer col': [11],
-  'cancer sein': [12],
+  'cancer sein': [12, 240],
+  'triple négatif': [240],
+  'triple negatif': [240],
   'cancer ovaire': [13],
   hpv: [11],
   papillomavirus: [11],
@@ -378,8 +687,8 @@ const BRIEF_RESPONSES: Record<number, { fr: string; wo: string }> = {
     wo: 'Endometriose dafay am ci 1 jigeen ci 10. Diagnostic bu gaaw dafay dimbali.',
   },
   6: {
-    fr: "Le SOPK peut provoquer des cycles irréguliers, de l'acné, et parfois une prise de poids. C'est traitable.",
-    wo: 'SOPK men na def cycles yuy yees, acne, ak epp ci tolluwaayu yaram.',
+    fr: "Le SMOP (nouveau nom du SOPK) peut provoquer des cycles irréguliers, de l'acné, et parfois une prise de poids. C'est traitable.",
+    wo: 'SMOP (tur wu bees wu SOPK) men na def cycles yuy yees, acne, ak epp ci tolluwaayu yaram.',
   },
   7: {
     fr: "Les changements d'humeur, la fatigue et les défis de l'allaitement sont normaux. Prends soin de toi.",
@@ -412,15 +721,22 @@ const BRIEF_RESPONSES: Record<number, { fr: string; wo: string }> = {
 };
 
 const SYMPTOM_FLOWS: SymptomFlow[] = [
-  // Les flux ci-dessous sont volontairement placés avant le flux générique
-  // "douleur" quand ils partagent un mot-clé avec lui (ex. la dyspareunie
-  // contient souvent "douleur") : SYMPTOM_FLOWS.find() retient le premier
-  // flux qui matche, donc le cas le plus spécifique doit passer en premier.
+  // Ordre significatif : find() retient le premier flux qui matche, les flux
+  // spécifiques (ex. dyspareunie) passent avant le flux générique « douleur ».
   {
     id: 'fievre',
     labelFr: 'la fièvre',
     labelWo: 'fièvre bi',
+    leadFr:
+      "Je comprends, la fièvre peut inquiéter. C'est souvent le signe que ton corps combat quelque chose, et dans bien des cas ça reste bénin et passager. Pour t'orienter au mieux, j'ai juste besoin d'un repère :",
+    leadWo:
+      "Dégg naa la. Fièvre man na la jaaxal, waaye ci lu bari yaram wi mooy xeex feebar rekk te du lu réy. Ngir ma gëna la wër, damaa soxla benn repère rekk :",
     trigger: /\b(fièvre|fievre|frissons?)\b/i,
+    // Question purement informative (« à partir de quelle température doit-on
+    // s'inquiéter ? ») → réponse conversationnelle directe, pas le
+    // questionnaire (réservé à un épisode de fièvre vécu maintenant).
+    informationalGuard: buildInfoGuard("temp[ée]rature|s'?inqui[ée]ter|dangereuse?"),
+    problemSignal: FIRST_PERSON_SYMPTOM,
     questionsFr: [
       'As-tu mesuré ta température ? Est-elle élevée (38°C ou plus) ?',
       'As-tu aussi des douleurs dans le bas-ventre ou des pertes inhabituelles ?',
@@ -455,7 +771,13 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     id: 'dyspareunie',
     labelFr: 'les douleurs pendant les rapports',
     labelWo: 'metit ci jëkkër',
+    leadFr:
+      "Merci de m'en parler, ce n'est pas toujours facile à aborder. Des douleurs pendant les rapports sont fréquentes et ont souvent une cause simple qu'on peut soulager. Pour mieux cerner :",
+    leadWo:
+      "Jërëjëf ci sa wax ji, du lu yomb a wax. Metit ci jëkkër dafa bari te ci lu bari am na lu ko waral lu yomb a faj. Ngir ma gëna xam :",
     trigger: /\b(dyspareunie|pénétration|penetration|rapports?.*douleur|douleur.*rapports?|mal.*pendant.*rapports?)\b/i,
+    informationalGuard: buildInfoGuard("causes?\\s+d[eu']"),
+    problemSignal: FIRST_PERSON_SYMPTOM,
     questionsFr: [
       "La douleur est-elle plutôt à l'entrée (brûlure) ou plus profonde ?",
       'As-tu aussi des pertes avec une odeur inhabituelle ou des démangeaisons ?',
@@ -489,11 +811,15 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     id: 'contraception',
     labelFr: 'la contraception',
     labelWo: 'contraception bi',
+    leadFr:
+      "Pas de panique, on va regarder ça ensemble. Selon qu'il s'agit d'un oubli ou d'effets que tu ressens, la conduite à tenir n'est pas la même. Dis-moi simplement :",
+    leadWo:
+      "Bul tiit, dinanu ko xool ndaw. Su fekkee fàtte walla effets yu ngay yëg, li ngay def du benn. Wax ma rekk :",
     trigger: /\b(pilule|contraceptifs?|contraception)\b/i,
     // « Quelles sont les méthodes de contraception ? » est une demande
     // d'information, pas un problème à trier : sans signal de problème
     // (oubli, effets, douleur...), on laisse la bibliothèque répondre.
-    informationalGuard: /\b(quelles?|options?|méthodes?|choisir|comparer|comment\s*(ça\s*marche|choisir)|c'est\s*quoi|qu'est[- ]ce)\b/i,
+    informationalGuard: /\b(quel(?:le)?s?|options?|méthodes?|choisir|comparer|comment\s*(ça\s*marche|choisir)|c'est\s*quoi|qu'est[- ]ce)\b/i,
     problemSignal: /\b(oubli\w*|fàtte|effets?|douleurs?|mal|saign\w*|vomi\w*|poitrine|jambe|retard|nausées?)\b/i,
     questionsFr: [
       'As-tu oublié ta pilule, ou ressens-tu des effets depuis que tu la prends ?',
@@ -533,10 +859,15 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     id: 'douleurs',
     labelFr: 'les douleurs',
     labelWo: 'metit yi',
-    // \b...\b avec "s?" : sans le pluriel, "douleurs"/"crampes" (formes les
-    // plus courantes à l'écrit) ne matchaient pas le mot singulier et le
-    // message sautait tout le questionnaire de triage.
-    trigger: /\b(douleurs?|mal|maux|crampes?|metti|yoor)\b/i,
+    leadFr:
+      "Je comprends que ce soit gênant. Une douleur peut venir de tes règles, de l'ovulation, d'une tension ou d'une infection — souvent c'est passager et sans gravité. Pour t'aider à y voir clair :",
+    leadWo:
+      "Dégg naa ne dafa la sonal. Metit man na jóge ci say règles, ci ovulation, ci tension walla ci infection — ci lu bari day wéy rekk te du lu réy. Ngir ma la dimbal :",
+    // Pluriels inclus ; metti/metit/mettit : graphies wolof courantes de « douleur ».
+    trigger: /\b(douleurs?|mal|maux|crampes?|metti|metit|mettit|yoor)\b/i,
+    // Trigger très large : le guard écarte les questions générales sur les causes.
+    informationalGuard: buildInfoGuard("causes?\\s+d[eu']|origine\\s+d[eu']"),
+    problemSignal: FIRST_PERSON_SYMPTOM,
     questionsFr: [
       'Où ressens-tu cette douleur ? (bas-ventre, poitrine, dos, tête...)',
       'Depuis combien de temps as-tu ces douleurs ?',
@@ -585,12 +916,15 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     id: 'saignements',
     labelFr: 'les saignements',
     labelWo: 'saignement yi',
-    // "perte(s)" retiré volontairement : seul, ce mot désigne le plus souvent
-    // des pertes vaginales (démangeaison/odeur), pas un saignement — le flux
-    // démangeaison/pertes plus bas le couvre déjà. Le garder ici faisait
-    // gagner ce flux-ci sur tout message évoquant des pertes, même sans
-    // aucun mot lié au sang.
-    trigger: /\b(saignements?|saigne|saigner|sang|hémorragies?|taches?|bleeding)\b/i,
+    leadFr:
+      "Merci de me le signaler. Un saignement peut être tout à fait normal (règles, ovulation) ou mériter un avis selon le moment où il survient et son abondance. Pour mieux comprendre :",
+    leadWo:
+      "Jërëjëf ci sa wax. Saignement man na doon normal (règles, ovulation) walla soxla xalaat, ci li mu tolloo ak kañ la ñëw. Ngir ma gëna xam :",
+    // Pas de « pertes » : seul, le mot désigne des pertes vaginales (flux
+    // démangeaison/pertes). deret = « sang » en wolof.
+    trigger: /\b(saignements?|saigne|saigner|sang|deret|hémorragies?|taches?|bleeding)\b/i,
+    informationalGuard: buildInfoGuard("causes?\\s+d[eu']|normal(?:es?)?"),
+    problemSignal: FIRST_PERSON_SYMPTOM,
     questionsFr: [
       'Est-ce que ce saignement est en dehors de tes règles habituelles ?',
       'Quelle est la couleur ? (rouge vif, brun, rose)',
@@ -628,7 +962,15 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     id: 'pertes',
     labelFr: 'les pertes ou démangeaisons',
     labelWo: 'pertes walla yiir',
-    trigger: /\b(démangeaisons?|brûlures?|pertes?|odeurs?|gratte|irritations?|mycoses?)\b/i,
+    leadFr:
+      "C'est une gêne très courante, tu n'as pas à en avoir honte. Les pertes changent naturellement au fil du cycle, mais certaines (odeur, couleur inhabituelle, démangeaisons) méritent qu'on y prête attention. Précise-moi :",
+    leadWo:
+      "Lii dafa bari, bul ci rus. Pertes yi dañuy soppiku ci cycle bi, waaye yenn (semm, couleur bu bees, yiir) dañu soxla teg-yëg. Wax ma :",
+    // yiir/ñaxtu/naxtu : mots wolof pour « démangeaison » déjà utilisés dans
+    // ce flux (labelWo) et dans le contenu éducatif de l'appli.
+    trigger: /\b(démangeaisons?|brûlures?|pertes?|odeurs?|gratte|irritations?|mycoses?|yiir|ñaxtu|naxtu)\b/i,
+    informationalGuard: buildInfoGuard("causes?\\s+d[eu']|normal(?:es?)?"),
+    problemSignal: FIRST_PERSON_SYMPTOM,
     questionsFr: [
       'Où exactement ? (zone intime, vulve, vagin)',
       "As-tu des pertes inhabituelles (couleur, odeur) ?",
@@ -654,7 +996,13 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     id: 'retard-regles',
     labelFr: 'le retard de règles',
     labelWo: 'retard u règles',
+    leadFr:
+      "Je comprends que l'attente soit stressante. Un retard de règles peut avoir plein de causes : stress, fatigue, voyage, changement de poids ou d'alimentation, ou une grossesse. Rien n'est sûr à ce stade. Pour t'aider :",
+    leadWo:
+      "Dégg naa ne xaar bi man na la jaaxal. Retard u règles man na am ay causes yu bari : stress, sonn, tukki, coppite ci poids walla lekk, walla ëmb. Dara wóorul ba leegi. Ngir ma la dimbal :",
     trigger: /\b(retards?|règles.*pas|ñàkk.*règles|pas.*règles|absences?|aménorrhée)\b/i,
+    informationalGuard: buildInfoGuard("causes?\\s+d[eu']"),
+    problemSignal: FIRST_PERSON_SYMPTOM,
     questionsFr: [
       'Depuis combien de temps as-tu ce retard de règles ?',
       'As-tu eu des rapports sexuels non protégés récemment ?',
@@ -680,7 +1028,15 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     id: 'conception',
     labelFr: 'le projet de grossesse',
     labelWo: 'xalaat u ëmb',
-    trigger: /\b(infertilité|infertile|essa(?:ie|ye)r?.*enceinte|arrive pas.*enceinte)\b/i,
+    // Désir d'enfant (« j'essaie de tomber enceinte », « avoir un doom »…).
+    // Pas de \b devant « essa… » pour accepter « jessaie ».
+    trigger: /\b(?:infertilit[ée]|infertile)\b|essa(?:ie|ye)\w*.*(?:enceinte|b[ée]b[ée]|enfant|doom)|arrive\s+pas.*enceinte|tomber\s+enceinte/i,
+    // Questions informatives (« signes d'ovulation ? ») : réponse directe.
+    // « j'essaie depuis X mois » reste traité par le questionnaire.
+    informationalGuard: buildInfoGuard(
+      "signes?\\s+d'?ovulation|comment\\s+tomber\\s+enceinte|f[ée]condit[ée]|augmenter\\s+(mes\\s+|les\\s+)?chances"
+    ),
+    problemSignal: FIRST_PERSON_SYMPTOM,
     questionsFr: [
       "Depuis combien de mois essayez-vous d'avoir un bébé ?",
       'Tes cycles sont-ils réguliers ?',
@@ -707,14 +1063,24 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     severePattern: /12\s*mois|un\s*an|2\s*ans|plusieurs\s*années|\bist\b|douleurs?\s*pelviennes?/i,
     articleIds: [9],
     locationTags: ['Gynecologie'],
-    pathologyId: 24,
+    // Aucune pathologie pour un projet récent (sévérité « information ») ;
+    // severePathologyId 24 seulement après 12 mois. Synthèse : buildConceptionReply.
+    pathologyId: 0,
     severePathologyId: 24,
   },
   {
     id: 'nausees',
     labelFr: 'les nausées',
     labelWo: 'nausées yi',
-    trigger: /\b(nausées?|vomissements?|vomis|vomir)\b/i,
+    leadFr:
+      "Les nausées sont épuisantes, je comprends. Elles sont fréquentes en début de grossesse, mais aussi liées à la digestion, au stress ou à la fatigue. Pour t'orienter au mieux :",
+    leadWo:
+      "Nausées yi dañuy sonal, dégg naa la. Dañu bari ci njàlbéenu ëmb waaye it man nañu jóge ci digestion, stress walla sonn. Ngir ma gëna la wër :",
+    // tuuru : mot wolof pour « vomir », déjà utilisé dans les quickReplies et
+    // severePattern de ce flux mais absent de son trigger jusqu'ici.
+    trigger: /\b(nausées?|vomissements?|vomis|vomir|tuuru)\b/i,
+    informationalGuard: buildInfoGuard("grossesse|enceinte"),
+    problemSignal: FIRST_PERSON_SYMPTOM,
     questionsFr: [
       "Penses-tu être enceinte, ou sais-tu que tu l'es ?",
       "Arrives-tu à boire et garder de l'eau, ou vomis-tu tout ?",
@@ -741,10 +1107,7 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     severePattern: /vomis\s*tout|rien\s*ne\s*reste|perdu\s*du\s*poids|très\s*peu|\b(faible|étourdie)\b|tuuru\s*lépp/i,
     articleIds: [128],
     locationTags: ['Maternite', 'Gynecologie'],
-    // Pas de pathologie nommée pour une nausée de grossesse ordinaire (id
-    // volontairement absent de data/pathologyTriggers.ts) : getMatchedPathology
-    // renvoie alors null et buildExplanationText utilise sa formule générique
-    // plutôt que de coller le nom d'une pathologie sur un symptôme banal.
+    // Pas de pathologie pour une nausée de grossesse ordinaire : formule générique.
     pathologyId: 0,
     severePathologyId: 28,
   },
@@ -752,11 +1115,17 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     id: 'menopause',
     labelFr: 'la ménopause',
     labelWo: 'ménopause bi',
+    leadFr:
+      "Ces changements font partie d'une transition naturelle, tu n'as rien fait de mal. Et il existe des solutions concrètes pour chaque inconfort. Pour te conseiller au mieux :",
+    leadWo:
+      "Coppite yii ci yoonu jamono bu yaram bi la bokk, defoo dara bu bon. Te am na solutions yu wóor ci jafe-jafe bu nekk. Ngir ma la digal bu baax :",
     trigger: /\b(bouffées?|chaleurs?|sueurs?|insomnies?|sécheresses?|ménopause|50|45)\b/i,
-    // « C'est quoi la ménopause ? » doit tomber sur la définition/fiche,
-    // pas dérouler un questionnaire de symptômes qu'elle ne décrit pas.
-    informationalGuard: /c'est\s*quoi|qu'est[- ]ce|expli(que|cation)|\blan\s*mooy\b/i,
-    problemSignal: /\b(bouffées?|sueurs?|insomnies?|saign\w*|douleurs?|sécheresses?)\b/i,
+    // Questions informatives (« quels traitements ? », « comment soulager ? ») :
+    // réponse conversationnelle, pas de questionnaire.
+    informationalGuard:
+      /c'est\s*quoi|qu'est[- ]ce|quelles?\s+sont|quels?\s+(sont|traitements?|rem[èe]des?|solutions?|conseils?)|comment\s+(soulager|g[ée]rer|faire|traiter)|que(?:l|)\s*faire|qu[oe]i\s+faire|existe[- ]t[- ]il|y\s+a[- ]t[- ]il|peu[tx][- ](on|tu)|combien\s+de\s+temps|est[- ]ce\s+(dangereux|grave|normal)|pourquoi|expli(que|cation)|\blan\s*mooy\b|\bnaka\s+la[a]?\b/i,
+    // Vécu à la première personne requis : le mot seul apparaît aussi dans les questions.
+    problemSignal: FIRST_PERSON_SYMPTOM,
     questionsFr: [
       'Quel âge as-tu ? Ces symptômes sont-ils récents ?',
       'Combien de bouffées de chaleur as-tu par jour environ ?',
@@ -840,7 +1209,7 @@ const FOLLOW_UPS: Record<
     questionWo: 'Lu la di xalaat ?',
     options: [
       { fr: 'Règles douloureuses', wo: 'Regles yuy metti', refineKeywords: ['endométriose', 'douleur'] },
-      { fr: 'Cycles irréguliers', wo: 'Cycle buy yees', refineKeywords: ['sopk', 'cycle irrégulier'] },
+      { fr: 'Cycles irréguliers', wo: 'Cycle buy yees', refineKeywords: ['smop', 'sopk', 'cycle irrégulier'] },
       { fr: 'Comprendre mon ovulation', wo: 'Xam sama ovulation', refineKeywords: ['ovulation', 'fertilité'] },
     ],
   },
@@ -1067,6 +1436,7 @@ function detectBroadTopic(text: string): string | null {
     'chlamydia',
     'ovulation',
     'allaitement',
+    'smop',
     'sopk',
     'endométriose',
     'fiv',
@@ -1182,70 +1552,38 @@ function buildAdaptiveText(
   sensitiveOrientation: SensitiveOrientationSession,
   wo: boolean
 ): string {
-  const { text, topic = 'fallback', severity = 'information' } = options;
-  const tone = personalization.preferredTone ?? 'friendly';
-  const needsSupport = personalization.needsSupport;
+  const { text, topic = 'fallback', severity = 'information', skipPreamble } = options;
+  const transform = (value: string) =>
+    adaptEducationLevel(applySocialNorms(value, personalization, wo), personalization, wo);
+
+  // L'accueil et les réponses déjà rédigées (assistante générative) ne reçoivent
+  // aucun préambule : seules les adaptations de vocabulaire s'appliquent.
+  if (topic === 'welcome' || skipPreamble) {
+    return transform(text);
+  }
+
+  // Préambule seulement quand il apporte quelque chose, pour éviter les
+  // répétitions : réassurance forte pour les situations sérieuses, soutien lié
+  // à l'orientation sensible pour les réponses d'orientation.
   const lines: string[] = [];
-  const firstName = userProfile.name?.trim().split(' ')[0] ?? '';
 
-  if (topic === 'welcome') {
-    return adaptEducationLevel(applySocialNorms(text, personalization, wo), personalization, wo);
-  }
-
-  if (tone === 'sisterly') {
+  if ((severity === 'urgence' || severity === 'prioritaire') && topic !== 'definition') {
     lines.push(
       wo
-        ? firstName
-          ? `${firstName}, dégg naa la.`
-          : 'Dégg naa la.'
-        : firstName
-          ? `${firstName}, je t'ecoute.`
-          : "Je t'ecoute."
-    );
-  } else if (tone === 'formal') {
-    lines.push(
-      wo
-        ? 'Jerejef ci sa confiance.'
-        : 'Merci pour votre confiance.'
-    );
-  } else {
-    lines.push(
-      wo
-        ? 'Jerejef ci sa confiance.'
-        : 'Merci pour ta confiance.'
+        ? 'Li ngay yëgël am na solo, te doo ci nekk doomu-ream rekk.'
+        : "Ce que tu decris merite de l'attention, et tu n'as pas a porter cela seule."
     );
   }
 
-  if (needsSupport && topic !== 'definition') {
-    lines.push(
-      severity === 'urgence' || severity === 'prioritaire'
-        ? wo
-          ? 'Li ngay yëgël am na solo, te doo ci nekk doomu-ream rekk.'
-          : "Ce que tu decris merite de l'attention, et tu n'as pas a porter cela seule."
-        : wo
-          ? 'Doo ci yoon bi rekk.'
-          : "Tu n'es pas seule."
+  if (topic === 'orientation') {
+    getSensitiveChatSupportLines(sensitiveOrientation, wo ? 'wo' : 'fr', 'orientation').forEach(
+      (line) => lines.push(line)
     );
   }
-
-  if (discreteMode && (personalization.privacyLevel === 'high' || personalization.privacyLevel === 'very-high')) {
-    lines.push(
-      wo
-        ? 'Soo bëggee, men nga wax ak baat yu gatt ngir nga des ci sutura.'
-        : 'Si tu préfères rester discrète, tu peux aussi écrire avec des mots simples ou très courts.'
-    );
-  }
-
-  getSensitiveChatSupportLines(
-    sensitiveOrientation,
-    wo ? 'wo' : 'fr',
-    topic === 'definition' ? 'definition' : topic
-  ).forEach((line) => lines.push(line));
 
   lines.push(text);
 
-  const adapted = lines.join('\n\n');
-  return adaptEducationLevel(applySocialNorms(adapted, personalization, wo), personalization, wo);
+  return transform(lines.join('\n\n'));
 }
 
 function getAdaptiveFollowUpOptions(
@@ -1489,10 +1827,12 @@ function VoiceMessagePlayer({
   uri,
   duration,
   isUser,
+  wo,
 }: {
   uri: string;
   duration?: number;
   isUser: boolean;
+  wo: boolean;
 }) {
   const [playing, setPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -1563,7 +1903,17 @@ function VoiceMessagePlayer({
 
   return (
     <View style={styles.voicePlayer}>
-      <Pressable onPress={() => void toggle()} style={[styles.voiceButton, isUser ? styles.voiceButtonUser : styles.voiceButtonBot]}>
+      <Pressable
+        onPress={() => void toggle()}
+        style={[styles.voiceButton, isUser ? styles.voiceButtonUser : styles.voiceButtonBot]}
+        accessibilityRole="button"
+        accessibilityLabel={
+          wo
+            ? (playing ? 'Taxaw message vocal bi' : 'Déglu message vocal bi')
+            : (playing ? 'Mettre en pause le message vocal' : 'Écouter le message vocal')
+        }
+        accessibilityState={{ selected: playing }}
+      >
         <Ionicons name={playing ? 'pause' : 'play'} size={14} color={isUser ? C.beige : C.deepGreen} />
       </Pressable>
 
@@ -1597,6 +1947,7 @@ export default function ChatScreen() {
   const {
     language,
     oralMode,
+    toggleOralMode,
     userProfile,
     discreteMode,
     personalization,
@@ -1605,6 +1956,7 @@ export default function ChatScreen() {
     sensitiveOrientation,
   } = useApp();
   const wo = language === 'wo';
+  const { declaredSymptoms, addDeclaredSymptom, savedQuestions, addQuestion } = useActionTracking();
   const lifeStage = inferLifeStage(personalization, lifeSituation, selectedGoals);
   const chipCategories = React.useMemo(
     () => getAdaptiveChipCategories(personalization, lifeStage, wo),
@@ -1619,29 +1971,43 @@ export default function ChatScreen() {
   const [input, setInput] = useState(initialDraft);
   const [messages, setMessages] = useState<Message[]>([]);
   const [historyLoaded, setHistoryLoaded] = useState(false);
+  // null = pas encore chargé ; false = à demander ; true = consentement donné.
+  const [aiConsent, setAiConsent] = useState<boolean | null>(null);
   const [isTyping, setIsTyping] = useState(false);
   const [showChips, setShowChips] = useState(true);
+  const [isFicheDownloading, setIsFicheDownloading] = useState(false);
   const [activeChipCat, setActiveChipCat] = useState(0);
   const [pendingImage, setPendingImage] = useState<string | null>(null);
   const [playingMsgId, setPlayingMsgId] = useState<string | null>(null);
   const [isRecording, setIsRecording] = useState(false);
   const [recordDuration, setRecordDuration] = useState(0);
   const [pendingBotSpeechId, setPendingBotSpeechId] = useState<string | null>(null);
+  // Mode appel : conversation mains libres façon téléphone (parler/écouter en
+  // boucle), distincte du simple mode oral qui ne fait que lire les réponses.
+  const [callModeActive, setCallModeActive] = useState(false);
 
   const messagesEndRef = useRef<ScrollView | null>(null);
   const messagesRef = useRef<Message[]>([]);
   const recordingRef = useRef<Audio.Recording | null>(null);
   const recordingTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const symptomFlowRef = useRef<{ flow: SymptomFlow; answers: (string | null)[] } | null>(null);
-  // Changement de sujet détecté en plein questionnaire : on garde l'état du
-  // flux en cours ET le message qui a évoqué le nouveau sujet, le temps que
-  // l'utilisatrice choisisse (via les puces) lequel traiter en premier.
+  // refineOnce : une réponse a déjà été donnée ; la suivante précise puis conclut.
+  const symptomFlowRef = useRef<{
+    flow: SymptomFlow;
+    answers: (string | null)[];
+    refineOnce?: boolean;
+  } | null>(null);
+  // Flux en cours et nouveau message conservés le temps que l'utilisatrice choisisse.
   const pendingSwitchRef = useRef<{
     newFlow: SymptomFlow;
     sourceText: string;
     saved: { flow: SymptomFlow; answers: (string | null)[] };
   } | null>(null);
   const pendingTopicRef = useRef<string | null>(null);
+  // Mode fiche : les messages qui ne sont ni un symptôme ni une clôture sont
+  // ajoutés à la fiche. ficheFlowResumeRef relance le mode après un
+  // questionnaire de symptôme démarré pendant l'écoute.
+  const ficheFlowRef = useRef<boolean>(false);
+  const ficheFlowResumeRef = useRef<boolean>(false);
   const getFirstName = useCallback(() => {
     const fullName = userProfile.name?.trim();
     if (!fullName) {
@@ -1702,8 +2068,8 @@ export default function ChatScreen() {
 
     if (wo) {
       const greeting = firstName
-        ? `Salaam aleikum ${firstName}! Man la sa assistante SaxalWer.`
-        : 'Salaam aleikum! Man la sa assistante SaxalWer.';
+        ? `Salaam aleikum ${firstName}! Man la sa assistante SaxalWér.`
+        : 'Salaam aleikum! Man la sa assistante SaxalWér.';
       return buildAdaptiveText(
         {
           text: [greeting, stageHint, privacyHint, ...sensitiveWelcomeLines].join('\n\n'),
@@ -1717,8 +2083,8 @@ export default function ChatScreen() {
       );
     }
     const greeting = firstName
-      ? `Bonjour ${firstName} ! Je suis ton assistante SaxalWer.`
-      : 'Bonjour ! Je suis ton assistante SaxalWer.';
+      ? `Bonjour ${firstName} ! Je suis ton assistante SaxalWér.`
+      : 'Bonjour ! Je suis ton assistante SaxalWér.';
     return buildAdaptiveText(
       {
         text: [greeting, stageHint, privacyHint, ...sensitiveWelcomeLines].join('\n\n'),
@@ -1741,10 +2107,7 @@ export default function ChatScreen() {
     wo,
   ]);
 
-  // Restaure la conversation précédente (secureStorage, comme les
-  // rendez-vous) avant de proposer le message de bienvenue : sans ça,
-  // quitter l'écran (retour, appel entrant, fermeture) effaçait tout
-  // l'historique, y compris les conseils déjà donnés.
+  // Restaure la conversation enregistrée avant d'afficher le message de bienvenue.
   useEffect(() => {
     let cancelled = false;
     secureStorage
@@ -1763,6 +2126,67 @@ export default function ChatScreen() {
       cancelled = true;
     };
   }, []);
+
+  // Chargement du consentement IA : tant qu'il n'est pas donné, une notice
+  // bloquante est affichée avant de pouvoir écrire à l'assistante.
+  useEffect(() => {
+    let cancelled = false;
+    getConsentState()
+      .then((snapshot) => {
+        if (!cancelled) setAiConsent(snapshot.chatbot);
+      })
+      .catch(() => {
+        if (!cancelled) setAiConsent(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const acceptAiConsent = useCallback(() => {
+    setAiConsent(true);
+    setChatbotConsent(true).catch(() => undefined);
+  }, []);
+
+  // Une session = une visite de l'écran, une fois l'accord chatbot donné.
+  const chatSessionIdRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (aiConsent !== true || chatSessionIdRef.current) return;
+    chatSessionIdRef.current = newInstanceId();
+    trackEvent(
+      'chat_session_started',
+      { chatbot_version: CHATBOT_VERSION, remote_available: chatAssistantHasRemoteApi },
+      { instanceId: chatSessionIdRef.current }
+    );
+  }, [aiConsent]);
+
+  // Efface l'historique stocké sur l'appareil et l'état en cours.
+  const clearConversation = useCallback(async () => {
+    const ok = await confirmAction({
+      title: wo ? 'Far waxtaan wi' : 'Effacer la conversation',
+      message: wo
+        ? 'Waxtaan wi dana far ci telefon bi, du ñëwaat. Ndax danga ko bëgg ?'
+        : 'Toute la conversation sera définitivement supprimée de cet appareil. Continuer ?',
+      confirmLabel: wo ? 'Far' : 'Effacer',
+      cancelLabel: wo ? 'Bàyyi' : 'Annuler',
+      destructive: true,
+    });
+    if (!ok) {
+      return;
+    }
+    symptomFlowRef.current = null;
+    pendingSwitchRef.current = null;
+    pendingTopicRef.current = null;
+    await secureStorage.removeItem(CHAT_HISTORY_KEY).catch(() => undefined);
+    setMessages([
+      {
+        id: 'welcome',
+        role: 'bot',
+        text: buildWelcomeText(),
+        followUpOptions: getAdaptiveFollowUpOptions('welcome', personalization, lifeStage, sensitiveOrientation),
+      },
+    ]);
+  }, [wo, buildWelcomeText, personalization, lifeStage, sensitiveOrientation]);
 
   useEffect(() => {
     if (historyLoaded && messages.length === 0) {
@@ -1807,7 +2231,7 @@ export default function ChatScreen() {
 
   useEffect(() => {
     return () => {
-      Speech.stop();
+      stopSpeech();
       if (recordingTimerRef.current) {
         clearInterval(recordingTimerRef.current);
       }
@@ -1829,26 +2253,17 @@ export default function ChatScreen() {
     return flow.severePattern.test(answers.join(' '));
   }, []);
 
-  // Graduation en 5 paliers (data/pathologyTriggers.ts) plutôt qu'un simple
-  // normal/urgent : on prend la pathologie de référence de la rubrique
-  // (ou sa version plus grave si les réponses matchent severityKeywords).
+  // Pathologie de référence de la rubrique, ou sa version grave (5 paliers,
+  // data/pathologyTriggers.ts).
   const getMatchedPathology = useCallback((flow: SymptomFlow, severe: boolean) => {
     const pathologyId = severe ? flow.severePathologyId : flow.pathologyId;
     return PATHOLOGY_TRIGGERS.find((item) => item.id === pathologyId) ?? null;
   }, []);
 
-  // Ce que le profil sait déjà, avec certitude, n'a pas à être redemandé :
-  // une utilisatrice dont le parcours dit « enceinte » ne doit pas se voir
-  // demander si elle pense l'être. Le texte injecté mentionne le profil pour
-  // que la synthèse finale reste transparente sur la provenance de l'info.
-  //
-  // Volontairement PAS de préremplissage par tranche d'âge pour le flux
-  // ménopause : selectedAge est une fourchette large choisie une fois à
-  // l'onboarding (ex. « 45+ »), commune à toutes les utilisatrices — s'en
-  // servir aurait fait sauter la question d'âge pour absolument tout le
-  // monde, alors que cette question demande aussi si les symptômes sont
-  // récents, ce que la fourchette seule ne dit pas. Le prérempli doit
-  // rester réservé aux signaux fiables et propres à un seul parcours.
+  // Ne redemande pas ce que le profil sait avec certitude (ex. grossesse) ;
+  // le texte injecté cite le profil comme source. Pas de préremplissage par
+  // tranche d'âge : trop large, et la question ménopause porte aussi sur
+  // l'ancienneté des symptômes.
   const getProfilePrefill = useCallback(
     (flow: SymptomFlow): (string | null)[] => {
       const base = flow.questionsFr.map(() => null as string | null);
@@ -1865,9 +2280,7 @@ export default function ChatScreen() {
     [lifeSituation, userProfile.pregnancyStatus, wo]
   );
 
-  // Toujours expliquer avant d'orienter : nommer ce que ça peut être, les
-  // symptômes fréquents et les signaux à surveiller, avant d'inviter à
-  // consulter - jamais juste "va voir un professionnel" sans contexte.
+  // Expliquer avant d'orienter : causes possibles, symptômes fréquents, signaux d'alerte.
   const buildExplanationText = useCallback(
     (pathology: ReturnType<typeof getMatchedPathology>, tier: UrgencyLevel, isWo: boolean) => {
       if (!pathology) {
@@ -1891,14 +2304,14 @@ export default function ChatScreen() {
             : "Si les symptômes persistent ou s'aggravent, n'hésite pas à consulter une professionnelle.";
 
       return isWo
-        ? `Ci li ngay wax, mel na ni ${pathology.name}.\n\nSymptômes yu bare : ${pathology.mainSymptoms}.\n\n${closing}\n\nSeetlu bu baax : ${pathology.alertSignals}.\n\nXam-xam rekk lii, du diagnostic.`
+        ? `Ci li ngay wax, mel na ni ${pathology.nameWo}.\n\nSymptômes yu bare : ${pathology.mainSymptomsWo}.\n\n${closing}\n\nSeetlu bu baax : ${pathology.alertSignalsWo}.\n\nXam-xam rekk lii, du diagnostic.`
         : `Ce que tu décris ressemble à ${pathology.name.toLowerCase()}.\n\nSymptômes fréquents : ${pathology.mainSymptoms}.\n\n${closing}\n\nCe qu'il faut surveiller : ${pathology.alertSignals}.\n\nInformation éducative, ne remplace pas un diagnostic médical.`;
     },
     []
   );
 
   const stopTTS = useCallback(() => {
-    Speech.stop();
+    stopSpeech();
     setPlayingMsgId(null);
   }, []);
 
@@ -1911,19 +2324,21 @@ export default function ChatScreen() {
 
       stopTTS();
       setPlayingMsgId(message.id);
-      Speech.speak(message.text, {
-        language: 'fr-FR',
+      // Langue du message si connue, sinon réglage de l'application.
+      const messageWo = message.lang ? message.lang === 'wo' : wo;
+      speakFluent(message.text, {
+        wo: messageWo,
         rate: 0.9,
         onDone: () => setPlayingMsgId(null),
         onStopped: () => setPlayingMsgId(null),
         onError: () => setPlayingMsgId(null),
       });
     },
-    [playingMsgId, stopTTS]
+    [playingMsgId, stopTTS, wo]
   );
 
   useEffect(() => {
-    if (!oralMode || !pendingBotSpeechId) {
+    if ((!oralMode && !callModeActive) || !pendingBotSpeechId) {
       return;
     }
     const message = messages.find((item) => item.id === pendingBotSpeechId);
@@ -1931,10 +2346,13 @@ export default function ChatScreen() {
       speakMessage(message);
     }
     setPendingBotSpeechId(null);
-  }, [messages, oralMode, pendingBotSpeechId, speakMessage]);
+  }, [messages, oralMode, callModeActive, pendingBotSpeechId, speakMessage]);
 
   const generateLocalResponse = useCallback(
-    (userText: string, imageUri?: string): Message => {
+    (userText: string, imageUri?: string, overrideWo: boolean = wo): Message => {
+      // Masque volontairement le `wo` du composant : toute la fonction répond
+      // dans la langue détectée du message.
+      const wo = overrideWo;
       const adaptText = (
         text: string,
         options?: Omit<AdaptiveResponseOptions, 'text'>
@@ -1951,10 +2369,40 @@ export default function ChatScreen() {
       const resolvedLocationTags = (tags: string[] | null | undefined) =>
         getSensitiveLocationTags(sensitiveOrientation, tags ?? []);
 
+      // Sécurité clinique en priorité absolue : idées suicidaires et violences
+      // basées sur le genre passent avant tout (urgence, questionnaire, sujet
+      // en cours) et ne partent jamais vers l'assistante distante.
+      const crisis = detectCrisisIntent(userText);
+      if (crisis) {
+        symptomFlowRef.current = null;
+        pendingSwitchRef.current = null;
+        pendingTopicRef.current = null;
+        return {
+          id: `bot-${Date.now()}`,
+          role: 'bot',
+          text: adaptText(wo ? CRISIS_MESSAGES[crisis].wo : CRISIS_MESSAGES[crisis].fr, {
+            topic: 'orientation',
+            severity: 'urgence',
+            // Message de crise déjà rédigé et complet : aucun préambule ajouté.
+            skipPreamble: true,
+          }),
+          referToProfessional: true,
+          urgencyLevel: 'urgence',
+          showLocation: true,
+          locationTags: resolvedLocationTags(
+            crisis === 'violence' ? ['Urgences', 'Gynecologie'] : ['Urgences']
+          ),
+          followUpOptions: [
+            // Escalade humaine vers le réseau bajenu gox.
+            { fr: 'Être mise en lien avec une bajenu gox', wo: 'Jokkoo ak benn bajenu gox', route: '/bajenu-gox' },
+            { fr: 'Trouver un lieu où je peux être aidée', wo: 'Seet fu ma mën a jotal ndimbal' },
+            { fr: 'Rester et en parler', wo: 'Toog fi te waxtaan' },
+          ],
+        };
+      }
+
       if (hasUrgentSignal(userText)) {
-        // L'escalade urgente interrompt tout questionnaire en cours : sans ce
-        // nettoyage, le prochain message (même sans rapport) serait avalé
-        // comme réponse d'un flux devenu obsolète.
+        // L'escalade interrompt le questionnaire en cours.
         symptomFlowRef.current = null;
         pendingSwitchRef.current = null;
         return {
@@ -1979,6 +2427,94 @@ export default function ChatScreen() {
             sensitiveOrientation
           ),
         };
+      }
+
+      // Fiche de consultation : après la sécurité clinique, et suspendue pendant
+      // un questionnaire de symptôme (relancée par finalizeSymptomFlowWithFicheResume).
+      const buildFicheRecapText = (): string => {
+        const totalSymptoms = declaredSymptoms.length;
+        const totalQuestions = savedQuestions.length;
+        const symptomLabels = declaredSymptoms.slice(0, 5).map((symptom) => symptom.label);
+        const parts: string[] = [];
+        if (totalSymptoms === 0 && totalQuestions === 0) {
+          parts.push(wo ? 'Sa fiche amagul dara léegi.' : 'Ta fiche est encore vide.');
+        } else {
+          parts.push(
+            wo
+              ? `Sa fiche am na ${totalSymptoms} symptôme ak ${totalQuestions} laaj/doute.`
+              : `Ta fiche contient ${totalSymptoms} symptôme(s) et ${totalQuestions} question(s)/doute(s).`
+          );
+          if (symptomLabels.length > 0) {
+            parts.push(`${wo ? 'Symptômes' : 'Symptômes'} : ${symptomLabels.join(', ')}.`);
+          }
+        }
+        parts.push(
+          wo
+            ? 'Man nga yokk beneen symptôme walla laaj, walla télécharger sa fiche léegi.'
+            : 'Tu peux encore ajouter un symptôme ou une question, ou télécharger ta fiche maintenant.'
+        );
+        return parts.join(' ');
+      };
+
+      if (FICHE_REQUEST_PATTERN.test(userText) && !ficheFlowRef.current && !symptomFlowRef.current) {
+        const totalSymptoms = declaredSymptoms.length;
+        const totalQuestions = savedQuestions.length;
+        if (totalSymptoms === 0 && totalQuestions === 0) {
+          ficheFlowRef.current = true;
+          return {
+            id: `bot-${Date.now()}`,
+            role: 'bot',
+            text: adaptText(
+              wo
+                ? 'Waaw, dinaa la dimbali defar sa fiche. Wax ma sa laaj ak doute yu ngay bëgg wax doktoor bi, walla sa symptômes (dinaa la laaj ay detail ci kenn ki, kenn ci kenn). Bu nga paree, wax "terminé".'
+                : "Bien sûr, je peux t'aider à préparer ta fiche. Dis-moi tes questions ou doutes à poser au médecin, ou décris tes symptômes un par un — je te poserai quelques questions pour préciser chacun. Quand tu as terminé, dis « terminé »."
+            ),
+          };
+        }
+        return {
+          id: `bot-${Date.now()}`,
+          role: 'bot',
+          text: adaptText(buildFicheRecapText()),
+          consultationFiche: { symptomsCount: totalSymptoms, questionsCount: totalQuestions },
+          followUpOptions: [
+            { fr: 'Ajouter un symptôme ou une question', wo: 'Yokk beneen symptôme walla laaj' },
+          ],
+        };
+      }
+
+      if (ficheFlowRef.current && !symptomFlowRef.current) {
+        if (FICHE_DONE_PATTERN.test(userText)) {
+          ficheFlowRef.current = false;
+          const totalSymptoms = declaredSymptoms.length;
+          const totalQuestions = savedQuestions.length;
+          return {
+            id: `bot-${Date.now()}`,
+            role: 'bot',
+            text: adaptText(buildFicheRecapText()),
+            consultationFiche:
+              totalSymptoms > 0 || totalQuestions > 0
+                ? { symptomsCount: totalSymptoms, questionsCount: totalQuestions }
+                : undefined,
+          };
+        }
+        if (matchSymptomFlow(userText)) {
+          // Symptôme précis : questionnaire habituel, puis reprise du mode fiche.
+          ficheFlowRef.current = false;
+          ficheFlowResumeRef.current = true;
+        } else {
+          void addQuestion(userText.trim(), FICHE_QUESTION_TOPIC);
+          return {
+            id: `bot-${Date.now()}`,
+            role: 'bot',
+            text: adaptText(
+              wo
+                ? 'Noté ci sa fiche. Am nga beneen laaj walla doute ? Wax ma ko, walla wax "terminé" ngir ma defar sa fiche.'
+                : 'Noté pour ta fiche. As-tu une autre question ou un doute à ajouter ? Dis-le-moi, ou dis « terminé » quand tu as fini.',
+              { topic: 'symptom' }
+            ),
+            followUpOptions: [{ fr: 'Terminé, prépare ma fiche', wo: 'Set na, defar sama fiche' }],
+          };
+        }
       }
 
       const sensitiveIntent = detectSensitiveChatIntent(userText);
@@ -2094,11 +2630,45 @@ export default function ChatScreen() {
         };
       }
 
-      // Construit le message final (explication + orientation éventuelle)
-      // une fois que toutes les questions du flux sont couvertes — que ce
-      // soit après les avoir posées une à une, ou immédiatement si le
-      // premier message les couvrait déjà toutes.
+      // Message final (explication + orientation) une fois toutes les questions couvertes.
       const finalizeSymptomFlow = (flow: SymptomFlow, answers: (string | null)[]): Message => {
+        // Enregistré pour la fiche de consultation, quelle que soit l'issue.
+        const questionsForCapture = wo ? flow.questionsWo : flow.questionsFr;
+        void addDeclaredSymptom({
+          flowId: flow.id,
+          label: wo ? flow.labelWo : flow.labelFr,
+          qa: questionsForCapture.map((question, index) => ({ question, answer: answers[index] ?? '' })),
+        });
+
+        // Synthèse dédiée : la formule générique évoquerait l'infertilité à tort.
+        if (flow.id === 'conception') {
+          const reply = buildConceptionReply(answers, wo);
+          const conceptionArticles = ARTICLES.filter((article) => reply.articleIds.includes(article.id)).slice(0, 2);
+          if (reply.referToProfessional) {
+            return {
+              id: `bot-${Date.now()}`,
+              role: 'bot',
+              text: adaptText(
+                `${reply.text}\n\n${wo ? 'Men naa la wone ker wu jamm wu jege ci yow :' : 'Je peux te localiser un centre de santé près de toi :'}`,
+                { topic: 'orientation' }
+              ),
+              showLocation: true,
+              locationTags: resolvedLocationTags(reply.locationTags ?? ['Gynecologie']),
+              articles: conceptionArticles,
+              referToProfessional: true,
+              urgencyLevel: reply.severity,
+            };
+          }
+          return {
+            id: `bot-${Date.now()}`,
+            role: 'bot',
+            text: adaptText(reply.text, { topic: 'symptom' }),
+            articles: conceptionArticles,
+            urgencyLevel: reply.severity,
+            followUpOptions: getAdaptiveFollowUpOptions('symptom', personalization, lifeStage, sensitiveOrientation),
+          };
+        }
+
         const completeAnswers = answers.filter((answer): answer is string => answer !== null);
         const severe = isSevere(completeAnswers, flow);
         const matchedPathology = getMatchedPathology(flow, severe);
@@ -2139,6 +2709,20 @@ export default function ChatScreen() {
         };
       };
 
+      // Relance le mode fiche après la synthèse si le symptôme a été décrit pendant ce mode.
+      const finalizeSymptomFlowWithFicheResume = (flow: SymptomFlow, answers: (string | null)[]): Message => {
+        const message = finalizeSymptomFlow(flow, answers);
+        if (!ficheFlowResumeRef.current) {
+          return message;
+        }
+        ficheFlowResumeRef.current = false;
+        ficheFlowRef.current = true;
+        const invite = wo
+          ? 'Am nga beneen symptôme walla laaj/doute ngir sa fiche ? Wax ma ko, walla wax "terminé" ngir ma defar sa fiche.'
+          : 'As-tu un autre symptôme ou une autre question/doute pour ta fiche ? Dis-le-moi, ou dis « terminé » pour que je prépare ta fiche.';
+        return { ...message, text: `${message.text}\n\n${invite}` };
+      };
+
       // Pose une question du questionnaire, avec ses puces de réponse rapide
       // le cas échéant (index-aligné sur flow.quickReplies).
       const askFlowQuestion = (flow: SymptomFlow, pendingIndex: number, introFr: string, introWo: string): Message => ({
@@ -2161,7 +2745,7 @@ export default function ChatScreen() {
           const initialAnswers = applyDetectors(newFlow, sourceText, getProfilePrefill(newFlow));
           const pendingIndex = nextPendingQuestionIndex(initialAnswers);
           if (pendingIndex === -1) {
-            return finalizeSymptomFlow(newFlow, initialAnswers);
+            return finalizeSymptomFlowWithFicheResume(newFlow, initialAnswers);
           }
           symptomFlowRef.current = { flow: newFlow, answers: initialAnswers };
           return askFlowQuestion(
@@ -2183,7 +2767,7 @@ export default function ChatScreen() {
       }
 
       if (symptomFlowRef.current) {
-        const { flow, answers } = symptomFlowRef.current;
+        const { flow, answers, refineOnce } = symptomFlowRef.current;
 
         // 1. Sortie volontaire du questionnaire (« stop », « non merci »...).
         if (FLOW_CANCEL_PATTERN.test(userText)) {
@@ -2225,7 +2809,8 @@ export default function ChatScreen() {
         const updatedAnswers = advanceSymptomFlow(flow, answers, userText);
         const pendingIndex = nextPendingQuestionIndex(updatedAnswers);
 
-        if (pendingIndex !== -1) {
+        // Affinage unique : la réponse précise puis on conclut.
+        if (pendingIndex !== -1 && !refineOnce) {
           symptomFlowRef.current = { flow, answers: updatedAnswers };
           return askFlowQuestion(
             flow,
@@ -2236,7 +2821,7 @@ export default function ChatScreen() {
         }
 
         symptomFlowRef.current = null;
-        return finalizeSymptomFlow(flow, updatedAnswers);
+        return finalizeSymptomFlowWithFicheResume(flow, updatedAnswers);
       }
 
       if (/\b(trouver.*professionnel|centre.*santé|tabax|médecin|gynéco|hôpital|seet.*kër|seet.*tabax)\b/i.test(userText)) {
@@ -2267,14 +2852,18 @@ export default function ChatScreen() {
           if (match) {
             const articles = findRelevantArticles(match.refineKeywords.join(' '));
             if (articles.length > 0) {
+              // BRIEF_RESPONSES ne couvre que les articles 1 à 13 : sinon, description de l'article.
               const brief = BRIEF_RESPONSES[articles[0].id];
+              const briefText = wo
+                ? (brief?.wo ?? articles[0].descriptionWo)
+                : (brief?.fr ?? articles[0].description);
               return {
                 id: `bot-${Date.now()}`,
                 role: 'bot',
                 text: adaptText(
                   wo
-                    ? `Mangi la jox xam-xam :\n\n${brief?.wo ?? ''}\n\nXoolal bii jangale ngir xam lu gena bari:`
-                    : `Voici ce que je peux te dire :\n\n${brief?.fr ?? ''}\n\nVoici l'article le plus pertinent pour toi :`,
+                    ? `Mangi la jox xam-xam :\n\n${briefText}\n\nXoolal bii jangale ngir xam lu gena bari:`
+                    : `Voici ce que je peux te dire :\n\n${briefText}\n\nVoici l'article le plus pertinent pour toi :`,
                   { topic: 'orientation' }
                 ),
                 articles: articles.slice(0, 1),
@@ -2295,25 +2884,58 @@ export default function ChatScreen() {
         const initialAnswers = applyDetectors(matchedFlow, userText, getProfilePrefill(matchedFlow));
         const pendingIndex = nextPendingQuestionIndex(initialAnswers);
 
+        // Le tout premier message couvrait déjà tout ce que le questionnaire
+        // aurait demandé (lieu, durée, intensité...) : on conclut directement.
         if (pendingIndex === -1) {
-          // Le tout premier message couvrait déjà tout ce que le
-          // questionnaire aurait demandé (lieu, durée, intensité...) : pas
-          // besoin de reposer des questions dont on a déjà la réponse.
-          return finalizeSymptomFlow(matchedFlow, initialAnswers);
+          symptomFlowRef.current = null;
+          return finalizeSymptomFlowWithFicheResume(matchedFlow, initialAnswers);
         }
 
-        symptomFlowRef.current = { flow: matchedFlow, answers: initialAnswers };
+        // Un signal de gravité est déjà présent dès le premier message : pas
+        // de temporisation, on donne tout de suite la synthèse d'orientation.
+        if (matchedFlow.severePattern.test(userText)) {
+          symptomFlowRef.current = null;
+          return finalizeSymptomFlowWithFicheResume(matchedFlow, initialAnswers);
+        }
+
         const questions = wo ? matchedFlow.questionsWo : matchedFlow.questionsFr;
-        return askFlowQuestion(
-          matchedFlow,
-          pendingIndex,
-          pendingIndex === 0
-            ? `Pour mieux t'aider, j'aimerais te poser quelques questions :\n\n${questions[0]}`
-            : `Merci pour ces précisions. ${questions[pendingIndex]}`,
-          pendingIndex === 0
-            ? `Ngir ma gena xam, men naa la laaj nyaari laaj?\n\n${questions[0]}`
-            : `Jerejef ci sa xibaar. ${questions[pendingIndex]}`
-        );
+        const refineLead = wo ? 'Ngir ma gëna la wër :' : 'Pour préciser, dis-moi :';
+
+        // Réponse immédiate (amorce) puis une seule précision facultative.
+        symptomFlowRef.current = { flow: matchedFlow, answers: initialAnswers, refineOnce: true };
+
+        // Amorce dédiée (buildConceptionReply).
+        if (matchedFlow.id === 'conception') {
+          const reply = buildConceptionReply(initialAnswers, wo);
+          const conceptionArticles = ARTICLES.filter((article) =>
+            reply.articleIds.includes(article.id)
+          ).slice(0, 2);
+          return {
+            id: `bot-${Date.now()}`,
+            role: 'bot',
+            text: adaptText(`${reply.text}\n\n${refineLead} ${questions[pendingIndex]}`, {
+              topic: 'symptom',
+            }),
+            articles: conceptionArticles,
+            urgencyLevel: reply.severity,
+            followUpOptions: matchedFlow.quickReplies?.[pendingIndex] ?? undefined,
+          };
+        }
+
+        const lead = wo
+          ? matchedFlow.leadWo ??
+            "Dégg naa la. Ci lu bari, li ngay yëg am na lu ko waral lu yomb — xool nanu ko ndank, te bul tiit."
+          : matchedFlow.leadFr ??
+            "Je comprends. Dans bien des cas, ce que tu ressens a une cause simple — regardons ça ensemble, sans t'alarmer.";
+
+        return {
+          id: `bot-${Date.now()}`,
+          role: 'bot',
+          text: adaptText(`${lead}\n\n${refineLead} ${questions[pendingIndex]}`, { topic: 'symptom' }),
+          followUpOptions:
+            matchedFlow.quickReplies?.[pendingIndex] ??
+            getAdaptiveFollowUpOptions('symptom', personalization, lifeStage, sensitiveOrientation),
+        };
       }
 
       if (imageUri) {
@@ -2380,14 +3002,18 @@ export default function ChatScreen() {
       const locationTags = detectLocationTags(userText);
 
       if (articles.length > 0) {
+        // BRIEF_RESPONSES ne couvre que les articles 1 à 13 : sinon, description de l'article.
         const brief = BRIEF_RESPONSES[articles[0].id];
+        const briefText = wo
+          ? (brief?.wo ?? articles[0].descriptionWo)
+          : (brief?.fr ?? articles[0].description);
         return {
           id: `bot-${Date.now()}`,
           role: 'bot',
           text: adaptText(
             wo
-              ? `Mangi la jox xam-xam bu nyekk:\n\n${brief?.wo ?? ''}\n\nXoolal ${articles.length > 1 ? 'yii' : 'bii'} jangale:`
-              : `Voici ce que je peux te dire :\n\n${brief?.fr ?? ''}\n\nVoici ${articles.length > 1 ? 'des articles qui pourraient' : 'un article qui pourrait'} t'aider :`,
+              ? `Mangi la jox xam-xam bu nyekk:\n\n${briefText}\n\nXoolal ${articles.length > 1 ? 'yii' : 'bii'} jangale:`
+              : `Voici ce que je peux te dire :\n\n${briefText}\n\nVoici ${articles.length > 1 ? 'des articles qui pourraient' : 'un article qui pourrait'} t'aider :`,
             { topic: 'orientation' }
           ),
           articles,
@@ -2443,6 +3069,9 @@ export default function ChatScreen() {
       };
     },
     [
+      addDeclaredSymptom,
+      addQuestion,
+      declaredSymptoms,
       discreteMode,
       findRelevantArticles,
       getProfilePrefill,
@@ -2451,6 +3080,7 @@ export default function ChatScreen() {
       buildExplanationText,
       lifeStage,
       personalization,
+      savedQuestions,
       sensitiveOrientation,
       userProfile,
       wo,
@@ -2468,7 +3098,7 @@ export default function ChatScreen() {
           if (message.audioUri) {
             return {
               role,
-              text: message.text || (wo ? '[Message vocal]' : '[Message vocal]'),
+              text: message.text || (wo ? '[Wax bu jël]' : '[Message vocal]'),
             };
           }
 
@@ -2502,8 +3132,12 @@ export default function ChatScreen() {
     (
       reply: ChatAssistantReply,
       fallbackArticles: Article[],
-      fallbackLocationTags: string[] | null
+      fallbackLocationTags: string[] | null,
+      overrideWo: boolean = wo
     ): Message => {
+      // cf. generateLocalResponse : langue détectée du message plutôt que le
+      // réglage global.
+      const wo = overrideWo;
       const matchedArticles = reply.articleIds
         .map((id) => ARTICLES.find((article) => article.id === id))
         .filter((article): article is Article => Boolean(article));
@@ -2530,21 +3164,30 @@ export default function ChatScreen() {
               sensitiveOrientation
             );
 
+      const adaptiveText = buildAdaptiveText(
+        {
+          text: reply.answer,
+          topic: reply.topic,
+          severity: reply.severity,
+          // Réponse déjà complète : pas de préambule.
+          skipPreamble: true,
+        },
+        personalization,
+        userProfile,
+        discreteMode,
+        sensitiveOrientation,
+        wo
+      );
+      // Urgence jugée par l'assistante : ajout des numéros (EMERGENCY_ESCALATION_SUFFIX).
+      const text =
+        reply.severity === 'urgence'
+          ? `${adaptiveText}\n\n${wo ? EMERGENCY_ESCALATION_SUFFIX.wo : EMERGENCY_ESCALATION_SUFFIX.fr}`
+          : adaptiveText;
+
       return {
         id: `bot-${Date.now()}`,
         role: 'bot',
-        text: buildAdaptiveText(
-          {
-            text: reply.answer,
-            topic: reply.topic,
-            severity: reply.severity,
-          },
-          personalization,
-          userProfile,
-          discreteMode,
-          sensitiveOrientation,
-          wo
-        ),
+        text,
         articles: articles.length > 0 ? articles : undefined,
         showLocation: Boolean(locationTags?.length),
         locationTags,
@@ -2556,6 +3199,7 @@ export default function ChatScreen() {
         urgencyLevel: reply.severity,
         followUpOptions,
         sources: reply.sources && reply.sources.length > 0 ? reply.sources : undefined,
+        engine: 'generative',
       };
     },
     [discreteMode, lifeStage, personalization, sensitiveOrientation, userProfile, wo]
@@ -2565,23 +3209,35 @@ export default function ChatScreen() {
     async (
       messageText: string,
       articleCandidates: Article[],
-      imageUri?: string
+      imageUri?: string,
+      overrideWo: boolean = wo
     ): Promise<ChatAssistantReply | null> => {
       try {
-        return await requestChatAssistantReply({
+        const reply = await requestChatAssistantReply({
           message: messageText,
-          language: wo ? 'wo' : 'fr',
+          language: overrideWo ? 'wo' : 'fr',
           lifeStage,
           discreteMode,
           recentMessages: buildRecentMessagesForAssistant(messageText, imageUri),
           articleCandidates,
           glossaryCandidates: buildGlossaryCandidates(messageText),
           personalization,
-          userProfile,
-          sensitiveOrientation,
         });
+        if (!reply && chatAssistantHasRemoteApi) {
+          trackEvent(
+            'chat_error',
+            { error_code: 'invalid_response', chatbot_version: CHATBOT_VERSION },
+            { instanceId: newInstanceId() }
+          );
+        }
+        return reply;
       } catch (error) {
         console.error('Failed to generate remote chat response', error);
+        trackEvent(
+          'chat_error',
+          { error_code: classifyChatError(error), chatbot_version: CHATBOT_VERSION },
+          { instanceId: newInstanceId() }
+        );
         return null;
       }
     },
@@ -2596,13 +3252,58 @@ export default function ChatScreen() {
     ]
   );
 
-  // Routage hybride : le triage déterministe garde la main sur tout ce qui
-  // touche à la sécurité (signaux urgents, intentions sensibles, mots-clés de
-  // gravité), l'assistant conversationnel prend le reste — y compris les
-  // symptômes légers et la synthèse de fin de questionnaire — avec repli
-  // systématique sur les réponses locales s'il est indisponible.
+  // Variante streaming : onDelta reçoit le texte cumulé. null en cas d'échec
+  // (l'appelant retente sans streaming).
+  const tryAssistantReplyStreaming = useCallback(
+    async (
+      messageText: string,
+      articleCandidates: Article[],
+      imageUri: string | undefined,
+      onDelta: (text: string) => void,
+      overrideWo: boolean = wo
+    ): Promise<ChatAssistantReply | null> => {
+      try {
+        return await streamChatAssistantReply(
+          {
+            message: messageText,
+            language: overrideWo ? 'wo' : 'fr',
+            lifeStage,
+            discreteMode,
+            recentMessages: buildRecentMessagesForAssistant(messageText, imageUri),
+            articleCandidates,
+            glossaryCandidates: buildGlossaryCandidates(messageText),
+            personalization,
+          },
+          onDelta
+        );
+      } catch (error) {
+        console.error('Failed to stream remote chat response', error);
+        return null;
+      }
+    },
+    [
+      buildRecentMessagesForAssistant,
+      discreteMode,
+      lifeStage,
+      personalization,
+      sensitiveOrientation,
+      userProfile,
+      wo,
+    ]
+  );
+
+  // Le triage déterministe garde tout ce qui touche à la sécurité ; l'assistant
+  // traite le reste, avec repli sur les réponses locales. Avec onDelta, les
+  // appels à l'assistant tentent d'abord le streaming.
   const generateResponse = useCallback(
-    async (userText: string, imageUri?: string): Promise<Message> => {
+    async (
+      userText: string,
+      imageUri?: string,
+      onDelta?: (text: string) => void,
+      overrideWo: boolean = wo
+    ): Promise<Message> => {
+      // Masque le `wo` du composant, comme dans generateLocalResponse.
+      const wo = overrideWo;
       const sensitiveIntent = detectSensitiveChatIntent(userText);
       const matchedFlow = matchSymptomFlow(userText);
       const definition = findDefinition(userText);
@@ -2613,32 +3314,38 @@ export default function ChatScreen() {
 
       if (
         imageUri ||
+        // Sécurité clinique déterministe : une crise (idées suicidaires, VBG)
+        // ne doit jamais transiter par l'assistante distante.
+        Boolean(detectCrisisIntent(userText)) ||
         hasUrgentSignal(userText) ||
         Boolean(sensitiveIntent) ||
         Boolean(pendingTopicRef.current) ||
         Boolean(pendingSwitchRef.current) ||
         Boolean(definition) ||
         isDirectLocationRequest ||
-        (symptomFlowRef.current && FLOW_CANCEL_PATTERN.test(userText))
+        (symptomFlowRef.current && FLOW_CANCEL_PATTERN.test(userText)) ||
+        // Fiche de consultation : mode déterministe (listing local, jamais
+        // envoyé à l'assistante distante) — cf. generateLocalResponse.
+        Boolean(ficheFlowRef.current) ||
+        FICHE_REQUEST_PATTERN.test(userText)
       ) {
-        return generateLocalResponse(userText, imageUri);
+        return generateLocalResponse(userText, imageUri, wo);
       }
 
       const activeFlow = symptomFlowRef.current;
       if (activeFlow && detectTopicSwitch(activeFlow.flow, activeFlow.answers, userText)) {
         // Changement de sujet : generateLocalResponse est seul dépositaire de
         // cette logique (offre de switch, état pendingSwitchRef).
-        return generateLocalResponse(userText, imageUri);
+        return generateLocalResponse(userText, imageUri, wo);
       }
       if (activeFlow) {
         const updatedAnswers = advanceSymptomFlow(activeFlow.flow, activeFlow.answers, userText);
-        if (nextPendingQuestionIndex(updatedAnswers) !== -1) {
-          return generateLocalResponse(userText, imageUri);
+        // Affinage unique : la réponse clôt l'échange et on passe à la synthèse.
+        if (!activeFlow.refineOnce && nextPendingQuestionIndex(updatedAnswers) !== -1) {
+          return generateLocalResponse(userText, imageUri, wo);
         }
 
-        // Toutes les questions sont couvertes : le palier local (pathologie
-        // de référence + mots-clés de gravité) sert de plancher, l'assistant
-        // rédige la synthèse chaleureuse à partir des réponses collectées.
+        // Le palier local sert de plancher ; l'assistant rédige la synthèse.
         const completeAnswers = updatedAnswers.filter((answer): answer is string => answer !== null);
         const severe = isSevere(completeAnswers, activeFlow.flow);
         const matchedPathology = getMatchedPathology(activeFlow.flow, severe);
@@ -2659,47 +3366,67 @@ export default function ChatScreen() {
             : "Peux-tu m'expliquer ce que ça peut être et ce que je devrais faire ?",
         ].join('\n');
 
-        const reply = await tryAssistantReply(synthesisMessage, flowArticles, imageUri);
+        const reply = onDelta
+          ? (await tryAssistantReplyStreaming(synthesisMessage, flowArticles, imageUri, onDelta, wo)) ??
+            (await tryAssistantReply(synthesisMessage, flowArticles, imageUri, wo))
+          : await tryAssistantReply(synthesisMessage, flowArticles, imageUri, wo);
         if (reply) {
           symptomFlowRef.current = null;
+          // Enregistré seulement après succès de l'assistante : en cas de repli,
+          // generateLocalResponse s'en charge (pas de doublon).
+          void addDeclaredSymptom({
+            flowId: activeFlow.flow.id,
+            label: wo ? activeFlow.flow.labelWo : activeFlow.flow.labelFr,
+            qa: questions.map((question, index) => ({ question, answer: updatedAnswers[index] ?? '' })),
+          });
           const flooredSeverity = maxUrgency(floorUrgency, reply.severity);
           const needsReferral =
             flooredSeverity === 'consultation' ||
             flooredSeverity === 'prioritaire' ||
             flooredSeverity === 'urgence';
-          return buildGenerativeMessage(
+          const message = buildGenerativeMessage(
             { ...reply, severity: flooredSeverity },
             flowArticles,
-            needsReferral ? activeFlow.flow.locationTags : null
+            needsReferral ? activeFlow.flow.locationTags : null,
+            wo
           );
+          if (!ficheFlowResumeRef.current) {
+            return message;
+          }
+          ficheFlowResumeRef.current = false;
+          ficheFlowRef.current = true;
+          const invite = wo
+            ? 'Am nga beneen symptôme walla laaj/doute ngir sa fiche ? Wax ma ko, walla wax "terminé" ngir ma defar sa fiche.'
+            : 'As-tu un autre symptôme ou une autre question/doute pour ta fiche ? Dis-le-moi, ou dis « terminé » pour que je prépare ta fiche.';
+          return { ...message, text: `${message.text}\n\n${invite}` };
         }
 
-        return generateLocalResponse(userText, imageUri);
+        return generateLocalResponse(userText, imageUri, wo);
       }
 
       if (matchedFlow) {
-        // Qu'un signal de gravité soit présent ou non, un symptôme évoqué
-        // pour la première fois doit d'abord passer par les questions de
-        // calibrage locales (lieu, durée, intensité) avant toute évocation
-        // d'une pathologie précise : laisser l'assistant "répondre
-        // directement" ici revenait à citer des articles ciblés (ex.
-        // endométriose) dès le premier message vague, sans avoir posé une
-        // seule question — l'inverse de ce qu'un triage doit faire.
-        return generateLocalResponse(userText, imageUri);
+        // Un nouveau symptôme passe d'abord par les questions de calibrage,
+        // avant toute mention d'une pathologie.
+        return generateLocalResponse(userText, imageUri, wo);
       }
 
       const fallbackArticles = findRelevantArticles(userText);
       const fallbackLocationTags = detectLocationTags(userText);
 
-      const reply = await tryAssistantReply(userText, fallbackArticles, imageUri);
+      const reply = onDelta
+        ? (await tryAssistantReplyStreaming(userText, fallbackArticles, imageUri, onDelta, wo)) ??
+          (await tryAssistantReply(userText, fallbackArticles, imageUri, wo))
+        : await tryAssistantReply(userText, fallbackArticles, imageUri, wo);
       if (reply) {
-        return buildGenerativeMessage(reply, fallbackArticles, fallbackLocationTags);
+        return buildGenerativeMessage(reply, fallbackArticles, fallbackLocationTags, wo);
       }
 
-      return generateLocalResponse(userText, imageUri);
+      return generateLocalResponse(userText, imageUri, wo);
     },
     [
+      addDeclaredSymptom,
       buildGenerativeMessage,
+      tryAssistantReplyStreaming,
       findRelevantArticles,
       generateLocalResponse,
       getMatchedPathology,
@@ -2717,6 +3444,9 @@ export default function ChatScreen() {
         text: text || (wo ? 'Nataal yonnee' : 'Photo envoyee'),
         imageUri,
       };
+      // Langue du message, ou celle de l'application si le signal est trop faible.
+      const turnWo = detectMessageLanguage(text) ?? wo;
+      const sentAt = Date.now();
 
       setMessages((prev) => [...prev, userMessage]);
       setShowChips(false);
@@ -2724,9 +3454,41 @@ export default function ChatScreen() {
 
       setTimeout(() => {
         void (async () => {
-          const botMessage = await generateResponse(text, imageUri);
+          // Bulle créée au premier fragment reçu, puis remplacée par le message
+          // final (même id), y compris après un repli.
+          let streamId: string | null = null;
+          const onDelta = (partial: string) => {
+            if (!streamId) {
+              streamId = `bot-stream-${Date.now()}`;
+              setIsTyping(false);
+              setMessages((prev) => [...prev, { id: streamId as string, role: 'bot', text: partial }]);
+              return;
+            }
+            const currentId = streamId;
+            setMessages((prev) =>
+              prev.map((m) => (m.id === currentId ? { ...m, text: partial } : m))
+            );
+          };
+
+          const rawBotMessage = await generateResponse(text, imageUri, onDelta, turnWo);
+          const botMessage = relabelMessageForLanguage(rawBotMessage, turnWo, wo);
           setPendingBotSpeechId(botMessage.id);
-          setMessages((prev) => [...prev, botMessage]);
+          const engine = botMessage.engine ?? 'rules';
+          trackEvent(
+            'chat_response_delivered',
+            {
+              success_code: engine === 'generative' ? 'ok_generative' : 'ok_local',
+              latency_band: latencyBand(Date.now() - sentAt),
+              engine,
+              chatbot_version: CHATBOT_VERSION,
+            },
+            { instanceId: newInstanceId() }
+          );
+          setMessages((prev) =>
+            streamId
+              ? prev.map((m) => (m.id === streamId ? { ...botMessage, id: streamId as string } : m))
+              : [...prev, botMessage]
+          );
           setIsTyping(false);
         })();
       }, 1100 + Math.random() * 500);
@@ -2750,10 +3512,31 @@ export default function ChatScreen() {
     [appendUserMessage, input, pendingImage, wo]
   );
 
+  const handleDownloadConsultationFiche = useCallback(
+    async (message: Message) => {
+      if (isFicheDownloading) {
+        return;
+      }
+      setIsFicheDownloading(true);
+      try {
+        const ficheWo = message.lang ? message.lang === 'wo' : wo;
+        await downloadConsultationFiche(declaredSymptoms, savedQuestions, ficheWo);
+      } catch {
+        notify(
+          wo ? 'Njumte' : 'Erreur',
+          wo ? 'Mënula defar fiche bi.' : 'Impossible de générer la fiche pour le moment.'
+        );
+      } finally {
+        setIsFicheDownloading(false);
+      }
+    },
+    [declaredSymptoms, isFicheDownloading, savedQuestions, wo]
+  );
+
   const handlePickImage = useCallback(async () => {
     const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!permission.granted) {
-      notify('Permission', wo ? 'Autorisation photo refusee.' : 'Autorisation photo refusee.');
+      notify('Permission', wo ? 'Ñu ko bañ ci nataal.' : 'Autorisation photo refusée.');
       return;
     }
 
@@ -2768,11 +3551,29 @@ export default function ChatScreen() {
     }
   }, [wo]);
 
+  const handleTakePhoto = useCallback(async () => {
+    const permission = await ImagePicker.requestCameraPermissionsAsync();
+    if (!permission.granted) {
+      notify('Permission', wo ? 'Ñu ko bañ ci kamera.' : 'Autorisation caméra refusée.');
+      return;
+    }
+
+    const result = await ImagePicker.launchCameraAsync({
+      mediaTypes: ['images'],
+      allowsEditing: true,
+      quality: 0.7,
+    });
+
+    if (!result.canceled && result.assets[0]?.uri) {
+      setPendingImage(result.assets[0].uri);
+    }
+  }, [wo]);
+
   const startRecording = useCallback(async () => {
     try {
       const permission = await Audio.requestPermissionsAsync();
       if (!permission.granted) {
-        notify('Permission', wo ? 'Autorisation micro refusee.' : 'Autorisation micro refusee.');
+        notify('Permission', wo ? 'Ñu ko bañ ci micro.' : 'Autorisation micro refusee.');
         return;
       }
 
@@ -2796,7 +3597,7 @@ export default function ChatScreen() {
         setRecordDuration((prev) => prev + 1);
       }, 1000);
     } catch {
-      notify('Audio', wo ? "Impossible d'enregistrer." : "Impossible d'enregistrer.");
+      notify('Audio', wo ? "Mënuma denc ko." : "Impossible d'enregistrer.");
     }
   }, [wo]);
 
@@ -2839,7 +3640,7 @@ export default function ChatScreen() {
         const userVoiceMessage: Message = {
           id: voiceMessageId,
           role: 'user',
-          text: wo ? 'Message vocal' : 'Message vocal',
+          text: wo ? 'Wax bu jël' : 'Message vocal',
           audioUri: uri,
           audioDuration: duration,
         };
@@ -2848,10 +3649,7 @@ export default function ChatScreen() {
         setShowChips(false);
         setIsTyping(true);
 
-        // Transcription du vocal : la question orale devient du texte, qui
-        // suit ensuite le pipeline normal (triage déterministe + assistante).
-        // Une option "fiche écrite" est proposée pour que l'utilisatrice
-        // reparte avec une version synthétique à présenter en consultation.
+        // Le vocal transcrit suit le pipeline normal ; une fiche écrite est proposée.
         void (async () => {
           const transcription = await transcribeAudio(uri, wo ? 'wo' : 'fr');
 
@@ -2864,17 +3662,22 @@ export default function ChatScreen() {
               )
             );
 
-            const botMessage = await generateResponse(transcription);
-            const withSheetOption: Message = {
-              ...botMessage,
-              followUpOptions: [
-                {
-                  fr: 'Mets ma question par écrit pour ma consultation',
-                  wo: 'Bindal sama laaj ngir sama consultation',
-                },
-                ...(botMessage.followUpOptions ?? []),
-              ].slice(0, 4),
-            };
+            const turnWo = detectMessageLanguage(transcription) ?? wo;
+            const rawBotMessage = await generateResponse(transcription, undefined, undefined, turnWo);
+            const withSheetOption: Message = relabelMessageForLanguage(
+              {
+                ...rawBotMessage,
+                followUpOptions: [
+                  {
+                    fr: 'Mets ma question par écrit pour ma consultation',
+                    wo: 'Bindal sama laaj ngir sama consultation',
+                  },
+                  ...(rawBotMessage.followUpOptions ?? []),
+                ].slice(0, 4),
+              },
+              turnWo,
+              wo
+            );
             setPendingBotSpeechId(withSheetOption.id);
             setMessages((prev) => [...prev, withSheetOption]);
             setIsTyping(false);
@@ -2924,6 +3727,57 @@ export default function ChatScreen() {
     wo,
   ]);
 
+  // Mode appel : un seul bouton pour parler, envoyer ou interrompre l'assistante.
+  const handleCallMicPress = useCallback(() => {
+    if (isRecording) {
+      void stopRecording();
+      return;
+    }
+    if (isTyping) {
+      return;
+    }
+    if (playingMsgId) {
+      stopTTS();
+    }
+    void startRecording();
+  }, [isRecording, isTyping, playingMsgId, startRecording, stopRecording, stopTTS]);
+
+  const handleEndCall = useCallback(() => {
+    if (isRecording) {
+      void cancelRecording();
+    }
+    if (playingMsgId) {
+      stopTTS();
+    }
+    setCallModeActive(false);
+  }, [cancelRecording, isRecording, playingMsgId, stopTTS]);
+
+  const callPhase: 'idle' | 'listening' | 'processing' | 'speaking' = isRecording
+    ? 'listening'
+    : isTyping
+    ? 'processing'
+    : playingMsgId
+    ? 'speaking'
+    : 'idle';
+
+  const callPulseAnim = useRef(new Animated.Value(1)).current;
+  useEffect(() => {
+    if (!callModeActive) {
+      return;
+    }
+    if (callPhase === 'listening' || callPhase === 'speaking') {
+      const loop = Animated.loop(
+        Animated.sequence([
+          Animated.timing(callPulseAnim, { toValue: 1.15, duration: 700, useNativeDriver: true }),
+          Animated.timing(callPulseAnim, { toValue: 1, duration: 700, useNativeDriver: true }),
+        ])
+      );
+      loop.start();
+      return () => loop.stop();
+    }
+    callPulseAnim.setValue(1);
+  }, [callModeActive, callPhase, callPulseAnim]);
+
   const formatDuration = (seconds: number) => {
     const minutes = Math.floor(seconds / 60);
     const remaining = seconds % 60;
@@ -2939,6 +3793,124 @@ export default function ChatScreen() {
 
   return (
     <SafeAreaView style={styles.safe}>
+      <Modal
+        visible={aiConsent === false}
+        transparent
+        animationType="fade"
+        onRequestClose={() => router.back()}
+      >
+        <View style={styles.consentBackdrop}>
+          <View style={styles.consentCard}>
+            <View style={styles.consentIcon}>
+              <MaterialCommunityIcons name="shield-lock-outline" size={22} color={C.deepGreen} />
+            </View>
+            <Text style={styles.consentTitle}>
+              {wo ? 'Balaa nga tàmbali' : 'Avant de commencer'}
+            </Text>
+            <Text style={styles.consentBody}>
+              {wo
+                ? "Ngir tontu la, sunu serveur dafay yónnee Gemini, IA bu Google : sa laaj, waxtaan yi mujj (ak say tontu ci laaj yi assistant bi la laaj ci say metit) ak fan nga tollu ci sa dund (misaal biir, contraception, ménopause), ngir jubluji tontu bi. Sa journal, sa topp weer, sa profil bu mat ak laaj yu nëbbu yi duñu leen yónnee. Bataaxal yu baat yi, Whisper bu OpenAI moo leen di bind. Prestataire yooyu nekkuñu ci Senegaal. Bul bind sa tur, sa adres walla sa nimero. Assistant bi dafay jox xibaar rekk, du diagnostic, te du wuutu benn doktoor."
+                : "Pour te répondre, nos serveurs envoient à Gemini, l'intelligence artificielle de Google : ta question, les derniers échanges (y compris tes réponses aux questions de l'assistant sur tes symptômes) et ton étape de vie (par exemple grossesse, contraception, ménopause), pour adapter la réponse. Ton journal, ton suivi de cycle, ton profil détaillé et le questionnaire d'orientation sensible ne sont pas envoyés. Les messages vocaux sont transcrits par Whisper (OpenAI). Ces prestataires sont situés hors du Sénégal. N'écris pas ton nom, ton adresse ou ton numéro. L'assistant donne des informations, jamais un diagnostic, et ne remplace pas une professionnelle de santé."}
+            </Text>
+            <Pressable style={styles.consentAccept} onPress={acceptAiConsent} accessibilityRole="button">
+              <Text style={styles.consentAcceptText}>
+                {wo ? 'Nangu naa, ma tàmbali' : "J'accepte, continuer"}
+              </Text>
+            </Pressable>
+            <Pressable style={styles.consentDecline} onPress={() => router.back()} accessibilityRole="button">
+              <Text style={styles.consentDeclineText}>{wo ? 'Nanguwuma, dellu ginnaaw' : 'Je refuse, retour'}</Text>
+            </Pressable>
+          </View>
+        </View>
+      </Modal>
+
+      <Modal
+        visible={callModeActive}
+        animationType="slide"
+        onRequestClose={handleEndCall}
+      >
+        <SafeAreaView style={styles.callBackdrop}>
+          <View style={styles.callHeader}>
+            <Text style={styles.callHeaderTitle}>Assistant SaxalWér</Text>
+            <Text style={styles.callHeaderSubtitle}>
+              {wo ? 'Wax ci telefon' : 'Conversation vocale'}
+            </Text>
+          </View>
+
+          <View style={styles.callCenter}>
+            <Animated.View
+              style={[
+                styles.callCircleOuter,
+                callPhase === 'speaking' ? styles.callCircleOuterSpeaking : null,
+                { transform: [{ scale: callPulseAnim }] },
+              ]}
+            >
+              <View style={styles.callCircleInner}>
+                <Ionicons
+                  name={
+                    callPhase === 'listening'
+                      ? 'mic'
+                      : callPhase === 'speaking'
+                      ? 'volume-high'
+                      : callPhase === 'processing'
+                      ? 'ellipsis-horizontal'
+                      : 'mic-outline'
+                  }
+                  size={40}
+                  color={C.beige}
+                />
+              </View>
+            </Animated.View>
+
+            <Text style={styles.callStatusText}>
+              {callPhase === 'listening'
+                ? (wo ? 'Maa ngi la degg...' : "Je t'écoute...")
+                : callPhase === 'processing'
+                ? (wo ? 'Maa ngi xalaat...' : 'Je réfléchis...')
+                : callPhase === 'speaking'
+                ? (wo ? 'Assistant bi mangi wax...' : "L'assistante parle...")
+                : (wo ? 'Bësal ngir wax' : 'Appuie pour parler')}
+            </Text>
+          </View>
+
+          <View style={styles.callControls}>
+            <Pressable
+              onPress={handleCallMicPress}
+              disabled={callPhase === 'processing'}
+              style={[
+                styles.callMicButton,
+                callPhase === 'listening' ? styles.callMicButtonActive : null,
+                callPhase === 'processing' ? styles.callMicButtonDisabled : null,
+              ]}
+              accessibilityRole="button"
+              accessibilityLabel={
+                callPhase === 'listening'
+                  ? (wo ? 'Yónnee te taxaw wax' : 'Arrêter et envoyer')
+                  : callPhase === 'speaking'
+                  ? (wo ? 'Taxaw wax bi te wax' : 'Interrompre et parler')
+                  : (wo ? 'Tàmbali wax' : 'Parler')
+              }
+            >
+              <Ionicons name={callPhase === 'listening' ? 'stop' : 'mic'} size={26} color={C.beige} />
+            </Pressable>
+
+            <Pressable
+              onPress={handleEndCall}
+              style={styles.callEndButton}
+              accessibilityRole="button"
+              accessibilityLabel={wo ? 'Jeexal wax bi' : "Terminer l'appel"}
+            >
+              <Ionicons
+                name="call"
+                size={22}
+                color={C.beige}
+                style={{ transform: [{ rotate: '135deg' }] }}
+              />
+            </Pressable>
+          </View>
+        </SafeAreaView>
+      </Modal>
+
       <KeyboardAvoidingView
         style={styles.screen}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -2964,17 +3936,58 @@ export default function ChatScreen() {
             </View>
 
             <View style={styles.headerTextWrap}>
-              <Text style={styles.headerTitle}>Assistant SaxalWer</Text>
+              <Text style={styles.headerTitle}>Assistant SaxalWér</Text>
               <Text style={styles.headerCaption}>
                 {wo ? 'Information bu bari, du diagnostic' : 'Information, jamais un diagnostic'}
               </Text>
             </View>
 
+            <Pressable
+              onPress={() => setCallModeActive(true)}
+              style={styles.headerCallButton}
+              accessibilityRole="button"
+              accessibilityLabel={wo ? 'Tàmbali wax ci telefon' : "Parler à l'assistant comme au téléphone"}
+            >
+              <Ionicons name="call-outline" size={15} color={C.beige} />
+            </Pressable>
+
+            <Pressable
+              onPress={toggleOralMode}
+              style={styles.headerClearButton}
+              accessibilityRole="button"
+              accessibilityState={{ selected: oralMode }}
+              accessibilityLabel={
+                wo
+                  ? (oralMode ? 'Fongi mode oral' : 'Ubbil mode oral')
+                  : (oralMode ? 'Désactiver la lecture vocale des réponses' : 'Activer la lecture vocale des réponses')
+              }
+            >
+              <Ionicons
+                name={oralMode ? 'volume-high-outline' : 'volume-mute-outline'}
+                size={15}
+                color={C.beige}
+              />
+            </Pressable>
+
             {playingMsgId ? (
-              <Pressable onPress={stopTTS} style={styles.headerStopSpeechButton}>
+              <Pressable
+                onPress={stopTTS}
+                style={styles.headerStopSpeechButton}
+                accessibilityRole="button"
+                accessibilityLabel={wo ? 'Taxaw wax bi' : 'Arrêter la lecture audio'}
+              >
                 <Ionicons name="square" size={12} color={C.beige} />
               </Pressable>
             ) : null}
+
+            <Pressable
+              onPress={clearConversation}
+              style={styles.headerClearButton}
+              accessibilityRole="button"
+              accessibilityLabel={wo ? 'Far waxtaan wi' : 'Effacer la conversation'}
+            >
+              <Ionicons name="trash-outline" size={15} color={C.beige} />
+            </Pressable>
           </View>
         </View>
 
@@ -3011,7 +4024,7 @@ export default function ChatScreen() {
                       <View style={styles.botMetaAvatar}>
                         <MaterialCommunityIcons name="star-four-points-outline" size={11} color={C.beige} />
                       </View>
-                      <Text style={styles.botMetaLabel}>SaxalWer</Text>
+                      <Text style={styles.botMetaLabel}>SaxalWér</Text>
                     </View>
                   ) : null}
 
@@ -3036,6 +4049,7 @@ export default function ChatScreen() {
                           uri={message.audioUri}
                           duration={message.audioDuration}
                           isUser={isUser}
+                          wo={wo}
                         />
                       ) : (
                         <Text style={[styles.messageText, isUser ? styles.messageTextUser : styles.messageTextBot]}>
@@ -3074,10 +4088,31 @@ export default function ChatScreen() {
                   {message.referToProfessional ? (
                     <View style={styles.referralCard}>
                       <MaterialCommunityIcons name="stethoscope" size={14} color={C.terracotta} />
-                      <Text style={styles.referralText}>
-                        {wo ? 'Consultation medicale recommandee' : 'Consultation médicale recommandée'}
-                      </Text>
+                      <Text style={styles.referralText}>Consultation médicale recommandée</Text>
                     </View>
+                  ) : null}
+
+                  {message.consultationFiche ? (
+                    <Pressable
+                      style={[styles.ficheDownloadButton, isFicheDownloading && styles.ficheDownloadButtonDisabled]}
+                      onPress={() => handleDownloadConsultationFiche(message)}
+                      disabled={isFicheDownloading}
+                      accessibilityRole="button"
+                      accessibilityLabel={wo ? 'Télécharger sama fiche' : 'Télécharger ma fiche'}
+                    >
+                      <MaterialCommunityIcons
+                        name={isFicheDownloading ? 'loading' : 'file-download-outline'}
+                        size={18}
+                        color={C.white}
+                      />
+                      <Text style={styles.ficheDownloadButtonText}>
+                        {isFicheDownloading
+                          ? (wo ? 'Ap defar...' : 'Génération...')
+                          : (wo
+                              ? `Télécharger sama fiche (${message.consultationFiche.symptomsCount + message.consultationFiche.questionsCount})`
+                              : `Télécharger ma fiche (${message.consultationFiche.symptomsCount + message.consultationFiche.questionsCount})`)}
+                      </Text>
+                    </Pressable>
                   ) : null}
 
                   {message.articles?.length ? (
@@ -3132,7 +4167,11 @@ export default function ChatScreen() {
                       {message.followUpOptions.map((option, index) => (
                         <Pressable
                           key={`${message.id}-${index}`}
-                          onPress={() => handleSend(wo ? option.wo : option.fr)}
+                          onPress={() =>
+                            option.route
+                              ? router.push(option.route as never)
+                              : handleSend(wo ? option.wo : option.fr)
+                          }
                           style={styles.followUpChip}
                         >
                           <View style={styles.followUpDot} />
@@ -3146,7 +4185,12 @@ export default function ChatScreen() {
             })}
 
             {isTyping ? (
-              <View style={styles.typingBlock}>
+              <View
+                style={styles.typingBlock}
+                accessible
+                accessibilityLiveRegion="polite"
+                accessibilityLabel={wo ? 'SaxalWér mu ngi bind...' : "SaxalWér est en train d'écrire..."}
+              >
                 <PulseDots />
               </View>
             ) : null}
@@ -3156,7 +4200,7 @@ export default function ChatScreen() {
             <View pointerEvents="none" style={styles.discreteOverlay}>
               <Ionicons name="shield-outline" size={18} color={C.deepGreen} />
               <Text style={styles.discreteOverlayText}>
-                {wo ? 'Mode discret active' : 'Mode discret active'}
+                {wo ? 'Mode nëbbu dafa dox' : 'Mode discret active'}
               </Text>
             </View>
           ) : null}
@@ -3198,6 +4242,24 @@ export default function ChatScreen() {
                   style={styles.topicChip}
                 >
                   <Text style={styles.topicChipText}>{wo ? chip.wo : chip.fr}</Text>
+                </Pressable>
+              ))}
+            </ScrollView>
+
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={styles.quickActionsScroll}
+            >
+              {QUICK_ACTIONS.map((action) => (
+                <Pressable
+                  key={action.route}
+                  onPress={() => router.push(action.route as never)}
+                  style={styles.quickActionChip}
+                  accessibilityRole="button"
+                >
+                  <Ionicons name={action.icon} size={13} color={C.deepGreen} />
+                  <Text style={styles.quickActionChipText}>{wo ? action.labelWo : action.labelFr}</Text>
                 </Pressable>
               ))}
             </ScrollView>
@@ -3246,7 +4308,7 @@ export default function ChatScreen() {
           <View style={styles.pendingImageCard}>
             <Image source={{ uri: pendingImage }} style={styles.pendingImage} />
             <Text style={styles.pendingImageText}>
-              {wo ? 'Nataal bi settaati' : 'Photo prete a envoyer'}
+              {wo ? 'Nataal bi settaati' : 'Photo prête à envoyer'}
             </Text>
             <Pressable
               onPress={() => setPendingImage(null)}
@@ -3262,18 +4324,26 @@ export default function ChatScreen() {
         <View style={styles.inputWrap}>
           <View style={styles.inputBar}>
             <Pressable
+              onPress={() => void handleTakePhoto()}
+              style={styles.inputIconButton}
+              accessibilityRole="button"
+              accessibilityLabel={wo ? 'Bind nataal' : 'Prendre une photo'}
+            >
+              <Ionicons name="camera-outline" size={15} color="rgba(74,47,39,0.55)" />
+            </Pressable>
+
+            <Pressable
               onPress={() => void handlePickImage()}
               style={styles.inputIconButton}
               accessibilityRole="button"
               accessibilityLabel={wo ? 'Yokk nataal' : 'Ajouter une photo'}
             >
-              <Ionicons name="camera-outline" size={15} color="rgba(74,47,39,0.55)" />
+              <Ionicons name="images-outline" size={15} color="rgba(74,47,39,0.55)" />
             </Pressable>
 
             <TextInput
               value={input}
               onChangeText={setInput}
-              onFocus={() => setShowChips(true)}
               onKeyPress={(event) => {
                 if (Platform.OS !== 'web') {
                   return;
@@ -3340,6 +4410,143 @@ const styles = StyleSheet.create({
   safe: {
     flex: 1,
     backgroundColor: C.beige,
+  },
+  consentBackdrop: {
+    flex: 1,
+    backgroundColor: 'rgba(26,60,52,0.55)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 24,
+  },
+  consentCard: {
+    width: '100%',
+    maxWidth: 420,
+    backgroundColor: C.white,
+    borderRadius: 20,
+    padding: 22,
+    alignItems: 'center',
+    gap: 12,
+  },
+  consentIcon: {
+    width: 46,
+    height: 46,
+    borderRadius: 23,
+    backgroundColor: 'rgba(26,60,52,0.08)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  consentTitle: {
+    fontSize: 17,
+    fontWeight: '700',
+    color: C.deepGreen,
+    textAlign: 'center',
+  },
+  consentBody: {
+    fontSize: 13.5,
+    lineHeight: 21,
+    color: C.cocoa,
+    textAlign: 'center',
+  },
+  consentAccept: {
+    marginTop: 4,
+    alignSelf: 'stretch',
+    backgroundColor: C.deepGreen,
+    borderRadius: 14,
+    paddingVertical: 13,
+    alignItems: 'center',
+  },
+  consentAcceptText: {
+    color: C.beige,
+    fontSize: 15,
+    fontWeight: '700',
+  },
+  consentDecline: {
+    paddingVertical: 8,
+    alignItems: 'center',
+  },
+  consentDeclineText: {
+    color: C.terracotta,
+    fontSize: 13.5,
+    fontWeight: '600',
+  },
+  callBackdrop: {
+    flex: 1,
+    backgroundColor: C.deepGreen,
+    justifyContent: 'space-between',
+    paddingVertical: 40,
+    paddingHorizontal: 24,
+  },
+  callHeader: {
+    alignItems: 'center',
+  },
+  callHeaderTitle: {
+    color: C.beige,
+    fontSize: 20,
+    fontWeight: '700',
+  },
+  callHeaderSubtitle: {
+    color: 'rgba(245,241,230,0.6)',
+    fontSize: 13,
+    marginTop: 4,
+  },
+  callCenter: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 24,
+  },
+  callCircleOuter: {
+    width: 160,
+    height: 160,
+    borderRadius: 80,
+    backgroundColor: 'rgba(245,241,230,0.08)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  callCircleOuterSpeaking: {
+    backgroundColor: 'rgba(166,93,64,0.18)',
+  },
+  callCircleInner: {
+    width: 110,
+    height: 110,
+    borderRadius: 55,
+    backgroundColor: 'rgba(245,241,230,0.12)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  callStatusText: {
+    color: C.beige,
+    fontSize: 16,
+    fontWeight: '600',
+    textAlign: 'center',
+  },
+  callControls: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 32,
+  },
+  callMicButton: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    backgroundColor: 'rgba(245,241,230,0.16)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  callMicButtonActive: {
+    backgroundColor: C.terracotta,
+  },
+  callMicButtonDisabled: {
+    opacity: 0.4,
+  },
+  callEndButton: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    backgroundColor: C.danger,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   screen: {
     flex: 1,
@@ -3436,6 +4643,24 @@ const styles = StyleSheet.create({
     shadowRadius: 8,
     elevation: 3,
   },
+  headerClearButton: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    backgroundColor: 'rgba(245,241,230,0.14)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  headerCallButton: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    backgroundColor: 'rgba(76,175,80,0.22)',
+    borderWidth: 1,
+    borderColor: 'rgba(76,175,80,0.4)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   disclaimer: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -3448,7 +4673,7 @@ const styles = StyleSheet.create({
   },
   disclaimerText: {
     flex: 1,
-    color: 'rgba(74,47,39,0.58)',
+    color: 'rgba(74,47,39,0.72)',
     fontSize: 10,
     lineHeight: 15,
     fontStyle: 'italic',
@@ -3486,13 +4711,15 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   botMetaLabel: {
-    color: 'rgba(74,47,39,0.45)',
+    color: 'rgba(74,47,39,0.72)',
     fontSize: 10,
   },
   messageRow: {
     flexDirection: 'row',
     alignItems: 'flex-end',
     gap: 6,
+    // Sur la ligne et non sur la bulle : sinon la bulle s'effondre en colonne sur le web.
+    maxWidth: '82%',
   },
   messageRowBot: {
     alignSelf: 'flex-start',
@@ -3502,7 +4729,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row-reverse',
   },
   messageBubble: {
-    maxWidth: '82%',
+    // La bulle épouse son contenu dans une ligne bornée à 82 %.
+    flexShrink: 1,
     borderRadius: 18,
     paddingHorizontal: 14,
     paddingVertical: 12,
@@ -3575,6 +4803,26 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontWeight: '600',
   },
+  ficheDownloadButton: {
+    marginTop: 8,
+    maxWidth: '90%',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    backgroundColor: C.copper,
+    borderRadius: 12,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+  },
+  ficheDownloadButtonDisabled: {
+    opacity: 0.6,
+  },
+  ficheDownloadButtonText: {
+    color: C.white,
+    fontSize: 13,
+    fontWeight: '700',
+  },
   articleList: {
     marginTop: 8,
     gap: 6,
@@ -3609,7 +4857,7 @@ const styles = StyleSheet.create({
     lineHeight: 17,
   },
   articleMeta: {
-    color: 'rgba(74,47,39,0.55)',
+    color: 'rgba(74,47,39,0.72)',
     fontSize: 10,
     marginTop: 2,
   },
@@ -3728,7 +4976,7 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(26,60,52,0.22)',
   },
   categoryChipText: {
-    color: 'rgba(74,47,39,0.62)',
+    color: 'rgba(74,47,39,0.72)',
     fontSize: 10,
   },
   categoryChipTextActive: {
@@ -3751,6 +4999,27 @@ const styles = StyleSheet.create({
   topicChipText: {
     color: C.deepGreen,
     fontSize: 11,
+  },
+  quickActionsScroll: {
+    paddingHorizontal: 16,
+    paddingTop: 6,
+    gap: 7,
+  },
+  quickActionChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    backgroundColor: 'rgba(26,60,52,0.06)',
+    borderWidth: 1,
+    borderColor: 'rgba(26,60,52,0.16)',
+    borderRadius: 99,
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+  },
+  quickActionChipText: {
+    color: C.deepGreen,
+    fontSize: 11,
+    fontWeight: '600',
   },
   recordingBanner: {
     marginHorizontal: 16,
@@ -3929,7 +5198,7 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
   footerHintText: {
-    color: 'rgba(74,47,39,0.3)',
+    color: 'rgba(74,47,39,0.72)',
     fontSize: 9,
     fontStyle: 'italic',
     letterSpacing: 0.2,
@@ -3973,6 +5242,6 @@ const styles = StyleSheet.create({
     color: 'rgba(245,241,230,0.78)',
   },
   voiceDurationBot: {
-    color: 'rgba(74,47,39,0.5)',
+    color: 'rgba(74,47,39,0.72)',
   },
 });

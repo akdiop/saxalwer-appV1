@@ -1,1 +1,1 @@
-export { default } from './pages/edit-profile';
+export { default } from '../screens/edit-profile';

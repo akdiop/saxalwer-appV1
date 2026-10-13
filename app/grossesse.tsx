@@ -1,1 +1,1 @@
-export { default } from './pages/grossesse';
+export { default } from '../screens/grossesse';

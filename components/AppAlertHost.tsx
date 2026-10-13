@@ -24,18 +24,11 @@ type QueueEntry =
       resolve: (value: boolean) => void;
     };
 
-// Mounted once at the app root (see layouts/rootlayout.tsx). Gives notify()
-// and confirmAction() (utils/confirm.ts) an on-brand modal to render into,
-// instead of the browser's native window.alert/window.confirm or the
-// platform Alert — none of which match the app's visual design.
+// Mounted once at the app root (layouts/rootlayout.tsx): renders notify() and
+// confirmAction() (utils/confirm.ts) in an on-brand modal.
 //
-// Requests are queued rather than replacing each other in place: if a
-// notify() (e.g. a background storage-error toast) fired while a
-// confirmAction() was still on screen, swapping the visible state in place
-// would leave the confirm's resolver dangling — dismissing the newer
-// notification would then resolve the *original* (unrelated, possibly
-// destructive) confirmation as if the user had approved it. Queuing keeps
-// every request's resolution tied only to its own dismissal.
+// Requests are queued so that each one resolves only on its own dismissal;
+// replacing them in place could resolve a pending confirmation as approved.
 export default function AppAlertHost() {
   const [queue, setQueue] = useState<QueueEntry[]>([]);
   const current = queue[0] ?? null;

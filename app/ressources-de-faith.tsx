@@ -1,1 +1,1 @@
-export { default } from './pages/ressources-de-faith';
+export { default } from '../screens/ressources-de-faith';

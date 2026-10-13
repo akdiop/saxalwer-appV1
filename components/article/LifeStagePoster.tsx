@@ -1,11 +1,16 @@
 import { StyleSheet, Text, View } from 'react-native';
 
-export type ArticleStage = 'young' | 'autonomie' | 'pregnant' | 'mature';
+export type ArticleStage = 'young' | 'autonomie' | 'fertilite' | 'pregnant' | 'postpartum' | 'mature';
 
 type LifeStagePosterProps = {
   title?: string;
   stage: ArticleStage;
   height?: number;
+  // Remplace le badge d'étape par défaut (STAGE_LABEL[stage]). À utiliser
+  // quand le poster sert de vignette thématique et non de représentation
+  // de l'étape de vie de l'utilisatrice — sinon le badge affiché ne
+  // correspond ni au contenu ciblé, ni à son profil.
+  label?: string;
 };
 
 // Tons chauds et moyens plutôt que des aplats sombres, pour rester dans
@@ -13,28 +18,32 @@ type LifeStagePosterProps = {
 const STAGE_COLORS: Record<ArticleStage, { bg: string; accent: string }> = {
   young: { bg: '#2F6350', accent: '#E8C574' },
   autonomie: { bg: '#1A3C34', accent: '#D9C27E' },
+  fertilite: { bg: '#4E7C6B', accent: '#F0DDA8' },
   pregnant: { bg: '#C17A4F', accent: '#F6DFAE' },
+  postpartum: { bg: '#9C6B5B', accent: '#F2D9C4' },
   mature: { bg: '#7A5138', accent: '#E8C574' },
 };
 
 const STAGE_LABEL: Record<ArticleStage, string> = {
   young: 'Découverte',
   autonomie: 'Autonomie',
+  fertilite: 'Projet bébé',
   pregnant: 'Maternité',
+  postpartum: 'Post-partum',
   mature: 'Plénitude',
 };
 
-export function LifeStagePoster({ title, stage, height = 280 }: LifeStagePosterProps) {
+export function LifeStagePoster({ title, stage, height = 280, label }: LifeStagePosterProps) {
   const theme = STAGE_COLORS[stage];
 
   return (
-    <View style={[styles.container, { height, backgroundColor: theme.bg }]}> 
+    <View style={[styles.container, { height, backgroundColor: theme.bg }]}>
       <View style={[styles.circleOne, { borderColor: `${theme.accent}66` }]} />
       <View style={[styles.circleTwo, { borderColor: `${theme.accent}55` }]} />
       <View style={[styles.blob, { backgroundColor: `${theme.accent}55` }]} />
 
       <View style={styles.content}>
-        <Text style={styles.stageText}>{STAGE_LABEL[stage]}</Text>
+        <Text style={styles.stageText}>{label ?? STAGE_LABEL[stage]}</Text>
         {!!title && <Text style={styles.titleText}>{title}</Text>}
       </View>
     </View>

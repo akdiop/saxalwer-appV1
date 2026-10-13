@@ -40,6 +40,7 @@ type FeatherIcon = React.ComponentProps<typeof Feather>['name'];
 type QuestionKey =
   | 'fertilityStage'
   | 'ageRange'
+  | 'contraceptionUse'
   | 'livingContext'
   | 'privacyLevel'
   | 'socialNorms'
@@ -62,7 +63,11 @@ type Question<T extends string> = {
   options: Option<T>[];
 };
 
-function buildQuestions(wo: boolean, primaryGoal: string | null): Question<any>[] {
+function buildQuestions(
+  wo: boolean,
+  primaryGoal: string | null,
+  fertilityStage: Answers['fertilityStage']
+): Question<any>[] {
   const fertilityQuestion: Question<any>[] =
     primaryGoal === 'Grossesse & Fertilité'
       ? [
@@ -110,6 +115,45 @@ function buildQuestions(wo: boolean, primaryGoal: string | null): Question<any>[
         ]
       : [];
 
+  // Non pertinent pour un parcours ménopause (déjà hors âge reproductif) ou
+  // pour une grossesse en cours (le fertilityStage 'pregnant' ne se résout
+  // qu'après la question fertilityStage ci-dessus, d'où la dépendance).
+  const isMenopausePath = primaryGoal === 'Ménopause & Transitions';
+  const isPregnantPath = primaryGoal === 'Grossesse & Fertilité' && fertilityStage === 'pregnant';
+
+  const contraceptionQuestion: Question<any>[] =
+    !isMenopausePath && !isPregnantPath
+      ? [
+          {
+            key: 'contraceptionUse',
+            title: wo ? 'Ndax dangay jëfandikoo benn moyen contraception ?' : 'Utilises-tu un moyen de contraception ?',
+            subtitle: wo
+              ? "Xam-xam bii dina nu dimbali ngir topp sa suivi bu wóor, te mën nga ko soppi ci kanam."
+              : "Cela nous permet d'intégrer un suivi adapté dans ton calendrier — tu pourras préciser ou changer la méthode plus tard.",
+            options: [
+              {
+                value: 'yes',
+                label: wo ? 'Waaw' : 'Oui',
+                description: wo ? 'Maa ngi jëfandikoo benn moyen léegi' : "J'utilise actuellement un moyen de contraception",
+                icon: 'check-circle',
+              },
+              {
+                value: 'no',
+                label: wo ? 'Deet' : 'Non',
+                description: wo ? 'Jëfandikoowuma benn moyen léegi' : "Je n'utilise pas de contraception en ce moment",
+                icon: 'x-circle',
+              },
+              {
+                value: 'prefer-not-say',
+                label: wo ? 'Begguma wax' : 'Je préfère ne pas dire',
+                description: wo ? 'Bëgg naa des ci lii ci sama bopp' : 'Je préfère garder cette information privée',
+                icon: 'lock',
+              },
+            ],
+          },
+        ]
+      : [];
+
   return [
     ...fertilityQuestion,
     {
@@ -126,6 +170,7 @@ function buildQuestions(wo: boolean, primaryGoal: string | null): Question<any>[
         { value: '50+', label: wo ? '50 at ak lu ëpp' : '50 ans et plus', description: wo ? 'Jëkk ménopause, ménopause walla ginnaaw ménopause' : 'Pré-ménopause, ménopause ou post-ménopause', icon: 'calendar' },
       ],
     },
+    ...contraceptionQuestion,
     {
       key: 'livingContext',
       title: wo ? 'Ku ngay dund ak moom léegi ?' : 'Avec qui vis-tu en ce moment ?',
@@ -228,6 +273,7 @@ type Answers = Pick<
 > & {
   needsSupportChoice: 'yes' | 'sometimes' | 'no' | null;
   fertilityStage: 'trying' | 'pregnant' | 'difficulty' | 'postpartum' | null;
+  contraceptionUse: 'yes' | 'no' | 'prefer-not-say' | null;
 };
 
 type OptionCardProps = {
@@ -284,6 +330,7 @@ export default function PersonnalisationScreen() {
     setPrivacyConcern,
     setLifeSituation,
     updateUserProfile,
+    updateCycleData,
     saveOrientation,
     completeOnboarding,
     hasCompletedTutorial,
@@ -291,7 +338,6 @@ export default function PersonnalisationScreen() {
     language,
   } = useApp();
   const wo = language === 'wo';
-  const QUESTIONS = useMemo(() => buildQuestions(wo, primaryGoal), [wo, primaryGoal]);
 
   const screenWidth = Dimensions.get('window').width;
   const translateX = useRef(new Animated.Value(0)).current;
@@ -308,7 +354,13 @@ export default function PersonnalisationScreen() {
     audioPreference: currentPersonalization.audioPreference,
     needsSupportChoice: currentPersonalization.needsSupport ? 'yes' : null,
     fertilityStage: null,
+    contraceptionUse: null,
   });
+
+  const QUESTIONS = useMemo(
+    () => buildQuestions(wo, primaryGoal, answers.fertilityStage),
+    [wo, primaryGoal, answers.fertilityStage]
+  );
 
   useEffect(() => {
     const fromValue = navigationDirection === 'back' ? -screenWidth : screenWidth;
@@ -407,6 +459,18 @@ export default function PersonnalisationScreen() {
         updateUserProfile({ pregnancyStatus: answers.fertilityStage });
       }
 
+      // On ne présélectionne jamais de méthode (ex. la pilule) : "Oui" active
+      // juste le suivi contraception dans le calendrier, la méthode reste à
+      // préciser par la suite (tracker ou profil). "Non" désactive
+      // explicitement ; "préfère ne pas dire" ou question non posée (ménopause,
+      // grossesse en cours) laisse l'état existant inchangé.
+      if (answers.contraceptionUse === 'yes') {
+        updateUserProfile({ contraceptionActive: true });
+        updateCycleData({ pillTracking: true });
+      } else if (answers.contraceptionUse === 'no') {
+        updateUserProfile({ contraceptionActive: false });
+      }
+
       // Score d'autonomie numérique (06_Contexte_Normes_Silence, items 19-23) :
       // calculé dès la fin de l'onboarding pour proposer le bon mode par
       // défaut, au lieu d'attendre une visite manuelle du profil numérique.
@@ -452,8 +516,8 @@ export default function PersonnalisationScreen() {
     if (primaryGoal && goalMap[primaryGoal]) {
       selectedGoals.push(goalMap[primaryGoal]);
     }
-    if (secondaryGoal && !selectedGoals.includes('bienetre')) {
-      selectedGoals.push('bienetre');
+    if (secondaryGoal && goalMap[secondaryGoal] && !selectedGoals.includes(goalMap[secondaryGoal])) {
+      selectedGoals.push(goalMap[secondaryGoal]);
     }
 
     const resolvedAge = answers.ageRange ?? (age as PersonalizationContext['ageRange']) ?? null;
@@ -561,7 +625,7 @@ export default function PersonnalisationScreen() {
 
           <Pressable onPress={handleSkip} style={styles.skipButton}>
             <Text style={styles.skipButtonText}>
-              {wo ? 'Wàcce etap bii léegi' : 'Passer cette etape pour le moment'}
+              {wo ? 'Wàcce etap bii léegi' : 'Passer cette étape pour le moment'}
             </Text>
           </Pressable>
 

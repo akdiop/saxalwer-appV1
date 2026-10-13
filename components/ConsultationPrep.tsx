@@ -1,6 +1,5 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import * as Speech from 'expo-speech';
 import React, { useEffect, useState } from 'react';
 import {
     ScrollView,
@@ -13,15 +12,18 @@ import {
 import { colors } from '../constants/colors';
 import { useActionTracking } from '../context/ActionTrackingContext';
 import { notify } from '../utils/confirm';
+import { speak as speakFluent, stopSpeech } from '../utils/speech';
 
 interface ConsultationPrepProps {
   articleTitle: string;
   articleId?: number;
+  wo?: boolean;
 }
 
 export default function ConsultationPrep({
   articleTitle,
   articleId,
+  wo = false,
 }: ConsultationPrepProps) {
   const router = useRouter();
   const { actions, orientations, getQuestionsByTopic } =
@@ -31,7 +33,7 @@ export default function ConsultationPrep({
 
   useEffect(
     () => () => {
-      void Speech.stop();
+      stopSpeech();
     },
     []
   );
@@ -44,31 +46,39 @@ export default function ConsultationPrep({
   // Version parlée de la fiche : les questions et points à surveiller,
   // pour les utilisatrices qui préfèrent écouter que lire.
   const buildSpokenSheet = () => {
-    const parts: string[] = [`Préparation de consultation, sujet : ${articleTitle}.`];
+    const parts: string[] = wo
+      ? [`Waajal xayma, mbir mi: ${articleTitle}.`]
+      : [`Préparation de consultation, sujet : ${articleTitle}.`];
     if (topicQuestions.length > 0) {
-      parts.push('Mes questions pour le professionnel :');
-      topicQuestions.forEach((q, i) => parts.push(`Question ${i + 1}. ${q.question}.`));
+      parts.push(wo ? 'Sama laaj yi ngir doktoor bi:' : 'Mes questions pour le professionnel :');
+      topicQuestions.forEach((q, i) =>
+        parts.push(wo ? `Laaj ${i + 1}. ${q.question}.` : `Question ${i + 1}. ${q.question}.`)
+      );
     } else {
-      parts.push("Aucune question enregistrée pour l'instant.");
+      parts.push(wo ? "Laaj bu bindaguleen léegi." : "Aucune question enregistrée pour l'instant.");
     }
     if (pendingOrientations.length > 0) {
-      parts.push('Points à surveiller :');
+      parts.push(wo ? 'Lu war a xool:' : 'Points à surveiller :');
       pendingOrientations.forEach((o) => parts.push(`${o.recommendation}.`));
     }
-    parts.push("Ce document est un aide-mémoire personnel, pas un diagnostic.");
+    parts.push(
+      wo
+        ? "Xibaar bii mooy sama ndëkkite bopp, du wonn ab diagnostic."
+        : "Ce document est un aide-mémoire personnel, pas un diagnostic."
+    );
     return parts.join(' ');
   };
 
   const handleListen = () => {
     if (isSpeaking) {
-      Speech.stop();
+      stopSpeech();
       setIsSpeaking(false);
       return;
     }
-    Speech.stop();
+    stopSpeech();
     setIsSpeaking(true);
-    Speech.speak(buildSpokenSheet(), {
-      language: 'fr-FR',
+    speakFluent(buildSpokenSheet(), {
+      wo,
       rate: 0.88,
       onDone: () => setIsSpeaking(false),
       onStopped: () => setIsSpeaking(false),
@@ -81,10 +91,12 @@ export default function ConsultationPrep({
   const handleReformulate = () => {
     const questionsText = topicQuestions.length > 0
       ? topicQuestions.map((q, i) => `${i + 1}. ${q.question}`).join(' ')
-      : '(pas encore de questions notées)';
-    const draft =
-      `Peux-tu m'aider à reformuler simplement mes questions pour ma consultation sur « ${articleTitle} » ? ` +
-      `Voici mes notes : ${questionsText}`;
+      : wo ? '(laaj yu bind agsiwul)' : '(pas encore de questions notées)';
+    const draft = wo
+      ? `Man nga jappale ma reformuler ci ndare sama laaj yi ngir sama xayma ci « ${articleTitle} » ? ` +
+        `Nii lay note yi: ${questionsText}`
+      : `Peux-tu m'aider à reformuler simplement mes questions pour ma consultation sur « ${articleTitle} » ? ` +
+        `Voici mes notes : ${questionsText}`;
     router.push(`/chat?draft=${encodeURIComponent(draft.slice(0, 1000))}` as never);
   };
 
@@ -92,14 +104,38 @@ export default function ConsultationPrep({
     setIsGenerating(true);
     try {
       const timestamp = new Date().toLocaleDateString('fr-FR');
-      
-      const sheetContent = `📋 FICHE DE CONSULTATION PRÉPARÉE
+
+      const sheetContent = wo
+        ? `📋 FICHE BI WAAJAL XAYMA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Mbir mi: ${articleTitle}
+Bes: ${timestamp}
+
+📚 XIBAAR YI GIS
+${recentActions.length > 0
+  ? recentActions.map((a, i) => `${i + 1}. ${a.subject} (${new Date(a.timestamp).toLocaleDateString()})`).join('\n')
+  : 'Amul'}
+
+❓ SAMA LAAJ YI NGIR DOKTOOR BI
+${topicQuestions.length > 0
+  ? topicQuestions.map((q, i) => `${i + 1}. ${q.question}`).join('\n')
+  : 'Laaj bu bindaguleen'}
+
+⚠️  LU WAR A XOOL
+${pendingOrientations.length > 0
+  ? pendingOrientations.map((o, i) => `${i + 1}. ${o.recommendation} (Xel: ${o.urgencyLevel})`).join('\n')
+  : 'Amul lu war a xool'}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+💡 Xibaar bii mooy sa ndëkkite bopp, du wonn ab diagnostic.
+Njëkk ci SaxalWér - Sa yaram, sa gëstu, sa jàmm. 🌿`
+        : `📋 FICHE DE CONSULTATION PRÉPARÉE
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Sujet: ${articleTitle}
 Date: ${timestamp}
 
 📚 INFORMATIONS CONSULTÉES
-${recentActions.length > 0 
+${recentActions.length > 0
   ? recentActions.map((a, i) => `${i + 1}. ${a.subject} (${new Date(a.timestamp).toLocaleDateString()})`).join('\n')
   : 'Aucune'}
 
@@ -120,13 +156,13 @@ Généré par SaxalWér - Ton corps, ton rythme, ta paix. 🌿`;
       // Share or copy
       await Share.share({
         message: sheetContent,
-        title: 'Fiche de consultation SaxalWér',
+        title: wo ? 'Fiche bu waajal xayma SaxalWér' : 'Fiche de consultation SaxalWér',
       });
 
-      notify('Succès', 'Fiche préparée et partagée');
+      notify(wo ? 'Baax na' : 'Succès', wo ? 'Fiche bi waajal te séddoo' : 'Fiche préparée et partagée');
     } catch (error) {
       if ((error as any).code !== 'E_SHARE_CANCELLED') {
-        notify('Erreur', 'Impossible de partager');
+        notify(wo ? 'Njumte' : 'Erreur', wo ? 'Mënula séddoo' : 'Impossible de partager');
       }
     } finally {
       setIsGenerating(false);
@@ -141,34 +177,34 @@ Généré par SaxalWér - Ton corps, ton rythme, ta paix. 🌿`;
           size={24}
           color={colors.deepGreen}
         />
-        <Text style={styles.title}>Préparer ma consultation</Text>
+        <Text style={styles.title}>{wo ? 'Waajal sama xayma' : 'Préparer ma consultation'}</Text>
       </View>
 
       <ScrollView style={styles.preview} scrollEnabled={false}>
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>📚 Articles consultés</Text>
+          <Text style={styles.sectionTitle}>{wo ? '📚 Xibaar yi gis' : '📚 Articles consultés'}</Text>
           <Text style={styles.sectionContent}>
             {recentActions.length > 0
-              ? `${recentActions.length} article(s) exploré(s)`
-              : 'Aucun article exploré'}
+              ? (wo ? `${recentActions.length} xibaar(yi) gis` : `${recentActions.length} article(s) exploré(s)`)
+              : (wo ? 'Xibaar bu gisagul' : 'Aucun article exploré')}
           </Text>
         </View>
 
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>❓ Mes questions</Text>
+          <Text style={styles.sectionTitle}>{wo ? '❓ Sama laaj yi' : '❓ Mes questions'}</Text>
           <Text style={styles.sectionContent}>
             {topicQuestions.length > 0
-              ? `${topicQuestions.length} question(s) enregistrée(s)`
-              : 'Aucune question'}
+              ? (wo ? `${topicQuestions.length} laaj(yi) denc` : `${topicQuestions.length} question(s) enregistrée(s)`)
+              : (wo ? 'Laaj bu amul' : 'Aucune question')}
           </Text>
         </View>
 
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>⚠️ Points à surveiller</Text>
+          <Text style={styles.sectionTitle}>{wo ? '⚠️ Lu war a xool' : '⚠️ Points à surveiller'}</Text>
           <Text style={styles.sectionContent}>
             {pendingOrientations.length > 0
-              ? `${pendingOrientations.length} point(s) à aborder`
-              : 'Aucun point spécifique'}
+              ? (wo ? `${pendingOrientations.length} lu war a wax` : `${pendingOrientations.length} point(s) à aborder`)
+              : (wo ? 'Amul lu war a xool' : 'Aucun point spécifique')}
           </Text>
         </View>
       </ScrollView>
@@ -177,6 +213,8 @@ Généré par SaxalWér - Ton corps, ton rythme, ta paix. 🌿`;
         style={[styles.button, isGenerating && styles.buttonDisabled]}
         onPress={generateSheet}
         disabled={isGenerating}
+        accessibilityRole="button"
+        accessibilityLabel={wo ? 'Séddoo fiche bi' : 'Partager la fiche'}
       >
         <MaterialCommunityIcons
           name={isGenerating ? 'loading' : 'share-variant'}
@@ -184,25 +222,37 @@ Généré par SaxalWér - Ton corps, ton rythme, ta paix. 🌿`;
           color={colors.white}
         />
         <Text style={styles.buttonText}>
-          {isGenerating ? 'Génération...' : 'Partager la fiche'}
+          {isGenerating ? (wo ? 'Ap defar...' : 'Génération...') : (wo ? 'Séddoo fiche bi' : 'Partager la fiche')}
         </Text>
       </TouchableOpacity>
 
       <View style={styles.secondaryRow}>
-        <TouchableOpacity style={styles.secondaryButton} onPress={handleListen}>
+        <TouchableOpacity
+          style={styles.secondaryButton}
+          onPress={handleListen}
+          accessibilityRole="button"
+          accessibilityLabel={isSpeaking ? (wo ? 'Ba' : 'Arrêter') : (wo ? 'Dégluu fiche bi' : 'Écouter la fiche')}
+        >
           <MaterialCommunityIcons
             name={isSpeaking ? 'stop-circle-outline' : 'volume-high'}
             size={18}
             color={colors.deepGreen}
           />
           <Text style={styles.secondaryButtonText}>
-            {isSpeaking ? 'Arrêter' : 'Écouter la fiche'}
+            {isSpeaking ? (wo ? 'Ba' : 'Arrêter') : (wo ? 'Dégluu fiche bi' : 'Écouter la fiche')}
           </Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.secondaryButton} onPress={handleReformulate}>
+        <TouchableOpacity
+          style={styles.secondaryButton}
+          onPress={handleReformulate}
+          accessibilityRole="button"
+          accessibilityLabel={wo ? 'Reformuler ak assistante bi' : "Reformuler avec l'assistante"}
+        >
           <MaterialCommunityIcons name="message-reply-text-outline" size={18} color={colors.deepGreen} />
-          <Text style={styles.secondaryButtonText}>Reformuler avec l&apos;assistante</Text>
+          <Text style={styles.secondaryButtonText}>
+            {wo ? 'Reformuler ak assistante bi' : "Reformuler avec l'assistante"}
+          </Text>
         </TouchableOpacity>
       </View>
     </View>

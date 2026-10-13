@@ -22,31 +22,42 @@ export default function ModeToggle() {
 
   return (
     <>
-      <TouchableOpacity
-        style={[styles.container, guidedMode && styles.containerGuided]}
-        onPress={handleModeChange}
-        onLongPress={() => setShowInfo(true)}
-        accessibilityRole="switch"
-        accessibilityState={{ checked: guidedMode }}
-        accessibilityLabel="Activer ou désactiver le mode simplifié"
-      >
-        <View style={[styles.switchTrack, guidedMode && styles.switchTrackOn]}>
-          <View style={[styles.switchThumb, guidedMode && styles.switchThumbOn]} />
-        </View>
+      <View style={[styles.container, guidedMode && styles.containerGuided]}>
+        <TouchableOpacity
+          style={styles.mainArea}
+          onPress={handleModeChange}
+          onLongPress={() => setShowInfo(true)}
+          accessibilityRole="switch"
+          accessibilityState={{ checked: guidedMode }}
+          accessibilityLabel="Activer ou désactiver le mode simplifié"
+        >
+          <View style={[styles.switchTrack, guidedMode && styles.switchTrackOn]}>
+            <View style={[styles.switchThumb, guidedMode && styles.switchThumbOn]} />
+          </View>
 
-        <MaterialCommunityIcons
-          name={guidedMode ? 'book-open-variant' : 'layers-outline'}
-          size={20}
-          color={colors.deepGreen}
-        />
+          <MaterialCommunityIcons
+            name={guidedMode ? 'book-open-variant' : 'layers-outline'}
+            size={20}
+            color={colors.deepGreen}
+          />
 
-        <View style={styles.textBlock}>
-          <Text style={styles.label}>{guidedMode ? 'Mode Simplifié ON' : 'Mode Complet'}</Text>
-          <Text style={styles.hint}>
-            {guidedMode ? 'Parcours simplifié, audio prioritaire' : 'Toutes les rubriques disponibles'}
-          </Text>
-        </View>
-      </TouchableOpacity>
+          <View style={styles.textBlock}>
+            <Text style={styles.label}>{guidedMode ? 'Mode Simplifié ON' : 'Mode Complet'}</Text>
+            <Text style={styles.hint}>
+              {guidedMode ? 'Parcours simplifié, audio prioritaire' : 'Toutes les rubriques disponibles'}
+            </Text>
+          </View>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={styles.infoButton}
+          onPress={() => setShowInfo(true)}
+          accessibilityRole="button"
+          accessibilityLabel="Découvrir la différence entre mode simplifié et mode complet"
+        >
+          <MaterialCommunityIcons name="help-circle-outline" size={20} color={colors.deepGreen} />
+        </TouchableOpacity>
+      </View>
 
       <Modal visible={showInfo} transparent animationType="fade">
         <View style={styles.overlay}>
@@ -72,7 +83,7 @@ export default function ModeToggle() {
                 <View style={styles.modeInfo}>
                   <Text style={styles.modeName}>Mode Simplifié</Text>
                   <Text style={styles.modeDescription}>
-                    Interface simplifiée{`\n`}Audio prioritaire{`\n`}Sans suivi de cycle, journal ni communauté
+                    Mêmes rubriques qu&apos;en mode complet{`\n`}Cartes plus grandes, moins de texte{`\n`}Audio prioritaire
                   </Text>
                 </View>
               </View>
@@ -86,7 +97,7 @@ export default function ModeToggle() {
                 <View style={styles.modeInfo}>
                   <Text style={styles.modeName}>Mode Complet</Text>
                   <Text style={styles.modeDescription}>
-                    Toutes les fonctionnalités{`\n`}Options avancées{`\n`}Personnalisation complète
+                    Toutes les rubriques{`\n`}Suggestions et contenus additionnels{`\n`}Personnalisation complète
                   </Text>
                 </View>
               </View>
@@ -121,6 +132,19 @@ const styles = StyleSheet.create({
   containerGuided: {
     backgroundColor: '#EFF4F0',
     borderColor: 'rgba(26,60,52,0.26)',
+  },
+  mainArea: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+  infoButton: {
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   switchTrack: {
     width: 42,

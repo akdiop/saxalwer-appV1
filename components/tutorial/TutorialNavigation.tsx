@@ -31,6 +31,8 @@ export default function TutorialNavigation({
         onPress={onPrevious}
         disabled={!canGoBack}
         style={[styles.circleButton, !canGoBack && styles.circleButtonDisabled]}
+        accessibilityRole="button"
+        accessibilityLabel="Étape précédente"
       >
         <Ionicons
           name="chevron-back"

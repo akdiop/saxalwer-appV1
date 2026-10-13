@@ -91,3 +91,80 @@ export const supabase = createClient(
     },
   }
 );
+
+// Session anonyme : un JWT par appareil, sans compte, pour des quotas par
+// utilisatrice plutôt que par IP (IP souvent partagées).
+//
+// ⚠️ Nécessite d'activer « Anonymous sign-ins » dans Supabase (Auth → Settings).
+// Si ce n'est pas activé (ou en cas d'erreur réseau), on échoue en silence et
+// tout continue de fonctionner avec la clé anon publique — jamais de blocage.
+let anonSessionPromise: Promise<string | null> | null = null;
+
+const requestAnonSession = async (): Promise<string | null> => {
+  if (!supabaseConfig.isConfigured) {
+    return null;
+  }
+  try {
+    const { data: existing } = await supabase.auth.getSession();
+    if (existing.session?.access_token) {
+      return existing.session.access_token;
+    }
+    const { data, error } = await supabase.auth.signInAnonymously();
+    if (error || !data.session?.access_token) {
+      return null;
+    }
+    return data.session.access_token;
+  } catch {
+    return null;
+  }
+};
+
+/**
+ * Jeton de la session anonyme, créée au besoin (tentative mémoïsée). Null si
+ * l'auth anonyme est indisponible : utiliser alors la clé anon publique.
+ */
+export const ensureAnonSession = (): Promise<string | null> => {
+  if (!anonSessionPromise) {
+    anonSessionPromise = requestAnonSession();
+  }
+  return anonSessionPromise;
+};
+
+/** Identifiant technique de la session anonyme, pour les demandes d'accès ou de suppression. */
+export const getAnonUserId = async (): Promise<string | null> => {
+  if (!supabaseConfig.isConfigured) return null;
+  try {
+    const { data } = await supabase.auth.getSession();
+    return data.session?.user?.id ?? null;
+  } catch {
+    return null;
+  }
+};
+
+/**
+ * Supprime le compte anonyme et toutes ses données côté serveur
+ * (fonction SQL delete_my_account), puis ferme la session sur l'appareil.
+ * Sans réseau, seule la session locale est fermée : les données serveur
+ * restantes sont purgées après 12 mois d'inactivité. Renvoie true si la
+ * suppression serveur a abouti.
+ */
+export const deleteMyAccount = async (): Promise<boolean> => {
+  if (!supabaseConfig.isConfigured) return false;
+  let deleted = false;
+  try {
+    const { data } = await supabase.auth.getSession();
+    if (data.session) {
+      const { error } = await supabase.rpc('delete_my_account');
+      deleted = !error;
+    }
+  } catch {
+    deleted = false;
+  }
+  try {
+    await supabase.auth.signOut({ scope: 'local' });
+  } catch {
+    // La session locale est de toute façon effacée avec le stockage.
+  }
+  anonSessionPromise = null;
+  return deleted;
+};

@@ -5,6 +5,13 @@ import { SafeAreaView, StyleSheet, Text, View } from 'react-native';
 import { colors } from '../constants/colors';
 import { useApp } from '../context/appcontext';
 import { LEGAL_ROUTES } from '../data/legalContent';
+import {
+  isConsentCurrent,
+  loadConsentRecord,
+  saveConsentRecord,
+  type ConsentRecord,
+  type ConsentScope,
+} from '../utils/consentRecord';
 import WelcomeScreen from './WelcomeScreen';
 
 export default function InitialFlowGate({ children }: { children: React.ReactNode }) {
@@ -12,32 +19,43 @@ export default function InitialFlowGate({ children }: { children: React.ReactNod
   const router = useRouter();
   const segments = useSegments();
   const isOnOnboardingRoute = segments[0] === 'onboarding';
-  // Les pages légales restent accessibles depuis l'onboarding (une fois le
-  // consentement donné) sans être renvoyées vers /onboarding/age. Avant le
-  // consentement en revanche, ces liens pointent vers le site public
-  // (WelcomeScreen ouvre canonicalUrl via Linking) : tant que hasConsented
-  // est faux, ce garde doit continuer à n'afficher que WelcomeScreen, y
-  // compris pour un accès direct/deep-link à /cgu ou /confidentialite.
+  // Après consentement, les pages légales restent accessibles pendant
+  // l'onboarding. Avant, seul WelcomeScreen s'affiche, même par deep link
+  // (les liens légaux ouvrent alors le site public).
   const isOnLegalRoute = LEGAL_ROUTES.includes(`/${segments.join('/')}` as (typeof LEGAL_ROUTES)[number]);
 
-  const enterApp = () => {
+  // Trace datée et versionnée des accords. undefined : lecture en cours.
+  const [consentRecord, setConsentRecord] = React.useState<ConsentRecord | null | undefined>(undefined);
+  React.useEffect(() => {
+    let active = true;
+    loadConsentRecord().then((record) => {
+      if (active) setConsentRecord(record);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const enterApp = async (scopes: ConsentScope[]) => {
+    setConsentRecord(await saveConsentRecord(scopes));
     setConsent(true);
     setHasSeenWelcome();
-    router.replace('/onboarding/age');
+    // Une utilisatrice déjà installée qui confirme une nouvelle version de la
+    // notice reste où elle était ; seul le premier lancement passe par l'accueil.
+    if (!isOnboarded) {
+      router.replace('/onboarding/age');
+    }
   };
 
-  // Le profilage minimal (âge, objectifs...) doit se faire au premier
-  // lancement, une fois le consentement + l'écran de bienvenue passés.
-  // "Refaire l'onboarding" depuis SamaWér (components/MonEspace.tsx) navigue
-  // directement vers /onboarding/age sans repasser par ici, et isOnboarded
-  // reste vrai pendant ce parcours donc cet effet ne s'y déclenche pas.
+  // Onboarding au premier lancement, après consentement et bienvenue.
+  // « Refaire l'onboarding » (MonEspace.tsx) ne passe pas par cet effet.
   React.useEffect(() => {
     if (isLoaded && hasConsented && hasSeenWelcome && !isOnboarded && !isOnOnboardingRoute && !isOnLegalRoute) {
       router.replace('/onboarding/age');
     }
   }, [isLoaded, hasConsented, hasSeenWelcome, isOnboarded, isOnOnboardingRoute, isOnLegalRoute, router]);
 
-  if (!isLoaded) {
+  if (!isLoaded || consentRecord === undefined) {
     return (
       <SafeAreaView style={styles.safeArea}>
         <View style={styles.centered}>
@@ -48,7 +66,7 @@ export default function InitialFlowGate({ children }: { children: React.ReactNod
     );
   }
 
-  if (!hasConsented || !hasSeenWelcome) {
+  if (!hasConsented || !hasSeenWelcome || !isConsentCurrent(consentRecord)) {
     return <WelcomeScreen onEnter={enterApp} />;
   }
 

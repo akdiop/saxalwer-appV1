@@ -1,1 +1,1 @@
-export { default } from './pages/feedback';
+export { default } from '../screens/feedback';

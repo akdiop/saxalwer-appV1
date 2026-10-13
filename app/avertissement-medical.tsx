@@ -1,3 +1,3 @@
-import LegalScreen from './pages/legal';
+import LegalScreen from '../screens/legal';
 
 export default LegalScreen;

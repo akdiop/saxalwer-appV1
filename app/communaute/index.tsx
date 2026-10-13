@@ -319,7 +319,12 @@ export default function CommunityRoomsScreen() {
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.screen}>
         <View style={styles.header}>
-          <Pressable onPress={() => router.back()} style={styles.headerCircleButton}>
+          <Pressable
+            onPress={() => router.back()}
+            style={styles.headerCircleButton}
+            accessibilityRole="button"
+            accessibilityLabel={language === 'fr' ? 'Retour' : 'Dellu'}
+          >
             <Ionicons name="chevron-back" size={22} color={COMMUNITY_COLORS.beige} />
           </Pressable>
 
@@ -328,7 +333,12 @@ export default function CommunityRoomsScreen() {
             <Text style={styles.headerSubtitle}>{copy.subtitle}</Text>
           </View>
 
-          <Pressable onPress={() => setShowProfileSettings(true)} style={styles.headerCircleButtonCopper}>
+          <Pressable
+            onPress={() => setShowProfileSettings(true)}
+            style={styles.headerCircleButtonCopper}
+            accessibilityRole="button"
+            accessibilityLabel={language === 'fr' ? 'Réglages du profil' : 'Paramètres bu profil'}
+          >
             <Ionicons name="settings-outline" size={19} color={COMMUNITY_COLORS.warmWhite} />
           </Pressable>
 
@@ -336,6 +346,8 @@ export default function CommunityRoomsScreen() {
             <Pressable
               onPress={() => speak(copy.title)}
               style={[styles.headerCircleButtonCopper, styles.headerCircleButtonVoice]}
+              accessibilityRole="button"
+              accessibilityLabel={language === 'fr' ? 'Écouter le titre' : 'Dégluu tur bi'}
             >
               <Ionicons name="volume-high-outline" size={19} color={COMMUNITY_COLORS.warmWhite} />
             </Pressable>
@@ -362,6 +374,7 @@ export default function CommunityRoomsScreen() {
               iconName={communityHasRemoteApi ? 'cloud-offline-outline' : 'phone-portrait-outline'}
               accentColor={communityHasRemoteApi ? COMMUNITY_COLORS.copper : COMMUNITY_COLORS.deepGreen}
               style={styles.syncNotice}
+              liveRegion={isOffline}
             />
           ) : null}
 
@@ -514,7 +527,12 @@ export default function CommunityRoomsScreen() {
                   <Text style={styles.modalTitle}>{copy.profileTitle}</Text>
                   <Text style={styles.modalSubtitle}>{copy.profileDesc}</Text>
                 </View>
-                <Pressable onPress={() => setShowProfileSettings(false)} style={styles.modalCloseButton}>
+                <Pressable
+                  onPress={() => setShowProfileSettings(false)}
+                  style={styles.modalCloseButton}
+                  accessibilityRole="button"
+                  accessibilityLabel={language === 'fr' ? 'Fermer' : 'Tëj'}
+                >
                   <Ionicons name="close" size={20} color={COMMUNITY_COLORS.deepGreen} />
                 </Pressable>
               </View>
@@ -821,7 +839,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
   },
   signalLabel: {
-    color: 'rgba(74,47,39,0.62)',
+    color: 'rgba(74,47,39,0.72)',
     fontSize: 10,
     textTransform: 'uppercase',
     letterSpacing: 0.8,

@@ -163,7 +163,7 @@ const styles = StyleSheet.create({
     left: 24,
     right: 24,
     textAlign: 'center',
-    color: 'rgba(74,47,39,0.5)',
+    color: 'rgba(74,47,39,0.72)',
     fontSize: 12,
   },
 });

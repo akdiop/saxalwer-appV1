@@ -11,6 +11,8 @@ export interface GlossaryEntry {
 		| 'menstruation'
 		| 'fertilite'
 		| 'pathologie';
+	/** Date d'ajout (AAAA-MM-JJ) : affiche la vignette « Nouveau » 30 jours (utils/newContent.ts). */
+	addedAt?: string;
 }
 
 export const GLOSSARY: Record<string, GlossaryEntry> = {
@@ -190,8 +192,8 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 		category: 'contraception',
 	},
 	"contraception d'urgence": {
-		fr: "Méthode de contraception utilisée après un rapport sexuel non protégé. À prendre dans les 72 heures (pilule du lendemain). Ne remplace pas une contraception régulière.",
-		wo: 'Méthode contraception bu jëfandikoo ginnaaw rapport sexuel bu dul protéger. Jël ko ci 72 heures. Du remplacer contraception bu am.',
+		fr: "Méthode de contraception utilisée après un rapport sexuel non protégé. À prendre le plus vite possible : la pilule au lévonorgestrel est efficace jusqu'à 72 heures, celle à l'ulipristal acétate jusqu'à 120 heures, et le DIU au cuivre posé en urgence jusqu'à 5 jours (l'option la plus efficace). Ne remplace pas une contraception régulière.",
+		wo: "Méthode contraception bu jëfandikoo ginnaaw rapport sexuel bu dul protéger. Jël ko bu gaaw bu ci gën a jekk : pilule lévonorgestrel dafa efficace ba 72 waxtu, ulipristal acétate ba 120 waxtu, te DIU cuivre teg ci urgence ba 5 fan (mooy wàll bi gën a efficace). Du remplacer contraception bu am.",
 		category: 'contraception',
 	},
 	progestérone: {
@@ -459,9 +461,21 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 		wo: 'Feebar bu tissu utérus bi dox ci biti, bu def metti bu bëri ci weer gi. Man na yàq fertilité.',
 		category: 'pathologie',
 	},
+	'triple négatif': {
+		fr: "Forme de cancer du sein dont les cellules n'ont aucune des trois cibles des traitements hormonaux et ciblés. Plus agressive, elle touche plus souvent des femmes jeunes et les femmes noires.",
+		wo: "Xeetu cancer sein bu cellules yi amul benn ci ñetti cibles yi garab hormonaux ak ciblés di jëfe. Dafa gëna tar, te dafay gëna laal jigéen yu ndaw ak jigéen ñu ñuul.",
+		category: 'pathologie',
+		addedAt: '2026-10-08',
+	},
+	SMOP: {
+		fr: "Syndrome métabolique ovarien polyendocrinien, nouveau nom du SOPK depuis mai 2026. Trouble hormonal et métabolique pouvant causer cycles irréguliers, acné, prise de poids ou difficultés à ovuler.",
+		wo: 'Syndrome métabolique ovarien polyendocrinien, tur wu bees wu SOPK li dale mai 2026. Trouble hormonal ak métabolique bu mana def weer buy soppi, acné, yokkute tolluwaay walla jafe-jafe ci ovulation.',
+		category: 'pathologie',
+		addedAt: '2026-10-08',
+	},
 	SOPK: {
-		fr: "Syndrome des ovaires polykystiques. Trouble hormonal pouvant causer cycles irréguliers, acné, prise de poids ou difficultés à ovuler.",
-		wo: 'Syndrome des ovaires polykystiques. Trouble hormonal bu mana def weer buy soppi, acné, yokkute tolluwaay walla jafe-jafe ci ovulation.',
+		fr: "Ancien nom (syndrome des ovaires polykystiques) du SMOP, le syndrome métabolique ovarien polyendocrinien. Un diagnostic de SOPK reste valable : seul le nom change.",
+		wo: 'Tur wu njëkk (syndrome des ovaires polykystiques) wu SMOP, syndrome métabolique ovarien polyendocrinien. Diagnostic SOPK baax na rekk : tur wi rekk moo soppiku.',
 		category: 'pathologie',
 	},
 	adénomyose: {
@@ -513,6 +527,116 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 		fr: "Déséquilibre de la flore vaginale causant des pertes malodorantes. Ce n'est pas une IST. Se traite facilement avec un traitement approprié.",
 		wo: 'Déséquilibre ci flore vaginale bu def pertes bu sàmm. Du IST. Safaraat ko ak traitement bu baax.',
 		category: 'pathologie',
+	},
+	hystérectomie: {
+		fr: "Opération chirurgicale qui retire l'utérus. Proposée dans certains cas de fibromes, d'adénomyose ou de cancer, souvent après avoir essayé d'autres traitements.",
+		wo: 'Opération bu dindi utérus bi. Dañu ko digal ci yenn cas fibromes, adénomyose walla cancer, souvent ginnaaw ñu jéem yeneen garab.',
+		category: 'pathologie',
+	},
+	myomectomie: {
+		fr: "Opération qui retire uniquement les fibromes, en conservant l'utérus et la fertilité. Souvent préférée à l'hystérectomie chez les femmes qui veulent encore des enfants.",
+		wo: 'Opération bu dindi fibromes yi rekk, te des ak utérus bi ak fertilité. Souvent ñu koy digal ci lu wuute ak hystérectomie ngir jigéen yu bëgg am doom.',
+		category: 'pathologie',
+	},
+	mastite: {
+		fr: "Inflammation du sein, parfois infectée, qui touche surtout les femmes qui allaitent. Continuer d'allaiter aide à guérir.",
+		wo: 'Inflammation sino bi, léegi ak infection, buy laal souvent jigéen yiy nàmpal. Sax nàmpal dafay dimbali wér.',
+		category: 'pathologie',
+	},
+	bartholinite: {
+		fr: "Infection d'une petite glande à l'entrée du vagin (glande de Bartholin), qui provoque une grosseur douloureuse d'un seul côté. Se soigne bien avec des antibiotiques.",
+		wo: 'Infection glande bu ndaw ci buntu vagin bi (glande Bartholin), buy indi boul bu metti ci wenn wàll. Dafay faju bu baax ak antibiotiques.',
+		category: 'pathologie',
+	},
+	'streptocoque B': {
+		fr: "Bactérie fréquente, sans danger pour la femme, dépistée en fin de grossesse car elle peut se transmettre au bébé pendant l'accouchement.",
+		wo: 'Bactérie bu bari, amul danger ngir jigéen ji, ñu koy dépister ci mujjug gàtt ndax mën na jëloo waxambaane bi ci accouchement.',
+		category: 'grossesse',
+	},
+	péridurale: {
+		fr: "Anesthésie posée dans le bas du dos pour soulager la douleur pendant l'accouchement. Un choix personnel, jamais une obligation.",
+		wo: 'Anesthésie buñ teg ci suuf ginnaaw bi ngir soulage mettit accouchement. Tànn bu sa bopp la, du mukk obligation.',
+		category: 'grossesse',
+	},
+	'involution utérine': {
+		fr: "Processus par lequel l'utérus retrouve sa taille normale après l'accouchement, en général en 6 à 8 semaines.",
+		wo: "Processus bi utérus bi di dellusi taille-am bu normal ginnaaw accouchement, souvent ci 6 ba 8 semaine.",
+		category: 'grossesse',
+	},
+	'retour de couches': {
+		fr: "Retour des règles après l'accouchement, généralement entre 6 et 8 semaines, mais retardé en cas d'allaitement exclusif.",
+		wo: 'Dellusi règles yi ginnaaw accouchement, souvent diggante 6 ak 8 semaine, waaye dafay yeex su nga nàmpal rekk.',
+		category: 'grossesse',
+	},
+	macrosomie: {
+		fr: "Poids de naissance élevé chez le bébé, parfois lié à un diabète gestationnel mal équilibré. Peut compliquer l'accouchement.",
+		wo: 'Diis bu réy ci juddu waxambaane bi, léegi aju ci diabète gestationnel buñ topptoowul bu baax. Mën na jafe accouchement bi.',
+		category: 'grossesse',
+	},
+	cœlioscopie: {
+		fr: "Technique chirurgicale par petites incisions, avec une caméra, au lieu d'ouvrir largement le ventre. Récupération généralement plus rapide.",
+		wo: 'Technique chirurgical bu petites incisions, ak caméra, ci lu wuute ak ubbi biir bi bu yaatu. Récupération souvent gën a gaaw.',
+		category: 'general',
+	},
+	ocytocine: {
+		fr: "Hormone qui provoque les contractions de l'utérus, libérée naturellement pendant l'accouchement et l'allaitement.",
+		wo: "Hormone buy waral contractions utérus bi, buy génn naturellement ci accouchement ak nàmpal.",
+		category: 'general',
+	},
+	prolactine: {
+		fr: "Hormone qui stimule la production de lait maternel. Elle peut aussi retarder le retour des règles pendant l'allaitement exclusif.",
+		wo: 'Hormone buy jógloo production meew bu yaay ji. Mën na itam yeexal dellusi règles yi ci diirub nàmpal rekk.',
+		category: 'grossesse',
+	},
+	'analogues de la GnRH': {
+		fr: "Médicaments qui mettent temporairement en pause les hormones féminines, utilisés pour réduire des fibromes ou une adénomyose avant une opération.",
+		wo: 'Garab yuy taxaw diirub tuuti hormones jigéen yi, ñuy jëfandikoo ngir wàññi fibromes walla adénomyose balaa opération.',
+		category: 'pathologie',
+	},
+	'salpingo-ovariectomie': {
+		fr: "Ablation chirurgicale des trompes de Fallope et des ovaires, parfois réalisée en même temps qu'une hystérectomie.",
+		wo: 'Ablation chirurgical trompes de Fallope ak ovaires yi, léegi ñu koy def ci benn waxtu ak hystérectomie.',
+		category: 'pathologie',
+	},
+	cytomégalovirus: {
+		fr: "Virus fréquent et généralement sans danger chez l'adulte, mais à surveiller pendant la grossesse car il peut affecter le fœtus dans de rares cas.",
+		wo: 'Virus bu bari te souvent baax ci nit ku mag, waaye war na topptoo ci diirub gàtt ndax mën na laal fœtus bi ci cas yu néew.',
+		category: 'grossesse',
+	},
+	diastasis: {
+		fr: "Étirement des muscles abdominaux, le plus souvent après une grossesse. Se résout souvent avec des exercices de rééducation adaptés.",
+		wo: 'Étirement muscles abdominaux yi, souvent ginnaaw gàtt. Souvent dafay des ak exercices rééducation yu dëppóo.',
+		category: 'pathologie',
+	},
+	'utérus rétroversé': {
+		fr: "Utérus basculé vers l'arrière plutôt que vers l'avant. Une variante anatomique normale, présente chez 20 à 30% des femmes, sans conséquence sur la fertilité.",
+		wo: 'Utérus bu tëf ci ginnaaw ci lu wuute ak ci kanam. Variante anatomique bu normal la, am ci 20 ba 30% jigéen yi, amul effet ci fertilité.',
+		category: 'anatomie',
+	},
+	hystéroscopie: {
+		fr: "Examen à la caméra qui permet de voir, et parfois de traiter directement, l'intérieur de l'utérus, sans ouvrir le ventre.",
+		wo: 'Examen ak caméra buy may gis, ak léegi faj directement, biir utérus bi, amul ubbi biir bi.',
+		category: 'depistage',
+	},
+	'anneau vaginal': {
+		fr: "Petit anneau souple inséré dans le vagin, qui libère en continu des hormones contraceptives pendant 3 semaines, avant d'être retiré pour la semaine des règles.",
+		wo: 'Anneau bu nooy buñ dugal ci vagin bi, buy génne bu sax hormones contraception diirub 3 semaine, gën na dañu koy génne ngir semaine règles yi.',
+		category: 'contraception',
+	},
+	sénologie: {
+		fr: "Spécialité médicale consacrée aux maladies du sein, bénignes ou malignes — prévention, dépistage (mammographie, échographie) et traitement.",
+		wo: 'Spécialité médical bu aju ci maladies sein yi, bu baax walla bu bon — prévention, dépistage (mammographie, échographie) ak garab.',
+		category: 'general',
+	},
+	amniocentèse: {
+		fr: "Prélèvement d'un peu de liquide amniotique à travers le ventre, proposé en cas de grossesse à risque pour vérifier la santé du fœtus.",
+		wo: 'Prélèvement liquide amniotique jaar ci biir bi, ñu koy digal ci gàtt bu risque ngir seetal wér fœtus bi.',
+		category: 'grossesse',
+	},
+	conisation: {
+		fr: "Petite opération qui retire une partie du col de l'utérus en cas de cellules anormales détectées par un frottis. Préserve généralement la fertilité.",
+		wo: "Opération bu ndaw buy dindi wàllu col utérus bi su cellules yu anormal ame ci frottis. Souvent dafay des ak fertilité.",
+		category: 'depistage',
 	},
 
 	// === GÉNÉRAL ===
@@ -592,8 +716,8 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 		category: 'pathologie',
 	},
 	'ovaires polykystiques': {
-		fr: "Déséquilibre hormonal fréquent (SOPK) pouvant donner des règles irrégulières, de l'acné, une pilosité marquée ou des difficultés à concevoir. Se gère bien avec un suivi.",
-		wo: 'Jubadi bu hormones bu bare (SOPK) bu mën a joxe weer yu jubadi, acné, karaw bu ëpp walla jafe-jafe ci ëmb. Mën nañu ko yóbbu bu baax ak topptoo.',
+		fr: "Ancienne appellation du SMOP (ex-SOPK), un déséquilibre hormonal fréquent pouvant donner des règles irrégulières, de l'acné, une pilosité marquée ou des difficultés à concevoir. Se gère bien avec un suivi.",
+		wo: 'Tur wu njëkk wu SMOP (ex-SOPK), jubadi bu hormones bu bare bu mën a joxe weer yu jubadi, acné, karaw bu ëpp walla jafe-jafe ci ëmb. Mën nañu ko yóbbu bu baax ak topptoo.',
 		category: 'pathologie',
 	},
 	papillomavirus: {
@@ -686,6 +810,187 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 		fr: "Nombre d'ovules encore présents dans les ovaires. Elle diminue naturellement avec l'âge, surtout après 35 ans.",
 		wo: 'Lim u ovules yi des ci ovaires yi. Dafay wàññiku ak at yi, rawatina ginnaaw 35 at.',
 		category: 'fertilite',
+	},
+	// === Ajouts du 2026-10-12 : termes employés dans les articles récents (audit du glossaire) ===
+	"gynécologue": {
+		fr: "Médecin spécialiste de l'appareil génital féminin : contraception, grossesse, dépistage des cancers, ménopause. Pour le suivi courant, une sage-femme peut aussi te recevoir.",
+		wo: "Dokkeer bu xamle ci wér-gi-yaramu jigéen : contraception, grossesse, dépistage cancers, ménopause. Ngir topptoo bu bés bu nekk, sage-femme mën na la itam gis.",
+		category: 'general',
+		addedAt: '2026-10-12',
+	},
+	"anesthésie": {
+		fr: "Technique médicale qui supprime la douleur pendant un soin ou une opération. Elle peut être locale (une petite zone), locorégionale (comme la péridurale) ou générale (on dort pendant l'intervention).",
+		wo: "Pexe ci médecine buy far metit bi bu ñuy faj walla operé. Mën na nekk locale (benn bérab bu ndaw), locorégionale (ni péridurale) walla générale (dangay nelaw ci operation bi).",
+		category: 'general',
+		addedAt: '2026-10-12',
+	},
+	"insuline": {
+		fr: "Hormone produite par le pancréas qui fait entrer le sucre du sang dans les cellules. Quand elle manque ou agit mal, la glycémie monte : c'est le diabète.",
+		wo: "Hormone bu pancréas di def, buy dugal sukkar bu nekk ci deret ci biir cellules yi. Su ñàkkee walla mu liggéeyul bu baax, glycémie dafay yéeg : mooy diabète.",
+		category: 'pathologie',
+		addedAt: '2026-10-12',
+	},
+	"résistance à l'insuline": {
+		fr: "Le corps réagit moins bien à l'insuline et doit en fabriquer davantage pour garder une glycémie normale. Fréquente dans le SMOP, elle augmente le risque de diabète de type 2 ; l'activité physique et l'alimentation aident beaucoup.",
+		wo: "Yaram bi déggul bu baax insuline, te war na def bu ëpp ngir glycémie des ci dayo. Dafay faral am ci SMOP, te dafay yokk risque diabète type 2 ; dox, yengu yaram ak lekk bu baax dañuy dimbali lool.",
+		category: 'pathologie',
+		addedAt: '2026-10-12',
+	},
+	"glycémie": {
+		fr: "Taux de sucre dans le sang, mesuré par une prise de sang ou au bout du doigt. Elle est surveillée notamment pendant la grossesse (diabète gestationnel) et dans le SMOP.",
+		wo: "Dayob sukkar ci deret, ñuy ko natt ci jël deret walla ci cati baaraam. Ñu ngi koy topp rawatina ci grossesse (diabète gestationnel) ak ci SMOP.",
+		category: 'general',
+		addedAt: '2026-10-12',
+	},
+	"œstrogènes": {
+		fr: "Principales hormones féminines, produites surtout par les ovaires. Elles règlent le cycle, préparent l'endomètre et protègent les os ; leur baisse à la ménopause explique notamment les bouffées de chaleur.",
+		wo: "Hormones yu mag yu jigéen, ovaires yi ñoo leen di gëna def. Ñoo yor cycle bi, di waajal endomètre bi te di aar yax yi ; seen wàññiku ci ménopause moo indi bouffées de chaleur.",
+		category: 'general',
+		addedAt: '2026-10-12',
+	},
+	"androgènes": {
+		fr: "Hormones dites « masculines » (comme la testostérone), présentes aussi en petite quantité chez la femme. Leur excès, fréquent dans le SMOP, peut donner de l'acné, une pilosité plus importante ou une chute de cheveux.",
+		wo: "Hormones yu ñuy wax « yu góor » (ni testostérone), am nañu itam tuuti ci jigéen. Bu ñu ëppee, lu faral am ci SMOP, mën nañu indi acné, kawar bu bari ci yaram walla kawar buy rot.",
+		category: 'general',
+		addedAt: '2026-10-12',
+	},
+	"follicule": {
+		fr: "Petite poche de l'ovaire qui contient un ovule en train de mûrir. Chaque cycle, l'un d'eux libère un ovule lors de l'ovulation. Dans le SMOP, de nombreux petits follicules immatures s'accumulent : ce ne sont pas des kystes.",
+		wo: "Ndaw poche ci ovaire bi buy yor ovule buy ñor. Cycle bu nekk, benn ci ñoom dafay génne ovule ci ovulation. Ci SMOP, follicules yu ndaw yu bari yu ñorul dañuy dajaloo : du ay kystes.",
+		category: 'fertilite',
+		addedAt: '2026-10-12',
+	},
+	"bouffées de chaleur": {
+		fr: "Sensation soudaine de chaleur intense au visage, au cou et à la poitrine, souvent avec rougeur et sueurs, qui dure quelques minutes. Très fréquentes autour de la ménopause, elles sont liées à la baisse des œstrogènes.",
+		wo: "Tàng bu bari buy ñëw ci saa si ci kanam, baat ak dënn, faral ak xonq ak tooy, buy yàgg ay minit. Dañuy bari lool ci ménopause, ndax œstrogènes yi dañuy wàññiku.",
+		category: 'general',
+		addedAt: '2026-10-12',
+	},
+	"antibiotique": {
+		fr: "Médicament qui tue ou bloque les bactéries. Il n'agit pas contre les virus (rhume, grippe). Il faut prendre tout le traitement prescrit, même si l'on va mieux, pour éviter que les bactéries deviennent résistantes.",
+		wo: "Garab buy rey walla tere bactéries yi. Du liggéey ci virus yi (rhume, grippe). War nga jël traitement bi ñu la bindal ba mu jeex, bu sax nga gën a baax, ngir bactéries yi bañ a nangu garab bi.",
+		category: 'general',
+		addedAt: '2026-10-12',
+	},
+	"rééducation périnéale": {
+		fr: "Séances d'exercices, souvent avec une sage-femme ou un kinésithérapeute, pour renforcer les muscles du périnée après l'accouchement. Elle aide à prévenir les fuites urinaires et la descente d'organes.",
+		wo: "Ay séances exercices, faral ak sage-femme walla kinésithérapeute, ngir dëgëral muscles périnée bi ginnaaw juddu. Dafay dimbali ngir moytu saw buy génn ak prolapsus.",
+		category: 'grossesse',
+		addedAt: '2026-10-12',
+	},
+	"liquide amniotique": {
+		fr: "Liquide qui entoure et protège le bébé dans l'utérus pendant la grossesse. La « perte des eaux » correspond à son écoulement : elle doit toujours amener à consulter.",
+		wo: "Ndox mi wër xale bi te di ko aar ci biir utérus bi ci grossesse. « Perte des eaux » mooy bu muy génn : war na la indi ci consultation saa yu nekk.",
+		category: 'grossesse',
+		addedAt: '2026-10-12',
+	},
+	"couveuse": {
+		fr: "Lit fermé et chauffé (incubateur) où l'on place un bébé né trop tôt ou fragile pour le garder au chaud et le surveiller. La méthode « peau à peau » (dite kangourou) la complète ou la remplace parfois.",
+		wo: "Lal bu tëju te tàng (incubateur) fu ñuy def xale bu juddu balaa waxtu walla bu néew doole, ngir mu tàng te ñu topp ko. Pexe « peau à peau » (kangourou) mën na ko dimbali walla wuutu ko.",
+		category: 'grossesse',
+		addedAt: '2026-10-12',
+	},
+	"ligature des trompes": {
+		fr: "Intervention chirurgicale qui ferme ou coupe les trompes de Fallope pour empêcher une grossesse de façon définitive. Elle est considérée comme irréversible : la décision se prend librement, sans pression, après une information complète.",
+		wo: "Operation buy tëj walla dagg trompes de Fallope yi ngir tere grossesse ba fàww. Ñu ngi koy jàppe ni lu mënul dellu ginnaaw : decision bi dañu koy jël ci sa coobare, kenn du la ci bësal, ginnaaw ba nga xam lépp.",
+		category: 'contraception',
+		addedAt: '2026-10-12',
+	},
+	"BRCA": {
+		fr: "Gènes (BRCA1 et BRCA2) dont certaines mutations héréditaires augmentent fortement le risque de cancer du sein et de l'ovaire. Un test génétique peut être proposé quand plusieurs proches ont eu ces cancers.",
+		wo: "Gènes (BRCA1 ak BRCA2) yu am ay mutations yuy jóge ci njaboot, yuy yokk lool risque cancer sein ak ovaire. Test génétique mën nañu ko la digal su fekkee ay mbokk am nañu cancers yii.",
+		category: 'pathologie',
+		addedAt: '2026-10-12',
+	},
+	"consultation prénatale": {
+		fr: "Rendez-vous de suivi pendant la grossesse (CPN) avec une sage-femme ou un médecin : examen, tension, analyses, échographies, conseils. L'OMS recommande au moins 8 contacts pendant la grossesse.",
+		wo: "Rendez-vous ngir topp grossesse bi (CPN) ak sage-femme walla dokkeer : seetukaay, tension, analyses, échographies, ndigal. OMS dafa digal lu mu néew néew 8 yoon ci grossesse bi.",
+		category: 'grossesse',
+		addedAt: '2026-10-12',
+	},
+	"tumeur": {
+		fr: "Masse formée par des cellules qui se multiplient de façon anormale. Elle peut être bénigne (non cancéreuse, comme un fibrome) ou maligne (un cancer) : seuls des examens permettent de le savoir.",
+		wo: "Mbooloo cellules yuy bari ci anam bu baaxul. Mën na nekk bénigne (du cancer, ni fibrome) walla maligne (cancer) : seetukaay yi rekk ñoo koy xamle.",
+		category: 'pathologie',
+		addedAt: '2026-10-12',
+	},
+	"dysplasie": {
+		fr: "Anomalie des cellules du col de l'utérus repérée au frottis ou à la colposcopie, le plus souvent due au HPV. Ce n'est pas un cancer : surveillée ou traitée à temps, elle n'évolue pas en cancer.",
+		wo: "Cellules yu col de l'utérus yu soppiku, yu ñu gis ci frottis walla colposcopie, faral ndax HPV. Du cancer : su ñu ko toppee walla ñu faj ko ci waxtu, du wépp ba nekk cancer.",
+		category: 'depistage',
+		addedAt: '2026-10-12',
+	},
+	"ménorragie": {
+		fr: "Règles anormalement abondantes ou longues (plus de 7 jours, ou protection à changer toutes les heures). Elles peuvent provoquer une anémie et méritent une consultation.",
+		wo: "Weer gu bari lool walla buy yàgg (lu ëpp 7 fan, walla soppi protection waxtu wu nekk). Mën na indi anémie, te war na nga seeti dokkeer.",
+		category: 'menstruation',
+		addedAt: '2026-10-12',
+	},
+	"acide folique": {
+		fr: "Vitamine B9, essentielle au développement du bébé. Prise idéalement avant la conception et en début de grossesse, elle réduit le risque de malformations de la colonne vertébrale.",
+		wo: "Vitamine B9, lu am solo ngir xale bi màgg. Bu ñu ko jëlee balaa ëmb ak ci ndoorteelu grossesse, dafay wàññi risque malformations ci colonne vertébrale.",
+		category: 'grossesse',
+		addedAt: '2026-10-12',
+	},
+	"incontinence urinaire": {
+		fr: "Fuites d'urine involontaires, fréquentes après un accouchement ou à la ménopause. Ce n'est pas une fatalité : la rééducation du périnée aide souvent beaucoup.",
+		wo: "Saw buy génn te bëggoo ko, lu faral am ginnaaw juddu walla ci ménopause. Du lu mënul a faju : rééducation périnée dafay faral dimbali lool.",
+		category: 'general',
+		addedAt: '2026-10-12',
+	},
+	"caryotype": {
+		fr: "Analyse des chromosomes d'une cellule, faite par exemple sur le liquide amniotique après une amniocentèse, pour rechercher une anomalie comme la trisomie 21.",
+		wo: "Analyse chromosomes yu cellule, ñu mën koy def ci liquide amniotique ginnaaw amniocentèse, ngir wut anomalie ni trisomie 21.",
+		category: 'grossesse',
+		addedAt: '2026-10-12',
+	},
+	"canal lactifère": {
+		fr: "Petit conduit du sein qui transporte le lait jusqu'au mamelon. Quand il se bouche, une zone devient dure et douloureuse ; mettre souvent le bébé au sein aide à le déboucher.",
+		wo: "Ndaw yoon ci sein bi buy yóbbu meew mi ba ci bopp sein bi. Su tëjee, benn bérab dafay dëgër te metti ; nàmpal xale bi léegi-léegi dafay dimbali ngir mu ubbiku.",
+		category: 'grossesse',
+		addedAt: '2026-10-12',
+	},
+	"ménopause chirurgicale": {
+		fr: "Ménopause provoquée par l'ablation des deux ovaires lors d'une opération. Les symptômes peuvent apparaître plus brutalement ; un suivi médical aide à les soulager.",
+		wo: "Ménopause buy ñëw ndax ñu dindi ñaari ovaires yi ci operation. Symptômes yi mën nañu ñëw ci saa si ; topptoo médical dafay dimbali ngir woyofal leen.",
+		category: 'pathologie',
+		addedAt: '2026-10-12',
+	},
+	"CMV": {
+		fr: "Abréviation de cytomégalovirus, un virus courant, généralement bénin, mais à surveiller pendant la grossesse.",
+		wo: "Turu gatt bu cytomégalovirus, virus bu bari, bu faral di woyof, waaye ñu war koy topp ci grossesse.",
+		category: 'grossesse',
+		addedAt: '2026-10-12',
+	},
+	"hCG": {
+		fr: "Hormone de grossesse, fabriquée par le placenta. C'est elle que détectent les tests de grossesse ; son dosage dans le sang sert aussi à surveiller une grossesse molaire.",
+		wo: "Hormone grossesse, placenta bi moo koy def. Mooy li test grossesse yi di gis ; natt ko ci deret dafay itam dimbali ngir topp grossesse molaire.",
+		category: 'grossesse',
+		addedAt: '2026-10-12',
+	},
+	"môle hydatiforme": {
+		fr: "Grossesse anormale où le tissu du futur placenta se développe en petites vésicules, sans bébé viable. Elle se traite par aspiration puis demande un suivi de l'hCG jusqu'à guérison.",
+		wo: "Grossesse bu baaxul fu der bi waroon a def placenta di màgg ni ay ndaw bulles, te amul xale bu mën a dund. Dañu koy faj ak aspiration, te war nañu topp hCG ba mu wér.",
+		category: 'grossesse',
+		addedAt: '2026-10-12',
+	},
+	"choriocarcinome": {
+		fr: "Cancer rare qui peut apparaître après une grossesse, le plus souvent une grossesse molaire. Repéré grâce au suivi de l'hCG, il guérit dans la grande majorité des cas avec une chimiothérapie.",
+		wo: "Cancer bu néew bu mën a feeñ ginnaaw grossesse, faral ginnaaw grossesse molaire. Bu ñu ko gisee ndax topp hCG, dafay wér ci li ëpp ak chimiothérapie.",
+		category: 'pathologie',
+		addedAt: '2026-10-12',
+	},
+	"lichen scléreux": {
+		fr: "Maladie de peau chronique de la vulve qui gratte et blanchit la peau. Ce n'est pas une infection ni une IST ; bien traitée par une crème à la cortisone et suivie, elle réduit le risque de cancer de la vulve.",
+		wo: "Feebaru der bu yàgg ci vulve buy xaw te di weexal der bi. Du infection te du IST ; bu ñu ko fajee bu baax ak crème cortisone te topp ko, dafay wàññi risque cancer vulve.",
+		category: 'pathologie',
+		addedAt: '2026-10-12',
+	},
+	"syndrome de Lynch": {
+		fr: "Prédisposition héréditaire qui augmente le risque de plusieurs cancers, notamment de l'endomètre, du côlon et de l'ovaire. Elle se recherche par un test génétique quand plusieurs proches ont eu ces cancers.",
+		wo: "Risque bu jóge ci njaboot buy yokk risque ay cancers, rawatina endomètre, côlon ak ovaire. Dañu koy wut ak test génétique su ay mbokk amoon cancers yii.",
+		category: 'pathologie',
+		addedAt: '2026-10-12',
 	},
 };
 

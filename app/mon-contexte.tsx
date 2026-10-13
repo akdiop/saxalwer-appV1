@@ -1,6 +1,6 @@
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import * as Speech from 'expo-speech';
+import { speak as speakFluent, stopSpeech } from '../utils/speech';
 import React from 'react';
 import {
 	Animated,
@@ -213,6 +213,18 @@ const COPY: Record<Language, Copy> = {
 	},
 };
 
+// Libellés lisibles des conditions de santé (stockées en codes par edit-profile).
+const HEALTH_CONDITION_LABELS: Record<string, { fr: string; wo: string }> = {
+	endometriosis: { fr: 'Endométriose', wo: 'Endométriose' },
+	sopk: { fr: 'SMOP (ex-SOPK)', wo: 'SMOP (ex-SOPK)' },
+	fibromes: { fr: 'Fibromes', wo: 'Fibromes' },
+	diabetes: { fr: 'Diabète', wo: 'Diabète' },
+	hypertension: { fr: 'Hypertension', wo: 'Hypertension' },
+	drepanocytose: { fr: 'Drépanocytose', wo: 'Drépanocytose' },
+	thyroid: { fr: 'Trouble thyroïdien', wo: 'Jafe-jafe thyroïde' },
+	anemia: { fr: 'Anémie', wo: 'Anémie' },
+};
+
 const LIFE_FIELD_META = [
 	{ key: 'ageRange', icon: 'calendar-outline', emoji: '🕊️' },
 	{ key: 'livingContext', icon: 'home-outline', emoji: '🏠' },
@@ -286,6 +298,32 @@ function getLocalizedValue(language: Language, key: string, value: unknown, copy
 			always: { fr: 'Toujours', wo: 'Saa su nekk' },
 			sometimes: { fr: 'Parfois', wo: 'Yenn saa' },
 			never: { fr: 'Jamais', wo: 'Mukku' },
+		},
+		// Champs de profil stockés sous forme de codes (SelectField d'edit-profile) :
+		// sans ces libellés, "Profil estimé" affichait le code brut en minuscules
+		// (« single », « yes », « muslim »...) au lieu d'un texte lisible.
+		maritalStatus: {
+			single: { fr: 'Célibataire', wo: 'Jiggeen rekk' },
+			married: { fr: 'Mariée', wo: 'Sey na' },
+			divorced: { fr: 'Divorcée', wo: 'Facce na' },
+			widow: { fr: 'Veuve', wo: 'Neew jekker' },
+			couple: { fr: 'En couple', wo: 'Am na jekker' },
+			'prefer-not-say': { fr: 'Préfère ne pas dire', wo: 'Begguma wax' },
+		},
+		desireChildren: {
+			yes: { fr: "Oui, j'aimerais", wo: 'Waaw, begg naa' },
+			'yes-soon': { fr: 'Oui, bientôt', wo: 'Waaw, ci kanam' },
+			no: { fr: 'Non', wo: 'Deet' },
+			maybe: { fr: 'Peut-être un jour', wo: 'Xam-xamu, benn bes' },
+			'prefer-not-say': { fr: 'Préfère ne pas dire', wo: 'Begguma wax' },
+		},
+		religiousFaith: {
+			muslim: { fr: 'Musulmane', wo: 'Muslim' },
+			christian: { fr: 'Chrétienne', wo: 'Chretien' },
+			traditional: { fr: 'Religion traditionnelle', wo: 'Degg-degg bu mbokk' },
+			spiritual: { fr: 'Spirituelle', wo: 'Spirituel' },
+			none: { fr: 'Aucune', wo: 'Amul' },
+			'prefer-not-say': { fr: 'Préfère ne pas dire', wo: 'Begguma wax' },
 		},
 	};
 
@@ -365,14 +403,14 @@ export function MonContexteBody() {
 				? 'Mon contexte. Retrouve ici tes réglages de vie, de confidentialité et ton profil estimé.'
 				: 'Sama contexte. Fii nga mën a gis sa réglages dund, sutura ak profil bi ñu xalaat.';
 
-		Speech.stop();
-		Speech.speak(speechText, {
-			language: language === 'fr' ? 'fr-FR' : 'fr-SN',
+		stopSpeech();
+		speakFluent(speechText, {
+			wo: language !== 'fr',
 			rate: 0.92,
 		});
 
 		return () => {
-			Speech.stop();
+			stopSpeech();
 		};
 	}, [language, oralMode]);
 
@@ -386,9 +424,9 @@ export function MonContexteBody() {
 		audioPreference: getLocalizedValue(language, 'audioPreference', personalization.audioPreference, copy),
 		needsSupport: getLocalizedValue(language, 'needsSupport', personalization.needsSupport, copy),
 		personality: userProfile.personality || copy.labels.notSet,
-		maritalStatus: userProfile.maritalStatus || copy.labels.notSet,
-		religiousFaith: userProfile.religiousFaith || copy.labels.notSet,
-		desireChildren: userProfile.desireChildren || copy.labels.notSet,
+		maritalStatus: getLocalizedValue(language, 'maritalStatus', userProfile.maritalStatus, copy),
+		religiousFaith: getLocalizedValue(language, 'religiousFaith', userProfile.religiousFaith, copy),
+		desireChildren: getLocalizedValue(language, 'desireChildren', userProfile.desireChildren, copy),
 		contraception: userProfile.contraceptionActive
 			? userProfile.contraceptionMethod || (language === 'fr' ? 'Méthode active' : 'Méthode bi dox na')
 			: language === 'fr'
@@ -396,7 +434,9 @@ export function MonContexteBody() {
 				: 'Amul méthode buy dox',
 		healthConditions:
 			userProfile.healthConditions.length > 0
-				? userProfile.healthConditions.join(language === 'fr' ? ', ' : ' • ')
+				? userProfile.healthConditions
+						.map((code) => HEALTH_CONDITION_LABELS[code]?.[language] ?? code)
+						.join(language === 'fr' ? ', ' : ' • ')
 				: copy.labels.notSet,
 		sensitiveLevel:
 			sensitiveOrientation.level === 'surveillance'
@@ -472,10 +512,13 @@ export function MonContexteBody() {
 						<Text style={styles.heroSubtitle}>{copy.subtitle}</Text>
 					</View>
 					<View style={styles.heroMetaWrap}>
-						<View style={[styles.statusPill, discreteMode ? styles.statusPillActive : null]}>
-							<Text style={[styles.statusPillText, discreteMode ? styles.statusPillTextActive : null]}>
-								{discreteMode ? copy.labels.active : copy.labels.inactive}
-							</Text>
+						<View style={styles.heroMetaGroup}>
+							<Text style={styles.heroMetaLabel}>{copy.sections.discrete}</Text>
+							<View style={[styles.statusPill, discreteMode ? styles.statusPillActive : null]}>
+								<Text style={[styles.statusPillText, discreteMode ? styles.statusPillTextActive : null]}>
+									{discreteMode ? copy.labels.active : copy.labels.inactive}
+								</Text>
+							</View>
 						</View>
 						{oralMode ? (
 							<Text style={styles.heroMetaText}>{copy.labels.oral}</Text>
@@ -575,6 +618,12 @@ export function MonContexteBody() {
 							value={localizedValues[item.key]}
 							index={index + 2}
 							progress={entrance}
+							onEdit={() => router.push('/edit-profile' as never)}
+							editLabel={
+								language === 'wo'
+									? `Soppi ${copy.values[item.key]}`
+									: `Modifier ${copy.values[item.key]}`
+							}
 						/>
 					))}
 				</View>
@@ -648,6 +697,8 @@ function ValueCard({
 	index,
 	progress,
 	style,
+	onEdit,
+	editLabel,
 }: {
 	icon: keyof typeof Ionicons.glyphMap;
 	emoji?: string;
@@ -657,6 +708,8 @@ function ValueCard({
 	index: number;
 	progress: Animated.Value;
 	style: unknown;
+	onEdit?: () => void;
+	editLabel?: string;
 }) {
 	return (
 		<Animated.View
@@ -680,6 +733,17 @@ function ValueCard({
 					<Ionicons name={icon} size={18} color={BASE.terracotta} />
 				</View>
 				{emoji ? <Text style={styles.cardEmoji}>{emoji}</Text> : null}
+				{onEdit ? (
+					<Pressable
+						onPress={onEdit}
+						style={styles.cardEditBtn}
+						hitSlop={8}
+						accessibilityRole="button"
+						accessibilityLabel={editLabel || label}
+					>
+						<Ionicons name="pencil" size={13} color={BASE.terracotta} />
+					</Pressable>
+				) : null}
 			</View>
 			<Text style={styles.cardLabel}>{label}</Text>
 			<Text style={styles.cardValue}>{value}</Text>
@@ -765,6 +829,16 @@ const styles = StyleSheet.create({
 		fontWeight: '600',
 		color: BASE.deepGreen,
 	},
+	heroMetaGroup: {
+		flexDirection: 'row',
+		alignItems: 'center',
+		gap: 8,
+	},
+	heroMetaLabel: {
+		fontSize: 11,
+		fontWeight: '600',
+		color: 'rgba(74,47,39,0.55)',
+	},
 	statusPill: {
 		paddingHorizontal: 12,
 		paddingVertical: 6,
@@ -830,6 +904,14 @@ const styles = StyleSheet.create({
 	},
 	cardEmoji: {
 		fontSize: 18,
+	},
+	cardEditBtn: {
+		width: 26,
+		height: 26,
+		borderRadius: 13,
+		alignItems: 'center',
+		justifyContent: 'center',
+		backgroundColor: 'rgba(166,93,64,0.1)',
 	},
 	cardLabel: {
 		fontSize: 13,

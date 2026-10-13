@@ -86,6 +86,8 @@ export function HorizontalScroll({
             { borderColor: `${arrowColor}33` },
             pressed && styles.arrowPressed,
           ]}
+          accessibilityRole="button"
+          accessibilityLabel="Défiler vers la gauche"
         >
           <Feather name="chevron-left" size={18} color={arrowColor} />
         </Pressable>
@@ -126,6 +128,8 @@ export function HorizontalScroll({
             { borderColor: `${arrowColor}33` },
             pressed && styles.arrowPressed,
           ]}
+          accessibilityRole="button"
+          accessibilityLabel="Défiler vers la droite"
         >
           <Feather name="chevron-right" size={18} color={arrowColor} />
         </Pressable>

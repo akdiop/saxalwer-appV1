@@ -5,12 +5,15 @@ import { colors } from '../constants/colors';
 interface VerifiedBadgeProps {
   size?: 'small' | 'medium' | 'large';
   status?: 'verified' | 'pending';
+  /** Force le texte affiché (ex. pour le wolof) au lieu du libellé FR par défaut. */
+  label?: string;
   style?: any;
 }
 
 export default function VerifiedBadge({
   size = 'small',
   status = 'verified',
+  label,
   style,
 }: VerifiedBadgeProps) {
   const sizeConfig = {
@@ -48,7 +51,7 @@ export default function VerifiedBadge({
           { fontSize: config.fontSize },
         ]}
       >
-        {isPending ? 'En vérification' : 'Vérifié'}
+        {label ?? (isPending ? 'En vérification' : 'Vérifié')}
       </Text>
     </View>
   );

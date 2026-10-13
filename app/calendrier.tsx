@@ -1,1 +1,1 @@
-export { default } from './pages/calendrier';
+export { default } from '../screens/calendrier';

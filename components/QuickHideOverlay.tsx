@@ -53,9 +53,9 @@ export default function QuickHideOverlay() {
     setQuickHideActive(false);
   };
 
-  const handleVerify = () => {
+  const handleVerify = async () => {
     if (code.trim().length !== 4) return;
-    if (verifyAppLockCode(code)) {
+    if (await verifyAppLockCode(code.trim())) {
       setQuickHideActive(false);
       resetPrompt();
     } else {

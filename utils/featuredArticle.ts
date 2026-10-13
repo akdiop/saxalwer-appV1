@@ -9,7 +9,7 @@ const AGE_BUCKET_MIDPOINT: Record<string, number> = {
 	'50+': 55,
 };
 
-function ageRangeMatches(ageRange: string, selectedAge: string | null): boolean {
+export function ageRangeMatches(ageRange: string, selectedAge: string | null): boolean {
 	if (ageRange === 'all' || !selectedAge) return true;
 	const midpoint = AGE_BUCKET_MIDPOINT[selectedAge];
 	if (midpoint === undefined) return true;
@@ -23,18 +23,14 @@ function ageRangeMatches(ageRange: string, selectedAge: string | null): boolean 
 	return true;
 }
 
-function dayOfYear(date: Date): number {
+export function dayOfYear(date: Date): number {
 	const start = new Date(date.getFullYear(), 0, 0);
 	return Math.floor((date.getTime() - start.getTime()) / 86400000);
 }
 
 /**
- * Choisit l'article "À lire en ce moment" parmi les articles marqués
- * `featured`. Priorise ceux qui correspondent à la situation de vie et à la
- * tranche d'âge de la personne, puis fait tourner le choix chaque jour au
- * sein de ce sous-ensemble (ou de tous les articles vedettes si aucun ne
- * correspond), pour que la mise en avant ne reste jamais figée sur le même
- * article — contrairement à un simple `.find(a => a.featured)`.
+ * Choisit l'article « À lire en ce moment » parmi les articles `featured`,
+ * en priorisant situation de vie et tranche d'âge, avec rotation quotidienne.
  */
 export function pickFeaturedArticle(
 	articles: Article[],

@@ -1,1 +1,1 @@
-export { default } from './pages/journal';
+export { default } from '../screens/journal';

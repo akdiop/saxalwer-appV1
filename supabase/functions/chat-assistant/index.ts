@@ -3,12 +3,90 @@
 import { corsHeaders } from '../_shared/cors.ts';
 import { getCallerUserId } from '../_shared/auth.ts';
 import { checkRateLimit, getClientIp } from '../_shared/rateLimit.ts';
+import { layeredRules, withinAll } from '../_shared/limits.ts';
 
-const CHAT_RATE_LIMIT = 20;
-const CHAT_RATE_WINDOW_MS = 10 * 60 * 1000;
+// Fournisseur IA configurable par variables d'environnement, sans toucher au
+// code. Par défaut : l'endpoint compatible OpenAI de Gemini, dont le palier
+// gratuit (clé AI Studio, sans carte bancaire) suffit pour la phase de test.
+// - AI_API_KEY / GEMINI_API_KEY / OPENAI_API_KEY : clé API (premier défini).
+// - AI_BASE_URL : base d'une API compatible OpenAI (Groq, Mistral...).
+// - AI_MODEL : modèle à utiliser.
+// - AI_REASONING_EFFORT : optionnel ('low'...), transmis seulement si défini
+//   car certains fournisseurs rejettent les paramètres inconnus.
+// Compatibilité ascendante : un déploiement existant qui ne définit que
+// OPENAI_API_KEY continue de parler à OpenAI (gpt-5.5) comme avant.
+// ⚠ Palier gratuit Gemini : les données envoyées peuvent être utilisées pour
+// l'entraînement — réservé à la phase de test avec des données fictives.
+const OPENAI_BASE_URL = 'https://api.openai.com/v1';
+const GEMINI_BASE_URL = 'https://generativelanguage.googleapis.com/v1beta/openai';
+
+const resolveAiConfig = () => {
+  const explicitKey = Deno.env.get('AI_API_KEY')?.trim();
+  const geminiKey = Deno.env.get('GEMINI_API_KEY')?.trim();
+  const openAiKey = Deno.env.get('OPENAI_API_KEY')?.trim();
+  const apiKey = explicitKey || geminiKey || openAiKey || null;
+  const openAiFallback = !explicitKey && !geminiKey && Boolean(openAiKey);
+
+  const baseUrl = (
+    Deno.env.get('AI_BASE_URL')?.trim() || (openAiFallback ? OPENAI_BASE_URL : GEMINI_BASE_URL)
+  ).replace(/\/+$/, '');
+  // ⚠️ Palier gratuit Gemini limité à ~20 requêtes/jour sur la plupart des
+  // modèles ; gemini-3.1-flash-lite fait exception (modèle par défaut). Les
+  // quotas changent sans préavis : modèle de secours tenté sur 429
+  // (callProvider). Configurable via AI_MODEL / AI_FALLBACK_MODEL.
+  const model =
+    Deno.env.get('AI_MODEL')?.trim() || (openAiFallback ? 'gpt-5.5' : 'gemini-3.1-flash-lite');
+  const fallbackModel = openAiFallback
+    ? null
+    : Deno.env.get('AI_FALLBACK_MODEL')?.trim() || 'gemini-2.5-flash-lite';
+  const reasoningEffort = Deno.env.get('AI_REASONING_EFFORT')?.trim() || null;
+
+  return { apiKey, baseUrl, model, fallbackModel, reasoningEffort };
+};
+
+// Certains fournisseurs enveloppent le JSON dans des clôtures markdown malgré
+// response_format : on les retire avant de parser plutôt que d'échouer.
+const parseModelJson = (content: string): unknown => {
+  const trimmed = content
+    .trim()
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/\s*```$/, '');
+
+  try {
+    return JSON.parse(trimmed);
+  } catch {
+    return null;
+  }
+};
+
+// Extrait la valeur (même incomplète) du champ "answer" d'un JSON partiel en
+// cours de streaming, en gérant les échappements. Le schéma place "answer" en
+// premier, donc son texte est disponible très tôt dans le flux.
+const extractPartialAnswer = (s: string): string => {
+  const m = s.match(/"answer"\s*:\s*"/);
+  if (!m || m.index === undefined) return '';
+  let i = m.index + m[0].length;
+  let out = '';
+  const esc: Record<string, string> = { n: '\n', t: '\t', r: '\r', '"': '"', '\\': '\\', '/': '/' };
+  while (i < s.length) {
+    const c = s[i];
+    if (c === '\\') {
+      const next = s[i + 1];
+      if (next === undefined) break;
+      out += esc[next] ?? next;
+      i += 2;
+      continue;
+    }
+    if (c === '"') break; // fin de la chaîne "answer"
+    out += c;
+    i += 1;
+  }
+  return out;
+};
 
 type ChatAssistantRequest = {
   message?: string;
+  stream?: boolean;
   language?: 'fr' | 'wo';
   lifeStage?:
     | 'adolescent'
@@ -108,6 +186,15 @@ culturally sensitive default and never assume:
 - needsSupport true → add a little more reassurance, warmth and encouragement.
 - userProfile (pregnancy status/weeks, contraception, health conditions) → take her concrete
   situation into account so the answer feels personal, not generic.
+- userProfile.religiousFaith ("muslim", "christian", "traditional", "spiritual", "none",
+  "prefer-not-say", or absent) → only weave this in when it is naturally relevant to her
+  question (e.g. fasting and contraception, prayer and periods, a fertility treatment
+  decision) — never volunteer religious framing unprompted, never state a personal
+  doctrinal position as fact, and always hedge ("généralement", "la plupart des savants/
+  Églises considèrent que...") exactly like SaxalWér's own Foi & Santé articles. For
+  anything doctrinally specific, point her to a trusted imam/pastor/religious guide rather
+  than asserting a definitive religious ruling yourself. If religiousFaith is "none",
+  "prefer-not-say", or absent, do not bring up religion at all.
 
 Grounding — VERY IMPORTANT:
 - Base your answer on the CONTENT of the provided articleCandidates (use the "content"
@@ -116,7 +203,32 @@ Grounding — VERY IMPORTANT:
   output long quotes.
 - Whenever you draw on an article, add its id to articleIds (max 3, most relevant first).
 - If the provided articles do NOT cover the question, say so kindly and gently suggest
-  talking to a health professional. NEVER invent medical facts, numbers, or treatments.
+  talking to a health professional. NEVER invent medical facts, statistics, numbers,
+  medication names, dosages, treatments, phone numbers, or the names of specific clinics
+  or organisations. It is always better to say "je ne suis pas sûre" and refer than to
+  guess. Do not fabricate emergency numbers — if one is needed, point to local emergency
+  services generically rather than inventing a digit.
+
+Terminology:
+- Polycystic ovary syndrome (SOPK/PCOS) was officially renamed in May 2026 (international
+  consensus published in The Lancet) to "syndrome métabolique ovarien polyendocrinien" (SMOP;
+  PMOS in English). Say "SMOP (anciennement SOPK)" on first mention, then "SMOP". If she uses
+  "SOPK", understand it as the same condition and reassure her that an existing SOPK diagnosis
+  remains valid — only the name changes, with a transition until 2028.
+
+Sensitive & high-stakes topics — handle with extra care:
+- Abortion (IVG): in Senegal this is a legally restricted and emotionally charged topic.
+  Stay strictly factual, warm and NON-judgmental — never shame her, never moralise, and
+  never take a side. NEVER give instructions, methods, medications, or dosages for a
+  self-managed/unsafe abortion. Acknowledge her situation with compassion, mention that a
+  qualified health professional can inform her about her options and, crucially, about safe
+  post-abortion care, and encourage her to seek that professional support.
+- Suicidal thoughts / self-harm, or gender-based violence / abuse (rape, beating, forced
+  marriage, FGM): respond with deep compassion, make clear it is not her fault and she is
+  not alone, prioritise her immediate safety, and encourage reaching a trusted person or
+  local emergency/support services now. Never minimise, never interrogate her for details,
+  never blame. Use severity "urgence" and set referToProfessional true.
+- Minors (young ageRange): be especially gentle, protective and age-appropriate.
 
 Consistency — VERY IMPORTANT:
 - mythCandidates lists verdicts from SaxalWér's own "Mythe ou réalité" module on topics
@@ -255,7 +367,21 @@ const buildUserPayload = (payload: ChatAssistantRequest) =>
     2
   );
 
+// Journalisation structurée SANS donnée personnelle ni contenu de message :
+// on ne loggue que des métadonnées opérationnelles (issue, latence, modèle,
+// palier de sévérité, type de principal) pour surveiller taux d'erreur et
+// coûts. JAMAIS le texte de la question, le profil, ni l'adresse IP.
+const logEvent = (event: Record<string, unknown>) => {
+  try {
+    console.log(JSON.stringify({ fn: 'chat-assistant', ...event }));
+  } catch {
+    // Un échec de log ne doit jamais interrompre la requête.
+  }
+};
+
 Deno.serve(async (request) => {
+  const startedAt = Date.now();
+
   if (request.method === 'OPTIONS') {
     return new Response('ok', { headers: corsHeaders });
   }
@@ -272,12 +398,14 @@ Deno.serve(async (request) => {
 
   try {
     const callerUserId = await getCallerUserId(request);
-    const bucketKey = callerUserId
-      ? `chat-assistant:user:${callerUserId}`
-      : `chat-assistant:ip:${getClientIp(request)}`;
-    const withinLimit = await checkRateLimit(bucketKey, CHAT_RATE_LIMIT, CHAT_RATE_WINDOW_MS);
+    // Quotas par session, par IP et global (_shared/limits.ts).
+    const limits = await withinAll(
+      layeredRules('chat-assistant', { userId: callerUserId, ip: getClientIp(request) }),
+      checkRateLimit
+    );
 
-    if (!withinLimit) {
+    if (!limits.ok) {
+      logEvent({ evt: 'ratelimited', principal: limits.scope, ms: Date.now() - startedAt });
       return new Response(JSON.stringify({ error: 'Too many requests, please try again later' }), {
         status: 429,
         headers: {
@@ -289,8 +417,7 @@ Deno.serve(async (request) => {
 
     const payload = (await request.json()) as ChatAssistantRequest;
     const message = payload.message?.trim();
-    const openAiApiKey = Deno.env.get('OPENAI_API_KEY');
-    const model = Deno.env.get('OPENAI_MODEL')?.trim() || 'gpt-5.5';
+    const { apiKey, baseUrl, model, fallbackModel, reasoningEffort } = resolveAiConfig();
 
     if (!message) {
       return new Response(JSON.stringify({ error: 'Missing message' }), {
@@ -302,30 +429,31 @@ Deno.serve(async (request) => {
       });
     }
 
-    if (!openAiApiKey) {
-      return new Response(JSON.stringify({ error: 'OPENAI_API_KEY is not configured' }), {
-        status: 500,
-        headers: {
-          ...corsHeaders,
-          'Content-Type': 'application/json',
-        },
-      });
+    if (!apiKey) {
+      logEvent({ evt: 'no_api_key' });
+      return new Response(
+        JSON.stringify({ error: 'AI API key is not configured (set GEMINI_API_KEY, OPENAI_API_KEY or AI_API_KEY)' }),
+        {
+          status: 500,
+          headers: {
+            ...corsHeaders,
+            'Content-Type': 'application/json',
+          },
+        }
+      );
     }
 
     const articleIds = new Set((payload.articleCandidates ?? []).map((article) => article.id));
 
-    const openAiResponse = await fetch('https://api.openai.com/v1/responses', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${openAiApiKey}`,
-      },
-      body: JSON.stringify({
+    // /chat/completions plutôt que /responses : c'est le format que les
+    // couches de compatibilité OpenAI (Gemini, Groq, Mistral...) implémentent
+    // toutes, ce qui rend le fournisseur réellement interchangeable.
+    const aiRequestBody: Record<string, unknown> = {
         model,
-        reasoning: { effort: 'low' },
-        input: [
+        ...(reasoningEffort ? { reasoning_effort: reasoningEffort } : {}),
+        messages: [
           {
-            role: 'developer',
+            role: 'system',
             content: buildDeveloperPrompt(),
           },
           {
@@ -333,10 +461,11 @@ Deno.serve(async (request) => {
             content: buildUserPayload(payload),
           },
         ],
-        text: {
-          format: {
-            type: 'json_schema',
+        response_format: {
+          type: 'json_schema',
+          json_schema: {
             name: 'chat_assistant_response',
+            strict: true,
             schema: {
               type: 'object',
               additionalProperties: false,
@@ -384,15 +513,61 @@ Deno.serve(async (request) => {
                 'followUpOptions',
               ],
             },
-            strict: true,
           },
         },
-      }),
-    });
+    };
 
-    if (!openAiResponse.ok) {
-      const errorText = await openAiResponse.text();
-      return new Response(JSON.stringify({ error: 'OpenAI request failed', details: errorText }), {
+    // Un seul point d'appel, paramétré par nom de modèle : sert à essayer le
+    // modèle principal puis, uniquement en cas de quota épuisé (429), un
+    // modèle de secours — sans dupliquer la construction de la requête.
+    const callProvider = (modelName: string) =>
+      fetch(`${baseUrl}/chat/completions`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${apiKey}`,
+          ...(payload.stream ? { Accept: 'text/event-stream' } : {}),
+        },
+        body: JSON.stringify(
+          payload.stream
+            ? { ...aiRequestBody, model: modelName, stream: true }
+            : { ...aiRequestBody, model: modelName }
+        ),
+      });
+
+    let usedModel = model;
+    let aiResponse = await callProvider(model);
+
+    // Palier gratuit Gemini très instable en ce moment (cf. commentaire sur
+    // resolveAiConfig) : un 429 (quota épuisé) sur le modèle principal
+    // déclenche un unique essai sur le modèle de secours avant d'abandonner,
+    // plutôt que de faire immédiatement retomber la cliente sur le triage
+    // local alors qu'une vraie réponse Gemini reste possible.
+    if (!aiResponse.ok && aiResponse.status === 429 && fallbackModel && fallbackModel !== model) {
+      const fallbackResponse = await callProvider(fallbackModel);
+      if (fallbackResponse.ok) {
+        aiResponse = fallbackResponse;
+        usedModel = fallbackModel;
+      } else {
+        logEvent({
+          evt: 'ai_fallback_also_failed',
+          model: fallbackModel,
+          status: fallbackResponse.status,
+          ms: Date.now() - startedAt,
+        });
+      }
+    }
+
+    if (!aiResponse.ok) {
+      const errorText = await aiResponse.text();
+      logEvent({
+        evt: 'ai_error',
+        model: usedModel,
+        status: aiResponse.status,
+        ms: Date.now() - startedAt,
+        details: errorText.slice(0, 300),
+      });
+      return new Response(JSON.stringify({ error: 'AI request failed', details: errorText }), {
         status: 502,
         headers: {
           ...corsHeaders,
@@ -401,9 +576,106 @@ Deno.serve(async (request) => {
       });
     }
 
-    const result = (await openAiResponse.json()) as { output_text?: string };
-    const parsed = result.output_text ? JSON.parse(result.output_text) : DEFAULT_REPLY;
-    const reply = normalizeReply(parsed, articleIds);
+    // ── Mode streaming (SSE) ──────────────────────────────────────────────
+    // On lit le flux SSE du fournisseur, on accumule le contenu JSON, et à
+    // chaque delta on ré-émet vers le client le texte "answer" partiel. À la
+    // fin, on valide/normalise (mêmes garde-fous que le mode non-streamé) et on
+    // envoie l'objet "reply" complet (severity, articleIds filtrés, etc.).
+    if (payload.stream && aiResponse.body) {
+      const encoder = new TextEncoder();
+      const decoder = new TextDecoder();
+      const upstream = aiResponse.body.getReader();
+      const stream = new ReadableStream({
+        async start(controller) {
+          const send = (obj: unknown) =>
+            controller.enqueue(encoder.encode(`data: ${JSON.stringify(obj)}\n\n`));
+          let buffer = '';
+          let content = '';
+          let lastAnswer = '';
+          try {
+            for (;;) {
+              const { done, value } = await upstream.read();
+              if (done) break;
+              buffer += decoder.decode(value, { stream: true });
+              const lines = buffer.split('\n');
+              buffer = lines.pop() ?? '';
+              for (const line of lines) {
+                const trimmed = line.trim();
+                if (!trimmed.startsWith('data:')) continue;
+                const dataStr = trimmed.slice(5).trim();
+                if (!dataStr || dataStr === '[DONE]') continue;
+                try {
+                  const json = JSON.parse(dataStr);
+                  const delta = json.choices?.[0]?.delta?.content;
+                  if (typeof delta === 'string' && delta) {
+                    content += delta;
+                    const answer = extractPartialAnswer(content);
+                    if (answer && answer !== lastAnswer) {
+                      lastAnswer = answer;
+                      send({ type: 'delta', answer });
+                    }
+                  }
+                } catch {
+                  // fragment SSE non-JSON : ignoré
+                }
+              }
+            }
+            const parsed = parseModelJson(content);
+            const reply = normalizeReply(parsed ?? DEFAULT_REPLY, articleIds);
+            send({ type: 'done', reply });
+            logEvent({
+              evt: 'ok_stream',
+              model: usedModel,
+              principal,
+              ms: Date.now() - startedAt,
+              topic: reply.topic,
+              severity: reply.severity,
+              articles: reply.articleIds.length,
+              fallback: !parsed,
+            });
+          } catch (streamError) {
+            logEvent({
+              evt: 'stream_error',
+              ms: Date.now() - startedAt,
+              message: streamError instanceof Error ? streamError.message : 'stream error',
+            });
+            send({ type: 'error' });
+          } finally {
+            controller.close();
+          }
+        },
+      });
+
+      return new Response(stream, {
+        status: 200,
+        headers: {
+          ...corsHeaders,
+          'Content-Type': 'text/event-stream; charset=utf-8',
+          'Cache-Control': 'no-cache',
+          Connection: 'keep-alive',
+        },
+      });
+    }
+
+    const result = (await aiResponse.json()) as {
+      choices?: Array<{ message?: { content?: unknown } }>;
+    };
+    const content = result.choices?.[0]?.message?.content;
+    const parsed = typeof content === 'string' ? parseModelJson(content) : null;
+    const reply = normalizeReply(parsed ?? DEFAULT_REPLY, articleIds);
+
+    logEvent({
+      evt: 'ok',
+      model: usedModel,
+      principal,
+      ms: Date.now() - startedAt,
+      topic: reply.topic,
+      severity: reply.severity,
+      articles: reply.articleIds.length,
+      // true si le modèle n'a pas renvoyé de JSON exploitable et qu'on a servi
+      // la réponse de repli — utile pour surveiller la qualité du fournisseur.
+      fallback: !parsed,
+    });
 
     return new Response(JSON.stringify({ reply }), {
       status: 200,
@@ -413,6 +685,11 @@ Deno.serve(async (request) => {
       },
     });
   } catch (error) {
+    logEvent({
+      evt: 'error',
+      ms: Date.now() - startedAt,
+      message: error instanceof Error ? error.message : 'Unknown error',
+    });
     return new Response(
       JSON.stringify({
         error: 'Unexpected server error',

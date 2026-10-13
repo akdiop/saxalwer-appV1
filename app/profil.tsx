@@ -1,5 +1,8 @@
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
+import * as DocumentPicker from 'expo-document-picker';
+import { File, Paths } from 'expo-file-system';
 import { useRouter } from 'expo-router';
+import * as Sharing from 'expo-sharing';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Animated,
@@ -26,9 +29,12 @@ import ProfileStatCard from '../components/profile/ProfileStatCard';
 import { colors } from '../constants/colors';
 import { Fonts } from '../constants/theme';
 import { useApp, type NotifFrequency } from '../context/appcontext';
+import { useSeeds } from '../context/SeedsContext';
 import { ARTICLES } from '../data/articles';
-import { confirmAction } from '../utils/confirm';
+import { confirmAction, notify } from '../utils/confirm';
+import { buildBackupPayload, parseBackupPayload } from '../utils/dataBackup';
 import { secureStorage } from '../utils/secureStorage';
+import { getAnonUserId } from '../lib/supabase';
 
 type StoredAppointment = { date: string; reminder?: boolean };
 
@@ -45,6 +51,8 @@ if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental
 
 function ProfilContent() {
   const router = useRouter();
+  const app = useApp();
+  const seeds = useSeeds();
   const {
     language,
     setLanguage,
@@ -72,7 +80,8 @@ function ProfilContent() {
     cycleData,
     favorites,
     toggleFavorite,
-  } = useApp();
+    restoreFromBackup,
+  } = app;
   const { clearHistory } = useActionTracking();
 
   const firstName = userProfile.name?.trim().split(/\s+/)[0] || '';
@@ -196,12 +205,115 @@ function ProfilContent() {
     setter(!current);
   };
 
+  const handleExportData = async () => {
+    // Le fichier exporté n'est pas chiffré : confirmation explicite avant
+    // de le générer et de le partager.
+    const confirmed = await confirmAction({
+      title: wo ? 'Fichier bu ñàkk chiffrement' : 'Fichier non chiffré',
+      message: wo
+        ? "Fichier bi dina bind sa profil, sa suivi cycle/gàtt, sa journal ak sa réglages ci clair, amul chiffrement. Aar ko bu baax te séddoo ko ak kenn ku la wóor rekk."
+        : "Ce fichier contiendra ton profil, ton suivi cycle/grossesse, ton journal et tes réglages en clair, sans chiffrement. Garde-le en lieu sûr et ne le partage qu'avec une personne de confiance.",
+      confirmLabel: wo ? 'Waaw, export' : "Oui, exporter",
+      cancelLabel: wo ? 'Bàyyi' : 'Annuler',
+    });
+    if (!confirmed) {
+      return;
+    }
+
+    try {
+      const payload = buildBackupPayload(app as unknown as Record<string, unknown>);
+      const dateStamp = new Date().toISOString().slice(0, 10);
+      const file = new File(Paths.cache, `saxalwer-sauvegarde-${dateStamp}.json`);
+      if (file.exists) {
+        file.delete();
+      }
+      file.create();
+      file.write(JSON.stringify(payload, null, 2));
+
+      const canShare = await Sharing.isAvailableAsync();
+      if (!canShare) {
+        notify(
+          'SaxalWér',
+          wo ? 'Manul yónnee fichier ci telefon bii.' : "Le partage de fichiers n'est pas disponible sur cet appareil."
+        );
+        return;
+      }
+      await Sharing.shareAsync(file.uri, {
+        mimeType: 'application/json',
+        dialogTitle: wo ? 'Denc sama sauvegarde' : 'Enregistrer ma sauvegarde',
+      });
+    } catch {
+      notify(
+        'SaxalWér',
+        wo ? 'Mënuma export sa xibaar yi.' : "Impossible d'exporter tes données pour le moment."
+      );
+    }
+  };
+
+  const handleImportData = async () => {
+    try {
+      const result = await DocumentPicker.getDocumentAsync({
+        type: ['application/json', 'text/*', '*/*'],
+        copyToCacheDirectory: true,
+      });
+      if (result.canceled || !result.assets[0]) {
+        return;
+      }
+
+      const raw = await new File(result.assets[0].uri).text();
+      const parsed = parseBackupPayload(JSON.parse(raw));
+      if (!parsed) {
+        notify(
+          'SaxalWér',
+          wo
+            ? 'Fichier bii du benn sauvegarde SaxalWér bu wóor.'
+            : "Ce fichier n'est pas une sauvegarde SaxalWér reconnue."
+        );
+        return;
+      }
+
+      const confirmed = await confirmAction({
+        title: wo ? 'Restorer sa sauvegarde ?' : 'Restaurer cette sauvegarde ?',
+        message: wo
+          ? 'Lii dina soppi say xibaar ci téléphone bii ak li nekk ci fichier bi.'
+          : "Cela remplacera tes données actuelles sur cet appareil par celles du fichier.",
+        confirmLabel: wo ? 'Restorer' : 'Restaurer',
+        destructive: true,
+      });
+      if (!confirmed) {
+        return;
+      }
+
+      restoreFromBackup(parsed);
+      notify(
+        'SaxalWér',
+        wo ? 'Sa sauvegarde bi bindaat na.' : 'Ta sauvegarde a été restaurée avec succès.'
+      );
+    } catch {
+      notify(
+        'SaxalWér',
+        wo ? 'Mënuma jàng fichier bii.' : "Impossible de lire ce fichier de sauvegarde."
+      );
+    }
+  };
+
+  const [anonUserId, setAnonUserId] = useState<string | null>(null);
+  useEffect(() => {
+    let active = true;
+    getAnonUserId().then((id) => {
+      if (active) setAnonUserId(id);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const handleEraseData = async () => {
     const confirmed = await confirmAction({
       title: wo ? 'Fassal lépp xibaar yi ?' : 'Effacer toutes les données ?',
       message: wo
-        ? 'Lii dina fàggu sa profil, sa yoon, say bànneex ak say tànneef yi bind ci telefon bi.'
-        : 'Cela supprimera ton profil, ton parcours, tes favoris et tes préférences enregistrées sur cet appareil.',
+        ? 'Lii dina far sa xibaar yépp ci telefon bi (profil, topp, journal, rendez-vous, waxtaan) ak sa identifiant ak sa xibaar ci sunu serveur.'
+        : 'Cela supprimera toutes tes données sur cet appareil (profil, suivis, journal, rendez-vous, conversations) ainsi que ton identifiant et tes données sur nos serveurs.',
       confirmLabel: wo ? 'Fassal te génn' : 'Effacer et quitter',
       destructive: true,
     });
@@ -503,6 +615,39 @@ function ProfilContent() {
           </View>
 
           <View style={styles.section}>
+            <View style={styles.discreteCard}>
+              <View style={styles.discreteLeft}>
+                <View style={styles.discreteIconWrap}>
+                  <Ionicons name="text-outline" size={18} color={colors.deepGreen} />
+                </View>
+                <View style={styles.discreteTextWrap}>
+                  <Text style={styles.discreteTitle}>
+                    {wo ? 'Sa bindukaay bi' : 'Taille du texte'}
+                  </Text>
+                  <Text style={styles.discreteDesc}>
+                    {wo
+                      ? "App bi dafay toppatoo la bindukaay ci paramètres tel bi. Soppi ko fi ngir yombal jàng ci app bi yépp."
+                      : "L'application suit déjà la taille de texte réglée sur ton téléphone. Modifie-la dans les réglages d'accessibilité pour lire plus confortablement partout dans l'app."}
+                  </Text>
+                </View>
+              </View>
+
+              <Pressable
+                onPress={() => {
+                  void Linking.openSettings();
+                }}
+                style={styles.textSizeSettingsBtn}
+                accessibilityRole="button"
+                accessibilityLabel={wo ? 'Ubbi paramètres tel bi' : 'Ouvrir les réglages du téléphone'}
+              >
+                <Text style={styles.textSizeSettingsBtnText}>
+                  {wo ? 'Réglages' : 'Réglages'}
+                </Text>
+              </Pressable>
+            </View>
+          </View>
+
+          <View style={styles.section}>
             <Pressable
               onPress={openLockSheet}
               style={[styles.discreteCard, appLockEnabled && styles.appLockCardActive]}
@@ -725,6 +870,30 @@ function ProfilContent() {
           </View>
 
           <View style={styles.section}>
+            <Text style={styles.sectionTitle}>{wo ? 'Sama jiwu' : 'Mes graines'}</Text>
+            <View style={styles.groupCard}>
+              <ProfileRowItem
+                icon="leaf-outline"
+                title={wo ? `${seeds.balance} jiwu · ${seeds.level.current.wo}` : `${seeds.balance} graines · niveau ${seeds.level.current.fr}`}
+                subtitle={wo ? 'Gis naka ngay am jiwu ak li ngay ci def' : 'Voir comment en gagner et les échanger'}
+                onPress={() => router.push('/graines' as never)}
+              />
+            </View>
+          </View>
+
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>{wo ? 'Sutura' : 'Confidentialité'}</Text>
+            <View style={styles.groupCard}>
+              <ProfileRowItem
+                icon="shield-checkmark-outline"
+                title={wo ? 'Sama tànnéef ci sutura' : 'Mes choix de confidentialité'}
+                subtitle={wo ? 'Assistante, statistiques, gëstu' : 'Assistante IA, statistiques, recherche'}
+                onPress={() => router.push('/mes-choix' as never)}
+              />
+            </View>
+          </View>
+
+          <View style={styles.section}>
             <Text style={styles.sectionTitle}>{wo ? 'Ndimbal' : 'Aide et support'}</Text>
             <View style={styles.groupCard}>
               <ProfileRowItem
@@ -776,6 +945,59 @@ function ProfilContent() {
                     : 'Nous écrire — contact@saxalwer.com'
                 }
                 onPress={() => Linking.openURL('mailto:contact@saxalwer.com')}
+              />
+              <View style={styles.rowDivider} />
+              <ProfileRowItem
+                icon="finger-print-outline"
+                title={wo ? 'Sama identifiant technique' : 'Mon identifiant technique'}
+                subtitle={
+                  anonUserId
+                    ? `${anonUserId.slice(0, 8)}… — ${wo ? 'ngir say laaj ci xibaar yi' : 'pour tes demandes sur tes données'}`
+                    : wo
+                      ? 'Amul fii'
+                      : 'Aucun identifiant sur cet appareil'
+                }
+                onPress={() =>
+                  notify(
+                    wo ? 'Sama identifiant' : 'Mon identifiant',
+                    anonUserId
+                      ? `${anonUserId}\n\n${
+                          wo
+                            ? 'Yónnee ko contact@saxalwer.com ngir laaj gis walla far sa xibaar yi nekk ci sunu serveur.'
+                            : "Indique-le à contact@saxalwer.com pour demander l'accès ou la suppression de tes données sur nos serveurs."
+                        }`
+                      : wo
+                        ? 'App bi amul benn identifiant ci serveur bi ci telefon bii.'
+                        : "L'application n'a aucun identifiant serveur sur cet appareil."
+                  )
+                }
+              />
+            </View>
+          </View>
+
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>{wo ? 'Denc xibaar yi' : 'Sauvegarde'}</Text>
+            <View style={styles.groupCard}>
+              <ProfileRowItem
+                icon="cloud-upload-outline"
+                title={wo ? 'Export sama xibaar yi' : 'Exporter mes données'}
+                subtitle={
+                  wo
+                    ? 'Denc benn fichier ngir jël walla wutsi ci beneen telefon'
+                    : 'Garder un fichier de sauvegarde à conserver ou transférer sur un autre appareil'
+                }
+                onPress={handleExportData}
+              />
+              <View style={styles.rowDivider} />
+              <ProfileRowItem
+                icon="cloud-download-outline"
+                title={wo ? 'Restorer benn sauvegarde' : 'Importer une sauvegarde'}
+                subtitle={
+                  wo
+                    ? 'Delloosi say xibaar ci benn fichier bu jëkk a export'
+                    : 'Restaurer tes données depuis un fichier exporté précédemment'
+                }
+                onPress={handleImportData}
               />
             </View>
           </View>
@@ -1248,6 +1470,20 @@ const styles = StyleSheet.create({
   },
   discreteStatusText: {
     color: colors.cocoa,
+    fontSize: 12,
+    fontWeight: '800',
+  },
+  textSizeSettingsBtn: {
+    minWidth: 54,
+    minHeight: 30,
+    paddingHorizontal: 12,
+    borderRadius: 999,
+    backgroundColor: colors.deepGreen,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  textSizeSettingsBtnText: {
+    color: colors.white,
     fontSize: 12,
     fontWeight: '800',
   },

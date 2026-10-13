@@ -1,1 +1,1 @@
-export { default } from './pages/home-main';
+export { default } from '../screens/home-main';

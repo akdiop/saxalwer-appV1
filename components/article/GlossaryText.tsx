@@ -24,6 +24,9 @@ type GlossaryInlineProps = {
   language?: 'fr' | 'wo';
   style?: StyleProp<TextStyle>;
   allowedTerms?: ReadonlySet<string>;
+  /** Niveau "Explications simples" : affiche la définition entre parenthèses
+   * juste après chaque terme autorisé, au lieu d'attendre un tap. */
+  showInlineDefinitions?: boolean;
 };
 
 type GlossaryTextProps = GlossaryCardProps | GlossaryInlineProps;
@@ -131,6 +134,7 @@ export function GlossaryText(props: GlossaryTextProps) {
   if ('text' in props) {
     const language = props.language ?? 'fr';
     const activeEntry = activeTerm ? GLOSSARY[activeTerm] : null;
+    const showInline = props.showInlineDefinitions ?? false;
 
     return (
       <>
@@ -140,15 +144,22 @@ export function GlossaryText(props: GlossaryTextProps) {
               return <Text key={`text-${index}`}>{part.value}</Text>;
             }
 
+            const entry = GLOSSARY[part.lookupKey];
+            const inlineDefinition = entry ? (language === 'wo' ? entry.wo : entry.fr) : null;
+
             return (
-              <Text
-                key={`term-${part.lookupKey}-${index}`}
-                accessibilityRole="button"
-                accessibilityHint="Voir la définition"
-                onPress={() => setActiveTerm(part.lookupKey)}
-                style={styles.termLink}
-              >
-                {part.value}
+              <Text key={`term-${part.lookupKey}-${index}`}>
+                <Text
+                  accessibilityRole="button"
+                  accessibilityHint="Voir la définition"
+                  onPress={() => setActiveTerm(part.lookupKey)}
+                  style={styles.termLink}
+                >
+                  {part.value}
+                </Text>
+                {showInline && inlineDefinition ? (
+                  <Text style={styles.inlineDefinition}> ({inlineDefinition})</Text>
+                ) : null}
               </Text>
             );
           })}
@@ -209,6 +220,10 @@ const styles = StyleSheet.create({
     textDecorationLine: 'underline',
     textDecorationStyle: 'dotted',
     textDecorationColor: C.copper,
+  },
+  inlineDefinition: {
+    fontStyle: 'italic',
+    color: C.copper,
   },
   overlay: {
     flex: 1,

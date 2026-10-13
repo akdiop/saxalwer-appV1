@@ -1,10 +1,6 @@
-import type {
-  PersonalizationContext,
-  SensitiveOrientationSession,
-  UserProfile,
-} from '../context/appcontext';
+import type { PersonalizationContext } from '../context/appcontext';
 import type { Article } from '../data/articles';
-import { supabaseConfig } from '../lib/supabase';
+import { ensureAnonSession, supabaseConfig } from '../lib/supabase';
 
 export type ChatAssistantTopic = 'symptom' | 'orientation' | 'definition' | 'fallback';
 export type ChatAssistantSeverity =
@@ -35,6 +31,7 @@ export type ChatAssistantReply = {
 
 type ChatAssistantRequest = {
   message: string;
+  stream?: boolean;
   language: ChatAssistantLanguage;
   lifeStage: ChatAssistantLifeStage;
   discreteMode: boolean;
@@ -62,30 +59,9 @@ type ChatAssistantRequest = {
     verdict: 'mythe' | 'realite';
     explanation: string;
   }>;
-  personalization: Pick<
-    PersonalizationContext,
-    | 'ageRange'
-    | 'privacyLevel'
-    | 'socialNorms'
-    | 'educationLevel'
-    | 'preferredTone'
-    | 'needsSupport'
-    | 'audioPreference'
-  >;
-  userProfile: Pick<
-    UserProfile,
-    | 'pregnancyStatus'
-    | 'pregnancyWeeks'
-    | 'pregnancyDueDate'
-    | 'contraceptionActive'
-    | 'contraceptionMethod'
-    | 'healthConditions'
-    | 'educationLevel'
-  >;
-  sensitiveOrientation: Pick<
-    SensitiveOrientationSession,
-    'privacyRisk' | 'riskDimensions' | 'level'
-  >;
+  // Seulement le registre de langue : aucune donnée de santé, de profil ni du
+  // questionnaire sensible ne part chez le fournisseur du modèle.
+  personalization: Pick<PersonalizationContext, 'educationLevel' | 'preferredTone'>;
 };
 
 const CHAT_ASSISTANT_FUNCTION_NAME = 'chat-assistant';
@@ -135,13 +111,24 @@ const sanitizeArticleCandidates = (articles: Article[]) =>
       .slice(0, 1600),
   }));
 
+// Minimisation renforcée : on retire les identifiants directs (e-mails,
+// numéros de téléphone) du texte AVANT tout envoi au fournisseur d'IA tiers.
+// On vise les identifiants, pas les nombres cliniques (« 38°C », « 3 mois »,
+// « 5/5 ») — seules les longues séquences de chiffres et formats téléphoniques
+// (dont le format sénégalais 7X XXX XX XX) sont masquées.
+const scrubPii = (text: string): string =>
+  text
+    .replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g, '[email]')
+    .replace(/(?:\+?221[\s.-]?)?\b7[05678][\s.-]?\d{3}[\s.-]?\d{2}[\s.-]?\d{2}\b/g, '[numéro]')
+    .replace(/\+?\d(?:[\s.-]?\d){7,}/g, '[numéro]');
+
 const sanitizeRecentMessages = (
   messages: { role: 'user' | 'assistant'; text: string }[]
 ) =>
   messages
     .map((message) => ({
       role: message.role,
-      text: message.text.trim().slice(0, 800),
+      text: scrubPii(message.text.trim()).slice(0, 800),
     }))
     .filter((message) => message.text.length > 0)
     .slice(-12);
@@ -211,7 +198,7 @@ const normalizeReply = (raw: unknown): ChatAssistantReply | null => {
   };
 };
 
-export async function requestChatAssistantReply(input: {
+export type AssistantInput = {
   message: string;
   language: ChatAssistantLanguage;
   lifeStage: ChatAssistantLifeStage;
@@ -221,9 +208,41 @@ export async function requestChatAssistantReply(input: {
   glossaryCandidates?: { term: string; definition: string; definitionWo: string }[];
   mythCandidates?: { statement: string; verdict: 'mythe' | 'realite'; explanation: string }[];
   personalization: PersonalizationContext;
-  userProfile: UserProfile;
-  sensitiveOrientation: SensitiveOrientationSession;
-}): Promise<ChatAssistantReply | null> {
+};
+
+/**
+ * Corps envoyé à la fonction chat-assistant, puis au fournisseur du modèle.
+ * Minimisation : le message (déjà nettoyé des coordonnées), l'étape de vie
+ * grossière, le mode discret et le registre de langue. Le profil de santé
+ * (pathologies, grossesse, contraception, religion) et les réponses du
+ * questionnaire sensible restent sur le téléphone.
+ */
+export const buildPayload = (input: AssistantInput): ChatAssistantRequest => ({
+  message: scrubPii(input.message.trim()),
+  language: input.language,
+  lifeStage: input.lifeStage,
+  discreteMode: input.discreteMode,
+  recentMessages: sanitizeRecentMessages(input.recentMessages),
+  articleCandidates: sanitizeArticleCandidates(input.articleCandidates),
+  glossaryCandidates: (input.glossaryCandidates ?? []).slice(0, 5),
+  mythCandidates: (input.mythCandidates ?? []).slice(0, 3),
+  personalization: {
+    educationLevel: input.personalization.educationLevel,
+    preferredTone: input.personalization.preferredTone,
+  },
+});
+
+const resolveBearer = async (): Promise<string> => {
+  // Jeton de session anonyme si disponible (quotas par utilisatrice côté
+  // fonction), sinon la clé anon publique. Le header `apikey` reste toujours la
+  // clé publique — c'est ce que la passerelle Supabase attend.
+  const sessionToken = await ensureAnonSession();
+  return sessionToken ?? supabaseConfig.publicKey ?? '';
+};
+
+export async function requestChatAssistantReply(
+  input: AssistantInput
+): Promise<ChatAssistantReply | null> {
   if (!chatAssistantHasRemoteApi) {
     return null;
   }
@@ -234,49 +253,19 @@ export async function requestChatAssistantReply(input: {
     return null;
   }
 
-  const payload: ChatAssistantRequest = {
-    message: input.message.trim(),
-    language: input.language,
-    lifeStage: input.lifeStage,
-    discreteMode: input.discreteMode,
-    recentMessages: sanitizeRecentMessages(input.recentMessages),
-    articleCandidates: sanitizeArticleCandidates(input.articleCandidates),
-    glossaryCandidates: (input.glossaryCandidates ?? []).slice(0, 5),
-    mythCandidates: (input.mythCandidates ?? []).slice(0, 3),
-    personalization: {
-      ageRange: input.personalization.ageRange,
-      privacyLevel: input.personalization.privacyLevel,
-      socialNorms: input.personalization.socialNorms,
-      educationLevel: input.personalization.educationLevel,
-      preferredTone: input.personalization.preferredTone,
-      needsSupport: input.personalization.needsSupport,
-      audioPreference: input.personalization.audioPreference,
-    },
-    userProfile: {
-      pregnancyStatus: input.userProfile.pregnancyStatus,
-      pregnancyWeeks: input.userProfile.pregnancyWeeks,
-      pregnancyDueDate: input.userProfile.pregnancyDueDate,
-      contraceptionActive: input.userProfile.contraceptionActive,
-      contraceptionMethod: input.userProfile.contraceptionMethod,
-      healthConditions: input.userProfile.healthConditions.slice(0, 6),
-      educationLevel: input.userProfile.educationLevel,
-    },
-    sensitiveOrientation: {
-      privacyRisk: input.sensitiveOrientation.privacyRisk,
-      riskDimensions: input.sensitiveOrientation.riskDimensions.slice(0, 6),
-      level: input.sensitiveOrientation.level,
-    },
-  };
+  const payload = buildPayload(input);
 
   if (!payload.message) {
     return null;
   }
 
+  const bearer = await resolveBearer();
+
   const response = await fetch(functionUrl, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${supabaseConfig.publicKey}`,
+      Authorization: `Bearer ${bearer}`,
       apikey: supabaseConfig.publicKey,
     },
     body: JSON.stringify(payload),
@@ -288,4 +277,89 @@ export async function requestChatAssistantReply(input: {
 
   const data = (await response.json()) as { reply?: unknown };
   return normalizeReply(data.reply);
+}
+
+/**
+ * Variante streaming (expo/fetch, natif et web). `onDelta` reçoit le texte
+ * « answer » cumulé ; la promesse se résout avec la réponse complète. Tout
+ * échec renvoie null : l'appelant se rabat sur requestChatAssistantReply.
+ */
+export async function streamChatAssistantReply(
+  input: AssistantInput,
+  onDelta: (answer: string) => void
+): Promise<ChatAssistantReply | null> {
+  if (!chatAssistantHasRemoteApi || typeof TextDecoder === 'undefined') {
+    return null;
+  }
+
+  const functionUrl = buildFunctionUrl();
+  if (!functionUrl || !supabaseConfig.publicKey) {
+    return null;
+  }
+
+  const payload = buildPayload(input);
+  if (!payload.message) {
+    return null;
+  }
+  payload.stream = true;
+
+  try {
+    const { fetch: streamingFetch } = await import('expo/fetch');
+    const bearer = await resolveBearer();
+    const response = await streamingFetch(functionUrl, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${bearer}`,
+        apikey: supabaseConfig.publicKey,
+        Accept: 'text/event-stream',
+      },
+      body: JSON.stringify(payload),
+    });
+
+    if (!response.ok || !response.body) {
+      return null;
+    }
+
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = '';
+    let finalReply: ChatAssistantReply | null = null;
+    let sawDelta = false;
+
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      const events = buffer.split('\n\n');
+      buffer = events.pop() ?? '';
+      for (const evt of events) {
+        const dataLine = evt.split('\n').find((line) => line.startsWith('data:'));
+        if (!dataLine) continue;
+        const dataStr = dataLine.slice(5).trim();
+        if (!dataStr) continue;
+        try {
+          const json = JSON.parse(dataStr) as {
+            type?: string;
+            answer?: string;
+            reply?: unknown;
+          };
+          if (json.type === 'delta' && typeof json.answer === 'string') {
+            sawDelta = true;
+            onDelta(json.answer);
+          } else if (json.type === 'done') {
+            finalReply = normalizeReply(json.reply);
+          } else if (json.type === 'error') {
+            return sawDelta ? finalReply : null;
+          }
+        } catch {
+          // fragment SSE incomplet/non-JSON : ignoré
+        }
+      }
+    }
+
+    return finalReply;
+  } catch {
+    return null;
+  }
 }

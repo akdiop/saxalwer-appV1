@@ -181,7 +181,12 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
       <View style={styles.container}>
         <View style={styles.header}>
           <View style={styles.headerLeft}>
-            <Pressable onPress={onBack} style={({ pressed }) => [styles.backBtn, pressed && styles.pressed]}>
+            <Pressable
+              onPress={onBack}
+              style={({ pressed }) => [styles.backBtn, pressed && styles.pressed]}
+              accessibilityRole="button"
+              accessibilityLabel={wo ? 'Dellu' : 'Retour'}
+            >
               <Feather name="chevron-left" size={18} color={C.deepGreen} />
             </Pressable>
             <View>
@@ -248,6 +253,7 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
         <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
           <Section title={wo ? "Sama profil" : "Mon profil"} icon="user" color={C.deepGreen}>
             <LinkRow label={wo ? "Soppi sama profil" : "Modifier mon profil"} sub={wo ? "Tur, nekkin, wér-gu-yaram" : "Nom, situation, santé"} onPress={() => router.push('/edit-profile')} />
+            <LinkRow label={wo ? "Sama tur ci mbootaay" : "Pseudonyme communauté"} sub={wo ? "Tur wu ñuy gis ci Espace discussion" : "Le nom affiché dans l'Espace discussion"} onPress={() => router.push('/login')} />
             <LinkRow label={wo ? "Tànneef yi" : "Préférences"} sub={wo ? "Mode woyof/mat, làkk, nëbbu" : "Mode simplifié/complet, langue, discret"} onPress={() => router.push('/preferences')} />
             <LinkRow label={wo ? "Profil numerig" : "Profil numérique"} sub={wo ? "Bopp-sa-bopp & xew-xew" : "Autonomie & contexte"} onPress={() => router.push('/profil-numerique')} />
             <LinkRow label={wo ? "Delloosi onboarding bi" : "Refaire l'onboarding"} sub={wo ? "Dellu ci profilage bi jëkk (at, soxla...)" : "Reprendre le profilage initial (âge, besoins...)"} onPress={handleRedoOnboarding} />
@@ -332,12 +338,20 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
                   setAudioEdu((v) => !v);
                 }}
                 style={styles.audioButton}
+                accessibilityRole="button"
+                accessibilityLabel={
+                  educatifTrack.status !== "disponible"
+                    ? (wo ? "Mu ngi ñëw" : "Bientôt disponible")
+                    : audioEdu
+                      ? (wo ? "Taxaw" : "Mettre en pause")
+                      : (wo ? "Déglu" : "Écouter")
+                }
               >
                 <Feather name={educatifTrack.status !== "disponible" ? "clock" : audioEdu ? "pause" : "play"} size={16} color={C.beige} />
               </Pressable>
               <Text style={styles.audioHint}>
                 {educatifTrack.status !== "disponible"
-                  ? (wo ? "Bientôt disponible" : "Bientôt disponible")
+                  ? (wo ? "Mu ngi ñëw" : "Bientôt disponible")
                   : audioEdu
                     ? (wo ? "Mu ngi tëj" : "Lecture en cours")
                     : (wo ? "Bësal ngir déglu" : "Appuie pour écouter")}
@@ -359,12 +373,20 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
                   setAudioCalm((v) => !v);
                 }}
                 style={[styles.audioButton, { backgroundColor: C.green2 }]}
+                accessibilityRole="button"
+                accessibilityLabel={
+                  apaisementTrack.status !== "disponible"
+                    ? (wo ? "Mu ngi ñëw" : "Bientôt disponible")
+                    : audioCalm
+                      ? (wo ? "Taxaw" : "Mettre en pause")
+                      : (wo ? "Déglu" : "Écouter")
+                }
               >
                 <Feather name={apaisementTrack.status !== "disponible" ? "clock" : audioCalm ? "pause" : "play"} size={16} color={C.beige} />
               </Pressable>
               <Text style={styles.audioHint}>
                 {apaisementTrack.status !== "disponible"
-                  ? (wo ? "Bientôt disponible" : "Bientôt disponible")
+                  ? (wo ? "Mu ngi ñëw" : "Bientôt disponible")
                   : audioCalm
                     ? (wo ? "Noflaay bi dafa dox" : "Apaisement actif")
                     : (wo ? "Tàmbali ambiance bi" : "Démarrer l'ambiance")}
@@ -376,7 +398,14 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
             <Text style={styles.bodyText}>{modeDiscret ? "\"████████████████████\"" : `\"${testimonies[testimony]}\"`}</Text>
             <View style={styles.dotsRow}>
               {testimonies.map((_, i) => (
-                <Pressable key={i} onPress={() => setTestimony(i)} style={[styles.dot, i === testimony && styles.dotOn]} />
+                <Pressable
+                  key={i}
+                  onPress={() => setTestimony(i)}
+                  style={[styles.dot, i === testimony && styles.dotOn]}
+                  accessibilityRole="button"
+                  accessibilityLabel={wo ? `Témoignage ${i + 1} ci ${testimonies.length}` : `Témoignage ${i + 1} sur ${testimonies.length}`}
+                  accessibilityState={{ selected: i === testimony }}
+                />
               ))}
             </View>
           </Section>

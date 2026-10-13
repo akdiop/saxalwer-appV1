@@ -140,10 +140,12 @@ const getOrCreateCommunityProfile = async (
   return rows[0];
 };
 
+// Colonnes explicites : user_id n'est pas lisible par les membres
+// (migration 20261012130000_privacy_hardening.sql).
 const getMessages = async (request: Request, roomId: string) => {
   const response = await restFetch(
     request,
-    `/community_messages?room_id=eq.${encodeURIComponent(roomId)}&select=*&order=created_at.asc&limit=100`
+    `/community_messages?room_id=eq.${encodeURIComponent(roomId)}&select=id,room_id,participant_key,user_name,text,is_anonymous,reactions,created_at&order=created_at.asc&limit=100`
   );
 
   if (!response.ok) {
@@ -179,7 +181,7 @@ const createMessage = async (
   const profile = await getOrCreateCommunityProfile(request, userId);
   const userName = clean(payload.userName, 32) || profile.pseudonym || 'Anonyme';
 
-  const response = await restFetch(request, '/community_messages?select=*', {
+  const response = await restFetch(request, '/community_messages?select=id,room_id,participant_key,user_name,text,is_anonymous,reactions,created_at', {
     method: 'POST',
     headers: { Prefer: 'return=representation' },
     body: JSON.stringify({

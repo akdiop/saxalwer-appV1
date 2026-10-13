@@ -1,8 +1,13 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import * as Speech from 'expo-speech';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { speak as speakFluent, stopSpeech } from '../utils/speech';
+import { createSpeechReader, splitForSpeech, type ReaderState, type SpeechReader } from '../utils/speechReader';
+import { earnSeeds } from '../utils/seedsEvents';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+    Linking,
+    type NativeScrollEvent,
+    type NativeSyntheticEvent,
     Pressable,
     SafeAreaView,
     ScrollView,
@@ -18,14 +23,33 @@ import ConsultationPrep from '../components/ConsultationPrep';
 import FicheEducative from '../components/FicheEducative';
 import SavedQuestions from '../components/SavedQuestions';
 import UrgencyBadge from '../components/UrgencyBadge';
+import VerifiedBadge from '../components/VerifiedBadge';
 import { Fonts } from '../constants/theme';
 import type { PersonalizationContext } from '../context/appcontext';
 import { useApp } from '../context/appcontext';
 import { ARTICLES } from '../data/articles';
 import { fetchArticleReadCounts, recordArticleRead } from '../utils/articleReads';
-import { notify } from '../utils/confirm';
+import {
+  AUDIO_COMPLETION_RULE,
+  READ_COMPLETION_RULE,
+  audioDurationBand,
+  newInstanceId,
+  trackEvent,
+} from '../lib/datalab';
+import { confirmAction } from '../utils/confirm';
 import { saveMyFiche } from '../utils/myFiches';
 import { getFicheHighlight } from '../data/ficheHighlights';
+import { getFaithCrossLink } from '../data/faithCrossLinks';
+
+// Critère « lecture terminée » (READ_COMPLETION_RULE = end_reached_20s_v1) :
+// bas de l'article atteint (90 % de la hauteur) après au moins 20 s d'ouverture.
+const READ_END_RATIO = 0.9;
+const READ_MIN_DWELL_MS = 20_000;
+
+// Estimation de la durée d'écoute (≈ 150 mots/min à vitesse normale), pour
+// ne transmettre qu'une tranche de durée, jamais le texte lu.
+const estimateSpeechSeconds = (text: string, rate: number) =>
+  (text.split(/\s+/).filter(Boolean).length / (150 * rate)) * 60;
 
 const BASE = {
   beige: '#F5F1E6',
@@ -37,6 +61,20 @@ const BASE = {
   line: 'rgba(181,98,42,0.14)',
   softLine: 'rgba(26,60,52,0.08)',
 };
+
+// Fait tourner l'ordre des paires mythe/réalité (marqueur ❌) d'un bloc
+// selon le nombre de connexions, sans perte de contenu.
+function rotateMythsBlock(text: string, seed: number): string {
+  if (!text.includes('❌')) {
+    return text;
+  }
+  const pairs = text.split('\n\n').filter(Boolean);
+  if (pairs.length <= 1) {
+    return text;
+  }
+  const offset = ((seed % pairs.length) + pairs.length) % pairs.length;
+  return [...pairs.slice(offset), ...pairs.slice(0, offset)].join('\n\n');
+}
 
 function adaptArticleText(
   text: string,
@@ -66,25 +104,8 @@ function adaptArticleText(
     });
   }
 
-  if (personalization.educationLevel === 'basic') {
-    const replacements = wo
-      ? [
-          ['dépistage', 'test de controle'],
-          ['diagnostic', 'avis medical bu leer'],
-          ['fertilité', 'man a am doom'],
-          ['ovulation', 'waxtu bi ovule bi di génne'],
-        ]
-      : [
-          ['dépistage', 'test de contrôle'],
-          ['diagnostic', 'avis médical précis'],
-          ['fertilité', 'capacité à concevoir'],
-          ['ovulation', "moment où l'ovule sort"],
-        ];
-
-    replacements.forEach(([from, to]) => {
-      adapted = adapted.replace(new RegExp(from, 'gi'), to);
-    });
-  }
+  // « Explications simples » : définitions du glossaire affichées par
+  // GlossaryText (showInlineDefinitions).
 
   if (personalization.preferredTone === 'formal' && !wo) {
     adapted = adapted
@@ -97,28 +118,72 @@ function adaptArticleText(
   return adapted;
 }
 
+// Phrases d'ouverture et de fermeture par ton et par langue. Le ton
+// "friendly" est le registre du texte source : pas de cadrage.
+function getToneFraming(
+  personalization: PersonalizationContext,
+  language: 'fr' | 'wo'
+): { opening?: string; closing?: string } {
+  const wo = language === 'wo';
+
+  if (personalization.preferredTone === 'sisterly') {
+    return wo
+      ? {
+          opening: 'Toog bu neex, nun ñoo koy xool ci ñaar, ni rakk ak rakk.',
+          closing: 'Yaw nga koy mëna def, te bul fàtte : doo yaw rekk ci lépp lii.',
+        }
+      : {
+          opening: 'Installe-toi confortablement, on regarde ça ensemble, comme entre sœurs.',
+          closing: "Tu gères, et n'oublie pas : tu n'es jamais seule face à tout ça.",
+        };
+  }
+
+  if (personalization.preferredTone === 'formal') {
+    return wo
+      ? { opening: 'Lii mooy xibaar yu am solo ci mbir mi.' }
+      : {
+          opening: 'Voici les informations essentielles sur ce sujet.',
+          closing: "N'hésitez pas à consulter une professionnelle de santé pour toute question complémentaire.",
+        };
+  }
+
+  return {};
+}
+
 function getSensitivityLabel(personalization: PersonalizationContext, language: 'fr' | 'wo') {
-  if (language === 'wo') {
+  const wo = language === 'wo';
+  let base: string;
+
+  if (wo) {
     if (personalization.socialNorms === 'conservative' || personalization.privacyLevel === 'very-high') {
-      return 'Wax bu sutura te teey';
+      base = 'Wax bu sutura te teey';
+    } else if (personalization.needsSupport) {
+      base = 'Wax bu lewet ak andale';
+    } else {
+      base = 'Wax bu leer te yomb';
     }
-
-    if (personalization.needsSupport) {
-      return 'Wax bu lewet ak andale';
-    }
-
-    return 'Wax bu leer te yomb';
+  } else if (personalization.socialNorms === 'conservative' || personalization.privacyLevel === 'very-high') {
+    base = 'Version douce et plus discrète';
+  } else if (personalization.needsSupport) {
+    base = 'Version plus rassurante';
+  } else {
+    base = 'Version claire et accessible';
   }
 
-  if (personalization.socialNorms === 'conservative' || personalization.privacyLevel === 'very-high') {
-    return 'Version douce et plus discrete';
+  // Complète le libellé avec ce qui a vraiment changé sur cette page
+  // (cadrage de ton, définitions ajoutées) plutôt que de laisser un texte
+  // générique qui ne dit rien des réglages preferredTone/educationLevel.
+  const extras: string[] = [];
+  if (personalization.preferredTone === 'sisterly') {
+    extras.push(wo ? 'baat bu mbokk' : 'ton complice');
+  } else if (personalization.preferredTone === 'formal') {
+    extras.push(wo ? 'baat bu teral' : 'ton respectueux');
+  }
+  if (personalization.educationLevel === 'basic') {
+    extras.push(wo ? 'firnde yu leer' : 'définitions ajoutées');
   }
 
-  if (personalization.needsSupport) {
-    return 'Version plus rassurante';
-  }
-
-  return 'Version claire et accessible';
+  return extras.length > 0 ? `${base} · ${extras.join(', ')}` : base;
 }
 
 export default function ArticleDetailScreen() {
@@ -132,8 +197,21 @@ export default function ArticleDetailScreen() {
     toggleFavorite,
     isFavorite,
     personalization,
+    appOpenCount,
+    userProfile,
   } = useApp();
-  const [isAudioPlaying, setIsAudioPlaying] = useState(false);
+  // Lecture vocale phrase par phrase : pause et reprise là où on s'est arrêté
+  // (utils/speechReader.ts), au lieu de repartir du début à chaque fois.
+  const [audioState, setAudioState] = useState<ReaderState>('idle');
+  const isAudioPlaying = audioState === 'playing';
+  const readerRef = useRef<SpeechReader | null>(null);
+  // Changer d'article ou de langue, ou quitter l'écran, arrête la lecture.
+  useEffect(() => {
+    return () => {
+      readerRef.current?.dispose();
+      readerRef.current = null;
+    };
+  }, [params.id, language]);
   const scrollViewRef = useRef<ScrollView>(null);
   const sectionOffsets = useRef<Record<string, number>>({});
 
@@ -143,7 +221,7 @@ export default function ArticleDetailScreen() {
       return;
     }
     if (actionId === 'schedule_appointment') {
-      router.push('/carte' as never);
+      router.push('/calendrier' as never);
       return;
     }
     if (actionId === 'prepare_consultation') {
@@ -182,6 +260,54 @@ export default function ArticleDetailScreen() {
     }, 500);
     return () => clearTimeout(timer);
   }, [params.focus, article]);
+
+  // Mesure d'usage (Data Lab) : aucune donnée d'article n'est transmise —
+  // ni identifiant, ni titre, ni catégorie (catalogue : « identifiant de
+  // pathologie, titre d'article intime » interdits). Seule l'ouverture est
+  // comptée, avec un identifiant d'instance aléatoire pour le dédoublonnage.
+  const openInstanceRef = useRef<string | null>(null);
+  const openedAtRef = useRef(0);
+  const endReachedRef = useRef(false);
+  const readCompletedRef = useRef(false);
+
+  const maybeCompleteRead = useCallback(() => {
+    if (
+      !readCompletedRef.current &&
+      endReachedRef.current &&
+      openInstanceRef.current &&
+      Date.now() - openedAtRef.current >= READ_MIN_DWELL_MS
+    ) {
+      readCompletedRef.current = true;
+      if (article) earnSeeds('article_read', String(article.id));
+      trackEvent(
+        'article_read_completed',
+        { completion_rule: READ_COMPLETION_RULE },
+        { instanceId: openInstanceRef.current }
+      );
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!article) {
+      return;
+    }
+    const instanceId = newInstanceId();
+    openInstanceRef.current = instanceId;
+    openedAtRef.current = Date.now();
+    endReachedRef.current = false;
+    readCompletedRef.current = false;
+    trackEvent('article_opened', {}, { instanceId });
+    const timer = setTimeout(maybeCompleteRead, READ_MIN_DWELL_MS);
+    return () => clearTimeout(timer);
+  }, [article, maybeCompleteRead]);
+
+  const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const { contentOffset, contentSize, layoutMeasurement } = event.nativeEvent;
+    if (contentSize.height > 0 && contentOffset.y + layoutMeasurement.height >= contentSize.height * READ_END_RATIO) {
+      endReachedRef.current = true;
+      maybeCompleteRead();
+    }
+  };
 
   // Compteur de lectrices réel : incrément (une fois par installation) puis
   // lecture du total agrégé ; sans donnée réelle, le chiffre est masqué.
@@ -223,7 +349,8 @@ export default function ArticleDetailScreen() {
     const seen = new Set<string>();
 
     return (article?.content ?? []).map((section) => {
-      const rawText = language === 'wo' ? section.wo || section.content : section.fr || section.content;
+      const baseText = language === 'wo' ? section.wo || section.content : section.fr || section.content;
+      const rawText = baseText ? rotateMythsBlock(baseText, appOpenCount) : baseText;
       const items = language === 'wo' ? section.itemsWo || section.items : section.itemsFr || section.items;
 
       const textAllowed = new Set<string>();
@@ -253,7 +380,13 @@ export default function ArticleDetailScreen() {
 
       return { text: textAllowed, items: itemsAllowed };
     });
-  }, [article?.content, language, personalization]);
+  }, [article?.content, language, personalization, appOpenCount]);
+
+  const toneFraming = useMemo(
+    () => getToneFraming(personalization, language),
+    [personalization, language]
+  );
+  const showInlineDefinitions = personalization.educationLevel === 'basic';
 
   if (!article) {
     return (
@@ -286,21 +419,18 @@ export default function ArticleDetailScreen() {
     personalization,
     language
   );
-  const displaySource = '...';
-  const verificationStatus = wo ? 'Vérification en cours' : 'Vérification en cours';
+  const displayAuthor = language === 'wo' ? article.authorWo : article.author;
   const displayCategory = language === 'wo' ? article.categoryWo : article.category;
   const displaySensitivity = getSensitivityLabel(personalization, language);
 
-  const handleAudioToggle = () => {
-    if (isAudioPlaying) {
-      Speech.stop();
-      setIsAudioPlaying(false);
-      return;
-    }
+  const faithCrossLink = getFaithCrossLink(article.id, userProfile.religiousFaith);
+  const faithLinkedArticle = faithCrossLink ? ARTICLES.find((a) => a.id === faithCrossLink.articleId) : null;
 
+  const buildSpokenText = () => {
     const fullText = article.content
       .map((section) => {
-        const baseText = language === 'wo' ? section.wo || section.content : section.fr || section.content;
+        const sectionBaseText = language === 'wo' ? section.wo || section.content : section.fr || section.content;
+        const baseText = sectionBaseText ? rotateMythsBlock(sectionBaseText, appOpenCount) : sectionBaseText;
         const items = language === 'wo' ? section.itemsWo || section.items : section.itemsFr || section.items;
         const adaptedText = baseText ? adaptArticleText(baseText, personalization, language) : '';
         const adaptedItems = (items || []).map((item) =>
@@ -309,24 +439,89 @@ export default function ArticleDetailScreen() {
         return [adaptedText, ...adaptedItems].filter(Boolean).join('. ');
       })
       .join('. ');
-
-    setIsAudioPlaying(true);
-    Speech.stop();
-    Speech.speak(`${displayTitle}. ${fullText}`, {
-      language: language === 'wo' ? 'fr-SN' : 'fr-FR',
-      rate: 0.85,
-      onDone: () => setIsAudioPlaying(false),
-      onStopped: () => setIsAudioPlaying(false),
-      onError: () => setIsAudioPlaying(false),
-    });
+    return `${displayTitle}. ${fullText}`;
   };
+
+  const startNewReading = () => {
+    const spokenText = buildSpokenText();
+    const audioInstanceId = newInstanceId();
+    const durationBand = audioDurationBand(estimateSpeechSeconds(spokenText, 0.85));
+    trackEvent('audio_started', { duration_band: durationBand }, { instanceId: audioInstanceId });
+
+    readerRef.current?.dispose();
+    stopSpeech();
+    const reader = createSpeechReader(
+      splitForSpeech(spokenText),
+      {
+        speak: (text, callbacks) =>
+          speakFluent(text, {
+            wo: language === 'wo',
+            rate: 0.85,
+            onDone: callbacks.onDone,
+            onError: callbacks.onError,
+          }),
+        stop: stopSpeech,
+      },
+      {
+        onStateChange: setAudioState,
+        onFinished: () => {
+          readerRef.current = null;
+          earnSeeds('audio_completed', `article:${article.id}`);
+          trackEvent(
+            'audio_completed',
+            { duration_band: durationBand, completion_rule: AUDIO_COMPLETION_RULE },
+            { instanceId: audioInstanceId }
+          );
+        },
+      }
+    );
+    readerRef.current = reader;
+    reader.play();
+  };
+
+  /** Lecture → pause ; pause → reprise à la phrase en cours ; sinon nouvelle lecture. */
+  const handleAudioToggle = () => {
+    const reader = readerRef.current;
+    if (reader?.state === 'playing') {
+      reader.pause();
+      return;
+    }
+    if (reader?.state === 'paused') {
+      reader.play();
+      return;
+    }
+    startNewReading();
+  };
+
+  const handleAudioRestart = () => {
+    if (readerRef.current) readerRef.current.restart();
+    else startNewReading();
+  };
+
+  const audioToggleLabel = isAudioPlaying
+    ? wo
+      ? 'Taxaw'
+      : 'Pause'
+    : audioState === 'paused'
+      ? wo
+        ? 'Kontine'
+        : 'Reprendre'
+      : wo
+        ? 'Déglu'
+        : 'Audio';
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <ScrollView ref={scrollViewRef} showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
+      <ScrollView
+        ref={scrollViewRef}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.scrollContent}
+        onScroll={handleScroll}
+        scrollEventThrottle={250}
+      >
         <View style={styles.pageHeader}>
           <Pressable onPress={() => router.back()} style={styles.textButton}>
-            <Text style={styles.textButtonLabel}>{wo ? 'Retour' : 'Retour'}</Text>
+            <Text style={styles.textButtonLabel}>{wo ? 'Dellu' : 'Retour'}</Text>
           </Pressable>
 
           <View style={styles.headerActions}>
@@ -338,7 +533,7 @@ export default function ArticleDetailScreen() {
             </Pressable>
             <Pressable onPress={handleAudioToggle} style={styles.secondaryButton}>
               <Text style={styles.secondaryButtonText}>
-                {isAudioPlaying ? (wo ? 'Stop' : 'Stop') : wo ? 'Audio' : 'Audio'}
+                {audioToggleLabel}
               </Text>
             </Pressable>
             <Pressable
@@ -372,18 +567,26 @@ export default function ArticleDetailScreen() {
               <>
                 <Text style={styles.metaDivider}>•</Text>
                 <Text style={styles.metaInline}>
-                  {realReaders.toLocaleString()} {wo ? 'lectrices' : 'lectrices'}
+                  {realReaders.toLocaleString()} {wo ? 'jàngalekat' : 'lectrices'}
                 </Text>
               </>
             ) : null}
           </View>
 
-          <Text style={styles.authorLine}>{displaySource}</Text>
+          <Text style={styles.authorLine}>{displayAuthor}</Text>
           <View style={styles.titleRow}>
             <Text style={styles.title}>{displayTitle}</Text>
-            <View style={styles.verificationPill}>
-              <Text style={styles.verificationPillText}>{verificationStatus}</Text>
-            </View>
+            <VerifiedBadge
+              size="small"
+              status={article.verified ? 'verified' : 'pending'}
+              label={
+                wo
+                  ? article.verified
+                    ? 'Wóor na'
+                    : 'Ci saytu'
+                  : undefined
+              }
+            />
             {article.urgencyLevel && <UrgencyBadge urgencyLevel={article.urgencyLevel} size="small" />}
           </View>
           <Text style={styles.description}>{displayDescription}</Text>
@@ -396,26 +599,63 @@ export default function ArticleDetailScreen() {
           </View>
         </View>
 
+        {toneFraming.opening ? (
+          <View style={styles.toneFramingCard}>
+            <Text style={styles.toneFramingText}>{toneFraming.opening}</Text>
+          </View>
+        ) : null}
+
         {(article.audio || oralMode) && (
-          <Pressable onPress={handleAudioToggle} style={styles.audioCard}>
-            <View style={styles.audioBadge}>
-              <Text style={styles.audioBadgeText}>{isAudioPlaying ? '...' : 'Audio'}</Text>
-            </View>
-            <View style={styles.audioBody}>
-              <Text style={styles.audioTitle}>
-                {isAudioPlaying
-                  ? wo
-                    ? 'Dafay jàng leegi'
-                    : 'Lecture en cours'
-                  : wo
-                    ? 'Déglu article bi'
-                    : 'Écouter cet article'}
-              </Text>
-              <Text style={styles.audioSubtitle}>
-                {wo ? 'Version audio disponible' : 'Version audio disponible'}
-              </Text>
-            </View>
-          </Pressable>
+          <View style={styles.audioCardWrap}>
+            <Pressable
+              onPress={handleAudioToggle}
+              style={styles.audioCard}
+              accessibilityRole="button"
+              accessibilityLabel={audioToggleLabel}
+            >
+              <View style={styles.audioBadge}>
+                <Ionicons
+                  name={isAudioPlaying ? 'pause' : 'play'}
+                  size={18}
+                  color={BASE.surface}
+                />
+              </View>
+              <View style={styles.audioBody}>
+                <Text style={styles.audioTitle}>
+                  {isAudioPlaying
+                    ? wo
+                      ? 'Dafay jàng leegi'
+                      : 'Lecture en cours'
+                    : audioState === 'paused'
+                      ? wo
+                        ? 'Taxaw na'
+                        : 'En pause'
+                      : wo
+                        ? 'Déglu article bi'
+                        : 'Écouter cet article'}
+                </Text>
+                <Text style={styles.audioSubtitle}>
+                  {isAudioPlaying
+                    ? wo
+                      ? 'Bësal ngir taxaw'
+                      : 'Touche pour mettre en pause'
+                    : audioState === 'paused'
+                      ? wo
+                        ? 'Bësal ngir kontine fi nga taxaw'
+                        : 'Touche pour reprendre là où tu t’es arrêtée'
+                      : wo
+                        ? 'Version audio am na'
+                        : 'Version audio disponible'}
+                </Text>
+              </View>
+            </Pressable>
+            {audioState === 'paused' ? (
+              <Pressable onPress={handleAudioRestart} style={styles.audioRestart} accessibilityRole="button">
+                <Ionicons name="refresh" size={14} color={BASE.deepGreen} />
+                <Text style={styles.audioRestartText}>{wo ? 'Tàmbali' : 'Recommencer'}</Text>
+              </Pressable>
+            ) : null}
+          </View>
         )}
 
         {ficheHighlight && (
@@ -425,12 +665,17 @@ export default function ArticleDetailScreen() {
         <Pressable
           onPress={async () => {
             await saveMyFiche(article, language);
-            notify(
-              wo ? 'Fiche denc na' : 'Fiche créée',
-              wo
+            const wantsToView = await confirmAction({
+              title: wo ? 'Fiche denc na' : 'Fiche créée',
+              message: wo
                 ? 'Sa fiche synthétique nekk na ci « Mes fiches » (Mon espace) : mën nga ko séddoo walla imprimer.'
-                : 'Ta fiche synthétique est dans « Mes fiches » (Mon espace) : tu peux la partager ou l’imprimer.'
-            );
+                : 'Ta fiche synthétique est dans « Mes fiches » (Mon espace) : tu peux la partager ou l’imprimer.',
+              confirmLabel: wo ? 'Xool sama fiche' : 'Voir ma fiche',
+              cancelLabel: wo ? 'Tëj' : 'Fermer',
+            });
+            if (wantsToView) {
+              router.push('/mes-fiches' as never);
+            }
           }}
           style={({ pressed }) => [styles.createFicheButton, pressed && { opacity: 0.85 }]}
           accessibilityRole="button"
@@ -443,7 +688,8 @@ export default function ArticleDetailScreen() {
 
         <View style={styles.articleCard}>
           {article.content.map((section, index) => {
-            const rawText = language === 'wo' ? section.wo || section.content : section.fr || section.content;
+            const sectionText = language === 'wo' ? section.wo || section.content : section.fr || section.content;
+            const rawText = sectionText ? rotateMythsBlock(sectionText, appOpenCount) : sectionText;
             const items = language === 'wo' ? section.itemsWo || section.items : section.itemsFr || section.items;
             const text = rawText
               ? adaptArticleText(rawText, personalization, language)
@@ -463,7 +709,7 @@ export default function ArticleDetailScreen() {
                 )}
 
                 {section.type === 'text' && !!text && (
-                  <GlossaryText text={text} language={language} style={styles.paragraphText} allowedTerms={glossaryAllowed[index]?.text} />
+                  <GlossaryText text={text} language={language} style={styles.paragraphText} allowedTerms={glossaryAllowed[index]?.text} showInlineDefinitions={showInlineDefinitions} />
                 )}
 
                 {section.type === 'list' && adaptedItems.length > 0 && (
@@ -472,7 +718,7 @@ export default function ArticleDetailScreen() {
                       {adaptedItems.map((item, i) => (
                         <View key={i} style={styles.listItemRow}>
                           <Text style={styles.listBullet}>•</Text>
-                          <GlossaryText text={item} language={language} style={styles.listItemText} allowedTerms={glossaryAllowed[index]?.items[i]} />
+                          <GlossaryText text={item} language={language} style={styles.listItemText} allowedTerms={glossaryAllowed[index]?.items[i]} showInlineDefinitions={showInlineDefinitions} />
                         </View>
                       ))}
                     </View>
@@ -485,21 +731,31 @@ export default function ArticleDetailScreen() {
 
                 {section.type === 'quote' && !!text && (
                   <View style={styles.quoteCard}>
-                    <GlossaryText text={text} language={language} style={styles.quoteText} allowedTerms={glossaryAllowed[index]?.text} />
+                    <GlossaryText text={text} language={language} style={styles.quoteText} allowedTerms={glossaryAllowed[index]?.text} showInlineDefinitions={showInlineDefinitions} />
                   </View>
                 )}
 
                 {section.type === 'warning' && !!text && (
                   <View style={styles.noteCard}>
-                    <Text style={styles.noteLabel}>{wo ? 'A retenir' : 'A retenir'}</Text>
-                    <GlossaryText text={text} language={language} style={styles.noteText} allowedTerms={glossaryAllowed[index]?.text} />
+                    <Text style={styles.noteLabel}>{wo ? 'Lu am solo' : 'A retenir'}</Text>
+                    <GlossaryText text={text} language={language} style={styles.noteText} allowedTerms={glossaryAllowed[index]?.text} showInlineDefinitions={showInlineDefinitions} />
                   </View>
                 )}
 
                 {section.type === 'tip' && !!text && (
                   <View style={styles.tipCard}>
-                    <Text style={styles.tipLabel}>{wo ? 'Conseil pratique' : 'Conseil pratique'}</Text>
-                    <GlossaryText text={text} language={language} style={styles.tipText} allowedTerms={glossaryAllowed[index]?.text} />
+                    <Text style={styles.tipLabel}>{wo ? 'Digal bu am njariñ' : 'Conseil pratique'}</Text>
+                    <GlossaryText text={text} language={language} style={styles.tipText} allowedTerms={glossaryAllowed[index]?.text} showInlineDefinitions={showInlineDefinitions} />
+                  </View>
+                )}
+
+                {section.type === 'didyouknow' && !!text && (
+                  <View style={styles.didYouKnowCard}>
+                    <View style={styles.didYouKnowLabelRow}>
+                      <Ionicons name="bulb-outline" size={14} color={BASE.copper} />
+                      <Text style={styles.didYouKnowLabel}>{wo ? 'Ndax xam nga ?' : 'Le saviez-vous ?'}</Text>
+                    </View>
+                    <GlossaryText text={text} language={language} style={styles.tipText} allowedTerms={glossaryAllowed[index]?.text} showInlineDefinitions={showInlineDefinitions} />
                   </View>
                 )}
               </View>
@@ -507,12 +763,56 @@ export default function ArticleDetailScreen() {
           })}
         </View>
 
+        {toneFraming.closing ? (
+          <View style={styles.toneFramingCard}>
+            <Text style={styles.toneFramingText}>{toneFraming.closing}</Text>
+          </View>
+        ) : null}
+
+        {faithLinkedArticle ? (
+          <Pressable
+            onPress={() => router.push(`/article/${faithLinkedArticle.id}` as never)}
+            style={({ pressed }) => [styles.faithLinkCard, pressed && styles.cardPressed]}
+            accessibilityRole="button"
+          >
+            <View style={styles.faithLinkIconWrap}>
+              <Ionicons name="leaf-outline" size={16} color={BASE.copper} />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.faithLinkEyebrow}>
+                {wo ? 'Ci lu aju ci sa ngëm' : 'À lire aussi, selon ta foi'}
+              </Text>
+              <Text style={styles.faithLinkTitle}>
+                {wo ? faithLinkedArticle.titleWo : faithLinkedArticle.title}
+              </Text>
+            </View>
+            <Ionicons name="chevron-forward" size={18} color={BASE.copper} />
+          </Pressable>
+        ) : null}
+
+        {article.sources && article.sources.length > 0 ? (
+          <View style={styles.sourcesCard}>
+            <Text style={styles.sourcesLabel}>{wo ? 'Sources' : 'Sources'}</Text>
+            {article.sources.map((source, index) => (
+              <Pressable
+                key={index}
+                onPress={() => Linking.openURL(source.url)}
+                style={styles.sourceRow}
+                accessibilityRole="link"
+              >
+                <Ionicons name="open-outline" size={13} color={BASE.copper} />
+                <Text style={styles.sourceText}>{source.title}</Text>
+              </Pressable>
+            ))}
+          </View>
+        ) : null}
+
         <LocationFinder
           language={language}
           filterTags={locationFilterTags}
           headline={
             wo
-              ? 'Trouver un centre ou une professionnelle'
+              ? 'Gis benn centre walla professionnel'
               : 'Trouver un centre ou une professionnelle'
           }
         />
@@ -542,6 +842,7 @@ export default function ArticleDetailScreen() {
           <ConsultationPrep
             articleTitle={article.title}
             articleId={article.id}
+            wo={wo}
           />
         </View>
 
@@ -570,10 +871,10 @@ export default function ArticleDetailScreen() {
             <Text style={styles.helperButtonText}>
               {oralMode
                 ? wo
-                  ? 'Audio activé'
+                  ? 'Audio dafa ubbi'
                   : 'Audio activé'
                 : wo
-                  ? 'Activer audio'
+                  ? 'Ubbil audio'
                   : "Activer l'audio"}
             </Text>
           </Pressable>
@@ -738,20 +1039,6 @@ const styles = StyleSheet.create({
     opacity: 0.72,
     marginBottom: 14,
   },
-  verificationPill: {
-    alignSelf: 'flex-start',
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: 999,
-    borderWidth: 1,
-    borderColor: 'rgba(181,98,42,0.28)',
-    backgroundColor: 'rgba(181,98,42,0.12)',
-  },
-  verificationPillText: {
-    color: BASE.copper,
-    fontSize: 11,
-    fontWeight: '700',
-  },
   title: {
     fontSize: 30,
     lineHeight: 38,
@@ -759,10 +1046,15 @@ const styles = StyleSheet.create({
     color: BASE.deepGreen,
     marginBottom: 12,
     fontFamily: Fonts.serif,
+    // Sans flexShrink, le titre garde sa largeur "naturelle" (celle qu'il
+    // aurait seul sur la ligne) et pousse les badges hors de l'écran au
+    // lieu de leur laisser de la place / passer à la ligne avec eux.
+    flexShrink: 1,
   },
   titleRow: {
     flexDirection: 'row',
     alignItems: 'flex-start',
+    flexWrap: 'wrap',
     gap: 10,
     marginBottom: 12,
   },
@@ -792,6 +1084,82 @@ const styles = StyleSheet.create({
     fontSize: 13,
     lineHeight: 20,
     color: BASE.cocoa,
+  },
+  toneFramingCard: {
+    borderRadius: 16,
+    backgroundColor: BASE.surface,
+    borderWidth: 1,
+    borderColor: BASE.line,
+    paddingHorizontal: 16,
+    paddingVertical: 14,
+  },
+  toneFramingText: {
+    fontSize: 14,
+    lineHeight: 21,
+    fontStyle: 'italic',
+    color: BASE.cocoa,
+  },
+  faithLinkCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    borderRadius: 18,
+    backgroundColor: BASE.surface,
+    borderWidth: 1,
+    borderColor: BASE.line,
+    paddingHorizontal: 16,
+    paddingVertical: 14,
+  },
+  faithLinkIconWrap: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'rgba(181,98,42,0.12)',
+  },
+  faithLinkEyebrow: {
+    fontSize: 10,
+    fontWeight: '700',
+    textTransform: 'uppercase',
+    letterSpacing: 0.6,
+    color: BASE.copper,
+    marginBottom: 3,
+  },
+  faithLinkTitle: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: BASE.deepGreen,
+  },
+  cardPressed: {
+    opacity: 0.85,
+  },
+  sourcesCard: {
+    borderRadius: 16,
+    backgroundColor: BASE.surface,
+    borderWidth: 1,
+    borderColor: BASE.softLine,
+    paddingHorizontal: 16,
+    paddingVertical: 14,
+    gap: 8,
+  },
+  sourcesLabel: {
+    fontSize: 10,
+    fontWeight: '700',
+    textTransform: 'uppercase',
+    letterSpacing: 0.6,
+    color: BASE.copper,
+  },
+  sourceRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  sourceText: {
+    flex: 1,
+    fontSize: 13,
+    color: BASE.cocoa,
+    textDecorationLine: 'underline',
   },
   audioCard: {
     borderRadius: 24,
@@ -831,6 +1199,25 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: BASE.cocoa,
     opacity: 0.68,
+  },
+  audioCardWrap: {
+    gap: 8,
+  },
+  audioRestart: {
+    alignSelf: 'flex-start',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: BASE.softLine,
+  },
+  audioRestartText: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: BASE.deepGreen,
   },
   articleCard: {
     borderRadius: 26,
@@ -939,6 +1326,22 @@ const styles = StyleSheet.create({
     fontSize: 15,
     lineHeight: 25,
     color: BASE.cocoa,
+  },
+  didYouKnowCard: {
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: 'rgba(181,98,42,0.22)',
+    backgroundColor: 'rgba(181,98,42,0.07)',
+    paddingHorizontal: 18,
+    paddingVertical: 16,
+  },
+  didYouKnowLabelRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 8 },
+  didYouKnowLabel: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: BASE.copper,
+    textTransform: 'uppercase',
+    letterSpacing: 1,
   },
   tagsWrap: {
     marginTop: 18,

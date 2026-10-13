@@ -3,13 +3,12 @@
 import { corsHeaders } from '../_shared/cors.ts';
 import { getCallerUserId } from '../_shared/auth.ts';
 import { checkRateLimit, getClientIp } from '../_shared/rateLimit.ts';
+import { layeredRules, withinAll } from '../_shared/limits.ts';
 
 // Transcription des messages vocaux du chat ("pose ta question à l'oral").
 // Reçoit l'audio en base64, le transmet à l'API de transcription OpenAI et
 // renvoie le texte, que l'app affiche et traite comme une question écrite.
 
-const TRANSCRIBE_RATE_LIMIT = 15;
-const TRANSCRIBE_RATE_WINDOW_MS = 10 * 60 * 1000;
 // ~8 Mo d'audio après décodage (le base64 pèse ~33 % de plus).
 const MAX_AUDIO_BASE64_LENGTH = 11 * 1024 * 1024;
 
@@ -49,16 +48,13 @@ Deno.serve(async (request) => {
 
   try {
     const callerUserId = await getCallerUserId(request);
-    const bucketKey = callerUserId
-      ? `transcribe-audio:user:${callerUserId}`
-      : `transcribe-audio:ip:${getClientIp(request)}`;
-    const withinLimit = await checkRateLimit(
-      bucketKey,
-      TRANSCRIBE_RATE_LIMIT,
-      TRANSCRIBE_RATE_WINDOW_MS
+    // Quotas par session, par IP et global (_shared/limits.ts).
+    const limits = await withinAll(
+      layeredRules('transcribe-audio', { userId: callerUserId, ip: getClientIp(request) }),
+      checkRateLimit
     );
 
-    if (!withinLimit) {
+    if (!limits.ok) {
       return jsonResponse({ error: 'Too many requests, please try again later' }, 429);
     }
 

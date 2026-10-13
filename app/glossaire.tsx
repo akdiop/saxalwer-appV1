@@ -4,6 +4,7 @@ import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import NewBadge from '../components/NewBadge';
 import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
 import {
@@ -14,6 +15,8 @@ import {
 } from '../data/glossary';
 import { submitGlossarySuggestion } from '../utils/glossarySuggestions';
 import { consumePendingGlossaryTerm } from '../utils/pendingGlossaryTerm';
+import { isNewContent } from '../utils/newContent';
+import { earnSeeds } from '../utils/seedsEvents';
 
 const COLORS = {
   bg: '#F5F1E6',
@@ -157,8 +160,9 @@ function GlossaryCard({
     <Pressable onPress={onPress} style={styles.card}>
       <View style={[styles.cardTop, isExpanded && styles.cardTopExpanded]}>
         <Text style={styles.cardTerm}>{capitalizeGlossaryTerm(term)}</Text>
+        {isNewContent(entry.addedAt) ? <NewBadge wo={wo} /> : null}
         <View style={styles.badge}>
-          <Text style={styles.badgeText}>
+          <Text style={styles.badgeText} numberOfLines={1} ellipsizeMode="tail">
             {wo ? GLOSSARY_CATEGORIES[entry.category].wo : GLOSSARY_CATEGORIES[entry.category].fr}
           </Text>
         </View>
@@ -389,10 +393,10 @@ export default function GlossaireScreen() {
       >
         <View style={styles.header}>
           <Pressable onPress={() => router.back()} style={styles.backBtn}>
-            <Text style={styles.backBtnText}>{wo ? 'Retour' : 'Retour'}</Text>
+            <Text style={styles.backBtnText}>{wo ? 'Dellu' : 'Retour'}</Text>
           </Pressable>
           <View style={styles.headerText}>
-            <Text style={styles.title}>{wo ? 'Glossaire' : 'Glossaire'}</Text>
+            <Text style={styles.title}>{wo ? 'Baatuwaay yi' : 'Glossaire'}</Text>
             <Text style={styles.subtitle}>
               {wo
                 ? 'Dégg ay wax yu am solo ci santé sexuelle ak reproductive.'
@@ -402,7 +406,7 @@ export default function GlossaireScreen() {
         </View>
 
         <View style={styles.heroCard}>
-          <Text style={styles.heroEyebrow}>{wo ? 'Repères de lecture' : 'Repères de lecture'}</Text>
+          <Text style={styles.heroEyebrow}>{wo ? 'Yoon ngir jàng' : 'Repères de lecture'}</Text>
           <Text style={styles.heroTitle}>
             {wo
               ? 'Xam sa baat yi ngir gëna dégg sa yaram'
@@ -521,6 +525,7 @@ export default function GlossaireScreen() {
                     isExpanded={expandedTerm === term}
                     onPress={() => {
                       trackGlossaryView(term);
+                      if (expandedTerm !== term) earnSeeds('glossary_term', term);
                       setExpandedTerm(expandedTerm === term ? null : term);
                     }}
                   />
@@ -537,7 +542,8 @@ export default function GlossaireScreen() {
                 isExpanded={expandedTerm === term}
                 onPress={() => {
                   trackGlossaryView(term);
-                  setExpandedTerm(expandedTerm === term ? null : term);
+                  if (expandedTerm !== term) earnSeeds('glossary_term', term);
+                      setExpandedTerm(expandedTerm === term ? null : term);
                 }}
               />
             ))
@@ -643,7 +649,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     textTransform: 'uppercase',
     letterSpacing: 1.2,
-    color: 'rgba(74,47,39,0.58)',
+    color: 'rgba(74,47,39,0.72)',
     marginBottom: 8,
   },
   suggestionsRow: { gap: 8, paddingBottom: 4 },
@@ -718,7 +724,7 @@ const styles = StyleSheet.create({
     color: COLORS.copper,
   },
   alphabetIndexTextDisabled: {
-    color: 'rgba(74,47,39,0.25)',
+    color: 'rgba(74,47,39,0.72)',
   },
   alphabetIndexTextActive: {
     color: COLORS.deepGreen,
@@ -742,6 +748,12 @@ const styles = StyleSheet.create({
   },
   cardTerm: { flex: 1, fontSize: 20, lineHeight: 26, fontWeight: '700', color: COLORS.deepGreen, fontFamily: Fonts.serif },
   badge: {
+    // Sans flexShrink/maxWidth, un intitulé de catégorie long ("Grossesse &
+    // Accouchement") gardait sa largeur naturelle et débordait de la carte
+    // blanche au lieu d'être tronqué avec ellipsis (numberOfLines sur le
+    // Text à l'intérieur).
+    flexShrink: 1,
+    maxWidth: '60%',
     paddingHorizontal: 10,
     paddingVertical: 5,
     borderRadius: 999,
@@ -763,7 +775,7 @@ const styles = StyleSheet.create({
   emptyTitle: { fontSize: 16, fontWeight: '700', color: COLORS.deepGreen, marginBottom: 6 },
   emptyText: {
     fontSize: 13,
-    color: 'rgba(74,47,39,0.58)',
+    color: 'rgba(74,47,39,0.72)',
     textAlign: 'center',
     lineHeight: 20,
   },

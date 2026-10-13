@@ -29,6 +29,7 @@ export default function AppLockGate({ children }: { children: React.ReactNode })
     appLockReady,
     isAppLocked,
     unlockApp,
+    appLockRetryAt,
     unlockAppWithBiometrics,
     biometricUnlockEnabled,
     language,
@@ -41,6 +42,22 @@ export default function AppLockGate({ children }: { children: React.ReactNode })
   const [biometricAvailable, setBiometricAvailable] = React.useState(false);
 
   const locked = appLockEnabled && isAppLocked;
+
+  // Après 5 codes faux, attente imposée (utils/lockCode.ts) : compte à rebours.
+  const [now, setNow] = React.useState(() => Date.now());
+  const throttled = appLockRetryAt !== null && appLockRetryAt > now;
+  React.useEffect(() => {
+    if (!locked || appLockRetryAt === null || appLockRetryAt <= Date.now()) return;
+    setNow(Date.now());
+    const timer = setInterval(() => {
+      const current = Date.now();
+      setNow(current);
+      // Attente terminée : on arrête le compte à rebours.
+      if (current >= appLockRetryAt) clearInterval(timer);
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [locked, appLockRetryAt]);
+  const waitSeconds = throttled ? Math.ceil((appLockRetryAt - now) / 1000) : 0;
 
   React.useEffect(() => {
     if (!locked || !biometricUnlockEnabled) {
@@ -106,7 +123,7 @@ export default function AppLockGate({ children }: { children: React.ReactNode })
   }
 
   const handleVerify = async () => {
-    if (code.trim().length !== 4 || busy) return;
+    if (code.trim().length !== 4 || busy || throttled) return;
     setBusy(true);
     const success = await unlockApp(code.trim());
     setBusy(false);
@@ -149,12 +166,20 @@ export default function AppLockGate({ children }: { children: React.ReactNode })
           value={code}
         />
 
-        {error ? <Text style={styles.error}>{error}</Text> : null}
+        {throttled ? (
+          <Text style={styles.error}>
+            {wo
+              ? `Jéem yi bari nañu. Jéemaatal ci ${waitSeconds} s.`
+              : `Trop d'essais. Réessaie dans ${waitSeconds} s.`}
+          </Text>
+        ) : error ? (
+          <Text style={styles.error}>{error}</Text>
+        ) : null}
 
         <Pressable
           onPress={() => void handleVerify()}
-          disabled={code.trim().length !== 4 || busy}
-          style={[styles.unlockButton, (code.trim().length !== 4 || busy) && styles.unlockButtonDisabled]}
+          disabled={code.trim().length !== 4 || busy || throttled}
+          style={[styles.unlockButton, (code.trim().length !== 4 || busy || throttled) && styles.unlockButtonDisabled]}
         >
           <Text style={styles.unlockButtonText}>{busy ? '...' : wo ? 'Ubbi' : 'Déverrouiller'}</Text>
         </Pressable>
@@ -185,7 +210,7 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   title: { fontSize: 20, fontWeight: '800', color: COLORS.cocoa, textAlign: 'center' },
-  subtitle: { fontSize: 13, color: 'rgba(74,47,39,0.7)', textAlign: 'center', marginBottom: 18 },
+  subtitle: { fontSize: 13, color: 'rgba(74,47,39,0.72)', textAlign: 'center', marginBottom: 18 },
   input: {
     width: 160,
     height: 54,

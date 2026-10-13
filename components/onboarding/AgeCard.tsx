@@ -9,7 +9,12 @@ type AgeCardProps = {
 
 export default function AgeCard({ label, selected = false, onPress }: AgeCardProps) {
   return (
-    <Pressable onPress={onPress} style={[styles.card, selected && styles.cardSelected]}>
+    <Pressable
+      onPress={onPress}
+      style={[styles.card, selected && styles.cardSelected]}
+      accessibilityRole="button"
+      accessibilityState={{ selected }}
+    >
       <Text style={[styles.label, selected && styles.labelSelected]}>{label}</Text>
     </Pressable>
   );
