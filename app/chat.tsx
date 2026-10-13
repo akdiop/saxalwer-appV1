@@ -32,7 +32,6 @@ import {
     type LifeSituation,
     type PersonalizationContext,
     type SensitiveOrientationSession,
-    type UserProfile,
 } from '../context/appcontext';
 import { ARTICLES, type Article } from '../data/articles';
 import { GLOSSARY } from '../data/glossary';
@@ -1547,8 +1546,6 @@ function adaptEducationLevel(text: string, personalization: PersonalizationConte
 function buildAdaptiveText(
   options: AdaptiveResponseOptions,
   personalization: PersonalizationContext,
-  userProfile: UserProfile,
-  discreteMode: boolean,
   sensitiveOrientation: SensitiveOrientationSession,
   wo: boolean
 ): string {
@@ -2076,8 +2073,6 @@ export default function ChatScreen() {
           topic: 'welcome',
         },
         personalization,
-        userProfile,
-        discreteMode,
         sensitiveOrientation,
         wo
       );
@@ -2091,8 +2086,6 @@ export default function ChatScreen() {
         topic: 'welcome',
       },
       personalization,
-      userProfile,
-      discreteMode,
       sensitiveOrientation,
       wo
     );
@@ -2103,7 +2096,6 @@ export default function ChatScreen() {
     personalization,
     selectedGoals,
     sensitiveOrientation,
-    userProfile,
     wo,
   ]);
 
@@ -2360,8 +2352,6 @@ export default function ChatScreen() {
         buildAdaptiveText(
           { text, ...options },
           personalization,
-          userProfile,
-          discreteMode,
           sensitiveOrientation,
           wo
         );
@@ -3072,7 +3062,6 @@ export default function ChatScreen() {
       addDeclaredSymptom,
       addQuestion,
       declaredSymptoms,
-      discreteMode,
       findRelevantArticles,
       getProfilePrefill,
       isSevere,
@@ -3082,7 +3071,6 @@ export default function ChatScreen() {
       personalization,
       savedQuestions,
       sensitiveOrientation,
-      userProfile,
       wo,
     ]
   );
@@ -3173,8 +3161,6 @@ export default function ChatScreen() {
           skipPreamble: true,
         },
         personalization,
-        userProfile,
-        discreteMode,
         sensitiveOrientation,
         wo
       );
@@ -3202,7 +3188,7 @@ export default function ChatScreen() {
         engine: 'generative',
       };
     },
-    [discreteMode, lifeStage, personalization, sensitiveOrientation, userProfile, wo]
+    [lifeStage, personalization, sensitiveOrientation, wo]
   );
 
   const tryAssistantReply = useCallback(
@@ -3246,8 +3232,6 @@ export default function ChatScreen() {
       discreteMode,
       lifeStage,
       personalization,
-      sensitiveOrientation,
-      userProfile,
       wo,
     ]
   );
@@ -3286,8 +3270,6 @@ export default function ChatScreen() {
       discreteMode,
       lifeStage,
       personalization,
-      sensitiveOrientation,
-      userProfile,
       wo,
     ]
   );
@@ -3695,8 +3677,6 @@ export default function ChatScreen() {
                 topic: 'fallback',
               },
               personalization,
-              userProfile,
-              discreteMode,
               sensitiveOrientation,
               wo
             ),
@@ -3717,13 +3697,11 @@ export default function ChatScreen() {
       notify('Audio', wo ? 'Probleme avec lenregistrement.' : "Problème avec l'enregistrement.");
     }
   }, [
-    discreteMode,
     generateResponse,
     lifeStage,
     personalization,
     recordDuration,
     sensitiveOrientation,
-    userProfile,
     wo,
   ]);
 

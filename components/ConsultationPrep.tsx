@@ -22,7 +22,6 @@ interface ConsultationPrepProps {
 
 export default function ConsultationPrep({
   articleTitle,
-  articleId,
   wo = false,
 }: ConsultationPrepProps) {
   const router = useRouter();
