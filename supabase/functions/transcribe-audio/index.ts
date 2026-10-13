@@ -94,8 +94,8 @@ Deno.serve(async (request) => {
     });
 
     if (!openAiResponse.ok) {
-      const errorText = await openAiResponse.text();
-      return jsonResponse({ error: 'Transcription failed', details: errorText }, 502);
+      console.error('transcribe-audio: transcription failed', openAiResponse.status);
+      return jsonResponse({ error: 'Transcription failed' }, 502);
     }
 
     const result = (await openAiResponse.json()) as { text?: string };
@@ -107,12 +107,7 @@ Deno.serve(async (request) => {
 
     return jsonResponse({ text }, 200);
   } catch (error) {
-    return jsonResponse(
-      {
-        error: 'Unexpected server error',
-        details: error instanceof Error ? error.message : 'Unknown error',
-      },
-      500
-    );
+    console.error('transcribe-audio: unexpected error', error instanceof Error ? error.message : 'Unknown error');
+    return jsonResponse({ error: 'Unexpected server error' }, 500);
   }
 });

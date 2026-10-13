@@ -76,23 +76,23 @@ interface ActionTrackingContextType {
 
 const ActionTrackingContext = createContext<ActionTrackingContextType | undefined>(undefined);
 
+// Questions, symptômes déclarés (questions/réponses du triage) et
+// historique d'orientation : données de santé, donc stockage sécurisé
+// (trousseau natif ou chiffrement web). Les anciennes valeurs en clair sont
+// migrées automatiquement à la première lecture.
+const STORAGE_KEYS = {
+  actions: 'saxalwer_tracked_actions',
+  orientations: 'saxalwer_orientations',
+  questions: 'saxalwer_saved_questions',
+  declaredSymptoms: 'saxalwer_declared_symptoms',
+};
+
 export function ActionTrackingProvider({ children }: { children: React.ReactNode }) {
   const [actions, setActions] = useState<TrackedAction[]>([]);
   const [orientations, setOrientations] = useState<Orientation[]>([]);
   const [savedQuestions, setSavedQuestions] = useState<SavedQuestion[]>([]);
   const [declaredSymptoms, setDeclaredSymptoms] = useState<DeclaredSymptom[]>([]);
   const [isLoaded, setIsLoaded] = useState(false);
-
-  // Questions, symptômes déclarés (questions/réponses du triage) et
-  // historique d'orientation : données de santé, donc stockage sécurisé
-  // (trousseau natif ou chiffrement web). Les anciennes valeurs en clair sont
-  // migrées automatiquement à la première lecture.
-  const STORAGE_KEYS = {
-    actions: 'saxalwer_tracked_actions',
-    orientations: 'saxalwer_orientations',
-    questions: 'saxalwer_saved_questions',
-    declaredSymptoms: 'saxalwer_declared_symptoms',
-  };
 
   // Load from storage on mount
   useEffect(() => {

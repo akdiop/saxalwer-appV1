@@ -36,7 +36,7 @@ type ChatAssistantRequest = {
   lifeStage: ChatAssistantLifeStage;
   discreteMode: boolean;
   recentMessages: { role: 'user' | 'assistant'; text: string }[];
-  articleCandidates: Array<{
+  articleCandidates: {
     id: number;
     title: string;
     titleWo: string;
@@ -48,17 +48,17 @@ type ChatAssistantRequest = {
     tagsWo: string[];
     content: string;
     contentWo: string;
-  }>;
-  glossaryCandidates: Array<{
+  }[];
+  glossaryCandidates: {
     term: string;
     definition: string;
     definitionWo: string;
-  }>;
-  mythCandidates: Array<{
+  }[];
+  mythCandidates: {
     statement: string;
     verdict: 'mythe' | 'realite';
     explanation: string;
-  }>;
+  }[];
   // Seulement le registre de langue : aucune donnée de santé, de profil ni du
   // questionnaire sensible ne part chez le fournisseur du modèle.
   personalization: Pick<PersonalizationContext, 'educationLevel' | 'preferredTone'>;

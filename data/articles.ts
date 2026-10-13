@@ -14677,7 +14677,7 @@ function warning(fr: string, wo: string): ArticleSection {
 	return { type: 'warning', fr, wo };
 }
 
-function buildCenterSections(article: Article): ArticleSection[] {
+function buildCenterSections(): ArticleSection[] {
 	return [
 		heading('Trouver un centre ou une professionnelle', 'Gis centre walla professionnelle'),
 		text(
@@ -14741,7 +14741,7 @@ function buildArticleExtras(article: Article): ArticleSection[] {
 					'Une méthode qui convient à une autre femme ne sera pas toujours la meilleure pour toi. En cas de doute, demande un avis professionnel avant de commencer ou de changer.',
 					'Méthode bu baax ci beneen jigéen du war a tekki ne mooy gën ci yaw. Su amee duda, laajal avis professionnel bala ngay tàmbali walla soppi.'
 				),
-				...buildCenterSections(article),
+				...buildCenterSections(),
 			];
 		case 2:
 			return [
@@ -14775,7 +14775,7 @@ function buildArticleExtras(article: Article): ArticleSection[] {
 						'Yëngu-yëngu doom bi buy wàññi ginnaaw nga doon ko xam bu baax',
 					]
 				),
-				...buildCenterSections(article),
+				...buildCenterSections(),
 			];
 		case 3:
 			return [
@@ -14794,7 +14794,7 @@ function buildArticleExtras(article: Article): ArticleSection[] {
 						'Bilan bi lu bari dafay jàpp ñaar ñépp, du jigéen ji rekk.',
 					]
 				),
-				...buildCenterSections(article),
+				...buildCenterSections(),
 			];
 		case 4:
 			return [
@@ -14811,7 +14811,7 @@ function buildArticleExtras(article: Article): ArticleSection[] {
 						'Bul sédd antibiotique walla traitement bu ñu waxal woon kenn ku bees.',
 					]
 				),
-				...buildCenterSections(article),
+				...buildCenterSections(),
 			];
 		case 5:
 			return [
@@ -14828,7 +14828,7 @@ function buildArticleExtras(article: Article): ArticleSection[] {
 						'Mettit buy yàgg du lu nekk ci sa xel rekk te war naa am déglu bu baax.',
 					]
 				),
-				...buildCenterSections(article),
+				...buildCenterSections(),
 			];
 		case 6:
 			return [
@@ -14847,7 +14847,7 @@ function buildArticleExtras(article: Article): ArticleSection[] {
 						'Jiit effets yu yàgg ci métabolisme bi.',
 					]
 				),
-				...buildCenterSections(article),
+				...buildCenterSections(),
 			];
 		case 7:
 			return [
@@ -14864,7 +14864,7 @@ function buildArticleExtras(article: Article): ArticleSection[] {
 						'Nakharlu buy yàgg, tiit walla xel mu bëggul doom bi war naa ñu jàppe ko ci solo.',
 					]
 				),
-				...buildCenterSections(article),
+				...buildCenterSections(),
 			];
 		case 8:
 			return [
@@ -14894,7 +14894,7 @@ function buildArticleExtras(article: Article): ArticleSection[] {
 						'Yenn jigéen mën nañu gën a jariñ ci traitements hormonaux walla yu dul hormonaux, selon seen histoire médicale.',
 					]
 				),
-				...buildCenterSections(article),
+				...buildCenterSections(),
 			];
 		case 9:
 			return [
@@ -14911,7 +14911,7 @@ function buildArticleExtras(article: Article): ArticleSection[] {
 						'Bilan bi gën na def ko ci couple bi su mënée am.',
 					]
 				),
-				...buildCenterSections(article),
+				...buildCenterSections(),
 			];
 		case 10:
 			return [
@@ -14928,7 +14928,7 @@ function buildArticleExtras(article: Article): ArticleSection[] {
 						'Rendez-vous yu siiw lu bari dañuy wàññi complications yu mën a ñëw te ñu mën a jiitu.',
 					]
 				),
-				...buildCenterSections(article),
+				...buildCenterSections(),
 			];
 		case 11:
 			return [
@@ -14937,7 +14937,7 @@ function buildArticleExtras(article: Article): ArticleSection[] {
 					'La réponse dépend de l’âge, des recommandations locales et des antécédents. Un centre ou une sage-femme peut te dire quand commencer et à quelle fréquence.',
 					'Li nga wara def mi ngi aju ci at, recommandations bërab bi ak antécédents yi. Centre walla sage-femme mën na la wax kañ nga wara tàmbali ak ni ñu koy faral.'
 				),
-				...buildCenterSections(article),
+				...buildCenterSections(),
 			];
 		case 12:
 			return [
@@ -14954,7 +14954,7 @@ function buildArticleExtras(article: Article): ArticleSection[] {
 						'Su der, mamelon walla melokaanu ween wi soppeekoo bu leer.',
 					]
 				),
-				...buildCenterSections(article),
+				...buildCenterSections(),
 			];
 		case 13:
 			return [
@@ -14963,7 +14963,7 @@ function buildArticleExtras(article: Article): ArticleSection[] {
 					'Les symptômes de ces cancers peuvent sembler banals. Un avis précoce peut aider à écarter un problème grave ou à commencer une prise en charge plus vite.',
 					'Symptômes yi mën nañu mel ni lu yomb. Avis bu gaaw mën na dimbali ñu dindi xel ci lu tar walla tàmbali topptoo bu gaaw.'
 				),
-				...buildCenterSections(article),
+				...buildCenterSections(),
 			];
 		case 14:
 			return [
@@ -14980,7 +14980,7 @@ function buildArticleExtras(article: Article): ArticleSection[] {
 						'Kan laa wara jëm ci moom su bëggée avis médical ak bërab bu respect sama ngëm ?',
 					]
 				),
-				...buildCenterSections(article),
+				...buildCenterSections(),
 			];
 		case 15:
 			return [
@@ -14989,7 +14989,7 @@ function buildArticleExtras(article: Article): ArticleSection[] {
 					'Quand les avis de l’entourage sont différents, il peut être utile de s’appuyer sur une information médicale claire et sur un dialogue apaisé.',
 					'Bu avis yu nekk ci sa wet differ, mën na jariñ nga wéeru ci xibaarkat médical bu leer ak waxtaan bu dal.'
 				),
-				...buildCenterSections(article),
+				...buildCenterSections(),
 			];
 		case 16:
 			return [
@@ -15008,7 +15008,7 @@ function buildArticleExtras(article: Article): ArticleSection[] {
 						'Laaj sutura ci xibaarkat yi nga sédd.',
 					]
 				),
-				...buildCenterSections(article),
+				...buildCenterSections(),
 			];
 		case 17:
 			return [
@@ -15034,7 +15034,7 @@ function buildArticleExtras(article: Article): ArticleSection[] {
 					'Si tes règles ont plus de 7 jours de retard, si tu as une douleur intense ou inhabituelle d’un côté du ventre, un test de grossesse ou une consultation permettent d’écarter une grossesse, y compris une grossesse extra-utérine.',
 					'Su sa règles yi weesoo 7 fan retard, su nga am mettit bu tar walla bu dul siiw ci benn wetu biir, test gàtt walla consultation mën nañu wóor ndax amul ëmb, ci lu jëm itam ci ëmb bu génn utérus bi.'
 				),
-				...buildCenterSections(article),
+				...buildCenterSections(),
 			];
 		case 18:
 			return [
@@ -15064,7 +15064,7 @@ function buildArticleExtras(article: Article): ArticleSection[] {
 					'Une douleur intense d’un seul côté du ventre, des saignements abondants ou un malaise en début de grossesse doivent être vus rapidement, pour écarter une grossesse extra-utérine.',
 					'Mettit bu tar ci benn wetu biir rekk, deret bu bari walla ngëlén ci njëkk ëmb war nañu ñu leen seetaan bu gaaw, ngir wóor ndax amul ëmb bu génn utérus bi.'
 				),
-				...buildCenterSections(article),
+				...buildCenterSections(),
 			];
 		case 19:
 			return [
@@ -15085,7 +15085,7 @@ function buildArticleExtras(article: Article): ArticleSection[] {
 					'En cas de règles très abondantes de façon répétée, manger des aliments riches en fer (viande, poisson, légumes verts, dattes) aide à limiter la fatigue liée à l’anémie.',
 					'Su règles yu bari di dellusi ay yoon, lekk lu am fer (yàpp, jën, verdure, tàndarma) dafay dimbali wàññi tàyyeel bu jëm ci anémie.'
 				),
-				...buildCenterSections(article),
+				...buildCenterSections(),
 			];
 		case 20:
 			return [
@@ -15107,7 +15107,7 @@ function buildArticleExtras(article: Article): ArticleSection[] {
 					'Un prélèvement simple et rapide permet d’identifier la cause exacte — mycose, vaginose bactérienne ou IST — et donc de proposer le bon traitement. Si une IST est confirmée, le ou la partenaire doit aussi être dépisté·e et traité·e.',
 					'Prélèvement bu yomb te gaaw mën na wone lu ko waral ci wàll — mycose, vaginose bactérienne walla IST — te jox garab bu jub. Su IST wóoree, partenaire bi itam war naa ñu ko saytu te faj ko.'
 				),
-				...buildCenterSections(article),
+				...buildCenterSections(),
 			];
 		case 21:
 			return [
@@ -15134,7 +15134,7 @@ function buildArticleExtras(article: Article): ArticleSection[] {
 					'Si la tristesse devient envahissante, si tu perds goût à tout ou si des pensées sombres apparaissent, parles-en rapidement à une professionnelle de santé ou à une personne de confiance : ce n’est pas une faiblesse, c’est un signal à prendre au sérieux.',
 					'Su naqar di yokk lool, su la neex sotoo ci lépp walla xalaat yu bon feeñ, waxal ko bu gaaw ak jiganaaw wér-gi-yaram walla nit ku nga wóolu : du néew-doole, mooy firnde bu war a jàppe ci solo.'
 				),
-				...buildCenterSections(article),
+				...buildCenterSections(),
 			];
 		case 22:
 			return [
@@ -15160,7 +15160,7 @@ function buildArticleExtras(article: Article): ArticleSection[] {
 					'Parler à une seule personne de confiance — amie, membre de la famille, professionnelle — est déjà un premier pas important.',
 					'Wax ak benn nit ku nga wóolu — xarit, waa njaboot, jiganaaw — mooy jërël njëkk bu am solo.'
 				),
-				...buildCenterSections(article),
+				...buildCenterSections(),
 			];
 		case 23:
 			return [
@@ -15182,7 +15182,7 @@ function buildArticleExtras(article: Article): ArticleSection[] {
 					'Nourrir son bébé au lait infantile est un choix tout aussi valable. Ce qui compte, c’est que le bébé grandisse bien et que toi tu ailles bien : il n’y a aucune faute à ne pas allaiter ou à arrêter.',
 					'Lekkal doom bi ak meew infantile mooy tànn bu am solo itam. Li am solo mooy doom bi mag bu baax te yaw nekk bu baax : amul bàkkaar bu doo allaiter walla bu ko bàyyi.'
 				),
-				...buildCenterSections(article),
+				...buildCenterSections(),
 			];
 		case 24:
 			return [
@@ -15208,7 +15208,7 @@ function buildArticleExtras(article: Article): ArticleSection[] {
 					'La majorité des femmes qui vivent une fausse couche ont ensuite une grossesse qui se déroule bien : cette épreuve ne dit rien de tes chances futures.',
 					'Xaaj bu bari ci jigéen yi jaar ci fausse couche am nañu ëmb bu wéy bu baax : nattu bii waxul dara ci say chances ci kanam.'
 				),
-				...buildCenterSections(article),
+				...buildCenterSections(),
 			];
 		case 101:
 			return [
@@ -15240,7 +15240,7 @@ function buildArticleExtras(article: Article): ArticleSection[] {
 						'Tàngoor ànd ak metit ci biir bi.',
 					]
 				),
-				...buildCenterSections(article),
+				...buildCenterSections(),
 			];
 		case 102:
 			return [
@@ -15261,7 +15261,7 @@ function buildArticleExtras(article: Article): ArticleSection[] {
 					'Note la couleur, l’odeur et le moment d’apparition d’un changement : ces détails aident beaucoup une professionnelle à identifier la cause rapidement.',
 					'Bindal melo, xeeñ ak waxtu bu soppeeku bi feeñee : detay yii dañuy dimbali lool jiganaaw ngir xam lu ko waral bu gaaw.'
 				),
-				...buildCenterSections(article),
+				...buildCenterSections(),
 			];
 		case 103:
 			return [
@@ -15283,7 +15283,7 @@ function buildArticleExtras(article: Article): ArticleSection[] {
 					'La douleur pendant les rapports n’est jamais à minimiser. Sécheresse, manque de préliminaires, infection ou tension musculaire peuvent l’expliquer, et une professionnelle peut t’aider à en trouver la cause et la solution adaptée.',
 					'Metit ci jamono jëkkër du dara lu ñu war a moytu. Wow, ñàkk préliminaires, feebar walla tension muscles mën koo waral, te jiganaaw mën na la dimbali gis lu ko waral ak solution bu jub.'
 				),
-				...buildCenterSections(article),
+				...buildCenterSections(),
 			];
 		case 104:
 			return [
@@ -15305,7 +15305,7 @@ function buildArticleExtras(article: Article): ArticleSection[] {
 					'Un résultat anormal ne veut pas dire cancer : le plus souvent, il s’agit de cellules à surveiller ou à traiter simplement. Un suivi rapproché permet d’intervenir tôt, avant que quoi que ce soit ne devienne grave.',
 					'Résultat bu dul normal waxul cancer : ci ëpp, dañu koy seetaan walla faj ci wàll bu yomb. Toppatoo bu jege dafay may ñu jëf ci njëkk, bala dara du am.'
 				),
-				...buildCenterSections(article),
+				...buildCenterSections(),
 			];
 		case 105:
 			return [
@@ -15328,7 +15328,7 @@ function buildArticleExtras(article: Article): ArticleSection[] {
 					'Il n’y a pas besoin de produit spécial pour « sentir bon » : un corps en bonne santé a sa propre odeur naturelle, et vouloir la faire disparaître fragilise souvent l’équilibre intime.',
 					'Soxlawuñu produit spécial ngir « am xeeñ bu neex » : yaram bu wér am na xeeñam bu boppam, te bëgg koo dindi dafay yàq ndaje bu séy bi.'
 				),
-				...buildCenterSections(article),
+				...buildCenterSections(),
 			];
 		case 106:
 			return [
@@ -15345,7 +15345,7 @@ function buildArticleExtras(article: Article): ArticleSection[] {
 						'Yóbbaale kart identité ak, su nga ko amee, sa carnet santé walla gàtt.',
 					]
 				),
-				...buildCenterSections(article),
+				...buildCenterSections(),
 			];
 		case 107:
 			return [
@@ -15362,7 +15362,7 @@ function buildArticleExtras(article: Article): ArticleSection[] {
 						'40 at ak lu ëpp : suivi bu doole (tension, tolluwaay, seetu wën), gëstu firnde yu njëkk yu périménopause.',
 					]
 				),
-				...buildCenterSections(article),
+				...buildCenterSections(),
 			];
 		case 108:
 			return [
@@ -15383,10 +15383,10 @@ function buildArticleExtras(article: Article): ArticleSection[] {
 					'Se comparer en permanence aux corps ou vies vues sur les réseaux sociaux abîme souvent l’estime de soi : ce que tu vois n’est presque jamais la réalité complète.',
 					'Comparer sa bopp ci saa su nekk ak yaram walla dund yi ñuy gis ci réseaux sociaux dafay yàq xam-sa-bopp : li ngay gis du ci ëpp réalité bu mat.'
 				),
-				...buildCenterSections(article),
+				...buildCenterSections(),
 			];
 		default:
-			return buildCenterSections(article);
+			return buildCenterSections();
 	}
 }
 

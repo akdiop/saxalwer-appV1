@@ -860,62 +860,67 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			return;
 		}
 
-		const p = state.personalization;
-
 		if (
 			state.discreteModeManual === null &&
-			(p.privacyLevel === 'high' || p.privacyLevel === 'very-high') &&
+			(state.personalization.privacyLevel === 'high' ||
+				state.personalization.privacyLevel === 'very-high') &&
 			!state.discreteMode
 		) {
 			trackEvent('app_mode_discret_enabled', {});
 			setState((prev) => ({ ...prev, discreteMode: true }));
 		}
+	}, [isLoaded, state.discreteMode, state.discreteModeManual, state.personalization.privacyLevel]);
 
-		if (p.audioPreference === 'always' && !state.oralMode) {
+	// Préférence audio « Toujours » / « Jamais » : appliquée au mode oral quand
+	// elle change (onboarding, profil). La bascule manuelle ensuite est respectée.
+	const appliedAudioPreferenceRef = React.useRef<PersonalizationContext['audioPreference'] | undefined>(undefined);
+	React.useEffect(() => {
+		if (!isLoaded) {
+			return;
+		}
+		const audioPreference = state.personalization.audioPreference;
+		const previous = appliedAudioPreferenceRef.current;
+		appliedAudioPreferenceRef.current = audioPreference;
+		if (previous === undefined || previous === audioPreference) {
+			return;
+		}
+		if (audioPreference === 'always') {
 			setState((prev) => ({ ...prev, oralMode: true }));
-		} else if (p.audioPreference === 'never' && state.oralMode) {
+		} else if (audioPreference === 'never') {
 			setState((prev) => ({ ...prev, oralMode: false }));
 		}
+	}, [isLoaded, state.personalization.audioPreference]);
 
-		if (p.livingContext === 'parents' || p.privacyLevel === 'very-high') {
-			const np = state.notificationPreferences;
-			const alreadyApplied =
-				np.cycles === false &&
-				np.predictive === false &&
-				np.symptomLog === false &&
-				np.frequencies?.cycles === 'monthly' &&
-				np.frequencies?.symptomLog === 'monthly';
-			if (!alreadyApplied) {
-				setState((prev) => ({
-					...prev,
-					notificationPreferences: {
-						...prev.notificationPreferences,
-						cycles: false,
-						predictive: false,
-						symptomLog: false,
-						frequencies: {
-							...prev.notificationPreferences.frequencies,
-							cycles: 'monthly',
-							symptomLog: 'monthly',
-						},
-					},
-				}));
-			}
+	// Profil « vit chez ses parents » ou confidentialité « très élevée » :
+	// notifications de cycle, prédictions et symptômes coupées une seule fois,
+	// au moment où le profil bascule. Une réactivation ensuite est respectée.
+	const protectiveNotifsRef = React.useRef<boolean | null>(null);
+	React.useEffect(() => {
+		if (!isLoaded) {
+			return;
 		}
-	}, [
-		isLoaded,
-		state.discreteMode,
-		state.discreteModeManual,
-		state.oralMode,
-		state.personalization.privacyLevel,
-		state.personalization.audioPreference,
-		state.personalization.livingContext,
-		state.notificationPreferences.cycles,
-		state.notificationPreferences.predictive,
-		state.notificationPreferences.symptomLog,
-		state.notificationPreferences.frequencies?.cycles,
-		state.notificationPreferences.frequencies?.symptomLog,
-	]);
+		const { livingContext, privacyLevel } = state.personalization;
+		const protective = livingContext === 'parents' || privacyLevel === 'very-high';
+		const wasProtective = protectiveNotifsRef.current;
+		protectiveNotifsRef.current = protective;
+		if (!protective || wasProtective !== false) {
+			return;
+		}
+		setState((prev) => ({
+			...prev,
+			notificationPreferences: {
+				...prev.notificationPreferences,
+				cycles: false,
+				predictive: false,
+				symptomLog: false,
+				frequencies: {
+					...prev.notificationPreferences.frequencies,
+					cycles: 'monthly',
+					symptomLog: 'monthly',
+				},
+			},
+		}));
+	}, [isLoaded, state.personalization]);
 
 	React.useEffect(() => {
 		if (!isLoaded || !state.isOnboarded) {
@@ -1098,7 +1103,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 	const setGoals = (goals: GoalId[]) => setState((prev) => ({ ...prev, selectedGoals: goals }));
 	const setLifeSituation = (situation: LifeSituation) =>
 		setState((prev) => ({ ...prev, lifeSituation: situation }));
-	const toggleDiscreteMode = () => {
+	const toggleDiscreteMode = React.useCallback(() => {
 		if (!state.discreteMode) trackEvent('app_mode_discret_enabled', {});
 		setState((prev) => {
 			const nextDiscreteMode = !prev.discreteMode;
@@ -1109,7 +1114,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 				discreteModeManual: nextDiscreteMode,
 			};
 		});
-	};
+	}, [state.discreteMode]);
 	const toggleOralMode = () => setState((prev) => ({ ...prev, oralMode: !prev.oralMode }));
 	const setQuickHideActive = (active: boolean) =>
 		setState((prev) => ({ ...prev, quickHideActive: active }));
@@ -1654,7 +1659,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			blockCommunityUser,
 			unblockCommunityUser,
 		}),
-		[state, unreadCount, isFavorite, resetAppState, restoreFromBackup, networkStatus, refreshNetworkStatus, appLockEnabled, appLockReady, isAppLocked, lockAttempts, checkLockCode, saveLockAttempts, knowledgeScore]
+		[state, isLoaded, toggleDiscreteMode, markRoomSeen, unreadCount, isFavorite, resetAppState, restoreFromBackup, networkStatus, refreshNetworkStatus, appLockEnabled, appLockReady, isAppLocked, lockAttempts, checkLockCode, saveLockAttempts, knowledgeScore]
 	);
 
 	return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

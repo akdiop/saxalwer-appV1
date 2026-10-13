@@ -1,11 +1,11 @@
+import { corsHeaders } from '../_shared/cors.ts';
+
 declare const Deno: {
   serve: (handler: (request: Request) => Promise<Response>) => void;
   env: {
     get: (key: string) => string | undefined;
   };
 };
-
-import { corsHeaders } from '../_shared/cors.ts';
 
 // Action interne à l'équipe, protégée par un secret partagé ; appelée depuis
 // un outil interne (curl), jamais depuis l'app.
@@ -101,11 +101,11 @@ Deno.serve(async (request: Request) => {
       `${supabaseUrl}/rest/v1/raffle_draws?id=eq.${encodeURIComponent(drawId)}&select=id,closes_at,drawn_at`,
       { headers: restHeaders }
     );
-    const draws = (await drawResponse.json().catch(() => [])) as Array<{
+    const draws = (await drawResponse.json().catch(() => [])) as {
       id: string;
       closes_at: string;
       drawn_at: string | null;
-    }>;
+    }[];
     const draw = draws[0];
 
     if (!draw) {
@@ -131,10 +131,10 @@ Deno.serve(async (request: Request) => {
       `${supabaseUrl}/rest/v1/raffle_entries?draw_id=eq.${encodeURIComponent(drawId)}&select=user_id,entries`,
       { headers: restHeaders }
     );
-    const entries = (await entriesResponse.json().catch(() => [])) as Array<{
+    const entries = (await entriesResponse.json().catch(() => [])) as {
       user_id: string;
       entries: number;
-    }>;
+    }[];
 
     if (entries.length === 0) {
       return new Response(JSON.stringify({ error: 'No entries for this draw' }), {

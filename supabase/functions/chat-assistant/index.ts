@@ -96,8 +96,8 @@ type ChatAssistantRequest = {
     | 'menopause'
     | 'general';
   discreteMode?: boolean;
-  recentMessages?: Array<{ role: 'user' | 'assistant'; text: string }>;
-  articleCandidates?: Array<{
+  recentMessages?: { role: 'user' | 'assistant'; text: string }[];
+  articleCandidates?: {
     id: number;
     title: string;
     titleWo: string;
@@ -109,12 +109,12 @@ type ChatAssistantRequest = {
     tagsWo: string[];
     content?: string;
     contentWo?: string;
-  }>;
-  mythCandidates?: Array<{
+  }[];
+  mythCandidates?: {
     statement: string;
     verdict: 'mythe' | 'realite';
     explanation: string;
-  }>;
+  }[];
   personalization?: Record<string, unknown>;
   userProfile?: Record<string, unknown>;
   sensitiveOrientation?: Record<string, unknown>;
@@ -567,7 +567,7 @@ Deno.serve(async (request) => {
         ms: Date.now() - startedAt,
         details: errorText.slice(0, 300),
       });
-      return new Response(JSON.stringify({ error: 'AI request failed', details: errorText }), {
+      return new Response(JSON.stringify({ error: 'AI request failed' }), {
         status: 502,
         headers: {
           ...corsHeaders,
@@ -658,7 +658,7 @@ Deno.serve(async (request) => {
     }
 
     const result = (await aiResponse.json()) as {
-      choices?: Array<{ message?: { content?: unknown } }>;
+      choices?: { message?: { content?: unknown } }[];
     };
     const content = result.choices?.[0]?.message?.content;
     const parsed = typeof content === 'string' ? parseModelJson(content) : null;
@@ -691,10 +691,7 @@ Deno.serve(async (request) => {
       message: error instanceof Error ? error.message : 'Unknown error',
     });
     return new Response(
-      JSON.stringify({
-        error: 'Unexpected server error',
-        details: error instanceof Error ? error.message : 'Unknown error',
-      }),
+      JSON.stringify({ error: 'Unexpected server error' }),
       {
         status: 500,
         headers: {

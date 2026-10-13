@@ -285,7 +285,7 @@ export default function ArticleDetailScreen() {
         { instanceId: openInstanceRef.current }
       );
     }
-  }, []);
+  }, [article]);
 
   useEffect(() => {
     if (!article) {

@@ -1,11 +1,11 @@
+import { corsHeaders } from '../_shared/cors.ts';
+import { getCallerUserId } from '../_shared/auth.ts';
+import { checkRateLimit } from '../_shared/rateLimit.ts';
+
 declare const Deno: {
   serve: (handler: (request: Request) => Promise<Response>) => void;
   env: { get: (key: string) => string | undefined };
 };
-
-import { corsHeaders } from '../_shared/cors.ts';
-import { getCallerUserId } from '../_shared/auth.ts';
-import { checkRateLimit } from '../_shared/rateLimit.ts';
 
 const RATE_LIMIT = 10;
 const RATE_WINDOW_MS = 60 * 60 * 1000;
@@ -108,11 +108,10 @@ Deno.serve(async (request: Request) => {
       }
     );
 
-    const airtableData = await airtableResponse.json().catch(() => ({}));
-
     if (!airtableResponse.ok) {
+      console.error('submit-airtable-feedback: Airtable request failed', airtableResponse.status);
       return new Response(
-        JSON.stringify({ error: 'Airtable request failed', details: airtableData }),
+        JSON.stringify({ error: 'Airtable request failed' }),
         { status: 502, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
@@ -122,8 +121,9 @@ Deno.serve(async (request: Request) => {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });
   } catch (error) {
+    console.error('submit-airtable-feedback: unexpected error', String(error));
     return new Response(
-      JSON.stringify({ error: 'Unexpected error', details: String(error) }),
+      JSON.stringify({ error: 'Unexpected error' }),
       { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
     );
   }
