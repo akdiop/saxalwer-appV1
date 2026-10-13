@@ -23,7 +23,7 @@ const path = require('path');
 const { Buffer } = require('node:buffer');
 const { createClient } = require('@supabase/supabase-js');
 
-// Comme scripts/reset-project.js : à lancer depuis la racine du projet
+// À lancer depuis la racine du projet
 // (npm run generate:audio).
 const DATA_FILE = path.join(process.cwd(), 'data', 'audioContent.ts');
 const BUCKET = 'audio-content';
