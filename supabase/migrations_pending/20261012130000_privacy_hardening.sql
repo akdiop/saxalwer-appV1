@@ -1,8 +1,8 @@
 -- Audit de sécurité du 12/10/2026 : V-06, V-07, V-10, V-11 (partiel), purges (V-37).
--- Accord donné le 12/10/2026. Parties 3 et 4 (annuaire, communauté) APPLIQUÉES
--- le 12/10/2026 (migration privacy_hardening_access). Parties 1 et 2 (fonctions
--- de suppression et de purge) à coller dans l'éditeur SQL de Supabase : l'outil
--- de migration attend une confirmation pour DELETE qui n'aboutit pas.
+-- APPLIQUÉE en production. Parties 3 et 4 (annuaire, communauté) le 12/10/2026
+-- (migration privacy_hardening_access) ; parties 1 et 2 (fonctions de
+-- suppression et de purge) le 13/10/2026 via l'éditeur SQL de Supabase
+-- (l'outil de migration attend une confirmation pour DELETE qui n'aboutit pas).
 -- Le fichier entier peut être rejoué sans risque (create or replace, alter, grant).
 -- Testée en local : supabase/tests/privacy_hardening.test.sql
 --
