@@ -206,12 +206,8 @@ function ProfilContent() {
   };
 
   const handleExportData = async () => {
-    // Le fichier généré n'est pas chiffré : il part en clair vers l'app de
-    // partage choisie (WhatsApp, mail, cloud...). Comme le reste de l'app
-    // (verrou, mode discret) est conçu pour la confidentialité, exporter
-    // sans prévenir serait le seul endroit qui laisse filtrer une trace en
-    // clair. On demande donc une confirmation explicite avant de générer
-    // et proposer le partage du fichier.
+    // Le fichier exporté n'est pas chiffré : confirmation explicite avant
+    // de le générer et de le partager.
     const confirmed = await confirmAction({
       title: wo ? 'Fichier bu ñàkk chiffrement' : 'Fichier non chiffré',
       message: wo

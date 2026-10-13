@@ -62,11 +62,8 @@ const BASE = {
   softLine: 'rgba(26,60,52,0.08)',
 };
 
-// Les blocs "Idées reçues : mythe ou réalité ?" regroupent plusieurs paires
-// mythe/réalité (repérables au marqueur ❌) dans un seul bloc de texte figé —
-// toujours dans le même ordre à chaque lecture. On fait tourner cet ordre en
-// fonction du nombre de connexions à l'app, pour que l'article ne se relise
-// pas identique d'une session à l'autre, sans perdre aucun contenu.
+// Fait tourner l'ordre des paires mythe/réalité (marqueur ❌) d'un bloc
+// selon le nombre de connexions, sans perte de contenu.
 function rotateMythsBlock(text: string, seed: number): string {
   if (!text.includes('❌')) {
     return text;
@@ -107,11 +104,8 @@ function adaptArticleText(
     });
   }
 
-  // Le niveau "Explications simples" ne repose plus sur une courte liste de
-  // synonymes ici : GlossaryText affiche désormais la vraie définition du
-  // glossaire entre parenthèses dès la première mention d'un terme (voir
-  // showInlineDefinitions plus bas), ce qui couvre tous les termes du
-  // glossaire au lieu de 4 mots choisis à la main.
+  // « Explications simples » : définitions du glossaire affichées par
+  // GlossaryText (showInlineDefinitions).
 
   if (personalization.preferredTone === 'formal' && !wo) {
     adapted = adapted
@@ -124,12 +118,8 @@ function adaptArticleText(
   return adapted;
 }
 
-// Cadrage de ton en ouverture/fermeture d'article : contrairement à des
-// substitutions mot-à-mot en plein milieu de phrase (fragiles, risquent de
-// casser la grammaire), ce sont des phrases ajoutées, écrites une fois par
-// ton et par langue, donc sûres à appliquer à n'importe quel article. Le ton
-// "friendly" n'a pas de cadrage : c'est déjà le registre par défaut du texte
-// source (tu, chaleureux), donc rien à ajouter par-dessus.
+// Phrases d'ouverture et de fermeture par ton et par langue. Le ton
+// "friendly" est le registre du texte source : pas de cadrage.
 function getToneFraming(
   personalization: PersonalizationContext,
   language: 'fr' | 'wo'

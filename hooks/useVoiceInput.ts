@@ -5,10 +5,8 @@ import { notify } from '../utils/confirm';
 import { transcribeAudio } from '../utils/transcribeAudio';
 
 /**
- * Enregistrement vocal court + transcription, factorisé depuis le mécanisme
- * déjà utilisé par les messages vocaux du chat (app/chat.tsx) pour être
- * réutilisable ailleurs (ex. micro de la recherche en Mode Simplifié) sans
- * dupliquer la gestion des permissions/Audio.Recording.
+ * Enregistrement vocal court et transcription (permissions et
+ * Audio.Recording), par exemple pour le micro de la recherche.
  */
 export function useVoiceInput(wo: boolean) {
 	const [isRecording, setIsRecording] = useState(false);

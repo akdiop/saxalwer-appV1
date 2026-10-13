@@ -196,13 +196,8 @@ const CYCLE_PHASES = [
   },
 ];
 
-// Suggestion contextuelle selon la phase du cycle (façon Flo) : un conseil
-// bien-être court + un article existant de la bibliothèque pour aller plus
-// loin. Volontairement séparé de CYCLE_PHASES (même raison que
-// PHASE_DAY_RANGES) et volontairement générique/non médical (repos,
-// hydratation...) — pour les remèdes traditionnels, on renvoie vers
-// l'article 129 déjà vérifié et assorti de ses avertissements, plutôt que
-// d'introduire de nouvelles affirmations santé ici.
+// Conseil bien-être par phase du cycle, non médical, avec un article de la
+// bibliothèque. Remèdes traditionnels : renvoi vers l'article 129 (vérifié).
 const PHASE_SUGGESTIONS: Record<string, { articleId: number; tipFr: string; tipWo: string }> = {
   menstruation: {
     articleId: 129,
@@ -235,15 +230,8 @@ interface MicroTip {
   labelWo: string;
 }
 
-// Déclinaison en petites suggestions concrètes du conseil unique de
-// PHASE_SUGGESTIONS ci-dessus (même principe : bien-être général, non
-// médical, jamais un supplément/complément — seulement aliments, boissons
-// et activités). Ancré au Sénégal plutôt que sur des produits importés :
-// bissap, niébé, moringa (nébéday), mil/fonio, arachide sont des aliments
-// courants et déjà présents dans l'alimentation locale. Les traductions
-// wolof ci-dessous suivent le même style que PHASE_SUGGESTIONS mais n'ont
-// pas été relues par une locutrice native — à valider avant une mise en
-// avant plus large, comme le reste du contenu wolof de l'app.
+// Suggestions concrètes par phase : aliments, boissons et activités locales,
+// jamais de complément. Wolof non relu par une locutrice native : à valider.
 const PHASE_MICRO_TIPS: Record<string, MicroTip[]> = {
   menstruation: [
     { icon: 'leaf', category: 'food', labelFr: 'Bissap (vitamine C)', labelWo: 'Bisaap' },
@@ -320,12 +308,8 @@ function getContraceptionMethodNote(methodId: string, wo: boolean): string {
   }
 }
 
-// Associe chaque méthode à sa fiche bibliothèque dédiée (pilule, implant,
-// DIU, préservatif) quand elle existe, sinon à la fiche générale "Choisir
-// sa méthode contraceptive" plutôt que de ne rien montrer. mythId ne
-// renvoie que vers un mythe déjà écrit spécifiquement pour cette méthode
-// dans MYTHS_REALITIES — on n'en invente pas pour les méthodes qui n'en
-// ont pas encore (implant, injection, préservatif, naturelle, autre).
+// Fiche dédiée à chaque méthode, sinon la fiche générale. mythId seulement
+// si un mythe propre à la méthode existe dans MYTHS_REALITIES.
 const CONTRACEPTION_METHOD_CONTENT: Record<string, { articleId: number; mythId?: number }> = {
   pilule: { articleId: 202, mythId: 12 },
   implant: { articleId: 217 },
@@ -613,11 +597,8 @@ export default function TrackerScreen() {
   );
   const periodDatesSet = useMemo(() => new Set(cd.periodDates || []), [cd.periodDates]);
 
-  // L'onglet contraception reste systématiquement visible (elle doit pouvoir
-  // le configurer à tout moment, même si elle avait d'abord répondu "non" ou
-  // sauté la question à l'onboarding) — seule la ménopause n'en a pas
-  // l'usage. Le contenu de l'onglet, lui, change selon qu'un suivi a déjà
-  // été confirmé (cd.pillTracking / userProfile.contraceptionActive).
+  // Onglet contraception toujours visible, sauf en ménopause ; son contenu
+  // dépend d'un suivi confirmé (cd.pillTracking / contraceptionActive).
   const views: TrackerView[] =
     lifeSituation === 'menopause' ? ['cycle', 'journal'] : ['cycle', 'journal', 'pilule'];
 
@@ -639,11 +620,8 @@ export default function TrackerScreen() {
     return MYTHS_REALITIES.find((m) => m.id === config.mythId) ?? null;
   }, [userProfile.contraceptionMethod]);
 
-  // Message chaleureux et contextuel selon le parcours, affiché sous la
-  // carte principale plutôt que de réécrire tout le texte du prompt : les
-  // situations où le cycle seul ne raconte pas toute l'histoire (essai de
-  // conception, contraception, ménopause, post-partum) méritent un repère
-  // en plus, pas un écran différent.
+  // Repère complémentaire sous la carte principale selon le parcours
+  // (conception, contraception, ménopause, post-partum).
   const situationNote = useMemo(() => {
     if (!isCycleConfigured) return null;
 

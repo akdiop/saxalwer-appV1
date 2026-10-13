@@ -19,12 +19,9 @@ export default function InitialFlowGate({ children }: { children: React.ReactNod
   const router = useRouter();
   const segments = useSegments();
   const isOnOnboardingRoute = segments[0] === 'onboarding';
-  // Les pages légales restent accessibles depuis l'onboarding (une fois le
-  // consentement donné) sans être renvoyées vers /onboarding/age. Avant le
-  // consentement en revanche, ces liens pointent vers le site public
-  // (WelcomeScreen ouvre canonicalUrl via Linking) : tant que hasConsented
-  // est faux, ce garde doit continuer à n'afficher que WelcomeScreen, y
-  // compris pour un accès direct/deep-link à /cgu ou /confidentialite.
+  // Après consentement, les pages légales restent accessibles pendant
+  // l'onboarding. Avant, seul WelcomeScreen s'affiche, même par deep link
+  // (les liens légaux ouvrent alors le site public).
   const isOnLegalRoute = LEGAL_ROUTES.includes(`/${segments.join('/')}` as (typeof LEGAL_ROUTES)[number]);
 
   // Trace datée et versionnée des accords. undefined : lecture en cours.
@@ -50,11 +47,8 @@ export default function InitialFlowGate({ children }: { children: React.ReactNod
     }
   };
 
-  // Le profilage minimal (âge, objectifs...) doit se faire au premier
-  // lancement, une fois le consentement + l'écran de bienvenue passés.
-  // "Refaire l'onboarding" depuis SamaWér (components/MonEspace.tsx) navigue
-  // directement vers /onboarding/age sans repasser par ici, et isOnboarded
-  // reste vrai pendant ce parcours donc cet effet ne s'y déclenche pas.
+  // Onboarding au premier lancement, après consentement et bienvenue.
+  // « Refaire l'onboarding » (MonEspace.tsx) ne passe pas par cet effet.
   React.useEffect(() => {
     if (isLoaded && hasConsented && hasSeenWelcome && !isOnboarded && !isOnOnboardingRoute && !isOnLegalRoute) {
       router.replace('/onboarding/age');

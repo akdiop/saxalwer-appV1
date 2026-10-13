@@ -92,11 +92,8 @@ export const supabase = createClient(
   }
 );
 
-// Session anonyme : donne à chaque appareil un vrai JWT utilisateur (sans
-// création de compte ni saisie de données), ce qui permet des quotas et une
-// traçabilité anti-abus PAR UTILISATRICE côté Edge Function, plutôt que par IP
-// (plusieurs utilisatrices derrière une même IP partagée, fréquent au Sénégal,
-// se retrouvaient sinon dans le même seau de rate-limit).
+// Session anonyme : un JWT par appareil, sans compte, pour des quotas par
+// utilisatrice plutôt que par IP (IP souvent partagées).
 //
 // ⚠️ Nécessite d'activer « Anonymous sign-ins » dans Supabase (Auth → Settings).
 // Si ce n'est pas activé (ou en cas d'erreur réseau), on échoue en silence et
@@ -123,10 +120,8 @@ const requestAnonSession = async (): Promise<string | null> => {
 };
 
 /**
- * Renvoie le jeton d'accès de la session (anonyme) courante, en la créant au
- * besoin. Mémoïse la tentative en cours pour ne pas déclencher plusieurs
- * connexions anonymes en parallèle. Renvoie null si l'auth anonyme n'est pas
- * disponible — l'appelant doit alors se rabattre sur la clé anon publique.
+ * Jeton de la session anonyme, créée au besoin (tentative mémoïsée). Null si
+ * l'auth anonyme est indisponible : utiliser alors la clé anon publique.
  */
 export const ensureAnonSession = (): Promise<string | null> => {
   if (!anonSessionPromise) {

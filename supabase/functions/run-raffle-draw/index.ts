@@ -7,15 +7,11 @@ declare const Deno: {
 
 import { corsHeaders } from '../_shared/cors.ts';
 
-// Action interne à l'équipe (pas un utilisateur de l'app) : protégée par un
-// secret partagé plutôt que par une session utilisatrice, sur le modèle des
-// autres secrets d'Edge Function déjà en place (RESEND_API_KEY etc.).
-// Appel prévu depuis un outil interne (Postman/curl), pas depuis l'app
-// mobile — il n'existe pas d'interface d'administration dans ce projet.
+// Action interne à l'équipe, protégée par un secret partagé ; appelée depuis
+// un outil interne (curl), jamais depuis l'app.
 //
-// Tirage pondéré par le nombre de tickets (obtenus en échangeant des graines
-// sur le téléphone, plafonnés à 20 par la contrainte de la table) : proportionné à des lots
-// communautaires non monétaires, pas un système anti-fraude strict.
+// Tirage pondéré par le nombre de tickets (graines échangées, plafond de 20
+// par contrainte de table), adapté à des lots non monétaires.
 //
 // Aucune coordonnée (email/téléphone) n'est jamais utilisée : la gagnante
 // découvre son gain en ouvrant l'écran "Mes chances" de l'app, qui affiche

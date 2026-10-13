@@ -75,12 +75,8 @@ const config: ExpoConfig = {
       {
         organization: 'saxalwer-sarl',
         project: 'saxalwer-app',
-        // Le token d'upload des source maps (EXPO_PUBLIC_SENTRY... non, un
-        // token privé SENTRY_AUTH_TOKEN côté CI) n'est pas requis pour que
-        // le suivi d'erreurs fonctionne : sans lui, les builds EAS sautent
-        // juste l'étape d'upload et les traces restent minifiées côté
-        // Sentry. À ajouter plus tard dans les secrets EAS si besoin de
-        // stack traces lisibles sur les builds de production.
+        // SENTRY_AUTH_TOKEN (secret EAS, facultatif) : sans lui, pas d'upload
+        // des source maps et les traces restent minifiées.
       },
     ],
   ],

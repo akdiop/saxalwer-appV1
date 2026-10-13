@@ -47,10 +47,8 @@ const CHANNEL_DETAILS = 'saxalwer-details';
 const ALL_IDS = [...Object.values(NOTIF_IDS), ...CYCLE_HINT_IDS];
 
 /**
- * Aperçu court et non alarmiste du symptôme le plus fréquent pour un jour de
- * cycle donné — inspiré des notifications quotidiennes de Flo. Reste
- * volontairement générique ("possible", "souvent") : ce n'est pas un
- * diagnostic, juste un repère pour anticiper.
+ * Repère court et non alarmiste du symptôme fréquent pour un jour de cycle.
+ * Formulation générique : ce n'est pas un diagnostic.
  */
 function getCycleDayHint(cycleDay: number, wo: boolean): string | null {
 	if (cycleDay === 1) {
@@ -142,12 +140,8 @@ function repeatingTriggerForFrequency(freq: NotifFrequency, hour: number, minute
 }
 
 /**
- * (Re)programme toutes les notifications locales à partir des préférences et
- * des données de cycle/grossesse actuelles. Idempotent : à appeler chaque
- * fois que l'une de ces données change (voir l'effet dans
- * context/appcontext.tsx), pas seulement à l'ouverture de l'app — sinon les
- * notifications restent calées sur une ancienne date de règles ou un ancien
- * réglage après une modification.
+ * Reprogramme toutes les notifications locales. Idempotent : appelée à
+ * chaque changement des données (effet dans context/appcontext.tsx).
  */
 export async function scheduleAllNotifications(params: {
 	cycleData: CycleData;

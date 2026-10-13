@@ -280,15 +280,9 @@ export async function requestChatAssistantReply(
 }
 
 /**
- * Variante STREAMING : la réponse arrive au fil de l'eau. `onDelta` est appelé
- * avec le texte « answer » cumulé à chaque fragment ; la promesse se résout avec
- * la réponse complète (métadonnées : severity, articles, followUps...) une fois
- * le flux terminé. Renvoie null si le streaming n'est pas disponible / échoue —
- * l'appelant doit alors se rabattre sur requestChatAssistantReply (non-streamé).
- *
- * Utilise expo/fetch, qui expose un corps de réponse streamable sur natif ET
- * web (contrairement au fetch RN standard). Tout échec (streaming non supporté,
- * réseau, TextDecoder absent) renvoie null sans jeter → repli propre.
+ * Variante streaming (expo/fetch, natif et web). `onDelta` reçoit le texte
+ * « answer » cumulé ; la promesse se résout avec la réponse complète. Tout
+ * échec renvoie null : l'appelant se rabat sur requestChatAssistantReply.
  */
 export async function streamChatAssistantReply(
   input: AssistantInput,

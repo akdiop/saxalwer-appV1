@@ -30,16 +30,10 @@ const resolveAiConfig = () => {
   const baseUrl = (
     Deno.env.get('AI_BASE_URL')?.trim() || (openAiFallback ? OPENAI_BASE_URL : GEMINI_BASE_URL)
   ).replace(/\/+$/, '');
-  // ⚠️ Le palier GRATUIT Gemini a été réduit à seulement 20 requêtes/JOUR sur
-  // la quasi-totalité des modèles (constaté en production : 429
-  // RESOURCE_EXHAUSTED dès quelques échanges avec « gemini-flash-latest », qui
-  // pointe vers gemini-3.6-flash). Les forums développeurs Google rapportent
-  // gemini-3.1-flash-lite comme exception à cette réduction — c'est le
-  // fournisseur primaire par défaut. Situation qui évolue vite et sans préavis
-  // côté Google (2ᵉ changement de quota constaté en quelques semaines) : d'où
-  // le modèle de SECOURS ci-dessous, tenté automatiquement si le premier
-  // renvoie 429 (cf. plus bas, callProvider). Les deux restent 100 %
-  // configurables sans redéploiement via AI_MODEL / AI_FALLBACK_MODEL.
+  // ⚠️ Palier gratuit Gemini limité à ~20 requêtes/jour sur la plupart des
+  // modèles ; gemini-3.1-flash-lite fait exception (modèle par défaut). Les
+  // quotas changent sans préavis : modèle de secours tenté sur 429
+  // (callProvider). Configurable via AI_MODEL / AI_FALLBACK_MODEL.
   const model =
     Deno.env.get('AI_MODEL')?.trim() || (openAiFallback ? 'gpt-5.5' : 'gemini-3.1-flash-lite');
   const fallbackModel = openAiFallback

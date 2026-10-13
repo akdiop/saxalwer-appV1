@@ -31,12 +31,9 @@ type CycleCircleProps = {
 };
 
 /**
- * Bulle circulaire façon Flo : un anneau de progression avec le jour de
- * cycle (ou la semaine de grossesse) au centre, une pastille de fécondité
- * optionnelle et un bouton pour modifier la date de référence. Utilisée par
- * screens/tracker.tsx (cycle) et screens/grossesse.tsx (grossesse) pour
- * remplacer la carte plate "Jour X de ton cycle" / "Semaine X de grossesse"
- * par un visuel plus immédiat à lire d'un coup d'œil.
+ * Anneau de progression avec le jour de cycle (ou la semaine de grossesse)
+ * au centre, une pastille de fécondité optionnelle et un bouton pour modifier
+ * la date de référence. Utilisé par screens/tracker.tsx et screens/grossesse.tsx.
  */
 export default function CycleCircle({
 	size = 200,

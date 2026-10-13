@@ -108,11 +108,8 @@ function buildConsultationFicheHtml(
 }
 
 /**
- * Génère et partage la fiche de consultation en PDF (impression navigateur
- * sur web, boîte de partage native sur mobile) — même mécanique que
- * shareFicheAsPdf (ficheExport.ts), appliquée aux symptômes/questions
- * déclarés par l'utilisatrice dans le chatbot plutôt qu'au contenu éditorial
- * d'un article.
+ * Génère et partage en PDF la fiche de consultation issue du chatbot
+ * (même mécanique que shareFicheAsPdf dans ficheExport.ts).
  */
 export async function downloadConsultationFiche(
   symptoms: DeclaredSymptom[],

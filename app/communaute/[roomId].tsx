@@ -378,10 +378,7 @@ export default function CommunityRoomScreen() {
       active = false;
       clearInterval(interval);
     };
-    // markRoomSeen est appelé de façon impérative (pas une entrée réactive) :
-    // le garder en dépendance relançait l'effet à chaque changement de sa
-    // référence. markRoomSeen est désormais stable (useCallback) mais on le
-    // retire quand même des deps pour que l'intention reste claire.
+    // markRoomSeen est un appel impératif, pas une entrée réactive de l'effet.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isLoaded, isOffline, selectedRoomId]);
 
