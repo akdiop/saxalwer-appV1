@@ -12,6 +12,7 @@ import { useApp } from '../context/appcontext';
 import { BARRIERS, FEELING_LABELS, SMALL_STEPS, getBarrier } from '../data/consultationBarriers';
 import { useConsultationJournal } from '../hooks/useConsultationJournal';
 import { confirmAction } from '../utils/confirm';
+import { useVoiceDraft } from '../hooks/useVoiceDraft';
 import { deleteVoiceNote } from '../utils/voiceNotes';
 import {
   frequentBarriers,
@@ -266,7 +267,8 @@ function AfterTab({ wo, router, journalApi }: TabProps) {
   const [nextAppointment, setNextAppointment] = React.useState('');
   const [asked, setAsked] = React.useState<string[]>([]);
   const [feeling, setFeeling] = React.useState<ConsultationFeeling | undefined>();
-  const [voiceNotes, setVoiceNotes] = React.useState<string[]>([]);
+  const voiceDraft = useVoiceDraft();
+  const voiceNotes = voiceDraft.names;
   const [lastFeeling, setLastFeeling] = React.useState<ConsultationFeeling | null>(null);
   const [revealed, setRevealed] = React.useState<string[]>([]);
 
@@ -285,7 +287,7 @@ function AfterTab({ wo, router, journalApi }: TabProps) {
     setNextAppointment('');
     setAsked([]);
     setFeeling(undefined);
-    setVoiceNotes([]);
+    voiceDraft.commit();
     setDateChoice('today');
     setOtherDate('');
   };
@@ -364,7 +366,8 @@ function AfterTab({ wo, router, journalApi }: TabProps) {
         <VoiceNotes
           wo={wo}
           names={voiceNotes}
-          onChange={setVoiceNotes}
+          onChange={voiceDraft.onChange}
+          deferDelete
           onTranscribed={(text) => setWhatWasSaid((prev) => (prev.trim() ? `${prev.trim()}\n${text}` : text))}
         />
 

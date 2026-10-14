@@ -84,6 +84,17 @@ export function writeVoiceNoteBase64(name: string, base64: string): boolean {
   }
 }
 
+/** Supprime un enregistrement temporaire abandonné (jamais déplacé dans le dossier privé). */
+export function discardRecording(tempUri: string | null): void {
+  if (!voiceNotesSupported || !tempUri) return;
+  try {
+    const file = new File(tempUri);
+    if (file.exists) file.delete();
+  } catch {
+    // Déjà supprimé par le système.
+  }
+}
+
 export function deleteVoiceNote(name: string): void {
   if (!voiceNotesSupported || !isVoiceNoteName(name)) return;
   try {

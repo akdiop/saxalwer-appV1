@@ -17,6 +17,7 @@ import { useApp, type JournalEntry } from '../context/appcontext';
 import VoiceNotes from '../components/VoiceNotes';
 import { confirmAction } from '../utils/confirm';
 import { secureStorage } from '../utils/secureStorage';
+import { useVoiceDraft } from '../hooks/useVoiceDraft';
 import { deleteVoiceNote } from '../utils/voiceNotes';
 
 export const JOURNAL_PROTECTED_KEY = 'saxalwer_journal_protected';
@@ -163,29 +164,27 @@ function JournalContent({ protection }: { protection: React.ReactNode }) {
   const [text, setText] = React.useState('');
   const [editingId, setEditingId] = React.useState<string | null>(null);
   const [expandedId, setExpandedId] = React.useState<string | null>(null);
-  const [voiceNotes, setVoiceNotes] = React.useState<string[]>([]);
-  const [editingVoiceNotes, setEditingVoiceNotes] = React.useState<string[]>([]);
+  const voiceDraft = useVoiceDraft();
+  const voiceNotes = voiceDraft.names;
   const canSave = Boolean(text.trim()) || voiceNotes.length > 0;
 
   const startEdit = (entry: JournalEntry) => {
     setEditingId(entry.id);
     setSelectedMood(entry.mood || null);
     setText(entry.content);
-    setVoiceNotes(entry.voiceNotes ?? []);
-    setEditingVoiceNotes(entry.voiceNotes ?? []);
+    voiceDraft.start(entry.voiceNotes ?? []);
   };
 
   const resetComposer = () => {
     setEditingId(null);
     setSelectedMood(null);
     setText('');
-    setVoiceNotes([]);
-    setEditingVoiceNotes([]);
   };
 
-  // Annuler une modification : les notes vocales enregistrées entre-temps sont supprimées.
+  // Annuler une modification : les notes ajoutées entre-temps sont supprimées,
+  // celles qui étaient déjà enregistrées sont gardées.
   const cancelEdit = () => {
-    voiceNotes.filter((n) => !editingVoiceNotes.includes(n)).forEach(deleteVoiceNote);
+    voiceDraft.abandon();
     resetComposer();
   };
 
@@ -197,6 +196,7 @@ function JournalContent({ protection }: { protection: React.ReactNode }) {
     } else {
       addJournalEntry(selectedMood || '', text.trim(), [], [], voiceNotes);
     }
+    voiceDraft.commit();
     resetComposer();
   };
 
@@ -209,9 +209,12 @@ function JournalContent({ protection }: { protection: React.ReactNode }) {
       destructive: true,
     });
     if (confirmed) {
+      if (editingId === entry.id) {
+        voiceDraft.abandon();
+        resetComposer();
+      }
       entry.voiceNotes?.forEach(deleteVoiceNote);
       deleteJournalEntry(entry.id);
-      if (editingId === entry.id) resetComposer();
     }
   };
 
@@ -279,7 +282,8 @@ function JournalContent({ protection }: { protection: React.ReactNode }) {
           <VoiceNotes
             wo={wo}
             names={voiceNotes}
-            onChange={setVoiceNotes}
+            onChange={voiceDraft.onChange}
+            deferDelete
             onTranscribed={(t) => setText((prev) => (prev.trim() ? `${prev.trim()}\n${t}` : t))}
           />
 
