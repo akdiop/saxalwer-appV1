@@ -56,6 +56,7 @@ export default function NextStep({ onPress }: NextStepProps) {
 
       if (confirmed) {
         completeOrientation(nextStep.id);
+        router.push('/ma-consultation?onglet=apres' as never);
       }
     } else if (action?.actionId === 'continue_learning') {
       router.push('/bibliotheque' as never);

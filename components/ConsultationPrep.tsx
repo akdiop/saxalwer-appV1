@@ -254,6 +254,21 @@ Généré par SaxalWér - Ton corps, ton rythme, ta paix. 🌿`;
           </Text>
         </TouchableOpacity>
       </View>
+
+      <View style={styles.journeyRow}>
+        <TouchableOpacity
+          onPress={() => router.push('/ma-consultation?onglet=pas-prete' as never)}
+          accessibilityRole="button"
+        >
+          <Text style={styles.journeyLink}>{wo ? 'Pare-guma ngir dem ?' : 'Pas encore prête ?'}</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          onPress={() => router.push('/ma-consultation?onglet=apres' as never)}
+          accessibilityRole="button"
+        >
+          <Text style={styles.journeyLink}>{wo ? 'Dem nga ba noppi ? Bind li ñu la wax' : 'Déjà consulté ? Noter ce qui a été dit'}</Text>
+        </TouchableOpacity>
+      </View>
     </View>
   );
 }
@@ -332,5 +347,17 @@ const styles = StyleSheet.create({
     color: colors.deepGreen,
     fontWeight: '600',
     fontSize: 13,
+  },
+  journeyRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    gap: 8,
+  },
+  journeyLink: {
+    color: colors.copper,
+    fontWeight: '600',
+    fontSize: 13,
+    textDecorationLine: 'underline',
   },
 });
