@@ -101,3 +101,17 @@ describe('contenu', () => {
     SMALL_STEPS.forEach((s) => expect(s.route).not.toMatch(/calendrier|rendez/));
   });
 });
+
+describe('notes vocales', () => {
+  it('ne garde que des noms de fichiers sûrs', () => {
+    const n = buildConsultationNote(
+      { date: '2026-10-01', whatWasSaid: '', questionsAsked: [], voiceNotes: ['vn_1_abc.m4a', '../../etc/passwd', 'x.exe'] },
+      NOW
+    );
+    expect(n.voiceNotes).toEqual(['vn_1_abc.m4a']);
+  });
+
+  it('une note avec seulement un audio n’est pas vide', () => {
+    expect(isNoteEmpty({ whatWasSaid: '', questionsAsked: [], voiceNotes: ['vn_1_abc.m4a'] })).toBe(false);
+  });
+});

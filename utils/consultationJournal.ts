@@ -45,6 +45,8 @@ export interface ConsultationNote {
   nextAppointment?: string;
   questionsAsked: string[];
   feeling?: ConsultationFeeling;
+  /** Noms des notes vocales gardées sur le téléphone (utils/voiceNotes.ts). */
+  voiceNotes?: string[];
 }
 
 export interface ConsultationJournal {
@@ -84,6 +86,13 @@ const cleanText = (value: unknown, max: number): string | undefined => {
   return trimmed || undefined;
 };
 
+/** Noms de fichiers sûrs seulement (aucun chemin), au plus 5. */
+const cleanVoiceNotes = (value: unknown): string[] | undefined => {
+  if (!Array.isArray(value)) return undefined;
+  const names = value.filter((v): v is string => typeof v === 'string' && /^[a-z0-9_-]+\.(m4a|caf|3gp|aac|webm)$/i.test(v)).slice(0, 5);
+  return names.length ? names : undefined;
+};
+
 export const todayIso = (now: Date = new Date()): string => {
   const pad = (n: number) => String(n).padStart(2, '0');
   return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
@@ -117,6 +126,7 @@ export const buildConsultationNote = (
     .map((q) => cleanText(q, MAX_TEXT))
     .filter((q): q is string => Boolean(q)),
   feeling: input.feeling && FEELINGS.includes(input.feeling) ? input.feeling : undefined,
+  voiceNotes: cleanVoiceNotes(input.voiceNotes),
 });
 
 /** Une note n'est utile que si elle contient au moins une information. */
@@ -125,7 +135,8 @@ export const isNoteEmpty = (note: Omit<ConsultationNote, 'id' | 'createdAt' | 'd
   !cleanText(note.treatment, MAX_TEXT) &&
   !cleanText(note.nextAppointment, MAX_SHORT) &&
   note.questionsAsked.length === 0 &&
-  !note.feeling;
+  !note.feeling &&
+  !note.voiceNotes?.length;
 
 export const addReflection = (journal: ConsultationJournal, reflection: CareReflection): ConsultationJournal => ({
   ...journal,
@@ -185,6 +196,7 @@ export const parseJournal = (raw: unknown): ConsultationJournal => {
             ? n.questionsAsked.map((q) => cleanText(q, MAX_TEXT)).filter((q): q is string => Boolean(q))
             : [],
           feeling: n.feeling && FEELINGS.includes(n.feeling) ? n.feeling : undefined,
+          voiceNotes: cleanVoiceNotes(n.voiceNotes),
         }))
     : [];
   return { version: 1, reflections, notes };
