@@ -61,7 +61,7 @@ export default function AgeScreen() {
       <Animated.View style={[styles.screen, { transform: [{ translateX }] }]}>
         <View style={styles.headerRow}>
           <View style={styles.sideSpace} />
-          <StepIndicator activeStep={1} />
+          <StepIndicator activeStep={1} totalSteps={2} />
           <View style={styles.sideSpace} />
         </View>
 

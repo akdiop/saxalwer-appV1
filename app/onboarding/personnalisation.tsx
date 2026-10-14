@@ -14,9 +14,9 @@ import {
 } from 'react-native';
 
 import BackButton from '../../components/onboarding/BackButton';
-import StepIndicator from '../../components/onboarding/StepIndicator';
-import { useApp, type GoalId, type PersonalizationContext } from '../../context/appcontext';
+import { useApp, type PersonalizationContext } from '../../context/appcontext';
 import { useOnboarding } from '../../context/OnboardingContext';
+import { goalKeyFromId } from '../../utils/onboardingGoals';
 import { computeDigitalAutonomy } from '../../lib/scoring/digitalAutonomy';
 
 const COLORS = {
@@ -313,39 +313,31 @@ function OptionCard({ icon, label, description, selected, onPress }: OptionCardP
 
 export default function PersonnalisationScreen() {
   const router = useRouter();
-  const {
-    age,
-    needs,
-    primaryGoal,
-    secondaryGoal,
-    navigationDirection,
-    setNavigationDirection,
-  } = useOnboarding();
+  // Ouvert depuis la tuile « Personnalise ton espace » de l'accueil, après
+  // l'onboarding court (âge + besoins) : l'âge, les besoins et les objectifs
+  // sont déjà enregistrés, l'objectif principal vient de l'état de l'app.
+  const { navigationDirection, setNavigationDirection } = useOnboarding();
   const {
     personalization: currentPersonalization,
-    setAge,
-    setNeeds,
-    setGoals,
+    selectedGoals,
     setPersonalization,
     setPrivacyConcern,
     setLifeSituation,
     updateUserProfile,
     updateCycleData,
     saveOrientation,
-    completeOnboarding,
     hasCompletedTutorial,
     setExperienceMode,
     language,
   } = useApp();
   const wo = language === 'wo';
+  const primaryGoal = goalKeyFromId(selectedGoals[0]);
 
   const screenWidth = Dimensions.get('window').width;
   const translateX = useRef(new Animated.Value(0)).current;
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<Answers>({
-    ageRange: age
-      ? (age as PersonalizationContext['ageRange'])
-      : currentPersonalization.ageRange,
+    ageRange: currentPersonalization.ageRange,
     livingContext: currentPersonalization.livingContext,
     privacyLevel: currentPersonalization.privacyLevel,
     socialNorms: currentPersonalization.socialNorms,
@@ -357,9 +349,14 @@ export default function PersonnalisationScreen() {
     contraceptionUse: null,
   });
 
+  // L'âge est déjà demandé à la première étape de l'onboarding.
+  const ageKnown = Boolean(currentPersonalization.ageRange);
   const QUESTIONS = useMemo(
-    () => buildQuestions(wo, primaryGoal, answers.fertilityStage),
-    [wo, primaryGoal, answers.fertilityStage]
+    () =>
+      buildQuestions(wo, primaryGoal, answers.fertilityStage).filter(
+        (question) => !(ageKnown && question.key === 'ageRange')
+      ),
+    [wo, primaryGoal, answers.fertilityStage, ageKnown]
   );
 
   useEffect(() => {
@@ -400,7 +397,8 @@ export default function PersonnalisationScreen() {
       duration: 360,
       useNativeDriver: true,
     }).start(() => {
-      router.back();
+      if (router.canGoBack()) router.back();
+      else router.replace('/');
     });
   };
 
@@ -434,28 +432,21 @@ export default function PersonnalisationScreen() {
       duration: 360,
       useNativeDriver: true,
     }).start(() => {
-      const resolvedSituation =
-        primaryGoal === 'Cycle & Règles'
-          ? 'cycles'
-          : primaryGoal === 'Contraception'
-            ? 'contraception'
-            : primaryGoal === 'Grossesse & Fertilité'
-              ? answers.fertilityStage === 'pregnant'
-                ? 'pregnant'
-                : answers.fertilityStage === 'postpartum'
-                  ? 'postpartum'
-                  : 'trying'
-              : primaryGoal === 'Ménopause & Transitions'
-                ? 'menopause'
-                : 'general';
-
       setPersonalization(nextPersonalization);
       setPrivacyConcern(
         nextPersonalization.privacyLevel === 'high' ||
           nextPersonalization.privacyLevel === 'very-high'
       );
-      setLifeSituation(resolvedSituation);
+      // La situation de vie vient déjà des besoins ; seule la réponse sur la
+      // grossesse la précise.
       if (answers.fertilityStage) {
+        setLifeSituation(
+          answers.fertilityStage === 'pregnant'
+            ? 'pregnant'
+            : answers.fertilityStage === 'postpartum'
+              ? 'postpartum'
+              : 'trying'
+        );
         updateUserProfile({ pregnancyStatus: answers.fertilityStage });
       }
 
@@ -494,39 +485,8 @@ export default function PersonnalisationScreen() {
         completedAt: Date.now(),
         level: 'recommended',
       });
-      completeOnboarding();
-      router.replace('/about' as any);
+      router.replace('/');
     });
-  };
-
-  const commitOnboardingBasics = () => {
-    const goalMap: Record<string, GoalId> = {
-      'Cycle & Regles': 'cycle',
-      'Cycle & Règles': 'cycle',
-      'Contraception': 'contraception',
-      'Grossesse & Fertilite': 'grossesse',
-      'Grossesse & Fertilité': 'grossesse',
-      'Menopause & Transitions': 'menopause',
-      'Ménopause & Transitions': 'menopause',
-      'Bien-etre general': 'bienetre',
-      'Bien-être général': 'bienetre',
-    };
-
-    const selectedGoals: GoalId[] = [];
-    if (primaryGoal && goalMap[primaryGoal]) {
-      selectedGoals.push(goalMap[primaryGoal]);
-    }
-    if (secondaryGoal && goalMap[secondaryGoal] && !selectedGoals.includes(goalMap[secondaryGoal])) {
-      selectedGoals.push(goalMap[secondaryGoal]);
-    }
-
-    const resolvedAge = answers.ageRange ?? (age as PersonalizationContext['ageRange']) ?? null;
-
-    if (resolvedAge) {
-      setAge(resolvedAge);
-    }
-    setNeeds(needs);
-    setGoals(selectedGoals);
   };
 
   const handleContinue = () => {
@@ -538,8 +498,6 @@ export default function PersonnalisationScreen() {
       setCurrentQuestionIndex((prev) => prev + 1);
       return;
     }
-
-    commitOnboardingBasics();
 
     const nextPersonalization: PersonalizationContext = {
       ...currentPersonalization,
@@ -554,8 +512,6 @@ export default function PersonnalisationScreen() {
   };
 
   const handleSkip = () => {
-    commitOnboardingBasics();
-
     const nextPersonalization: PersonalizationContext = {
       ...currentPersonalization,
       ageRange: answers.ageRange ?? currentPersonalization.ageRange,
@@ -579,7 +535,7 @@ export default function PersonnalisationScreen() {
       <Animated.View style={[styles.screen, { transform: [{ translateX }] }]}>
         <View style={styles.headerRow}>
           <BackButton onPress={handleBack} />
-          <StepIndicator activeStep={4} />
+          <View style={styles.sideSpace} />
           <View style={styles.sideSpace} />
         </View>
 

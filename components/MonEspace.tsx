@@ -10,6 +10,7 @@ import { ARTICLES } from "../data/articles";
 import { AUDIO_CONTENTS } from "../data/audioContent";
 import { confirmAction, notify } from "../utils/confirm";
 import { GrainesBody } from "../screens/graines";
+import GoalPicker from "./GoalPicker";
 import OrientationHistory from "./OrientationHistory";
 
 function formatAudioDuration(seconds: number): string {
@@ -289,6 +290,7 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
           </Section>
 
           <Section title={wo ? "Sama yoon wér-gu-yaram" : "Mon chemin santé"} icon="target" color={C.copper}>
+            <GoalPicker wo={wo} />
             <LinkRow label={wo ? "Sama jubluwaay" : "Mes objectifs santé"} sub={wo ? "Jubluwaay yu ndaw te yomb" : "Des buts simples, pas à pas"} onPress={() => router.push('/objectifs' as never)} />
             <LinkRow label={wo ? "Sama njàng" : "Mon apprentissage"} sub={wo ? "Li nga jàng ak li nga xam" : "Ce que j'ai lu et appris"} onPress={() => router.push('/apprentissage' as never)} />
             <LinkRow label={wo ? "Sama mbooloo mu ma wóolu" : "Mon réseau de confiance"} sub={wo ? "Ba 3 nit yu ma wóolu" : "Jusqu'à 3 proches choisis"} onPress={() => router.push('/reseau-confiance' as never)} />
