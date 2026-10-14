@@ -404,6 +404,9 @@ Deno.serve(async (request) => {
       checkRateLimit
     );
 
+    // Type d'appelante pour les journaux (jamais l'identifiant lui-même).
+    const principal = callerUserId ? 'user' : 'ip';
+
     if (!limits.ok) {
       logEvent({ evt: 'ratelimited', principal: limits.scope, ms: Date.now() - startedAt });
       return new Response(JSON.stringify({ error: 'Too many requests, please try again later' }), {
