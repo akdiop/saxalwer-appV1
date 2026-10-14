@@ -60,6 +60,7 @@ const QUICK_ACCESS_CATALOG: QuickAccessDef[] = [
   { id: 'urgence', fr: 'Urgence', wo: 'Gaaw', route: '/urgence', icon: 'alert-circle-outline' },
   { id: 'stats-sante', fr: 'Statistiques', wo: 'Limu yaram', route: '/suivi', icon: 'chart-line' },
   { id: 'calendrier', fr: 'Calendrier', wo: 'Kalendriye', route: '/calendrier', icon: 'calendar-month-outline' },
+  { id: 'premieres-regles', fr: 'Premières règles', wo: 'Règles yu jëkk', route: '/premieres-regles', icon: 'flower-outline' },
 ];
 
 // Les tuiles pointant vers le suivi du cycle doivent renvoyer vers le suivi
@@ -1079,6 +1080,30 @@ export default function HomeMainScreen() {
         </Pressable>
 
         <InstallHint wo={language === 'wo'} />
+
+        {/* 15-17 ans : module « Mes premières règles ». */}
+        {selectedAge === '15-17' && !discreteMode ? (
+          <Pressable
+            onPress={() => router.push('/premieres-regles' as never)}
+            style={styles.communityBanner}
+            accessibilityRole="button"
+          >
+            <View style={styles.communityBannerIcon}>
+              <MaterialCommunityIcons name="flower-outline" size={22} color={BASE.deepGreen} />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.communityBannerTitle}>
+                {language === 'wo' ? 'Sama règles yu jëkk' : 'Mes premières règles'}
+              </Text>
+              <Text style={styles.communityBannerText}>
+                {language === 'wo'
+                  ? 'Li nga wara xam, ci lu leer te amul gàcce.'
+                  : 'Tout savoir, simplement et sans gêne.'}
+              </Text>
+            </View>
+            <MaterialCommunityIcons name="chevron-right" size={22} color={BASE.copper} />
+          </Pressable>
+        ) : null}
 
         {profileHints.length > 0 ? (
           <View style={{ gap: 10 }}>
