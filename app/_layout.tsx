@@ -1,9 +1,8 @@
 import '../lib/sentry';
 
-import { Analytics } from '@vercel/analytics/react';
-import { Platform } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import ConsentedWebAnalytics from '../components/ConsentedWebAnalytics';
 import { ActionTrackingProvider } from '../context/ActionTrackingContext';
 import { AppProvider } from '../context/appcontext';
 import { OnboardingProvider } from '../context/OnboardingContext';
@@ -21,8 +20,7 @@ export default function Layout() {
               <SeedsProvider>
                 <RootLayout />
               </SeedsProvider>
-              {/* Vercel Analytics manipule `document` : version web uniquement. */}
-              {Platform.OS === 'web' ? <Analytics /> : null}
+              <ConsentedWebAnalytics />
             </ActionTrackingProvider>
           </OnboardingProvider>
         </AppProvider>
