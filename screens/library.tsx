@@ -5,13 +5,13 @@ import {
     Modal,
     Platform,
     Pressable,
-    SafeAreaView,
     ScrollView,
     StyleSheet,
     Text,
     TextInput,
     View,
 } from 'react-native';
+import SafeAreaView from '../components/SafeAreaView';
 
 import { LIFE_SITUATION_OPTIONS } from '../constants/lifeSituations';
 import { Fonts } from '../constants/theme';

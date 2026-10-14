@@ -3,6 +3,7 @@ import { Audio, InterruptionModeIOS } from 'expo-av';
 import * as ImagePicker from 'expo-image-picker';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { speak as speakFluent, stopSpeech } from '../utils/speech';
+import { detectSmallTalk, smallTalkReply } from '../utils/smallTalk';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
     Animated,
@@ -13,13 +14,13 @@ import {
     Modal,
     Platform,
     Pressable,
-    SafeAreaView,
     ScrollView,
     StyleSheet,
     Text,
     TextInput,
     View,
 } from 'react-native';
+import SafeAreaView from '../components/SafeAreaView';
 
 import { LocationFinder } from '../components/article/LocationFinder';
 import UrgencyBadge from '../components/UrgencyBadge';
@@ -3289,6 +3290,22 @@ export default function ChatScreen() {
     ): Promise<Message> => {
       // Masque le `wo` du composant, comme dans generateLocalResponse.
       const wo = overrideWo;
+
+      // « Bonjour », « merci », « au revoir » seuls : réponse naturelle, sans
+      // l'assistante distante ni la réponse de secours (sauf échange en cours).
+      const smallTalk = imageUri ? null : detectSmallTalk(userText);
+      if (smallTalk && !symptomFlowRef.current && !pendingTopicRef.current && !ficheFlowRef.current) {
+        return {
+          id: `bot-${Date.now()}`,
+          role: 'bot',
+          text: smallTalkReply(smallTalk, wo, getFirstName() || undefined),
+          followUpOptions:
+            smallTalk === 'greeting'
+              ? getAdaptiveFollowUpOptions('welcome', personalization, lifeStage, sensitiveOrientation)
+              : undefined,
+        };
+      }
+
       const sensitiveIntent = detectSensitiveChatIntent(userText);
       const matchedFlow = matchSymptomFlow(userText);
       const definition = findDefinition(userText);
@@ -3411,6 +3428,10 @@ export default function ChatScreen() {
     [
       addDeclaredSymptom,
       buildGenerativeMessage,
+      getFirstName,
+      lifeStage,
+      personalization,
+      sensitiveOrientation,
       tryAssistantReplyStreaming,
       findRelevantArticles,
       generateLocalResponse,

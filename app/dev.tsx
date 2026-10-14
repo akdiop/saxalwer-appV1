@@ -4,13 +4,13 @@ import { useRouter } from 'expo-router';
 import React, { useEffect } from 'react';
 import {
   Pressable,
-  SafeAreaView,
   ScrollView,
   StyleSheet,
   Text,
   useWindowDimensions,
   View,
 } from 'react-native';
+import SafeAreaView from '../components/SafeAreaView';
 
 import { confirmAction } from '@/utils/confirm';
 

@@ -3,7 +3,6 @@ import React from 'react';
 import {
   Image,
   Pressable,
-  SafeAreaView,
   ScrollView,
   StyleSheet,
   Text,
@@ -12,6 +11,7 @@ import {
   type StyleProp,
   type ViewStyle,
 } from 'react-native';
+import SafeAreaView from '../SafeAreaView';
 
 import { colors } from '../../constants/colors';
 import { Fonts } from '../../constants/theme';
@@ -230,14 +230,14 @@ const styles = StyleSheet.create({
   },
   headerTitle: {
     color: colors.cocoa,
-    fontSize: 38,
-    lineHeight: 42,
+    fontSize: 30,
+    lineHeight: 36,
     fontWeight: '600',
     fontFamily: Fonts.serif,
   },
   headerTitleCompact: {
-    fontSize: 32,
-    lineHeight: 36,
+    fontSize: 26,
+    lineHeight: 32,
   },
   headerSubtitle: {
     maxWidth: 700,
@@ -338,14 +338,14 @@ const styles = StyleSheet.create({
   heroTitle: {
     maxWidth: 720,
     color: colors.white,
-    fontSize: 40,
-    lineHeight: 46,
+    fontSize: 30,
+    lineHeight: 37,
     fontWeight: '600',
     fontFamily: Fonts.serif,
   },
   heroTitleCompact: {
-    fontSize: 34,
-    lineHeight: 39,
+    fontSize: 23,
+    lineHeight: 30,
   },
   heroTitleLight: {
     color: colors.cocoa,

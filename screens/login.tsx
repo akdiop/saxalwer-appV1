@@ -5,13 +5,13 @@ import {
   KeyboardAvoidingView,
   Platform,
   Pressable,
-  SafeAreaView,
   ScrollView,
   StyleSheet,
   Text,
   TextInput,
   View,
 } from 'react-native';
+import SafeAreaView from '../components/SafeAreaView';
 
 import BackButton from '../components/BackButton';
 import NoticeCard from '../components/NoticeCard';

@@ -1,6 +1,7 @@
 import { useRouter, useSegments } from 'expo-router';
 import React from 'react';
-import { SafeAreaView, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
+import SafeAreaView from './SafeAreaView';
 
 import { colors } from '../constants/colors';
 import { useApp } from '../context/appcontext';

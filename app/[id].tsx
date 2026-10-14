@@ -9,12 +9,12 @@ import {
     type NativeScrollEvent,
     type NativeSyntheticEvent,
     Pressable,
-    SafeAreaView,
     ScrollView,
     StyleSheet,
     Text,
     View,
 } from 'react-native';
+import SafeAreaView from '../components/SafeAreaView';
 
 import ActionPicker, { type ActionPickerActionId } from '../components/ActionPicker';
 import { findGlossaryTermKeys, GlossaryText } from '../components/article/GlossaryText';

@@ -4,12 +4,12 @@ import React from 'react';
 import {
     Linking,
     Pressable,
-    SafeAreaView,
     ScrollView,
     StyleSheet,
     Text,
     View,
 } from 'react-native';
+import SafeAreaView from '../components/SafeAreaView';
 
 import SensitiveContent from '../components/SensitiveContent';
 import { Fonts } from '../constants/theme';

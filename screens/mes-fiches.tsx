@@ -4,13 +4,13 @@ import React from 'react';
 import {
   Platform,
   Pressable,
-  SafeAreaView,
   ScrollView,
   Share,
   StyleSheet,
   Text,
   View,
 } from 'react-native';
+import SafeAreaView from '../components/SafeAreaView';
 
 import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';

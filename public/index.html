@@ -60,6 +60,22 @@
         overflow: hidden;
         -webkit-text-size-adjust: 100%;
       }
+      /* Champs de saisie : pas de cadre bleu du navigateur au focus (le
+         curseur suffit, les champs ont déjà leur bordure). */
+      input:focus,
+      textarea:focus {
+        outline: none;
+      }
+      /* iPhone : Safari zoome sur tout champ dont le texte fait moins de
+         16 px et la page reste ensuite décalée. 16 px minimum sur iOS
+         uniquement (le zoom à deux doigts reste possible). */
+      @supports (-webkit-touch-callout: none) {
+        input,
+        textarea,
+        select {
+          font-size: 16px !important;
+        }
+      }
       #root {
         display: flex;
         height: 100%;

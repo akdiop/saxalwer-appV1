@@ -4,13 +4,13 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
     Modal,
     Pressable,
-    SafeAreaView,
     ScrollView,
     StyleSheet,
     Text,
     TextInput,
     View,
 } from 'react-native';
+import SafeAreaView from '../../components/SafeAreaView';
 
 import NoticeCard from '../../components/NoticeCard';
 import { COMMUNITY_COLORS, CommunityMessage } from '../../data/community';

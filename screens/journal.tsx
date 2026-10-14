@@ -3,7 +3,6 @@ import { useRouter } from 'expo-router';
 import React from 'react';
 import {
   Pressable,
-  SafeAreaView,
   ScrollView,
   StyleSheet,
   Switch,
@@ -11,6 +10,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import SafeAreaView from '../components/SafeAreaView';
 
 import { Fonts } from '../constants/theme';
 import { useApp, type JournalEntry } from '../context/appcontext';

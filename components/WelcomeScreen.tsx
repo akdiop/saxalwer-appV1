@@ -4,13 +4,14 @@ import {
     Animated,
     Image,
     Linking,
+    Platform,
     Pressable,
-    SafeAreaView,
     ScrollView,
     StyleSheet,
     Text,
     View,
 } from 'react-native';
+import SafeAreaView from './SafeAreaView';
 
 import { Fonts, Palette } from '../constants/theme';
 import type { ConsentScope } from '../utils/consentRecord';
@@ -84,6 +85,24 @@ export default function WelcomeScreen({ onEnter }: WelcomeScreenProps) {
   const [healthAccepted, setHealthAccepted] = useState(false);
   const hasConsented = termsAccepted && healthAccepted;
 
+  // Version web : la zone sous l'heure prend le beige de cet écran, plus
+  // foncé que celui du reste de l'app (sinon une bande claire apparaît).
+  useEffect(() => {
+    if (Platform.OS !== 'web' || typeof document === 'undefined') return;
+    // Barre d'état : iOS la peint avec theme-color, puis le fond de la page.
+    const html = document.documentElement;
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    const previous = { background: html.style.backgroundColor, theme: meta?.content };
+    html.style.backgroundColor = COLORS.sandBeige;
+    document.body.style.backgroundColor = COLORS.sandBeige;
+    if (meta) meta.content = COLORS.sandBeige;
+    return () => {
+      html.style.backgroundColor = previous.background;
+      document.body.style.backgroundColor = '';
+      if (meta && previous.theme) meta.content = previous.theme;
+    };
+  }, []);
+
   const heroAnim = useEntrance(0);
   const consentAnim = useEntrance(200);
   const buttonAnim = useEntrance(350);
@@ -126,22 +145,20 @@ export default function WelcomeScreen({ onEnter }: WelcomeScreenProps) {
             ))}
           </View>
 
-          <View style={styles.brandRow}>
-            <View style={styles.logoCircle}>
-              <Image
-                source={require('../assets/brand/SAXALWER_Logo_fond-transparent.png')}
-                style={styles.logo}
-                resizeMode="contain"
-              />
-            </View>
-            <View style={{ flex: 1 }}>
-              <Text style={styles.title}>SAXALWÉR</Text>
-              <Text style={styles.subtitle}>
-                {wo
-                  ? 'Sa bërëbu kàràngë ak sutura ngir wéru yaram'
-                  : 'Ton espace sécurisé de santé reproductive'}
-              </Text>
-            </View>
+          {/* Logo sans cadre, posé sur le beige, au-dessus du nom. */}
+          <View style={styles.brandBlock}>
+            <Image
+              source={require('../assets/brand/SAXALWER_Logo_fond-transparent.png')}
+              style={styles.logo}
+              resizeMode="contain"
+              accessibilityIgnoresInvertColors
+            />
+            <Text style={styles.title}>SAXALWÉR</Text>
+            <Text style={styles.subtitle}>
+              {wo
+                ? 'Sa bërëbu kàràngë ak sutura ngir wéru yaram'
+                : 'Ton espace sécurisé de santé reproductive'}
+            </Text>
           </View>
 
           <View style={styles.valuesRow}>
@@ -234,8 +251,9 @@ export default function WelcomeScreen({ onEnter }: WelcomeScreenProps) {
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: COLORS.sandBeige },
-  scrollContent: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 12, gap: 14 },
-  hero: { gap: 14 },
+  // Contenu centré verticalement : pas de grand vide au-dessus du bouton.
+  scrollContent: { flexGrow: 1, justifyContent: 'center', paddingHorizontal: 20, paddingTop: 8, paddingBottom: 8, gap: 12 },
+  hero: { gap: 10 },
   languageRow: {
     flexDirection: 'row',
     alignSelf: 'center',
@@ -243,30 +261,21 @@ const styles = StyleSheet.create({
     borderRadius: 999,
     backgroundColor: `${COLORS.deepGreen}10`,
   },
-  languageButton: { paddingVertical: 8, paddingHorizontal: 22, borderRadius: 999 },
+  languageButton: { paddingVertical: 6, paddingHorizontal: 20, borderRadius: 999 },
   languageButtonActive: { backgroundColor: COLORS.deepGreen },
   languageButtonText: { fontSize: 15, fontWeight: '700', color: COLORS.deepGreen },
   languageButtonTextActive: { color: '#FFF9F1' },
-  brandRow: { flexDirection: 'row', alignItems: 'center', gap: 16 },
-  logoCircle: {
-    width: 72,
-    height: 72,
-    borderRadius: 36,
-    backgroundColor: '#FFFFFF',
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1.5,
-    borderColor: `${COLORS.terracotta}55`,
-  },
-  logo: { width: 54, height: 54 },
+  brandBlock: { alignItems: 'center', gap: 4 },
+  logo: { width: 72, height: 72 },
   title: {
-    fontSize: 30,
+    fontSize: 28,
     fontWeight: '700',
     fontFamily: Fonts.serif,
     color: COLORS.deepGreen,
-    letterSpacing: 2,
+    letterSpacing: 3,
+    textAlign: 'center',
   },
-  subtitle: { fontSize: 15, lineHeight: 21, color: COLORS.cacaoBrown, marginTop: 2 },
+  subtitle: { fontSize: 15, lineHeight: 21, color: COLORS.cacaoBrown, textAlign: 'center', maxWidth: 340 },
   valuesRow: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 8 },
   valueBubble: {
     flexDirection: 'row',
@@ -281,14 +290,14 @@ const styles = StyleSheet.create({
   consentCard: {
     backgroundColor: '#FFFFFF',
     borderRadius: 22,
-    padding: 16,
-    gap: 8,
+    padding: 14,
+    gap: 6,
     borderWidth: 1,
     borderColor: `${COLORS.deepGreen}1A`,
   },
   cardText: { fontSize: 14, lineHeight: 20, color: COLORS.cacaoBrown },
   legalInlineLink: { color: COLORS.deepGreen, fontWeight: '700', textDecorationLine: 'underline' },
-  checkboxRow: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 10, borderRadius: 14 },
+  checkboxRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 8, paddingHorizontal: 10, borderRadius: 14 },
   checkboxRowActive: { backgroundColor: `${COLORS.deepGreen}12` },
   checkbox: {
     width: 26,
@@ -305,11 +314,11 @@ const styles = StyleSheet.create({
   disclaimerRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, paddingHorizontal: 4, paddingTop: 2 },
   disclaimerIcon: { marginTop: 3 },
   disclaimerText: { flex: 1, fontSize: 13, lineHeight: 19, color: COLORS.cacaoBrown, opacity: 0.85 },
-  footer: { paddingHorizontal: 20, paddingTop: 8, paddingBottom: 16 },
+  footer: { paddingHorizontal: 20, paddingTop: 4, paddingBottom: 12 },
   primaryButton: {
     borderRadius: 24,
     backgroundColor: COLORS.deepGreen,
-    paddingVertical: 17,
+    paddingVertical: 15,
     paddingHorizontal: 20,
     flexDirection: 'row',
     alignItems: 'center',

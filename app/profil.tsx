@@ -10,7 +10,6 @@ import {
   Linking,
   Platform,
   Pressable,
-  SafeAreaView,
   ScrollView,
   StyleSheet,
   Text,
@@ -18,6 +17,7 @@ import {
   UIManager,
   View,
 } from 'react-native';
+import SafeAreaView from '../components/SafeAreaView';
 
 import OrientationHistory from '../components/OrientationHistory';
 import { useActionTracking } from '../context/ActionTrackingContext';

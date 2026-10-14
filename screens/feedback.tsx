@@ -6,13 +6,13 @@ import React from 'react';
 import {
     Modal,
     Pressable,
-    SafeAreaView,
     ScrollView,
     StyleSheet,
     Text,
     TextInput,
     View,
 } from 'react-native';
+import SafeAreaView from '../components/SafeAreaView';
 import { Fonts } from '../constants/theme';
 import { earnSeeds } from '../utils/seedsEvents';
 import { useApp } from '../context/appcontext';

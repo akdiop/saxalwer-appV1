@@ -1,7 +1,8 @@
 import { Feather } from '@expo/vector-icons';
 import * as Linking from 'expo-linking';
 import { useRouter } from 'expo-router';
-import { Pressable, SafeAreaView, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import SafeAreaView from '../components/SafeAreaView';
 
 import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';

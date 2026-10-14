@@ -5,12 +5,12 @@ import {
   Animated,
   Dimensions,
   Pressable,
-  SafeAreaView,
   ScrollView,
   StyleSheet,
   Text,
   View,
 } from 'react-native';
+import SafeAreaView from '../components/SafeAreaView';
 
 import TutorialNavigation from '../components/tutorial/TutorialNavigation';
 import TutorialProgressBar from '../components/tutorial/TutorialProgressBar';
