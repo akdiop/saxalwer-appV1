@@ -9,6 +9,13 @@
 // code de verrouillage et les réglages d'affichage discret (spécifiques à
 // l'appareil, ne doivent pas être copiés ailleurs), et les indicateurs
 // d'onboarding (le nouvel appareil doit repasser par le même parcours).
+//
+// `extras` ajoute les notes « Après ma consultation » et l'audio des notes
+// vocales. Les barrières aux soins (« Quelqu'un m'en empêche »...) restent
+// exclues, pour la même raison que sensitiveOrientation.
+import { parseJournal, type ConsultationJournal } from './consultationJournal';
+import { MAX_RESTORED_NOTE_BASE64, isVoiceNoteName } from './voiceNoteNames';
+
 export const BACKUP_FIELDS = [
 	'language',
 	'selectedAge',
@@ -38,7 +45,9 @@ export const BACKUP_FIELDS = [
 export type BackupField = (typeof BACKUP_FIELDS)[number];
 export type BackupData = Partial<Record<BackupField, unknown>>;
 
-export const BACKUP_VERSION = 1;
+// Version 2 : ajoute `extras` (« Ma consultation » et l'audio des notes
+// vocales). Les sauvegardes de version 1 restent lisibles.
+export const BACKUP_VERSION = 2;
 const BACKUP_MARKER = 'saxalwer-backup';
 
 export interface BackupPayload {
@@ -46,9 +55,22 @@ export interface BackupPayload {
 	version: number;
 	exportedAt: string;
 	data: BackupData;
+	extras?: BackupExtras;
 }
 
-export function buildBackupPayload(state: Record<string, unknown>): BackupPayload {
+/** Données hors de l'état principal : journal « Ma consultation » et audio des notes vocales (base64). */
+export interface BackupExtras {
+	consultationJournal?: ConsultationJournal;
+	voiceNotes?: Record<string, string>;
+}
+
+/** Ne garde que les notes de consultation : les barrières aux soins ne sortent jamais du téléphone. */
+export const consultationNotesOnly = (journal: ConsultationJournal): ConsultationJournal => ({
+	...journal,
+	reflections: [],
+});
+
+export function buildBackupPayload(state: Record<string, unknown>, extras?: BackupExtras): BackupPayload {
 	const data: BackupData = {};
 	for (const field of BACKUP_FIELDS) {
 		if (field in state) {
@@ -60,6 +82,29 @@ export function buildBackupPayload(state: Record<string, unknown>): BackupPayloa
 		version: BACKUP_VERSION,
 		exportedAt: new Date().toISOString(),
 		data,
+		...(extras ? { extras } : {}),
+	};
+}
+
+/** Relit `extras` en ne gardant que des noms de fichiers sûrs et un journal bien formé. */
+export function parseBackupExtras(raw: unknown): { consultationJournal: ConsultationJournal | null; voiceNotes: Record<string, string> } {
+	const empty = { consultationJournal: null, voiceNotes: {} };
+	if (!raw || typeof raw !== 'object') return empty;
+	const extras = (raw as Record<string, unknown>).extras;
+	if (!extras || typeof extras !== 'object') return empty;
+	const e = extras as Record<string, unknown>;
+	const voiceNotes: Record<string, string> = {};
+	if (e.voiceNotes && typeof e.voiceNotes === 'object') {
+		Object.entries(e.voiceNotes as Record<string, unknown>).forEach(([name, value]) => {
+			if (isVoiceNoteName(name) && typeof value === 'string' && value.length > 0 && value.length <= MAX_RESTORED_NOTE_BASE64) {
+				voiceNotes[name] = value;
+			}
+		});
+	}
+	const journal = e.consultationJournal ? parseJournal(e.consultationJournal) : null;
+	return {
+		consultationJournal: journal ? { ...journal, reflections: [] } : null,
+		voiceNotes,
 	};
 }
 

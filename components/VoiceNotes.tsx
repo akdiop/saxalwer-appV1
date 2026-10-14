@@ -6,7 +6,33 @@ import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-nati
 import { colors } from '../constants/colors';
 import { confirmAction, notify } from '../utils/confirm';
 import { transcribeAudio } from '../utils/transcribeAudio';
-import { deleteVoiceNote, keepRecording, voiceNoteUri, voiceNotesSupported } from '../utils/voiceNotes';
+import { deleteVoiceNote, keepRecording, voiceNoteExists, voiceNoteUri, voiceNotesSupported } from '../utils/voiceNotes';
+
+// Qualité « voix » (mono, 32 kbit/s) : environ 240 Ko par minute, assez
+// léger pour être inclus dans une sauvegarde.
+const VOICE_RECORDING: Audio.RecordingOptions = {
+  isMeteringEnabled: false,
+  android: {
+    extension: '.m4a',
+    outputFormat: Audio.AndroidOutputFormat.MPEG_4,
+    audioEncoder: Audio.AndroidAudioEncoder.AAC,
+    sampleRate: 22050,
+    numberOfChannels: 1,
+    bitRate: 32000,
+  },
+  ios: {
+    extension: '.m4a',
+    outputFormat: Audio.IOSOutputFormat.MPEG4AAC,
+    audioQuality: Audio.IOSAudioQuality.MEDIUM,
+    sampleRate: 22050,
+    numberOfChannels: 1,
+    bitRate: 32000,
+    linearPCMBitDepth: 16,
+    linearPCMIsBigEndian: false,
+    linearPCMIsFloat: false,
+  },
+  web: { mimeType: 'audio/webm', bitsPerSecond: 32000 },
+};
 
 type Props = {
   wo: boolean;
@@ -31,7 +57,7 @@ export default function VoiceNotes({ wo, names, onChange, onTranscribed, max = 5
     () => () => {
       soundRef.current?.unloadAsync().catch(() => undefined);
     },
-    []
+    [],
   );
 
   if (!voiceNotesSupported) {
@@ -53,9 +79,13 @@ export default function VoiceNotes({ wo, names, onChange, onTranscribed, max = 5
       }
       await soundRef.current?.unloadAsync().catch(() => undefined);
       setPlaying(null);
-      await Audio.setAudioModeAsync({ allowsRecordingIOS: true, playsInSilentModeIOS: true, interruptionModeIOS: InterruptionModeIOS.DoNotMix });
+      await Audio.setAudioModeAsync({
+        allowsRecordingIOS: true,
+        playsInSilentModeIOS: true,
+        interruptionModeIOS: InterruptionModeIOS.DoNotMix,
+      });
       const rec = new Audio.Recording();
-      await rec.prepareToRecordAsync(Audio.RecordingOptionsPresets.HIGH_QUALITY);
+      await rec.prepareToRecordAsync(VOICE_RECORDING);
       await rec.startAsync();
       setRecording(rec);
     } catch {
@@ -136,31 +166,57 @@ export default function VoiceNotes({ wo, names, onChange, onTranscribed, max = 5
     const text = await transcribeAudio(uri, wo ? 'wo' : 'fr').catch(() => null);
     setTranscribing(null);
     if (text) onTranscribed(text);
-    else notify('Audio', wo ? 'Mënuma ko tekki leegi. Baat bi des na.' : 'Transcription impossible pour le moment. La note vocale est gardée.');
+    else
+      notify(
+        'Audio',
+        wo ? 'Mënuma ko tekki leegi. Baat bi des na.' : 'Transcription impossible pour le moment. La note vocale est gardée.',
+      );
   };
 
   return (
     <View style={styles.wrap}>
-      {names.map((name, i) => (
-        <View key={name} style={styles.note}>
-          <Pressable onPress={() => togglePlay(name)} style={styles.play} accessibilityRole="button" accessibilityLabel={playing === name ? (wo ? 'Taxawal' : 'Arrêter') : (wo ? 'Déglu' : 'Écouter')}>
-            <Feather name={playing === name ? 'pause' : 'play'} size={16} color={colors.white} />
-          </Pressable>
-          <Text style={styles.noteLabel}>{wo ? `Baat ${i + 1}` : `Note vocale ${i + 1}`}</Text>
-          {onTranscribed ? (
-            transcribing === name ? (
-              <ActivityIndicator size="small" color={colors.deepGreen} />
-            ) : (
-              <Pressable onPress={() => transcribe(name)} hitSlop={6} accessibilityRole="button">
-                <Text style={styles.small}>{wo ? 'Def ko mbind' : 'Mettre en texte'}</Text>
-              </Pressable>
-            )
-          ) : null}
-          <Pressable onPress={() => remove(name)} hitSlop={8} accessibilityRole="button" accessibilityLabel={wo ? 'Far' : 'Supprimer'}>
-            <Feather name="trash-2" size={15} color={colors.mutedText} />
-          </Pressable>
-        </View>
-      ))}
+      {names.map((name, i) =>
+        !voiceNoteExists(name) ? (
+          <View key={name} style={[styles.note, styles.noteMissing]}>
+            <Feather name="mic-off" size={16} color={colors.mutedText} />
+            <Text style={styles.missingText}>
+              {wo ? `Baat ${i + 1} amul ci téléphone bii` : `Note vocale ${i + 1} non disponible sur ce téléphone`}
+            </Text>
+            <Pressable
+              onPress={() => onChange(names.filter((n) => n !== name))}
+              hitSlop={8}
+              accessibilityRole="button"
+              accessibilityLabel={wo ? 'Far ci lim bi' : 'Retirer de la liste'}
+            >
+              <Feather name="x" size={16} color={colors.mutedText} />
+            </Pressable>
+          </View>
+        ) : (
+          <View key={name} style={styles.note}>
+            <Pressable
+              onPress={() => togglePlay(name)}
+              style={styles.play}
+              accessibilityRole="button"
+              accessibilityLabel={playing === name ? (wo ? 'Taxawal' : 'Arrêter') : wo ? 'Déglu' : 'Écouter'}
+            >
+              <Feather name={playing === name ? 'pause' : 'play'} size={16} color={colors.white} />
+            </Pressable>
+            <Text style={styles.noteLabel}>{wo ? `Baat ${i + 1}` : `Note vocale ${i + 1}`}</Text>
+            {onTranscribed ? (
+              transcribing === name ? (
+                <ActivityIndicator size="small" color={colors.deepGreen} />
+              ) : (
+                <Pressable onPress={() => transcribe(name)} hitSlop={6} accessibilityRole="button">
+                  <Text style={styles.small}>{wo ? 'Def ko mbind' : 'Mettre en texte'}</Text>
+                </Pressable>
+              )
+            ) : null}
+            <Pressable onPress={() => remove(name)} hitSlop={8} accessibilityRole="button" accessibilityLabel={wo ? 'Far' : 'Supprimer'}>
+              <Feather name="trash-2" size={15} color={colors.mutedText} />
+            </Pressable>
+          </View>
+        ),
+      )}
       {names.length < max ? (
         <Pressable
           onPress={recording ? stop : start}
@@ -169,7 +225,13 @@ export default function VoiceNotes({ wo, names, onChange, onTranscribed, max = 5
         >
           <Feather name={recording ? 'square' : 'mic'} size={16} color={recording ? colors.white : colors.deepGreen} />
           <Text style={[styles.recordText, recording && styles.recordTextOn]}>
-            {recording ? (wo ? 'Taxawal te denc' : 'Arrêter et garder') : wo ? 'Wax te denc ci sa téléphone' : 'Parler : note vocale gardée sur mon téléphone'}
+            {recording
+              ? wo
+                ? 'Taxawal te denc'
+                : 'Arrêter et garder'
+              : wo
+                ? 'Wax te denc ci sa téléphone'
+                : 'Parler : note vocale gardée sur mon téléphone'}
           </Text>
         </Pressable>
       ) : null}
@@ -180,11 +242,32 @@ export default function VoiceNotes({ wo, names, onChange, onTranscribed, max = 5
 const styles = StyleSheet.create({
   wrap: { gap: 8 },
   hint: { fontSize: 12, lineHeight: 17, color: colors.mutedText },
-  note: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: colors.linen, borderRadius: 12, padding: 8, borderWidth: 1, borderColor: colors.border },
+  note: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    backgroundColor: colors.linen,
+    borderRadius: 12,
+    padding: 8,
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
   play: { width: 32, height: 32, borderRadius: 16, backgroundColor: colors.deepGreen, alignItems: 'center', justifyContent: 'center' },
   noteLabel: { flex: 1, fontSize: 14, fontWeight: '600', color: colors.cocoa },
+  noteMissing: { borderStyle: 'dashed', backgroundColor: 'transparent' },
+  missingText: { flex: 1, fontSize: 13, color: colors.mutedText },
   small: { fontSize: 12, fontWeight: '600', color: colors.copper },
-  recordButton: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderWidth: 1, borderColor: colors.deepGreen, borderRadius: 999, paddingVertical: 10, paddingHorizontal: 14 },
+  recordButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    borderWidth: 1,
+    borderColor: colors.deepGreen,
+    borderRadius: 999,
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+  },
   recordButtonOn: { backgroundColor: colors.terracotta, borderColor: colors.terracotta },
   recordText: { fontSize: 13, fontWeight: '700', color: colors.deepGreen, textAlign: 'center', flexShrink: 1 },
   recordTextOn: { color: colors.white },

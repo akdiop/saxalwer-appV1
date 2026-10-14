@@ -8,15 +8,15 @@
 import { Directory, File, Paths } from 'expo-file-system';
 import { Platform } from 'react-native';
 
+import { MAX_RESTORED_NOTE_BASE64, isVoiceNoteName } from './voiceNoteNames';
+
+export { isVoiceNoteName };
+
 const DIR_NAME = 'voice-notes';
 
 export const voiceNotesSupported = Platform.OS !== 'web';
 
 const voiceDir = () => new Directory(Paths.document, DIR_NAME);
-
-/** Nom de fichier sûr (aucun chemin) : lettres, chiffres, tirets, point. */
-export const isVoiceNoteName = (name: unknown): name is string =>
-  typeof name === 'string' && /^[a-z0-9_-]+\.(m4a|caf|3gp|aac|webm)$/i.test(name);
 
 export const voiceNoteUri = (name: string): string | null =>
   voiceNotesSupported && isVoiceNoteName(name) ? new File(voiceDir(), name).uri : null;
@@ -34,6 +34,53 @@ export function keepRecording(tempUri: string, now: number = Date.now()): string
     return name;
   } catch {
     return null;
+  }
+}
+
+/** Le fichier est-il présent sur ce téléphone ? (absent après une restauration sans audio, par exemple) */
+export function voiceNoteExists(name: string): boolean {
+  if (!voiceNotesSupported || !isVoiceNoteName(name)) return false;
+  try {
+    return new File(voiceDir(), name).exists;
+  } catch {
+    return false;
+  }
+}
+
+export function voiceNoteSize(name: string): number {
+  if (!voiceNoteExists(name)) return 0;
+  try {
+    return new File(voiceDir(), name).size;
+  } catch {
+    return 0;
+  }
+}
+
+/** Contenu d'une note en base64, pour la sauvegarde. */
+export async function readVoiceNoteBase64(name: string): Promise<string | null> {
+  if (!voiceNoteExists(name)) return null;
+  try {
+    return await new File(voiceDir(), name).base64();
+  } catch {
+    return null;
+  }
+}
+
+/** Recrée une note depuis une sauvegarde ; ne remplace jamais un fichier existant. */
+export function writeVoiceNoteBase64(name: string, base64: string): boolean {
+  if (!voiceNotesSupported || !isVoiceNoteName(name)) return false;
+  if (typeof base64 !== 'string' || !base64 || base64.length > MAX_RESTORED_NOTE_BASE64) return false;
+  if (!/^[A-Za-z0-9+/=\s]+$/.test(base64)) return false;
+  try {
+    const dir = voiceDir();
+    if (!dir.exists) dir.create({ intermediates: true, idempotent: true });
+    const file = new File(dir, name);
+    if (file.exists) return true;
+    file.create();
+    file.write(base64, { encoding: 'base64' });
+    return true;
+  } catch {
+    return false;
   }
 }
 
