@@ -6,7 +6,7 @@ import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-nati
 import { colors } from '../constants/colors';
 import { confirmAction, notify } from '../utils/confirm';
 import { transcribeAudio } from '../utils/transcribeAudio';
-import { deleteVoiceNote, keepRecording, voiceNoteExists, voiceNoteUri, voiceNotesSupported } from '../utils/voiceNotes';
+import { deleteVoiceNote, discardRecording, keepRecording, voiceNoteExists, voiceNoteUri, voiceNotesSupported } from '../utils/voiceNotes';
 
 // Qualité « voix » (mono, 32 kbit/s) : environ 240 Ko par minute, assez
 // léger pour être inclus dans une sauvegarde.
@@ -41,21 +41,40 @@ type Props = {
   /** Si fourni, propose « Mettre en texte » (avec accord explicite à chaque fois). */
   onTranscribed?: (text: string) => void;
   max?: number;
+  /**
+   * Brouillon non encore enregistré : retirer une note ne supprime pas le
+   * fichier, le parent le fait à l'enregistrement (ou l'abandon) du brouillon.
+   */
+  deferDelete?: boolean;
 };
 
 /**
  * Notes vocales gardées sur le téléphone : enregistrer, réécouter, supprimer.
  * Rien n'est envoyé, sauf si l'utilisatrice demande elle-même une transcription.
  */
-export default function VoiceNotes({ wo, names, onChange, onTranscribed, max = 5 }: Props) {
+export default function VoiceNotes({ wo, names, onChange, onTranscribed, max = 5, deferDelete = false }: Props) {
   const [recording, setRecording] = React.useState<Audio.Recording | null>(null);
   const [playing, setPlaying] = React.useState<string | null>(null);
   const [transcribing, setTranscribing] = React.useState<string | null>(null);
   const soundRef = React.useRef<Audio.Sound | null>(null);
+  const recordingRef = React.useRef<Audio.Recording | null>(null);
 
+  // En quittant l'écran : couper le micro et jeter l'enregistrement en cours, jamais gardé.
   React.useEffect(
     () => () => {
       soundRef.current?.unloadAsync().catch(() => undefined);
+      const rec = recordingRef.current;
+      recordingRef.current = null;
+      if (rec) {
+        rec
+          .stopAndUnloadAsync()
+          .catch(() => undefined)
+          .then(() => {
+            discardRecording(rec.getURI());
+            return Audio.setAudioModeAsync({ allowsRecordingIOS: false, playsInSilentModeIOS: true });
+          })
+          .catch(() => undefined);
+      }
     },
     [],
   );
@@ -87,6 +106,7 @@ export default function VoiceNotes({ wo, names, onChange, onTranscribed, max = 5
       const rec = new Audio.Recording();
       await rec.prepareToRecordAsync(VOICE_RECORDING);
       await rec.startAsync();
+      recordingRef.current = rec;
       setRecording(rec);
     } catch {
       notify('Audio', wo ? 'Mënuma denc baat bi.' : "Impossible d'enregistrer.");
@@ -95,6 +115,7 @@ export default function VoiceNotes({ wo, names, onChange, onTranscribed, max = 5
 
   const stop = async () => {
     const rec = recording;
+    recordingRef.current = null;
     setRecording(null);
     if (!rec) return;
     try {
@@ -145,7 +166,7 @@ export default function VoiceNotes({ wo, names, onChange, onTranscribed, max = 5
       await soundRef.current?.unloadAsync().catch(() => undefined);
       setPlaying(null);
     }
-    deleteVoiceNote(name);
+    if (!deferDelete) deleteVoiceNote(name);
     onChange(names.filter((n) => n !== name));
   };
 

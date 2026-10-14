@@ -1,6 +1,12 @@
 import { buildBackupPayload, consultationNotesOnly, parseBackupExtras, parseBackupPayload } from '../utils/dataBackup';
 import { addNote, addReflection, buildConsultationNote, buildReflection, EMPTY_JOURNAL } from '../utils/consultationJournal';
-import { collectVoiceNoteNames, isVoiceNoteName, selectNotesForBackup } from '../utils/voiceNoteNames';
+import {
+  MAX_EXPORTED_NOTE_BYTES,
+  MAX_RESTORED_NOTE_BASE64,
+  collectVoiceNoteNames,
+  isVoiceNoteName,
+  selectNotesForBackup,
+} from '../utils/voiceNoteNames';
 
 const NOW = new Date(2026, 9, 14).getTime();
 
@@ -40,6 +46,17 @@ describe('sauvegarde : Ma consultation et notes vocales', () => {
     );
     expect(names.sort()).toEqual(['vn_1_a.m4a', 'vn_2_b.m4a']);
     expect(isVoiceNoteName('vn_1_a.m4a')).toBe(true);
+  });
+
+  it('n’exporte jamais une note que la restauration rejetterait', () => {
+    const big = Math.floor((MAX_RESTORED_NOTE_BASE64 * 3) / 4);
+    const { included, skipped } = selectNotesForBackup([
+      { name: 'vn_1_a.m4a', size: big },
+      { name: 'vn_2_b.m4a', size: 1000 },
+    ]);
+    expect(included).toEqual(['vn_2_b.m4a']);
+    expect(skipped).toEqual(['vn_1_a.m4a']);
+    expect(Math.ceil((MAX_EXPORTED_NOTE_BYTES * 4) / 3)).toBeLessThanOrEqual(MAX_RESTORED_NOTE_BASE64);
   });
 
   it('respecte le plafond en gardant les notes les plus récentes', () => {

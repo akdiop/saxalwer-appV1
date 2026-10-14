@@ -11,6 +11,11 @@ export const isVoiceNoteName = (name: unknown): name is string =>
 export const MAX_BACKUP_AUDIO_BYTES = 25 * 1024 * 1024;
 /** Plafond par fichier restauré (caractères base64) : rejette un fichier anormal. */
 export const MAX_RESTORED_NOTE_BASE64 = 12 * 1024 * 1024;
+/**
+ * Plafond par fichier exporté (octets), aligné sur la restauration : le base64
+ * pèse 4/3 de l'original. Environ 35 minutes d'enregistrement en qualité voix.
+ */
+export const MAX_EXPORTED_NOTE_BYTES = Math.floor((MAX_RESTORED_NOTE_BASE64 * 3) / 4) - 1024;
 
 /** Noms de notes vocales cités par le journal et par « Ma consultation », sans doublon. */
 export const collectVoiceNoteNames = (
@@ -30,7 +35,8 @@ export const collectVoiceNoteNames = (
  */
 export const selectNotesForBackup = (
   files: { name: string; size: number }[],
-  maxBytes: number = MAX_BACKUP_AUDIO_BYTES
+  maxBytes: number = MAX_BACKUP_AUDIO_BYTES,
+  maxFileBytes: number = MAX_EXPORTED_NOTE_BYTES
 ): { included: string[]; skipped: string[] } => {
   const stamp = (name: string) => Number(name.split('_')[1]) || 0;
   const sorted = [...files].filter((f) => f.size > 0).sort((a, b) => stamp(b.name) - stamp(a.name));
@@ -38,7 +44,7 @@ export const selectNotesForBackup = (
   const skipped: string[] = [];
   let total = 0;
   sorted.forEach((f) => {
-    if (total + f.size <= maxBytes) {
+    if (f.size <= maxFileBytes && total + f.size <= maxBytes) {
       included.push(f.name);
       total += f.size;
     } else {

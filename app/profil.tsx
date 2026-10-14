@@ -262,8 +262,8 @@ function ProfilContent() {
         notify(
           'SaxalWér',
           wo
-            ? `${skippedAudio} baat (notes vocales) yu yàgg duñu ci sauvegarde bi : dafa diis lool. Dañuy des ci téléphone bii.`
-            : `${skippedAudio} note${skippedAudio > 1 ? 's' : ''} vocale${skippedAudio > 1 ? 's' : ''} parmi les plus anciennes ne sont pas dans la sauvegarde (taille maximale atteinte). Elles restent sur ce téléphone.`
+            ? `${skippedAudio} baat (notes vocales) duñu ci sauvegarde bi : dañu diis lool. Dañuy des ci téléphone bii.`
+            : `${skippedAudio} note${skippedAudio > 1 ? 's' : ''} vocale${skippedAudio > 1 ? 's' : ''} trop lourde${skippedAudio > 1 ? 's' : ''} pour la sauvegarde (note très longue ou taille maximale atteinte) : elle${skippedAudio > 1 ? 's restent' : ' reste'} sur ce téléphone.`
         );
       }
     } catch {

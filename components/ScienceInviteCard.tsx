@@ -6,7 +6,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { colors } from '../constants/colors';
 import { useApp } from '../context/appcontext';
 import { getConsentState } from '../lib/datalab';
-import { loadPolicyConsent } from '../utils/policyConsent';
+import { isPolicyConsentActive, loadPolicyConsent } from '../utils/policyConsent';
 
 export const SCIENCE_INVITE_CARD_ID = 'science_invite_v1';
 
@@ -24,7 +24,7 @@ export default function ScienceInviteCard({ wo }: { wo: boolean }) {
     let active = true;
     Promise.all([getConsentState(), loadPolicyConsent()])
       .then(([consent, policy]) => {
-        if (active) setAlreadyContributes(Boolean(consent.analytics && policy?.granted));
+        if (active) setAlreadyContributes(isPolicyConsentActive(policy, consent.analytics));
       })
       .catch(() => active && setAlreadyContributes(false));
     return () => {
