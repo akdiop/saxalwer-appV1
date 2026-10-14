@@ -1,7 +1,8 @@
 import { Feather } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import React from "react";
-import { Linking, Pressable, SafeAreaView, ScrollView, StyleSheet, Switch, Text, TextInput, View } from "react-native";
+import { Linking, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from "react-native";
+import SafeAreaView from "./SafeAreaView";
 
 import { MonContexteBody } from "../app/mon-contexte";
 import { useActionTracking } from "../context/ActionTrackingContext";

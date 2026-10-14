@@ -32,8 +32,8 @@ const resolveAiConfig = () => {
   ).replace(/\/+$/, '');
   // ⚠️ Palier gratuit Gemini limité à ~20 requêtes/jour sur la plupart des
   // modèles ; gemini-3.1-flash-lite fait exception (modèle par défaut). Les
-  // quotas changent sans préavis : modèle de secours tenté sur 429
-  // (callProvider). Configurable via AI_MODEL / AI_FALLBACK_MODEL.
+  // quotas changent sans préavis : modèle de secours tenté sur 429 et sur
+  // surcharge 5xx (callProvider). Configurable via AI_MODEL / AI_FALLBACK_MODEL.
   const model =
     Deno.env.get('AI_MODEL')?.trim() || (openAiFallback ? 'gpt-5.5' : 'gemini-3.1-flash-lite');
   const fallbackModel = openAiFallback
@@ -518,7 +518,7 @@ Deno.serve(async (request) => {
     };
 
     // Un seul point d'appel, paramétré par nom de modèle : sert à essayer le
-    // modèle principal puis, uniquement en cas de quota épuisé (429), un
+    // modèle principal puis, en cas de quota épuisé ou de surcharge, un
     // modèle de secours — sans dupliquer la construction de la requête.
     const callProvider = (modelName: string) =>
       fetch(`${baseUrl}/chat/completions`, {
@@ -539,11 +539,13 @@ Deno.serve(async (request) => {
     let aiResponse = await callProvider(model);
 
     // Palier gratuit Gemini très instable en ce moment (cf. commentaire sur
-    // resolveAiConfig) : un 429 (quota épuisé) sur le modèle principal
-    // déclenche un unique essai sur le modèle de secours avant d'abandonner,
-    // plutôt que de faire immédiatement retomber la cliente sur le triage
+    // resolveAiConfig) : un quota épuisé (429) ou un modèle surchargé ou
+    // indisponible (500, 502, 503, 504 : « high demand ») sur le modèle
+    // principal déclenche un unique essai sur le modèle de secours avant
+    // d'abandonner, plutôt que de faire retomber la cliente sur le triage
     // local alors qu'une vraie réponse Gemini reste possible.
-    if (!aiResponse.ok && aiResponse.status === 429 && fallbackModel && fallbackModel !== model) {
+    const RETRYABLE = [429, 500, 502, 503, 504];
+    if (!aiResponse.ok && RETRYABLE.includes(aiResponse.status) && fallbackModel && fallbackModel !== model) {
       const fallbackResponse = await callProvider(fallbackModel);
       if (fallbackResponse.ok) {
         aiResponse = fallbackResponse;

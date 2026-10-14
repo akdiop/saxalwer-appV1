@@ -7,7 +7,6 @@ import {
   LayoutAnimation,
   Platform,
   Pressable,
-  SafeAreaView,
   ScrollView,
   StyleSheet,
   Text,
@@ -15,6 +14,7 @@ import {
   UIManager,
   View,
 } from 'react-native';
+import SafeAreaView from '../components/SafeAreaView';
 
 import { colors } from '../constants/colors';
 import { CONTRACEPTION_METHODS } from '../constants/contraceptionMethods';

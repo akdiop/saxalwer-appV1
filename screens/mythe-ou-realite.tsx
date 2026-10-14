@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Pressable, SafeAreaView, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import SafeAreaView from '../components/SafeAreaView';
 
 import BackButton from '../components/BackButton';
 import MythOrReality from '../components/MythOrReality';

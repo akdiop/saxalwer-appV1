@@ -6,12 +6,12 @@ import {
     Dimensions,
     Platform,
     Pressable,
-    SafeAreaView,
     ScrollView,
     StyleSheet,
     Text,
     View,
 } from 'react-native';
+import SafeAreaView from '../../components/SafeAreaView';
 
 import BackButton from '../../components/onboarding/BackButton';
 import NeedCard from '../../components/onboarding/NeedCard';

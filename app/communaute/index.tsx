@@ -4,7 +4,6 @@ import { useEffect, useMemo, useState } from 'react';
 import {
     Modal,
     Pressable,
-    SafeAreaView,
     ScrollView,
     StyleSheet,
     Switch,
@@ -12,6 +11,7 @@ import {
     TextInput,
     View,
 } from 'react-native';
+import SafeAreaView from '../../components/SafeAreaView';
 
 import NoticeCard from '../../components/NoticeCard';
 import {

@@ -1,12 +1,12 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, Modal, Platform, Pressable, SafeAreaView, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Modal, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import SafeAreaView from '../components/SafeAreaView';
 import { LifeStagePoster } from '../components/article/LifeStagePoster';
 import AwarenessBanner from '../components/AwarenessBanner';
 import InstallHint from '../components/InstallHint';
 import ScienceInviteCard from '../components/ScienceInviteCard';
-import SeedsHomeCard from '../components/SeedsHomeCard';
 import HamburgerMenu from '../components/HamburgerMenu';
 import { HorizontalScroll } from '../components/HorizontalScroll';
 import NextStep from '../components/NextStep';
@@ -1056,6 +1056,10 @@ export default function HomeMainScreen() {
           </View>
         </SensitiveContent>
 
+        {/* Campagne du mois (Octobre rose…) juste sous « Bonjour » : masquée
+            en mode discret. */}
+        {!discreteMode ? <AwarenessBanner wo={language === 'wo'} /> : null}
+
         {/* À propos : une tuile sous « Bonjour », plutôt qu'un écran de plus
             avant l'accueil. */}
         <Pressable
@@ -1145,12 +1149,6 @@ export default function HomeMainScreen() {
             ))}
           </View>
         ) : null}
-
-        {/* Campagne du mois (Octobre rose…) : masquée en mode discret. */}
-        {!discreteMode ? <AwarenessBanner wo={language === 'wo'} /> : null}
-
-        {/* Programme Graines : solde et niveau, accès direct. */}
-        <SeedsHomeCard wo={language === 'wo'} />
 
         {!discreteMode ? <ScienceInviteCard wo={language === 'wo'} /> : null}
 

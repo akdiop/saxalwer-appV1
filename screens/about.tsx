@@ -6,13 +6,13 @@ import {
     Animated,
     Linking,
     Pressable,
-    SafeAreaView,
     ScrollView,
     StyleSheet,
     Text,
     useWindowDimensions,
     View,
 } from 'react-native';
+import SafeAreaView from '../components/SafeAreaView';
 import BecomePartner from '../components/BecomePartner';
 import ScienceSection from '../components/ScienceSection';
 import { Fonts } from '../constants/theme';

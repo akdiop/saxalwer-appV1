@@ -8,7 +8,6 @@ import {
     Modal,
     Platform,
     Pressable,
-    SafeAreaView,
     ScrollView,
     StyleSheet,
     Text,
@@ -16,6 +15,7 @@ import {
     UIManager,
     View,
 } from 'react-native';
+import SafeAreaView from '../components/SafeAreaView';
 
 import BackButton from '../components/BackButton';
 import NoticeCard from '../components/NoticeCard';

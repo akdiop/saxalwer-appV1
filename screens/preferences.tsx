@@ -3,13 +3,13 @@ import { useRouter } from 'expo-router';
 import React from 'react';
 import {
     Pressable,
-    SafeAreaView,
     ScrollView,
     StyleSheet,
     Switch,
     Text,
     View,
 } from 'react-native';
+import SafeAreaView from '../components/SafeAreaView';
 
 import ExperienceModeToggle from '../components/ExperienceModeToggle';
 import { Fonts } from '../constants/theme';

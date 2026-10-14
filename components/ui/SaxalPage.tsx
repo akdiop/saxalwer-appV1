@@ -3,7 +3,6 @@ import React from 'react';
 import {
   Image,
   Pressable,
-  SafeAreaView,
   ScrollView,
   StyleSheet,
   Text,
@@ -12,6 +11,7 @@ import {
   type StyleProp,
   type ViewStyle,
 } from 'react-native';
+import SafeAreaView from '../SafeAreaView';
 
 import { colors } from '../../constants/colors';
 import { Fonts } from '../../constants/theme';

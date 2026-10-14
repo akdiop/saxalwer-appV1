@@ -5,11 +5,11 @@ import {
     Animated,
     Easing,
     Image,
-    SafeAreaView,
     StyleSheet,
     Text,
     View,
 } from 'react-native';
+import SafeAreaView from '../components/SafeAreaView';
 
 import { useApp } from '../context/appcontext';
 import { getPostSplashRoute } from '../utils/splashUtils';

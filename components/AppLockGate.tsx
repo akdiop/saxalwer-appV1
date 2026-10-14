@@ -4,11 +4,11 @@ import React from 'react';
 import {
   ActivityIndicator,
   Platform,
-  SafeAreaView,
   StyleSheet,
   Text,
   View,
 } from 'react-native';
+import SafeAreaView from './SafeAreaView';
 
 import { useApp } from '../context/appcontext';
 import PinPad from './PinPad';

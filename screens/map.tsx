@@ -11,13 +11,13 @@ import {
   FlatList,
   Linking,
   Pressable,
-  SafeAreaView,
   ScrollView,
   StyleSheet,
   Text,
   TextInput,
   View,
 } from 'react-native';
+import SafeAreaView from '../components/SafeAreaView';
 import NoticeCard from '../components/NoticeCard';
 import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';

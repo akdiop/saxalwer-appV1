@@ -6,7 +6,6 @@ import {
 	Animated,
 	Easing,
 	Pressable,
-	SafeAreaView,
 	ScrollView,
 	Share,
 	StyleSheet,
@@ -15,6 +14,7 @@ import {
 	useWindowDimensions,
 	View,
 } from 'react-native';
+import SafeAreaView from '../components/SafeAreaView';
 
 import BackButton from '../components/BackButton';
 import { Fonts } from '../constants/theme';

@@ -5,12 +5,12 @@ import {
     Image,
     Linking,
     Pressable,
-    SafeAreaView,
     ScrollView,
     StyleSheet,
     Text,
     View,
 } from 'react-native';
+import SafeAreaView from './SafeAreaView';
 
 import { Fonts, Palette } from '../constants/theme';
 import type { ConsentScope } from '../utils/consentRecord';
