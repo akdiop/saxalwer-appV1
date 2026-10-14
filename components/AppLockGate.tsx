@@ -4,15 +4,14 @@ import React from 'react';
 import {
   ActivityIndicator,
   Platform,
-  Pressable,
   SafeAreaView,
   StyleSheet,
   Text,
-  TextInput,
   View,
 } from 'react-native';
 
 import { useApp } from '../context/appcontext';
+import PinPad from './PinPad';
 
 const COLORS = {
   beige: '#F5F1E6',
@@ -122,10 +121,10 @@ export default function AppLockGate({ children }: { children: React.ReactNode })
     return <>{children}</>;
   }
 
-  const handleVerify = async () => {
-    if (code.trim().length !== 4 || busy || throttled) return;
+  const handleVerify = async (value: string) => {
+    if (value.length !== 4 || busy || throttled) return;
     setBusy(true);
-    const success = await unlockApp(code.trim());
+    const success = await unlockApp(value);
     setBusy(false);
 
     if (success) {
@@ -148,50 +147,39 @@ export default function AppLockGate({ children }: { children: React.ReactNode })
           {wo ? 'Dugal sa code bu 4 chiffres ngir ubbi.' : 'Entre ton code à 4 chiffres pour continuer.'}
         </Text>
 
-        <TextInput
-          autoFocus
-          keyboardType="number-pad"
-          maxLength={4}
-          onChangeText={(value) => {
-            setCode(value.replace(/[^0-9]/g, ''));
+        <PinPad
+          value={code}
+          onChange={(value) => {
+            setCode(value);
             if (error) setError('');
           }}
-          onSubmitEditing={() => void handleVerify()}
-          placeholder="0000"
-          placeholderTextColor="rgba(74,47,39,0.35)"
-          secureTextEntry
-          selectTextOnFocus
-          style={styles.input}
-          textContentType="oneTimeCode"
-          value={code}
+          onComplete={(value) => void handleVerify(value)}
+          disabled={busy || throttled}
+          leftKey={
+            biometricAvailable
+              ? {
+                  icon: Platform.OS === 'ios' ? 'smile' : 'unlock',
+                  label: wo ? 'Jëfandikoo Face ID / empreinte' : 'Utiliser Face ID / empreinte',
+                  onPress: () => void attemptBiometric(),
+                }
+              : undefined
+          }
+          wo={wo}
         />
 
-        {throttled ? (
-          <Text style={styles.error}>
-            {wo
-              ? `Jéem yi bari nañu. Jéemaatal ci ${waitSeconds} s.`
-              : `Trop d'essais. Réessaie dans ${waitSeconds} s.`}
-          </Text>
-        ) : error ? (
-          <Text style={styles.error}>{error}</Text>
-        ) : null}
-
-        <Pressable
-          onPress={() => void handleVerify()}
-          disabled={code.trim().length !== 4 || busy || throttled}
-          style={[styles.unlockButton, (code.trim().length !== 4 || busy || throttled) && styles.unlockButtonDisabled]}
-        >
-          <Text style={styles.unlockButtonText}>{busy ? '...' : wo ? 'Ubbi' : 'Déverrouiller'}</Text>
-        </Pressable>
-
-        {biometricAvailable ? (
-          <Pressable onPress={() => void attemptBiometric()} style={styles.biometricButton}>
-            <Feather name={Platform.OS === 'ios' ? 'smile' : 'fingerprint' as never} size={16} color={COLORS.deepGreen} />
-            <Text style={styles.biometricButtonText}>
-              {wo ? 'Jëfandikoo Face ID / empreinte' : 'Utiliser Face ID / empreinte'}
+        <View style={styles.messageSlot}>
+          {throttled ? (
+            <Text style={styles.error}>
+              {wo
+                ? `Jéem yi bari nañu. Jéemaatal ci ${waitSeconds} s.`
+                : `Trop d'essais. Réessaie dans ${waitSeconds} s.`}
             </Text>
-          </Pressable>
-        ) : null}
+          ) : error ? (
+            <Text style={styles.error}>{error}</Text>
+          ) : busy ? (
+            <ActivityIndicator color={COLORS.deepGreen} />
+          ) : null}
+        </View>
       </View>
     </SafeAreaView>
   );
@@ -209,39 +197,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginBottom: 6,
   },
-  title: { fontSize: 20, fontWeight: '800', color: COLORS.cocoa, textAlign: 'center' },
-  subtitle: { fontSize: 13, color: 'rgba(74,47,39,0.72)', textAlign: 'center', marginBottom: 18 },
-  input: {
-    width: 160,
-    height: 54,
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    backgroundColor: COLORS.white,
-    paddingHorizontal: 16,
-    fontSize: 20,
-    letterSpacing: 8,
-    textAlign: 'center',
-    color: COLORS.cocoa,
-    fontWeight: '700',
-  },
-  error: { marginTop: 10, color: '#8F3529', fontSize: 13, fontWeight: '600' },
-  unlockButton: {
-    marginTop: 18,
-    minWidth: 200,
-    height: 50,
-    borderRadius: 16,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: COLORS.deepGreen,
-  },
-  unlockButtonDisabled: { opacity: 0.5 },
-  unlockButtonText: { color: COLORS.white, fontSize: 15, fontWeight: '800' },
-  biometricButton: {
-    marginTop: 16,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  biometricButtonText: { color: COLORS.deepGreen, fontSize: 13, fontWeight: '700' },
+  title: { fontSize: 24, fontWeight: '800', color: COLORS.cocoa, textAlign: 'center' },
+  subtitle: { fontSize: 16, lineHeight: 23, color: 'rgba(74,47,39,0.8)', textAlign: 'center', marginBottom: 28 },
+  messageSlot: { minHeight: 28, marginTop: 12, alignItems: 'center', justifyContent: 'center' },
+  error: { color: '#8F3529', fontSize: 15, fontWeight: '600', textAlign: 'center' },
 });
