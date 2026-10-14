@@ -32,7 +32,10 @@ import { useApp, type NotifFrequency } from '../context/appcontext';
 import { useSeeds } from '../context/SeedsContext';
 import { ARTICLES } from '../data/articles';
 import { confirmAction, notify } from '../utils/confirm';
-import { buildBackupPayload, parseBackupPayload } from '../utils/dataBackup';
+import { buildBackupPayload, consultationNotesOnly, parseBackupExtras, parseBackupPayload } from '../utils/dataBackup';
+import { CONSULTATION_JOURNAL_KEY, parseJournal } from '../utils/consultationJournal';
+import { collectVoiceNoteNames, selectNotesForBackup } from '../utils/voiceNoteNames';
+import { readVoiceNoteBase64, voiceNoteSize, writeVoiceNoteBase64 } from '../utils/voiceNotes';
 import { secureStorage } from '../utils/secureStorage';
 import { getAnonUserId } from '../lib/supabase';
 
@@ -211,8 +214,8 @@ function ProfilContent() {
     const confirmed = await confirmAction({
       title: wo ? 'Fichier bu ñàkk chiffrement' : 'Fichier non chiffré',
       message: wo
-        ? "Fichier bi dina bind sa profil, sa suivi cycle/gàtt, sa journal ak sa réglages ci clair, amul chiffrement. Aar ko bu baax te séddoo ko ak kenn ku la wóor rekk."
-        : "Ce fichier contiendra ton profil, ton suivi cycle/grossesse, ton journal et tes réglages en clair, sans chiffrement. Garde-le en lieu sûr et ne le partage qu'avec une personne de confiance.",
+        ? "Fichier bi dina bind sa profil, sa suivi cycle/gàtt, sa journal, say bind ci consultation, say baat (notes vocales) ak sa réglages ci clair, amul chiffrement. Aar ko bu baax te séddoo ko ak kenn ku la wóor rekk."
+        : "Ce fichier contiendra ton profil, ton suivi cycle/grossesse, ton journal, tes notes de consultation, tes notes vocales et tes réglages en clair, sans chiffrement. Garde-le en lieu sûr et ne le partage qu'avec une personne de confiance.",
       confirmLabel: wo ? 'Waaw, export' : "Oui, exporter",
       cancelLabel: wo ? 'Bàyyi' : 'Annuler',
     });
@@ -220,8 +223,21 @@ function ProfilContent() {
       return;
     }
 
+    let skippedAudio = 0;
     try {
-      const payload = buildBackupPayload(app as unknown as Record<string, unknown>);
+      const consultation = parseJournal(await secureStorage.getJSON<unknown>(CONSULTATION_JOURNAL_KEY).catch(() => null));
+      const names = collectVoiceNoteNames(app.journalEntries, consultation.notes);
+      const { included, skipped } = selectNotesForBackup(names.map((name) => ({ name, size: voiceNoteSize(name) })));
+      skippedAudio = skipped.length;
+      const voiceNotes: Record<string, string> = {};
+      for (const name of included) {
+        const b64 = await readVoiceNoteBase64(name);
+        if (b64) voiceNotes[name] = b64;
+      }
+      const payload = buildBackupPayload(app as unknown as Record<string, unknown>, {
+        consultationJournal: consultationNotesOnly(consultation),
+        voiceNotes,
+      });
       const dateStamp = new Date().toISOString().slice(0, 10);
       const file = new File(Paths.cache, `saxalwer-sauvegarde-${dateStamp}.json`);
       if (file.exists) {
@@ -242,6 +258,14 @@ function ProfilContent() {
         mimeType: 'application/json',
         dialogTitle: wo ? 'Denc sama sauvegarde' : 'Enregistrer ma sauvegarde',
       });
+      if (skippedAudio > 0) {
+        notify(
+          'SaxalWér',
+          wo
+            ? `${skippedAudio} baat (notes vocales) yu yàgg duñu ci sauvegarde bi : dafa diis lool. Dañuy des ci téléphone bii.`
+            : `${skippedAudio} note${skippedAudio > 1 ? 's' : ''} vocale${skippedAudio > 1 ? 's' : ''} parmi les plus anciennes ne sont pas dans la sauvegarde (taille maximale atteinte). Elles restent sur ce téléphone.`
+        );
+      }
     } catch {
       notify(
         'SaxalWér',
@@ -261,7 +285,9 @@ function ProfilContent() {
       }
 
       const raw = await new File(result.assets[0].uri).text();
-      const parsed = parseBackupPayload(JSON.parse(raw));
+      const json = JSON.parse(raw);
+      const parsed = parseBackupPayload(json);
+      const extras = parseBackupExtras(json);
       if (!parsed) {
         notify(
           'SaxalWér',
@@ -285,6 +311,12 @@ function ProfilContent() {
       }
 
       restoreFromBackup(parsed);
+      Object.entries(extras.voiceNotes).forEach(([name, b64]) => writeVoiceNoteBase64(name, b64));
+      if (extras.consultationJournal) {
+        // Les barrières déjà notées sur ce téléphone sont conservées (elles ne sont jamais sauvegardées).
+        const current = parseJournal(await secureStorage.getJSON<unknown>(CONSULTATION_JOURNAL_KEY).catch(() => null));
+        await secureStorage.setJSON(CONSULTATION_JOURNAL_KEY, { ...current, notes: extras.consultationJournal.notes });
+      }
       notify(
         'SaxalWér',
         wo ? 'Sa sauvegarde bi bindaat na.' : 'Ta sauvegarde a été restaurée avec succès.'

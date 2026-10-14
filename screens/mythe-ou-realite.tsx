@@ -8,29 +8,36 @@ import { colors } from '../constants/colors';
 import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
 import { MYTHS_REALITIES } from '../data/mythsRealities';
+import { NEXT_ROUND_SIZE, newlyUnlocked, roundState } from '../utils/mythRounds';
+
+const DECK = [...MYTHS_REALITIES].sort((a, b) => a.id - b.id);
+const DECK_IDS = DECK.map((m) => m.id);
 
 export default function MytheOuRealiteScreen() {
 	const router = useRouter();
 	const { recordMythAnswer, mythsAnswered, knowledgeScore, language } = useApp();
 	const wo = language === 'wo';
+	const rounds = roundState(DECK_IDS, mythsAnswered);
+	const unlockedCards = useMemo(() => DECK.slice(0, rounds.unlocked), [rounds.unlocked]);
+	const [unlockMessage, setUnlockMessage] = useState<number | null>(null);
 
-	// Catégories dérivées du contenu existant plutôt que d'une liste séparée à
-	// maintenir : chaque carte porte déjà sa propre catégorie (bilingue).
+	// Catégories dérivées des cartes déjà ouvertes : chaque carte porte sa
+	// propre catégorie (bilingue).
 	const categories = useMemo(() => {
 		const seen = new Map<string, string>();
-		MYTHS_REALITIES.forEach((m) => {
+		unlockedCards.forEach((m) => {
 			if (!seen.has(m.category)) {
 				seen.set(m.category, (wo && m.categoryWo) || m.category);
 			}
 		});
 		return Array.from(seen.entries()).map(([value, label]) => ({ value, label }));
-	}, [wo]);
+	}, [wo, unlockedCards]);
 
 	const [activeCategory, setActiveCategory] = useState<string | 'all'>('all');
 
 	const pool = useMemo(
-		() => (activeCategory === 'all' ? MYTHS_REALITIES : MYTHS_REALITIES.filter((m) => m.category === activeCategory)),
-		[activeCategory]
+		() => (activeCategory === 'all' ? unlockedCards : unlockedCards.filter((m) => m.category === activeCategory)),
+		[activeCategory, unlockedCards]
 	);
 
 	// Sans ça, l'écran rouvre toujours sur la carte n°1 : on tire au hasard
@@ -49,14 +56,33 @@ export default function MytheOuRealiteScreen() {
 	const card = pool[index];
 
 	const handleSelectCategory = (value: string | 'all') => {
-		const nextPool = value === 'all' ? MYTHS_REALITIES : MYTHS_REALITIES.filter((m) => m.category === value);
+		const nextPool = value === 'all' ? unlockedCards : unlockedCards.filter((m) => m.category === value);
 		setActiveCategory(value);
 		setIndex(pickIndex(nextPool));
 	};
 
+	// Carte suivante : une carte pas encore explorée en priorité (dont les
+	// nouvelles cartes débloquées), sinon la suivante dans l'ordre.
 	const handleNext = () => {
-		setIndex((prev) => (prev + 1 >= pool.length ? 0 : prev + 1));
+		setUnlockMessage(null);
+		const others = pool.reduce<number[]>((acc, m, i) => {
+			if (i !== index && !mythsAnswered.includes(m.id)) acc.push(i);
+			return acc;
+		}, []);
+		if (others.length > 0) setIndex(others[Math.floor(Math.random() * others.length)]);
+		else setIndex((prev) => (prev + 1 >= pool.length ? 0 : prev + 1));
 	};
+
+	const handleAnswer = (id: number) => {
+		if (!mythsAnswered.includes(id)) {
+			const added = newlyUnlocked(DECK_IDS, mythsAnswered, [...mythsAnswered, id]);
+			if (added > 0) setUnlockMessage(added);
+		}
+		recordMythAnswer(id);
+	};
+
+	const remainingInRound = rounds.unlocked - rounds.answeredInRound;
+	const locked = DECK.length - rounds.unlocked;
 
 	const answeredInPool = pool.filter((m) => mythsAnswered.includes(m.id)).length;
 
@@ -91,6 +117,35 @@ export default function MytheOuRealiteScreen() {
 					))}
 				</ScrollView>
 
+				<View style={styles.roundBanner}>
+					<Text style={styles.roundTitle}>
+						{rounds.allDone
+							? wo
+								? `Seetlu nga ${DECK.length} xalaat yépp. Bravo !`
+								: `Tu as exploré les ${DECK.length} idées. Bravo !`
+							: wo
+								? `Tour ${rounds.round} · ${rounds.answeredInRound} / ${rounds.unlocked}`
+								: `Tour ${rounds.round} · ${rounds.answeredInRound} / ${rounds.unlocked} idées explorées`}
+					</Text>
+					<View style={styles.roundBar}>
+						<View style={[styles.roundBarFill, { width: `${Math.round((rounds.answeredInRound / Math.max(1, rounds.unlocked)) * 100)}%` }]} />
+					</View>
+					{!rounds.allDone && locked > 0 ? (
+						<Text style={styles.roundHint}>
+							{wo
+								? `Tontu ${remainingInRound} yi des ngir ubbi ${Math.min(NEXT_ROUND_SIZE, locked)} yu bees.`
+								: `Réponds aux ${remainingInRound} restante${remainingInRound > 1 ? 's' : ''} pour débloquer ${Math.min(NEXT_ROUND_SIZE, locked)} nouvelles idées.`}
+						</Text>
+					) : null}
+					{unlockMessage ? (
+						<Text style={styles.unlockText}>
+							{wo
+								? `${unlockMessage} xalaat yu bees ubbiku nañu ! Bësal « Suivant ».`
+								: `${unlockMessage} nouvelles idées débloquées ! Appuie sur « Suivant ».`}
+						</Text>
+					) : null}
+				</View>
+
 				<View style={styles.scoreBanner}>
 					<Text style={styles.scoreBannerText}>
 						{wo
@@ -113,7 +168,7 @@ export default function MytheOuRealiteScreen() {
 						index={index}
 						total={pool.length}
 						onNext={handleNext}
-						onAnswer={() => recordMythAnswer(card.id)}
+						onAnswer={() => handleAnswer(card.id)}
 						language={language}
 					/>
 				) : null}
@@ -171,6 +226,41 @@ const styles = StyleSheet.create({
 	},
 	chipTextActive: {
 		color: '#fff',
+	},
+	roundBanner: {
+		backgroundColor: colors.deepGreen,
+		borderRadius: 16,
+		paddingVertical: 12,
+		paddingHorizontal: 16,
+		marginBottom: 10,
+		gap: 8,
+	},
+	roundTitle: {
+		color: colors.beige,
+		fontSize: 15,
+		fontWeight: '700',
+	},
+	roundBar: {
+		height: 8,
+		borderRadius: 999,
+		backgroundColor: 'rgba(245,241,230,0.25)',
+		overflow: 'hidden',
+	},
+	roundBarFill: {
+		height: '100%',
+		borderRadius: 999,
+		backgroundColor: colors.gold,
+	},
+	roundHint: {
+		color: colors.beige,
+		opacity: 0.85,
+		fontSize: 12,
+		lineHeight: 17,
+	},
+	unlockText: {
+		color: colors.gold,
+		fontSize: 13,
+		fontWeight: '700',
 	},
 	scoreBanner: {
 		backgroundColor: colors.white,

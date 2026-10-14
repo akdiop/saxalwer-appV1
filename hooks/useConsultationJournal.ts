@@ -66,5 +66,14 @@ export function useConsultationJournal() {
 
   const remove = React.useCallback((id: string) => commit(removeEntry(journalRef.current, id)), [commit]);
 
-  return { journal, ready, saveReflection, saveNote, remove };
+  const setNoteVoiceNotes = React.useCallback(
+    (id: string, names: string[]) =>
+      commit({
+        ...journalRef.current,
+        notes: journalRef.current.notes.map((n) => (n.id === id ? { ...n, voiceNotes: names.length ? names : undefined } : n)),
+      }),
+    [commit]
+  );
+
+  return { journal, ready, saveReflection, saveNote, remove, setNoteVoiceNotes };
 }

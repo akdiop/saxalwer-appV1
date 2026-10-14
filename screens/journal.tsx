@@ -14,8 +14,10 @@ import {
 
 import { Fonts } from '../constants/theme';
 import { useApp, type JournalEntry } from '../context/appcontext';
+import VoiceNotes from '../components/VoiceNotes';
 import { confirmAction } from '../utils/confirm';
 import { secureStorage } from '../utils/secureStorage';
+import { deleteVoiceNote } from '../utils/voiceNotes';
 
 export const JOURNAL_PROTECTED_KEY = 'saxalwer_journal_protected';
 
@@ -161,26 +163,39 @@ function JournalContent({ protection }: { protection: React.ReactNode }) {
   const [text, setText] = React.useState('');
   const [editingId, setEditingId] = React.useState<string | null>(null);
   const [expandedId, setExpandedId] = React.useState<string | null>(null);
+  const [voiceNotes, setVoiceNotes] = React.useState<string[]>([]);
+  const [editingVoiceNotes, setEditingVoiceNotes] = React.useState<string[]>([]);
+  const canSave = Boolean(text.trim()) || voiceNotes.length > 0;
 
   const startEdit = (entry: JournalEntry) => {
     setEditingId(entry.id);
     setSelectedMood(entry.mood || null);
     setText(entry.content);
+    setVoiceNotes(entry.voiceNotes ?? []);
+    setEditingVoiceNotes(entry.voiceNotes ?? []);
   };
 
   const resetComposer = () => {
     setEditingId(null);
     setSelectedMood(null);
     setText('');
+    setVoiceNotes([]);
+    setEditingVoiceNotes([]);
+  };
+
+  // Annuler une modification : les notes vocales enregistrées entre-temps sont supprimées.
+  const cancelEdit = () => {
+    voiceNotes.filter((n) => !editingVoiceNotes.includes(n)).forEach(deleteVoiceNote);
+    resetComposer();
   };
 
   const handleSave = () => {
-    if (!text.trim()) return;
+    if (!canSave) return;
 
     if (editingId) {
-      updateJournalEntry(editingId, selectedMood || '', text.trim(), [], []);
+      updateJournalEntry(editingId, selectedMood || '', text.trim(), [], [], voiceNotes);
     } else {
-      addJournalEntry(selectedMood || '', text.trim(), [], []);
+      addJournalEntry(selectedMood || '', text.trim(), [], [], voiceNotes);
     }
     resetComposer();
   };
@@ -194,6 +209,7 @@ function JournalContent({ protection }: { protection: React.ReactNode }) {
       destructive: true,
     });
     if (confirmed) {
+      entry.voiceNotes?.forEach(deleteVoiceNote);
       deleteJournalEntry(entry.id);
       if (editingId === entry.id) resetComposer();
     }
@@ -260,16 +276,23 @@ function JournalContent({ protection }: { protection: React.ReactNode }) {
             textAlignVertical="top"
           />
 
+          <VoiceNotes
+            wo={wo}
+            names={voiceNotes}
+            onChange={setVoiceNotes}
+            onTranscribed={(t) => setText((prev) => (prev.trim() ? `${prev.trim()}\n${t}` : t))}
+          />
+
           <View style={styles.composerActions}>
             {editingId ? (
-              <Pressable onPress={resetComposer} style={styles.cancelButton}>
+              <Pressable onPress={cancelEdit} style={styles.cancelButton}>
                 <Text style={styles.cancelButtonText}>{wo ? 'Bàyyi' : 'Annuler'}</Text>
               </Pressable>
             ) : null}
             <Pressable
               onPress={handleSave}
-              disabled={!text.trim()}
-              style={[styles.saveButton, !text.trim() && styles.saveButtonDisabled]}
+              disabled={!canSave}
+              style={[styles.saveButton, !canSave && styles.saveButtonDisabled]}
             >
               <Feather name="check" size={16} color={COLORS.white} />
               <Text style={styles.saveButtonText}>
@@ -302,9 +325,16 @@ function JournalContent({ protection }: { protection: React.ReactNode }) {
                 >
                   <View style={{ flex: 1 }}>
                     <Text style={styles.entryDate}>{formatEntryDate(entry.date, wo)}</Text>
-                    <Text style={styles.entryPreview} numberOfLines={expanded ? undefined : 2}>
-                      {entry.content}
-                    </Text>
+                    {entry.content ? (
+                      <Text style={styles.entryPreview} numberOfLines={expanded ? undefined : 2}>
+                        {entry.content}
+                      </Text>
+                    ) : null}
+                    {entry.voiceNotes?.length && !expanded ? (
+                      <Text style={styles.entryVoiceHint}>
+                        {wo ? `🎙 ${entry.voiceNotes.length} baat` : `🎙 ${entry.voiceNotes.length} note${entry.voiceNotes.length > 1 ? 's' : ''} vocale${entry.voiceNotes.length > 1 ? 's' : ''}`}
+                      </Text>
+                    ) : null}
                   </View>
                   {moodMeta ? (
                     <View style={styles.entryMoodBadge}>
@@ -312,6 +342,15 @@ function JournalContent({ protection }: { protection: React.ReactNode }) {
                     </View>
                   ) : null}
                 </Pressable>
+
+                {expanded && entry.voiceNotes?.length && !discreteMode ? (
+                  <VoiceNotes
+                    wo={wo}
+                    names={entry.voiceNotes}
+                    max={entry.voiceNotes.length}
+                    onChange={(names) => updateJournalEntry(entry.id, entry.mood, entry.content, entry.tags, entry.photos, names)}
+                  />
+                ) : null}
 
                 {expanded ? (
                   <View style={styles.entryActions}>
@@ -350,6 +389,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.white,
   },
   lockError: { fontSize: 13, color: COLORS.terracotta },
+  entryVoiceHint: { fontSize: 12, color: COLORS.copper, marginTop: 4, fontWeight: '600' },
   unlockButton: { backgroundColor: COLORS.deepGreen, borderRadius: 999, paddingVertical: 12, paddingHorizontal: 40 },
   unlockButtonDisabled: { opacity: 0.45 },
   unlockText: { color: COLORS.white, fontWeight: '700', fontSize: 15 },

@@ -13,6 +13,8 @@ import {
     useWindowDimensions,
     View,
 } from 'react-native';
+import BecomePartner from '../components/BecomePartner';
+import ScienceSection from '../components/ScienceSection';
 import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
 
@@ -315,6 +317,10 @@ export default function AboutScreen() {
             </View>
 
             <View style={styles.sectionWrap}>
+              <ScienceSection wo={wo} />
+            </View>
+
+            <View style={styles.sectionWrap}>
               <Text style={[styles.sectionTitle, isCompact && styles.sectionTitleCompact]}>
                 {wo ? 'Naka ñu defar ko' : 'Notre démarche'}
               </Text>
@@ -409,6 +415,8 @@ export default function AboutScreen() {
                   </View>
                 ))}
               </View>
+
+              <BecomePartner wo={wo} />
             </View>
 
             <View style={styles.sectionWrapLast}>

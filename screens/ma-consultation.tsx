@@ -4,6 +4,7 @@ import React from 'react';
 import { Pressable, SafeAreaView, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import BackButton from '../components/BackButton';
+import VoiceNotes from '../components/VoiceNotes';
 import { colors } from '../constants/colors';
 import { Fonts } from '../constants/theme';
 import { useActionTracking } from '../context/ActionTrackingContext';
@@ -11,6 +12,7 @@ import { useApp } from '../context/appcontext';
 import { BARRIERS, FEELING_LABELS, SMALL_STEPS, getBarrier } from '../data/consultationBarriers';
 import { useConsultationJournal } from '../hooks/useConsultationJournal';
 import { confirmAction } from '../utils/confirm';
+import { deleteVoiceNote } from '../utils/voiceNotes';
 import {
   frequentBarriers,
   isNoteEmpty,
@@ -264,10 +266,11 @@ function AfterTab({ wo, router, journalApi }: TabProps) {
   const [nextAppointment, setNextAppointment] = React.useState('');
   const [asked, setAsked] = React.useState<string[]>([]);
   const [feeling, setFeeling] = React.useState<ConsultationFeeling | undefined>();
+  const [voiceNotes, setVoiceNotes] = React.useState<string[]>([]);
   const [lastFeeling, setLastFeeling] = React.useState<ConsultationFeeling | null>(null);
   const [revealed, setRevealed] = React.useState<string[]>([]);
 
-  const draft = { whatWasSaid, treatment, nextAppointment, questionsAsked: asked, feeling };
+  const draft = { whatWasSaid, treatment, nextAppointment, questionsAsked: asked, feeling, voiceNotes };
   const empty = isNoteEmpty(draft);
   const date = dateChoice === 'today' ? todayIso() : dateChoice === 'yesterday' ? shiftDay(-1) : otherDate.trim();
   const dateValid = /^\d{4}-\d{2}-\d{2}$/.test(date);
@@ -282,6 +285,7 @@ function AfterTab({ wo, router, journalApi }: TabProps) {
     setNextAppointment('');
     setAsked([]);
     setFeeling(undefined);
+    setVoiceNotes([]);
     setDateChoice('today');
     setOtherDate('');
   };
@@ -293,7 +297,9 @@ function AfterTab({ wo, router, journalApi }: TabProps) {
       confirmLabel: wo ? 'Far' : 'Supprimer',
       cancelLabel: wo ? 'Bàyyi' : 'Annuler',
     });
-    if (ok) journalApi.remove(id);
+    if (!ok) return;
+    journalApi.journal.notes.find((n) => n.id === id)?.voiceNotes?.forEach(deleteVoiceNote);
+    journalApi.remove(id);
   };
 
   return (
@@ -353,6 +359,13 @@ function AfterTab({ wo, router, journalApi }: TabProps) {
           placeholderTextColor={colors.mutedText}
           multiline
           style={[styles.input, styles.inputMultiline]}
+        />
+        <Text style={styles.hint}>{wo ? 'Walla wax ko, te mu des ci sa téléphone :' : 'Ou dis-le à voix haute, ça reste sur ton téléphone :'}</Text>
+        <VoiceNotes
+          wo={wo}
+          names={voiceNotes}
+          onChange={setVoiceNotes}
+          onTranscribed={(text) => setWhatWasSaid((prev) => (prev.trim() ? `${prev.trim()}\n${text}` : text))}
         />
 
         <Text style={styles.label}>{wo ? 'Faj walla examen yu ñu la bind (bu am)' : 'Traitement ou examens prescrits (s’il y en a)'}</Text>
@@ -494,6 +507,14 @@ function AfterTab({ wo, router, journalApi }: TabProps) {
                     ) : null}
                     {n.feeling ? (
                       <Text style={styles.noteMeta}>{wo ? FEELING_LABELS[n.feeling].wo : FEELING_LABELS[n.feeling].fr}</Text>
+                    ) : null}
+                    {n.voiceNotes?.length ? (
+                      <VoiceNotes
+                        wo={wo}
+                        names={n.voiceNotes}
+                        max={n.voiceNotes.length}
+                        onChange={(names) => journalApi.setNoteVoiceNotes(n.id, names)}
+                      />
                     ) : null}
                   </>
                 )}
