@@ -32,6 +32,8 @@ interface SeedsContextValue {
   ready: boolean;
   balance: number;
   earned: number;
+  /** Actions déjà récompensées (« action:clé »), pour Mes réussites et Mon apprentissage. */
+  rewarded: string[];
   level: ReturnType<typeof levelOf>;
   todayCount(action: SeedAction): number;
   ticketsFor(drawId: string): number;
@@ -171,6 +173,7 @@ export function SeedsProvider({ children }: { children: React.ReactNode }) {
       ready,
       balance: balanceOf(state),
       earned: state.earned,
+      rewarded: state.rewarded,
       level: levelOf(state.earned),
       todayCount: (action) => (state.day ? state.dayCounts[action] ?? 0 : 0),
       ticketsFor: (drawId) => state.ticketsByDraw[drawId] ?? 0,

@@ -6,6 +6,7 @@ import {
   SafeAreaView,
   ScrollView,
   StyleSheet,
+  Switch,
   Text,
   TextInput,
   View,
@@ -14,6 +15,9 @@ import {
 import { Fonts } from '../constants/theme';
 import { useApp, type JournalEntry } from '../context/appcontext';
 import { confirmAction } from '../utils/confirm';
+import { secureStorage } from '../utils/secureStorage';
+
+export const JOURNAL_PROTECTED_KEY = 'saxalwer_journal_protected';
 
 const COLORS = {
   beige: '#F5F1E6',
@@ -43,7 +47,112 @@ function formatEntryDate(timestamp: number, wo: boolean) {
   });
 }
 
+/**
+ * Carnet intime : en plus du verrou de l'application, il peut redemander le
+ * code à chaque ouverture (réglage chiffré sur l'appareil).
+ */
 export default function JournalScreen() {
+  const router = useRouter();
+  const { language, appLockEnabled, verifyAppLockCode } = useApp();
+  const wo = language === 'wo';
+  const [isProtected, setIsProtected] = React.useState<boolean | null>(null);
+  const [unlocked, setUnlocked] = React.useState(false);
+  const [code, setCode] = React.useState('');
+  const [error, setError] = React.useState(false);
+
+  React.useEffect(() => {
+    secureStorage
+      .getItem(JOURNAL_PROTECTED_KEY)
+      .catch(() => null)
+      .then((value) => setIsProtected(value === '1'));
+  }, []);
+
+  const setProtection = (value: boolean) => {
+    setIsProtected(value);
+    setUnlocked(true);
+    secureStorage.setItem(JOURNAL_PROTECTED_KEY, value ? '1' : '0').catch(() => undefined);
+  };
+
+  const handleUnlock = async () => {
+    const ok = await verifyAppLockCode(code);
+    setCode('');
+    setError(!ok);
+    if (ok) setUnlocked(true);
+  };
+
+  if (isProtected === null) return <SafeAreaView style={styles.safeArea} />;
+
+  if (isProtected && appLockEnabled && !unlocked) {
+    return (
+      <SafeAreaView style={styles.safeArea}>
+        <View style={styles.lockWrap}>
+          <Pressable
+            onPress={() => router.back()}
+            style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}
+            accessibilityRole="button"
+            accessibilityLabel={wo ? 'Delluwaat' : 'Retour'}
+          >
+            <Feather name="arrow-left" size={18} color={COLORS.deepGreen} />
+          </Pressable>
+          <Feather name="lock" size={32} color={COLORS.deepGreen} />
+          <Text style={styles.title}>{wo ? 'Sama journal' : 'Journal intime'}</Text>
+          <Text style={styles.subtitle}>{wo ? 'Bindal sa code ngir ubbi ko.' : 'Entre ton code pour l’ouvrir.'}</Text>
+          <TextInput
+            value={code}
+            onChangeText={(v) => {
+              setError(false);
+              setCode(v.replace(/\D/g, '').slice(0, 8));
+            }}
+            onSubmitEditing={handleUnlock}
+            secureTextEntry
+            keyboardType="number-pad"
+            style={styles.codeInput}
+            accessibilityLabel={wo ? 'Code' : 'Code'}
+            autoFocus
+          />
+          {error ? <Text style={styles.lockError}>{wo ? 'Code bi baaxul.' : 'Code incorrect.'}</Text> : null}
+          <Pressable
+            onPress={handleUnlock}
+            disabled={code.length < 4}
+            style={[styles.unlockButton, code.length < 4 && styles.unlockButtonDisabled]}
+            accessibilityRole="button"
+          >
+            <Text style={styles.unlockText}>{wo ? 'Ubbi' : 'Ouvrir'}</Text>
+          </Pressable>
+        </View>
+      </SafeAreaView>
+    );
+  }
+
+  return (
+    <JournalContent
+      protection={
+        <View style={styles.protectRow}>
+          <Feather name="lock" size={16} color={COLORS.deepGreen} />
+          <View style={{ flex: 1 }}>
+            <Text style={styles.protectTitle}>{wo ? 'Aar sama journal ak sama code' : 'Protéger mon carnet par mon code'}</Text>
+            {!appLockEnabled ? (
+              <Text style={styles.protectHint}>
+                {wo
+                  ? 'Defaral benn code ci SamaWér › Mon parcours › Paramètres yu xóot.'
+                  : 'Crée d’abord un code dans SamaWér › Mon parcours › Paramètres avancés.'}
+              </Text>
+            ) : null}
+          </View>
+          <Switch
+            value={Boolean(isProtected) && appLockEnabled}
+            onValueChange={setProtection}
+            disabled={!appLockEnabled}
+            trackColor={{ false: '#D7CBB9', true: '#A7C2B6' }}
+            thumbColor={isProtected && appLockEnabled ? COLORS.deepGreen : COLORS.white}
+          />
+        </View>
+      }
+    />
+  );
+}
+
+function JournalContent({ protection }: { protection: React.ReactNode }) {
   const router = useRouter();
   const { language, journalEntries, addJournalEntry, updateJournalEntry, deleteJournalEntry, discreteMode } = useApp();
   const wo = language === 'wo';
@@ -116,6 +225,8 @@ export default function JournalScreen() {
             </Text>
           </View>
         </View>
+
+        {protection}
 
         <View style={[styles.composerCard, discreteMode && styles.blurred]}>
           <Text style={styles.composerLabel}>
@@ -225,6 +336,35 @@ export default function JournalScreen() {
 
 const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: COLORS.beige },
+  lockWrap: { flex: 1, padding: 24, gap: 14, alignItems: 'center', justifyContent: 'center' },
+  codeInput: {
+    width: 180,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    borderRadius: 14,
+    paddingVertical: 12,
+    fontSize: 22,
+    letterSpacing: 8,
+    textAlign: 'center',
+    color: COLORS.cocoa,
+    backgroundColor: COLORS.white,
+  },
+  lockError: { fontSize: 13, color: COLORS.terracotta },
+  unlockButton: { backgroundColor: COLORS.deepGreen, borderRadius: 999, paddingVertical: 12, paddingHorizontal: 40 },
+  unlockButtonDisabled: { opacity: 0.45 },
+  unlockText: { color: COLORS.white, fontWeight: '700', fontSize: 15 },
+  protectRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    backgroundColor: COLORS.card,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    padding: 12,
+  },
+  protectTitle: { fontSize: 14, fontWeight: '700', color: COLORS.cocoa },
+  protectHint: { fontSize: 12, lineHeight: 17, color: COLORS.cocoa, opacity: 0.75, marginTop: 2 },
   content: { paddingHorizontal: 24, paddingTop: 18, paddingBottom: 40, gap: 14 },
   header: { flexDirection: 'row', gap: 16, marginBottom: 4 },
   backButton: {
