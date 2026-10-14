@@ -2,6 +2,7 @@ import '../lib/sentry';
 
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import ConsentedSpeedInsights from '../components/ConsentedSpeedInsights';
 import ConsentedWebAnalytics from '../components/ConsentedWebAnalytics';
 import { ActionTrackingProvider } from '../context/ActionTrackingContext';
 import { AppProvider } from '../context/appcontext';
@@ -21,6 +22,7 @@ export default function Layout() {
                 <RootLayout />
               </SeedsProvider>
               <ConsentedWebAnalytics />
+              <ConsentedSpeedInsights />
             </ActionTrackingProvider>
           </OnboardingProvider>
         </AppProvider>
