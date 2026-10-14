@@ -62,9 +62,9 @@ En cas d’urgence au Sénégal :
 SaxalWér applique une logique de minimisation des données.
 
 - **Sur le téléphone** : les données de santé et de situation (journal, cycle, grossesse, profil, orientation, notes de consultation, objectifs, réseau de confiance) sont enregistrées **chiffrées** (`utils/secureStorage.ts`). Les notes vocales restent dans le dossier privé de l’application et ne sont jamais envoyées, sauf transcription demandée explicitement.
-- **Consentement** : versionné et redemandé quand la notice change ; choix détaillés dans « Mes choix de confidentialité » (assistante IA, statistiques anonymes, recommandations de santé publique, recherche).
-- **Assistante IA** : seuls le message (nettoyé des coordonnées), l’étape de vie et quelques réglages sont transmis ; le profil de santé reste sur le téléphone.
-- **Effacer mes données** : supprime toutes les données locales, les rappels programmés et le compte anonyme côté serveur.
+- **Consentement** : l’accord d’accueil (conditions et données de santé) et l’accord « recommandations de santé publique » sont versionnés et redemandés quand leur notice change ; les autres choix (assistante IA, statistiques anonymes, recherche) se gèrent dans « Mes choix de confidentialité ».
+- **Assistante IA** : sont transmis le message et les derniers échanges de la conversation (jusqu’à 12, nettoyés des coordonnées), l’étape de vie et quelques réglages ; le profil de santé et le questionnaire sensible restent sur le téléphone.
+- **Effacer mes données** : supprime toutes les données locales et les rappels programmés, et demande la suppression du compte anonyme côté serveur. Sans connexion, seules les données locales sont effacées ; les données restées sur le serveur sont purgées après 12 mois d’inactivité.
 - **Sauvegarde** : export volontaire, non chiffré, après confirmation. Les barrières aux soins et le questionnaire sensible n’y figurent jamais.
 
 Les données personnelles ne doivent jamais être vendues, louées ou cédées à des annonceurs ou partenaires commerciaux.
