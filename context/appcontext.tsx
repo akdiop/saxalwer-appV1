@@ -15,6 +15,8 @@ import { earnSeeds, resetSeeds } from '@/utils/seedsEvents';
 import { CONSULTATION_JOURNAL_KEY } from '@/utils/consultationJournal';
 import { HEALTH_GOALS_KEY } from '@/utils/healthGoals';
 import { TRUSTED_CONTACTS_KEY } from '@/utils/trustedContacts';
+import { POLICY_CONSENT_KEY } from '@/utils/policyConsent';
+import { deleteAllVoiceNotes } from '@/utils/voiceNotes';
 import * as ExpoCrypto from 'expo-crypto';
 import {
 	NO_ATTEMPTS,
@@ -120,6 +122,8 @@ export interface JournalEntry {
 	content: string;
 	tags: string[];
 	photos: string[];
+	/** Notes vocales gardées sur le téléphone (utils/voiceNotes.ts). */
+	voiceNotes?: string[];
 }
 
 export interface UserProfile {
@@ -327,8 +331,15 @@ export interface AppContextType extends AppState {
 	deleteNotification: (id: string) => void;
 	clearNotifications: () => void;
 	unreadCount: number;
-	addJournalEntry: (mood: string, content: string, tags: string[], photos: string[]) => void;
-	updateJournalEntry: (id: string, mood: string, content: string, tags: string[], photos: string[]) => void;
+	addJournalEntry: (mood: string, content: string, tags: string[], photos: string[], voiceNotes?: string[]) => void;
+	updateJournalEntry: (
+		id: string,
+		mood: string,
+		content: string,
+		tags: string[],
+		photos: string[],
+		voiceNotes?: string[]
+	) => void;
 	deleteJournalEntry: (id: string) => void;
 	updateUserProfile: (profile: Partial<UserProfile>) => void;
 	setHasSeenWelcome: () => void;
@@ -1278,7 +1289,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 	const clearNotifications = () => setState((prev) => ({ ...prev, cycleNotifications: [] }));
 	const unreadCount = state.cycleNotifications.filter((notification) => !notification.read).length;
 
-	const addJournalEntry = (mood: string, content: string, tags: string[], photos: string[]) => {
+	const addJournalEntry = (mood: string, content: string, tags: string[], photos: string[], voiceNotes?: string[]) => {
 		setState((prev) => ({
 			...prev,
 			journalEntries: [
@@ -1289,6 +1300,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 					content,
 					tags,
 					photos,
+					...(voiceNotes?.length ? { voiceNotes } : {}),
 				},
 				// Un journal intime est fait pour s'accumuler dans la durée : pas de
 				// petite limite arbitraire comme pour les notifications éphémères.
@@ -1302,12 +1314,15 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		mood: string,
 		content: string,
 		tags: string[],
-		photos: string[]
+		photos: string[],
+		voiceNotes?: string[]
 	) => {
 		setState((prev) => ({
 			...prev,
 			journalEntries: prev.journalEntries.map((entry) =>
-				entry.id === id ? { ...entry, mood, content, tags, photos } : entry
+				entry.id === id
+					? { ...entry, mood, content, tags, photos, voiceNotes: voiceNotes?.length ? voiceNotes : undefined }
+					: entry
 			),
 		}));
 	};
@@ -1476,6 +1491,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			'saxalwer_community_user_id',
 			'saxalwer_community_messages',
 			'saxalwer_community_message_queue',
+			POLICY_CONSENT_KEY,
 		]);
 		await secureStorage.removeItem(APP_LOCK_CODE_KEY);
 		await secureStorage.removeItem(APP_LOCK_ATTEMPTS_KEY);
@@ -1505,6 +1521,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		// Avant les appels réseau ci-dessous : un échec ne doit pas laisser
 		// l'ancien solde de graines en mémoire.
 		resetSeeds();
+		deleteAllVoiceNotes();
 		await clearAllConsents();
 		await clearConsentRecord();
 		await purgeDataLab();

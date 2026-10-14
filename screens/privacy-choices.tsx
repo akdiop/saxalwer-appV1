@@ -15,6 +15,7 @@ import {
   type ConsentSnapshot,
 } from '../lib/datalab';
 import { confirmAction } from '../utils/confirm';
+import { isPolicyConsentActive, loadPolicyConsent, setPolicyConsent, type PolicyConsent } from '../utils/policyConsent';
 
 // Textes wolof : à faire relire par une locutrice native avant diffusion large.
 const T = {
@@ -56,6 +57,17 @@ const T = {
     wo: 'Mukk : say bataaxal, say symptômes, say tontu, sa weer, articles yi nga jàng, jiganaaw yi nga woo walla fi nga nekk.',
   },
   analyticsToggle: { fr: 'Partager des statistiques anonymes', wo: 'Séddoo statistik yu nëbbu' },
+  policyTitle: { fr: 'Contribuer aux recommandations de santé publique', wo: 'Bokk ci digal yi ngir wér-gu-yaram askan wi' },
+  policyBadge: { fr: 'Facultatif · désactivé par défaut', wo: 'Du wajib · fay na ci njëkk' },
+  policyBody: {
+    fr: "Si tu l'acceptes, tes statistiques anonymes sont aussi additionnées à celles de milliers d'autres utilisatrices pour la recherche et pour rédiger des recommandations aux décideurs (policy briefs) afin d'améliorer les politiques de santé sexuelle et reproductive. Seuls des totaux sont publiés, jamais une donnée sur une personne.",
+    wo: 'Su nga nangoo, say statistik yu nëbbu dinañu leen boole ak yu yeneen jigéen yu bare ngir gëstu ak bind ay digal ci ñiy jiite (policy briefs), ngir gën a defar politig wér-gu-yaram. Lim yu boole rekk lañuy génne, mukk lu jëm ci benn nit.',
+  },
+  policyNeedsAnalytics: {
+    fr: "Active d'abord le partage de statistiques anonymes ci-dessus.",
+    wo: 'Jëkkal ubbi séddoo statistik yu nëbbu yi ci kaw.',
+  },
+  policyToggle: { fr: 'Contribuer aux recommandations', wo: 'Bokk ci digal yi' },
   researchTitle: { fr: 'Participation à une recherche', wo: 'Bokk ci benn gëstu' },
   researchBody: {
     fr: "Uniquement sur invitation, dans le cadre d'une étude validée. Un formulaire d'information séparé t'expliquerait alors l'étude avant tout accord.",
@@ -101,7 +113,20 @@ export default function PrivacyChoicesScreen() {
     }
   };
 
-  const onToggleAnalytics = (value: boolean) => run(() => setAnalyticsConsent(value));
+  const [policy, setPolicy] = React.useState<PolicyConsent | null>(null);
+  React.useEffect(() => {
+    void loadPolicyConsent().then(setPolicy);
+  }, []);
+  const policyActive = isPolicyConsentActive(policy, consent?.analytics ?? false);
+
+  const onToggleAnalytics = (value: boolean) =>
+    run(async () => {
+      await setAnalyticsConsent(value);
+      // Sans statistiques, l'accord « recommandations » n'a plus d'objet.
+      if (!value) setPolicy(await setPolicyConsent(false));
+    });
+
+  const onTogglePolicy = (value: boolean) => run(async () => setPolicy(await setPolicyConsent(value)));
 
   const onWithdrawChatbot = async () => {
     const ok = await confirmAction({
@@ -183,6 +208,23 @@ export default function PrivacyChoicesScreen() {
               disabled={busy || consent === null}
               trackColor={{ true: colors.deepGreen, false: '#CFC6B4' }}
               accessibilityLabel={t(T.analyticsToggle)}
+            />
+          </View>
+        </View>
+
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>{t(T.policyTitle)}</Text>
+          <Text style={styles.badgeMuted}>{t(T.policyBadge)}</Text>
+          <Text style={styles.body}>{t(T.policyBody)}</Text>
+          {!consent?.analytics ? <Text style={styles.status}>{t(T.policyNeedsAnalytics)}</Text> : null}
+          <View style={styles.toggleRow}>
+            <Text style={styles.toggleLabel}>{t(T.policyToggle)}</Text>
+            <Switch
+              value={policyActive}
+              onValueChange={onTogglePolicy}
+              disabled={busy || consent === null || !consent.analytics}
+              trackColor={{ true: colors.deepGreen, false: '#CFC6B4' }}
+              accessibilityLabel={t(T.policyToggle)}
             />
           </View>
         </View>

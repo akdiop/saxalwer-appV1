@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Modal, Platform, Pressable, SafeAreaView, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { LifeStagePoster } from '../components/article/LifeStagePoster';
 import AwarenessBanner from '../components/AwarenessBanner';
+import ScienceInviteCard from '../components/ScienceInviteCard';
 import SeedsHomeCard from '../components/SeedsHomeCard';
 import HamburgerMenu from '../components/HamburgerMenu';
 import { HorizontalScroll } from '../components/HorizontalScroll';
@@ -1036,6 +1037,8 @@ export default function HomeMainScreen() {
 
         {/* Programme Graines : solde et niveau, accès direct. */}
         <SeedsHomeCard wo={language === 'wo'} />
+
+        {!discreteMode ? <ScienceInviteCard wo={language === 'wo'} /> : null}
 
         {!guided ? (
           <SensitiveContent masked={discreteMode} label="Bannière masquée" style={styles.sensitiveBlock}>
