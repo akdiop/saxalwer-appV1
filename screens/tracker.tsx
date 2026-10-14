@@ -628,8 +628,8 @@ export default function TrackerScreen() {
     if (lifeSituation === 'trying') {
       if (currentPhase?.id === 'ovulation') {
         return wo
-          ? '🌸 Yaw nga nekk ci sa waxtu bu gën a fertile — jamono bu baax ngir seet am doom.'
-          : '🌸 Tu es dans ta fenêtre fertile — le moment le plus propice pour essayer de concevoir.';
+          ? 'Yaw nga nekk ci sa waxtu bu gën a fertile — jamono bu baax ngir seet am doom.'
+          : 'Tu es dans ta fenêtre fertile — le moment le plus propice pour essayer de concevoir.';
       }
       return wo
         ? 'Toppatoo sa cycle ngir gën a xam kañ dina dellusi sa waxtu bu fertile.'

@@ -29,7 +29,7 @@ export default function NextStep({ onPress }: NextStepProps) {
           size={32}
           color={colors.mutedSage}
         />
-        <Text style={styles.emptyText}>Vous êtes à jour! 🌿</Text>
+        <Text style={styles.emptyText}>Vous êtes à jour !</Text>
       </View>
     );
   }
