@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router';
 import React from 'react';
 import { ActivityIndicator, Pressable, SafeAreaView, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import AchievementsSection from '../components/AchievementsSection';
 import BackButton from '../components/BackButton';
 import { colors } from '../constants/colors';
 import { Fonts } from '../constants/theme';
@@ -31,6 +32,21 @@ const MISSIONS: Mission[] = [
 ];
 
 export default function GrainesScreen() {
+  const { language } = useApp();
+  const wo = language === 'wo';
+  return (
+    <SafeAreaView style={styles.safeArea}>
+      <ScrollView contentContainerStyle={styles.content}>
+        <BackButton />
+        <Text style={styles.title}>{wo ? 'Sama jiwu' : 'Mes graines'}</Text>
+        <GrainesBody />
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+
+/** Contenu du programme Graines, aussi affiché dans l'onglet de SamaWér. */
+export function GrainesBody() {
   const router = useRouter();
   const { language } = useApp();
   const wo = language === 'wo';
@@ -79,147 +95,146 @@ export default function GrainesScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <ScrollView contentContainerStyle={styles.content}>
-        <BackButton />
-        <Text style={styles.title}>{wo ? 'Sama jiwu' : 'Mes graines'}</Text>
-        <Text style={styles.subtitle}>
-          {wo
-            ? 'Jàng, seet te bokk : saa yoo ko defee, say jiwu dañuy sax. Dañu leen di denc ci sa téléphone rekk.'
-            : 'Apprends, explore, participe : chaque action fait pousser tes graines. Elles restent sur ton téléphone.'}
-        </Text>
+    <View style={styles.body}>
+      <Text style={styles.subtitle}>
+        {wo
+          ? 'Jàng, seet te bokk : saa yoo ko defee, say jiwu dañuy sax. Dañu leen di denc ci sa téléphone rekk.'
+          : 'Apprends, explore, participe : chaque action fait pousser tes graines. Elles restent sur ton téléphone.'}
+      </Text>
 
-        <View style={styles.balanceCard}>
-          <Text style={styles.balanceLabel}>{wo ? 'Sa jiwu' : 'Ton solde'}</Text>
-          <Text style={styles.balanceValue}>{seeds.ready ? seeds.balance : '…'}</Text>
-          <View style={styles.levelRow}>
-            <Text style={styles.levelText}>{wo ? current.wo : `Niveau ${current.fr}`}</Text>
-            {next ? (
-              <Text style={styles.levelText}>
-                {wo ? `${toNext} ba ${next.wo}` : `${toNext} avant ${next.fr}`}
-              </Text>
-            ) : null}
-          </View>
-          <View style={styles.bar} accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: 100, now: Math.round(progress * 100) }}>
-            <View style={[styles.barFill, { width: `${Math.round(progress * 100)}%` }]} />
-          </View>
-          {seeds.expiresOn ? (
-            <Text style={styles.expiry}>
-              {wo
-                ? `Say jiwu dañuy dee ${formatDay(seeds.expiresOn, wo)} su nga amul jiwu bu bees. Jiwu bu nekk dafay yokk 3 weer.`
-                : `Valables jusqu'au ${formatDay(seeds.expiresOn, wo)}. Chaque graine gagnée prolonge la validité de 3 mois.`}
+      <View style={styles.balanceCard}>
+        <Text style={styles.balanceLabel}>{wo ? 'Sa jiwu' : 'Ton solde'}</Text>
+        <Text style={styles.balanceValue}>{seeds.ready ? seeds.balance : '…'}</Text>
+        <View style={styles.levelRow}>
+          <Text style={styles.levelText}>{wo ? current.wo : `Niveau ${current.fr}`}</Text>
+          {next ? (
+            <Text style={styles.levelText}>
+              {wo ? `${toNext} ba ${next.wo}` : `${toNext} avant ${next.fr}`}
             </Text>
           ) : null}
-          <View style={styles.levelsRow}>
-            {LEVELS.map((l) => (
-              <Text key={l.id} style={[styles.levelChip, seeds.earned >= l.min && styles.levelChipOn]}>
-                {wo ? l.wo : l.fr}
-              </Text>
-            ))}
-          </View>
         </View>
-
-        <Text style={styles.sectionTitle}>{wo ? 'Jëfandikoo say jiwu' : 'Utiliser mes graines'}</Text>
-        <View style={styles.rewardCard}>
-          <View style={styles.rewardHead}>
-            <MaterialCommunityIcons name="ticket-outline" size={22} color={colors.terracotta} />
-            <View style={{ flex: 1 }}>
-              <Text style={styles.rewardTitle}>
-                {wo ? '1 ticket ngir bant bu weer wi' : '1 ticket pour le tirage du mois'}
-              </Text>
-              <Text style={styles.rewardSub}>
-                {loadingDraw
-                  ? wo ? 'Yegsi…' : 'Chargement…'
-                  : draw
-                    ? `${wo ? draw.prizeWo ?? draw.prizeFr : draw.prizeFr} · ${tickets}/${MAX_TICKETS_PER_DRAW} ticket${tickets > 1 ? 's' : ''}`
-                    : wo
-                      ? 'Amul bant bu ubbeeku leegi. Ñëwal ci kanam !'
-                      : 'Pas de tirage ouvert pour le moment. Reviens bientôt !'}
-              </Text>
-            </View>
-            <Text style={styles.rewardCost}>{TICKET_COST}</Text>
-          </View>
-          <Pressable
-            onPress={handleBuy}
-            disabled={!canBuy}
-            style={[styles.buyButton, !canBuy && styles.buyButtonDisabled]}
-            accessibilityRole="button"
-          >
-            {busy ? (
-              <ActivityIndicator color={colors.white} />
-            ) : (
-              <Text style={styles.buyButtonText}>
-                {wo ? `Weccee ${TICKET_COST} jiwu` : `Échanger ${TICKET_COST} graines`}
-              </Text>
-            )}
-          </Pressable>
-          {message ? <Text style={styles.message}>{message}</Text> : null}
-          <Text style={styles.prizes}>
+        <View style={styles.bar} accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: 100, now: Math.round(progress * 100) }}>
+          <View style={[styles.barFill, { width: `${Math.round(progress * 100)}%` }]} />
+        </View>
+        {seeds.expiresOn ? (
+          <Text style={styles.expiry}>
             {wo
-              ? 'Ay lot : kits hygiène, crédit téléphone, consultation bu ñu la may ci benn partenaire.'
-              : 'Lots possibles : kits d’hygiène, crédit téléphonique, consultations offertes chez un partenaire.'}
+              ? `Say jiwu dañuy dee ${formatDay(seeds.expiresOn, wo)} su nga amul jiwu bu bees. Jiwu bu nekk dafay yokk 3 weer.`
+              : `Valables jusqu'au ${formatDay(seeds.expiresOn, wo)}. Chaque graine gagnée prolonge la validité de 3 mois.`}
           </Text>
-          {draw ? (
-            <Pressable onPress={() => router.push('/tirage' as never)} style={styles.link}>
-              <Text style={styles.linkText}>{wo ? 'Xool bant bi' : 'Voir le tirage'}</Text>
-              <Feather name="arrow-right" size={14} color={colors.copper} />
-            </Pressable>
-          ) : null}
+        ) : null}
+        <View style={styles.levelsRow}>
+          {LEVELS.map((l) => (
+            <Text key={l.id} style={[styles.levelChip, seeds.earned >= l.min && styles.levelChipOn]}>
+              {wo ? l.wo : l.fr}
+            </Text>
+          ))}
         </View>
+      </View>
 
-        <Text style={styles.sectionTitle}>{wo ? 'Naka ngay am jiwu' : 'Comment gagner des graines'}</Text>
-        <View style={styles.missions}>
-          {MISSIONS.map((m) => {
-            const rule = SEED_RULES[m.action];
-            const today = seeds.todayCount(m.action);
-            const capped = rule.perDay !== undefined && today >= rule.perDay;
-            return (
-              <View key={m.action} style={[styles.mission, capped && styles.missionDone]}>
-                <View style={styles.missionIcon}>
-                  <MaterialCommunityIcons name={m.icon} size={18} color={colors.deepGreen} />
-                </View>
-                <View style={{ flex: 1 }}>
-                  <Text style={styles.missionTitle}>{wo ? m.wo : m.fr}</Text>
-                  <Text style={styles.missionSub}>
-                    {wo ? m.limitWo : m.limitFr}
-                    {rule.perDay !== undefined
-                      ? wo
-                        ? ` · tey ${today}/${rule.perDay}`
-                        : ` · aujourd'hui ${today}/${rule.perDay}`
-                      : ''}
-                  </Text>
-                </View>
-                <Text style={styles.missionPts}>+{rule.amount}</Text>
-              </View>
-            );
-          })}
-          <View style={[styles.mission, styles.missionSoon]}>
-            <View style={styles.missionIcon}>
-              <MaterialCommunityIcons name="microphone-variant" size={18} color={colors.deepGreen} />
-            </View>
-            <View style={{ flex: 1 }}>
-              <Text style={styles.missionTitle}>
-                {wo ? 'Bokk ci ab xew : podcasts, Santé intime talks, campagnes' : 'Participer à un événement : podcasts, Santé intime talks, campagnes de sensibilisation'}
-              </Text>
-              <Text style={styles.missionSub}>{wo ? 'Dina ñëw' : 'À venir'}</Text>
-            </View>
-            <Text style={styles.soonBadge}>{wo ? 'Dina ñëw' : 'À venir'}</Text>
+      <Text style={styles.sectionTitle}>{wo ? 'Jëfandikoo say jiwu' : 'Utiliser mes graines'}</Text>
+      <View style={styles.rewardCard}>
+        <View style={styles.rewardHead}>
+          <MaterialCommunityIcons name="ticket-outline" size={22} color={colors.terracotta} />
+          <View style={{ flex: 1 }}>
+            <Text style={styles.rewardTitle}>
+              {wo ? '1 ticket ngir bant bu weer wi' : '1 ticket pour le tirage du mois'}
+            </Text>
+            <Text style={styles.rewardSub}>
+              {loadingDraw
+                ? wo ? 'Yegsi…' : 'Chargement…'
+                : draw
+                  ? `${wo ? draw.prizeWo ?? draw.prizeFr : draw.prizeFr} · ${tickets}/${MAX_TICKETS_PER_DRAW} ticket${tickets > 1 ? 's' : ''}`
+                  : wo
+                    ? 'Amul bant bu ubbeeku leegi. Ñëwal ci kanam !'
+                    : 'Pas de tirage ouvert pour le moment. Reviens bientôt !'}
+            </Text>
           </View>
+          <Text style={styles.rewardCost}>{TICKET_COST}</Text>
         </View>
-
-        <Text style={styles.note}>
+        <Pressable
+          onPress={handleBuy}
+          disabled={!canBuy}
+          style={[styles.buyButton, !canBuy && styles.buyButtonDisabled]}
+          accessibilityRole="button"
+        >
+          {busy ? (
+            <ActivityIndicator color={colors.white} />
+          ) : (
+            <Text style={styles.buyButtonText}>
+              {wo ? `Weccee ${TICKET_COST} jiwu` : `Échanger ${TICKET_COST} graines`}
+            </Text>
+          )}
+        </Pressable>
+        {message ? <Text style={styles.message}>{message}</Text> : null}
+        <Text style={styles.prizes}>
           {wo
-            ? 'Amul benn jiwu ngir nangu statistiques, walla ngir bind sa cycle, say symptômes walla sa journal : loolu sa bopp la.'
-            : "Aucune graine pour accepter les statistiques, ni pour noter ton cycle, tes symptômes ou ton journal : cela reste ton choix, sans contrepartie."}
+            ? 'Ay lot : kits hygiène, crédit téléphone, consultation bu ñu la may ci benn partenaire.'
+            : 'Lots possibles : kits d’hygiène, crédit téléphonique, consultations offertes chez un partenaire.'}
         </Text>
-      </ScrollView>
-    </SafeAreaView>
+        {draw ? (
+          <Pressable onPress={() => router.push('/tirage' as never)} style={styles.link}>
+            <Text style={styles.linkText}>{wo ? 'Xool bant bi' : 'Voir le tirage'}</Text>
+            <Feather name="arrow-right" size={14} color={colors.copper} />
+          </Pressable>
+        ) : null}
+      </View>
+
+      <AchievementsSection />
+
+      <Text style={styles.sectionTitle}>{wo ? 'Naka ngay am jiwu' : 'Comment gagner des graines'}</Text>
+      <View style={styles.missions}>
+        {MISSIONS.map((m) => {
+          const rule = SEED_RULES[m.action];
+          const today = seeds.todayCount(m.action);
+          const capped = rule.perDay !== undefined && today >= rule.perDay;
+          return (
+            <View key={m.action} style={[styles.mission, capped && styles.missionDone]}>
+              <View style={styles.missionIcon}>
+                <MaterialCommunityIcons name={m.icon} size={18} color={colors.deepGreen} />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.missionTitle}>{wo ? m.wo : m.fr}</Text>
+                <Text style={styles.missionSub}>
+                  {wo ? m.limitWo : m.limitFr}
+                  {rule.perDay !== undefined
+                    ? wo
+                      ? ` · tey ${today}/${rule.perDay}`
+                      : ` · aujourd'hui ${today}/${rule.perDay}`
+                    : ''}
+                </Text>
+              </View>
+              <Text style={styles.missionPts}>+{rule.amount}</Text>
+            </View>
+          );
+        })}
+        <View style={[styles.mission, styles.missionSoon]}>
+          <View style={styles.missionIcon}>
+            <MaterialCommunityIcons name="microphone-variant" size={18} color={colors.deepGreen} />
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.missionTitle}>
+              {wo ? 'Bokk ci ab xew : podcasts, Santé intime talks, campagnes' : 'Participer à un événement : podcasts, Santé intime talks, campagnes de sensibilisation'}
+            </Text>
+            <Text style={styles.missionSub}>{wo ? 'Dina ñëw' : 'À venir'}</Text>
+          </View>
+          <Text style={styles.soonBadge}>{wo ? 'Dina ñëw' : 'À venir'}</Text>
+        </View>
+      </View>
+
+      <Text style={styles.note}>
+        {wo
+          ? 'Amul benn jiwu ngir nangu statistiques, walla ngir bind sa cycle, say symptômes walla sa journal : loolu sa bopp la.'
+          : "Aucune graine pour accepter les statistiques, ni pour noter ton cycle, tes symptômes ou ton journal : cela reste ton choix, sans contrepartie."}
+      </Text>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: colors.beige },
   content: { padding: 20, paddingBottom: 120, gap: 14 },
+  body: { gap: 14 },
   title: { fontFamily: Fonts.serif, fontSize: 30, fontWeight: '700', color: colors.deepGreen },
   subtitle: { fontSize: 15, lineHeight: 22, color: colors.mutedText },
   balanceCard: { backgroundColor: colors.deepGreen, borderRadius: 24, padding: 20, gap: 8 },

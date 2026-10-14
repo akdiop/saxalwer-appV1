@@ -9,6 +9,7 @@ import { useApp } from "../context/appcontext";
 import { ARTICLES } from "../data/articles";
 import { AUDIO_CONTENTS } from "../data/audioContent";
 import { confirmAction, notify } from "../utils/confirm";
+import { GrainesBody } from "../screens/graines";
 import OrientationHistory from "./OrientationHistory";
 
 function formatAudioDuration(seconds: number): string {
@@ -50,7 +51,7 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
   const { clearHistory } = useActionTracking();
   const wo = language === 'wo';
   // SamaWér et Mon Parcours sont fusionnés : un seul espace, plusieurs onglets.
-  const [tab, setTab] = React.useState<"bienetre" | "parcours" | "contexte">("bienetre");
+  const [tab, setTab] = React.useState<"bienetre" | "parcours" | "contexte" | "graines">("bienetre");
   const [modeDiscret, setModeDiscret] = React.useState(false);
   const [audioEdu, setAudioEdu] = React.useState(false);
   const [audioCalm, setAudioCalm] = React.useState(false);
@@ -198,7 +199,9 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
                     ? (wo ? "Journal, audio & noflaay — sa bérab bu sutura" : "Journal, audio & apaisement — ton espace intime")
                     : tab === "parcours"
                       ? (wo ? "Profil, yëf yu bëgg & paramètres" : "Profil, favoris & paramètres")
-                      : (wo ? "Say réglages dund, jàng ak sutura" : "Tes réglages de vie, d'apprentissage et de confidentialité")}
+                      : tab === "graines"
+                        ? (wo ? "Say jiwu ak bant bu weer wi" : "Tes graines et le tirage du mois")
+                        : (wo ? "Say réglages dund, jàng ak sutura" : "Tes réglages de vie, d'apprentissage et de confidentialité")}
               </Text>
             </View>
           </View>
@@ -243,11 +246,21 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
           >
             <Text style={[styles.tabText, tab === "contexte" && styles.tabTextActive]}>{wo ? "Sama xew-xew" : "Mon contexte"}</Text>
           </Pressable>
+          <Pressable
+            onPress={() => setTab("graines")}
+            style={[styles.tabBtn, tab === "graines" && styles.tabBtnActive]}
+          >
+            <Text style={[styles.tabText, tab === "graines" && styles.tabTextActive]}>{wo ? "Jiwu" : "Graines"}</Text>
+          </Pressable>
         </View>
 
         {tab === "contexte" ? (
         <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
           <MonContexteBody />
+        </ScrollView>
+        ) : tab === "graines" ? (
+        <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+          <GrainesBody />
         </ScrollView>
         ) : tab === "parcours" ? (
         <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
@@ -273,6 +286,18 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
               ))
             )}
             <LinkRow label={wo ? "Sama fiches yu woyof" : "Mes fiches synthétiques"} sub={wo ? "Ngir séddoo walla print" : "À partager ou imprimer"} onPress={() => router.push('/mes-fiches')} />
+          </Section>
+
+          <Section title={wo ? "Sama yoon wér-gu-yaram" : "Mon chemin santé"} icon="target" color={C.copper}>
+            <LinkRow label={wo ? "Sama jubluwaay" : "Mes objectifs santé"} sub={wo ? "Jubluwaay yu ndaw te yomb" : "Des buts simples, pas à pas"} onPress={() => router.push('/objectifs' as never)} />
+            <LinkRow label={wo ? "Sama njàng" : "Mon apprentissage"} sub={wo ? "Li nga jàng ak li nga xam" : "Ce que j'ai lu et appris"} onPress={() => router.push('/apprentissage' as never)} />
+            <LinkRow label={wo ? "Sama mbooloo mu ma wóolu" : "Mon réseau de confiance"} sub={wo ? "Ba 3 nit yu ma wóolu" : "Jusqu'à 3 proches choisis"} onPress={() => router.push('/reseau-confiance' as never)} />
+          </Section>
+
+          <Section title={wo ? "Sama consultation" : "Ma consultation"} icon="clipboard" color={C.deepGreen}>
+            <LinkRow label={wo ? "Pare-guma ngir dem" : "Je ne suis pas prête à consulter"} sub={wo ? "Ay jëmm yu ndaw, te dara warlu la" : "De petits pas, sans engagement"} onPress={() => router.push('/ma-consultation?onglet=pas-prete' as never)} />
+            <LinkRow label={wo ? "Lu tax demuma" : "Pourquoi je n'ai pas consulté"} sub={wo ? "Tudd li ma téye, ngir gis pexe" : "Nommer ce qui bloque, trouver une piste"} onPress={() => router.push('/ma-consultation?onglet=pas-allee' as never)} />
+            <LinkRow label={wo ? "Ginnaaw sama consultation" : "Après ma consultation"} sub={wo ? "Bind li ñu ma wax" : "Noter ce qui a été dit"} onPress={() => router.push('/ma-consultation?onglet=apres' as never)} />
           </Section>
 
           <Section title={wo ? "Sama istwaar" : "Mon historique"} icon="clock" color={C.copper}>
@@ -408,6 +433,7 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
                 />
               ))}
             </View>
+            <LinkRow label={wo ? "Ndax maa ko am rekk ?" : "Suis-je seule ?"} sub={wo ? "Li jigéen yu bare di dund te duñu ko wax" : "Ce que beaucoup vivent sans le dire"} onPress={() => router.push('/pas-seule' as never)} />
           </Section>
 
           <Section title={wo ? "Sutura" : "Confidentialité"} icon="shield" color={C.deepGreen}>
@@ -853,7 +879,9 @@ const styles = StyleSheet.create({
     flex: 1,
     borderRadius: 10,
     paddingVertical: 10,
+    paddingHorizontal: 2,
     alignItems: 'center',
+    justifyContent: 'center',
   },
   tabBtnActive: {
     backgroundColor: '#0F3D2E',
@@ -862,6 +890,7 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: '700',
     color: '#4A2F27',
+    textAlign: 'center',
   },
   tabTextActive: {
     color: '#F5F1E6',

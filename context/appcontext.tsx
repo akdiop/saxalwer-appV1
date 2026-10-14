@@ -12,6 +12,9 @@ import { mapPersonalizationToProfile } from '@/utils/personalizationMapper';
 import { clearAllNotifications, scheduleAllNotifications } from '@/utils/pushNotifications';
 import { secureStorage } from '@/utils/secureStorage';
 import { earnSeeds, resetSeeds } from '@/utils/seedsEvents';
+import { CONSULTATION_JOURNAL_KEY } from '@/utils/consultationJournal';
+import { HEALTH_GOALS_KEY } from '@/utils/healthGoals';
+import { TRUSTED_CONTACTS_KEY } from '@/utils/trustedContacts';
 import * as ExpoCrypto from 'expo-crypto';
 import {
 	NO_ATTEMPTS,
@@ -1485,6 +1488,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			'saxalwer_orientations',
 			'saxalwer_saved_questions',
 			'saxalwer_declared_symptoms',
+			CONSULTATION_JOURNAL_KEY,
+			TRUSTED_CONTACTS_KEY,
+			HEALTH_GOALS_KEY,
+			'saxalwer_journal_protected',
 			'saxalwer_seeds_v1',
 			'saxalwer_glossary_suggestions_pending',
 			'saxalwer_appointments',
@@ -1495,13 +1502,15 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		]) {
 			await secureStorage.removeItem(key);
 		}
+		// Avant les appels réseau ci-dessous : un échec ne doit pas laisser
+		// l'ancien solde de graines en mémoire.
+		resetSeeds();
 		await clearAllConsents();
 		await clearConsentRecord();
 		await purgeDataLab();
 		// Compte anonyme et données associées côté serveur (tickets, messages
 		// de la communauté...), puis fermeture de la session sur l'appareil.
 		await deleteMyAccount();
-		resetSeeds();
 		// L'historique de conversation avec l'Assistant IA (app/chat.tsx) est
 		// aussi une trace personnelle : sans ce removeItem, "Effacer mes
 		// données" laissait les échanges du chat intacts.

@@ -306,4 +306,39 @@ export async function scheduleAllNotifications(params: {
 export async function clearAllNotifications(): Promise<void> {
 	if (Platform.OS === 'web') return;
 	await cancelAll();
+	// Rappels ponctuels (rendez-vous médecin, objectifs) : identifiants hors ALL_IDS.
+	await Notifications.cancelAllScheduledNotificationsAsync().catch(() => undefined);
+}
+
+const GOAL_REMINDER_PREFIX = 'saxalwer-goal-';
+
+/**
+ * Un rappel quotidien à 19 h par objectif actif qui le demande. Texte toujours
+ * neutre : l'écran verrouillé ne révèle pas l'objectif.
+ */
+export async function scheduleGoalReminders(
+	goals: { id: string; reminder: boolean; archivedAt?: number }[],
+	wo: boolean
+): Promise<void> {
+	if (Platform.OS === 'web') return;
+	const scheduled = await Notifications.getAllScheduledNotificationsAsync().catch(() => []);
+	await Promise.all(
+		scheduled
+			.filter((n) => n.identifier.startsWith(GOAL_REMINDER_PREFIX))
+			.map((n) => Notifications.cancelScheduledNotificationAsync(n.identifier).catch(() => undefined))
+	);
+	const wanted = goals.filter((g) => g.reminder && !g.archivedAt);
+	if (wanted.length === 0 || !(await ensureNotificationPermission())) return;
+	await Promise.all(
+		wanted.map((g) =>
+			Notifications.scheduleNotificationAsync({
+				identifier: `${GOAL_REMINDER_PREFIX}${g.id}`,
+				content: {
+					title: 'SaxalWér',
+					body: wo ? 'Benn simili ngir sa bopp tey ?' : 'Un petit moment pour toi aujourd’hui ?',
+				},
+				trigger: { ...dailyTriggerAt(19, 0), channelId: CHANNEL_PRIVATE } as Notifications.NotificationTriggerInput,
+			}).catch(() => undefined)
+		)
+	);
 }
