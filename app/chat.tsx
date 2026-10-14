@@ -573,8 +573,8 @@ const CRISIS_MESSAGES: Record<CrisisKind, { fr: string; wo: string }> = {
 // Ajouté quand l'assistante classe une réponse en « urgence » : son prompt lui
 // interdit d'inventer des numéros, on ajoute donc ceux du parcours de crise.
 const EMERGENCY_ESCALATION_SUFFIX = {
-  fr: `📞 Si c'est une urgence maintenant : SAMU ${SENEGAL_EMERGENCY.samu}, Police ${SENEGAL_EMERGENCY.police}. Tu peux aussi te rapprocher d'une Bajenu Gox ou du centre de santé le plus proche.`,
-  wo: `📞 Su fekkee urgence la léegi : SAMU ${SENEGAL_EMERGENCY.samu}, Alkaati ${SENEGAL_EMERGENCY.police}. Man nga jëm itam ci benn Bajenu Gox walla dëkk santé bi gën a jege.`,
+  fr: `Si c'est une urgence maintenant : SAMU ${SENEGAL_EMERGENCY.samu}, Police ${SENEGAL_EMERGENCY.police}. Tu peux aussi te rapprocher d'une Bajenu Gox ou du centre de santé le plus proche.`,
+  wo: `Su fekkee urgence la léegi : SAMU ${SENEGAL_EMERGENCY.samu}, Alkaati ${SENEGAL_EMERGENCY.police}. Man nga jëm itam ci benn Bajenu Gox walla dëkk santé bi gën a jege.`,
 };
 
 const KEYWORD_MAP: Record<string, number[]> = {
@@ -3921,7 +3921,7 @@ export default function ChatScreen() {
             <View style={styles.headerTextWrap}>
               <Text style={styles.headerTitle} numberOfLines={1}>Assistant</Text>
               <Text style={styles.headerCaption} numberOfLines={2}>
-                {wo ? 'Sutura · xam-xam, du diagnostic' : 'Confidentiel · infos, pas de diagnostic'}
+                {wo ? 'Sutura · du diagnostic' : 'Confidentiel · pas de diagnostic'}
               </Text>
             </View>
 
@@ -4479,7 +4479,7 @@ const styles = StyleSheet.create({
   },
   callHeaderSubtitle: {
     color: 'rgba(245,241,230,0.6)',
-    fontSize: 13,
+    fontSize: 15,
     marginTop: 4,
   },
   callCenter: {
@@ -4619,8 +4619,8 @@ const styles = StyleSheet.create({
   },
   headerCaption: {
     color: 'rgba(245,241,230,0.8)',
-    fontSize: 13,
-    lineHeight: 18,
+    fontSize: 15,
+    lineHeight: 21,
     marginTop: 2,
   },
   headerStopSpeechButton: {
@@ -4688,14 +4688,14 @@ const styles = StyleSheet.create({
   },
   botMetaLabel: {
     color: 'rgba(74,47,39,0.72)',
-    fontSize: 10,
+    fontSize: 12,
   },
   messageRow: {
     flexDirection: 'row',
     alignItems: 'flex-end',
     gap: 6,
     // Sur la ligne et non sur la bulle : sinon la bulle s'effondre en colonne sur le web.
-    maxWidth: '82%',
+    maxWidth: '90%',
   },
   messageRowBot: {
     alignSelf: 'flex-start',
@@ -4732,8 +4732,8 @@ const styles = StyleSheet.create({
     elevation: 3,
   },
   messageText: {
-    fontSize: 14,
-    lineHeight: 23,
+    fontSize: 16,
+    lineHeight: 26,
   },
   messageTextBot: {
     color: C.deepGreen,
@@ -4776,7 +4776,7 @@ const styles = StyleSheet.create({
   },
   referralText: {
     color: C.terracotta,
-    fontSize: 11,
+    fontSize: 13,
     fontWeight: '600',
   },
   ficheDownloadButton: {
@@ -4796,7 +4796,7 @@ const styles = StyleSheet.create({
   },
   ficheDownloadButtonText: {
     color: C.white,
-    fontSize: 13,
+    fontSize: 15,
     fontWeight: '700',
   },
   articleList: {
@@ -4828,13 +4828,13 @@ const styles = StyleSheet.create({
   },
   articleTitle: {
     color: C.deepGreen,
-    fontSize: 12,
+    fontSize: 14,
     fontWeight: '600',
-    lineHeight: 17,
+    lineHeight: 20,
   },
   articleMeta: {
     color: 'rgba(74,47,39,0.72)',
-    fontSize: 10,
+    fontSize: 12,
     marginTop: 2,
   },
   locationWrap: {
@@ -4847,7 +4847,7 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   sourcesLabel: {
-    fontSize: 11,
+    fontSize: 13,
     fontWeight: '700',
     color: C.terracotta,
     letterSpacing: 0.5,
@@ -4861,7 +4861,7 @@ const styles = StyleSheet.create({
   },
   sourceText: {
     flex: 1,
-    fontSize: 12,
+    fontSize: 14,
     color: C.copper,
     textDecorationLine: 'underline',
   },
@@ -4892,7 +4892,7 @@ const styles = StyleSheet.create({
   },
   followUpText: {
     color: C.deepGreen,
-    fontSize: 11,
+    fontSize: 13,
     fontWeight: '600',
   },
   typingBlock: {
@@ -4925,7 +4925,7 @@ const styles = StyleSheet.create({
   },
   discreteOverlayText: {
     color: C.deepGreen,
-    fontSize: 12,
+    fontSize: 14,
     fontWeight: '600',
   },
   chipsSection: {
@@ -4953,7 +4953,7 @@ const styles = StyleSheet.create({
   },
   categoryChipText: {
     color: 'rgba(74,47,39,0.8)',
-    fontSize: 14,
+    fontSize: 16,
   },
   categoryChipTextActive: {
     color: C.deepGreen,
@@ -4994,7 +4994,7 @@ const styles = StyleSheet.create({
   },
   quickActionChipText: {
     color: C.deepGreen,
-    fontSize: 14,
+    fontSize: 16,
     fontWeight: '600',
   },
   chipsToggle: {
@@ -5058,12 +5058,12 @@ const styles = StyleSheet.create({
   },
   recordingTitle: {
     color: C.beige,
-    fontSize: 12,
+    fontSize: 14,
     fontWeight: '500',
   },
   recordingTimer: {
     color: 'rgba(245,241,230,0.7)',
-    fontSize: 10,
+    fontSize: 12,
     marginTop: 2,
   },
   recordingWaveform: {
@@ -5121,7 +5121,7 @@ const styles = StyleSheet.create({
   pendingImageText: {
     flex: 1,
     color: 'rgba(74,47,39,0.72)',
-    fontSize: 11,
+    fontSize: 13,
   },
   pendingImageClose: {
     width: 28,
@@ -5171,6 +5171,8 @@ const styles = StyleSheet.create({
     fontSize: 16,
     lineHeight: 22,
     paddingVertical: 8,
+    // Version web : pas de cadre bleu de focus autour du champ.
+    ...(Platform.OS === 'web' ? ({ outlineStyle: 'none' } as object) : null),
   },
   sendButton: {
     width: 40,

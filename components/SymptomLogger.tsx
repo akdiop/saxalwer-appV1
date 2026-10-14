@@ -1,4 +1,4 @@
-import { Feather } from "@expo/vector-icons";
+import { Feather, MaterialCommunityIcons } from "@expo/vector-icons";
 import React, { useMemo, useState } from "react";
 import {
   Pressable,
@@ -189,7 +189,7 @@ export function SymptomLogger({
                           pressed && styles.pressed,
                         ]}
                       >
-                        <Text style={styles.symptomEmoji}>{symptom.icon}</Text>
+                        <MaterialCommunityIcons name={symptom.icon as never} size={22} color={C.deepGreen} />
                         <Text style={[styles.symptomLabel, isSelected && styles.symptomLabelSelected]}>
                           {wo ? symptom.labelWo : symptom.labelFr}
                         </Text>
@@ -397,10 +397,6 @@ const styles = StyleSheet.create({
   symptomButtonSelected: {
     backgroundColor: "rgba(15,61,46,0.06)",
     borderColor: "rgba(194,106,61,0.35)",
-  },
-  symptomEmoji: {
-    fontSize: 20,
-    lineHeight: 22,
   },
   symptomLabel: {
     flex: 1,

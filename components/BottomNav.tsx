@@ -5,6 +5,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { colors } from '../constants/colors';
+import { useWebKeyboardOpen } from '../utils/webViewport';
 
 type TabDef = {
   key: string;
@@ -72,8 +73,10 @@ export default function BottomNav() {
   const router = useRouter();
   const segments = useSegments();
   const insets = useSafeAreaInsets();
+  // Version web : la barre laisse la place au clavier quand on écrit.
+  const keyboardOpen = useWebKeyboardOpen();
 
-  if (shouldHideBottomNav(segments as string[])) {
+  if (keyboardOpen || shouldHideBottomNav(segments as string[])) {
     return null;
   }
 

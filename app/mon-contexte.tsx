@@ -127,7 +127,7 @@ const COPY: Record<Language, Copy> = {
 			livingContext: 'Je vis',
 			privacyLevel: 'Niveau de confidentialité',
 			socialNorms: 'Normes sociales',
-			educationLevel: 'Niveau d`éducation',
+			educationLevel: "Niveau d'éducation",
 			preferredTone: 'Ton préféré',
 			audioPreference: 'Préférence audio',
 			needsSupport: 'Besoin de support',
@@ -226,17 +226,17 @@ const HEALTH_CONDITION_LABELS: Record<string, { fr: string; wo: string }> = {
 };
 
 const LIFE_FIELD_META = [
-	{ key: 'ageRange', icon: 'calendar-outline', emoji: '🕊️' },
-	{ key: 'livingContext', icon: 'home-outline', emoji: '🏠' },
-	{ key: 'privacyLevel', icon: 'shield-checkmark-outline', emoji: '🔒' },
-	{ key: 'socialNorms', icon: 'people-outline', emoji: '🌍' },
+	{ key: 'ageRange', icon: 'calendar-outline' },
+	{ key: 'livingContext', icon: 'home-outline' },
+	{ key: 'privacyLevel', icon: 'shield-checkmark-outline' },
+	{ key: 'socialNorms', icon: 'people-outline' },
 ] as const;
 
 const LEARNING_FIELD_META = [
-	{ key: 'educationLevel', icon: 'school-outline', emoji: '📚' },
-	{ key: 'preferredTone', icon: 'chatbubble-ellipses-outline', emoji: '🗣️' },
-	{ key: 'audioPreference', icon: 'volume-high-outline', emoji: '🔊' },
-	{ key: 'needsSupport', icon: 'heart-outline', emoji: '🤝' },
+	{ key: 'educationLevel', icon: 'school-outline' },
+	{ key: 'preferredTone', icon: 'chatbubble-ellipses-outline' },
+	{ key: 'audioPreference', icon: 'volume-high-outline' },
+	{ key: 'needsSupport', icon: 'heart-outline' },
 ] as const;
 
 const PROFILE_FIELD_META = [
@@ -533,7 +533,6 @@ export function MonContexteBody() {
 							key={item.key}
 							style={cardStyle}
 							icon={item.icon}
-							emoji={item.emoji}
 							label={copy.values[item.key]}
 							value={localizedValues[item.key]}
 							description={
@@ -554,7 +553,6 @@ export function MonContexteBody() {
 							key={item.key}
 							style={cardStyle}
 							icon={item.icon}
-							emoji={item.emoji}
 							label={copy.values[item.key]}
 							value={localizedValues[item.key]}
 							index={index + 1}
@@ -690,7 +688,6 @@ function Section({ title }: { title: string }) {
 
 function ValueCard({
 	icon,
-	emoji,
 	label,
 	value,
 	description,
@@ -701,7 +698,6 @@ function ValueCard({
 	editLabel,
 }: {
 	icon: keyof typeof Ionicons.glyphMap;
-	emoji?: string;
 	label: string;
 	value: string;
 	description?: string;
@@ -732,7 +728,6 @@ function ValueCard({
 				<View style={styles.cardIconWrap}>
 					<Ionicons name={icon} size={18} color={BASE.terracotta} />
 				</View>
-				{emoji ? <Text style={styles.cardEmoji}>{emoji}</Text> : null}
 				{onEdit ? (
 					<Pressable
 						onPress={onEdit}
@@ -901,9 +896,6 @@ const styles = StyleSheet.create({
 		backgroundColor: 'rgba(166,93,64,0.12)',
 		alignItems: 'center',
 		justifyContent: 'center',
-	},
-	cardEmoji: {
-		fontSize: 18,
 	},
 	cardEditBtn: {
 		width: 26,

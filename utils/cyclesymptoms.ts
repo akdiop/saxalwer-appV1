@@ -12,6 +12,7 @@ export interface PredictiveNotification {
 
 export type SymptomDefinition = {
 	id: SymptomId;
+	/** Nom d'icône MaterialCommunityIcons. */
 	icon: string;
 	labelFr: string;
 	labelWo: string;
@@ -19,18 +20,18 @@ export type SymptomDefinition = {
 };
 
 export const SYMPTOM_DEFINITIONS: SymptomDefinition[] = [
-	{ id: 'cramps', icon: '🌀', labelFr: 'Crampes', labelWo: 'Metit bu jex', category: 'physical' },
-	{ id: 'back-pain', icon: '🦴', labelFr: 'Mal de dos', labelWo: 'Metit gu gannaaw', category: 'physical' },
-	{ id: 'bloating', icon: '🌿', labelFr: 'Ballonnements', labelWo: 'Biir buy fees', category: 'physical' },
-	{ id: 'breast-pain', icon: '💮', labelFr: 'Douleur aux seins', labelWo: 'Metit ci dënn', category: 'physical' },
-	{ id: 'headache', icon: '💫', labelFr: 'Mal de tete', labelWo: 'Metit bu bopp', category: 'physical' },
-	{ id: 'fatigue', icon: '😴', labelFr: 'Fatigue', labelWo: 'Sonno', category: 'physical' },
-	{ id: 'nausea', icon: '🌊', labelFr: 'Nausees', labelWo: 'Mer', category: 'physical' },
-	{ id: 'acne', icon: '✨', labelFr: 'Acne', labelWo: 'Buttons', category: 'hormonal' },
-	{ id: 'cravings', icon: '🍽️', labelFr: 'Envies alimentaires', labelWo: 'Begg lekk', category: 'hormonal' },
-	{ id: 'insomnia', icon: '🌙', labelFr: 'Insomnie', labelWo: 'Nelawul', category: 'hormonal' },
-	{ id: 'mood-swings', icon: '🎭', labelFr: 'Sautes d’humeur', labelWo: 'Xel buy soppeeku', category: 'emotional' },
-	{ id: 'irritability', icon: '⚡', labelFr: 'Irritabilite', labelWo: 'Mer bu gaaw', category: 'emotional' },
+	{ id: 'cramps', icon: 'stomach', labelFr: 'Crampes', labelWo: 'Metit bu jex', category: 'physical' },
+	{ id: 'back-pain', icon: 'human', labelFr: 'Mal de dos', labelWo: 'Metit gu gannaaw', category: 'physical' },
+	{ id: 'bloating', icon: 'balloon', labelFr: 'Ballonnements', labelWo: 'Biir buy fees', category: 'physical' },
+	{ id: 'breast-pain', icon: 'heart-outline', labelFr: 'Douleur aux seins', labelWo: 'Metit ci dënn', category: 'physical' },
+	{ id: 'headache', icon: 'head-outline', labelFr: 'Mal de tete', labelWo: 'Metit bu bopp', category: 'physical' },
+	{ id: 'fatigue', icon: 'sleep', labelFr: 'Fatigue', labelWo: 'Sonno', category: 'physical' },
+	{ id: 'nausea', icon: 'waves', labelFr: 'Nausees', labelWo: 'Mer', category: 'physical' },
+	{ id: 'acne', icon: 'face-woman-outline', labelFr: 'Acne', labelWo: 'Buttons', category: 'hormonal' },
+	{ id: 'cravings', icon: 'food-apple-outline', labelFr: 'Envies alimentaires', labelWo: 'Begg lekk', category: 'hormonal' },
+	{ id: 'insomnia', icon: 'weather-night', labelFr: 'Insomnie', labelWo: 'Nelawul', category: 'hormonal' },
+	{ id: 'mood-swings', icon: 'swap-horizontal-circle-outline', labelFr: 'Sautes d’humeur', labelWo: 'Xel buy soppeeku', category: 'emotional' },
+	{ id: 'irritability', icon: 'lightning-bolt-outline', labelFr: 'Irritabilite', labelWo: 'Mer bu gaaw', category: 'emotional' },
 ];
 
 const ONE_DAY_MS = 24 * 60 * 60 * 1000;
