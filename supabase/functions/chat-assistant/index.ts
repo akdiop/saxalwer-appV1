@@ -562,8 +562,8 @@ Deno.serve(async (request) => {
     // principal fait essayer les modèles de secours, dans l'ordre, avant
     // d'abandonner, plutôt que de faire retomber la cliente sur le triage
     // local alors qu'une vraie réponse Gemini reste possible. Un 404 (modèle
-    // de secours retiré) passe aussi au suivant.
-    const RETRYABLE = [429, 500, 502, 503, 504];
+    // retiré ou renommé, principal comme secours) passe aussi au suivant.
+    const RETRYABLE = [404, 429, 500, 502, 503, 504];
     if (!aiResponse.ok && RETRYABLE.includes(aiResponse.status)) {
       for (const fallbackModel of fallbackModels) {
         const fallbackResponse = await callProvider(fallbackModel);
@@ -578,7 +578,7 @@ Deno.serve(async (request) => {
           status: fallbackResponse.status,
           ms: Date.now() - startedAt,
         });
-        if (![...RETRYABLE, 404].includes(fallbackResponse.status)) break;
+        if (!RETRYABLE.includes(fallbackResponse.status)) break;
       }
     }
 
