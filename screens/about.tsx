@@ -645,16 +645,16 @@ const styles = StyleSheet.create({
   },
   heroTitle: {
     maxWidth: 760,
-    fontSize: 40,
-    lineHeight: 48,
+    fontSize: 32,
+    lineHeight: 40,
     color: '#FFFFFF',
     fontWeight: '700',
     marginBottom: 14,
     fontFamily: Fonts.serif,
   },
   heroTitleCompact: {
-    fontSize: 33,
-    lineHeight: 40,
+    fontSize: 24,
+    lineHeight: 31,
   },
   heroDescription: {
     maxWidth: 980,
@@ -675,8 +675,8 @@ const styles = StyleSheet.create({
     fontFamily: Fonts.serif,
   },
   sectionTitleCompact: {
-    fontSize: 30,
-    lineHeight: 34,
+    fontSize: 24,
+    lineHeight: 30,
   },
   sectionLead: {
     fontSize: 15,
@@ -842,8 +842,8 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   ctaTitle: {
-    fontSize: 30,
-    lineHeight: 36,
+    fontSize: 24,
+    lineHeight: 31,
     fontWeight: '700',
     color: BASE.deepGreen,
     marginBottom: 10,
