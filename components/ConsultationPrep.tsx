@@ -105,52 +105,52 @@ export default function ConsultationPrep({
       const timestamp = new Date().toLocaleDateString('fr-FR');
 
       const sheetContent = wo
-        ? `📋 FICHE BI WAAJAL XAYMA
+        ? `FICHE BI WAAJAL XAYMA
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Mbir mi: ${articleTitle}
 Bes: ${timestamp}
 
-📚 XIBAAR YI GIS
+XIBAAR YI GIS
 ${recentActions.length > 0
   ? recentActions.map((a, i) => `${i + 1}. ${a.subject} (${new Date(a.timestamp).toLocaleDateString()})`).join('\n')
   : 'Amul'}
 
-❓ SAMA LAAJ YI NGIR DOKTOOR BI
+SAMA LAAJ YI NGIR DOKTOOR BI
 ${topicQuestions.length > 0
   ? topicQuestions.map((q, i) => `${i + 1}. ${q.question}`).join('\n')
   : 'Laaj bu bindaguleen'}
 
-⚠️  LU WAR A XOOL
+LU WAR A XOOL
 ${pendingOrientations.length > 0
   ? pendingOrientations.map((o, i) => `${i + 1}. ${o.recommendation} (Xel: ${o.urgencyLevel})`).join('\n')
   : 'Amul lu war a xool'}
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-💡 Xibaar bii mooy sa ndëkkite bopp, du wonn ab diagnostic.
-Njëkk ci SaxalWér - Sa yaram, sa gëstu, sa jàmm. 🌿`
-        : `📋 FICHE DE CONSULTATION PRÉPARÉE
+Xibaar bii mooy sa ndëkkite bopp, du wonn ab diagnostic.
+Njëkk ci SaxalWér - Sa yaram, sa gëstu, sa jàmm.`
+        : `FICHE DE CONSULTATION PRÉPARÉE
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Sujet: ${articleTitle}
 Date: ${timestamp}
 
-📚 INFORMATIONS CONSULTÉES
+INFORMATIONS CONSULTÉES
 ${recentActions.length > 0
   ? recentActions.map((a, i) => `${i + 1}. ${a.subject} (${new Date(a.timestamp).toLocaleDateString()})`).join('\n')
   : 'Aucune'}
 
-❓ MES QUESTIONS POUR LE PROFESSIONNEL
+MES QUESTIONS POUR LE PROFESSIONNEL
 ${topicQuestions.length > 0
   ? topicQuestions.map((q, i) => `${i + 1}. ${q.question}`).join('\n')
   : 'Aucune question enregistrée'}
 
-⚠️  POINTS À SURVEILLER
+POINTS À SURVEILLER
 ${pendingOrientations.length > 0
   ? pendingOrientations.map((o, i) => `${i + 1}. ${o.recommendation} (Niveau: ${o.urgencyLevel})`).join('\n')
   : 'Aucun point particulier'}
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-💡 Ce document est un aide-mémoire personnel, pas un diagnostic.
-Généré par SaxalWér - Ton corps, ton rythme, ta paix. 🌿`;
+Ce document est un aide-mémoire personnel, pas un diagnostic.
+Généré par SaxalWér - Ton corps, ton rythme, ta paix.`;
 
       // Share or copy
       await Share.share({
@@ -181,7 +181,7 @@ Généré par SaxalWér - Ton corps, ton rythme, ta paix. 🌿`;
 
       <ScrollView style={styles.preview} scrollEnabled={false}>
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>{wo ? '📚 Xibaar yi gis' : '📚 Articles consultés'}</Text>
+          <Text style={styles.sectionTitle}>{wo ? 'Xibaar yi gis' : 'Articles consultés'}</Text>
           <Text style={styles.sectionContent}>
             {recentActions.length > 0
               ? (wo ? `${recentActions.length} xibaar(yi) gis` : `${recentActions.length} article(s) exploré(s)`)
@@ -190,7 +190,7 @@ Généré par SaxalWér - Ton corps, ton rythme, ta paix. 🌿`;
         </View>
 
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>{wo ? '❓ Sama laaj yi' : '❓ Mes questions'}</Text>
+          <Text style={styles.sectionTitle}>{wo ? 'Sama laaj yi' : 'Mes questions'}</Text>
           <Text style={styles.sectionContent}>
             {topicQuestions.length > 0
               ? (wo ? `${topicQuestions.length} laaj(yi) denc` : `${topicQuestions.length} question(s) enregistrée(s)`)
@@ -199,7 +199,7 @@ Généré par SaxalWér - Ton corps, ton rythme, ta paix. 🌿`;
         </View>
 
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>{wo ? '⚠️ Lu war a xool' : '⚠️ Points à surveiller'}</Text>
+          <Text style={styles.sectionTitle}>{wo ? 'Lu war a xool' : 'Points à surveiller'}</Text>
           <Text style={styles.sectionContent}>
             {pendingOrientations.length > 0
               ? (wo ? `${pendingOrientations.length} lu war a wax` : `${pendingOrientations.length} point(s) à aborder`)

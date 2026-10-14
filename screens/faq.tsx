@@ -182,7 +182,7 @@ const FAQ_ITEMS: Record<'fr' | 'wo', FaqCategory[]> = {
         },
         {
           q: 'Comment gérer mes notifications ?',
-          a: "Touchez l'icône 🔔 sur l'écran d'accueil, ou passez par le menu ☰ > Notifications. Vous pouvez y choisir les rappels que vous voulez recevoir (suivi de cycle, article du jour, conseils) et à quelle fréquence, ou tout désactiver.",
+          a: "Touchez la cloche en haut de l'écran d'accueil, ou passez par le menu (trois traits) puis « Notifications ». Vous pouvez y choisir les rappels que vous voulez recevoir (suivi de cycle, article du jour, conseils) et à quelle fréquence, ou tout désactiver.",
         },
       ],
     },
@@ -197,7 +197,7 @@ const FAQ_ITEMS: Record<'fr' | 'wo', FaqCategory[]> = {
         },
         {
           q: 'Y a-t-il une version audio pour celles qui ne lisent pas ?',
-          a: "Oui. Chaque article et chaque message du chatbot peuvent être lus à voix haute : activez le Mode Audio dans Parcours > Préférences, ou touchez l'icône 🔊 sur un article. La voix s'adapte à la langue choisie, français ou wolof.",
+          a: "Oui. Chaque article et chaque message du chatbot peuvent être lus à voix haute : activez le Mode Audio dans Parcours > Préférences, ou touchez l'icône haut-parleur sur un article. La voix s'adapte à la langue choisie, français ou wolof.",
         },
         {
           q: 'Qu’est-ce que le mode « explications simples » ?',
@@ -386,7 +386,7 @@ const FAQ_ITEMS: Record<'fr' | 'wo', FaqCategory[]> = {
         },
         {
           q: 'Naka laa man a jappale sama notifications yi ?',
-          a: 'Bët ci ikon 🔔 ci écran d’accueil bi, walla ci menu ☰ bi, dem ci « Notifications ». Foofu mën nga tànn digalante yi nga bëgg (topptoo cycle, article bu bés bi, digalante yi) ak lu yagg, walla far lépp.',
+          a: 'Bësal cloche bi ci kaw écran d’accueil bi, walla ci menu bi (ñetti rëdd), dem ci « Notifications ». Foofu mën nga tànn digalante yi nga bëgg (topptoo cycle, article bu bés bi, digalante yi) ak lu yagg, walla far lépp.',
         },
       ],
     },
@@ -401,7 +401,7 @@ const FAQ_ITEMS: Record<'fr' | 'wo', FaqCategory[]> = {
         },
         {
           q: 'Ndax am na version audio ?',
-          a: 'Waaw. Article bu nekk ak message assistant bi mën nañu ko jàngal ci baat. Jëfandikoo Mode Audio bi ci Parcours > Préférences, walla bët ci ikon 🔊 bi ci article bi. Baat bi dafay dëppóo ak làkk bi nga tànn, français walla wolof.',
+          a: 'Waaw. Article bu nekk ak message assistant bi mën nañu ko jàngal ci baat. Jëfandikoo Mode Audio bi ci Parcours > Préférences, walla bët ci ikon haut-parleur bi ci article bi. Baat bi dafay dëppóo ak làkk bi nga tànn, français walla wolof.',
         },
         {
           q: 'Lan la mode « xibaar yu woyof » mooy ?',

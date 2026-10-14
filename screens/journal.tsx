@@ -335,9 +335,12 @@ function JournalContent({ protection }: { protection: React.ReactNode }) {
                       </Text>
                     ) : null}
                     {entry.voiceNotes?.length && !expanded ? (
-                      <Text style={styles.entryVoiceHint}>
-                        {wo ? `🎙 ${entry.voiceNotes.length} baat` : `🎙 ${entry.voiceNotes.length} note${entry.voiceNotes.length > 1 ? 's' : ''} vocale${entry.voiceNotes.length > 1 ? 's' : ''}`}
-                      </Text>
+                      <View style={styles.entryVoiceRow}>
+                        <Feather name="mic" size={13} color={COLORS.copper} />
+                        <Text style={styles.entryVoiceHint}>
+                          {wo ? `${entry.voiceNotes.length} baat` : `${entry.voiceNotes.length} note${entry.voiceNotes.length > 1 ? 's' : ''} vocale${entry.voiceNotes.length > 1 ? 's' : ''}`}
+                        </Text>
+                      </View>
                     ) : null}
                   </View>
                   {moodMeta ? (
@@ -393,7 +396,8 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.white,
   },
   lockError: { fontSize: 13, color: COLORS.terracotta },
-  entryVoiceHint: { fontSize: 12, color: COLORS.copper, marginTop: 4, fontWeight: '600' },
+  entryVoiceRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 4 },
+  entryVoiceHint: { fontSize: 13, color: COLORS.copper, fontWeight: '600' },
   unlockButton: { backgroundColor: COLORS.deepGreen, borderRadius: 999, paddingVertical: 12, paddingHorizontal: 40 },
   unlockButtonDisabled: { opacity: 0.45 },
   unlockText: { color: COLORS.white, fontWeight: '700', fontSize: 15 },

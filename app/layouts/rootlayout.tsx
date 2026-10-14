@@ -1,5 +1,5 @@
 import { Slot } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import AppAlertHost from '../../components/AppAlertHost';
@@ -9,9 +9,12 @@ import ErrorBoundary from '../../components/ErrorBoundary';
 import InitialFlowGate from '../../components/InitialFlowGate';
 import QuickHideOverlay from '../../components/QuickHideOverlay';
 import SplashScreen from '../../screens/splash';
+import { installVisualViewportFix } from '../../utils/webViewport';
 
 export function RootLayout() {
   const [showBootSplash, setShowBootSplash] = useState(true);
+  // Version web : l'app suit la zone visible quand le clavier s'ouvre.
+  useEffect(() => installVisualViewportFix(), []);
 
   if (showBootSplash) {
     return <SplashScreen onFinish={() => setShowBootSplash(false)} />;

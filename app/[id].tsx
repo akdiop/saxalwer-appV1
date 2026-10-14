@@ -38,6 +38,7 @@ import {
 } from '../lib/datalab';
 import { confirmAction } from '../utils/confirm';
 import { saveMyFiche } from '../utils/myFiches';
+import { hasMythMarkers, splitMythMarkers } from '../utils/mythMarkers';
 import { getFicheHighlight } from '../data/ficheHighlights';
 import { getFaithCrossLink } from '../data/faithCrossLinks';
 
@@ -708,8 +709,30 @@ export default function ArticleDetailScreen() {
                   <Text style={[styles.headingText, index > 0 && styles.headingSpaced]}>{text}</Text>
                 )}
 
-                {section.type === 'text' && !!text && (
+                {section.type === 'text' && !!text && !hasMythMarkers(text) && (
                   <GlossaryText text={text} language={language} style={styles.paragraphText} allowedTerms={glossaryAllowed[index]?.text} showInlineDefinitions={showInlineDefinitions} />
+                )}
+
+                {/* Paires mythe / réalité : icônes de l'app à la place de ❌ / ✅. */}
+                {section.type === 'text' && !!text && hasMythMarkers(text) && (
+                  <View style={styles.mythList}>
+                    {splitMythMarkers(text).map((segment, i) => (
+                      <View
+                        key={i}
+                        style={[styles.mythRow, segment.kind === 'myth' && i > 0 && styles.mythRowSpaced]}
+                      >
+                        {segment.kind !== 'plain' ? (
+                          <Ionicons
+                            name={segment.kind === 'myth' ? 'close-circle' : 'checkmark-circle'}
+                            size={22}
+                            color={segment.kind === 'myth' ? BASE.terracotta : BASE.deepGreen}
+                            style={styles.mythIcon}
+                          />
+                        ) : null}
+                        <GlossaryText text={segment.text} language={language} style={[styles.paragraphText, styles.mythText]} allowedTerms={glossaryAllowed[index]?.text} showInlineDefinitions={showInlineDefinitions} />
+                      </View>
+                    ))}
+                  </View>
                 )}
 
                 {section.type === 'list' && adaptedItems.length > 0 && (
@@ -1251,6 +1274,11 @@ const styles = StyleSheet.create({
     lineHeight: 28,
     color: BASE.cocoa,
   },
+  mythList: { gap: 8 },
+  mythRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
+  mythRowSpaced: { marginTop: 12 },
+  mythIcon: { marginTop: 3 },
+  mythText: { flex: 1 },
   listWrap: {
     gap: 12,
   },
