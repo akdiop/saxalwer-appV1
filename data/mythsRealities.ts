@@ -159,4 +159,220 @@ export const MYTHS_REALITIES: MythOrRealityCard[] = [
 		explanationWo:
 			"Jokkale plaquette yi ngir yéene walla wàcce fajar, jëf la ñu xam te amul jamp ak pilule yu bare. Gën na la wax ko ak doktoor ngir wóoral ne jubluji na ak sa pilule.",
 	},
+	{
+		id: 13,
+		category: 'Grossesse',
+		categoryWo: 'Gatt',
+		statementFr: 'Une femme enceinte doit manger pour deux.',
+		statementWo: 'Jigéen ju ëmb war na lekk ni ñaari nit.',
+		verdict: 'mythe',
+		explanationFr:
+			"Les besoins augmentent un peu, surtout à partir du deuxième trimestre, mais pas du double. C'est surtout la qualité qui compte : légumes, fruits, protéines, aliments riches en fer, et les compléments prescrits pendant les consultations.",
+		explanationWo:
+			"Soxla yi dañuy yokku tuuti, rawatina ci ñetti weer yu ñaareel yi, waaye duñu ñaar-fukki yoon. Li gën a am solo mooy lu baax : légumes, doom-garab, protéines, lu bare fer, ak garab yi ñu la bind ci consultations yi.",
+	},
+	{
+		id: 14,
+		category: 'Grossesse',
+		categoryWo: 'Gatt',
+		statementFr: 'Les consultations prénatales sont utiles même quand tout va bien.',
+		statementWo: 'Consultations prénatales yi am nañu njariñ su lépp baaxee sax.',
+		verdict: 'realite',
+		explanationFr:
+			"Beaucoup de problèmes de grossesse (anémie, tension trop haute, infections) ne donnent pas de signes au début. Les consultations régulières permettent de les repérer tôt et de préparer l'accouchement.",
+		explanationWo:
+			"Jafe-jafe yu bare ci gatt (anémie, tension bu kawe, jangoro) duñu wone dara ci njëlbéen. Consultations yu toppante mën nañu leen gis ci teel te waajal wàcc gi.",
+	},
+	{
+		id: 15,
+		category: 'Grossesse',
+		categoryWo: 'Gatt',
+		statementFr: "Pendant la grossesse, il faut éviter toute activité physique.",
+		statementWo: 'Ci diggante gatt, war nga bàyyi yëngu yépp.',
+		verdict: 'mythe',
+		explanationFr:
+			"Sauf avis contraire d'une professionnelle, une activité douce comme la marche est bénéfique : elle aide le sommeil, la circulation et le moral. Il faut éviter les efforts violents et s'arrêter en cas de douleur, de saignement ou de malaise.",
+		explanationWo:
+			"Su doktoor waxul leneen, yëngu bu woyof ni dox am na njariñ : dafay dimbali nelaw, deret ak xel. Bàyyil liggéey yu metti te taxawal su amee metit, deret walla xel mu tiis.",
+	},
+	{
+		id: 16,
+		category: 'Allaitement & post-partum',
+		categoryWo: 'Nàmp & ginnaaw wàcc',
+		statementFr: "Tant qu'on allaite, on ne peut pas retomber enceinte.",
+		statementWo: 'Bu ngay nàmpal, mënuloo ëmbaat.',
+		verdict: 'mythe',
+		explanationFr:
+			"L'allaitement ne protège que sous des conditions précises : bébé de moins de 6 mois, allaitement exclusif jour et nuit, et pas de retour des règles. En dehors de ces conditions, une grossesse est possible : mieux vaut en parler pour choisir une contraception compatible.",
+		explanationWo:
+			"Nàmp dafay aar rekk su ñu am ay sart : xale bu amagul 6 weer, nàmp rekk guddi ak bëccëg, te fajar delluwul. Su loolu amul, mën nga ëmb : gën na nga wax ko ngir tànn contraception bu méngoo ak nàmp.",
+	},
+	{
+		id: 17,
+		category: 'Allaitement & post-partum',
+		categoryWo: 'Nàmp & ginnaaw wàcc',
+		statementFr: "Se sentir triste après l'accouchement montre qu'on est une mauvaise mère.",
+		statementWo: 'Naqar ginnaaw wàcc dafay wone ne yaay ju bon nga.',
+		verdict: 'mythe',
+		explanationFr:
+			"Les jours qui suivent la naissance, beaucoup de mères ont des pleurs et des moments de tristesse. Si cela dure plus de deux semaines ou devient lourd, cela peut être une dépression du post-partum : elle n'a rien à voir avec l'amour pour son enfant, et elle se soigne.",
+		explanationWo:
+			"Ci fan yi topp wàcc, yaay yu bare dañuy jooy te tiis. Su yàggee ñaari ayu-bés walla mu diis, mën na doon dépression du post-partum : lenn bokku ci mbëggeel ci sa doom, te dañu koy faj.",
+	},
+	{
+		id: 18,
+		category: 'Dépistage',
+		categoryWo: 'Seetlu',
+		statementFr: "Le dépistage du cancer du col n'est utile que si l'on a des symptômes.",
+		statementWo: 'Seetlu cancer du col am na njariñ rekk su am màndarga.',
+		verdict: 'mythe',
+		explanationFr:
+			"Le cancer du col évolue longtemps sans aucun signe. Le dépistage sert justement à trouver des lésions avant qu'elles ne deviennent un cancer. Il se fait à partir de l'âge recommandé, même quand on se sent bien.",
+		explanationWo:
+			"Cancer du col dafay yàgg te du wone dara. Seetlu bi mooy gis lu bon bala muy doon cancer. Dañu koy def bu nga tollee ci at mi ñu digal, su nga wéree sax.",
+	},
+	{
+		id: 19,
+		category: 'Dépistage',
+		categoryWo: 'Seetlu',
+		statementFr: 'Le vaccin contre le HPV aide à prévenir le cancer du col de l’utérus.',
+		statementWo: 'Vaccin HPV mën na aar ci cancer du col.',
+		verdict: 'realite',
+		explanationFr:
+			"Il protège contre les types de HPV responsables de la plupart des cancers du col. Il est plus efficace avant les premiers rapports, c'est pourquoi il est proposé aux jeunes filles. Il ne remplace pas le dépistage à l'âge adulte.",
+		explanationWo:
+			"Dafay aar ci xeeti HPV yi gën a jur cancer du col. Gën na doole bala jaboot yu jëkk, moo tax ñuy ko jox janq yi. Du wuutu seetlu bi bu nga magee.",
+	},
+	{
+		id: 20,
+		category: 'Seins',
+		categoryWo: 'Ween',
+		statementFr: 'Une boule dans le sein, c’est forcément un cancer.',
+		statementWo: 'Benn bit ci ween, cancer la war a doon.',
+		verdict: 'mythe',
+		explanationFr:
+			"La plupart des boules du sein sont bénignes (kystes, fibroadénomes). Mais toute boule nouvelle, ou tout changement de la peau ou du mamelon, doit être montrée à une professionnelle sans attendre : c'est elle qui peut faire la différence.",
+		explanationWo:
+			"Li ëpp ci bit yi ci ween duñu cancer. Waaye bit bu bees, walla soppiku ci der walla ci bopp ween, war nga ko won doktoor te bul xaar : moom moo mën a xam lan la.",
+	},
+	{
+		id: 21,
+		category: 'Contraception',
+		categoryWo: 'Contraception',
+		statementFr: 'La contraception hormonale rend stérile.',
+		statementWo: 'Contraception hormonale dafay tax jigéen du am doom.',
+		verdict: 'mythe',
+		explanationFr:
+			"La fertilité revient après l'arrêt de la pilule, de l'implant ou du DIU. Après l'injection, le retour peut prendre quelques mois de plus, mais il n'y a pas de stérilité causée par ces méthodes.",
+		explanationWo:
+			"Mën nga am doom ginnaaw bu nga bàyyee pilule, implant walla DIU. Ginnaaw piqûre bi, mën na yàgg ay weer, waaye contraception yii duñu tax nga ñàkk doom.",
+	},
+	{
+		id: 22,
+		category: 'Infections & IST',
+		categoryWo: 'Jangoro & IST',
+		statementFr: 'Le préservatif est la seule contraception qui protège aussi des IST.',
+		statementWo: 'Préservatif kese la contraception buy aar itam ci IST.',
+		verdict: 'realite',
+		explanationFr:
+			"Le préservatif, masculin ou féminin, est la seule méthode qui protège à la fois d'une grossesse et des infections sexuellement transmissibles, dont le VIH. On peut l'associer à une autre contraception.",
+		explanationWo:
+			"Préservatif, bu góor walla bu jigéen, mooy fexe kese buy aar ci gatt ak ci IST, ak VIH itam. Mën nga ko boole ak beneen contraception.",
+	},
+	{
+		id: 23,
+		category: 'Infections & IST',
+		categoryWo: 'Jangoro & IST',
+		statementFr: 'On peut avoir une IST sans aucun symptôme.',
+		statementWo: 'Mën nga am IST te dara feeñul.',
+		verdict: 'realite',
+		explanationFr:
+			"Plusieurs IST, comme la chlamydia, passent souvent inaperçues mais peuvent abîmer les trompes et gêner une future grossesse. Un dépistage est utile après un rapport à risque ou avant d'arrêter le préservatif avec un partenaire.",
+		explanationWo:
+			"Ay IST yu bare, ni chlamydia, duñu feeñ waaye mën nañu yàq trompes yi te jafe-jafal gatt ci kanam. Seetlu am na njariñ ginnaaw jaboot bu am jamp walla bala ngay bàyyi préservatif.",
+	},
+	{
+		id: 24,
+		category: 'Cycle & règles',
+		categoryWo: 'Weer & Fajar',
+		statementFr: 'Un cycle normal dure toujours exactement 28 jours.',
+		statementWo: 'Weer bu baax dafay am 28 fan rekk.',
+		verdict: 'mythe',
+		explanationFr:
+			"Un cycle compris environ entre 21 et 35 jours est considéré comme normal chez l'adulte, et il peut varier d'un mois à l'autre. Ce qui doit alerter, ce sont des changements importants ou des saignements entre les règles.",
+		explanationWo:
+			"Weer bu am diggante 21 ak 35 fan, ñu ngi ko jàppe ni lu baax ci jigéen ju mag, te mën na soppiku weer ci weer. Li war a tiital mooy soppiku yu réy walla deret ci diggante fajar yi.",
+	},
+	{
+		id: 25,
+		category: 'Cycle & règles',
+		categoryWo: 'Weer & Fajar',
+		statementFr: 'Pendant les règles, on peut se laver et bouger normalement.',
+		statementWo: 'Ci diggante fajar, mën nga sangu te yëngu ni nga baaxoo.',
+		verdict: 'realite',
+		explanationFr:
+			"Se laver pendant les règles est recommandé pour le confort et l'hygiène, et l'activité physique peut même soulager les douleurs. Il n'y a pas de danger à prendre une douche ou à faire du sport.",
+		explanationWo:
+			"Sangu ci diggante fajar dañu ko digal ngir nga dal te set, te yëngu mën na wàññi metit. Amul benn jamp ci sangu walla def sport.",
+	},
+	{
+		id: 26,
+		category: 'Vulve & santé intime',
+		categoryWo: 'Wér-gu-séqoo',
+		statementFr: 'Les douches vaginales et les produits pour « resserrer » le vagin sont bons pour la santé.',
+		statementWo: 'Sangu biir ak garab yu « tëj » ndox mu jigéen am nañu njariñ.',
+		verdict: 'mythe',
+		explanationFr:
+			"Le vagin se nettoie seul. Les douches internes, les produits asséchants ou « resserrants » abîment la flore protectrice et augmentent le risque d'infections et d'irritations. L'eau claire sur l'extérieur suffit.",
+		explanationWo:
+			"Ndox mu jigéen dafay set boppam. Sangu biir, garab yuy wow walla yuy « tëj » dañuy yàq li koy aar te yokk jamp jangoro ak xaw. Ndox mu set ci biti doy na.",
+	},
+	{
+		id: 27,
+		category: 'Ménopause',
+		categoryWo: 'Ménopause',
+		statementFr: 'Après la ménopause, des saignements ne sont pas inquiétants.',
+		statementWo: 'Ginnaaw ménopause, deret du lu war a tiital.',
+		verdict: 'mythe',
+		explanationFr:
+			"Tout saignement qui survient après la ménopause (plus d'un an sans règles) doit être signalé à une professionnelle. Le plus souvent la cause est bénigne, mais il faut la vérifier.",
+		explanationWo:
+			"Deret bu nekk bu feeñ ginnaaw ménopause (lu ëpp benn at te amul fajar) war nga ko wax doktoor. Li ëpp sabab bi du dara, waaye war nañu ko seetlu.",
+	},
+	{
+		id: 28,
+		category: 'Fertilité & désir de grossesse',
+		categoryWo: 'Am doom',
+		statementFr: "Si un couple n'arrive pas à avoir d'enfant, c'est forcément à cause de la femme.",
+		statementWo: 'Su ñaari-ñaari amul doom, jigéen ji moo ko sabab.',
+		verdict: 'mythe',
+		explanationFr:
+			"Les difficultés à concevoir peuvent venir de l'homme, de la femme, des deux, ou rester inexpliquées. Un bilan concerne donc les deux partenaires.",
+		explanationWo:
+			"Jafe-jafe ci am doom mën na jóge ci góor gi, ci jigéen ji, ci ñoom ñaar, walla ñu xamul sabab bi. Moo tax seetlu bi dafay jëm ci ñoom ñaar.",
+	},
+	{
+		id: 29,
+		category: 'Sexualité',
+		categoryWo: 'Séy',
+		statementFr: 'La douleur pendant les rapports est normale, il faut la supporter.',
+		statementWo: 'Metit ci jaboot lu baax la, war nga ko muñ.',
+		verdict: 'mythe',
+		explanationFr:
+			"Une douleur pendant ou après les rapports n'est pas un passage obligé. Elle peut venir d'une infection, d'une sécheresse, d'une endométriose ou d'autres causes qui se soignent : c'est une raison de consulter.",
+		explanationWo:
+			"Metit ci jaboot walla ginnaaw du lu war. Mën na jóge ci jangoro, ci wow, ci endométriose walla yeneen sabab yu ñuy faj : sabab la ngir dem doktoor.",
+	},
+	{
+		id: 30,
+		category: 'Pertes vaginales',
+		categoryWo: 'Dénd ci ndox mu jigéen',
+		statementFr: 'Des pertes qui changent d’odeur ou de couleur, avec des démangeaisons, méritent une consultation.',
+		statementWo: 'Dénd yu soppi xet walla melo, ak xaw, war nga ko won doktoor.',
+		verdict: 'realite',
+		explanationFr:
+			"Des pertes claires ou blanchâtres sans odeur forte sont normales. Un changement net d'odeur, de couleur ou de texture, avec démangeaisons ou brûlures, peut signaler une infection facile à traiter.",
+		explanationWo:
+			"Dénd yu leer walla yu weex te amul xet bu réy, lu baax la. Su xet, melo walla nuróoy bi soppikoo, ak xaw walla tàng, mën na doon jangoro bu yomb a faj.",
+	},
 ];
