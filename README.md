@@ -28,28 +28,119 @@ En cas d’urgence au Sénégal :
 - **Sapeurs-pompiers : 18** ;
 - **Police secours : 17**.
 
-## Fonctionnalités principales
+## Fonctionnalités
 
-- Accueil personnalisé.
-- Bibliothèque santé.
-- Assistant conversationnel.
-- Orientation santé non diagnostique.
-- Orientation sensible intégrant tabous, normes sociales et contraintes d’accès aux soins.
-- Mode discret.
-- Mode écouter.
-- Mode guidé / mode complet.
-- Suivi du cycle.
-- Journal intime.
-- Calendrier santé.
-- Carte des structures de santé au Sénégal.
-- Annuaire de professionnelles et professionnels de santé.
-- Pages juridiques : CGU, politique de confidentialité, mentions légales, avertissement médical.
+### S’informer
+- Bibliothèque santé (articles en français et en wolof, lecture audio), glossaire, fiches synthétiques.
+- Assistant conversationnel, avec détection prioritaire des situations de crise et des violences.
+- Jeux d’apprentissage : Mythe ou réalité (30 cartes, débloquées par tours de 10 puis 5), Devine le mot, scénarios, réflexes symptômes.
+- « Suis-je seule ? » : expériences souvent tues, sans statistiques non sourcées.
+- Mon apprentissage : articles lus, fiches, quiz et mots appris.
+
+### S’orienter et se soigner
+- Orientation santé non diagnostique et orientation sensible (tabous, normes sociales, contraintes d’accès aux soins).
+- Mon prochain pas, niveau d’attention, historique d’orientation.
+- Préparer ma consultation et mes questions (fiche PDF partageable).
+- Ma consultation : « Je ne suis pas prête », « Pourquoi je n’ai pas consulté » (barrières aux soins et pistes concrètes), « Après ma consultation » (notes).
+- Carte des structures de santé et annuaire de professionnelles et professionnels de santé (identité vérifiée signalée).
+- Écran urgence, soutien et écoute, mise en lien avec les Bajenu Gox.
+
+### Suivre et prendre soin de soi
+- Suivi du cycle, de la grossesse et de la contraception ; calendrier santé.
+- Journal intime, protégeable par le code de l’application.
+- Notes vocales gardées sur le téléphone (journal et notes de consultation), pour celles qui préfèrent parler ou ne savent pas écrire.
+- Objectifs santé avec rappels neutres, réseau de confiance (jusqu’à trois proches).
+- Programme Graines (récompenses non monétaires, tirage mensuel) et Mes réussites.
+
+### Confidentialité au quotidien
+- Mode discret, masquage rapide, verrouillage par code.
+- Notifications neutres par défaut sur l’écran verrouillé.
+- Mode simplifié / mode complet, mode écouter, interface en français et en wolof.
 
 ## Confidentialité et données
 
-SaxalWér applique une logique de minimisation des données. La version actuelle privilégie les préférences locales et les données de démonstration. Aucune donnée de santé sensible ou nominative ne doit être collectée sans consentement explicite et cadre spécifique.
+SaxalWér applique une logique de minimisation des données.
+
+- **Sur le téléphone** : les données de santé et de situation (journal, cycle, grossesse, profil, orientation, notes de consultation, objectifs, réseau de confiance) sont enregistrées **chiffrées** (`utils/secureStorage.ts`). Les notes vocales restent dans le dossier privé de l’application et ne sont jamais envoyées, sauf transcription demandée explicitement.
+- **Consentement** : versionné et redemandé quand la notice change ; choix détaillés dans « Mes choix de confidentialité » (assistante IA, statistiques anonymes, recommandations de santé publique, recherche).
+- **Assistante IA** : seuls le message (nettoyé des coordonnées), l’étape de vie et quelques réglages sont transmis ; le profil de santé reste sur le téléphone.
+- **Effacer mes données** : supprime toutes les données locales, les rappels programmés et le compte anonyme côté serveur.
+- **Sauvegarde** : export volontaire, non chiffré, après confirmation. Les barrières aux soins et le questionnaire sensible n’y figurent jamais.
 
 Les données personnelles ne doivent jamais être vendues, louées ou cédées à des annonceurs ou partenaires commerciaux.
+
+## Démarche scientifique
+
+SaxalWér vise à devenir un **laboratoire de données agrégées** au service de la santé des femmes : rendre visibles, chiffres à l’appui, les besoins et les freins à l’accès aux soins, pour la recherche et des recommandations aux décideurs (policy briefs) en santé sexuelle et reproductive.
+
+- Seuls des totaux anonymes sont analysés, jamais des données individuelles.
+- Tout repose sur l’accord explicite des utilisatrices, désactivé par défaut et révocable.
+- Toute étude auprès des utilisatrices passe d’abord par une validation éthique.
+
+La collecte du Data Lab est actuellement **désactivée** (`DATALAB_ENABLED = false` dans `lib/datalab/index.ts`). Avant toute exploitation pour des recommandations de politiques publiques, la politique de confidentialité et la déclaration à la CDP doivent couvrir cette finalité. Voir `docs/datalab/`.
+
+## Stack technique
+
+- **Application** : Expo SDK 55, React Native 0.83, React 19, TypeScript, Expo Router.
+- **Backend** : Supabase (Postgres avec RLS, Edge Functions Deno, session anonyme).
+- **Web** : export Expo hébergé sur Vercel.
+- **Suivi d’erreurs** : Sentry (données sensibles filtrées avant envoi).
+
+## Installation
+
+```bash
+npm install
+cp .env.example .env   # puis renseigner les variables EXPO_PUBLIC_*
+```
+
+Variables publiques utilisées : `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY` (ou `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`), `EXPO_PUBLIC_SUPABASE_PROJECT_ID`, `EXPO_PUBLIC_SENTRY_DSN`. Aucune clé secrète ne doit figurer dans l’application ni dans le dépôt.
+
+## Commandes
+
+| Commande | Rôle |
+| --- | --- |
+| `npm start` | Serveur de développement Expo |
+| `npm run web` / `npm run android` / `npm run ios` | Lancer sur une plateforme |
+| `npm test` | Tests Jest |
+| `npm run lint` | ESLint |
+| `npx tsc --noEmit` | Vérification des types |
+| `npm run build` | Export web dans `dist/` |
+| `npm run preview` | Servir le build web localement |
+| `npm run build:preview` | Build EAS de prévisualisation (iOS et Android) |
+| `npm run submit:ios` / `npm run submit:android` | Soumission aux stores |
+| `npm run sync:datalab` | Recopier `lib/datalab` vers `supabase/functions/_shared/datalab` |
+| `npm run generate:audio` | Générer les pistes audio des contenus |
+
+## Déploiement
+
+**Web (Vercel)** : commande de build `npm run build`, dossier de sortie `dist` (voir `vercel.json`, qui définit aussi les en-têtes de sécurité).
+
+**Mobile** : builds et mises à jour via EAS.
+
+**Edge Functions** (`supabase/functions/`) : `chat-assistant`, `transcribe-audio`, `notify-new-entry`, `run-raffle-draw`, `community`, `submit-airtable-feedback`, `send-email-notification`, `datalab-ingest`, `datalab-airtable-sync`. Les fonctions `datalab-*` sont préparatoires et ne doivent pas être déployées sans validation. Déploiement : `supabase functions deploy <nom>`.
+
+## Structure
+
+```text
+app/            Routes Expo Router
+screens/        Écrans (rendus par les routes)
+components/     Composants réutilisables
+context/        État global (préférences, suivi, graines)
+hooks/          Hooks partagés
+data/           Contenus éducatifs (articles, mythes, barrières aux soins…)
+utils/          Logique métier pure, stockage chiffré, notifications
+lib/            Data Lab, recherche, scores
+constants/      Couleurs, thème
+supabase/       Edge Functions et migrations
+scripts/        Outils de développement
+__tests__/      Tests Jest
+docs/           Documentation (sécurité, Data Lab, conception)
+assets/         Images et logo
+```
+
+## Contenus à faire relire
+
+Les textes en wolof et les nouveaux contenus médicaux (cartes Mythe ou réalité, pistes face aux barrières aux soins, idées d’objectifs) doivent être relus par une locutrice native et par une professionnelle de santé avant une diffusion large.
 
 ## Identité visuelle
 
@@ -71,58 +162,9 @@ Typographies de référence :
 
 L’univers visuel doit rester sobre, intime, africain, non hypersexualisé et non médicalisé de manière froide.
 
-## Installation
-
-```bash
-npm install
-```
-
-## Développement web
-
-```bash
-npm run web
-```
-
-## Build web
-
-```bash
-npm run build
-```
-
-## Preview du build
-
-```bash
-npm run preview
-```
-
-## Déploiement Vercel
-
-Build command :
-
-```bash
-npm run build
-```
-
-Output directory :
-
-```text
-dist
-```
-
-## Structure simplifiée
-
-```text
-app/            Routes Expo Router
-components/     Composants réutilisables
-context/        État global et préférences
-data/           Contenus éducatifs et données mockées
-utils/          Logiques d’orientation et personnalisation
-assets/         Images et logo
-```
-
 ## Statut
 
-Version de travail officielle basée sur la V1 préférée, avec intégration progressive du référentiel final SaxalWér 2026.
+Version de travail officielle, en phase de test avec les premières utilisatrices, avec intégration progressive du référentiel final SaxalWér 2026.
 
 ## Propriété intellectuelle
 
