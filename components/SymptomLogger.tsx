@@ -11,6 +11,7 @@ import {
 
 import type { SymptomEntry, SymptomId } from "../context/appcontext";
 import { useApp } from "../context/appcontext";
+import { SYMPTOM_TIPS } from "../data/symptomTips";
 import { SYMPTOM_DEFINITIONS } from "../utils/cyclesymptoms";
 
 const C = {
@@ -202,6 +203,27 @@ export function SymptomLogger({
 
                       {isSelected && isExpanded ? (
                         <View style={styles.expandedWrap}>
+                          {/* Un mot qui rassure, des gestes simples, et quand consulter. */}
+                          <View style={styles.tipCard}>
+                            <Text style={styles.tipReassure}>
+                              {wo ? SYMPTOM_TIPS[symptom.id].reassureWo : SYMPTOM_TIPS[symptom.id].reassureFr}
+                            </Text>
+                            <Text style={styles.tipHeading}>{wo ? "Li mën a dimbali" : "Ce qui peut aider"}</Text>
+                            {(wo ? SYMPTOM_TIPS[symptom.id].helpWo : SYMPTOM_TIPS[symptom.id].helpFr).map((tip) => (
+                              <View key={tip} style={styles.tipRow}>
+                                <Feather name="check" size={14} color={C.deepGreen} style={styles.tipIcon} />
+                                <Text style={styles.tipText}>{tip}</Text>
+                              </View>
+                            ))}
+                            <View style={styles.tipConsult}>
+                              <Feather name="alert-circle" size={14} color={C.copper} style={styles.tipIcon} />
+                              <Text style={styles.tipConsultText}>
+                                <Text style={styles.tipConsultLabel}>{wo ? "Kañ laa wara seetlu : " : "Quand consulter : "}</Text>
+                                {wo ? SYMPTOM_TIPS[symptom.id].consultWo : SYMPTOM_TIPS[symptom.id].consultFr}
+                              </Text>
+                            </View>
+                          </View>
+
                           <Text style={styles.intensityLabel}>{wo ? "Metit li :" : "Intensité :"}</Text>
                           <View style={styles.intensityRow}>
                             {[
@@ -420,6 +442,21 @@ const styles = StyleSheet.create({
     marginLeft: 36,
     gap: 8,
   },
+  tipCard: {
+    gap: 6,
+    padding: 12,
+    marginBottom: 12,
+    borderRadius: 14,
+    backgroundColor: `${C.deepGreen}0D`,
+  },
+  tipReassure: { fontSize: 15, lineHeight: 21, color: C.deepGreen, fontWeight: "600" },
+  tipHeading: { fontSize: 13, fontWeight: "700", color: C.copper, letterSpacing: 0.4, marginTop: 4 },
+  tipRow: { flexDirection: "row", alignItems: "flex-start", gap: 8 },
+  tipIcon: { marginTop: 3 },
+  tipText: { flex: 1, fontSize: 15, lineHeight: 21, color: C.cacao },
+  tipConsult: { flexDirection: "row", alignItems: "flex-start", gap: 8, marginTop: 6 },
+  tipConsultText: { flex: 1, fontSize: 14, lineHeight: 20, color: C.cacao },
+  tipConsultLabel: { fontWeight: "700", color: C.copper },
   intensityLabel: {
     fontSize: 11,
     color: `${C.cacao}99`,
