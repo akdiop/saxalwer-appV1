@@ -13,7 +13,7 @@ import {
   useWindowDimensions,
 } from 'react-native';
 
-import { SaxalHeroCard, SaxalPage, SaxalPageHeading } from '../components/ui/SaxalPage';
+import { SaxalPage, SaxalPageHeading } from '../components/ui/SaxalPage';
 import { colors } from '../constants/colors';
 import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
@@ -323,34 +323,6 @@ export default function CalendrierScreen() {
             }
           />
 
-          <SaxalHeroCard
-            badge={wo ? 'Rendez-vous ak cycle' : 'Rendez-vous et cycle'}
-            title={
-              wo
-                ? 'Wone sa bopp lu am solo, du ci xacc'
-                : 'Voir l’essentiel sans perdre la douceur du parcours'
-            }
-            description={
-              wo
-                ? 'Jox nañu ko benn nataal bu gën a xel, bu mel ni site bi: lees, leer, te xam ne dafa sutura.'
-                : 'Le calendrier garde ses fonctions pratiques, mais il adopte maintenant le langage du site: plus d’air, plus de lisibilite, plus de confiance.'
-            }
-            footer={
-              <View style={styles.heroMetaRow}>
-                <View style={styles.heroMetaPill}>
-                  <Text style={styles.heroMetaLabel}>Mois</Text>
-                  <Text style={styles.heroMetaText}>{formatMonthYear(currentDate)}</Text>
-                </View>
-
-                <View style={styles.heroMetaPill}>
-                  <Text style={styles.heroMetaLabel}>Mode</Text>
-                  <Text style={styles.heroMetaText}>
-                    {discreteMode ? 'Discret actif' : 'Affichage ouvert'}
-                  </Text>
-                </View>
-              </View>
-            }
-          />
 
           <View style={[styles.dashboardGrid, isWide && styles.dashboardGridWide]}>
             <View style={styles.calendarColumn}>
@@ -839,33 +811,6 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(166,93,64,0.14)',
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  heroMetaRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 10,
-  },
-  heroMetaPill: {
-    minWidth: 150,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    borderRadius: 18,
-    backgroundColor: 'rgba(255,255,255,0.08)',
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.12)',
-    gap: 3,
-  },
-  heroMetaLabel: {
-    fontSize: 10,
-    letterSpacing: 1,
-    textTransform: 'uppercase',
-    fontWeight: '700',
-    color: 'rgba(255,255,255,0.6)',
-  },
-  heroMetaText: {
-    fontSize: 15,
-    color: colors.white,
-    fontWeight: '600',
   },
   dashboardGrid: {
     gap: 18,
