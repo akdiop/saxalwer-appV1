@@ -559,10 +559,10 @@ Deno.serve(async (request) => {
     // Palier gratuit Gemini très instable en ce moment (cf. commentaire sur
     // resolveAiConfig) : un quota épuisé (429) ou un modèle surchargé ou
     // indisponible (500, 502, 503, 504 : « high demand ») sur le modèle
-    // principal déclenche un unique essai sur le modèle de secours avant
+    // principal fait essayer les modèles de secours, dans l'ordre, avant
     // d'abandonner, plutôt que de faire retomber la cliente sur le triage
-    // local alors qu'une vraie réponse Gemini reste possible.
-    // 404 : modèle de secours retiré, on tente le suivant.
+    // local alors qu'une vraie réponse Gemini reste possible. Un 404 (modèle
+    // de secours retiré) passe aussi au suivant.
     const RETRYABLE = [429, 500, 502, 503, 504];
     if (!aiResponse.ok && RETRYABLE.includes(aiResponse.status)) {
       for (const fallbackModel of fallbackModels) {
