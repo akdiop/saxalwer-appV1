@@ -1,6 +1,8 @@
-import { Analytics } from '@vercel/analytics/react';
+import '../lib/sentry';
+
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import ConsentedWebAnalytics from '../components/ConsentedWebAnalytics';
 import { ActionTrackingProvider } from '../context/ActionTrackingContext';
 import { AppProvider } from '../context/appcontext';
 import { OnboardingProvider } from '../context/OnboardingContext';
@@ -15,8 +17,10 @@ export default function Layout() {
         <AppProvider>
           <OnboardingProvider>
             <ActionTrackingProvider>
-              <RootLayout />
-              <Analytics />
+              <SeedsProvider>
+                <RootLayout />
+              </SeedsProvider>
+              <ConsentedWebAnalytics />
             </ActionTrackingProvider>
           </OnboardingProvider>
         </AppProvider>
