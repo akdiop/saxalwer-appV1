@@ -151,7 +151,9 @@ export default function QuickHideOverlay() {
         onPress={quickHideActive ? handlePressReveal : () => setQuickHideActive(true)}
         style={({ pressed }) => [
           styles.fab,
-          { bottom: BOTTOM_NAV_HEIGHT + insets.bottom + 16 },
+          // Sur l'Assistant, le bouton remonte au-dessus de la zone de saisie
+          // pour ne pas cacher le bouton Envoyer.
+          { bottom: BOTTOM_NAV_HEIGHT + insets.bottom + (segments[0] === 'chat' ? 96 : 16) },
           pressed && styles.fabPressed,
         ]}
       >

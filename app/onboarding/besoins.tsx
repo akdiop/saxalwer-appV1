@@ -18,6 +18,8 @@ import NeedCard from '../../components/onboarding/NeedCard';
 import StepIndicator from '../../components/onboarding/StepIndicator';
 import { useApp } from '../../context/appcontext';
 import { useOnboarding } from '../../context/OnboardingContext';
+import type { PersonalizationContext } from '../../context/appcontext';
+import { deriveGoalsFromNeeds } from '../../utils/onboardingGoals';
 
 type NeedOption = {
   label: string;
@@ -119,7 +121,17 @@ const NEED_OPTIONS: NeedOption[] = [
 export default function BesoinsScreen() {
   const router = useRouter();
   const { age, needs, toggleNeed, navigationDirection, setNavigationDirection } = useOnboarding();
-  const { language } = useApp();
+  const {
+    language,
+    personalization,
+    setAge,
+    setNeeds,
+    setGoals,
+    setLifeSituation,
+    setPersonalization,
+    updateUserProfile,
+    completeOnboarding,
+  } = useApp();
   const wo = language === 'wo';
   const screenWidth = Dimensions.get('window').width;
   const translateX = useRef(new Animated.Value(0)).current;
@@ -150,14 +162,29 @@ export default function BesoinsScreen() {
     });
   };
 
+  // Dernière étape : l'objectif se déduit des besoins (le premier choisi est
+  // l'objectif principal). Le reste du questionnaire est proposé ensuite par
+  // une tuile sur l'accueil (« Personnalise ton espace »).
   const handleNext = () => {
+    const derived = deriveGoalsFromNeeds(needs);
+    if (age) {
+      setAge(age);
+      setPersonalization({ ...personalization, ageRange: age as PersonalizationContext['ageRange'] });
+    }
+    setNeeds(needs);
+    setGoals(derived.goalIds);
+    setLifeSituation(derived.lifeSituation);
+    if (derived.pregnancyStatus) {
+      updateUserProfile({ pregnancyStatus: derived.pregnancyStatus });
+    }
     setNavigationDirection('forward');
     Animated.timing(translateX, {
       toValue: -screenWidth,
       duration: 400,
       useNativeDriver: true,
     }).start(() => {
-      router.push('/onboarding/objectifs');
+      completeOnboarding();
+      router.replace('/');
     });
   };
 
@@ -165,8 +192,8 @@ export default function BesoinsScreen() {
   const buttonLabel = isDisabled
     ? (wo ? 'Tànnal ci suuf benn soxla' : 'Choisis au moins un besoin')
     : wo
-      ? `Jokkoo (${needs.length} soxla)`
-      : `Continuer (${needs.length} besoin${needs.length > 1 ? 's' : ''})`;
+      ? 'Xool sama bérab'
+      : 'Découvrir mon espace';
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -174,8 +201,8 @@ export default function BesoinsScreen() {
         <View style={styles.headerRow}>
           <BackButton onPress={handleBack} />
           <View style={styles.progressWrap}>
-            <StepIndicator activeStep={2} totalSteps={3} />
-            <Text style={styles.progressLabel}>{wo ? 'ETAP 2 / 3' : 'ÉTAPE 2 / 3'}</Text>
+            <StepIndicator activeStep={2} totalSteps={2} />
+            <Text style={styles.progressLabel}>{wo ? 'ETAP 2 / 2' : 'ÉTAPE 2 / 2'}</Text>
           </View>
           <View style={styles.sideSpace} />
         </View>

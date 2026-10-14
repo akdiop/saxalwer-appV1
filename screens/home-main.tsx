@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Modal, Platform, Pressable, SafeAreaView, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { LifeStagePoster } from '../components/article/LifeStagePoster';
 import AwarenessBanner from '../components/AwarenessBanner';
+import InstallHint from '../components/InstallHint';
 import ScienceInviteCard from '../components/ScienceInviteCard';
 import SeedsHomeCard from '../components/SeedsHomeCard';
 import HamburgerMenu from '../components/HamburgerMenu';
@@ -59,6 +60,7 @@ const QUICK_ACCESS_CATALOG: QuickAccessDef[] = [
   { id: 'urgence', fr: 'Urgence', wo: 'Gaaw', route: '/urgence', icon: 'alert-circle-outline' },
   { id: 'stats-sante', fr: 'Statistiques', wo: 'Limu yaram', route: '/suivi', icon: 'chart-line' },
   { id: 'calendrier', fr: 'Calendrier', wo: 'Kalendriye', route: '/calendrier', icon: 'calendar-month-outline' },
+  { id: 'premieres-regles', fr: 'Premières règles', wo: 'Règles yu jëkk', route: '/premieres-regles', icon: 'flower-outline' },
 ];
 
 // Les tuiles pointant vers le suivi du cycle doivent renvoyer vers le suivi
@@ -628,6 +630,7 @@ export default function HomeMainScreen() {
     sensitiveOrientation,
     dismissedSuggestionCards,
     dismissSuggestionCard,
+    personalization,
   } = useApp();
 
   const voiceInput = useVoiceInput(language === 'wo');
@@ -769,6 +772,12 @@ export default function HomeMainScreen() {
     !userProfile.aboutMe &&
     userProfile.healthConditions.length === 0;
 
+  const isPersonalizationEmpty =
+    !personalization.livingContext &&
+    !personalization.privacyLevel &&
+    !personalization.preferredTone &&
+    !personalization.audioPreference;
+
   const profileHints = useMemo(() => {
     const hints: {
       id: string;
@@ -780,6 +789,19 @@ export default function HomeMainScreen() {
       route: string;
     }[] = [];
 
+    // L'onboarding ne demande que l'âge et les besoins : le reste du
+    // questionnaire (contexte, ton, audio…) se fait ici, quand elle veut.
+    if (isPersonalizationEmpty) {
+      hints.push({
+        id: 'personnaliser-espace',
+        icon: 'tune-variant',
+        title: 'Personnalise ton espace',
+        titleWo: 'Méngale sa bérab',
+        subtitle: 'Quelques questions rapides pour adapter le ton, l’audio et la discrétion. Optionnel.',
+        subtitleWo: 'Ay laaj yu gaaw ngir méngale wax ji, baat bi ak sutura. Du fardo.',
+        route: '/onboarding/personnalisation',
+      });
+    }
     if (isProfileEmpty) {
       hints.push({
         id: 'fill-profile',
@@ -828,8 +850,10 @@ export default function HomeMainScreen() {
       });
     }
 
-    return hints.filter((hint) => !dismissedSuggestionCards.includes(hint.id));
+    // Deux suggestions à la fois au plus, pour ne pas surcharger l'accueil.
+    return hints.filter((hint) => !dismissedSuggestionCards.includes(hint.id)).slice(0, 2);
   }, [
+    isPersonalizationEmpty,
     isProfileEmpty,
     orientationSession?.completedAt,
     sensitiveOrientation?.completedAt,
@@ -1032,32 +1056,53 @@ export default function HomeMainScreen() {
           </View>
         </SensitiveContent>
 
-        {/* Campagne du mois (Octobre rose…) : masquée en mode discret. */}
-        {!discreteMode ? <AwarenessBanner wo={language === 'wo'} /> : null}
+        {/* À propos : une tuile sous « Bonjour », plutôt qu'un écran de plus
+            avant l'accueil. */}
+        <Pressable
+          onPress={() => router.push('/about' as never)}
+          style={styles.communityBanner}
+          accessibilityRole="button"
+        >
+          <View style={styles.communityBannerIcon}>
+            <MaterialCommunityIcons name="account-group-outline" size={22} color={BASE.deepGreen} />
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.communityBannerTitle}>
+              {language === 'wo' ? 'Ci mbir SaxalWér' : 'À propos de SaxalWér'}
+            </Text>
+            <Text style={styles.communityBannerText}>
+              {language === 'wo'
+                ? 'Ñu defar ko ak askan wi, ngir askan wi.'
+                : 'Conçue avec et pour nos communautés.'}
+            </Text>
+          </View>
+          <MaterialCommunityIcons name="chevron-right" size={22} color={BASE.copper} />
+        </Pressable>
 
-        {/* Programme Graines : solde et niveau, accès direct. */}
-        <SeedsHomeCard wo={language === 'wo'} />
+        <InstallHint wo={language === 'wo'} />
 
-        {!discreteMode ? <ScienceInviteCard wo={language === 'wo'} /> : null}
-
-        {!guided ? (
-          <SensitiveContent masked={discreteMode} label="Bannière masquée" style={styles.sensitiveBlock}>
-            <View style={styles.communityBanner}>
-              <View style={styles.communityBannerIcon}>
-                <MaterialCommunityIcons name="account-group-outline" size={20} color={BASE.deepGreen} />
-              </View>
-              <View style={{ flex: 1 }}>
-                <Text style={styles.communityBannerTitle}>Conçue avec et pour nos communautés</Text>
-                <Text style={styles.communityBannerText}>
-                  Une app culturellement ancrée, co-conçue avec les communautés locales pour briser le silence et naviguer les tabous autour de la santé reproductive.
-                </Text>
-                <Pressable onPress={() => router.push('/about' as never)} style={styles.communityBannerLink}>
-                  <Text style={styles.communityBannerLinkText}>En savoir plus</Text>
-                  <MaterialCommunityIcons name="arrow-right" size={14} color={BASE.copper} />
-                </Pressable>
-              </View>
+        {/* 15-17 ans : module « Mes premières règles ». */}
+        {selectedAge === '15-17' && !discreteMode ? (
+          <Pressable
+            onPress={() => router.push('/premieres-regles' as never)}
+            style={styles.communityBanner}
+            accessibilityRole="button"
+          >
+            <View style={styles.communityBannerIcon}>
+              <MaterialCommunityIcons name="flower-outline" size={22} color={BASE.deepGreen} />
             </View>
-          </SensitiveContent>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.communityBannerTitle}>
+                {language === 'wo' ? 'Sama règles yu jëkk' : 'Mes premières règles'}
+              </Text>
+              <Text style={styles.communityBannerText}>
+                {language === 'wo'
+                  ? 'Li nga wara xam, ci lu leer te amul gàcce.'
+                  : 'Tout savoir, simplement et sans gêne.'}
+              </Text>
+            </View>
+            <MaterialCommunityIcons name="chevron-right" size={22} color={BASE.copper} />
+          </Pressable>
         ) : null}
 
         {profileHints.length > 0 ? (
@@ -1100,6 +1145,14 @@ export default function HomeMainScreen() {
             ))}
           </View>
         ) : null}
+
+        {/* Campagne du mois (Octobre rose…) : masquée en mode discret. */}
+        {!discreteMode ? <AwarenessBanner wo={language === 'wo'} /> : null}
+
+        {/* Programme Graines : solde et niveau, accès direct. */}
+        <SeedsHomeCard wo={language === 'wo'} />
+
+        {!discreteMode ? <ScienceInviteCard wo={language === 'wo'} /> : null}
 
         {!guided ? (
           <>
@@ -1562,7 +1615,7 @@ const styles = StyleSheet.create({
     flex: 1,
     // Permet à l'input de rétrécir sur web sans repousser le bouton hors de l'écran.
     minWidth: 0,
-    fontSize: 13,
+    fontSize: 15,
     color: BASE.deepGreen,
     paddingVertical: 0,
     paddingHorizontal: 6,
@@ -1589,7 +1642,7 @@ const styles = StyleSheet.create({
   },
   searchError: {
     color: BASE.terracotta,
-    fontSize: 12,
+    fontSize: 14,
     marginTop: 4,
     marginLeft: 8,
   },
@@ -1616,7 +1669,7 @@ const styles = StyleSheet.create({
   },
   searchSuggestionText: {
     flex: 1,
-    fontSize: 13,
+    fontSize: 15,
     fontWeight: '600',
     color: BASE.cocoa,
   },
@@ -1628,7 +1681,7 @@ const styles = StyleSheet.create({
     maxWidth: 110,
   },
   searchSuggestionThemeText: {
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '700',
     color: BASE.copper,
   },
@@ -1681,7 +1734,7 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   languageButtonText: {
-    fontSize: 12,
+    fontSize: 14,
     fontWeight: '700',
     color: BASE.deepGreen,
   },
@@ -1712,7 +1765,7 @@ const styles = StyleSheet.create({
   },
   badgeCounterText: {
     color: '#FFFFFF',
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '700',
   },
   modeBanner: {
@@ -1732,9 +1785,9 @@ const styles = StyleSheet.create({
   },
   modeBannerText: {
     color: BASE.deepGreen,
-    fontSize: 13,
+    fontSize: 15,
     flex: 1,
-    lineHeight: 18,
+    lineHeight: 21,
   },
   contextCard: {
     backgroundColor: '#FFFFFF',
@@ -1748,9 +1801,9 @@ const styles = StyleSheet.create({
   },
   contextCardText: {
     flex: 1,
-    fontSize: 13,
+    fontSize: 15,
     color: BASE.cocoa,
-    lineHeight: 19,
+    lineHeight: 22,
   },
   sensitiveBlock: {
     position: 'relative',
@@ -1793,7 +1846,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255,255,255,0.1)',
   },
   badgePillText: {
-    fontSize: 12,
+    fontSize: 14,
     fontWeight: '700',
     color: '#FFFFFF',
   },
@@ -1810,7 +1863,7 @@ const styles = StyleSheet.create({
   },
   serenityTickerText: {
     flex: 1,
-    fontSize: 13,
+    fontSize: 15,
     fontWeight: '600',
     color: BASE.deepGreen,
   },
@@ -1827,7 +1880,7 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
   },
   lifeStageBadgeText: {
-    fontSize: 11,
+    fontSize: 13,
     fontWeight: '700',
     letterSpacing: 0.4,
     color: BASE.deepGreen,
@@ -1852,14 +1905,14 @@ const styles = StyleSheet.create({
   },
   hintCardTitle: {
     color: BASE.deepGreen,
-    fontSize: 14,
+    fontSize: 16,
     fontWeight: '700',
     marginBottom: 4,
   },
   hintCardSubtitle: {
     color: BASE.muted,
-    fontSize: 12,
-    lineHeight: 17,
+    fontSize: 14,
+    lineHeight: 20,
     marginBottom: 10,
   },
   hintCardCta: {
@@ -1870,7 +1923,7 @@ const styles = StyleSheet.create({
   },
   hintCardCtaText: {
     color: BASE.copper,
-    fontSize: 13,
+    fontSize: 15,
     fontWeight: '700',
   },
   hintCardClose: {
@@ -1882,7 +1935,8 @@ const styles = StyleSheet.create({
   },
   communityBanner: {
     flexDirection: 'row',
-    gap: 12,
+    alignItems: 'center',
+    gap: 14,
     borderRadius: 24,
     padding: 18,
     backgroundColor: '#FFF8EF',
@@ -1899,25 +1953,14 @@ const styles = StyleSheet.create({
   },
   communityBannerTitle: {
     color: BASE.deepGreen,
-    fontSize: 15,
+    fontSize: 17,
     fontWeight: '700',
-    marginBottom: 6,
+    marginBottom: 4,
   },
   communityBannerText: {
     color: BASE.cocoa,
-    fontSize: 13,
-    lineHeight: 19,
-  },
-  communityBannerLink: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    marginTop: 10,
-  },
-  communityBannerLinkText: {
-    color: BASE.copper,
-    fontSize: 13,
-    fontWeight: '700',
+    fontSize: 15,
+    lineHeight: 21,
   },
   needsPillRow: {
     flexDirection: 'row',
@@ -1948,7 +1991,7 @@ const styles = StyleSheet.create({
   },
   needsPillLabel: {
     flex: 1,
-    fontSize: 13,
+    fontSize: 15,
     fontWeight: '700',
     color: BASE.deepGreen,
   },
@@ -1966,7 +2009,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
   },
   personalizeButtonText: {
-    fontSize: 12,
+    fontSize: 14,
     fontWeight: '700',
     color: BASE.deepGreen,
   },
@@ -2003,7 +2046,7 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   sectionHint: {
-    fontSize: 12,
+    fontSize: 14,
     color: '#8E766A',
     marginTop: 2,
   },
@@ -2020,7 +2063,7 @@ const styles = StyleSheet.create({
     minHeight: 40,
   },
   customizeButtonText: {
-    fontSize: 13,
+    fontSize: 15,
     fontWeight: '600',
     color: BASE.deepGreen,
   },
@@ -2052,9 +2095,9 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   suggestionSubtitle: {
-    fontSize: 13,
+    fontSize: 15,
     color: BASE.cocoa,
-    lineHeight: 18,
+    lineHeight: 21,
   },
   dailyArticleCard: {
     borderRadius: 20,
@@ -2065,7 +2108,7 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   dailyArticleEyebrow: {
-    fontSize: 11,
+    fontSize: 13,
     fontWeight: '700',
     letterSpacing: 0.4,
     textTransform: 'uppercase',
@@ -2079,9 +2122,9 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   dailyArticleDesc: {
-    fontSize: 13,
+    fontSize: 15,
     color: BASE.muted,
-    lineHeight: 18,
+    lineHeight: 21,
   },
   dailyArticleMetaRow: {
     flexDirection: 'row',
@@ -2090,7 +2133,7 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
   dailyArticleMetaText: {
-    fontSize: 12,
+    fontSize: 14,
     color: BASE.muted,
     fontWeight: '600',
   },
@@ -2115,7 +2158,7 @@ const styles = StyleSheet.create({
     borderWidth: 1.5,
   },
   searchButtonText: {
-    fontSize: 12,
+    fontSize: 14,
     fontWeight: '700',
     color: BASE.deepGreen,
   },
@@ -2160,7 +2203,7 @@ const styles = StyleSheet.create({
   },
   quickCardLabel: {
     flex: 1,
-    fontSize: 13,
+    fontSize: 15,
     fontWeight: '600',
     color: BASE.deepGreen,
   },
@@ -2183,8 +2226,8 @@ const styles = StyleSheet.create({
     elevation: 3,
   },
   testimonialQuote: {
-    fontSize: 14,
-    lineHeight: 21,
+    fontSize: 16,
+    lineHeight: 24,
     color: BASE.cocoa,
     fontStyle: 'italic',
   },
@@ -2205,7 +2248,7 @@ const styles = StyleSheet.create({
     paddingVertical: 7,
   },
   testimonialListenText: {
-    fontSize: 13,
+    fontSize: 15,
     fontWeight: '700',
     color: BASE.deepGreen,
   },
@@ -2223,7 +2266,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   testimonialAuthor: {
-    fontSize: 13,
+    fontSize: 15,
     color: BASE.deepGreen,
     fontWeight: '700',
   },
@@ -2231,7 +2274,7 @@ const styles = StyleSheet.create({
     fontSize: 15,
   },
   testimonialMeta: {
-    fontSize: 12,
+    fontSize: 14,
     color: BASE.muted,
     marginTop: 2,
   },
@@ -2256,7 +2299,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 18,
   },
   shareTestimonialText: {
-    fontSize: 14,
+    fontSize: 16,
     fontWeight: '700',
     color: BASE.deepGreen,
   },
@@ -2286,13 +2329,13 @@ const styles = StyleSheet.create({
   sheetSubTitle: {
     marginTop: 10,
     marginBottom: 2,
-    fontSize: 14,
+    fontSize: 16,
     color: BASE.cocoa,
     fontWeight: '700',
   },
   sheetSubHint: {
     marginBottom: 10,
-    fontSize: 12,
+    fontSize: 14,
     color: BASE.muted,
   },
   switchRow: {
@@ -2302,7 +2345,7 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   switchLabel: {
-    fontSize: 14,
+    fontSize: 16,
     color: BASE.deepGreen,
     fontWeight: '600',
   },
@@ -2330,7 +2373,7 @@ const styles = StyleSheet.create({
     marginRight: 8,
   },
   quickEditPositionText: {
-    fontSize: 11,
+    fontSize: 13,
     fontWeight: '800',
     color: BASE.cocoa,
   },
@@ -2342,7 +2385,7 @@ const styles = StyleSheet.create({
   },
   quickEditLabel: {
     color: BASE.deepGreen,
-    fontSize: 13,
+    fontSize: 15,
     fontWeight: '600',
   },
   quickEditActions: {
@@ -2389,7 +2432,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   availableTitle: {
-    fontSize: 13,
+    fontSize: 15,
     color: BASE.cocoa,
     fontWeight: '600',
   },
@@ -2410,7 +2453,7 @@ const styles = StyleSheet.create({
   },
   availableChipText: {
     color: BASE.deepGreen,
-    fontSize: 12,
+    fontSize: 14,
   },
   sheetActions: {
     flexDirection: 'row',
@@ -2466,7 +2509,7 @@ const styles = StyleSheet.create({
   },
   menuItemText: {
     color: BASE.deepGreen,
-    fontSize: 14,
+    fontSize: 16,
     fontWeight: '600',
   },
   });

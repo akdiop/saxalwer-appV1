@@ -1972,6 +1972,9 @@ export default function ChatScreen() {
   const [aiConsent, setAiConsent] = useState<boolean | null>(null);
   const [isTyping, setIsTyping] = useState(false);
   const [showChips, setShowChips] = useState(true);
+  // Idées de questions repliées par défaut : l'écran reste lisible, on les
+  // ouvre d'un geste.
+  const [chipsExpanded, setChipsExpanded] = useState(false);
   const [isFicheDownloading, setIsFicheDownloading] = useState(false);
   const [activeChipCat, setActiveChipCat] = useState(0);
   const [pendingImage, setPendingImage] = useState<string | null>(null);
@@ -3432,6 +3435,7 @@ export default function ChatScreen() {
 
       setMessages((prev) => [...prev, userMessage]);
       setShowChips(false);
+      setChipsExpanded(false);
       setIsTyping(true);
 
       setTimeout(() => {
@@ -3629,6 +3633,7 @@ export default function ChatScreen() {
 
         setMessages((prev) => [...prev, userVoiceMessage]);
         setShowChips(false);
+        setChipsExpanded(false);
         setIsTyping(true);
 
         // Le vocal transcrit suit le pipeline normal ; une fiche écrite est proposée.
@@ -3914,9 +3919,9 @@ export default function ChatScreen() {
             </View>
 
             <View style={styles.headerTextWrap}>
-              <Text style={styles.headerTitle}>Assistant SaxalWér</Text>
-              <Text style={styles.headerCaption}>
-                {wo ? 'Information bu bari, du diagnostic' : 'Information, jamais un diagnostic'}
+              <Text style={styles.headerTitle} numberOfLines={1}>Assistant</Text>
+              <Text style={styles.headerCaption} numberOfLines={2}>
+                {wo ? 'Sutura · xam-xam, du diagnostic' : 'Confidentiel · infos, pas de diagnostic'}
               </Text>
             </View>
 
@@ -3967,15 +3972,6 @@ export default function ChatScreen() {
               <Ionicons name="trash-outline" size={15} color={C.beige} />
             </Pressable>
           </View>
-        </View>
-
-        <View style={styles.disclaimer}>
-          <Ionicons name="lock-closed-outline" size={11} color={C.terracotta} />
-          <Text style={styles.disclaimerText}>
-            {wo
-              ? 'Assistant bii dafa jox xam-xam rekk, du diagnostic.'
-              : "Cet espace est confidentiel. L'assistant fournit des informations, pas de diagnostic."}
-          </Text>
         </View>
 
         <View style={styles.chatBodyWrap}>
@@ -4184,8 +4180,33 @@ export default function ChatScreen() {
           ) : null}
         </View>
 
-        {showChips ? (
+        {showChips && !chipsExpanded ? (
           <View style={styles.chipsSection}>
+            <Pressable
+              onPress={() => setChipsExpanded(true)}
+              style={styles.chipsToggle}
+              accessibilityRole="button"
+              accessibilityState={{ expanded: false }}
+            >
+              <Ionicons name="bulb-outline" size={18} color={C.deepGreen} />
+              <Text style={styles.chipsToggleText}>{wo ? 'Ay xalaat ci laaj' : 'Idées de questions'}</Text>
+              <Ionicons name="chevron-up" size={16} color={C.deepGreen} />
+            </Pressable>
+          </View>
+        ) : null}
+
+        {showChips && chipsExpanded ? (
+          <View style={styles.chipsSection}>
+            <Pressable
+              onPress={() => setChipsExpanded(false)}
+              style={[styles.chipsToggle, styles.chipsToggleOpen]}
+              accessibilityRole="button"
+              accessibilityState={{ expanded: true }}
+            >
+              <Ionicons name="bulb-outline" size={18} color={C.deepGreen} />
+              <Text style={styles.chipsToggleText}>{wo ? 'Ay xalaat ci laaj' : 'Idées de questions'}</Text>
+              <Ionicons name="chevron-down" size={16} color={C.deepGreen} />
+            </Pressable>
             <ScrollView
               horizontal
               showsHorizontalScrollIndicator={false}
@@ -4307,7 +4328,7 @@ export default function ChatScreen() {
               accessibilityRole="button"
               accessibilityLabel={wo ? 'Bind nataal' : 'Prendre une photo'}
             >
-              <Ionicons name="camera-outline" size={15} color="rgba(74,47,39,0.55)" />
+              <Ionicons name="camera-outline" size={20} color="rgba(74,47,39,0.55)" />
             </Pressable>
 
             <Pressable
@@ -4316,7 +4337,7 @@ export default function ChatScreen() {
               accessibilityRole="button"
               accessibilityLabel={wo ? 'Yokk nataal' : 'Ajouter une photo'}
             >
-              <Ionicons name="images-outline" size={15} color="rgba(74,47,39,0.55)" />
+              <Ionicons name="images-outline" size={20} color="rgba(74,47,39,0.55)" />
             </Pressable>
 
             <TextInput
@@ -4351,7 +4372,7 @@ export default function ChatScreen() {
                 accessibilityRole="button"
                 accessibilityLabel={wo ? 'Enregistrer benn baat' : 'Enregistrer un message vocal'}
               >
-                <Ionicons name="mic-outline" size={15} color="rgba(74,47,39,0.65)" />
+                <Ionicons name="mic-outline" size={20} color="rgba(74,47,39,0.65)" />
               </Pressable>
             ) : null}
 
@@ -4372,12 +4393,6 @@ export default function ChatScreen() {
             </Pressable>
           </View>
 
-          <View style={styles.footerHint}>
-            <Ionicons name="lock-closed-outline" size={9} color="rgba(74,47,39,0.3)" />
-            <Text style={styles.footerHintText}>
-              {wo ? 'Sa wax yi dagnu siiw' : 'Tes echanges restent strictement confidentiels'}
-            </Text>
-          </View>
         </View>
       </KeyboardAvoidingView>
     </SafeAreaView>
@@ -4598,14 +4613,14 @@ const styles = StyleSheet.create({
   },
   headerTitle: {
     color: C.beige,
-    fontSize: 18,
+    fontSize: 20,
     fontWeight: '600',
     letterSpacing: 0.3,
   },
   headerCaption: {
-    color: 'rgba(245,241,230,0.5)',
-    fontSize: 10,
-    fontStyle: 'italic',
+    color: 'rgba(245,241,230,0.8)',
+    fontSize: 13,
+    lineHeight: 18,
     marginTop: 2,
   },
   headerStopSpeechButton: {
@@ -4638,23 +4653,6 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(76,175,80,0.4)',
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  disclaimer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    backgroundColor: 'rgba(166,93,64,0.06)',
-    borderBottomWidth: 1,
-    borderBottomColor: 'rgba(166,93,64,0.1)',
-    paddingHorizontal: 18,
-    paddingVertical: 8,
-  },
-  disclaimerText: {
-    flex: 1,
-    color: 'rgba(74,47,39,0.72)',
-    fontSize: 10,
-    lineHeight: 15,
-    fontStyle: 'italic',
   },
   chatBodyWrap: {
     flex: 1,
@@ -4942,9 +4940,9 @@ const styles = StyleSheet.create({
   categoryChip: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
+    gap: 6,
+    paddingHorizontal: 14,
+    paddingVertical: 9,
     borderRadius: 99,
     borderWidth: 1,
     borderColor: 'rgba(74,47,39,0.12)',
@@ -4954,8 +4952,8 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(26,60,52,0.22)',
   },
   categoryChipText: {
-    color: 'rgba(74,47,39,0.72)',
-    fontSize: 10,
+    color: 'rgba(74,47,39,0.8)',
+    fontSize: 14,
   },
   categoryChipTextActive: {
     color: C.deepGreen,
@@ -4971,12 +4969,12 @@ const styles = StyleSheet.create({
     borderWidth: 1.2,
     borderColor: 'rgba(26,60,52,0.14)',
     borderRadius: 99,
-    paddingHorizontal: 14,
-    paddingVertical: 8,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
   },
   topicChipText: {
     color: C.deepGreen,
-    fontSize: 11,
+    fontSize: 15,
   },
   quickActionsScroll: {
     paddingHorizontal: 16,
@@ -4991,12 +4989,33 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: 'rgba(26,60,52,0.16)',
     borderRadius: 99,
-    paddingHorizontal: 12,
-    paddingVertical: 7,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
   },
   quickActionChipText: {
     color: C.deepGreen,
-    fontSize: 11,
+    fontSize: 14,
+    fontWeight: '600',
+  },
+  chipsToggle: {
+    alignSelf: 'flex-start',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginHorizontal: 16,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    borderRadius: 99,
+    backgroundColor: 'rgba(26,60,52,0.06)',
+    borderWidth: 1,
+    borderColor: 'rgba(26,60,52,0.16)',
+  },
+  chipsToggleOpen: {
+    marginBottom: 8,
+  },
+  chipsToggleText: {
+    color: C.deepGreen,
+    fontSize: 15,
     fontWeight: '600',
   },
   recordingBanner: {
@@ -5135,9 +5154,9 @@ const styles = StyleSheet.create({
     elevation: 3,
   },
   inputIconButton: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
+    width: 40,
+    height: 40,
+    borderRadius: 20,
     backgroundColor: 'rgba(181,98,42,0.08)',
     borderWidth: 1,
     borderColor: 'rgba(181,98,42,0.12)',
@@ -5148,9 +5167,10 @@ const styles = StyleSheet.create({
     flex: 1,
     maxHeight: 90,
     color: C.cocoa,
-    fontSize: 14,
-    lineHeight: 21,
-    paddingVertical: 4,
+    // 16 px au moins : en dessous, Safari zoome sur le champ à la saisie.
+    fontSize: 16,
+    lineHeight: 22,
+    paddingVertical: 8,
   },
   sendButton: {
     width: 40,
@@ -5167,19 +5187,6 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.18,
     shadowRadius: 14,
     elevation: 4,
-  },
-  footerHint: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 5,
-    marginTop: 8,
-  },
-  footerHintText: {
-    color: 'rgba(74,47,39,0.72)',
-    fontSize: 9,
-    fontStyle: 'italic',
-    letterSpacing: 0.2,
   },
   voicePlayer: {
     flexDirection: 'row',

@@ -7,10 +7,6 @@ type OnboardingContextType = {
   setAge: (value: string) => void;
   needs: string[];
   toggleNeed: (value: string) => void;
-  primaryGoal: string | null;
-  setPrimaryGoal: (value: string) => void;
-  secondaryGoal: string | null;
-  setSecondaryGoal: (value: string | null) => void;
   personalization: string[];
   togglePersonalization: (value: string) => void;
   navigationDirection: NavigationDirection;
@@ -22,8 +18,6 @@ const OnboardingContext = createContext<OnboardingContextType | undefined>(undef
 export function OnboardingProvider({ children }: { children: ReactNode }) {
   const [age, setAge] = useState<string | null>(null);
   const [needs, setNeeds] = useState<string[]>([]);
-  const [primaryGoal, setPrimaryGoal] = useState<string | null>(null);
-  const [secondaryGoal, setSecondaryGoal] = useState<string | null>(null);
   const [personalization, setPersonalization] = useState<string[]>([]);
   const [navigationDirection, setNavigationDirection] = useState<NavigationDirection>('forward');
 
@@ -46,10 +40,6 @@ export function OnboardingProvider({ children }: { children: ReactNode }) {
         setAge,
         needs,
         toggleNeed,
-        primaryGoal,
-        setPrimaryGoal,
-        secondaryGoal,
-        setSecondaryGoal,
         personalization,
         togglePersonalization,
         navigationDirection,
