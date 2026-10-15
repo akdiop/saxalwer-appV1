@@ -10,6 +10,7 @@ import {
 import { colors } from '../constants/colors';
 import type { Orientation } from '../context/ActionTrackingContext';
 import { useActionTracking } from '../context/ActionTrackingContext';
+import { useApp } from '../context/appcontext';
 import { confirmAction } from '../utils/confirm';
 import UrgencyBadge from './UrgencyBadge';
 
@@ -19,6 +20,8 @@ interface OrientationHistoryProps {
 
 export default function OrientationHistory({ maxItems }: OrientationHistoryProps) {
   const { orientations, completeOrientation } = useActionTracking();
+  const { language } = useApp();
+  const wo = language === 'wo';
 
   const displayedOrientations = maxItems
     ? orientations.slice(0, maxItems)
@@ -26,9 +29,10 @@ export default function OrientationHistory({ maxItems }: OrientationHistoryProps
 
   const handleMarkComplete = async (id: string) => {
     const confirmed = await confirmAction({
-      title: 'Consultation effectuée ?',
-      message: 'Marquer cette orientation comme complétée ?',
-      confirmLabel: 'Oui',
+      title: wo ? 'Dem nga seetlu ?' : 'Consultation effectuée ?',
+      message: wo ? 'Bind ne jubluwaay bii jeex na ?' : 'Marquer cette orientation comme complétée ?',
+      confirmLabel: wo ? 'Waaw' : 'Oui',
+      cancelLabel: wo ? 'Bàyyi' : 'Annuler',
     });
 
     if (confirmed) {
@@ -61,7 +65,7 @@ export default function OrientationHistory({ maxItems }: OrientationHistoryProps
             {new Date(item.timestamp).toLocaleDateString('fr-FR')}
           </Text>
           {item.completed && (
-            <Text style={styles.completed}>✓ Consultation effectuée</Text>
+            <Text style={styles.completed}>{wo ? '✓ Dem nga seetlu' : '✓ Consultation effectuée'}</Text>
           )}
         </View>
         {!item.completed && (
@@ -88,7 +92,7 @@ export default function OrientationHistory({ maxItems }: OrientationHistoryProps
           size={32}
           color={colors.mutedText}
         />
-        <Text style={styles.emptyText}>Aucune orientation enregistrée</Text>
+        <Text style={styles.emptyText}>{wo ? 'Amul benn jubluwaay bu ñu bind' : 'Aucune orientation enregistrée'}</Text>
       </View>
     );
   }
@@ -96,7 +100,7 @@ export default function OrientationHistory({ maxItems }: OrientationHistoryProps
   return (
     <View style={styles.container}>
       <View style={styles.titleBar}>
-        <Text style={styles.title}>Historique d&apos;orientation</Text>
+        <Text style={styles.title}>{wo ? 'Taariix jubluwaay yi' : 'Historique d’orientation'}</Text>
         <Text style={styles.count}>{displayedOrientations.length}</Text>
       </View>
       <FlatList

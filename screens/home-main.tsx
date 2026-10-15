@@ -1,5 +1,5 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Modal, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import SafeAreaView from '../components/SafeAreaView';
@@ -10,6 +10,7 @@ import ScienceInviteCard from '../components/ScienceInviteCard';
 import HamburgerMenu from '../components/HamburgerMenu';
 import { HorizontalScroll } from '../components/HorizontalScroll';
 import NextStep from '../components/NextStep';
+import { recommendedParcours } from '../data/parcoursCatalog';
 import SensitiveContent from '../components/SensitiveContent';
 import { useApp, type QuickAccessId } from '../context/appcontext';
 import { ARTICLES } from '../data/articles';
@@ -61,6 +62,8 @@ const QUICK_ACCESS_CATALOG: QuickAccessDef[] = [
   { id: 'stats-sante', fr: 'Statistiques', wo: 'Limu yaram', route: '/suivi', icon: 'chart-line' },
   { id: 'calendrier', fr: 'Calendrier', wo: 'Kalendriye', route: '/calendrier', icon: 'calendar-month-outline' },
   { id: 'premieres-regles', fr: 'Premières règles', wo: 'Règles yu jëkk', route: '/premieres-regles', icon: 'flower-outline' },
+  { id: 'parcours-menopause', fr: 'Ménopause', wo: 'Ménopause', route: '/parcours-menopause', icon: 'white-balance-sunny' },
+  { id: 'mes-parcours', fr: 'Mes parcours', wo: 'Sama yoon yi', route: '/mes-parcours', icon: 'map-marker-path' },
 ];
 
 // Les tuiles pointant vers le suivi du cycle doivent renvoyer vers le suivi
@@ -490,12 +493,12 @@ function getNeedsShortcuts(lifeSituation: string | null, pregnancyStatus?: strin
       ];
     case 'postpartum':
       return [
-        { key: 'soutien', label: wo ? 'Ndimbal ginnaaw wasin' : 'Soutien post-partum', icon: 'hand-heart-outline' as const, route: '/bibliotheque/133' },
+        { key: 'soutien', label: wo ? 'Ndimbal ginnaaw wasin' : 'Soutien post-partum', icon: 'hand-heart-outline' as const, route: '/parcours-postpartum' },
         { key: 'allaitement', label: wo ? 'Nàmpal' : 'Allaitement', icon: 'baby-bottle-outline' as const, route: '/bibliotheque/23' },
       ];
     case 'menopause':
       return [
-        { key: 'menopause', label: wo ? 'Dund ménopause' : 'Vivre la ménopause', icon: 'white-balance-sunny' as const, route: '/bibliotheque?tag=Ménopause' },
+        { key: 'menopause', label: wo ? 'Sama yoonu ménopause' : 'Mon parcours ménopause', icon: 'white-balance-sunny' as const, route: '/parcours-menopause' },
         { key: 'sommeil', label: wo ? 'Nelaw ak xel' : 'Sommeil & humeur', icon: 'weather-night' as const, route: '/bibliotheque/21' },
       ];
     case 'cycles':
@@ -504,7 +507,7 @@ function getNeedsShortcuts(lifeSituation: string | null, pregnancyStatus?: strin
         // Recherche par tag "Douleurs" trop large (remonte allaitement,
         // fibromes...) : renvoie directement vers la fiche dédiée aux
         // douleurs de règles/pelviennes.
-        { key: 'douleurs', label: wo ? 'Metit yu weer' : 'Douleurs de règles', icon: 'lightning-bolt-outline' as const, route: '/bibliotheque/101' },
+        { key: 'douleurs', label: wo ? 'Metit yu weer' : 'Douleurs de règles', icon: 'lightning-bolt-outline' as const, route: '/parcours-regles-douloureuses' },
       ];
     case 'contraception':
       return [
@@ -625,7 +628,6 @@ export default function HomeMainScreen() {
     toggleOralMode,
     toggleDiscreteMode,
     experienceMode,
-    setExperienceMode,
     orientationSession,
     sensitiveOrientation,
     dismissedSuggestionCards,
@@ -736,6 +738,8 @@ export default function HomeMainScreen() {
         ? getDefaultQuickAccess(effectiveLifeSituation)
         : [];
 
+  const recommendedModule = recommendedParcours(effectiveLifeSituation, selectedAge, userProfile.pregnancyStatus);
+
   const greetingName = firstName(userProfile.name);
   const greetingPrefix =
     language === 'wo'
@@ -803,7 +807,7 @@ export default function HomeMainScreen() {
         titleWo: 'Bëgg nga def ab code ngir ubbi sa application ?',
         subtitle: 'Personne d’autre ne pourra l’ouvrir sur ton téléphone. Optionnel.',
         subtitleWo: 'Kenn du ko mana ubbi ci sa telefon. Du fardo.',
-        route: '/profil?code=1',
+        route: '/parametres?code=1',
       });
     }
 
@@ -919,6 +923,16 @@ export default function HomeMainScreen() {
 
   // Les raccourcis conseillés pour la situation de vie viennent en premier.
   const suggestedQuickAccess = getDefaultQuickAccess(effectiveLifeSituation);
+  // /?raccourcis=1 (depuis Paramètres › Mes raccourcis) ouvre l'éditeur.
+  const { raccourcis } = useLocalSearchParams<{ raccourcis?: string }>();
+  useEffect(() => {
+    if (raccourcis === '1') {
+      openQuickAccessSettings();
+      router.setParams({ raccourcis: undefined } as never);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [raccourcis]);
+
   const unusedQuickAccess = QUICK_ACCESS_CATALOG.filter(
     (item) => !editingQuickAccess.includes(item.id),
   ).sort(
@@ -960,7 +974,7 @@ export default function HomeMainScreen() {
               onPress={() => router.push('/notifications' as never)}
               style={({ pressed }) => [styles.headerIconButton, pressed && styles.headerPressed]}
               accessibilityRole="button"
-              accessibilityLabel="Ouvrir les notifications"
+              accessibilityLabel={language === 'wo' ? 'Ubbi xibaar yi' : 'Ouvrir les notifications'}
             >
               <MaterialCommunityIcons name="bell-outline" size={20} color={BASE.deepGreen} />
               {unreadCount > 0 ? (
@@ -974,7 +988,7 @@ export default function HomeMainScreen() {
               onPress={openQuickAccessSettings}
               style={({ pressed }) => [styles.headerIconButton, pressed && styles.headerPressed]}
               accessibilityRole="button"
-              accessibilityLabel="Ouvrir les réglages du tableau de bord"
+              accessibilityLabel={language === 'wo' ? 'Ubbi réglages yu xët wu njëkk' : 'Ouvrir les réglages du tableau de bord'}
             >
               <MaterialCommunityIcons name="tune-variant" size={20} color={BASE.deepGreen} />
             </Pressable>
@@ -983,7 +997,7 @@ export default function HomeMainScreen() {
               onPress={() => setMenuOpen(true)}
               style={({ pressed }) => [styles.headerIconButton, pressed && styles.headerPressed]}
               accessibilityRole="button"
-              accessibilityLabel="Ouvrir le menu"
+              accessibilityLabel={language === 'wo' ? 'Ubbi menu bi' : 'Ouvrir le menu'}
             >
               <MaterialCommunityIcons name="menu" size={22} color={BASE.deepGreen} />
             </Pressable>
@@ -1093,24 +1107,22 @@ export default function HomeMainScreen() {
 
         <InstallHint wo={language === 'wo'} />
 
-        {/* 15-17 ans : module « Mes premières règles ». */}
-        {selectedAge === '15-17' && !discreteMode ? (
+        {/* Parcours recommandé selon l'âge et la situation (premières règles, ménopause…). */}
+        {recommendedModule && !discreteMode ? (
           <Pressable
-            onPress={() => router.push('/premieres-regles' as never)}
+            onPress={() => router.push(recommendedModule.route as never)}
             style={styles.communityBanner}
             accessibilityRole="button"
           >
             <View style={styles.communityBannerIcon}>
-              <MaterialCommunityIcons name="flower-outline" size={22} color={BASE.deepGreen} />
+              <MaterialCommunityIcons name={recommendedModule.icon as never} size={22} color={BASE.deepGreen} />
             </View>
             <View style={{ flex: 1 }}>
               <Text style={styles.communityBannerTitle}>
-                {language === 'wo' ? 'Sama règles yu jëkk' : 'Mes premières règles'}
+                {language === 'wo' ? recommendedModule.wo : recommendedModule.fr}
               </Text>
               <Text style={styles.communityBannerText}>
-                {language === 'wo'
-                  ? 'Li nga wara xam, ci lu leer te amul gàcce.'
-                  : 'Tout savoir, simplement et sans gêne.'}
+                {language === 'wo' ? recommendedModule.descWo : recommendedModule.descFr}
               </Text>
             </View>
             <MaterialCommunityIcons name="chevron-right" size={22} color={BASE.copper} />
@@ -1325,7 +1337,7 @@ export default function HomeMainScreen() {
             onPress={openQuickAccessSettings}
             style={({ pressed }) => [styles.customizeButton, pressed && styles.headerPressed]}
             accessibilityRole="button"
-            accessibilityLabel="Personnaliser les accès rapides"
+            accessibilityLabel={language === 'wo' ? 'Soppi jotu gaaw yi' : 'Personnaliser les accès rapides'}
           >
             <MaterialCommunityIcons name="pencil-outline" size={16} color={BASE.deepGreen} />
             <Text style={styles.customizeButtonText}>
@@ -1624,12 +1636,7 @@ export default function HomeMainScreen() {
             setMenuOpen(false);
             router.push(route as never);
           }}
-          discreteMode={discreteMode}
-          onToggleDiscrete={toggleDiscreteMode}
-          oralMode={oralMode}
-          onToggleOral={toggleOralMode}
           experienceMode={experienceMode}
-          onSetExperienceMode={setExperienceMode}
           language={language}
           lifeSituation={lifeSituation}
         />

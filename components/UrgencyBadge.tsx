@@ -1,6 +1,7 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { StyleSheet, Text, View } from 'react-native';
 import { URGENCY_CONFIG, type UrgencyLevel } from '../constants/urgency';
+import { useApp } from '../context/appcontext';
 
 interface UrgencyBadgeProps {
   urgencyLevel: UrgencyLevel;
@@ -16,6 +17,7 @@ export default function UrgencyBadge({
   showLabel = true,
 }: UrgencyBadgeProps) {
   const config = URGENCY_CONFIG[urgencyLevel];
+  const { language } = useApp();
 
   const sizes = {
     small: { icon: 14, text: 10, padding: 6, gap: 4 },
@@ -54,7 +56,7 @@ export default function UrgencyBadge({
           ]}
           numberOfLines={1}
         >
-          {config.labelFr}
+          {language === 'wo' ? config.labelWo : config.labelFr}
         </Text>
       )}
     </View>

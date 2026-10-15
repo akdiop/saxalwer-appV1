@@ -43,18 +43,57 @@ export function installVisualViewportFix(): () => void {
   };
 }
 
-/** true quand le clavier virtuel occupe l'écran (version web uniquement). */
+const isEditable = (el: Element | null): boolean => {
+  if (!el) return false;
+  const tag = el.tagName;
+  if (tag === 'TEXTAREA') return true;
+  if (tag === 'INPUT') {
+    const type = (el as HTMLInputElement).type;
+    return !['button', 'checkbox', 'radio', 'range', 'submit', 'file', 'color'].includes(type);
+  }
+  return (el as HTMLElement).isContentEditable === true;
+};
+
+const isTouchDevice = (): boolean =>
+  typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
+
+/**
+ * true quand le clavier virtuel occupe l'écran (version web uniquement).
+ * Selon la version d'iOS, window.innerHeight rétrécit lui aussi à l'ouverture
+ * du clavier : on compare donc la hauteur visible à la plus grande hauteur vue
+ * pour cette largeur d'écran, et on considère aussi qu'un champ de saisie qui
+ * a le focus sur un écran tactile ouvre le clavier.
+ */
 export function useWebKeyboardOpen(): boolean {
   const [open, setOpen] = React.useState(false);
   React.useEffect(() => {
     const vv = getViewport();
     if (!vv) return;
+    let baseline = Math.max(window.innerHeight, vv.height);
+    let baselineWidth = window.innerWidth;
     const update = () => {
-      if (!isZoomed(vv)) setOpen(isKeyboardOpen(window.innerHeight, vv.height));
+      if (isZoomed(vv)) return;
+      if (window.innerWidth !== baselineWidth) {
+        // Rotation : nouvelle référence.
+        baselineWidth = window.innerWidth;
+        baseline = vv.height;
+      }
+      baseline = Math.max(baseline, vv.height);
+      const shrunk = isKeyboardOpen(baseline, vv.height) || isKeyboardOpen(window.innerHeight, vv.height);
+      const focused = isTouchDevice() && isEditable(document.activeElement);
+      setOpen(shrunk || focused);
     };
+    // Laisse le focus se déplacer avant de relire l'élément actif.
+    const deferred = () => setTimeout(update, 50);
     vv.addEventListener('resize', update);
+    document.addEventListener('focusin', update);
+    document.addEventListener('focusout', deferred);
     update();
-    return () => vv.removeEventListener('resize', update);
+    return () => {
+      vv.removeEventListener('resize', update);
+      document.removeEventListener('focusin', update);
+      document.removeEventListener('focusout', deferred);
+    };
   }, []);
   return open;
 }

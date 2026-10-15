@@ -20,6 +20,7 @@ import {
     TextInput,
     View,
 } from 'react-native';
+import { useWebKeyboardOpen } from '../utils/webViewport';
 import SafeAreaView from '../components/SafeAreaView';
 
 import { LocationFinder } from '../components/article/LocationFinder';
@@ -1954,6 +1955,7 @@ export default function ChatScreen() {
     sensitiveOrientation,
   } = useApp();
   const wo = language === 'wo';
+  const keyboardOpen = useWebKeyboardOpen();
   const { declaredSymptoms, addDeclaredSymptom, savedQuestions, addQuestion } = useActionTracking();
   const lifeStage = inferLifeStage(personalization, lifeSituation, selectedGoals);
   const chipCategories = React.useMemo(
@@ -3920,7 +3922,7 @@ export default function ChatScreen() {
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         keyboardVerticalOffset={Platform.OS === 'ios' ? 8 : 0}
       >
-        <View style={styles.header}>
+        <View style={[styles.header, keyboardOpen && styles.headerCompact]}>
           <View style={styles.headerDecorationOuter} />
           <View style={styles.headerDecorationInner} />
 
@@ -3941,9 +3943,12 @@ export default function ChatScreen() {
 
             <View style={styles.headerTextWrap}>
               <Text style={styles.headerTitle} numberOfLines={1}>Assistant</Text>
-              <Text style={styles.headerCaption} numberOfLines={2}>
-                {wo ? 'Sutura · du diagnostic' : 'Confidentiel · pas de diagnostic'}
-              </Text>
+              {/* Clavier ouvert : en-tête sur une ligne pour laisser la place aux messages. */}
+              {!keyboardOpen ? (
+                <Text style={styles.headerCaption} numberOfLines={1}>
+                  {wo ? 'Sutura · du diagnostic' : 'Confidentiel · pas de diagnostic'}
+                </Text>
+              ) : null}
             </View>
 
             <Pressable
@@ -4083,7 +4088,7 @@ export default function ChatScreen() {
                   {message.referToProfessional ? (
                     <View style={styles.referralCard}>
                       <MaterialCommunityIcons name="stethoscope" size={14} color={C.terracotta} />
-                      <Text style={styles.referralText}>Consultation médicale recommandée</Text>
+                      <Text style={styles.referralText}>{wo ? 'Dem seetlu doktoor moo gëna baax' : 'Consultation médicale recommandée'}</Text>
                     </View>
                   ) : null}
 
@@ -4201,7 +4206,7 @@ export default function ChatScreen() {
           ) : null}
         </View>
 
-        {showChips && !chipsExpanded ? (
+        {showChips && !chipsExpanded && !keyboardOpen ? (
           <View style={styles.chipsSection}>
             <Pressable
               onPress={() => setChipsExpanded(true)}
@@ -4216,7 +4221,7 @@ export default function ChatScreen() {
           </View>
         ) : null}
 
-        {showChips && chipsExpanded ? (
+        {showChips && chipsExpanded && !keyboardOpen ? (
           <View style={styles.chipsSection}>
             <Pressable
               onPress={() => setChipsExpanded(false)}
@@ -4343,6 +4348,9 @@ export default function ChatScreen() {
 
         <View style={styles.inputWrap}>
           <View style={styles.inputBar}>
+            {/* Clavier ouvert : seuls le texte, le micro et Envoyer restent, pour un champ plus large. */}
+            {!keyboardOpen ? (
+            <>
             <Pressable
               onPress={() => void handleTakePhoto()}
               style={styles.inputIconButton}
@@ -4360,6 +4368,8 @@ export default function ChatScreen() {
             >
               <Ionicons name="images-outline" size={20} color="rgba(74,47,39,0.55)" />
             </Pressable>
+            </>
+            ) : null}
 
             <TextInput
               value={input}
@@ -4380,7 +4390,7 @@ export default function ChatScreen() {
                   handleSend();
                 }
               }}
-              placeholder={wo ? 'Waxal sa symptomes fii...' : 'Décris tes symptômes ici...'}
+              placeholder={wo ? 'Bindal sa laaj…' : 'Écris ta question…'}
               placeholderTextColor="rgba(74,47,39,0.42)"
               style={styles.input}
               multiline
@@ -4592,6 +4602,10 @@ const styles = StyleSheet.create({
     borderRadius: 60,
     borderWidth: 1,
     borderColor: 'rgba(255,255,255,0.05)',
+  },
+  headerCompact: {
+    paddingTop: 8,
+    paddingBottom: 8,
   },
   headerRow: {
     flexDirection: 'row',

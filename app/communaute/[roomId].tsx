@@ -455,7 +455,7 @@ export default function CommunityRoomScreen() {
         speak(copy.sendDone);
       }
     } catch {
-      notify('SaxalWér', 'Impossible d envoyer le message pour le moment.');
+      notify('SaxalWér', language === 'wo' ? 'Mënuma yónnee bataaxal bi léegi.' : 'Impossible d’envoyer le message pour le moment.');
     } finally {
       setLoading(false);
     }
@@ -473,7 +473,7 @@ export default function CommunityRoomScreen() {
         speak(copy.reportDone);
       }
     } catch {
-      notify('SaxalWér', 'Impossible de signaler ce message maintenant.');
+      notify('SaxalWér', language === 'wo' ? 'Mënuma xamle bataaxal bii léegi.' : 'Impossible de signaler ce message maintenant.');
     }
   };
 
@@ -509,7 +509,7 @@ export default function CommunityRoomScreen() {
         <View style={styles.notFoundWrap}>
           <Text style={styles.notFoundText}>{copy.roomNotFound}</Text>
           <Pressable style={styles.notFoundButton} onPress={() => router.replace('/communaute' as never)}>
-            <Text style={styles.notFoundButtonText}>Retour</Text>
+            <Text style={styles.notFoundButtonText}>{language === 'wo' ? 'Dellu' : 'Retour'}</Text>
           </Pressable>
         </View>
       </SafeAreaView>

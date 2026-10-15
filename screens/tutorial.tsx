@@ -181,7 +181,7 @@ export default function TutorialScreen() {
           </Pressable>
 
           <View style={styles.headerCenter}>
-            <Text style={styles.headerLabel}>Tutoriel</Text>
+            <Text style={styles.headerLabel}>{language === 'wo' ? 'Njàngale' : 'Tutoriel'}</Text>
             <Text style={styles.headerProgress}>{currentStep + 1} / {totalSteps}</Text>
           </View>
 

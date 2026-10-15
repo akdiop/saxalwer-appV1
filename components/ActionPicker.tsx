@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import { colors } from '../constants/colors';
 import { useActionTracking } from '../context/ActionTrackingContext';
+import { useApp } from '../context/appcontext';
 
 export type ActionPickerActionId =
   | 'continue_learning'
@@ -27,48 +28,54 @@ interface ActionPickerProps {
 const ACTIONS: {
   id: ActionPickerActionId;
   label: string;
-  labelEn: string;
+  labelWo: string;
   description: string;
+  descriptionWo: string;
   icon: React.ComponentProps<typeof MaterialCommunityIcons>['name'];
   color: string;
 }[] = [
   {
     id: 'continue_learning',
     label: 'Continuer à apprendre',
-    labelEn: 'Continue learning',
+    labelWo: 'Wéyal jàng',
     description: 'Explorer d\'autres ressources',
+    descriptionWo: 'Xool yeneen jumtukaay',
     icon: 'book-open-outline',
     color: colors.cocoa,
   },
   {
     id: 'schedule_appointment',
     label: 'Planifier une consultation',
-    labelEn: 'Schedule appointment',
+    labelWo: 'Jël benn rendez-vous',
     description: 'Avec une professionnelle',
+    descriptionWo: 'Ak benn liggéeykat ci wér-gu-yaram',
     icon: 'calendar-outline',
     color: colors.terracotta,
   },
   {
     id: 'prepare_consultation',
     label: 'Préparer ma consultation',
-    labelEn: 'Prepare consultation',
+    labelWo: 'Waajal sama xayma',
     description: 'Générer un résumé à montrer',
+    descriptionWo: 'Defar benn résumé ngir won ko',
     icon: 'file-document-outline',
     color: colors.copper,
   },
   {
     id: 'record_intention',
     label: 'Enregistrer mon intention',
-    labelEn: 'Record intention',
+    labelWo: 'Bind sama yéene',
     description: 'J\'agis sur cela',
+    descriptionWo: 'Dinaa ci jëf',
     icon: 'checkbox-marked-circle-outline',
     color: colors.mutedSage,
   },
   {
     id: 'prepare_questions',
     label: 'Préparer mes questions',
-    labelEn: 'Prepare questions',
+    labelWo: 'Waajal sama laaj yi',
     description: 'Pour une future consultation',
+    descriptionWo: 'Ngir benn xayma bu ñëw',
     icon: 'help-circle-outline',
     color: colors.espresso,
   },
@@ -82,6 +89,8 @@ export default function ActionPicker({
   const [isVisible, setIsVisible] = useState(false);
   const [toastLabel, setToastLabel] = useState<string | null>(null);
   const { addAction } = useActionTracking();
+  const { language } = useApp();
+  const wo = language === 'wo';
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -100,7 +109,7 @@ export default function ActionPicker({
       type: 'read_article',
       subject: articleTitle,
       subjectId: articleId,
-      details: action.label,
+      details: wo ? action.labelWo : action.label,
       actionId: action.id,
     });
 
@@ -110,7 +119,7 @@ export default function ActionPicker({
     if (toastTimer.current) {
       clearTimeout(toastTimer.current);
     }
-    setToastLabel(action.label);
+    setToastLabel(wo ? action.labelWo : action.label);
     toastTimer.current = setTimeout(() => setToastLabel(null), 3200);
   };
 
@@ -125,13 +134,15 @@ export default function ActionPicker({
           size={20}
           color={colors.white}
         />
-        <Text style={styles.buttonText}>Choisir ma prochaine étape</Text>
+        <Text style={styles.buttonText}>{wo ? 'Tànn sama pas bu ci topp' : 'Choisir ma prochaine étape'}</Text>
       </TouchableOpacity>
 
       {toastLabel ? (
         <View style={styles.toast} pointerEvents="none">
           <MaterialCommunityIcons name="check-circle" size={18} color={colors.white} />
-          <Text style={styles.toastText}>{toastLabel} — retrouve ta prochaine étape sur l&apos;accueil</Text>
+          <Text style={styles.toastText}>
+            {toastLabel} — {wo ? 'dinga ko gis ci sa xët wu njëkk' : 'retrouve ta prochaine étape sur l’accueil'}
+          </Text>
         </View>
       ) : null}
 
@@ -145,9 +156,11 @@ export default function ActionPicker({
           <View style={styles.content}>
             <View style={styles.header}>
               <View style={{ flex: 1 }}>
-                <Text style={styles.title}>Choisis ta prochaine étape</Text>
+                <Text style={styles.title}>{wo ? 'Tànnal sa pas bu ci topp' : 'Choisis ta prochaine étape'}</Text>
                 <Text style={styles.subtitleText}>
-                  Elle t&apos;attendra sur l&apos;accueil, dans la carte « Votre prochain pas ».
+                  {wo
+                    ? 'Dina la xaar ci sa xët wu njëkk, ci carte « Sa pas bu ci topp ».'
+                    : 'Elle t’attendra sur l’accueil, dans la carte « Ton prochain pas ».'}
                 </Text>
               </View>
               <TouchableOpacity onPress={() => setIsVisible(false)}>
@@ -174,8 +187,8 @@ export default function ActionPicker({
                     />
                   </View>
                   <View style={styles.actionInfo}>
-                    <Text style={styles.actionLabel}>{action.label}</Text>
-                    <Text style={styles.actionDescription}>{action.description}</Text>
+                    <Text style={styles.actionLabel}>{wo ? action.labelWo : action.label}</Text>
+                    <Text style={styles.actionDescription}>{wo ? action.descriptionWo : action.description}</Text>
                   </View>
                   <MaterialCommunityIcons
                     name="chevron-right"

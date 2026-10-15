@@ -175,7 +175,7 @@ export default function FeedbackScreen() {
             <Feather name="chevron-left" size={22} color={BASE.deepGreen} />
           </Pressable>
           <View style={{ flex: 1 }}>
-            <Text style={styles.title}>Suggestions & Feedback</Text>
+            <Text style={styles.title}>{wo ? 'Sa xalaat' : 'Suggestions & Feedback'}</Text>
             <Text style={styles.subTitle}>{wo ? 'Co-conception ak yeneen' : 'Co-concevons ensemble'}</Text>
           </View>
         </View>

@@ -155,7 +155,7 @@ export function SymptomLogger({
             <Feather name="activity" size={18} color={C.copper} />
           </View>
           <View style={{ flex: 1 }}>
-            <Text style={styles.title}>Enregistrer tes symptômes</Text>
+            <Text style={styles.title}>{wo ? 'Bind say symptômes' : 'Enregistrer tes symptômes'}</Text>
             <Text style={styles.dateText}>
               {new Date(date).toLocaleDateString("fr-FR", {
                 weekday: "long",

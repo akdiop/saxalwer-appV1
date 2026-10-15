@@ -175,7 +175,7 @@ export function GlossaryText(props: GlossaryTextProps) {
             <Pressable style={styles.modalCard} onPress={() => undefined}>
                 <View style={styles.modalHeader}>
                   <View>
-                    <Text style={styles.modalEyebrow}>Glossaire</Text>
+                    <Text style={styles.modalEyebrow}>{language === 'wo' ? 'Baatujaŋ' : 'Glossaire'}</Text>
                     <Text style={styles.modalTerm}>{capitalizeGlossaryTerm(activeTerm ?? '')}</Text>
                   </View>
                   <Pressable onPress={() => setActiveTerm(null)} style={styles.closeButton}>

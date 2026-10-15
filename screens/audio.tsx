@@ -183,11 +183,11 @@ export default function AudioScreen() {
         footer={
           <View style={styles.heroMetaRow}>
             <View style={styles.heroMetaPill}>
-              <Text style={styles.heroMetaLabel}>Catalogue</Text>
-              <Text style={styles.heroMetaText}>{AUDIO_CONTENTS.length} pistes</Text>
+              <Text style={styles.heroMetaLabel}>{wo ? 'Limu yi' : 'Catalogue'}</Text>
+              <Text style={styles.heroMetaText}>{AUDIO_CONTENTS.length} {wo ? 'audio' : 'pistes'}</Text>
             </View>
             <View style={styles.heroMetaPill}>
-              <Text style={styles.heroMetaLabel}>Langues</Text>
+              <Text style={styles.heroMetaLabel}>{wo ? 'Làkk yi' : 'Langues'}</Text>
               <Text style={styles.heroMetaText}>Français · Wolof</Text>
             </View>
           </View>
@@ -256,8 +256,8 @@ export default function AudioScreen() {
                   accessibilityRole="button"
                   accessibilityLabel={
                     available
-                      ? `${isPlaying ? 'Mettre en pause' : canResume ? 'Reprendre' : 'Lire'} ${audio.title}`
-                      : `${audio.title} bientôt disponible`
+                      ? `${isPlaying ? (wo ? 'Taxawal' : 'Mettre en pause') : canResume ? (wo ? 'Kontine' : 'Reprendre') : wo ? 'Déglu' : 'Lire'} ${wo && audio.titleWo ? audio.titleWo : audio.title}`
+                      : `${wo && audio.titleWo ? audio.titleWo : audio.title} ${wo ? 'dina ñëw' : 'bientôt disponible'}`
                   }
                 >
                   {isLoading ? (
@@ -276,7 +276,7 @@ export default function AudioScreen() {
                     {wo && audio.titleWo ? audio.titleWo : audio.title}
                   </Text>
 
-                  <Text style={styles.audioDesc}>{audio.description}</Text>
+                  <Text style={styles.audioDesc}>{wo && audio.descriptionWo ? audio.descriptionWo : audio.description}</Text>
 
                   <View style={styles.listenRow}>
                     <Feather name="headphones" size={14} color={colors.deepGreen} />
@@ -290,10 +290,14 @@ export default function AudioScreen() {
                             ? wo
                               ? 'Taxaw na — bësal ngir kontine'
                               : 'En pause — touche pour reprendre'
-                            : guided
-                            ? 'Prêt pour une écoute guidée'
-                            : 'Prêt à être écouté'
-                        : 'Publication en cours'}
+                            : wo
+                              ? 'Pare na ngir nga déglu ko'
+                              : guided
+                                ? 'Prêt pour une écoute guidée'
+                                : 'Prêt à être écouté'
+                        : wo
+                          ? 'Ñu ngi koy waajal'
+                          : 'Publication en cours'}
                     </Text>
                   </View>
 
@@ -316,10 +320,11 @@ export default function AudioScreen() {
       </View>
 
       <View style={styles.footerCard}>
-        <Text style={styles.footerTitle}>Rappel important</Text>
+        <Text style={styles.footerTitle}>{wo ? 'Fàttali bu am solo' : 'Rappel important'}</Text>
         <Text style={styles.footerText}>
-          SaxalWér informe et oriente. Si un symptôme t&apos;inquiète ou si la douleur s&apos;aggrave,
-          une professionnelle de santé reste la meilleure personne à consulter.
+          {wo
+            ? 'SaxalWér dafay xamal te jubbanti. Su benn symptôme jaaxle la walla metit bi yokku, liggéeykat ci wér-gu-yaram moo gëna baax ngir nga dem ci moom.'
+            : 'SaxalWér informe et oriente. Si un symptôme t’inquiète ou si la douleur s’aggrave, une professionnelle de santé reste la meilleure personne à consulter.'}
         </Text>
       </View>
     </SaxalPage>

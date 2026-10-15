@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import { useApp } from '../../context/appcontext';
 import React from 'react';
 import {
   Image,
@@ -80,6 +81,7 @@ export function SaxalPageHeading({
   rightSlot,
 }: SaxalPageHeadingProps) {
   const { width } = useWindowDimensions();
+  const { language } = useApp();
   const isCompact = width < 820;
 
   return (
@@ -89,7 +91,7 @@ export function SaxalPageHeading({
           onPress={onBack}
           style={styles.backButton}
           accessibilityRole="button"
-          accessibilityLabel="Retour"
+          accessibilityLabel={language === 'wo' ? 'Dellu' : 'Retour'}
         >
           <Ionicons name="arrow-back" size={20} color={colors.deepGreen} />
         </Pressable>
