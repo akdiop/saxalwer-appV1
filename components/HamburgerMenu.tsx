@@ -1,6 +1,6 @@
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 import React from 'react';
-import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { ARTICLES } from '../data/articles';
 import { SORTED_TERMS } from '../data/glossary';
@@ -133,8 +133,16 @@ export default function HamburgerMenu({
       <Pressable style={styles.backdrop} onPress={onClose} />
       <View style={styles.panel}>
         <View style={styles.menuHeader}>
-          <Text style={styles.menuLogo}><Text style={{ color: C.deepGreen }}>Saxal</Text><Text style={{ color: C.terracotta }}>Wér</Text></Text>
-          <Text style={styles.menuSlogan}>{wo ? 'Sa wér-gu-yaram, sa doole' : 'Ta santé, ta force'}</Text>
+          <Image
+            source={require('../assets/brand/SAXALWER_Logo_fond-transparent.png')}
+            style={styles.menuLogoImage}
+            resizeMode="contain"
+            accessibilityIgnoresInvertColors
+          />
+          <View style={{ flex: 1 }}>
+            <Text style={styles.menuLogo}><Text style={{ color: C.deepGreen }}>Saxal</Text><Text style={{ color: C.terracotta }}>Wér</Text></Text>
+            <Text style={styles.menuSlogan}>{wo ? 'Sa wér-gu-yaram, sa doole' : 'Ta santé, ta force'}</Text>
+          </View>
           <Pressable
             style={styles.menuCloseBtn}
             onPress={() => {
@@ -242,16 +250,17 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     position: 'relative',
   },
+  menuLogoImage: {
+    width: 40,
+    height: 40,
+    marginRight: 10,
+  },
   menuLogo: {
     fontSize: 28,
     fontWeight: '700',
     letterSpacing: 0.5,
-    flex: 1,
   },
   menuSlogan: {
-    position: 'absolute',
-    left: 24,
-    top: 36,
     fontSize: 14,
     color: C.cocoa,
     opacity: 0.6,
