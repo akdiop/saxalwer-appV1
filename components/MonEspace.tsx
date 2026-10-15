@@ -61,7 +61,6 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
   // Mode discret : le réglage global de l'app (et plus un état local à cet écran).
   const [audioEdu, setAudioEdu] = React.useState(false);
   const [audioCalm, setAudioCalm] = React.useState(false);
-  const [testimony, setTestimony] = React.useState(() => new Date().getDate() % 6);
   const [autoDelete, setAutoDelete] = React.useState(false);
   const [lockSheetOpen, setLockSheetOpen] = React.useState(false);
   const [lockCode, setLockCode] = React.useState('');
@@ -69,23 +68,6 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
   const [lockError, setLockError] = React.useState('');
   const [lockBusy, setLockBusy] = React.useState(false);
 
-  const testimonies = wo
-    ? [
-        "Legi dégg naa sama weer gi, te mangi gëna dal.",
-        "Mode nëbbu bi may na ma jëfandikoo app bi ci kóoluteg.",
-        "Audio yu dal yi dimbali na ma ngir gëna nelaw.",
-        "Fiches yu woyof yi dimbali na ma ngir waajal sama consultation.",
-        "Bajenu gox bi dimbali na ma bu ma amee soxla ci sama gox.",
-        "Sama journal bi may na ma wax say xalaat ci kaaraange.",
-      ]
-    : [
-        "J'ai enfin compris mon cycle, et je me sens plus sereine.",
-        "Le mode discret m'a permis d'utiliser l'app en toute confiance.",
-        "Les audios d'apaisement m'aident à mieux dormir.",
-        "Les fiches synthétiques m'ont aidée à préparer ma consultation.",
-        "La Bajenu Gox m'a orientée quand j'en avais besoin, près de chez moi.",
-        "Mon journal m'aide à mettre des mots sur ce que je ressens, en sécurité.",
-      ];
 
   // Rotation quotidienne pour ne pas montrer toujours le même contenu.
   const dayIndex = React.useMemo(() => new Date().getDate(), []);
@@ -427,20 +409,8 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
             </View>
           </Section>
 
-          <Section title={wo ? "Wax-wax yu nëbbu" : "Témoignages anonymisés"} icon="users" color={C.green2}>
-            <Text style={styles.bodyText}>{modeDiscret ? "\"████████████████████\"" : `\"${testimonies[testimony]}\"`}</Text>
-            <View style={styles.dotsRow}>
-              {testimonies.map((_, i) => (
-                <Pressable
-                  key={i}
-                  onPress={() => setTestimony(i)}
-                  style={[styles.dot, i === testimony && styles.dotOn]}
-                  accessibilityRole="button"
-                  accessibilityLabel={wo ? `Témoignage ${i + 1} ci ${testimonies.length}` : `Témoignage ${i + 1} sur ${testimonies.length}`}
-                  accessibilityState={{ selected: i === testimony }}
-                />
-              ))}
-            </View>
+          {/* Les témoignages réels (une fois recueillis) sont dans l'Espace de discussion. */}
+          <Section title={wo ? "Yaw kese du" : "Tu n'es pas seule"} icon="users" color={C.green2}>
             <LinkRow label={wo ? "Ndax maa ko am rekk ?" : "Suis-je seule ?"} sub={wo ? "Li jigéen yu bare di dund te duñu ko wax" : "Ce que beaucoup vivent sans le dire"} onPress={() => router.push('/pas-seule' as never)} />
           </Section>
 
