@@ -248,6 +248,8 @@ export default function ParametresScreen() {
             ) : null}
           </Section>
 
+          {/* En mode simplifié, l'accueil a des tuiles fixes : pas de raccourcis à choisir. */}
+          {experienceMode !== 'guide' ? (
           <Section title={wo ? 'Sama xët wu njëkk' : 'Mon accueil'}>
             <Row
               icon="grid-outline"
@@ -257,6 +259,7 @@ export default function ParametresScreen() {
               last
             />
           </Section>
+          ) : null}
 
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>{wo ? 'Xibaar yi' : 'Notifications'}</Text>

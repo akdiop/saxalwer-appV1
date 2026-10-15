@@ -1987,8 +1987,11 @@ export default function ChatScreen() {
   const [pendingBotSpeechId, setPendingBotSpeechId] = useState<string | null>(null);
   // Mode appel : conversation mains libres façon téléphone (parler/écouter en
   // boucle), distincte du simple mode oral qui ne fait que lire les réponses.
-  // ?appel=1 (bouton micro de l'accueil simplifié) : ouvre directement le mode appel.
-  const [callModeActive, setCallModeActive] = useState(rawParams.appel === '1');
+  const [callModeActive, setCallModeActive] = useState(false);
+  // ?appel=1 (bouton micro de l'accueil simplifié) : ouvre le mode appel, mais
+  // seulement une fois l'accord pour l'assistant confirmé (aiConsent === true),
+  // jamais avant ni à la place de la fenêtre d'information.
+  const pendingCallRef = useRef(rawParams.appel === '1');
 
   const messagesEndRef = useRef<ScrollView | null>(null);
   const messagesRef = useRef<Message[]>([]);
@@ -2150,6 +2153,10 @@ export default function ChatScreen() {
   // Une session = une visite de l'écran, une fois l'accord chatbot donné.
   const chatSessionIdRef = useRef<string | null>(null);
   useEffect(() => {
+    if (aiConsent === true && pendingCallRef.current) {
+      pendingCallRef.current = false;
+      setCallModeActive(true);
+    }
     if (aiConsent !== true || chatSessionIdRef.current) return;
     chatSessionIdRef.current = newInstanceId();
     trackEvent(
