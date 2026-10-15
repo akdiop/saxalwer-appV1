@@ -22,17 +22,23 @@ SaxalWér fournit des informations éducatives et une orientation générale. L�
 - ne donne pas d’avis médical personnalisé ;
 - encourage la consultation en cas de doute ou de symptôme inquiétant.
 
-En cas d’urgence au Sénégal :
+En cas d’urgence au Sénégal (écran Urgence de l’application) :
 
 - **SAMU National : 1515** ;
 - **Sapeurs-pompiers : 18** ;
-- **Police secours : 17**.
+- **Police secours : 17** ;
+- **Gendarmerie : 123** (gratuit) ou 800 00 20 20 ;
+- **Allô 116** : écoute et orientation des victimes de violences, enfant en danger ;
+- **COUS** (alerte sanitaire, 24 h/24) : 76 541 92 92.
+
+Les numéros non confirmés par une source officielle ne sont pas repris (voir le commentaire de `screens/emergency.tsx`).
 
 ## Fonctionnalités
 
 ### S’informer
-- Bibliothèque santé (articles en français et en wolof, lecture audio), glossaire, fiches synthétiques.
-- Assistant conversationnel, avec détection prioritaire des situations de crise et des violences.
+- Bibliothèque santé (articles en français et en wolof, lecture audio, lecture du jour mise en avant), glossaire, fiches synthétiques.
+- **Mes parcours** (`/mes-parcours`) : modules par étape de vie, chacun avec un encadré « Quand consulter » — Mes premières règles (15-17 ans), Règles douloureuses (endométriose, SMOP), Ma contraception, Mon projet bébé, Ma grossesse, Mon post-partum, Mon parcours ménopause. Le parcours adapté à l’âge et à la situation est proposé sur l’accueil.
+- Assistant conversationnel (Gemini via Supabase, avec modèles de secours), mode appel mains libres, détection prioritaire des situations de crise et des violences ; salutations et remerciements traités sur le téléphone.
 - Jeux d’apprentissage : Mythe ou réalité (30 cartes, débloquées par tours de 10 puis 5), Devine le mot, scénarios, réflexes symptômes.
 - « Suis-je seule ? » : expériences souvent tues, sans statistiques non sourcées.
 - Mon apprentissage : articles lus, fiches, quiz et mots appris.
@@ -46,16 +52,22 @@ En cas d’urgence au Sénégal :
 - Écran urgence, soutien et écoute, mise en lien avec les Bajenu Gox.
 
 ### Suivre et prendre soin de soi
-- Suivi du cycle, de la grossesse et de la contraception ; calendrier santé.
+- Suivi du cycle, de la grossesse et de la contraception ; calendrier santé ; conseils pour se sentir mieux selon les symptômes notés (rassurer, aider, quand consulter).
 - Journal intime, protégeable par le code de l’application.
 - Notes vocales gardées sur le téléphone (journal et notes de consultation), pour celles qui préfèrent parler ou ne savent pas écrire.
 - Objectifs santé avec rappels neutres, réseau de confiance (jusqu’à trois proches).
 - Programme Graines (récompenses non monétaires, tirage mensuel) et Mes réussites.
 
+### Accueil et réglages
+- Onboarding court (âge et besoins) ; le reste se complète plus tard depuis l’accueil.
+- Accueil : accès rapides choisis par l’utilisatrice (vides par défaut), suggestions (code d’ouverture, profil), parcours recommandé, bascule FR / WO.
+- **Paramètres** (`/parametres`, roue dentée du menu) : code d’ouverture, mode discret, choix de confidentialité, langue, mode simplifié, mode écoute, raccourcis, notifications, sauvegarde et effacement, aide et mentions légales.
+- **Mode simplifié** : accueil dédié avec un bouton micro (assistant en mode appel, après accord), 6 grandes tuiles (Mon cycle ou Ma grossesse, Poser une question, Écouter, Centre de santé, Préparer ma consultation, Mon parcours) et un bouton Urgence.
+- Interface entièrement en français et en wolof (textes, notifications, libellés d’accessibilité).
+
 ### Confidentialité au quotidien
-- Mode discret, masquage rapide, verrouillage par code.
+- Mode discret, masquage rapide (bouton œil), verrouillage par code à l’ouverture.
 - Notifications neutres par défaut sur l’écran verrouillé.
-- Mode simplifié / mode complet, mode écouter, interface en français et en wolof.
 
 ## Confidentialité et données
 
@@ -63,6 +75,7 @@ SaxalWér applique une logique de minimisation des données.
 
 - **Sur le téléphone** : les données de santé et de situation (journal, cycle, grossesse, profil, orientation, notes de consultation, objectifs, réseau de confiance) sont enregistrées **chiffrées** (`utils/secureStorage.ts`). Les notes vocales restent dans le dossier privé de l’application et ne sont jamais envoyées, sauf transcription demandée explicitement.
 - **Consentement** : l’accord d’accueil (conditions et données de santé) et l’accord « recommandations de santé publique » sont versionnés et redemandés quand leur notice change ; les autres choix (assistante IA, statistiques anonymes, recherche) se gèrent dans « Mes choix de confidentialité ».
+- **Mesure d’audience de la version web** : Vercel Web Analytics et Speed Insights, seulement si les statistiques anonymes sont acceptées, sans cookie, avec la rubrique visitée uniquement (jamais l’article lu).
 - **Assistante IA** : sont transmis le message et les derniers échanges de la conversation (jusqu’à 12, nettoyés des coordonnées), l’étape de vie et quelques réglages ; le profil de santé et le questionnaire sensible restent sur le téléphone.
 - **Effacer mes données** : supprime toutes les données locales et les rappels programmés, et demande la suppression du compte anonyme côté serveur. Sans connexion, seules les données locales sont effacées ; les données restées sur le serveur sont purgées après 12 mois d’inactivité.
 - **Sauvegarde** : export volontaire, non chiffré, après confirmation. Les barrières aux soins et le questionnaire sensible n’y figurent jamais.
@@ -83,7 +96,8 @@ La collecte du Data Lab est actuellement **désactivée** (`DATALAB_ENABLED = fa
 
 - **Application** : Expo SDK 55, React Native 0.83, React 19, TypeScript, Expo Router.
 - **Backend** : Supabase (Postgres avec RLS, Edge Functions Deno, session anonyme).
-- **Web** : export Expo hébergé sur Vercel.
+- **Web** : export Expo hébergé sur Vercel, installable sur l’écran d’accueil (PWA : `public/manifest.webmanifest`, icônes, aperçu de partage `og-image.png`).
+- **IA** : Gemini via son API compatible OpenAI (Edge Function `chat-assistant`), transcription vocale par Whisper (`transcribe-audio`).
 - **Suivi d’erreurs** : Sentry (données sensibles filtrées avant envoi).
 
 ## Installation
@@ -94,6 +108,8 @@ cp .env.example .env   # puis renseigner les variables EXPO_PUBLIC_*
 ```
 
 Variables publiques utilisées : `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY` (ou `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`), `EXPO_PUBLIC_SUPABASE_PROJECT_ID`, `EXPO_PUBLIC_SENTRY_DSN`. Aucune clé secrète ne doit figurer dans l’application ni dans le dépôt.
+
+Secrets des Edge Functions (Supabase › Edge Functions › Secrets) : `GEMINI_API_KEY` (ou `AI_API_KEY`), `AI_MODEL` (conseillé : `gemini-flash-lite-latest`), `AI_FALLBACK_MODEL` (facultatif, une liste séparée par des virgules ; `gemini-flash-lite-latest` puis `gemini-3.1-flash-lite` sont toujours essayés en dernier), `OPENAI_API_KEY` (transcription). Une erreur 404, 429 ou 5xx fait passer au modèle suivant ; des quotas par session, par adresse IP et un plafond quotidien limitent les coûts (`supabase/functions/_shared/limits.ts`).
 
 ## Commandes
 
@@ -117,7 +133,7 @@ Variables publiques utilisées : `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABA
 
 **Mobile** : builds et mises à jour via EAS.
 
-**Edge Functions** (`supabase/functions/`) : `chat-assistant`, `transcribe-audio`, `notify-new-entry`, `run-raffle-draw`, `community`, `submit-airtable-feedback`, `send-email-notification`, `datalab-ingest`, `datalab-airtable-sync`. Les fonctions `datalab-*` sont préparatoires et ne doivent pas être déployées sans validation. Déploiement : `supabase functions deploy <nom>`.
+**Edge Functions** (`supabase/functions/`) : `chat-assistant`, `transcribe-audio`, `notify-new-entry`, `run-raffle-draw`, `community`, `submit-airtable-feedback`, `send-email-notification`, `datalab-ingest`, `datalab-airtable-sync`. Les fonctions `datalab-*` sont préparatoires et ne doivent pas être déployées sans validation. Déploiement : `supabase functions deploy <nom>`. Après une modification de `chat-assistant`, redéployer la fonction : le code du dépôt n’est pas mis en ligne automatiquement.
 
 ## Structure
 
@@ -140,7 +156,7 @@ assets/         Images et logo
 
 ## Contenus à faire relire
 
-Les textes en wolof et les nouveaux contenus médicaux (cartes Mythe ou réalité, pistes face aux barrières aux soins, idées d’objectifs) doivent être relus par une locutrice native et par une professionnelle de santé avant une diffusion large.
+Les textes en wolof et les nouveaux contenus médicaux (modules parcours dans `data/firstPeriod.ts`, `data/menopause.ts` et `data/parcours.ts`, conseils par symptôme dans `data/symptomTips.ts`, cartes Mythe ou réalité, pistes face aux barrières aux soins, idées d’objectifs) doivent être relus par une locutrice native et par une professionnelle de santé avant une diffusion large.
 
 ## Identité visuelle
 
