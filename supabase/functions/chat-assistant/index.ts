@@ -36,12 +36,27 @@ const resolveAiConfig = () => {
   // surcharge 5xx (callProvider). Configurable via AI_MODEL / AI_FALLBACK_MODEL.
   const model =
     Deno.env.get('AI_MODEL')?.trim() || (openAiFallback ? 'gpt-5.5' : 'gemini-3.1-flash-lite');
-  const fallbackModel = openAiFallback
-    ? null
-    : Deno.env.get('AI_FALLBACK_MODEL')?.trim() || 'gemini-2.5-flash-lite';
+  // Modèles de secours essayés dans l'ordre (AI_FALLBACK_MODEL accepte une
+  // liste séparée par des virgules). Les alias « -latest » suivent les
+  // nouvelles versions : un modèle retiré par Google (404) ne casse plus le
+  // secours, on passe simplement au suivant.
+  // Les modèles par défaut restent en fin de liste même si AI_FALLBACK_MODEL
+  // est défini : une variable qui pointe vers un modèle retiré ne suffit plus
+  // à priver les utilisatrices de réponse.
+  const fallbackModels = openAiFallback
+    ? []
+    : [
+        ...new Set(
+          [Deno.env.get('AI_FALLBACK_MODEL') ?? '', 'gemini-flash-lite-latest', 'gemini-3.1-flash-lite']
+            .join(',')
+            .split(',')
+            .map((name) => name.trim())
+            .filter((name) => name && name !== model)
+        ),
+      ];
   const reasoningEffort = Deno.env.get('AI_REASONING_EFFORT')?.trim() || null;
 
-  return { apiKey, baseUrl, model, fallbackModel, reasoningEffort };
+  return { apiKey, baseUrl, model, fallbackModels, reasoningEffort };
 };
 
 // Certains fournisseurs enveloppent le JSON dans des clôtures markdown malgré
@@ -404,6 +419,9 @@ Deno.serve(async (request) => {
       checkRateLimit
     );
 
+    // Type d'appelante pour les journaux (jamais l'identifiant lui-même).
+    const principal = callerUserId ? 'user' : 'ip';
+
     if (!limits.ok) {
       logEvent({ evt: 'ratelimited', principal: limits.scope, ms: Date.now() - startedAt });
       return new Response(JSON.stringify({ error: 'Too many requests, please try again later' }), {
@@ -417,7 +435,7 @@ Deno.serve(async (request) => {
 
     const payload = (await request.json()) as ChatAssistantRequest;
     const message = payload.message?.trim();
-    const { apiKey, baseUrl, model, fallbackModel, reasoningEffort } = resolveAiConfig();
+    const { apiKey, baseUrl, model, fallbackModels, reasoningEffort } = resolveAiConfig();
 
     if (!message) {
       return new Response(JSON.stringify({ error: 'Missing message' }), {
@@ -541,22 +559,26 @@ Deno.serve(async (request) => {
     // Palier gratuit Gemini très instable en ce moment (cf. commentaire sur
     // resolveAiConfig) : un quota épuisé (429) ou un modèle surchargé ou
     // indisponible (500, 502, 503, 504 : « high demand ») sur le modèle
-    // principal déclenche un unique essai sur le modèle de secours avant
+    // principal fait essayer les modèles de secours, dans l'ordre, avant
     // d'abandonner, plutôt que de faire retomber la cliente sur le triage
-    // local alors qu'une vraie réponse Gemini reste possible.
-    const RETRYABLE = [429, 500, 502, 503, 504];
-    if (!aiResponse.ok && RETRYABLE.includes(aiResponse.status) && fallbackModel && fallbackModel !== model) {
-      const fallbackResponse = await callProvider(fallbackModel);
-      if (fallbackResponse.ok) {
-        aiResponse = fallbackResponse;
-        usedModel = fallbackModel;
-      } else {
+    // local alors qu'une vraie réponse Gemini reste possible. Un 404 (modèle
+    // retiré ou renommé, principal comme secours) passe aussi au suivant.
+    const RETRYABLE = [404, 429, 500, 502, 503, 504];
+    if (!aiResponse.ok && RETRYABLE.includes(aiResponse.status)) {
+      for (const fallbackModel of fallbackModels) {
+        const fallbackResponse = await callProvider(fallbackModel);
+        if (fallbackResponse.ok) {
+          aiResponse = fallbackResponse;
+          usedModel = fallbackModel;
+          break;
+        }
         logEvent({
           evt: 'ai_fallback_also_failed',
           model: fallbackModel,
           status: fallbackResponse.status,
           ms: Date.now() - startedAt,
         });
+        if (!RETRYABLE.includes(fallbackResponse.status)) break;
       }
     }
 
