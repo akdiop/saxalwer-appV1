@@ -11,7 +11,6 @@ import {
 } from 'react-native';
 import SafeAreaView from '../components/SafeAreaView';
 
-import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
 import BackButton from '../components/BackButton';
 
@@ -755,7 +754,6 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 30,
     fontWeight: '600',
-    fontFamily: Fonts.serif,
     color: 'white',
     lineHeight: 34,
   },
@@ -825,7 +823,6 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 28,
     fontWeight: '600',
-    fontFamily: Fonts.serif,
     color: BASE.deepGreen,
   },
   sectionCardsWrap: {

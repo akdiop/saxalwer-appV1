@@ -4,7 +4,6 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useApp } from '../context/appcontext';
-import { Fonts } from '../constants/theme';
 
 const BASE = {
   beige: '#F5F1E6',
@@ -103,7 +102,6 @@ const styles = StyleSheet.create({
     color: BASE.deepGreen,
     textAlign: 'center',
     marginBottom: 10,
-    fontFamily: Fonts.serif,
   },
   desc: {
     fontSize: 15,

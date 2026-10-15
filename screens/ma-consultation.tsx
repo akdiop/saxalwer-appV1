@@ -7,7 +7,6 @@ import SafeAreaView from '../components/SafeAreaView';
 import BackButton from '../components/BackButton';
 import VoiceNotes from '../components/VoiceNotes';
 import { colors } from '../constants/colors';
-import { Fonts } from '../constants/theme';
 import { useActionTracking } from '../context/ActionTrackingContext';
 import { useApp } from '../context/appcontext';
 import { BARRIERS, FEELING_LABELS, SMALL_STEPS, getBarrier } from '../data/consultationBarriers';
@@ -535,7 +534,7 @@ const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: colors.beige },
   content: { padding: 20, paddingBottom: 120, gap: 14 },
   body: { gap: 14 },
-  title: { fontFamily: Fonts.serif, fontSize: 30, fontWeight: '700', color: colors.deepGreen },
+  title: { fontSize: 30, fontWeight: '700', color: colors.deepGreen },
   subtitle: { fontSize: 15, lineHeight: 22, color: colors.mutedText },
   lead: { fontSize: 15, lineHeight: 22, color: colors.cocoa },
   tabsRow: { flexDirection: 'row', backgroundColor: '#EDE5D0', borderRadius: 14, padding: 4 },
@@ -543,7 +542,7 @@ const styles = StyleSheet.create({
   tabBtnActive: { backgroundColor: colors.deepGreen },
   tabText: { fontSize: 13, fontWeight: '700', color: colors.cocoa, textAlign: 'center' },
   tabTextActive: { color: colors.beige },
-  sectionTitle: { fontFamily: Fonts.serif, fontSize: 20, fontWeight: '700', color: colors.deepGreen },
+  sectionTitle: { fontSize: 20, fontWeight: '700', color: colors.deepGreen },
   hint: { fontSize: 13, lineHeight: 19, color: colors.mutedText },
   card: { backgroundColor: colors.white, borderRadius: 20, padding: 16, gap: 12, borderWidth: 1, borderColor: colors.border },
   list: { gap: 8 },

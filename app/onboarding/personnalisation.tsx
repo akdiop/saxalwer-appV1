@@ -4,7 +4,6 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
     Animated,
     Dimensions,
-    Platform,
     Pressable,
     ScrollView,
     StyleSheet,
@@ -643,7 +642,6 @@ const styles = StyleSheet.create({
     lineHeight: 44,
     fontWeight: '700',
     letterSpacing: -0.7,
-    fontFamily: Platform.OS === 'ios' ? 'CormorantGaramond-Bold' : 'serif',
   },
   subtitle: {
     marginTop: 14,

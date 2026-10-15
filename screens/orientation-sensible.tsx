@@ -4,7 +4,6 @@ import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { Fonts } from '../constants/theme';
 import { useApp, type SensitiveOrientationLevel } from '../context/appcontext';
 import { newInstanceId, trackEvent } from '../lib/datalab';
 import BackButton from '../components/BackButton';
@@ -663,7 +662,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: COLORS.border,
   },
-  title: { fontSize: 27, fontWeight: '700', color: COLORS.deepGreen, fontFamily: Fonts.serif },
+  title: { fontSize: 27, fontWeight: '700', color: COLORS.deepGreen },
   subtitle: { fontSize: 12, color: 'rgba(74,47,39,0.72)', marginTop: 2 },
   progressWrap: { flexDirection: 'row', gap: 6, marginBottom: 4 },
   progressBar: { flex: 1, height: 6, borderRadius: 99, backgroundColor: '#E4ECE8' },
@@ -730,7 +729,6 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: '700',
     color: COLORS.deepGreen,
-    fontFamily: Fonts.serif,
     textAlign: 'center',
   },
   resultLead: {

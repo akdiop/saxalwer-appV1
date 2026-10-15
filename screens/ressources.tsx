@@ -1,7 +1,7 @@
 import { Feather } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import React from 'react';
-import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { LifeSituation, useApp } from '../context/appcontext';
@@ -441,7 +441,6 @@ const styles = StyleSheet.create({
     fontSize: 34,
     fontWeight: '700',
     color: COLORS.deepGreen,
-    fontFamily: Platform.OS === 'ios' ? 'CormorantGaramond-Bold' : 'serif',
   },
   subtitle: { fontSize: 13, color: 'rgba(74,47,39,0.72)', marginTop: 4 },
   heroCard: {
@@ -477,7 +476,6 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     marginBottom: 10,
     maxWidth: 720,
-    fontFamily: Platform.OS === 'ios' ? 'CormorantGaramond-Bold' : 'serif',
   },
   heroDescription: {
     color: 'rgba(255,255,255,0.76)',

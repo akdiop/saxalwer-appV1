@@ -17,7 +17,6 @@ import TutorialProgressBar from '../components/tutorial/TutorialProgressBar';
 import TutorialStepCard from '../components/tutorial/TutorialStepCard';
 import { useApp } from '../context/appcontext';
 import { colors } from '../constants/colors';
-import { Fonts } from '../constants/theme';
 import { tutorialSteps } from '../constants/tutorialSteps';
 import { speakTutorialStep, stopTutorialSpeech } from '../utils/tutorialSpeech';
 import BackButton from '../components/BackButton';
@@ -383,7 +382,6 @@ const styles = StyleSheet.create({
     color: colors.cocoa,
     fontSize: 31,
     fontWeight: '800',
-    fontFamily: Fonts.serif,
     marginBottom: 12,
   },
   completionText: {

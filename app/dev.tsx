@@ -242,7 +242,6 @@ const styles = StyleSheet.create({
     fontSize: 32,
     fontWeight: '700',
     textAlign: 'center',
-    fontFamily: Fonts.serif,
   },
   subtitle: {
     marginBottom: 40,

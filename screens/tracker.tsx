@@ -15,7 +15,6 @@ import CycleCircle from '../components/CycleCircle';
 import { HorizontalScroll } from '../components/HorizontalScroll';
 import { SymptomLogger } from '../components/SymptomLogger';
 import { CONTRACEPTION_METHODS } from '../constants/contraceptionMethods';
-import { Fonts } from '../constants/theme';
 import type { SymptomEntry } from '../context/appcontext';
 import { useApp } from '../context/appcontext';
 import { ARTICLES } from '../data/articles';
@@ -1432,7 +1431,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  title: { color: BASE.deepGreen, fontSize: 22, fontWeight: '700', fontFamily: Fonts.serif },
+  title: { color: BASE.deepGreen, fontSize: 22, fontWeight: '700' },
   subtitle: { color: `${BASE.cocoa}AA`, fontSize: 12 },
   segment: {
     backgroundColor: '#fff',
@@ -1873,7 +1872,6 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: '700',
     color: BASE.deepGreen,
-    fontFamily: Fonts.serif,
   },
   phaseCard: {
     backgroundColor: '#fff',

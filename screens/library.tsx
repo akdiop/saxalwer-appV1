@@ -14,7 +14,6 @@ import {
 import SafeAreaView from '../components/SafeAreaView';
 
 import { LIFE_SITUATION_OPTIONS } from '../constants/lifeSituations';
-import { Fonts } from '../constants/theme';
 import { useApp, type LifeSituation } from '../context/appcontext';
 import { ARTICLES, type Article } from '../data/articles';
 import { fetchArticleReadCounts } from '../utils/articleReads';
@@ -23,6 +22,7 @@ import { ageRangeMatches, pickFeaturedArticle } from '../utils/featuredArticle';
 import { isNewContent } from '../utils/newContent';
 import NewBadge from '../components/NewBadge';
 import { normalizeSearchText } from '../utils/normalizeSearchText';
+import BackButton from '../components/BackButton';
 
 const BASE = {
   bg: '#F5F1E6',
@@ -305,9 +305,7 @@ export default function LibraryScreen() {
         keyboardShouldPersistTaps="handled"
       >
         <View style={styles.header}>
-          <Pressable onPress={() => router.back()} style={styles.backBtn}>
-            <Text style={styles.backBtnText}>{wo ? 'Dellu' : 'Retour'}</Text>
-          </Pressable>
+          <BackButton />
           <View style={styles.headerText}>
             <Text style={styles.headerTitle}>{wo ? 'Jàngale yi' : 'Bibliothèque'}</Text>
             <Text style={styles.headerSub}>{introCopy}</Text>
@@ -548,7 +546,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   headerText: { flex: 1 },
-  headerTitle: { fontSize: 30, fontWeight: '700', color: BASE.deepGreen, marginBottom: 6, fontFamily: Fonts.serif },
+  headerTitle: { fontSize: 30, fontWeight: '700', color: BASE.deepGreen, marginBottom: 6 },
   headerSub: { fontSize: 14, lineHeight: 22, color: 'rgba(74,47,39,0.72)' },
   summaryCard: {
     borderRadius: 24,

@@ -19,7 +19,6 @@ import {
 } from 'react-native';
 import SafeAreaView from '../components/SafeAreaView';
 import NoticeCard from '../components/NoticeCard';
-import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
 import { notify } from '../utils/confirm';
 import { normalizeSearchText } from '../utils/normalizeSearchText';
@@ -653,7 +652,7 @@ const styles = StyleSheet.create({
     alignItems: 'center', justifyContent: 'center',
     borderWidth: 1, borderColor: 'rgba(0,0,0,0.05)',
   },
-  headerTitle: { fontSize: 26, fontWeight: '600', color: BASE.deepGreen, fontFamily: Fonts.serif },
+  headerTitle: { fontSize: 26, fontWeight: '600', color: BASE.deepGreen },
   geoRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 3 },
   geoDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: '#22C55E' },
   geoText: { fontSize: 11, color: `${BASE.cocoa}70` },

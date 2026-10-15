@@ -13,7 +13,6 @@ import {
 
 import { SaxalHeroCard, SaxalPage, SaxalPageHeading } from '../components/ui/SaxalPage';
 import { colors } from '../constants/colors';
-import { Fonts } from '../constants/theme';
 import { earnSeeds } from '../utils/seedsEvents';
 import { useApp } from '../context/appcontext';
 import {
@@ -428,7 +427,6 @@ const styles = StyleSheet.create({
     fontSize: 32,
     lineHeight: 36,
     fontWeight: '600',
-    fontFamily: Fonts.serif,
   },
   countPill: {
     paddingHorizontal: 14,
@@ -564,7 +562,6 @@ const styles = StyleSheet.create({
     fontSize: 23,
     lineHeight: 27,
     fontWeight: '600',
-    fontFamily: Fonts.serif,
   },
   audioTitleGuided: {
     fontSize: 26,

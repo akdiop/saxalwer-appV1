@@ -4,7 +4,6 @@ import { Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-nat
 import SafeAreaView from '../components/SafeAreaView';
 
 import { colors } from '../constants/colors';
-import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
 import {
   getConsentState,
@@ -257,7 +256,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  title: { flex: 1, fontSize: 24, color: colors.deepGreen, fontFamily: Fonts.serif, fontWeight: '700' },
+  title: { flex: 1, fontSize: 24, color: colors.deepGreen, fontWeight: '700' },
   intro: { fontSize: 15, lineHeight: 23, color: colors.cocoa },
   card: {
     backgroundColor: '#FFFDF8',

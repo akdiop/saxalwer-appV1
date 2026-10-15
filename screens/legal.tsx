@@ -11,7 +11,6 @@ import {
 } from 'react-native';
 import SafeAreaView from '../components/SafeAreaView';
 
-import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
 import { LEGAL_DOCUMENTS, type LegalDocument } from '../data/legalContent';
 import BackButton from '../components/BackButton';
@@ -141,7 +140,7 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     color: COLORS.terracotta,
   },
-  title: { fontSize: 27, lineHeight: 33, fontWeight: '700', color: COLORS.deepGreen, fontFamily: Fonts.serif },
+  title: { fontSize: 27, lineHeight: 33, fontWeight: '700', color: COLORS.deepGreen },
   subtitle: { fontSize: 13, lineHeight: 20, color: COLORS.cocoa },
   tabsRow: { gap: 8, paddingVertical: 2, paddingRight: 8 },
   tab: {

@@ -7,7 +7,6 @@ import SafeAreaView from '../components/SafeAreaView';
 import AchievementsSection from '../components/AchievementsSection';
 import BackButton from '../components/BackButton';
 import { colors } from '../constants/colors';
-import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
 import { useSeeds } from '../context/SeedsContext';
 import { fetchOpenDraw, type RaffleDraw } from '../utils/raffleApi';
@@ -236,11 +235,11 @@ const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: colors.beige },
   content: { padding: 20, paddingBottom: 120, gap: 14 },
   body: { gap: 14 },
-  title: { fontFamily: Fonts.serif, fontSize: 30, fontWeight: '700', color: colors.deepGreen },
+  title: { fontSize: 30, fontWeight: '700', color: colors.deepGreen },
   subtitle: { fontSize: 15, lineHeight: 22, color: colors.mutedText },
   balanceCard: { backgroundColor: colors.deepGreen, borderRadius: 24, padding: 20, gap: 8 },
   balanceLabel: { color: colors.beige, opacity: 0.85, fontSize: 13 },
-  balanceValue: { color: colors.beige, fontFamily: Fonts.serif, fontSize: 48, fontWeight: '700', lineHeight: 52 },
+  balanceValue: { color: colors.beige, fontSize: 48, fontWeight: '700', lineHeight: 52 },
   levelRow: { flexDirection: 'row', justifyContent: 'space-between', gap: 8 },
   levelText: { color: colors.beige, fontSize: 13, fontWeight: '600' },
   bar: { height: 8, borderRadius: 999, backgroundColor: 'rgba(245,241,230,0.25)', overflow: 'hidden' },
@@ -248,7 +247,7 @@ const styles = StyleSheet.create({
   levelsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 4 },
   levelChip: { color: 'rgba(245,241,230,0.55)', fontSize: 12, fontWeight: '600', borderWidth: 1, borderColor: 'rgba(245,241,230,0.25)', borderRadius: 999, paddingHorizontal: 8, paddingVertical: 2 },
   levelChipOn: { color: colors.deepGreen, backgroundColor: colors.gold, borderColor: colors.gold },
-  sectionTitle: { fontFamily: Fonts.serif, fontSize: 22, fontWeight: '700', color: colors.deepGreen, marginTop: 8 },
+  sectionTitle: { fontSize: 22, fontWeight: '700', color: colors.deepGreen, marginTop: 8 },
   rewardCard: { backgroundColor: colors.white, borderRadius: 20, padding: 16, gap: 12, borderWidth: 1, borderColor: colors.border },
   rewardHead: { flexDirection: 'row', gap: 12, alignItems: 'center' },
   rewardTitle: { fontSize: 15, fontWeight: '700', color: colors.cocoa },

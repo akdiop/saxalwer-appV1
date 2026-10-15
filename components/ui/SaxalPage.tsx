@@ -12,7 +12,6 @@ import {
 import SafeAreaView from '../SafeAreaView';
 
 import { colors } from '../../constants/colors';
-import { Fonts } from '../../constants/theme';
 import BackButton from '../BackButton';
 
 const LOGO_MARK = require('../../assets/brand/SAXALWER_Logo_fond-transparent.png');
@@ -225,7 +224,6 @@ const styles = StyleSheet.create({
     fontSize: 30,
     lineHeight: 36,
     fontWeight: '600',
-    fontFamily: Fonts.serif,
   },
   headerTitleCompact: {
     fontSize: 26,
@@ -333,7 +331,6 @@ const styles = StyleSheet.create({
     fontSize: 30,
     lineHeight: 37,
     fontWeight: '600',
-    fontFamily: Fonts.serif,
   },
   heroTitleCompact: {
     fontSize: 23,

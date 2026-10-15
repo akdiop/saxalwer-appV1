@@ -1,13 +1,12 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useState } from 'react';
-import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { colors } from '../constants/colors';
 import type { FicheHighlight } from '../data/ficheHighlights';
 import { notify } from '../utils/confirm';
 import { shareFicheAsPdf } from '../utils/ficheExport';
 
-const SERIF = Platform.OS === 'ios' ? 'CormorantGaramond-Bold' : 'serif';
 
 type Props = {
 	fiche: FicheHighlight;
@@ -135,7 +134,6 @@ const styles = StyleSheet.create({
 		color: colors.deepGreen,
 	},
 	subtitle: {
-		fontFamily: SERIF,
 		fontStyle: 'italic',
 		fontSize: 16,
 		color: colors.terracotta,
@@ -148,7 +146,6 @@ const styles = StyleSheet.create({
 		marginBottom: 16,
 	},
 	eyebrow: {
-		fontFamily: SERIF,
 		fontWeight: '700',
 		fontSize: 18,
 		color: colors.copper,
@@ -195,7 +192,6 @@ const styles = StyleSheet.create({
 		color: '#F3EEE2',
 	},
 	retainBold: {
-		fontFamily: SERIF,
 		fontWeight: '700',
 		fontSize: 15,
 	},

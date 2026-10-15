@@ -15,7 +15,6 @@ import {
 
 import { SaxalPage, SaxalPageHeading } from '../components/ui/SaxalPage';
 import { colors } from '../constants/colors';
-import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
 import { notify } from '../utils/confirm';
 import { getNextPeriodDate, isOvulationDay } from '../utils/cyclePredictions';
@@ -861,7 +860,6 @@ const styles = StyleSheet.create({
     lineHeight: 32,
     color: colors.cocoa,
     fontWeight: '600',
-    fontFamily: Fonts.serif,
     textTransform: 'capitalize',
   },
   calendarCard: {
@@ -963,7 +961,6 @@ const styles = StyleSheet.create({
     lineHeight: 28,
     color: colors.cocoa,
     fontWeight: '600',
-    fontFamily: Fonts.serif,
   },
   legendList: {
     gap: 10,
@@ -1010,7 +1007,6 @@ const styles = StyleSheet.create({
     lineHeight: 34,
     color: colors.cocoa,
     fontWeight: '600',
-    fontFamily: Fonts.serif,
     textTransform: 'capitalize',
   },
   dayAppointmentsCount: {
@@ -1042,7 +1038,6 @@ const styles = StyleSheet.create({
     lineHeight: 24,
     color: colors.cocoa,
     fontWeight: '600',
-    fontFamily: Fonts.serif,
     textAlign: 'center',
   },
   emptyAppointmentsText: {
@@ -1147,7 +1142,6 @@ const styles = StyleSheet.create({
     lineHeight: 34,
     color: colors.cocoa,
     fontWeight: '600',
-    fontFamily: Fonts.serif,
   },
   emptySelectionText: {
     fontSize: 13,
@@ -1191,7 +1185,6 @@ const styles = StyleSheet.create({
     lineHeight: 34,
     color: colors.cocoa,
     fontWeight: '600',
-    fontFamily: Fonts.serif,
   },
   modalCloseButton: {
     width: 36,

@@ -13,7 +13,7 @@ import {
 } from 'react-native';
 import SafeAreaView from './SafeAreaView';
 
-import { Fonts, Palette } from '../constants/theme';
+import { Palette } from '../constants/theme';
 import type { ConsentScope } from '../utils/consentRecord';
 import { useApp } from '../context/appcontext';
 import { LEGAL_DOCUMENTS } from '../data/legalContent';
@@ -270,7 +270,6 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 28,
     fontWeight: '700',
-    fontFamily: Fonts.serif,
     color: COLORS.deepGreen,
     letterSpacing: 3,
     textAlign: 'center',

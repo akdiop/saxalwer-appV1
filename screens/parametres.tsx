@@ -7,7 +7,6 @@ import AppLockSheet from '../components/AppLockSheet';
 import NotificationCategoryCard, { NotificationFrequency } from '../components/profile/NotificationCategoryCard';
 import SafeAreaView from '../components/SafeAreaView';
 import { colors } from '../constants/colors';
-import { Fonts } from '../constants/theme';
 import { useActionTracking } from '../context/ActionTrackingContext';
 import { useApp, type NotifFrequency } from '../context/appcontext';
 import { useDataBackup } from '../hooks/useDataBackup';
@@ -384,7 +383,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  title: { fontFamily: Fonts.serif, fontSize: 30, fontWeight: '700', color: colors.deepGreen },
+  title: { fontSize: 30, fontWeight: '700', color: colors.deepGreen },
   section: { gap: 8 },
   sectionTitle: {
     fontSize: 12,

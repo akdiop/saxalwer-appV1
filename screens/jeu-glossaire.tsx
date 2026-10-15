@@ -5,7 +5,6 @@ import SafeAreaView from '../components/SafeAreaView';
 
 import BackButton from '../components/BackButton';
 import { colors } from '../constants/colors';
-import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
 import { GLOSSARY, GLOSSARY_CATEGORIES } from '../data/glossary';
 
@@ -187,7 +186,7 @@ export default function JeuGlossaireScreen() {
 const styles = StyleSheet.create({
 	safeArea: { flex: 1, backgroundColor: colors.beige },
 	content: { paddingHorizontal: 20, paddingBottom: 40, gap: 4 },
-	title: { fontSize: 26, fontWeight: '800', color: colors.deepGreen, marginTop: 8, fontFamily: Fonts.serif },
+	title: { fontSize: 26, fontWeight: '800', color: colors.deepGreen, marginTop: 8 },
 	subtitle: { fontSize: 14, lineHeight: 20, color: colors.mutedText, marginBottom: 14 },
 	chipsScroll: { marginBottom: 14 },
 	chipsRow: { gap: 8, paddingRight: 8 },
@@ -221,7 +220,7 @@ const styles = StyleSheet.create({
 		gap: 16,
 	},
 	termLabel: { fontSize: 11, fontWeight: '700', color: colors.mutedText, textTransform: 'uppercase', letterSpacing: 0.6 },
-	term: { fontSize: 26, fontWeight: '800', color: colors.deepGreen, fontFamily: Fonts.serif, marginTop: -6 },
+	term: { fontSize: 26, fontWeight: '800', color: colors.deepGreen, marginTop: -6 },
 	optionBtn: {
 		flexDirection: 'row',
 		alignItems: 'center',

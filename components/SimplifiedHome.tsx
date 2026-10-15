@@ -4,7 +4,6 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { colors } from '../constants/colors';
-import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
 import { recommendedParcours } from '../data/parcoursCatalog';
 
@@ -137,7 +136,7 @@ export default function SimplifiedHome({
 
 const styles = StyleSheet.create({
   wrap: { gap: 18 },
-  greeting: { fontFamily: Fonts.serif, fontSize: 34, fontWeight: '700', color: colors.deepGreen },
+  greeting: { fontSize: 34, fontWeight: '700', color: colors.deepGreen },
   question: { fontSize: 18, color: colors.mutedText, marginTop: 4 },
   voice: {
     flexDirection: 'row',

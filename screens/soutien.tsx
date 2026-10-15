@@ -12,7 +12,6 @@ import {
 import SafeAreaView from '../components/SafeAreaView';
 
 import SensitiveContent from '../components/SensitiveContent';
-import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
 import { SUPPORT_ARTICLES, VBG_EMERGENCY } from '../data/vbgContent';
 import { notify } from '../utils/confirm';
@@ -198,7 +197,7 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     color: COLORS.terracotta,
   },
-  title: { fontSize: 28, lineHeight: 34, fontWeight: '700', color: COLORS.deepGreen, fontFamily: Fonts.serif },
+  title: { fontSize: 28, lineHeight: 34, fontWeight: '700', color: COLORS.deepGreen },
   subtitle: { fontSize: 14, lineHeight: 22, color: COLORS.cocoa },
 
   emergencyCard: {

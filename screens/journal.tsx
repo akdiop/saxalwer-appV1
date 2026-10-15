@@ -11,7 +11,6 @@ import {
 } from 'react-native';
 import SafeAreaView from '../components/SafeAreaView';
 
-import { Fonts } from '../constants/theme';
 import { useApp, type JournalEntry } from '../context/appcontext';
 import VoiceNotes from '../components/VoiceNotes';
 import { confirmAction } from '../utils/confirm';
@@ -417,7 +416,7 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     color: COLORS.terracotta,
   },
-  title: { fontSize: 28, lineHeight: 34, fontWeight: '700', color: COLORS.deepGreen, fontFamily: Fonts.serif },
+  title: { fontSize: 28, lineHeight: 34, fontWeight: '700', color: COLORS.deepGreen },
   subtitle: { fontSize: 13, lineHeight: 20, color: COLORS.cocoa },
   composerCard: {
     backgroundColor: COLORS.card,

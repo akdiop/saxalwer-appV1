@@ -2,15 +2,13 @@ import { Feather } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import React from "react";
 import {
-  Image, Linking, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from "react-native";
+  Image, Pressable, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
 import SafeAreaView from "./SafeAreaView";
 
-import { MonContexteBody } from "../app/mon-contexte";
-import { useActionTracking } from "../context/ActionTrackingContext";
 import { useApp } from "../context/appcontext";
 import { ARTICLES } from "../data/articles";
 import { AUDIO_CONTENTS } from "../data/audioContent";
-import { confirmAction, notify } from "../utils/confirm";
+import { notify } from "../utils/confirm";
 import { GrainesBody } from "../screens/graines";
 import GoalPicker from "./GoalPicker";
 import OrientationHistory from "./OrientationHistory";
@@ -42,31 +40,17 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
   const router = useRouter();
   const {
     favorites,
-    resetAppState,
     resetOnboarding,
-    appLockEnabled,
-    setAppLockCode,
-    disableAppLock,
-    lockApp,
     language,
-    biometricUnlockEnabled,
-    toggleBiometricUnlock,
     discreteMode: modeDiscret,
     toggleDiscreteMode,
   } = useApp();
-  const { clearHistory } = useActionTracking();
   const wo = language === 'wo';
   // SamaWér et Mon Parcours sont fusionnés : un seul espace, plusieurs onglets.
-  const [tab, setTab] = React.useState<"bienetre" | "parcours" | "contexte" | "graines">("bienetre");
+  const [tab, setTab] = React.useState<"bienetre" | "parcours" | "graines">("bienetre");
   // Mode discret : le réglage global de l'app (et plus un état local à cet écran).
   const [audioEdu, setAudioEdu] = React.useState(false);
   const [audioCalm, setAudioCalm] = React.useState(false);
-  const [autoDelete, setAutoDelete] = React.useState(false);
-  const [lockSheetOpen, setLockSheetOpen] = React.useState(false);
-  const [lockCode, setLockCode] = React.useState('');
-  const [lockConfirmCode, setLockConfirmCode] = React.useState('');
-  const [lockError, setLockError] = React.useState('');
-  const [lockBusy, setLockBusy] = React.useState(false);
 
 
   // Rotation quotidienne pour ne pas montrer toujours le même contenu.
@@ -80,85 +64,6 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
     .map((id) => ARTICLES.find((article) => article.id === id))
     .filter((article): article is (typeof ARTICLES)[number] => Boolean(article))
     .slice(0, 5);
-
-  const handleEraseData = async () => {
-    const confirmed = await confirmAction({
-      title: wo ? "Far xibaar yépp ?" : "Effacer toutes les données ?",
-      message: wo
-        ? "Lii dina far sa profil, sa yoon, say yëf yu bëgg, say fiches ak say tànneef yu ñu denc ci sa appareil bi."
-        : "Cela supprimera ton profil, ton parcours, tes favoris, tes fiches et tes préférences enregistrées sur cet appareil.",
-      confirmLabel: wo ? "Far te génn" : "Effacer et quitter",
-      cancelLabel: wo ? "Bàyyi" : "Annuler",
-      destructive: true,
-    });
-    if (!confirmed) return;
-    clearHistory();
-    await resetAppState();
-    router.replace("/welcome" as never);
-  };
-
-  const openLockSheet = () => {
-    setLockCode('');
-    setLockConfirmCode('');
-    setLockError('');
-    setLockSheetOpen(true);
-  };
-
-  const closeLockSheet = () => {
-    if (lockBusy) return;
-    setLockSheetOpen(false);
-    setLockCode('');
-    setLockConfirmCode('');
-    setLockError('');
-  };
-
-  const handleEnableAppLock = async () => {
-    const normalizedCode = lockCode.replace(/\D/g, '');
-    const normalizedConfirmCode = lockConfirmCode.replace(/\D/g, '');
-
-    if (normalizedCode.length !== 4) {
-      setLockError(wo ? 'Tànn benn kod bu 4 chiffres.' : 'Choisis un code à 4 chiffres.');
-      return;
-    }
-    if (normalizedCode !== normalizedConfirmCode) {
-      setLockError(wo ? 'Kod yi ñaar ñoo bokkul.' : 'Les deux codes ne correspondent pas.');
-      return;
-    }
-
-    setLockBusy(true);
-    const success = await setAppLockCode(normalizedCode);
-    setLockBusy(false);
-
-    if (!success) {
-      setLockError(wo ? "Manul a activer kod bi léegi." : "Impossible d'activer le code pour le moment.");
-      return;
-    }
-    closeLockSheet();
-  };
-
-  const handleDisableAppLock = async () => {
-    const normalizedCode = lockCode.replace(/\D/g, '');
-
-    if (normalizedCode.length !== 4) {
-      setLockError(wo ? 'Bind sa kod bu léegi bu 4 chiffres.' : 'Entre ton code actuel à 4 chiffres.');
-      return;
-    }
-
-    setLockBusy(true);
-    const success = await disableAppLock(normalizedCode);
-    setLockBusy(false);
-
-    if (!success) {
-      setLockError(wo ? 'Kod bu léegi bi baaxul.' : 'Le code actuel est incorrect.');
-      return;
-    }
-    closeLockSheet();
-  };
-
-  const handleLockNow = () => {
-    closeLockSheet();
-    lockApp();
-  };
 
   const handleRedoOnboarding = () => {
     resetOnboarding();
@@ -187,15 +92,10 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
                   : tab === "bienetre"
                     ? (wo ? "Journal, audio & noflaay — sa bérab bu sutura" : "Journal, audio & apaisement — ton espace intime")
                     : tab === "parcours"
-                      ? (wo ? "Profil, yëf yu bëgg & paramètres" : "Profil, favoris & paramètres")
-                      : tab === "graines"
-                        ? (wo ? "Say jiwu ak bant bu weer wi" : "Tes graines et le tirage du mois")
-                        : (wo ? "Say réglages dund, jàng ak sutura" : "Tes réglages de vie, d'apprentissage et de confidentialité")}
+                      ? (wo ? "Profil, say jataay ak sa yoon wér-gu-yaram" : "Profil, contenus et chemin santé")
+                      : (wo ? "Say jiwu ak bant bu weer wi" : "Tes graines et le tirage du mois")}
               </Text>
             </View>
-          </View>
-          <View style={styles.avatar}>
-            <Feather name="user" size={18} color={C.deepGreen} />
           </View>
         </View>
 
@@ -230,12 +130,6 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
             <Text style={[styles.tabText, tab === "parcours" && styles.tabTextActive]}>{wo ? "Sama yoon" : "Mon parcours"}</Text>
           </Pressable>
           <Pressable
-            onPress={() => setTab("contexte")}
-            style={[styles.tabBtn, tab === "contexte" && styles.tabBtnActive]}
-          >
-            <Text style={[styles.tabText, tab === "contexte" && styles.tabTextActive]}>{wo ? "Sama xew-xew" : "Mon contexte"}</Text>
-          </Pressable>
-          <Pressable
             onPress={() => setTab("graines")}
             style={[styles.tabBtn, tab === "graines" && styles.tabBtnActive]}
           >
@@ -243,11 +137,7 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
           </Pressable>
         </View>
 
-        {tab === "contexte" ? (
-        <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-          <MonContexteBody />
-        </ScrollView>
-        ) : tab === "graines" ? (
+        {tab === "graines" ? (
         <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
           <GrainesBody />
         </ScrollView>
@@ -256,8 +146,7 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
           <Section title={wo ? "Sama profil" : "Mon profil"} icon="user" color={C.deepGreen}>
             <LinkRow label={wo ? "Soppi sama profil" : "Modifier mon profil"} sub={wo ? "Tur, nekkin, wér-gu-yaram" : "Nom, situation, santé"} onPress={() => router.push('/edit-profile')} />
             <LinkRow label={wo ? "Sama tur ci mbootaay" : "Pseudonyme communauté"} sub={wo ? "Tur wu ñuy gis ci Espace discussion" : "Le nom affiché dans l'Espace discussion"} onPress={() => router.push('/login')} />
-            <LinkRow label={wo ? "Tànneef yi" : "Préférences"} sub={wo ? "Mode woyof/mat, làkk, nëbbu" : "Mode simplifié/complet, langue, discret"} onPress={() => router.push('/preferences')} />
-            <LinkRow label={wo ? "Profil numerig" : "Profil numérique"} sub={wo ? "Bopp-sa-bopp & xew-xew" : "Autonomie & contexte"} onPress={() => router.push('/profil-numerique')} />
+            <LinkRow label={wo ? "Sama xew-xew dund" : "Mon contexte de vie"} sub={wo ? "Dund, jàng ak sutura" : "Vie, apprentissage et confidentialité"} onPress={() => router.push('/mon-contexte' as never)} />
             <LinkRow label={wo ? "Delloosi onboarding bi" : "Refaire l'onboarding"} sub={wo ? "Dellu ci profilage bi jëkk (at, soxla...)" : "Reprendre le profilage initial (âge, besoins...)"} onPress={handleRedoOnboarding} />
           </Section>
 
@@ -280,48 +169,24 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
           <Section title={wo ? "Sama yoon wér-gu-yaram" : "Mon chemin santé"} icon="target" color={C.copper}>
             <GoalPicker wo={wo} />
             <LinkRow label={wo ? "Sama jubluwaay" : "Mes objectifs santé"} sub={wo ? "Jubluwaay yu ndaw te yomb" : "Des buts simples, pas à pas"} onPress={() => router.push('/objectifs' as never)} />
+            <LinkRow label={wo ? "Sama jubluwaay wér-gu-yaram" : "Mon orientation santé"} sub={wo ? "Xayma bu jubluji" : "Évaluation adaptée"} onPress={() => router.push('/orientation')} />
             <LinkRow label={wo ? "Sama njàng" : "Mon apprentissage"} sub={wo ? "Li nga jàng ak li nga xam" : "Ce que j'ai lu et appris"} onPress={() => router.push('/apprentissage' as never)} />
             <LinkRow label={wo ? "Sama mbooloo mu ma wóolu" : "Mon réseau de confiance"} sub={wo ? "Ba 3 nit yu ma wóolu" : "Jusqu'à 3 proches choisis"} onPress={() => router.push('/reseau-confiance' as never)} />
           </Section>
 
           <Section title={wo ? "Sama consultation" : "Ma consultation"} icon="clipboard" color={C.deepGreen}>
-            <LinkRow label={wo ? "Pare-guma ngir dem" : "Je ne suis pas prête à consulter"} sub={wo ? "Ay jëmm yu ndaw, te dara warlu la" : "De petits pas, sans engagement"} onPress={() => router.push('/ma-consultation?onglet=pas-prete' as never)} />
-            <LinkRow label={wo ? "Lu tax demuma" : "Pourquoi je n'ai pas consulté"} sub={wo ? "Tudd li ma téye, ngir gis pexe" : "Nommer ce qui bloque, trouver une piste"} onPress={() => router.push('/ma-consultation?onglet=pas-allee' as never)} />
-            <LinkRow label={wo ? "Ginnaaw sama consultation" : "Après ma consultation"} sub={wo ? "Bind li ñu ma wax" : "Noter ce qui a été dit"} onPress={() => router.push('/ma-consultation?onglet=apres' as never)} />
+            <LinkRow label={wo ? "Waajal, wax, bind" : "Préparer, débloquer, noter"} sub={wo ? "Balaa, bu ma demul ak ginnaaw consultation" : "Avant, si je n'y suis pas allée, et après"} onPress={() => router.push('/ma-consultation' as never)} />
           </Section>
 
           <Section title={wo ? "Sama istwaar" : "Mon historique"} icon="clock" color={C.copper}>
             <OrientationHistory maxItems={5} />
           </Section>
 
-          <Section title={wo ? "Yoon & jokkoo" : "Légal & contact"} icon="file-text" color={C.green2}>
-            <LinkRow label={wo ? "Yoon yu jëfandikoo" : "Conditions générales d'utilisation"} sub="" onPress={() => router.push('/cgu')} />
-            <LinkRow label={wo ? "Politig sutura" : "Politique de confidentialité"} sub="" onPress={() => router.push('/confidentialite')} />
-            <LinkRow label={wo ? "Mentions yu yoon" : "Mentions légales"} sub="" onPress={() => router.push('/mentions-legales')} />
-            <LinkRow label={wo ? "Bind nu" : "Nous écrire"} sub="contact@saxalwer.com" onPress={() => Linking.openURL('mailto:contact@saxalwer.com')} />
-          </Section>
-
-          <Section title={wo ? "Paramètres yu xóot" : "Paramètres avancés"} icon="settings" color={C.cocoa}>
-            <Pressable onPress={openLockSheet} style={styles.lockRow}>
-              <View style={{ flex: 1 }}>
-                <Text style={styles.linkLabel}>{wo ? "Kod bu app bi" : "Code de l'application"}</Text>
-                <Text style={styles.linkSub}>
-                  {appLockEnabled
-                    ? (wo ? "Kod bu kaaraange ubbi app bi" : "Un code protège l'ouverture de l'app")
-                    : (wo ? "Yokk kod bu nëbbu bu 4 chiffres" : "Ajouter un code secret à 4 chiffres")}
-                </Text>
-              </View>
-              <View style={[styles.lockStatusPill, appLockEnabled && styles.lockStatusPillActive]}>
-                <Text style={[styles.lockStatusText, appLockEnabled && styles.lockStatusTextActive]}>
-                  {appLockEnabled ? (wo ? 'Dafa dox' : 'Actif') : 'Off'}
-                </Text>
-              </View>
-            </Pressable>
-          </Section>
-
-          <Pressable onPress={handleEraseData} style={styles.dangerButton}>
-            <Feather name="trash-2" size={15} color="#B23A2E" />
-            <Text style={styles.dangerText}>{wo ? "Far sama xibaar te génn" : "Effacer mes données et quitter"}</Text>
+          <Pressable onPress={() => router.push('/parametres' as never)} style={styles.settingsLink} accessibilityRole="button">
+            <Text style={styles.settingsLinkText}>
+              {wo ? "Code, sauvegarde, yoon, jokkoo, far sama xibaar" : "Code, sauvegarde, légal, contact, effacer mes données"}
+            </Text>
+            <Text style={styles.settingsLinkAction}>{wo ? "Paramètres ›" : "Paramètres ›"}</Text>
           </Pressable>
 
           <View style={styles.footerNote}>
@@ -414,31 +279,6 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
             <LinkRow label={wo ? "Ndax maa ko am rekk ?" : "Suis-je seule ?"} sub={wo ? "Li jigéen yu bare di dund te duñu ko wax" : "Ce que beaucoup vivent sans le dire"} onPress={() => router.push('/pas-seule' as never)} />
           </Section>
 
-          <Section title={wo ? "Sutura" : "Confidentialité"} icon="shield" color={C.deepGreen}>
-            <ToggleRow
-              label={wo ? "Ubbi ak biometrik" : "Déverrouillage biométrique"}
-              sub={
-                appLockEnabled
-                  ? (wo ? "Baaraam walla Face ID, ci wetu kod bi" : "Empreinte ou Face ID, en plus du code")
-                  : (wo ? "Activel jëkk kod bu app bi (Paramètres avancés)" : "Active d'abord le code de l'app (Paramètres avancés)")
-              }
-              value={biometricUnlockEnabled}
-              onChange={toggleBiometricUnlock}
-              disabled={!appLockEnabled}
-            />
-            <ToggleRow
-              label={wo ? "Far bu bopp (30j)" : "Suppression auto (30j)"}
-              sub={wo ? "Journal ak istwaar" : "Journaux et historique"}
-              value={autoDelete}
-              onChange={setAutoDelete}
-            />
-          </Section>
-
-          <Section title={wo ? "Seetlu" : "Explorer"} icon="compass" color={C.copper}>
-            <LinkRow label={wo ? "Sama jubluwaay wér-gu-yaram" : "Mon orientation santé"} sub={wo ? "Xayma bu jubluji" : "Évaluation adaptée"} onPress={() => router.push('/orientation')} />
-            <LinkRow label={wo ? "Ci mbir SaxalWér" : "À propos de SaxalWér"} sub={wo ? "Njariñ ak jokkalikat yi" : "Méthodologie et partenaires"} onPress={() => router.push('/about')} />
-          </Section>
-
           <View style={styles.footerNote}>
             <Feather name="lock" size={10} color={`${C.cocoa}66`} />
             <Text style={styles.footerText}>{wo ? "Say xibaar duñu génn ci appareil bi." : "Tes données ne quittent jamais cet appareil."}</Text>
@@ -446,87 +286,6 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
         </ScrollView>
         )}
 
-        {lockSheetOpen ? (
-          <View pointerEvents="box-none" style={styles.lockLayer}>
-            <Pressable style={styles.lockBackdrop} onPress={closeLockSheet} />
-            <View style={styles.lockSheet}>
-              <View style={styles.lockHandle} />
-              <Text style={styles.lockSheetTitle}>
-                {appLockEnabled ? (wo ? "Kaaraange app bi" : "Verrouillage de l'app") : (wo ? 'Yokk kod bu nëbbu' : 'Ajouter un code secret')}
-              </Text>
-              <Text style={styles.lockSheetSubtitle}>
-                {appLockEnabled
-                  ? (wo ? "Bind sa kod bu léegi ngir jël kaaraange bi, walla kaaraange app bi léegi." : "Entre ton code actuel pour retirer le verrou, ou verrouille l'application maintenant.")
-                  : (wo ? "Tànn benn kod bu nëbbu bu 4 chiffres ngir kaaraange ubbi app bi ci sa appareil." : "Choisis un code secret à 4 chiffres pour protéger l'ouverture de l'app sur cet appareil.")}
-              </Text>
-
-              <View style={styles.lockInputGroup}>
-                <Text style={styles.lockInputLabel}>{appLockEnabled ? (wo ? 'Kod bu léegi' : 'Code actuel') : (wo ? 'Kod bu nëbbu' : 'Code secret')}</Text>
-                <TextInput
-                  editable={!lockBusy}
-                  keyboardType="number-pad"
-                  maxLength={4}
-                  onChangeText={(value) => {
-                    setLockCode(value.replace(/[^0-9]/g, ''));
-                    if (lockError) setLockError('');
-                  }}
-                  placeholder="0000"
-                  placeholderTextColor="rgba(74,47,39,0.35)"
-                  secureTextEntry
-                  style={styles.lockInput}
-                  textContentType="oneTimeCode"
-                  value={lockCode}
-                />
-              </View>
-
-              {!appLockEnabled ? (
-                <View style={styles.lockInputGroup}>
-                  <Text style={styles.lockInputLabel}>{wo ? 'Wone kod bi' : 'Confirmer le code'}</Text>
-                  <TextInput
-                    editable={!lockBusy}
-                    keyboardType="number-pad"
-                    maxLength={4}
-                    onChangeText={(value) => {
-                      setLockConfirmCode(value.replace(/[^0-9]/g, ''));
-                      if (lockError) setLockError('');
-                    }}
-                    placeholder="0000"
-                    placeholderTextColor="rgba(74,47,39,0.35)"
-                    secureTextEntry
-                    style={styles.lockInput}
-                    textContentType="oneTimeCode"
-                    value={lockConfirmCode}
-                  />
-                </View>
-              ) : null}
-
-              {lockError ? <Text style={styles.lockErrorText}>{lockError}</Text> : null}
-
-              <View style={styles.lockButtonsRow}>
-                <Pressable onPress={closeLockSheet} style={styles.lockSecondaryButton}>
-                  <Text style={styles.lockSecondaryButtonText}>{wo ? 'Bàyyi' : 'Annuler'}</Text>
-                </Pressable>
-                <Pressable
-                  onPress={() => void (appLockEnabled ? handleDisableAppLock() : handleEnableAppLock())}
-                  style={[styles.lockPrimaryButton, lockBusy && styles.lockPrimaryButtonDisabled]}
-                >
-                  <Text style={styles.lockPrimaryButtonText}>
-                    {appLockEnabled ? (wo ? 'Jël kod bi' : 'Retirer le code') : (wo ? 'Activer kod bi' : 'Activer le code')}
-                  </Text>
-                </Pressable>
-              </View>
-
-              {appLockEnabled ? (
-                <Pressable onPress={handleLockNow} style={styles.lockNowButton}>
-                  <Feather name="lock" size={14} color={C.deepGreen} />
-                  <Text style={styles.lockNowButtonText}>{wo ? 'Kaaraange léegi' : 'Verrouiller maintenant'}</Text>
-                </Pressable>
-              ) : null}
-
-              <Text style={styles.lockHintText}>{wo ? 'Kod bi mu ngi denc ci sa appareil rekk.' : 'Le code reste stocké localement sur cet appareil.'}</Text>
-            </View>
-          </View>
-        ) : null}
       </View>
     </SafeAreaView>
   );
@@ -556,35 +315,6 @@ function Section({
   );
 }
 
-function ToggleRow({
-  label,
-  sub,
-  value,
-  onChange,
-  disabled,
-}: {
-  label: string;
-  sub: string;
-  value: boolean;
-  onChange: (v: boolean) => void;
-  disabled?: boolean;
-}) {
-  return (
-    <View style={[styles.toggleRow, disabled && styles.toggleRowDisabled]}>
-      <View style={{ flex: 1 }}>
-        <Text style={styles.toggleLabel}>{label}</Text>
-        <Text style={styles.toggleSub}>{sub}</Text>
-      </View>
-      <Switch
-        value={value}
-        onValueChange={onChange}
-        disabled={disabled}
-        thumbColor="#FFFFFF"
-        trackColor={{ false: "rgba(74,47,39,0.25)", true: C.deepGreen }}
-      />
-    </View>
-  );
-}
 
 function LinkRow({ label, sub, onPress }: { label: string; sub: string; onPress?: () => void }) {
   return (
@@ -836,6 +566,19 @@ const styles = StyleSheet.create({
     fontSize: 11,
     color: `${C.cocoa}80`,
   },
+  settingsLink: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 10,
+    marginTop: 4,
+    marginBottom: 12,
+    padding: 14,
+    borderRadius: 16,
+    backgroundColor: "rgba(15,61,46,0.08)",
+  },
+  settingsLinkText: { flex: 1, fontSize: 13, color: C.deepGreen },
+  settingsLinkAction: { fontSize: 14, fontWeight: "700", color: C.deepGreen },
   footerNote: {
     flexDirection: "row",
     alignItems: "center",

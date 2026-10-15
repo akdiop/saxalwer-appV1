@@ -15,7 +15,6 @@ import SafeAreaView from '../components/SafeAreaView';
 
 import BackButton from '../components/BackButton';
 import NoticeCard from '../components/NoticeCard';
-import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
 import { DEFAULT_COMMUNITY_PROFILE } from '../data/community';
 import {
@@ -211,7 +210,6 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 32,
     fontWeight: '700',
-    fontFamily: Fonts.serif,
     color: '#4A2F27',
     letterSpacing: 0.5,
   },

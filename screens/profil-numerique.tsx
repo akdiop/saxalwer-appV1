@@ -9,7 +9,6 @@ import {
 } from 'react-native';
 import SafeAreaView from '../components/SafeAreaView';
 
-import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
 import { computeDigitalAutonomy } from '../lib/scoring/digitalAutonomy';
 import { computeSocioCultural } from '../lib/scoring/socioCultural';
@@ -180,7 +179,7 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     color: COLORS.terracotta,
   },
-  title: { fontSize: 27, lineHeight: 33, fontWeight: '700', color: COLORS.deepGreen, fontFamily: Fonts.serif },
+  title: { fontSize: 27, lineHeight: 33, fontWeight: '700', color: COLORS.deepGreen },
   subtitle: { fontSize: 13, lineHeight: 20, color: COLORS.cocoa },
   card: {
     backgroundColor: COLORS.card,

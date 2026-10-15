@@ -16,7 +16,6 @@ import {
 import SafeAreaView from '../components/SafeAreaView';
 
 import { colors } from '@/constants/colors';
-import { Fonts } from '@/constants/theme';
 
 import { useApp } from '../context/appcontext';
 import BackButton from '../components/BackButton';
@@ -720,7 +719,6 @@ const styles = StyleSheet.create({
   },
   headerTitle: {
     color: BASE.deepGreen,
-    fontFamily: Fonts.serif,
     fontSize: 24,
     fontWeight: '700',
   },
@@ -777,7 +775,6 @@ const styles = StyleSheet.create({
   categoryTitle: {
     flex: 1,
     color: BASE.deepGreen,
-    fontFamily: Fonts.serif,
     fontSize: 22,
     fontWeight: '700',
   },
@@ -869,7 +866,6 @@ const styles = StyleSheet.create({
   ctaTitle: {
     marginBottom: 8,
     color: BASE.white,
-    fontFamily: Fonts.serif,
     fontSize: 26,
     fontWeight: '700',
     textAlign: 'center',

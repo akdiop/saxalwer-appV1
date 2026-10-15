@@ -24,7 +24,6 @@ import FicheEducative from '../components/FicheEducative';
 import SavedQuestions from '../components/SavedQuestions';
 import UrgencyBadge from '../components/UrgencyBadge';
 import VerifiedBadge from '../components/VerifiedBadge';
-import { Fonts } from '../constants/theme';
 import type { PersonalizationContext } from '../context/appcontext';
 import { useApp } from '../context/appcontext';
 import { ARTICLES } from '../data/articles';
@@ -41,6 +40,7 @@ import { saveMyFiche } from '../utils/myFiches';
 import { hasMythMarkers, splitMythMarkers } from '../utils/mythMarkers';
 import { getFicheHighlight } from '../data/ficheHighlights';
 import { getFaithCrossLink } from '../data/faithCrossLinks';
+import BackButton from '../components/BackButton';
 
 // Critère « lecture terminée » (READ_COMPLETION_RULE = end_reached_20s_v1) :
 // bas de l'article atteint (90 % de la hauteur) après au moins 20 s d'ouverture.
@@ -521,9 +521,7 @@ export default function ArticleDetailScreen() {
         scrollEventThrottle={250}
       >
         <View style={styles.pageHeader}>
-          <Pressable onPress={() => router.back()} style={styles.textButton}>
-            <Text style={styles.textButtonLabel}>{wo ? 'Dellu' : 'Retour'}</Text>
-          </Pressable>
+          <BackButton />
 
           <View style={styles.headerActions}>
             <Pressable
@@ -944,7 +942,6 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     textAlign: 'center',
     marginBottom: 8,
-    fontFamily: Fonts.serif,
   },
   notFoundCopy: {
     fontSize: 14,
@@ -1068,7 +1065,6 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: BASE.deepGreen,
     marginBottom: 12,
-    fontFamily: Fonts.serif,
     // Sans flexShrink, le titre garde sa largeur "naturelle" (celle qu'il
     // aurait seul sur la ligne) et pousse les badges hors de l'écran au
     // lieu de leur laisser de la place / passer à la ligne avec eux.
@@ -1264,7 +1260,6 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: BASE.deepGreen,
     marginBottom: 12,
-    fontFamily: Fonts.serif,
   },
   headingSpaced: {
     marginTop: 18,

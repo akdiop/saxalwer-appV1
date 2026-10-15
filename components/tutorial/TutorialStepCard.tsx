@@ -2,7 +2,6 @@ import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { colors } from '../../constants/colors';
-import { Fonts } from '../../constants/theme';
 import { TutorialStep } from '../../constants/tutorialSteps';
 
 type TutorialStepCardProps = {
@@ -90,7 +89,6 @@ const styles = StyleSheet.create({
     fontSize: 26,
     lineHeight: 32,
     fontWeight: '700',
-    fontFamily: Fonts.serif,
     marginBottom: 8,
   },
   description: {

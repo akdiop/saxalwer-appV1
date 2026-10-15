@@ -17,7 +17,6 @@ import {
 import SafeAreaView from '../components/SafeAreaView';
 
 import BackButton from '../components/BackButton';
-import { Fonts } from '../constants/theme';
 import { useApp, type Language } from '../context/appcontext';
 import { confirmAction } from '../utils/confirm';
 
@@ -805,7 +804,6 @@ const styles = StyleSheet.create({
 		fontSize: 30,
 		lineHeight: 34,
 		fontWeight: '800',
-		fontFamily: Fonts.serif,
 		color: BASE.deepGreen,
 	},
 	heroSubtitle: {

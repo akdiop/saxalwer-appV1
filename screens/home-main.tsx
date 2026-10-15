@@ -1849,7 +1849,6 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     fontWeight: '700',
     letterSpacing: 0.5,
-    fontFamily: Platform.OS === 'ios' ? 'CormorantGaramond-Bold' : 'serif',
   },
   greetingSubtitle: {
     fontSize: 16,
@@ -2058,7 +2057,6 @@ const styles = StyleSheet.create({
     color: BASE.deepGreen,
     fontWeight: '700',
     marginTop: 4,
-    fontFamily: Platform.OS === 'ios' ? 'CormorantGaramond-Bold' : 'serif',
   },
   sectionTitleGuided: {
     fontSize: 32,
