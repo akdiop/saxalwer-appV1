@@ -12,6 +12,7 @@ import { notify } from "../utils/confirm";
 import { GrainesBody } from "../screens/graines";
 import GoalPicker from "./GoalPicker";
 import OrientationHistory from "./OrientationHistory";
+import SamaWerSimple from "./SamaWerSimple";
 import BackButton from './BackButton';
 
 function formatAudioDuration(seconds: number): string {
@@ -44,8 +45,11 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
     language,
     discreteMode: modeDiscret,
     toggleDiscreteMode,
+    experienceMode,
+    setExperienceMode,
   } = useApp();
   const wo = language === 'wo';
+  const simple = experienceMode === 'guide';
   // SamaWér et Mon Parcours sont fusionnés : un seul espace, plusieurs onglets.
   const [tab, setTab] = React.useState<"bienetre" | "parcours" | "graines">("bienetre");
   // Mode discret : le réglage global de l'app (et plus un état local à cet écran).
@@ -89,6 +93,8 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
               <Text style={styles.subtitle}>
                 {modeDiscret
                   ? (wo ? "Mode nëbbu dafa dox" : "Mode discret actif")
+                  : simple
+                    ? (wo ? "Sa bérab bu sutura" : "Ton espace à toi")
                   : tab === "bienetre"
                     ? (wo ? "Journal, audio & noflaay — sa bérab bu sutura" : "Journal, audio & apaisement — ton espace intime")
                     : tab === "parcours"
@@ -98,7 +104,33 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
             </View>
           </View>
         </View>
+        {/* Bascule Complet / Simple, partagée avec l'accueil (réglage global). */}
+        <View style={styles.modeSwitch} accessibilityRole="radiogroup">
+          {([
+            { mode: "complet", fr: "Complet", wo: "Mat" },
+            { mode: "guide", fr: "Simple", wo: "Woyof" },
+          ] as const).map((opt) => {
+            const active = experienceMode === opt.mode;
+            return (
+              <Pressable
+                key={opt.mode}
+                onPress={() => setExperienceMode(opt.mode)}
+                style={[styles.modeSwitchOption, active && styles.modeSwitchOptionActive]}
+                accessibilityRole="radio"
+                accessibilityState={{ selected: active }}
+              >
+                <Text style={[styles.modeSwitchText, active && styles.modeSwitchTextActive]}>{wo ? opt.wo : opt.fr}</Text>
+              </Pressable>
+            );
+          })}
+        </View>
 
+        {simple ? (
+          <ScrollView showsVerticalScrollIndicator={false}>
+            <SamaWerSimple />
+          </ScrollView>
+        ) : (
+        <>
         <Pressable onPress={toggleDiscreteMode} style={styles.discreteCard}>
           <View style={styles.discreteLeft}>
             <View style={[styles.discreteIcon, modeDiscret && styles.discreteIconOn]}>
@@ -284,6 +316,8 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
             <Text style={styles.footerText}>{wo ? "Say xibaar duñu génn ci appareil bi." : "Tes données ne quittent jamais cet appareil."}</Text>
           </View>
         </ScrollView>
+        )}
+        </>
         )}
 
       </View>
@@ -566,6 +600,27 @@ const styles = StyleSheet.create({
     fontSize: 11,
     color: `${C.cocoa}80`,
   },
+  modeSwitch: {
+    flexDirection: "row",
+    alignSelf: "flex-end",
+    marginRight: 18,
+    marginBottom: 6,
+    padding: 3,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: "#E3D9CA",
+    backgroundColor: "#FFF9F1",
+  },
+  modeSwitchOption: {
+    minHeight: 30,
+    paddingHorizontal: 10,
+    borderRadius: 13,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  modeSwitchOptionActive: { backgroundColor: C.deepGreen },
+  modeSwitchText: { fontSize: 12, fontWeight: "700", color: C.deepGreen },
+  modeSwitchTextActive: { color: "#FFF9F1" },
   settingsLink: {
     flexDirection: "row",
     alignItems: "center",

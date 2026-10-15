@@ -1689,6 +1689,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    // Un peu d'air sous la barre d'état.
+    marginTop: 14,
   },
   logoWrap: {
     flexDirection: 'row',
