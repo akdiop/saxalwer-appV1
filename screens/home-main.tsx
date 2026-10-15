@@ -1,5 +1,5 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Modal, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import SafeAreaView from '../components/SafeAreaView';
@@ -625,7 +625,6 @@ export default function HomeMainScreen() {
     toggleOralMode,
     toggleDiscreteMode,
     experienceMode,
-    setExperienceMode,
     orientationSession,
     sensitiveOrientation,
     dismissedSuggestionCards,
@@ -803,7 +802,7 @@ export default function HomeMainScreen() {
         titleWo: 'Bëgg nga def ab code ngir ubbi sa application ?',
         subtitle: 'Personne d’autre ne pourra l’ouvrir sur ton téléphone. Optionnel.',
         subtitleWo: 'Kenn du ko mana ubbi ci sa telefon. Du fardo.',
-        route: '/profil?code=1',
+        route: '/parametres?code=1',
       });
     }
 
@@ -919,6 +918,16 @@ export default function HomeMainScreen() {
 
   // Les raccourcis conseillés pour la situation de vie viennent en premier.
   const suggestedQuickAccess = getDefaultQuickAccess(effectiveLifeSituation);
+  // /?raccourcis=1 (depuis Paramètres › Mes raccourcis) ouvre l'éditeur.
+  const { raccourcis } = useLocalSearchParams<{ raccourcis?: string }>();
+  useEffect(() => {
+    if (raccourcis === '1') {
+      openQuickAccessSettings();
+      router.setParams({ raccourcis: undefined } as never);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [raccourcis]);
+
   const unusedQuickAccess = QUICK_ACCESS_CATALOG.filter(
     (item) => !editingQuickAccess.includes(item.id),
   ).sort(
@@ -1624,12 +1633,7 @@ export default function HomeMainScreen() {
             setMenuOpen(false);
             router.push(route as never);
           }}
-          discreteMode={discreteMode}
-          onToggleDiscrete={toggleDiscreteMode}
-          oralMode={oralMode}
-          onToggleOral={toggleOralMode}
           experienceMode={experienceMode}
-          onSetExperienceMode={setExperienceMode}
           language={language}
           lifeSituation={lifeSituation}
         />
