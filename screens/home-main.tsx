@@ -466,65 +466,65 @@ const LIFE_STAGE_LABELS: Record<LifeStageKey, string> = {
 // « Adapté à tes besoins » doit l'être vraiment : les raccourcis suivent la
 // situation de vie choisie à l'onboarding (une femme en projet bébé ne doit
 // pas être renvoyée vers la contraception).
-function getNeedsShortcuts(lifeSituation: string | null, pregnancyStatus?: string | null) {
+function getNeedsShortcuts(lifeSituation: string | null, pregnancyStatus?: string | null, wo = false) {
   switch (lifeSituation) {
     case 'trying':
       // Difficultés à concevoir : bilan et soutien plutôt que conseils d'optimisation.
       if (pregnancyStatus === 'difficulty') {
         return [
-          { key: 'infertilite', label: 'Comprendre l’infertilité', icon: 'clipboard-search-outline' as const, route: '/bibliotheque/9' },
-          { key: 'pma', label: 'PMA & options médicales', icon: 'hospital-box-outline' as const, route: '/bibliotheque/130' },
-          { key: 'soutien', label: 'Trouver du soutien', icon: 'hand-heart-outline' as const, route: '/soutien' },
+          { key: 'infertilite', label: wo ? 'Xam lu waral jur gi tardé' : 'Comprendre l’infertilité', icon: 'clipboard-search-outline' as const, route: '/bibliotheque/9' },
+          { key: 'pma', label: wo ? 'PMA ak pexe yu doktoor' : 'PMA & options médicales', icon: 'hospital-box-outline' as const, route: '/bibliotheque/130' },
+          { key: 'soutien', label: wo ? 'Gis ndimbal' : 'Trouver du soutien', icon: 'hand-heart-outline' as const, route: '/soutien' },
         ];
       }
       return [
-        { key: 'fertilite', label: 'Comprendre ma fertilité', icon: 'creation' as const, route: '/bibliotheque/3' },
-        { key: 'ovulation', label: 'Suivre mon ovulation', icon: 'moon-waning-crescent' as const, route: '/suivi' },
-        { key: 'pma', label: 'PMA & options médicales', icon: 'hospital-box-outline' as const, route: '/bibliotheque/130' },
+        { key: 'fertilite', label: wo ? 'Xam sama fertilité' : 'Comprendre ma fertilité', icon: 'creation' as const, route: '/bibliotheque/3' },
+        { key: 'ovulation', label: wo ? 'Topp sama ovulation' : 'Suivre mon ovulation', icon: 'moon-waning-crescent' as const, route: '/suivi' },
+        { key: 'pma', label: wo ? 'PMA ak pexe yu doktoor' : 'PMA & options médicales', icon: 'hospital-box-outline' as const, route: '/bibliotheque/130' },
       ];
     case 'pregnant':
       return [
-        { key: 'grossesse', label: 'Suivre ma grossesse', icon: 'baby-face-outline' as const, route: '/grossesse' },
-        { key: 'journal-grossesse', label: 'Écrire dans mon journal', icon: 'notebook-edit-outline' as const, route: '/grossesse?view=journal' },
-        { key: 'plan', label: 'Mon plan de naissance', icon: 'clipboard-text-outline' as const, route: '/bibliotheque/132' },
+        { key: 'grossesse', label: wo ? 'Topp sama ëmb' : 'Suivre ma grossesse', icon: 'baby-face-outline' as const, route: '/grossesse' },
+        { key: 'journal-grossesse', label: wo ? 'Bind ci sama journal' : 'Écrire dans mon journal', icon: 'notebook-edit-outline' as const, route: '/grossesse?view=journal' },
+        { key: 'plan', label: wo ? 'Sama plan wasin' : 'Mon plan de naissance', icon: 'clipboard-text-outline' as const, route: '/bibliotheque/132' },
       ];
     case 'postpartum':
       return [
-        { key: 'soutien', label: 'Soutien post-partum', icon: 'hand-heart-outline' as const, route: '/bibliotheque/133' },
-        { key: 'allaitement', label: 'Allaitement', icon: 'baby-bottle-outline' as const, route: '/bibliotheque/23' },
+        { key: 'soutien', label: wo ? 'Ndimbal ginnaaw wasin' : 'Soutien post-partum', icon: 'hand-heart-outline' as const, route: '/bibliotheque/133' },
+        { key: 'allaitement', label: wo ? 'Nàmpal' : 'Allaitement', icon: 'baby-bottle-outline' as const, route: '/bibliotheque/23' },
       ];
     case 'menopause':
       return [
-        { key: 'menopause', label: 'Vivre la ménopause', icon: 'white-balance-sunny' as const, route: '/bibliotheque?tag=Ménopause' },
-        { key: 'sommeil', label: 'Sommeil & humeur', icon: 'weather-night' as const, route: '/bibliotheque/21' },
+        { key: 'menopause', label: wo ? 'Dund ménopause' : 'Vivre la ménopause', icon: 'white-balance-sunny' as const, route: '/bibliotheque?tag=Ménopause' },
+        { key: 'sommeil', label: wo ? 'Nelaw ak xel' : 'Sommeil & humeur', icon: 'weather-night' as const, route: '/bibliotheque/21' },
       ];
     case 'cycles':
       return [
-        { key: 'cycle', label: 'Comprendre mon cycle', icon: 'moon-waning-crescent' as const, route: '/bibliotheque/25' },
+        { key: 'cycle', label: wo ? 'Xam sama cycle' : 'Comprendre mon cycle', icon: 'moon-waning-crescent' as const, route: '/bibliotheque/25' },
         // Recherche par tag "Douleurs" trop large (remonte allaitement,
         // fibromes...) : renvoie directement vers la fiche dédiée aux
         // douleurs de règles/pelviennes.
-        { key: 'douleurs', label: 'Douleurs de règles', icon: 'lightning-bolt-outline' as const, route: '/bibliotheque/101' },
+        { key: 'douleurs', label: wo ? 'Metit yu weer' : 'Douleurs de règles', icon: 'lightning-bolt-outline' as const, route: '/bibliotheque/101' },
       ];
     case 'contraception':
       return [
-        { key: 'methodes', label: 'Explorer les méthodes', icon: 'shield-outline' as const, route: '/bibliotheque/1' },
-        { key: 'urgence', label: "Contraception d'urgence", icon: 'clock-alert-outline' as const, route: '/bibliotheque/17' },
+        { key: 'methodes', label: wo ? 'Xool pexe yi' : 'Explorer les méthodes', icon: 'shield-outline' as const, route: '/bibliotheque/1' },
+        { key: 'urgence', label: wo ? 'Contraception bu jamp' : "Contraception d'urgence", icon: 'clock-alert-outline' as const, route: '/bibliotheque/17' },
       ];
     case 'curious':
       // Découverte : comprendre son corps et son cycle, se protéger — pas de
       // raccourci "Fertilité & ovulation", hors-sujet pour qui explore.
       return [
-        { key: 'cycle', label: 'Comprendre mon cycle', icon: 'moon-waning-crescent' as const, route: '/bibliotheque/25' },
-        { key: 'corps', label: 'Écoute de mon corps', icon: 'heart-outline' as const, route: '/bibliotheque/135' },
-        { key: 'prevention', label: 'Prévention & IST', icon: 'shield-outline' as const, route: '/bibliotheque/4' },
+        { key: 'cycle', label: wo ? 'Xam sama cycle' : 'Comprendre mon cycle', icon: 'moon-waning-crescent' as const, route: '/bibliotheque/25' },
+        { key: 'corps', label: wo ? 'Déglu sama yaram' : 'Écoute de mon corps', icon: 'heart-outline' as const, route: '/bibliotheque/135' },
+        { key: 'prevention', label: wo ? 'Moytu ak IST' : 'Prévention & IST', icon: 'shield-outline' as const, route: '/bibliotheque/4' },
       ];
     default:
       return [
-        { key: 'methodes', label: 'Explorer les méthodes', icon: 'shield-outline' as const, route: '/bibliotheque/1' },
+        { key: 'methodes', label: wo ? 'Xool pexe yi' : 'Explorer les méthodes', icon: 'shield-outline' as const, route: '/bibliotheque/1' },
         // Renvoie vers la fiche fertilité dédiée (3) plutôt qu'une recherche
         // par tag, cohérent avec les autres raccourcis ciblés.
-        { key: 'fertilite', label: 'Comprendre ma fertilité', icon: 'creation' as const, route: '/bibliotheque/3' },
+        { key: 'fertilite', label: wo ? 'Xam sama fertilité' : 'Comprendre ma fertilité', icon: 'creation' as const, route: '/bibliotheque/3' },
       ];
   }
 }
@@ -1162,7 +1162,7 @@ export default function HomeMainScreen() {
               {language === 'wo' ? 'Yeek sa soxla yi' : 'Adapté à tes besoins'}
             </Text>
             <View style={styles.needsPillRow}>
-              {getNeedsShortcuts(effectiveLifeSituation, userProfile.pregnancyStatus).map((item) => (
+              {getNeedsShortcuts(effectiveLifeSituation, userProfile.pregnancyStatus, language === 'wo').map((item) => (
                 <Pressable
                   key={item.key}
                   onPress={() => router.push(item.route as never)}
@@ -1227,7 +1227,7 @@ export default function HomeMainScreen() {
                 </Text>
                 <View style={styles.dailyArticleMetaRow}>
                   <Text style={styles.dailyArticleMetaText}>{dailyArticle.readTime}</Text>
-                  <MaterialCommunityIcons name="arrow-right" size={16} color="#FFFFFF" />
+                  <MaterialCommunityIcons name="arrow-right" size={16} color={BASE.copper} />
                 </View>
               </Pressable>
             ) : null}
@@ -2132,11 +2132,13 @@ const styles = StyleSheet.create({
     color: BASE.cocoa,
     lineHeight: 21,
   },
-  // Lecture du jour mise en avant sur fond vert SaxalWér.
+  // Lecture du jour mise en avant : fond terracotta clair et liseré cuivre.
   dailyArticleCard: {
     borderRadius: 20,
     padding: 16,
-    backgroundColor: BASE.deepGreen,
+    backgroundColor: '#FBEEE4',
+    borderWidth: 1.5,
+    borderColor: BASE.copper,
     marginBottom: 4,
   },
   dailyArticleEyebrow: {
@@ -2144,18 +2146,18 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     letterSpacing: 0.4,
     textTransform: 'uppercase',
-    color: BASE.gold,
+    color: BASE.copper,
     marginBottom: 6,
   },
   dailyArticleTitle: {
     fontSize: 16,
     fontWeight: '700',
-    color: '#FFFFFF',
+    color: BASE.deepGreen,
     marginBottom: 4,
   },
   dailyArticleDesc: {
     fontSize: 15,
-    color: 'rgba(255,255,255,0.86)',
+    color: BASE.muted,
     lineHeight: 21,
   },
   dailyArticleMetaRow: {
@@ -2166,7 +2168,7 @@ const styles = StyleSheet.create({
   },
   dailyArticleMetaText: {
     fontSize: 14,
-    color: 'rgba(255,255,255,0.78)',
+    color: BASE.muted,
     fontWeight: '600',
   },
   searchBar: {
