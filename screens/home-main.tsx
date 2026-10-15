@@ -1,7 +1,8 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, Modal, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import {
+  Image, ActivityIndicator, Modal, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import SafeAreaView from '../components/SafeAreaView';
 import { LifeStagePoster } from '../components/article/LifeStagePoster';
 import AwarenessBanner from '../components/AwarenessBanner';
@@ -944,6 +945,12 @@ export default function HomeMainScreen() {
   const headerRow = (
     <View style={styles.headerRow}>
       <View style={styles.logoWrap}>
+        <Image
+          source={require('../assets/brand/SAXALWER_Logo_fond-transparent.png')}
+          style={styles.logoImage}
+          resizeMode="contain"
+          accessibilityIgnoresInvertColors
+        />
         <Text style={styles.logoMain}>Saxal</Text>
         <Text style={styles.logoAccent}>Wér</Text>
       </View>
@@ -979,16 +986,8 @@ export default function HomeMainScreen() {
           ) : null}
         </Pressable>
 
-        {!guided ? (
-        <Pressable
-          onPress={openQuickAccessSettings}
-          style={({ pressed }) => [styles.headerIconButton, pressed && styles.headerPressed]}
-          accessibilityRole="button"
-          accessibilityLabel={language === 'wo' ? 'Ubbi réglages yu xët wu njëkk' : 'Ouvrir les réglages du tableau de bord'}
-        >
-          <MaterialCommunityIcons name="tune-variant" size={20} color={BASE.deepGreen} />
-        </Pressable>
-        ) : null}
+        {/* Réglages du tableau de bord : via « Personnaliser » (Accès rapide) et Paramètres,
+            le bouton de l'en-tête est retiré pour laisser la place au logo. */}
 
         <Pressable
           onPress={() => setMenuOpen(true)}
@@ -1776,17 +1775,22 @@ const styles = StyleSheet.create({
   },
   logoWrap: {
     flexDirection: 'row',
-    alignItems: 'baseline',
+    alignItems: 'center',
     gap: 2,
   },
+  logoImage: {
+    width: 32,
+    height: 32,
+    marginRight: 4,
+  },
   logoMain: {
-    fontSize: 31,
+    fontSize: 28,
     fontWeight: '700',
     color: BASE.deepGreen,
     letterSpacing: 0.7,
   },
   logoAccent: {
-    fontSize: 31,
+    fontSize: 28,
     fontWeight: '700',
     color: BASE.terracotta,
     letterSpacing: 0.7,
