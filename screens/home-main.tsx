@@ -8,6 +8,7 @@ import AwarenessBanner from '../components/AwarenessBanner';
 import InstallHint from '../components/InstallHint';
 import ScienceInviteCard from '../components/ScienceInviteCard';
 import HamburgerMenu from '../components/HamburgerMenu';
+import SimplifiedHome from '../components/SimplifiedHome';
 import { HorizontalScroll } from '../components/HorizontalScroll';
 import NextStep from '../components/NextStep';
 import { recommendedParcours } from '../data/parcoursCatalog';
@@ -940,6 +941,105 @@ export default function HomeMainScreen() {
       Number(!suggestedQuickAccess.includes(a.id)) - Number(!suggestedQuickAccess.includes(b.id)),
   );
 
+  const headerRow = (
+    <View style={styles.headerRow}>
+      <View style={styles.logoWrap}>
+        <Text style={styles.logoMain}>Saxal</Text>
+        <Text style={styles.logoAccent}>Wér</Text>
+      </View>
+
+      <View style={styles.headerActions}>
+        <Pressable
+          onPress={() => setLanguage(language === 'fr' ? 'wo' : 'fr')}
+          style={({ pressed }) => [styles.languageButton, pressed && styles.headerPressed]}
+          accessibilityRole="button"
+          accessibilityLabel={
+            language === 'fr'
+              ? 'Passer l application en Wolof'
+              : "Passer l application en Français"
+          }
+        >
+          <MaterialCommunityIcons name="translate" size={16} color={BASE.deepGreen} />
+          <Text style={styles.languageButtonText}>
+            {language === 'fr' ? 'FR' : 'WO'}
+          </Text>
+        </Pressable>
+
+        <Pressable
+          onPress={() => router.push('/notifications' as never)}
+          style={({ pressed }) => [styles.headerIconButton, pressed && styles.headerPressed]}
+          accessibilityRole="button"
+          accessibilityLabel={language === 'wo' ? 'Ubbi xibaar yi' : 'Ouvrir les notifications'}
+        >
+          <MaterialCommunityIcons name="bell-outline" size={20} color={BASE.deepGreen} />
+          {unreadCount > 0 ? (
+            <View style={styles.badgeCounter}>
+              <Text style={styles.badgeCounterText}>{Math.min(99, unreadCount)}</Text>
+            </View>
+          ) : null}
+        </Pressable>
+
+        {!guided ? (
+        <Pressable
+          onPress={openQuickAccessSettings}
+          style={({ pressed }) => [styles.headerIconButton, pressed && styles.headerPressed]}
+          accessibilityRole="button"
+          accessibilityLabel={language === 'wo' ? 'Ubbi réglages yu xët wu njëkk' : 'Ouvrir les réglages du tableau de bord'}
+        >
+          <MaterialCommunityIcons name="tune-variant" size={20} color={BASE.deepGreen} />
+        </Pressable>
+        ) : null}
+
+        <Pressable
+          onPress={() => setMenuOpen(true)}
+          style={({ pressed }) => [styles.headerIconButton, pressed && styles.headerPressed]}
+          accessibilityRole="button"
+          accessibilityLabel={language === 'wo' ? 'Ubbi menu bi' : 'Ouvrir le menu'}
+        >
+          <MaterialCommunityIcons name="menu" size={22} color={BASE.deepGreen} />
+        </Pressable>
+      </View>
+    </View>
+  );
+
+  const menuModal = (
+    <Modal visible={menuOpen} animationType="fade" transparent onRequestClose={() => setMenuOpen(false)}>
+      <HamburgerMenu
+        onClose={() => setMenuOpen(false)}
+        onNavigate={(route) => {
+          setMenuOpen(false);
+          router.push(route as never);
+        }}
+        experienceMode={experienceMode}
+        language={language}
+        lifeSituation={lifeSituation}
+      />
+    </Modal>
+  );
+
+  // Mode simplifié : un micro, 6 grandes tuiles et l'urgence (components/SimplifiedHome).
+  if (guided) {
+    return (
+      <SafeAreaView style={styles.safe}>
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={styles.contentContainer}
+          keyboardShouldPersistTaps="handled"
+        >
+          {headerRow}
+          <SimplifiedHome
+            greetingPrefix={greetingPrefix}
+            greetingName={greetingName}
+            lifeSituation={effectiveLifeSituation}
+            showLockHint={!appLockEnabled && !dismissedSuggestionCards.includes('app-lock')}
+            onDismissLockHint={() => dismissSuggestionCard('app-lock')}
+          />
+        </ScrollView>
+        {menuModal}
+      </SafeAreaView>
+    );
+  }
+
   return (
     <SafeAreaView style={styles.safe}>
       <ScrollView
@@ -947,62 +1047,7 @@ export default function HomeMainScreen() {
         contentContainerStyle={styles.contentContainer}
         keyboardShouldPersistTaps="handled"
       >
-        <View style={styles.headerRow}>
-          <View style={styles.logoWrap}>
-            <Text style={styles.logoMain}>Saxal</Text>
-            <Text style={styles.logoAccent}>Wér</Text>
-          </View>
-
-          <View style={styles.headerActions}>
-            <Pressable
-              onPress={() => setLanguage(language === 'fr' ? 'wo' : 'fr')}
-              style={({ pressed }) => [styles.languageButton, pressed && styles.headerPressed]}
-              accessibilityRole="button"
-              accessibilityLabel={
-                language === 'fr'
-                  ? 'Passer l application en Wolof'
-                  : "Passer l application en Français"
-              }
-            >
-              <MaterialCommunityIcons name="translate" size={16} color={BASE.deepGreen} />
-              <Text style={styles.languageButtonText}>
-                {language === 'fr' ? 'FR' : 'WO'}
-              </Text>
-            </Pressable>
-
-            <Pressable
-              onPress={() => router.push('/notifications' as never)}
-              style={({ pressed }) => [styles.headerIconButton, pressed && styles.headerPressed]}
-              accessibilityRole="button"
-              accessibilityLabel={language === 'wo' ? 'Ubbi xibaar yi' : 'Ouvrir les notifications'}
-            >
-              <MaterialCommunityIcons name="bell-outline" size={20} color={BASE.deepGreen} />
-              {unreadCount > 0 ? (
-                <View style={styles.badgeCounter}>
-                  <Text style={styles.badgeCounterText}>{Math.min(99, unreadCount)}</Text>
-                </View>
-              ) : null}
-            </Pressable>
-
-            <Pressable
-              onPress={openQuickAccessSettings}
-              style={({ pressed }) => [styles.headerIconButton, pressed && styles.headerPressed]}
-              accessibilityRole="button"
-              accessibilityLabel={language === 'wo' ? 'Ubbi réglages yu xët wu njëkk' : 'Ouvrir les réglages du tableau de bord'}
-            >
-              <MaterialCommunityIcons name="tune-variant" size={20} color={BASE.deepGreen} />
-            </Pressable>
-
-            <Pressable
-              onPress={() => setMenuOpen(true)}
-              style={({ pressed }) => [styles.headerIconButton, pressed && styles.headerPressed]}
-              accessibilityRole="button"
-              accessibilityLabel={language === 'wo' ? 'Ubbi menu bi' : 'Ouvrir le menu'}
-            >
-              <MaterialCommunityIcons name="menu" size={22} color={BASE.deepGreen} />
-            </Pressable>
-          </View>
-        </View>
+        {headerRow}
 
         {!guided ? (
           <View
@@ -1629,18 +1674,7 @@ export default function HomeMainScreen() {
         </View>
       </Modal>
 
-      <Modal visible={menuOpen} animationType="fade" transparent onRequestClose={() => setMenuOpen(false)}>
-        <HamburgerMenu
-          onClose={() => setMenuOpen(false)}
-          onNavigate={(route) => {
-            setMenuOpen(false);
-            router.push(route as never);
-          }}
-          experienceMode={experienceMode}
-          language={language}
-          lifeSituation={lifeSituation}
-        />
-      </Modal>
+      {menuModal}
     </SafeAreaView>
   );
 }

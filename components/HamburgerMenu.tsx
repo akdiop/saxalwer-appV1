@@ -16,11 +16,10 @@ type HamburgerMenuProps = {
   lifeSituation?: string | null;
 };
 
-// Routes réservées au Mode Complet, d'après la matrice mode_guide=Non de
-// 11_Experience_Utilisatrice : Tracker cycle, Journal intime, Communauté,
-// Calendrier & rendez-vous. (Paramètres avancés reste visible car c'est
-// aussi le seul endroit pour revenir en Mode Complet.)
-const COMPLET_ONLY_ROUTES = new Set(['/suivi', '/grossesse', '/journal', '/communaute', '/calendrier']);
+// Routes réservées au Mode Complet (matrice 11_Experience_Utilisatrice) :
+// Journal intime, Communauté, Calendrier & rendez-vous. Le suivi du cycle et
+// de la grossesse restent visibles en mode simplifié (tuile « Mon cycle »).
+const COMPLET_ONLY_ROUTES = new Set(['/journal', '/communaute', '/calendrier']);
 
 const C = {
   deepGreen: '#0F3D2E',
