@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useApp } from '../context/appcontext';
 import { BOTTOM_NAV_HEIGHT, shouldHideBottomNav } from './BottomNav';
+import { useWebKeyboardOpen } from '../utils/webViewport';
 
 const COLORS = {
   deepGreen: '#1A3C34',
@@ -18,6 +19,7 @@ const COLORS = {
 export default function QuickHideOverlay() {
   const segments = useSegments();
   const insets = useSafeAreaInsets();
+  const keyboardOpen = useWebKeyboardOpen();
   const {
     isLoaded,
     quickHideActive,
@@ -137,6 +139,8 @@ export default function QuickHideOverlay() {
         </View>
       ) : null}
 
+      {/* Clavier ouvert : le bouton recouvrait la zone de saisie ; il revient dès la fermeture. */}
+      {keyboardOpen && !quickHideActive ? null : (
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={
@@ -159,6 +163,7 @@ export default function QuickHideOverlay() {
       >
         <Feather name={quickHideActive ? 'eye-off' : 'eye'} size={22} color="#FFFFFF" />
       </Pressable>
+      )}
     </View>
   );
 }
