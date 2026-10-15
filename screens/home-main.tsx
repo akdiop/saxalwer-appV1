@@ -974,7 +974,7 @@ export default function HomeMainScreen() {
               onPress={() => router.push('/notifications' as never)}
               style={({ pressed }) => [styles.headerIconButton, pressed && styles.headerPressed]}
               accessibilityRole="button"
-              accessibilityLabel="Ouvrir les notifications"
+              accessibilityLabel={language === 'wo' ? 'Ubbi xibaar yi' : 'Ouvrir les notifications'}
             >
               <MaterialCommunityIcons name="bell-outline" size={20} color={BASE.deepGreen} />
               {unreadCount > 0 ? (
@@ -988,7 +988,7 @@ export default function HomeMainScreen() {
               onPress={openQuickAccessSettings}
               style={({ pressed }) => [styles.headerIconButton, pressed && styles.headerPressed]}
               accessibilityRole="button"
-              accessibilityLabel="Ouvrir les réglages du tableau de bord"
+              accessibilityLabel={language === 'wo' ? 'Ubbi réglages yu xët wu njëkk' : 'Ouvrir les réglages du tableau de bord'}
             >
               <MaterialCommunityIcons name="tune-variant" size={20} color={BASE.deepGreen} />
             </Pressable>
@@ -997,7 +997,7 @@ export default function HomeMainScreen() {
               onPress={() => setMenuOpen(true)}
               style={({ pressed }) => [styles.headerIconButton, pressed && styles.headerPressed]}
               accessibilityRole="button"
-              accessibilityLabel="Ouvrir le menu"
+              accessibilityLabel={language === 'wo' ? 'Ubbi menu bi' : 'Ouvrir le menu'}
             >
               <MaterialCommunityIcons name="menu" size={22} color={BASE.deepGreen} />
             </Pressable>
@@ -1337,7 +1337,7 @@ export default function HomeMainScreen() {
             onPress={openQuickAccessSettings}
             style={({ pressed }) => [styles.customizeButton, pressed && styles.headerPressed]}
             accessibilityRole="button"
-            accessibilityLabel="Personnaliser les accès rapides"
+            accessibilityLabel={language === 'wo' ? 'Soppi jotu gaaw yi' : 'Personnaliser les accès rapides'}
           >
             <MaterialCommunityIcons name="pencil-outline" size={16} color={BASE.deepGreen} />
             <Text style={styles.customizeButtonText}>

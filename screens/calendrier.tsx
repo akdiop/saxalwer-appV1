@@ -423,22 +423,22 @@ export default function CalendrierScreen() {
               </View>
 
               <View style={styles.legendCard}>
-                <Text style={styles.legendTitle}>Légende</Text>
+                <Text style={styles.legendTitle}>{wo ? 'Firndeel' : 'Légende'}</Text>
 
                 <View style={styles.legendList}>
                   <View style={styles.legendItem}>
                     <View style={[styles.legendDot, { backgroundColor: colors.terracotta }]} />
-                    <Text style={styles.legendText}>Période de règles</Text>
+                    <Text style={styles.legendText}>{wo ? 'Jamonoy règles' : 'Période de règles'}</Text>
                   </View>
 
                   <View style={styles.legendItem}>
                     <View style={[styles.legendDot, { backgroundColor: colors.gold }]} />
-                    <Text style={styles.legendText}>Période d&apos;ovulation</Text>
+                    <Text style={styles.legendText}>{wo ? 'Jamonoy ovulation' : 'Période d’ovulation'}</Text>
                   </View>
 
                   <View style={styles.legendItem}>
                     <View style={[styles.legendDot, { backgroundColor: colors.copper }]} />
-                    <Text style={styles.legendText}>Rendez-vous planifié</Text>
+                    <Text style={styles.legendText}>{wo ? 'Rendez-vous bu ñu teg' : 'Rendez-vous planifié'}</Text>
                   </View>
                 </View>
               </View>
@@ -470,10 +470,11 @@ export default function CalendrierScreen() {
                         size={34}
                         color="rgba(74,47,39,0.25)"
                       />
-                      <Text style={styles.emptyAppointmentsTitle}>Aucun rendez-vous</Text>
+                      <Text style={styles.emptyAppointmentsTitle}>{wo ? 'Amul benn rendez-vous' : 'Aucun rendez-vous'}</Text>
                       <Text style={styles.emptyAppointmentsText}>
-                        Ajoute un rappel, une consultation ou une note de suivi pour garder une
-                        trace claire de cette journée.
+                        {wo
+                          ? 'Yokkal benn fàttali, benn xayma walla benn bind ngir des am firnde bu leer ci bés bii.'
+                          : 'Ajoute un rappel, une consultation ou une note de suivi pour garder une trace claire de cette journée.'}
                       </Text>
                     </View>
                   ) : (
@@ -569,7 +570,7 @@ export default function CalendrierScreen() {
                                   color={itemColor}
                                 />
                                 <Text style={[styles.reminderActiveText, { color: itemColor }]}>
-                                  Rappel active
+                                  {wo ? 'Fàttali bi dox na' : 'Rappel activé'}
                                 </Text>
                               </View>
                             ) : null}
@@ -581,11 +582,12 @@ export default function CalendrierScreen() {
                 </View>
               ) : (
                 <View style={styles.emptySelectionCard}>
-                  <Text style={styles.emptySelectionEyebrow}>Détail du jour</Text>
-                  <Text style={styles.emptySelectionTitle}>Choisis une date pour continuer</Text>
+                  <Text style={styles.emptySelectionEyebrow}>{wo ? 'Li am ci bés bi' : 'Détail du jour'}</Text>
+                  <Text style={styles.emptySelectionTitle}>{wo ? 'Tànnal benn bés ngir wéy' : 'Choisis une date pour continuer'}</Text>
                   <Text style={styles.emptySelectionText}>
-                    Les rendez-vous, les rappels et le suivi du cycle apparaissent ici quand une
-                    journée est sélectionnée.
+                    {wo
+                      ? 'Rendez-vous yi, fàttali yi ak wottu weer wi dañuy feeñ fii bu nga tànnee benn bés.'
+                      : 'Les rendez-vous, les rappels et le suivi du cycle apparaissent ici quand une journée est sélectionnée.'}
                   </Text>
                 </View>
               )}

@@ -540,10 +540,10 @@ export default function NotificationCenterPage() {
                     </View>
                     <View style={{ flex: 1 }}>
                       <View style={styles.notifTitleRow}>
-                        <Text style={styles.notifMetaphor} numberOfLines={1}>{notif.metaphor}</Text>
+                        <Text style={styles.notifMetaphor} numberOfLines={1}>{wo && notif.metaphorWo ? notif.metaphorWo : notif.metaphor}</Text>
                         <Text style={styles.notifTime}>{formatTimeAgo(notif.timestamp, wo)}</Text>
                       </View>
-                      <Text style={styles.notifMessage}>{notif.message}</Text>
+                      <Text style={styles.notifMessage}>{wo && notif.messageWo ? notif.messageWo : notif.message}</Text>
                     </View>
                   </Pressable>
                 </View>

@@ -81,7 +81,7 @@ export default function BajenuGoxScreen() {
             onPress={() => router.back()}
             style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}
             accessibilityRole="button"
-            accessibilityLabel="Retour"
+            accessibilityLabel={wo ? 'Dellu' : 'Retour'}
           >
             <Feather name="arrow-left" size={18} color={COLORS.deepGreen} />
           </Pressable>

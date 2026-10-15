@@ -24,6 +24,7 @@ export interface AudioContent {
   /** Durée cible en secondes (indicative). */
   durationTarget: number;
   description: string;
+  descriptionWo?: string;
   /** Déclencheur / contexte d'écoute conseillé. */
   trigger: string;
   status: AudioStatus;
@@ -63,6 +64,7 @@ export const AUDIO_CONTENTS: AudioContent[] = [
     durationTarget: 180,
     description:
       "Les grandes phases du cycle expliquées calmement, sans jargon, pour mieux se repérer.",
+    descriptionWo: "Xët yu mag yi ci weer wi, ñu leen leeral ndànk, te amul baat yu jafe, ngir nga gëna xam fu nga tollu.",
     trigger: "À écouter au début du parcours « Cycle & règles ».",
     status: 'bientot',
     source: null,
@@ -78,6 +80,7 @@ export const AUDIO_CONTENTS: AudioContent[] = [
     durationTarget: 150,
     description:
       "Repères pour distinguer un inconfort courant d'un signe qui mérite une consultation.",
+    descriptionWo: "Ay màndarga ngir xam diggante sonn bu miin ak màndarga bu soxla nga dem seetlu.",
     trigger: "Proposé après l'orientation par symptômes.",
     status: 'bientot',
     source: null,
@@ -92,6 +95,7 @@ export const AUDIO_CONTENTS: AudioContent[] = [
     language: 'fr',
     durationTarget: 180,
     description: "Un court exercice de respiration pour relâcher la tension.",
+    descriptionWo: "Benn yëngu bu gàtt ci noyyi ngir wàññi stress.",
     trigger: "Disponible depuis l'espace Soutien & écoute.",
     status: 'bientot',
     source: null,
@@ -107,6 +111,7 @@ export const AUDIO_CONTENTS: AudioContent[] = [
     durationTarget: 120,
     description:
       "Repères calmes en wolof sur les premiers réflexes de sécurité après une violence.",
+    descriptionWo: "Ay màndarga yu dal ci wolof ci jëf yu jëkk yi ngir aar sa bopp ginnaaw fitna.",
     trigger: "Lié aux contenus VBG (volet Soutien VBG).",
     status: 'bientot',
     source: null,
@@ -120,6 +125,7 @@ export const AUDIO_CONTENTS: AudioContent[] = [
     durationTarget: 90,
     description:
       "Rappel des numéros nationaux (SAMU 1515, Pompiers 18, Police 17) et des bons réflexes.",
+    descriptionWo: "Fàttali limu réew mi (SAMU 1515, Pompiers 18, Police 17) ak jëf yu baax yi.",
     trigger: "Accessible depuis la page Urgence.",
     status: 'bientot',
     source: null,
@@ -135,6 +141,7 @@ export const AUDIO_CONTENTS: AudioContent[] = [
     durationTarget: 200,
     description:
       "Ce qui change, ce qui est normal, et quand demander conseil — sans dramatiser.",
+    descriptionWo: "Li soppiku, li baax, ak kañ nga wara laaj ndigal — te bañ a tiital.",
     trigger: "Suggéré dans la rubrique « Ménopause ».",
     status: 'bientot',
     source: null,
@@ -150,6 +157,7 @@ export const AUDIO_CONTENTS: AudioContent[] = [
     durationTarget: 210,
     description:
       "Un tour d'horizon calme des méthodes disponibles, pour en parler plus sereinement en consultation.",
+    descriptionWo: "Benn xool bu dal ci pexe yi am, ngir gëna dal bu ngay ci waxtaan ci xayma bi.",
     trigger: "Suggéré dans la rubrique « Contraception ».",
     status: 'bientot',
     source: null,
@@ -165,6 +173,7 @@ export const AUDIO_CONTENTS: AudioContent[] = [
     durationTarget: 195,
     description:
       "Les repères essentiels des premières semaines : suivi, alimentation, signes à surveiller.",
+    descriptionWo: "Màndarga yu am solo ci ayubés yu jëkk yi : topp, lekk, màndarga yi nga wara xool.",
     trigger: "Suggéré dans le parcours « Grossesse & Maternité ».",
     status: 'bientot',
     source: null,
@@ -179,6 +188,7 @@ export const AUDIO_CONTENTS: AudioContent[] = [
     language: 'fr',
     durationTarget: 240,
     description: "Une routine courte pour relâcher les tensions du jour avant de dormir.",
+    descriptionWo: "Benn jëf bu gàtt ngir wàññi stressu bés bi laata nga nelaw.",
     trigger: "Disponible depuis l'espace Bien-être.",
     status: 'bientot',
     source: null,
@@ -194,6 +204,7 @@ export const AUDIO_CONTENTS: AudioContent[] = [
     durationTarget: 165,
     description:
       "Un court moment pour poser le stress avant une consultation et retrouver ses mots.",
+    descriptionWo: "Benn diir bu gàtt ngir wàññi tiit laata xayma te gis say baat.",
     trigger: "Suggéré avant « Préparer ma consultation ».",
     status: 'bientot',
     source: null,

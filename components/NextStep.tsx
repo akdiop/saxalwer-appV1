@@ -57,16 +57,16 @@ export default function NextStep({ onPress, wo = false }: NextStepProps) {
     ? orientation?.recommendation || orientation?.subject
     : action?.details || action?.subject;
   const subtitle = isOrientation
-    ? `Suite à: ${orientation?.subject}`
+    ? `${wo ? 'Ginnaaw' : 'Suite à'} : ${orientation?.subject}`
     : new Date(action?.timestamp || 0).toLocaleDateString('fr-FR');
 
   const handlePress = async () => {
     if (isOrientation) {
       const confirmed = await confirmAction({
-        title: 'Tu as consulté ?',
-        message: 'Marquer cette orientation comme complétée ?',
-        confirmLabel: "Oui, j'ai consulté",
-        cancelLabel: 'Plus tard',
+        title: wo ? 'Dem nga seetlu ?' : 'Tu as consulté ?',
+        message: wo ? 'Bind ne jubluwaay bii jeex na ?' : 'Marquer cette orientation comme complétée ?',
+        confirmLabel: wo ? 'Waaw, dem naa seetlu' : "Oui, j'ai consulté",
+        cancelLabel: wo ? 'Ci kanam' : 'Plus tard',
       });
 
       if (confirmed) {
@@ -102,7 +102,9 @@ export default function NextStep({ onPress, wo = false }: NextStepProps) {
           color={colors.copper}
         />
         <Text style={styles.label}>
-          {isOrientation ? 'Orientation prioritaire' : 'Ton prochain pas'}
+          {isOrientation
+            ? wo ? 'Jubluwaay bu jiitu' : 'Orientation prioritaire'
+            : wo ? 'Sa pas bu ci topp' : 'Ton prochain pas'}
         </Text>
       </View>
 

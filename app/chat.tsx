@@ -4083,7 +4083,7 @@ export default function ChatScreen() {
                   {message.referToProfessional ? (
                     <View style={styles.referralCard}>
                       <MaterialCommunityIcons name="stethoscope" size={14} color={C.terracotta} />
-                      <Text style={styles.referralText}>Consultation médicale recommandée</Text>
+                      <Text style={styles.referralText}>{wo ? 'Dem seetlu doktoor moo gëna baax' : 'Consultation médicale recommandée'}</Text>
                     </View>
                   ) : null}
 

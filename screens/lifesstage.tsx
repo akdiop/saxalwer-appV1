@@ -369,13 +369,13 @@ export default function LifeStageDetailScreen() {
               <View key={i} style={styles.mythCard}>
                 <View style={styles.mythHeader}>
                   <View style={[styles.pill, styles.pillMyth]}>
-                    <Text style={styles.pillMythText}>MYTHE</Text>
+                    <Text style={styles.pillMythText}>{wo ? 'NJAAXUM' : 'MYTHE'}</Text>
                   </View>
                   <Text style={styles.mythText}>{wo ? m.mythWo : m.myth}</Text>
                 </View>
                 <View style={styles.truthRow}>
                   <View style={[styles.pill, styles.pillTruth]}>
-                    <Text style={styles.pillTruthText}>RÉALITÉ</Text>
+                    <Text style={styles.pillTruthText}>{wo ? 'DËGG' : 'RÉALITÉ'}</Text>
                   </View>
                   <Text style={styles.truthText}>{wo ? m.truthWo : m.truth}</Text>
                 </View>

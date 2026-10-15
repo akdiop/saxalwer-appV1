@@ -46,11 +46,11 @@ export default function EmergencyScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <Pressable onPress={() => router.back()} style={styles.backButton} accessibilityRole="button" accessibilityLabel="Retour">
+        <Pressable onPress={() => router.back()} style={styles.backButton} accessibilityRole="button" accessibilityLabel={wo ? 'Dellu' : 'Retour'}>
           <Feather name="chevron-left" size={22} color={COLORS.deepGreen} />
         </Pressable>
 
-        <Text style={styles.eyebrow}>Urgence Sénégal</Text>
+        <Text style={styles.eyebrow}>{wo ? 'Jamp ci Senegaal' : 'Urgence Sénégal'}</Text>
         <Text style={styles.title}>{wo ? 'Ndimbal bu gaaw' : 'Consulter sans attendre'}</Text>
         <Text style={styles.subtitle}>
           {wo
@@ -60,11 +60,15 @@ export default function EmergencyScreen() {
 
         <View style={styles.notice}>
           <Feather name="alert-triangle" size={20} color={COLORS.red} />
-          <Text style={styles.noticeText}>SaxalWér fournit une information éducative et une orientation. L’application ne remplace pas une consultation médicale.</Text>
+          <Text style={styles.noticeText}>
+            {wo
+              ? 'SaxalWér dafay jox xibaar ak jubluwaay. App bi du wuutu benn xayma ak doktoor.'
+              : 'SaxalWér fournit une information éducative et une orientation. L’application ne remplace pas une consultation médicale.'}
+          </Text>
         </View>
 
         {CONTACTS.map((contact) => (
-          <Pressable key={contact.number} style={styles.card} onPress={() => void callContact(contact.tel)} accessibilityRole="button" accessibilityLabel={`Appeler ${contact.name}`}>
+          <Pressable key={contact.number} style={styles.card} onPress={() => void callContact(contact.tel)} accessibilityRole="button" accessibilityLabel={`${wo ? 'Woo' : 'Appeler'} ${contact.name}`}>
             <View>
               <Text style={styles.contactName}>{contact.name}</Text>
               <Text style={styles.number}>{contact.number}</Text>
@@ -78,7 +82,11 @@ export default function EmergencyScreen() {
 
         <View style={styles.infoCard}>
           <Text style={styles.infoTitle}>{wo ? 'Foo mën a dem' : 'Où consulter'}</Text>
-          <Text style={styles.infoText}>Hôpitaux, centres de santé, postes de santé, maternités et services gynécologiques au Sénégal.</Text>
+          <Text style={styles.infoText}>
+            {wo
+              ? 'Hôpital yi, centre de santé yi, poste de santé yi, maternité yi ak bérab gynécologie yi ci Senegaal.'
+              : 'Hôpitaux, centres de santé, postes de santé, maternités et services gynécologiques au Sénégal.'}
+          </Text>
           <Pressable style={styles.secondaryButton} onPress={() => router.push('/carte' as never)}>
             <Feather name="map-pin" size={16} color={COLORS.deepGreen} />
             <Text style={styles.secondaryButtonText}>{wo ? 'Xool centres yi' : 'Voir les centres de santé'}</Text>

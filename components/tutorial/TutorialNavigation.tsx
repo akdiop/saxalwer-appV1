@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { colors } from '../../constants/colors';
+import { useApp } from '../../context/appcontext';
 import TutorialDots from './TutorialDots';
 
 type TutorialNavigationProps = {
@@ -25,6 +26,7 @@ export default function TutorialNavigation({
   onNext,
   onSelect,
 }: TutorialNavigationProps) {
+  const { language } = useApp();
   return (
     <View style={styles.wrap}>
       <Pressable
@@ -32,7 +34,7 @@ export default function TutorialNavigation({
         disabled={!canGoBack}
         style={[styles.circleButton, !canGoBack && styles.circleButtonDisabled]}
         accessibilityRole="button"
-        accessibilityLabel="Étape précédente"
+        accessibilityLabel={language === 'wo' ? 'Pas bi jiitu' : 'Étape précédente'}
       >
         <Ionicons
           name="chevron-back"

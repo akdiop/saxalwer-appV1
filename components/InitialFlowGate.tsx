@@ -16,7 +16,7 @@ import {
 import WelcomeScreen from './WelcomeScreen';
 
 export default function InitialFlowGate({ children }: { children: React.ReactNode }) {
-  const { isLoaded, hasConsented, hasSeenWelcome, isOnboarded, setConsent, setHasSeenWelcome } = useApp();
+  const { isLoaded, hasConsented, hasSeenWelcome, isOnboarded, setConsent, setHasSeenWelcome, language } = useApp();
   const router = useRouter();
   const segments = useSegments();
   const isOnOnboardingRoute = segments[0] === 'onboarding';
@@ -61,7 +61,7 @@ export default function InitialFlowGate({ children }: { children: React.ReactNod
       <SafeAreaView style={styles.safeArea}>
         <View style={styles.centered}>
           <Text style={styles.brand}>SaxalWér</Text>
-          <Text style={styles.text}>Préparation de ton espace.</Text>
+          <Text style={styles.text}>{language === 'wo' ? 'Ñu ngi waajal sa bérab.' : 'Préparation de ton espace.'}</Text>
         </View>
       </SafeAreaView>
     );

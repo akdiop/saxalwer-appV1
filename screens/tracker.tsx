@@ -1139,7 +1139,7 @@ export default function TrackerScreen() {
 
             <Pressable style={styles.primaryBtn} onPress={saveJournal}>
               <Feather name="check" size={16} color="#fff" />
-              <Text style={styles.primaryText}>Continuer vers symptômes</Text>
+              <Text style={styles.primaryText}>{wo ? 'Wéy ci symptômes yi' : 'Continuer vers symptômes'}</Text>
             </Pressable>
           </View>
         ) : null}
