@@ -16,6 +16,7 @@ import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
 import { SUPPORT_ARTICLES, VBG_EMERGENCY } from '../data/vbgContent';
 import { notify } from '../utils/confirm';
+import BackButton from '../components/BackButton';
 
 const COLORS = {
   beige: '#F5F1E6',
@@ -53,14 +54,7 @@ export default function SoutienScreen() {
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
-          <Pressable
-            onPress={() => router.back()}
-            style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}
-            accessibilityRole="button"
-            accessibilityLabel={wo ? 'Dellu' : 'Retour'}
-          >
-            <Feather name="arrow-left" size={18} color={COLORS.deepGreen} />
-          </Pressable>
+          <BackButton />
           <View style={styles.headerText}>
             <Text style={styles.eyebrow}>{wo ? 'Ndimbal & déglu' : 'Soutien & écoute'}</Text>
             <Text style={styles.title}>{wo ? 'Doo ci sa bopp' : "Tu n'es pas seule"}</Text>

@@ -14,6 +14,7 @@ import { useDataBackup } from '../hooks/useDataBackup';
 import { getAnonUserId } from '../lib/supabase';
 import { shortUserId } from '../utils/shortId';
 import { confirmAction, notify } from '../utils/confirm';
+import BackButton from '../components/BackButton';
 
 type NotifKey = 'cycles' | 'contraception' | 'dailyTip' | 'predictive';
 
@@ -158,14 +159,7 @@ export default function ParametresScreen() {
       <View style={{ flex: 1 }}>
         <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
           <View style={styles.header}>
-            <Pressable
-              onPress={() => (router.canGoBack() ? router.back() : router.replace('/' as never))}
-              style={styles.backBtn}
-              accessibilityRole="button"
-              accessibilityLabel={wo ? 'Dellu' : 'Retour'}
-            >
-              <Ionicons name="chevron-back" size={20} color={colors.deepGreen} />
-            </Pressable>
+            <BackButton onPress={() => (router.canGoBack() ? router.back() : router.replace('/' as never))} />
             <Ionicons name="settings-outline" size={24} color={colors.deepGreen} />
             <Text style={styles.title}>{wo ? 'Paramètres yi' : 'Paramètres'}</Text>
           </View>

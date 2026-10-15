@@ -22,6 +22,7 @@ import {
   removeMyFiche,
   type MyFiche,
 } from '../utils/myFiches';
+import BackButton from '../components/BackButton';
 
 const COLORS = {
   beige: '#F5F1E6',
@@ -87,14 +88,7 @@ export default function MesFichesScreen() {
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
-          <Pressable
-            onPress={() => router.back()}
-            style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}
-            accessibilityRole="button"
-            accessibilityLabel={wo ? 'Delluwaat' : 'Retour'}
-          >
-            <Feather name="arrow-left" size={18} color={COLORS.deepGreen} />
-          </Pressable>
+          <BackButton />
           <View style={styles.headerText}>
             <Text style={styles.eyebrow}>{wo ? 'Sama bérab' : 'Mon espace'}</Text>
             <Text style={styles.title}>{wo ? 'Sama fiches' : 'Mes fiches'}</Text>

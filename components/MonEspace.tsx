@@ -14,6 +14,7 @@ import { confirmAction, notify } from "../utils/confirm";
 import { GrainesBody } from "../screens/graines";
 import GoalPicker from "./GoalPicker";
 import OrientationHistory from "./OrientationHistory";
+import BackButton from './BackButton';
 
 function formatAudioDuration(seconds: number): string {
   const minutes = Math.floor(seconds / 60);
@@ -50,12 +51,14 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
     language,
     biometricUnlockEnabled,
     toggleBiometricUnlock,
+    discreteMode: modeDiscret,
+    toggleDiscreteMode,
   } = useApp();
   const { clearHistory } = useActionTracking();
   const wo = language === 'wo';
   // SamaWér et Mon Parcours sont fusionnés : un seul espace, plusieurs onglets.
   const [tab, setTab] = React.useState<"bienetre" | "parcours" | "contexte" | "graines">("bienetre");
-  const [modeDiscret, setModeDiscret] = React.useState(false);
+  // Mode discret : le réglage global de l'app (et plus un état local à cet écran).
   const [audioEdu, setAudioEdu] = React.useState(false);
   const [audioCalm, setAudioCalm] = React.useState(false);
   const [testimony, setTestimony] = React.useState(() => new Date().getDate() % 6);
@@ -185,14 +188,7 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
       <View style={styles.container}>
         <View style={styles.header}>
           <View style={styles.headerLeft}>
-            <Pressable
-              onPress={onBack}
-              style={({ pressed }) => [styles.backBtn, pressed && styles.pressed]}
-              accessibilityRole="button"
-              accessibilityLabel={wo ? 'Dellu' : 'Retour'}
-            >
-              <Feather name="chevron-left" size={18} color={C.deepGreen} />
-            </Pressable>
+            <BackButton onPress={onBack} />
             {!modeDiscret ? (
               <Image
                 source={require("../assets/brand/SAXALWER_Logo_fond-transparent.png")}
@@ -221,7 +217,7 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
           </View>
         </View>
 
-        <Pressable onPress={() => setModeDiscret((v) => !v)} style={styles.discreteCard}>
+        <Pressable onPress={toggleDiscreteMode} style={styles.discreteCard}>
           <View style={styles.discreteLeft}>
             <View style={[styles.discreteIcon, modeDiscret && styles.discreteIconOn]}>
               <Feather name={modeDiscret ? "eye-off" : "eye"} size={15} color={modeDiscret ? C.beige : C.deepGreen} />
@@ -235,7 +231,7 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
               </Text>
             </View>
           </View>
-          <Switch value={modeDiscret} onValueChange={setModeDiscret} thumbColor="#FFFFFF" trackColor={{ false: "rgba(74,47,39,0.2)", true: C.deepGreen }} />
+          <Switch value={modeDiscret} onValueChange={toggleDiscreteMode} thumbColor="#FFFFFF" trackColor={{ false: "rgba(74,47,39,0.2)", true: C.deepGreen }} />
         </Pressable>
 
         <View style={styles.tabsRow}>
@@ -644,7 +640,7 @@ const styles = StyleSheet.create({
   },
   header: {
     paddingHorizontal: 18,
-    paddingTop: 12,
+    paddingTop: 24,
     paddingBottom: 8,
     flexDirection: "row",
     justifyContent: "space-between",
@@ -679,8 +675,9 @@ const styles = StyleSheet.create({
     height: 32,
   },
   title: {
+    marginTop: 6,
     fontSize: 31,
-    lineHeight: 34,
+    lineHeight: 36,
     color: C.deepGreen,
     fontWeight: "600",
   },

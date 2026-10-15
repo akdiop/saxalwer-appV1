@@ -17,6 +17,7 @@ import BecomePartner from '../components/BecomePartner';
 import ScienceSection from '../components/ScienceSection';
 import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
+import BackButton from '../components/BackButton';
 
 const BASE = {
   beige: '#F5F1E6',
@@ -222,14 +223,7 @@ export default function AboutScreen() {
         >
           <View style={[styles.pageInner, isWide && styles.pageInnerWide]}>
             <View style={[styles.header, isCompact && styles.headerCompact]}>
-              <Pressable
-                onPress={() => router.back()}
-                style={styles.backButton}
-                accessibilityRole="button"
-                accessibilityLabel={wo ? 'Dellu' : 'Retour'}
-              >
-                <Ionicons name="arrow-back" size={20} color={BASE.deepGreen} />
-              </Pressable>
+              <BackButton />
 
               <View style={styles.headerTextWrap}>
                 <Text style={[styles.headerTitle, isCompact && styles.headerTitleCompact]}>

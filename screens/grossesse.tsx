@@ -21,6 +21,7 @@ import { Fonts } from '../constants/theme';
 import type { ContractionEntry, SymptomEntry } from '../context/appcontext';
 import { useApp } from '../context/appcontext';
 import { countChecklistItems, PREGNANCY_CHECKLISTS, type ChecklistDef } from '../data/pregnancyChecklists';
+import BackButton from '../components/BackButton';
 
 const BASE = {
   beige: '#F5F1E6',
@@ -636,14 +637,7 @@ export default function GrossesseScreen() {
     <SafeAreaView style={styles.safe}>
       <ScrollView contentContainerStyle={styles.scroll}>
         <View style={styles.headerRow}>
-          <Pressable
-            style={styles.back}
-            onPress={() => router.back()}
-            accessibilityRole="button"
-            accessibilityLabel={wo ? 'Dellu' : 'Retour'}
-          >
-            <Feather name="chevron-left" size={20} color={BASE.deepGreen} />
-          </Pressable>
+          <BackButton />
           <View style={{ flex: 1 }}>
             <Text style={styles.title}>{wo ? 'Wottu Gatt Gi' : 'Suivi de Grossesse'}</Text>
             <Text style={styles.subtitle}>{wo ? 'Sa yoon jëm ci yaayoo' : 'Ton chemin vers la maternité'}</Text>

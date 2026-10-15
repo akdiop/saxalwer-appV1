@@ -20,6 +20,7 @@ import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
 import { ARTICLES, type Article } from '../data/articles';
 import { useSpeak } from '../hooks/usespeak';
+import BackButton from '../components/BackButton';
 
 type StageKey = 'young' | 'autonomie' | 'fertilite' | 'pregnant' | 'postpartum' | 'mature';
 
@@ -256,14 +257,7 @@ export default function LifeStageDetailScreen() {
           <LifeStagePoster title="" stage={stage} height={200} />
           <View style={styles.heroOverlay} />
           {/* Back */}
-          <Pressable
-            onPress={() => router.back()}
-            style={styles.backBtn}
-            accessibilityRole="button"
-            accessibilityLabel={wo ? 'Dellu' : 'Retour'}
-          >
-            <Feather name="chevron-left" size={20} color="white" />
-          </Pressable>
+          <BackButton variant="onDark" />
           {/* Stage label */}
           <View style={styles.heroLabel}>
             <Text style={styles.heroLabelText}>{wo ? data.labelWo : data.label}</Text>

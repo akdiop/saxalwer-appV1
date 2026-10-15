@@ -5,6 +5,7 @@ import { StyleSheet, View } from 'react-native';
 import AppAlertHost from '../../components/AppAlertHost';
 import AppLockGate from '../../components/AppLockGate';
 import BottomNav from '../../components/BottomNav';
+import DiscreteScreenGuard from '../../components/DiscreteScreenGuard';
 import ErrorBoundary from '../../components/ErrorBoundary';
 import InitialFlowGate from '../../components/InitialFlowGate';
 import QuickHideOverlay from '../../components/QuickHideOverlay';
@@ -28,6 +29,7 @@ export function RootLayout() {
             <ErrorBoundary>
               <Slot />
             </ErrorBoundary>
+            <DiscreteScreenGuard />
           </View>
           <BottomNav />
           <QuickHideOverlay />

@@ -1,5 +1,4 @@
 import { Feather } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
 import React from 'react';
 import {
   Pressable,
@@ -19,6 +18,7 @@ import { confirmAction } from '../utils/confirm';
 import { secureStorage } from '../utils/secureStorage';
 import { useVoiceDraft } from '../hooks/useVoiceDraft';
 import { deleteVoiceNote } from '../utils/voiceNotes';
+import BackButton from '../components/BackButton';
 
 export const JOURNAL_PROTECTED_KEY = 'saxalwer_journal_protected';
 
@@ -55,7 +55,6 @@ function formatEntryDate(timestamp: number, wo: boolean) {
  * code à chaque ouverture (réglage chiffré sur l'appareil).
  */
 export default function JournalScreen() {
-  const router = useRouter();
   const { language, appLockEnabled, verifyAppLockCode } = useApp();
   const wo = language === 'wo';
   const [isProtected, setIsProtected] = React.useState<boolean | null>(null);
@@ -89,14 +88,7 @@ export default function JournalScreen() {
     return (
       <SafeAreaView style={styles.safeArea}>
         <View style={styles.lockWrap}>
-          <Pressable
-            onPress={() => router.back()}
-            style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}
-            accessibilityRole="button"
-            accessibilityLabel={wo ? 'Delluwaat' : 'Retour'}
-          >
-            <Feather name="arrow-left" size={18} color={COLORS.deepGreen} />
-          </Pressable>
+          <BackButton />
           <Feather name="lock" size={32} color={COLORS.deepGreen} />
           <Text style={styles.title}>{wo ? 'Sama journal' : 'Journal intime'}</Text>
           <Text style={styles.subtitle}>{wo ? 'Bindal sa code ngir ubbi ko.' : 'Entre ton code pour l’ouvrir.'}</Text>
@@ -156,7 +148,6 @@ export default function JournalScreen() {
 }
 
 function JournalContent({ protection }: { protection: React.ReactNode }) {
-  const router = useRouter();
   const { language, journalEntries, addJournalEntry, updateJournalEntry, deleteJournalEntry, discreteMode } = useApp();
   const wo = language === 'wo';
 
@@ -226,14 +217,7 @@ function JournalContent({ protection }: { protection: React.ReactNode }) {
         keyboardShouldPersistTaps="handled"
       >
         <View style={styles.header}>
-          <Pressable
-            onPress={() => router.back()}
-            style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}
-            accessibilityRole="button"
-            accessibilityLabel={wo ? 'Delluwaat' : 'Retour'}
-          >
-            <Feather name="arrow-left" size={18} color={COLORS.deepGreen} />
-          </Pressable>
+          <BackButton />
           <View style={styles.headerText}>
             <Text style={styles.eyebrow}>{wo ? 'Sama bérab' : 'Mon espace'}</Text>
             <Text style={styles.title}>{wo ? 'Sama journal' : 'Journal intime'}</Text>

@@ -10,6 +10,7 @@ import {
 } from "react-native";
 
 import type { SymptomEntry, SymptomId } from "../context/appcontext";
+import BackButton from './BackButton';
 import { useApp } from "../context/appcontext";
 import { SYMPTOM_TIPS } from "../data/symptomTips";
 import { SYMPTOM_DEFINITIONS } from "../utils/cyclesymptoms";
@@ -135,14 +136,7 @@ export function SymptomLogger({
   return (
     <View style={styles.wrap}>
       <View style={styles.headerRow}>
-        <Pressable
-          onPress={onCancel}
-          style={({ pressed }) => [styles.backBtn, pressed && styles.pressed]}
-          hitSlop={10}
-        >
-          <Feather name="chevron-left" size={22} color={C.deepGreen} />
-          <Text style={styles.backText}>{wo ? 'Ginnaaw' : 'Précédent'}</Text>
-        </Pressable>
+        <BackButton onPress={onCancel} />
       </View>
       <ScrollView
         style={styles.scrollView}

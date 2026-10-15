@@ -14,6 +14,7 @@ import SafeAreaView from '../components/SafeAreaView';
 import ExperienceModeToggle from '../components/ExperienceModeToggle';
 import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
+import BackButton from '../components/BackButton';
 
 const COLORS = {
   beige: '#F5F1E6',
@@ -42,14 +43,7 @@ export default function PreferencesScreen() {
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
-          <Pressable
-            onPress={() => router.back()}
-            style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}
-            accessibilityRole="button"
-            accessibilityLabel={wo ? 'Delluwaat' : 'Retour'}
-          >
-            <Feather name="arrow-left" size={18} color={COLORS.deepGreen} />
-          </Pressable>
+          <BackButton />
           <View style={styles.headerText}>
             <Text style={styles.eyebrow}>{wo ? 'Tànneef yi' : 'Préférences'}</Text>
             <Text style={styles.title}>{wo ? 'Sama jëfandiku' : 'Mon expérience'}</Text>

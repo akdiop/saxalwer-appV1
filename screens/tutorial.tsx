@@ -20,6 +20,7 @@ import { colors } from '../constants/colors';
 import { Fonts } from '../constants/theme';
 import { tutorialSteps } from '../constants/tutorialSteps';
 import { speakTutorialStep, stopTutorialSpeech } from '../utils/tutorialSpeech';
+import BackButton from '../components/BackButton';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
@@ -171,14 +172,7 @@ export default function TutorialScreen() {
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.screen}>
         <View style={styles.header}>
-          <Pressable
-            onPress={() => router.back()}
-            style={styles.headerCircleButton}
-            accessibilityRole="button"
-            accessibilityLabel={language === 'wo' ? 'Dellu' : 'Retour'}
-          >
-            <Ionicons name="chevron-back" size={18} color={colors.deepGreen} />
-          </Pressable>
+          <BackButton />
 
           <View style={styles.headerCenter}>
             <Text style={styles.headerLabel}>{language === 'wo' ? 'Njàngale' : 'Tutoriel'}</Text>

@@ -36,6 +36,7 @@ import {
   scoreHealthCenterForSensitiveOrientation,
   type SensitiveMapPreset,
 } from '../utils/sensitiveOrientation';
+import BackButton from '../components/BackButton';
 
 const BASE = {
   deepGreen: '#1A3C34',
@@ -273,7 +274,6 @@ function CenterCard({
 // Main screen
 // ---------------------------------------------------------------------------
 export default function MapScreen() {
-  const router = useRouter();
   // Tag pré-sélectionné quand on arrive avec /carte?tag=... (ex. bouton
   // Bajenu Gox de Soutien & écoute), sinon le paramètre était ignoré.
   const rawParams = useLocalSearchParams<{ tag?: string; q?: string }>();
@@ -387,14 +387,7 @@ export default function MapScreen() {
     <>
       {/* Header */}
       <View style={styles.header}>
-          <Pressable
-            onPress={() => router.back()}
-            style={styles.backBtn}
-            accessibilityRole="button"
-            accessibilityLabel={wo ? 'Dellu' : 'Retour'}
-          >
-            <Feather name="chevron-left" size={20} color={BASE.deepGreen} />
-          </Pressable>
+          <BackButton />
           <View style={{ flex: 1 }}>
             <Text style={styles.headerTitle}>{wo ? 'Biir ji' : 'Carte des centres'}</Text>
             <View style={styles.geoRow}>

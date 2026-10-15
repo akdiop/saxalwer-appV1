@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
@@ -17,6 +16,7 @@ import {
 } from '../lib/datalab';
 import { confirmAction } from '../utils/confirm';
 import { isPolicyConsentActive, loadPolicyConsent, setPolicyConsent, type PolicyConsent } from '../utils/policyConsent';
+import BackButton from '../components/BackButton';
 
 // Textes wolof : à faire relire par une locutrice native avant diffusion large.
 const T = {
@@ -151,14 +151,7 @@ export default function PrivacyChoicesScreen() {
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.header}>
-          <Pressable
-            onPress={() => router.back()}
-            style={styles.backButton}
-            accessibilityRole="button"
-            accessibilityLabel={wo ? 'Dellu' : 'Retour'}
-          >
-            <Ionicons name="chevron-back" size={20} color={colors.deepGreen} />
-          </Pressable>
+          <BackButton />
           <Text style={styles.title}>{t(T.title)}</Text>
         </View>
         <Text style={styles.intro}>{t(T.intro)}</Text>

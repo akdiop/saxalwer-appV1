@@ -20,6 +20,7 @@ import { colors } from '../constants/colors';
 import { CONTRACEPTION_METHODS } from '../constants/contraceptionMethods';
 import { LIFE_SITUATION_OPTIONS } from '../constants/lifeSituations';
 import { useApp, type LifeSituation } from '../context/appcontext';
+import BackButton from '../components/BackButton';
 
 if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
   UIManager.setLayoutAnimationEnabledExperimental(true);
@@ -322,14 +323,7 @@ function EditProfileContent() {
     <SafeAreaView style={styles.safe}>
       <View style={styles.root}>
         <View style={styles.header}>
-          <Pressable
-            style={styles.headerBackBtn}
-            onPress={() => router.back()}
-            accessibilityRole="button"
-            accessibilityLabel={wo ? 'Dellu' : 'Retour'}
-          >
-            <MaterialCommunityIcons name="chevron-left" size={22} color={colors.deepGreen} />
-          </Pressable>
+          <BackButton />
 
           <View style={styles.headerTitleWrap}>
             <Text style={styles.headerTitle}>{wo ? 'Soppi sa profil' : 'Modifier Mon Profil'}</Text>

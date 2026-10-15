@@ -28,6 +28,7 @@ import {
 } from '../../utils/communityApi';
 import { useApp } from '../../context/appcontext';
 import { useSpeak } from '../../hooks/usespeak';
+import BackButton from '../../components/BackButton';
 
 const TEXT = {
   fr: {
@@ -520,14 +521,7 @@ export default function CommunityRoomScreen() {
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.screen}>
         <View style={[styles.roomHeader, { backgroundColor: room.color }]}> 
-          <Pressable
-            onPress={() => router.replace('/communaute' as never)}
-            style={styles.headerBackButton}
-            accessibilityRole="button"
-            accessibilityLabel={language === 'wo' ? 'Dellu' : 'Retour'}
-          >
-            <Ionicons name="chevron-back" size={18} color={COMMUNITY_COLORS.warmWhite} />
-          </Pressable>
+          <BackButton onPress={() => router.replace('/communaute' as never)} variant="onDark" />
 
           <Ionicons name={room.iconName} size={22} color={COMMUNITY_COLORS.warmWhite} />
 

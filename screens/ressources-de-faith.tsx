@@ -13,6 +13,7 @@ import SafeAreaView from '../components/SafeAreaView';
 
 import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
+import BackButton from '../components/BackButton';
 
 const BASE = {
   beige: '#F5F1E6',
@@ -595,14 +596,7 @@ function FaithResourcesContent() {
       >
         <View style={[styles.pageWrap, discreteMode && styles.discreteWrap]}>
           <View style={styles.header}>
-            <Pressable
-              onPress={() => router.back()}
-              style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}
-              accessibilityRole="button"
-              accessibilityLabel={wo ? 'Dellu' : 'Retour'}
-            >
-              <Ionicons name="chevron-back" size={20} color="white" />
-            </Pressable>
+            <BackButton variant="onDark" />
 
             <View style={styles.headerTitleWrap}>
               <Text style={styles.headerTitle}>{wo ? 'Gem-gem ak Wer' : 'Foi & Santé'}</Text>

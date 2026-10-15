@@ -8,6 +8,7 @@ import { LifeSituation, useApp } from '../context/appcontext';
 import { ARTICLES } from '../data/articles';
 import { GLOSSARY } from '../data/glossary';
 import { fetchArticleReadCounts } from '../utils/articleReads';
+import BackButton from '../components/BackButton';
 
 const COLORS = {
   bg: '#FDFAF5',
@@ -222,14 +223,7 @@ export default function RessourcesPage() {
     <SafeAreaView style={styles.safe}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
         <View style={styles.header}>
-          <Pressable
-            onPress={() => router.back()}
-            style={styles.backBtn}
-            accessibilityRole="button"
-            accessibilityLabel={wo ? 'Dellu' : 'Retour'}
-          >
-            <Feather name="chevron-left" size={20} color={COLORS.deepGreen} />
-          </Pressable>
+          <BackButton />
           <View style={{ flex: 1 }}>
             <Text style={styles.title}>{wo ? 'Xibaar yi' : 'Ressources'}</Text>
             <Text style={styles.subtitle}>

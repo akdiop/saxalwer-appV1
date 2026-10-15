@@ -62,6 +62,7 @@ import {
     getSensitiveChatSupportLines,
     getSensitiveLocationTags,
 } from '../utils/sensitiveOrientation';
+import BackButton from '../components/BackButton';
 
 const QUICK_ACTIONS: {
   route: string;
@@ -3935,14 +3936,7 @@ export default function ChatScreen() {
           <View style={styles.headerDecorationInner} />
 
           <View style={styles.headerRow}>
-            <Pressable
-              onPress={() => router.back()}
-              style={styles.headerBackButton}
-              accessibilityRole="button"
-              accessibilityLabel={wo ? 'Dellu' : 'Retour'}
-            >
-              <Ionicons name="chevron-back" size={18} color={C.beige} />
-            </Pressable>
+            <BackButton variant="onDark" />
 
             <View style={styles.headerAvatar}>
               <MaterialCommunityIcons name="star-four-points-outline" size={20} color={C.terracotta} />
@@ -4354,7 +4348,7 @@ export default function ChatScreen() {
           </View>
         ) : null}
 
-        <View style={styles.inputWrap}>
+        <View style={[styles.inputWrap, keyboardOpen && styles.inputWrapKeyboard]}>
           <View style={styles.inputBar}>
             {/* Clavier ouvert : seuls le texte, le micro et Envoyer restent, pour un champ plus large. */}
             {!keyboardOpen ? (
@@ -5179,6 +5173,11 @@ const styles = StyleSheet.create({
     paddingTop: 8,
     paddingBottom: 18,
     backgroundColor: C.beige,
+  },
+  // Clavier ouvert : le champ colle au clavier.
+  inputWrapKeyboard: {
+    paddingTop: 6,
+    paddingBottom: 6,
   },
   inputBar: {
     flexDirection: 'row',

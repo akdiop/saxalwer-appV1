@@ -7,6 +7,7 @@ import SafeAreaView from '../components/SafeAreaView';
 import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
 import { notify } from '../utils/confirm';
+import BackButton from '../components/BackButton';
 
 const COLORS = {
   beige: '#F5F1E6',
@@ -129,9 +130,7 @@ export default function EmergencyScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <Pressable onPress={() => router.back()} style={styles.backButton} accessibilityRole="button" accessibilityLabel={wo ? 'Dellu' : 'Retour'}>
-          <Feather name="chevron-left" size={22} color={COLORS.deepGreen} />
-        </Pressable>
+        <BackButton />
 
         <Text style={styles.eyebrow}>{wo ? 'Jamp ci Senegaal' : 'Urgence Sénégal'}</Text>
         <Text style={styles.title}>{wo ? 'Ndimbal bu gaaw' : 'Consulter sans attendre'}</Text>

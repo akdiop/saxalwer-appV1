@@ -37,14 +37,16 @@ export default function SimplifiedHome({
   onDismissLockHint,
 }: Props) {
   const router = useRouter();
-  const { language, selectedAge, userProfile, oralMode, toggleOralMode } = useApp();
+  const { language, selectedAge, userProfile, oralMode, toggleOralMode, discreteMode } = useApp();
   const wo = language === 'wo';
   const pregnant = lifeSituation === 'pregnant' || userProfile.pregnancyStatus === 'pregnant';
   const parcours = recommendedParcours(lifeSituation, selectedAge, userProfile.pregnancyStatus);
 
   const tiles: Tile[] = [
     pregnant
-      ? { key: 'cycle', icon: 'baby-face-outline', fr: 'Ma grossesse', wo: 'Sama biir', route: '/grossesse' }
+      ? discreteMode
+        ? { key: 'cycle', icon: 'calendar-heart', fr: 'Mon suivi', wo: 'Sama topp', route: '/grossesse' }
+        : { key: 'cycle', icon: 'baby-face-outline', fr: 'Ma grossesse', wo: 'Sama biir', route: '/grossesse' }
       : { key: 'cycle', icon: 'moon-waning-crescent', fr: 'Mon cycle', wo: 'Sama weer', route: '/suivi' },
     { key: 'chat', icon: 'message-text-outline', fr: 'Poser une question', wo: 'Laaj benn laaj', route: '/chat' },
     { key: 'audio', icon: 'headphones', fr: 'Écouter', wo: 'Déglu', route: '/audio' },

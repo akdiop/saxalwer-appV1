@@ -343,60 +343,6 @@ function getPersonalizedSuggestions(
   return [primary, ...pair].slice(0, 3);
 }
 
-// Témoignages anonymisés : pas de prénom ni d'initiale identifiante, seulement
-// un rôle générique + âge + ville. L'ordre est mélangé à chaque montée de
-// l'écran (voir shuffledTestimonials) pour ne pas toujours mettre le même
-// témoignage en avant.
-const TESTIMONIALS = [
-  {
-    id: 'cycle-symptomes',
-    quote: 'Avant, je savais juste que j’avais mal, sans pouvoir l’expliquer. Avec SaxalWér, j’ai appris à observer mon cycle et à mettre des mots sur mes symptômes avant ma consultation.',
-    quoteWo: 'Balaa, xamoon naa rekk ne dama’y metit, waaye mënuma ko leeral. Ak SaxalWér, jàng naa xool sama cycle ak wax sama symptôme yi bu baax balaa consultation bi.',
-    role: 'Étudiante',
-    roleWo: 'Jàngkat',
-    age: '24 ans',
-    ageWo: '24 at',
-    location: 'Dakar',
-  },
-  {
-    id: 'mode-discret',
-    quote: 'Le mode discret m’a beaucoup aidée pour consulter des sujets sensibles sans attirer l’attention, même quand je n’avais que quelques minutes seule.',
-    quoteWo: 'Mode nëbbu bi dimbali na ma lool ngir xool sujet yu sell te bañ a jàppandi, doonte dama amoon ay simili minit rekk sama bopp.',
-    role: 'Mère de famille',
-    roleWo: 'Yaay',
-    age: '31 ans',
-    ageWo: '31 at',
-    location: 'Thiès',
-  },
-  {
-    id: 'menopause',
-    quote: 'Quand la ménopause a commencé, j’étais perdue. SaxalWér m’a montré que c’est une transition, pas une fin. Les métaphores de la nature m’apaisent.',
-    quoteWo: 'Bi ménopause tàmbalee, jaaxle naa. SaxalWér won na ma ne mooy transition, du muj. Léeral yu nature yi dana ma dal.',
-    role: 'Commerçante',
-    roleWo: 'Jaaykat',
-    age: '42 ans',
-    ageWo: '42 at',
-    location: 'Kaolack',
-  },
-];
-
-function shuffled<T>(items: T[]): T[] {
-  const copy = [...items];
-  for (let i = copy.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
-}
-
-// Mode simplifié : aperçu court plutôt que la citation complète, avec un
-// bouton "Écouter" pour entendre le témoignage en entier sans le lire.
-function truncateQuote(text: string, maxLength = 72): string {
-  if (text.length <= maxLength) {
-    return text;
-  }
-  return `${text.slice(0, maxLength).trimEnd()}…`;
-}
 
 function firstName(fullName: string) {
   const trimmed = fullName.trim();
@@ -630,6 +576,7 @@ export default function HomeMainScreen() {
     toggleOralMode,
     toggleDiscreteMode,
     experienceMode,
+    setExperienceMode,
     orientationSession,
     sensitiveOrientation,
     dismissedSuggestionCards,
@@ -761,7 +708,6 @@ export default function HomeMainScreen() {
 
   // Mélangé une seule fois par arrivée sur l'écran (pas à chaque re-render),
   // pour ne pas toujours mettre le même témoignage en avant.
-  const visibleTestimonials = useMemo(() => shuffled(TESTIMONIALS), []);
 
   // Lecture de l'accueil en mode simplifié, seulement si l'audio a été activé
   // (oralMode). Coupée en quittant l'écran.
@@ -942,7 +888,34 @@ export default function HomeMainScreen() {
       Number(!suggestedQuickAccess.includes(a.id)) - Number(!suggestedQuickAccess.includes(b.id)),
   );
 
+  // Bascule rapide Complet / Simplifié, juste sous l'en-tête (les deux modes).
+  const modeSwitch = (
+    <View style={styles.modeSwitch} accessibilityRole="radiogroup">
+      {([
+        { mode: 'complet', fr: 'Complet', wo: 'Mat' },
+        { mode: 'guide', fr: 'Simplifié', wo: 'Woyof' },
+      ] as const).map((opt) => {
+        const active = experienceMode === opt.mode;
+        return (
+          <Pressable
+            key={opt.mode}
+            onPress={() => setExperienceMode(opt.mode)}
+            style={[styles.modeSwitchOption, active && styles.modeSwitchOptionActive]}
+            accessibilityRole="radio"
+            accessibilityState={{ selected: active }}
+            accessibilityLabel={language === 'wo' ? `Mode ${opt.wo}` : `Mode ${opt.fr.toLowerCase()}`}
+          >
+            <Text style={[styles.modeSwitchText, active && styles.modeSwitchTextActive]}>
+              {language === 'wo' ? opt.wo : opt.fr}
+            </Text>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+
   const headerRow = (
+    <>
     <View style={styles.headerRow}>
       <View style={styles.logoWrap}>
         <Image
@@ -999,6 +972,8 @@ export default function HomeMainScreen() {
         </Pressable>
       </View>
     </View>
+    {modeSwitch}
+    </>
   );
 
   const menuModal = (
@@ -1476,65 +1451,7 @@ export default function HomeMainScreen() {
           </Pressable>
         </HorizontalScroll>
 
-        <View style={styles.sectionHeaderRow}>
-          <Text style={[styles.sectionTitle, guided && styles.sectionTitleGuided]}>
-            {language === 'wo' ? 'Baatu mbootaay gi' : 'Voix de la communauté'}
-          </Text>
-          <View style={styles.paginationDots}>
-            <View style={[styles.paginationDot, { backgroundColor: BASE.deepGreen }]} />
-            <View style={[styles.paginationDot, { backgroundColor: BASE.deepGreen }]} />
-            <View style={[styles.paginationDot, styles.paginationDotActive]} />
-          </View>
-        </View>
-        <HorizontalScroll itemMinWidth={286} gap={14}>
-          {visibleTestimonials.map((item) => {
-            const fullQuote = language === 'wo' ? item.quoteWo : item.quote;
-            return (
-              <View key={item.id} style={[styles.testimonialCard, discreteMode && styles.discreteMask]}>
-                <Text style={[styles.testimonialQuote, guided && styles.testimonialQuoteGuided]}>
-                  &quot;{guided ? truncateQuote(fullQuote) : fullQuote}&quot;
-                </Text>
-                {guided ? (
-                  <Pressable
-                    onPress={() => speakFluent(fullQuote, { wo: language === 'wo' })}
-                    style={styles.testimonialListen}
-                    accessibilityRole="button"
-                    accessibilityLabel={language === 'wo' ? 'Déglu seede bi' : 'Écouter le témoignage'}
-                  >
-                    <MaterialCommunityIcons name="volume-high" size={16} color={BASE.deepGreen} />
-                    <Text style={styles.testimonialListenText}>
-                      {language === 'wo' ? 'Déglu' : 'Écouter'}
-                    </Text>
-                  </Pressable>
-                ) : null}
-                <View style={styles.testimonialFooter}>
-                  <View style={styles.testimonialAvatar}>
-                    <MaterialCommunityIcons name="account-outline" size={18} color="#FFFFFF" />
-                  </View>
-                  <View>
-                    <Text style={[styles.testimonialAuthor, guided && styles.testimonialAuthorGuided]}>
-                      {language === 'wo' ? item.roleWo : item.role}
-                    </Text>
-                    <Text style={styles.testimonialMeta}>
-                      {language === 'wo' ? item.ageWo : item.age} · {item.location}
-                    </Text>
-                  </View>
-                </View>
-              </View>
-            );
-          })}
-        </HorizontalScroll>
-
-        <Pressable
-          onPress={() => router.push('/feedback?type=temoignage' as never)}
-          style={({ pressed }) => [styles.shareTestimonialButton, pressed && styles.cardPressed]}
-          accessibilityRole="button"
-        >
-          <MaterialCommunityIcons name="comment-quote-outline" size={18} color={BASE.deepGreen} />
-          <Text style={styles.shareTestimonialText}>
-            {language === 'wo' ? 'Séddoo sa seede' : 'Partager mon témoignage'}
-          </Text>
-        </Pressable>
+        {/* Témoignages : déplacés dans l'Espace de discussion (communauté). */}
 
         <View style={styles.bottomSpacer} />
       </ScrollView>
@@ -1799,6 +1716,35 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
+  },
+  modeSwitch: {
+    flexDirection: 'row',
+    alignSelf: 'flex-end',
+    marginTop: -6,
+    marginBottom: 10,
+    padding: 3,
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: BASE.border,
+    backgroundColor: '#FFF9F1',
+  },
+  modeSwitchOption: {
+    minHeight: 32,
+    paddingHorizontal: 14,
+    borderRadius: 15,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  modeSwitchOptionActive: {
+    backgroundColor: BASE.deepGreen,
+  },
+  modeSwitchText: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: BASE.deepGreen,
+  },
+  modeSwitchTextActive: {
+    color: '#FFF9F1',
   },
   languageButton: {
     minHeight: 38,
