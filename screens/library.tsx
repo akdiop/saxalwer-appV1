@@ -473,7 +473,7 @@ export default function LibraryScreen() {
             style={styles.featuredCard}
           >
             <View style={styles.categoryRow}>
-              <Text style={styles.featuredEyebrow}>{wo ? 'Ngir jàng tey' : 'A lire en ce moment'}</Text>
+              <Text style={styles.featuredEyebrow}>{wo ? 'Ngir jàng tey' : 'À lire en ce moment'}</Text>
               {isNewContent(featuredArticle.addedAt) ? <NewBadge wo={wo} /> : null}
             </View>
             <Text style={styles.featuredTitle}>
@@ -738,34 +738,33 @@ const styles = StyleSheet.create({
     color: 'rgba(74,47,39,0.72)',
     marginBottom: 8,
   },
+  // Lecture du jour mise en avant sur fond vert SaxalWér ; le titre reprend
+  // la taille et la police des cartes de la liste.
   featuredCard: {
-    borderRadius: 28,
-    borderWidth: 1,
-    borderColor: BASE.line,
-    backgroundColor: '#FFFFFF',
-    padding: 20,
+    borderRadius: 22,
+    backgroundColor: BASE.deepGreen,
+    padding: 18,
     marginBottom: 18,
   },
   featuredEyebrow: {
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '700',
     textTransform: 'uppercase',
     letterSpacing: 1.2,
-    color: BASE.terracotta,
+    color: '#D4AF37',
     marginBottom: 8,
   },
   featuredTitle: {
-    fontSize: 28,
-    lineHeight: 35,
+    fontSize: 24,
+    lineHeight: 31,
     fontWeight: '700',
-    fontFamily: Fonts.serif,
-    color: BASE.deepGreen,
+    color: '#FFFFFF',
     marginBottom: 10,
   },
   featuredDesc: {
     fontSize: 15,
     lineHeight: 25,
-    color: BASE.cocoa,
+    color: 'rgba(255,255,255,0.86)',
     marginBottom: 12,
   },
   featuredMetaRow: {
@@ -775,11 +774,11 @@ const styles = StyleSheet.create({
   },
   featuredMetaText: {
     fontSize: 12,
-    color: 'rgba(74,47,39,0.72)',
+    color: 'rgba(255,255,255,0.72)',
   },
   featuredMetaDivider: {
     fontSize: 12,
-    color: 'rgba(74,47,39,0.72)',
+    color: 'rgba(255,255,255,0.72)',
   },
   listContainer: { gap: 12 },
   articleCard: {

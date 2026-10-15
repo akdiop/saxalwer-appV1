@@ -15,22 +15,37 @@ import UrgencyBadge from './UrgencyBadge';
 
 interface NextStepProps {
   onPress?: () => void;
+  wo?: boolean;
 }
 
-export default function NextStep({ onPress }: NextStepProps) {
+export default function NextStep({ onPress, wo = false }: NextStepProps) {
   const router = useRouter();
   const { nextStep, completeOrientation } = useActionTracking();
 
+  // Aucune étape en attente : plutôt qu'un « à jour » sans action, on
+  // propose de préparer une consultation.
   if (!nextStep) {
     return (
-      <View style={styles.emptyContainer}>
-        <MaterialCommunityIcons
-          name="check-circle"
-          size={32}
-          color={colors.mutedSage}
-        />
-        <Text style={styles.emptyText}>Vous êtes à jour !</Text>
-      </View>
+      <TouchableOpacity
+        style={styles.prepareTile}
+        onPress={() => router.push('/ma-consultation' as never)}
+        accessibilityRole="button"
+      >
+        <View style={styles.prepareIcon}>
+          <MaterialCommunityIcons name="clipboard-text-outline" size={20} color={colors.deepGreen} />
+        </View>
+        <View style={styles.content}>
+          <Text style={styles.prepareTitle}>
+            {wo ? 'Waajal ab xayma' : 'Préparer une consultation'}
+          </Text>
+          <Text style={styles.prepareSubtitle}>
+            {wo
+              ? 'Sa laaj yi, sa jeexiit yi : lépp ci benn bérab.'
+              : 'Tes questions et tes symptômes, prêts pour le rendez-vous.'}
+          </Text>
+        </View>
+        <MaterialCommunityIcons name="chevron-right" size={22} color={colors.copper} />
+      </TouchableOpacity>
     );
   }
 
@@ -48,7 +63,7 @@ export default function NextStep({ onPress }: NextStepProps) {
   const handlePress = async () => {
     if (isOrientation) {
       const confirmed = await confirmAction({
-        title: 'Vous avez consulté ?',
+        title: 'Tu as consulté ?',
         message: 'Marquer cette orientation comme complétée ?',
         confirmLabel: "Oui, j'ai consulté",
         cancelLabel: 'Plus tard',
@@ -87,7 +102,7 @@ export default function NextStep({ onPress }: NextStepProps) {
           color={colors.copper}
         />
         <Text style={styles.label}>
-          {isOrientation ? 'Orientation prioritaire' : 'Votre prochain pas'}
+          {isOrientation ? 'Orientation prioritaire' : 'Ton prochain pas'}
         </Text>
       </View>
 
@@ -166,14 +181,34 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: colors.mutedText,
   },
-  emptyContainer: {
+  prepareTile: {
+    flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 20,
-    gap: 8,
+    gap: 12,
+    marginVertical: 8,
+    padding: 16,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: '#E6DBCA',
+    backgroundColor: colors.white,
   },
-  emptyText: {
+  prepareIcon: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: '#F0EAD9',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  prepareTitle: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: colors.deepGreen,
+    marginBottom: 2,
+  },
+  prepareSubtitle: {
     fontSize: 14,
-    fontWeight: '600',
-    color: colors.mutedSage,
+    lineHeight: 20,
+    color: colors.mutedText,
   },
 });
