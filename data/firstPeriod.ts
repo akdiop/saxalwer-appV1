@@ -5,16 +5,9 @@
 // À faire valider par la relectrice médicale ; textes wolof à faire relire
 // par une locutrice native.
 
-export interface FirstPeriodSection {
-  id: string;
-  icon: string;
-  fr: string;
-  wo: string;
-  pointsFr: string[];
-  pointsWo: string[];
-  /** Encadré à mettre en avant (signes pour consulter). */
-  alert?: boolean;
-}
+import type { ParcoursSection } from '../components/ParcoursModule';
+
+export type FirstPeriodSection = ParcoursSection;
 
 export const FIRST_PERIOD_SECTIONS: FirstPeriodSection[] = [
   {
@@ -52,6 +45,7 @@ export const FIRST_PERIOD_SECTIONS: FirstPeriodSection[] = [
   {
     id: 'rhythm',
     icon: 'sync',
+    links: [{ fr: 'Noter dans mon calendrier', wo: 'Bind ci sama kalendriye', route: '/calendrier' }],
     fr: 'Durée et rythme',
     wo: 'Diir ak ni muy dellusi',
     pointsFr: [
@@ -154,6 +148,7 @@ export const FIRST_PERIOD_SECTIONS: FirstPeriodSection[] = [
   {
     id: 'consult',
     icon: 'stethoscope',
+    links: [{ fr: 'Trouver un lieu de santé', wo: 'Wut bérab faj', route: '/carte' }],
     alert: true,
     fr: 'Quand consulter ?',
     wo: 'Kañ laa wara dem seetlu ?',
@@ -175,6 +170,7 @@ export const FIRST_PERIOD_SECTIONS: FirstPeriodSection[] = [
   {
     id: 'talk',
     icon: 'account-heart-outline',
+    links: [{ fr: "Poser une question à l'assistant", wo: 'Laaj assistant bi', route: '/chat' }],
     fr: 'À qui en parler ?',
     wo: 'Ak kan laa ciy waxtaan ?',
     pointsFr: [

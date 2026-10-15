@@ -191,7 +191,8 @@ export type QuickAccessId =
 	| 'calendrier'
 	| 'mon-contexte'
 	| 'communaute'
-	| 'premieres-regles';
+	| 'premieres-regles'
+	| 'parcours-menopause';
 
 export interface DailyLog {
 	mood?: string;

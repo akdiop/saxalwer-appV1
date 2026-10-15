@@ -61,6 +61,7 @@ const QUICK_ACCESS_CATALOG: QuickAccessDef[] = [
   { id: 'stats-sante', fr: 'Statistiques', wo: 'Limu yaram', route: '/suivi', icon: 'chart-line' },
   { id: 'calendrier', fr: 'Calendrier', wo: 'Kalendriye', route: '/calendrier', icon: 'calendar-month-outline' },
   { id: 'premieres-regles', fr: 'Premières règles', wo: 'Règles yu jëkk', route: '/premieres-regles', icon: 'flower-outline' },
+  { id: 'parcours-menopause', fr: 'Ménopause', wo: 'Ménopause', route: '/parcours-menopause', icon: 'white-balance-sunny' },
 ];
 
 // Les tuiles pointant vers le suivi du cycle doivent renvoyer vers le suivi
@@ -495,7 +496,7 @@ function getNeedsShortcuts(lifeSituation: string | null, pregnancyStatus?: strin
       ];
     case 'menopause':
       return [
-        { key: 'menopause', label: wo ? 'Dund ménopause' : 'Vivre la ménopause', icon: 'white-balance-sunny' as const, route: '/bibliotheque?tag=Ménopause' },
+        { key: 'menopause', label: wo ? 'Sama yoonu ménopause' : 'Mon parcours ménopause', icon: 'white-balance-sunny' as const, route: '/parcours-menopause' },
         { key: 'sommeil', label: wo ? 'Nelaw ak xel' : 'Sommeil & humeur', icon: 'weather-night' as const, route: '/bibliotheque/21' },
       ];
     case 'cycles':
@@ -1120,6 +1121,30 @@ export default function HomeMainScreen() {
                 {language === 'wo'
                   ? 'Li nga wara xam, ci lu leer te amul gàcce.'
                   : 'Tout savoir, simplement et sans gêne.'}
+              </Text>
+            </View>
+            <MaterialCommunityIcons name="chevron-right" size={22} color={BASE.copper} />
+          </Pressable>
+        ) : null}
+
+        {/* Ménopause déclarée (âge plausible) ou 50 ans et plus : module « Mon parcours ménopause ». */}
+        {(effectiveLifeSituation === 'menopause' || selectedAge === '50+') && !discreteMode ? (
+          <Pressable
+            onPress={() => router.push('/parcours-menopause' as never)}
+            style={styles.communityBanner}
+            accessibilityRole="button"
+          >
+            <View style={styles.communityBannerIcon}>
+              <MaterialCommunityIcons name="white-balance-sunny" size={22} color={BASE.deepGreen} />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.communityBannerTitle}>
+                {language === 'wo' ? 'Sama yoonu ménopause' : 'Mon parcours ménopause'}
+              </Text>
+              <Text style={styles.communityBannerText}>
+                {language === 'wo'
+                  ? 'Xam li soppiku, gëna dal te xam kañ nga wara seetlu.'
+                  : 'Comprendre, se sentir mieux, savoir quand consulter.'}
               </Text>
             </View>
             <MaterialCommunityIcons name="chevron-right" size={22} color={BASE.copper} />
