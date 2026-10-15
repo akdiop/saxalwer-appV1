@@ -12,6 +12,7 @@ import { useActionTracking } from '../context/ActionTrackingContext';
 import { useApp, type NotifFrequency } from '../context/appcontext';
 import { useDataBackup } from '../hooks/useDataBackup';
 import { getAnonUserId } from '../lib/supabase';
+import { shortUserId } from '../utils/shortId';
 import { confirmAction, notify } from '../utils/confirm';
 
 type NotifKey = 'cycles' | 'contraception' | 'dailyTip' | 'predictive';
@@ -345,7 +346,7 @@ export default function ParametresScreen() {
               title={wo ? 'Sama identifiant technique' : 'Mon identifiant technique'}
               subtitle={
                 anonUserId
-                  ? `${anonUserId.slice(0, 8)}… — ${wo ? 'ngir say laaj ci xibaar yi' : 'pour tes demandes sur tes données'}`
+                  ? `${shortUserId(anonUserId)} — ${wo ? 'ngir say laaj ci xibaar yi' : 'pour tes demandes sur tes données'}`
                   : wo
                     ? 'Amul fii'
                     : 'Aucun identifiant sur cet appareil'
@@ -354,7 +355,7 @@ export default function ParametresScreen() {
                 notify(
                   wo ? 'Sama identifiant' : 'Mon identifiant',
                   anonUserId
-                    ? `${anonUserId}\n\n${
+                    ? `${shortUserId(anonUserId)}\n\n${
                         wo
                           ? 'Yónnee ko contact@saxalwer.com ngir laaj gis walla far sa xibaar yi nekk ci sunu serveur.'
                           : "Indique-le à contact@saxalwer.com pour demander l'accès ou la suppression de tes données sur nos serveurs."
