@@ -47,8 +47,20 @@ export const VBG_EMERGENCY: VbgEmergency = {
       label: 'SAMU',
       labelWo: 'SAMU',
     },
+    {
+      // Allô 116 (Centre Ginddi, ministère de la Famille) : enfants en danger,
+      // écoute et orientation des victimes de violences (« Wallu Allo 116 »).
+      tel: '116',
+      label: 'Allô 116 (violences)',
+      labelWo: 'Allô 116 (fitna)',
+    },
+    {
+      tel: '123',
+      label: 'Gendarmerie',
+      labelWo: 'Gendarmerie',
+    },
   ],
-  note: 'Toutes les appels sont confidentiels. Tu peux aussi te rendre aux urgences de l\'hôpital le plus proche.',
+  note: 'Tous les appels sont confidentiels. Tu peux aussi te rendre aux urgences de l\'hôpital le plus proche.',
   noteWo:
     'Woote yépp dañuy nekk ci sutura. Mën nga itam dem ci urgence bu lopitaan bu gën a jege.',
 };

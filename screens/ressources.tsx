@@ -478,8 +478,8 @@ const styles = StyleSheet.create({
   },
   heroTitle: {
     color: '#FFFFFF',
-    fontSize: 34,
-    lineHeight: 40,
+    fontSize: 26,
+    lineHeight: 32,
     fontWeight: '700',
     marginBottom: 10,
     maxWidth: 720,

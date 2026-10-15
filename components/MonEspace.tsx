@@ -1,7 +1,8 @@
 import { Feather } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import React from "react";
-import { Linking, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from "react-native";
+import {
+  Image, Linking, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from "react-native";
 import SafeAreaView from "./SafeAreaView";
 
 import { MonContexteBody } from "../app/mon-contexte";
@@ -192,7 +193,15 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
             >
               <Feather name="chevron-left" size={18} color={C.deepGreen} />
             </Pressable>
-            <View>
+            {!modeDiscret ? (
+              <Image
+                source={require("../assets/brand/SAXALWER_Logo_fond-transparent.png")}
+                style={styles.logoImage}
+                resizeMode="contain"
+                accessibilityIgnoresInvertColors
+              />
+            ) : null}
+            <View style={{ flex: 1 }}>
               <Text style={styles.title}>{modeDiscret ? (wo ? "Kalandar Wér" : "Agenda Santé") : "SamaWér"}</Text>
               <Text style={styles.subtitle}>
                 {modeDiscret
@@ -642,6 +651,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   headerLeft: {
+    flex: 1,
     flexDirection: "row",
     alignItems: "center",
     gap: 10,
@@ -663,6 +673,10 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     backgroundColor: "rgba(15,61,46,0.12)",
+  },
+  logoImage: {
+    width: 32,
+    height: 32,
   },
   title: {
     fontSize: 31,

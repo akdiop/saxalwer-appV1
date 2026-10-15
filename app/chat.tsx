@@ -1965,7 +1965,7 @@ export default function ChatScreen() {
 
   // Brouillon pré-rempli (ex. « Reformuler ma fiche de consultation » depuis
   // un article) : l'utilisatrice relit et ajuste avant d'envoyer.
-  const rawParams = useLocalSearchParams<{ draft?: string }>();
+  const rawParams = useLocalSearchParams<{ draft?: string; appel?: string }>();
   const initialDraft = typeof rawParams.draft === 'string' ? rawParams.draft.slice(0, 1200) : '';
 
   const [input, setInput] = useState(initialDraft);
@@ -1988,6 +1988,10 @@ export default function ChatScreen() {
   // Mode appel : conversation mains libres façon téléphone (parler/écouter en
   // boucle), distincte du simple mode oral qui ne fait que lire les réponses.
   const [callModeActive, setCallModeActive] = useState(false);
+  // ?appel=1 (bouton micro de l'accueil simplifié) : ouvre le mode appel, mais
+  // seulement une fois l'accord pour l'assistant confirmé (aiConsent === true),
+  // jamais avant ni à la place de la fenêtre d'information.
+  const pendingCallRef = useRef(rawParams.appel === '1');
 
   const messagesEndRef = useRef<ScrollView | null>(null);
   const messagesRef = useRef<Message[]>([]);
@@ -2149,6 +2153,10 @@ export default function ChatScreen() {
   // Une session = une visite de l'écran, une fois l'accord chatbot donné.
   const chatSessionIdRef = useRef<string | null>(null);
   useEffect(() => {
+    if (aiConsent === true && pendingCallRef.current) {
+      pendingCallRef.current = false;
+      setCallModeActive(true);
+    }
     if (aiConsent !== true || chatSessionIdRef.current) return;
     chatSessionIdRef.current = newInstanceId();
     trackEvent(
