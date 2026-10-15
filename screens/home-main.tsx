@@ -631,6 +631,7 @@ export default function HomeMainScreen() {
     dismissedSuggestionCards,
     dismissSuggestionCard,
     personalization,
+    appLockEnabled,
   } = useApp();
 
   const voiceInput = useVoiceInput(language === 'wo');
@@ -701,11 +702,7 @@ export default function HomeMainScreen() {
 
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [editingQuickAccess, setEditingQuickAccess] = useState<QuickAccessId[]>(
-    quickAccessItems.length
-      ? quickAccessItems
-      : getDefaultQuickAccess(getEffectiveLifeSituation(lifeSituation, selectedAge)),
-  );
+  const [editingQuickAccess, setEditingQuickAccess] = useState<QuickAccessId[]>(quickAccessItems);
 
   // Situation retenue après garde-fou d'âge (ex. ménopause à 25-34 → général) :
   // sert de source unique pour le badge, le poster, les raccourcis et les
@@ -729,8 +726,15 @@ export default function HomeMainScreen() {
   // avec l'accès rapide masquées.
   const guided = experienceMode === 'guide';
 
+  // Accès rapide vide tant que l'utilisatrice n'a rien choisi : une carte
+  // l'invite à choisir ses raccourcis. Le mode simplifié garde des raccourcis
+  // par défaut, car il masque les sections qui feraient doublon.
   const visibleQuickAccess =
-    quickAccessItems.length > 0 ? quickAccessItems : getDefaultQuickAccess(effectiveLifeSituation);
+    quickAccessItems.length > 0
+      ? quickAccessItems
+      : guided
+        ? getDefaultQuickAccess(effectiveLifeSituation)
+        : [];
 
   const greetingName = firstName(userProfile.name);
   const greetingPrefix =
@@ -789,6 +793,20 @@ export default function HomeMainScreen() {
       route: string;
     }[] = [];
 
+    // Le code d'ouverture est rangé dans le profil, peu visible : on le
+    // propose ici en premier, tant qu'il n'est pas activé.
+    if (!appLockEnabled) {
+      hints.push({
+        id: 'app-lock',
+        icon: 'lock-outline',
+        title: 'Souhaites-tu mettre un code pour ouvrir ton application ?',
+        titleWo: 'Bëgg nga def ab code ngir ubbi sa application ?',
+        subtitle: 'Personne d’autre ne pourra l’ouvrir sur ton téléphone. Optionnel.',
+        subtitleWo: 'Kenn du ko mana ubbi ci sa telefon. Du fardo.',
+        route: '/profil?code=1',
+      });
+    }
+
     // L'onboarding ne demande que l'âge et les besoins : le reste du
     // questionnaire (contexte, ton, audio…) se fait ici, quand elle veut.
     if (isPersonalizationEmpty) {
@@ -835,29 +853,14 @@ export default function HomeMainScreen() {
         route: '/orientation-sensible',
       });
     }
-    // Route factice : ce hint ouvre la feuille "Personnaliser" (deja
-    // utilisee par le bouton du meme nom plus bas) au lieu de naviguer,
-    // voir le onPress special-case a l'affichage.
-    if (quickAccessItems.length === 0) {
-      hints.push({
-        id: 'customize-home',
-        icon: 'view-grid-plus-outline',
-        title: 'Souhaites-tu ajouter de nouvelles fonctionnalités à ton accueil ?',
-        titleWo: 'Bëgg nga yokk jeexiit yu bees ci sa xët wu njëkk ?',
-        subtitle: 'Choisis les accès rapides qui te servent le plus. Optionnel.',
-        subtitleWo: 'Tànn jotu gaaw yi la gëna jariñ. Du fardo.',
-        route: 'quick-access-settings',
-      });
-    }
-
     // Deux suggestions à la fois au plus, pour ne pas surcharger l'accueil.
     return hints.filter((hint) => !dismissedSuggestionCards.includes(hint.id)).slice(0, 2);
   }, [
+    appLockEnabled,
     isPersonalizationEmpty,
     isProfileEmpty,
     orientationSession?.completedAt,
     sensitiveOrientation?.completedAt,
-    quickAccessItems.length,
     dismissedSuggestionCards,
   ]);
 
@@ -914,8 +917,13 @@ export default function HomeMainScreen() {
     setSettingsOpen(true);
   };
 
+  // Les raccourcis conseillés pour la situation de vie viennent en premier.
+  const suggestedQuickAccess = getDefaultQuickAccess(effectiveLifeSituation);
   const unusedQuickAccess = QUICK_ACCESS_CATALOG.filter(
     (item) => !editingQuickAccess.includes(item.id),
+  ).sort(
+    (a, b) =>
+      Number(!suggestedQuickAccess.includes(a.id)) - Number(!suggestedQuickAccess.includes(b.id)),
   );
 
   return (
@@ -1124,11 +1132,7 @@ export default function HomeMainScreen() {
                     {language === 'wo' ? hint.subtitleWo : hint.subtitle}
                   </Text>
                   <Pressable
-                    onPress={() =>
-                      hint.route === 'quick-access-settings'
-                        ? openQuickAccessSettings()
-                        : router.push(hint.route as never)
-                    }
+                    onPress={() => router.push(hint.route as never)}
                     style={styles.hintCardCta}
                   >
                     <Text style={styles.hintCardCtaText}>
@@ -1174,7 +1178,10 @@ export default function HomeMainScreen() {
           </>
         ) : null}
 
-        <NextStep onPress={() => router.push((lifeSituation === 'pregnant' ? '/grossesse' : '/suivi') as never)} />
+        <NextStep
+          wo={language === 'wo'}
+          onPress={() => router.push((lifeSituation === 'pregnant' ? '/grossesse' : '/suivi') as never)}
+        />
 
         {!guided ? (
           <>
@@ -1220,7 +1227,7 @@ export default function HomeMainScreen() {
                 </Text>
                 <View style={styles.dailyArticleMetaRow}>
                   <Text style={styles.dailyArticleMetaText}>{dailyArticle.readTime}</Text>
-                  <MaterialCommunityIcons name="arrow-right" size={16} color={BASE.deepGreen} />
+                  <MaterialCommunityIcons name="arrow-right" size={16} color="#FFFFFF" />
                 </View>
               </Pressable>
             ) : null}
@@ -1236,7 +1243,7 @@ export default function HomeMainScreen() {
               guided && styles.searchInputGuided,
               Platform.OS === 'web' && ({ outlineStyle: 'none' } as never),
             ]}
-            placeholder={language === 'wo' ? 'Seet ab xalaat, ab mbir...' : 'Rechercher un conseil, un sujet...'}
+            placeholder={language === 'wo' ? 'Ab xalaat, ab mbir…' : 'Un conseil, un sujet…'}
             placeholderTextColor="#8E766A"
             value={searchValue}
             onChangeText={setSearchValue}
@@ -1277,7 +1284,7 @@ export default function HomeMainScreen() {
             style={styles.searchButton}
             accessibilityLabel={language === 'wo' ? 'Konfirme seet bi' : 'Valider la recherche'}
           >
-            <Text style={styles.searchButtonText}>{language === 'wo' ? 'Seet' : 'Rechercher'}</Text>
+            <MaterialCommunityIcons name="arrow-right" size={18} color="#FFFFFF" />
           </Pressable>
         </View>
 
@@ -1326,11 +1333,34 @@ export default function HomeMainScreen() {
             </Text>
           </Pressable>
         </View>
-        <Text style={styles.sectionHint}>
-          {language === 'wo'
-            ? 'Bësal te yàgg ci benn carte ngir soppi sa dashboard.'
-            : 'Appui long sur une carte pour réorganiser ton tableau de bord.'}
-        </Text>
+        {visibleQuickAccess.length === 0 ? (
+          <Pressable
+            onPress={openQuickAccessSettings}
+            style={({ pressed }) => [styles.quickEmptyCard, pressed && styles.cardPressed]}
+            accessibilityRole="button"
+          >
+            <View style={styles.quickCardIconWrap}>
+              <MaterialCommunityIcons name="view-grid-plus-outline" size={20} color={BASE.deepGreen} />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.quickEmptyTitle}>
+                {language === 'wo' ? 'Tànnal sa jotu gaaw léegi' : 'Choisis tes raccourcis maintenant'}
+              </Text>
+              <Text style={styles.quickEmptySubtitle}>
+                {language === 'wo'
+                  ? 'Yi la gëna jariñ, ngir am leen ci sa xët wu njëkk.'
+                  : 'Les rubriques qui te servent le plus, à portée de main sur ton accueil.'}
+              </Text>
+            </View>
+            <MaterialCommunityIcons name="chevron-right" size={22} color={BASE.copper} />
+          </Pressable>
+        ) : (
+          <Text style={styles.sectionHint}>
+            {language === 'wo'
+              ? 'Bësal te yàgg ci benn carte ngir soppi sa dashboard.'
+              : 'Appui long sur une carte pour réorganiser ton tableau de bord.'}
+          </Text>
+        )}
         <View style={styles.quickGrid}>
           {visibleQuickAccess
             .map((id) => QUICK_ACCESS_CATALOG.find((item) => item.id === id))
@@ -1622,9 +1652,14 @@ const styles = StyleSheet.create({
   searchInputGuided: {
     fontSize: 16,
   },
+  // Bouton rond plutôt qu'un libellé : laisse toute la largeur au texte saisi.
   searchButton: {
-    padding: 6,
-    borderRadius: 16,
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    backgroundColor: BASE.deepGreen,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   voiceSearchBtn: {
     width: 30,
@@ -2097,12 +2132,11 @@ const styles = StyleSheet.create({
     color: BASE.cocoa,
     lineHeight: 21,
   },
+  // Lecture du jour mise en avant sur fond vert SaxalWér.
   dailyArticleCard: {
     borderRadius: 20,
     padding: 16,
-    backgroundColor: BASE.card,
-    borderWidth: 1,
-    borderColor: BASE.border,
+    backgroundColor: BASE.deepGreen,
     marginBottom: 4,
   },
   dailyArticleEyebrow: {
@@ -2110,18 +2144,18 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     letterSpacing: 0.4,
     textTransform: 'uppercase',
-    color: BASE.copper,
+    color: BASE.gold,
     marginBottom: 6,
   },
   dailyArticleTitle: {
     fontSize: 16,
     fontWeight: '700',
-    color: BASE.deepGreen,
+    color: '#FFFFFF',
     marginBottom: 4,
   },
   dailyArticleDesc: {
     fontSize: 15,
-    color: BASE.muted,
+    color: 'rgba(255,255,255,0.86)',
     lineHeight: 21,
   },
   dailyArticleMetaRow: {
@@ -2132,7 +2166,7 @@ const styles = StyleSheet.create({
   },
   dailyArticleMetaText: {
     fontSize: 14,
-    color: BASE.muted,
+    color: 'rgba(255,255,255,0.78)',
     fontWeight: '600',
   },
   searchBar: {
@@ -2155,11 +2189,6 @@ const styles = StyleSheet.create({
     paddingVertical: 18,
     borderWidth: 1.5,
   },
-  searchButtonText: {
-    fontSize: 14,
-    fontWeight: '700',
-    color: BASE.deepGreen,
-  },
   quickGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -2181,6 +2210,28 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.04,
     shadowRadius: 16,
     elevation: 3,
+  },
+  quickEmptyCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    borderRadius: 20,
+    borderWidth: 1.5,
+    borderStyle: 'dashed',
+    borderColor: BASE.border,
+    backgroundColor: '#FFFFFF',
+    padding: 16,
+  },
+  quickEmptyTitle: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: BASE.deepGreen,
+    marginBottom: 2,
+  },
+  quickEmptySubtitle: {
+    fontSize: 14,
+    lineHeight: 20,
+    color: BASE.muted,
   },
   quickCardGuided: {
     paddingVertical: 20,

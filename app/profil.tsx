@@ -1,7 +1,7 @@
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import * as DocumentPicker from 'expo-document-picker';
 import { File, Paths } from 'expo-file-system';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as Sharing from 'expo-sharing';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -373,6 +373,13 @@ function ProfilContent() {
     setLockError('');
     setLockSheetOpen(true);
   };
+
+  // /profil?code=1 (suggestion de l'accueil) ouvre directement le réglage du code.
+  const { code: codeParam } = useLocalSearchParams<{ code?: string }>();
+  useEffect(() => {
+    if (codeParam === '1' && !appLockEnabled) openLockSheet();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [codeParam]);
 
   const closeLockSheet = () => {
     if (lockBusy) {
