@@ -1,11 +1,10 @@
 import { Feather } from '@expo/vector-icons';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import NewBadge from '../components/NewBadge';
-import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
 import {
   GLOSSARY,
@@ -17,6 +16,7 @@ import { submitGlossarySuggestion } from '../utils/glossarySuggestions';
 import { consumePendingGlossaryTerm } from '../utils/pendingGlossaryTerm';
 import { isNewContent } from '../utils/newContent';
 import { earnSeeds } from '../utils/seedsEvents';
+import BackButton from '../components/BackButton';
 
 const COLORS = {
   bg: '#F5F1E6',
@@ -265,7 +265,6 @@ function SuggestTermCard({
 }
 
 export default function GlossaireScreen() {
-  const router = useRouter();
   // Terme pré-rempli quand on arrive depuis la recherche de l'accueil.
   // Passé en mémoire (utils/pendingGlossaryTerm) plutôt que par un query
   // param, pour ne pas laisser une recherche santé dans l'historique du
@@ -392,9 +391,7 @@ export default function GlossaireScreen() {
         }}
       >
         <View style={styles.header}>
-          <Pressable onPress={() => router.back()} style={styles.backBtn}>
-            <Text style={styles.backBtnText}>{wo ? 'Dellu' : 'Retour'}</Text>
-          </Pressable>
+          <BackButton />
           <View style={styles.headerText}>
             <Text style={styles.title}>{wo ? 'Baatuwaay yi' : 'Glossaire'}</Text>
             <Text style={styles.subtitle}>
@@ -602,7 +599,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS.softBorder,
   },
   backBtnText: { color: COLORS.deepGreen, fontSize: 13, fontWeight: '700' },
-  title: { fontSize: 30, fontWeight: '700', color: COLORS.deepGreen, marginBottom: 6, fontFamily: Fonts.serif },
+  title: { fontSize: 30, fontWeight: '700', color: COLORS.deepGreen, marginBottom: 6 },
   subtitle: { fontSize: 14, lineHeight: 22, color: 'rgba(74,47,39,0.72)' },
   heroCard: {
     borderRadius: 26,
@@ -624,7 +621,6 @@ const styles = StyleSheet.create({
     fontSize: 22,
     lineHeight: 29,
     fontWeight: '700',
-    fontFamily: Fonts.serif,
     color: COLORS.deepGreen,
     marginBottom: 10,
   },
@@ -704,7 +700,6 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '700',
     color: COLORS.copper,
-    fontFamily: Fonts.serif,
   },
   alphabetIndex: {
     position: 'absolute',
@@ -746,7 +741,7 @@ const styles = StyleSheet.create({
   cardTopExpanded: {
     marginBottom: 10,
   },
-  cardTerm: { flex: 1, fontSize: 20, lineHeight: 26, fontWeight: '700', color: COLORS.deepGreen, fontFamily: Fonts.serif },
+  cardTerm: { flex: 1, fontSize: 20, lineHeight: 26, fontWeight: '700', color: COLORS.deepGreen },
   badge: {
     // Sans flexShrink/maxWidth, un intitulé de catégorie long ("Grossesse &
     // Accouchement") gardait sa largeur naturelle et débordait de la carte

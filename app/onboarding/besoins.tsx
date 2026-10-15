@@ -4,7 +4,6 @@ import React, { useEffect, useRef } from 'react';
 import {
     Animated,
     Dimensions,
-    Platform,
     Pressable,
     ScrollView,
     StyleSheet,
@@ -364,7 +363,6 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     lineHeight: 46,
     letterSpacing: -0.8,
-    fontFamily: Platform.OS === 'ios' ? 'CormorantGaramond-Bold' : 'serif',
   },
   subtitle: {
     color: COLORS.muted,

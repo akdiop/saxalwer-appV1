@@ -5,8 +5,8 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import SafeAreaView from '../components/SafeAreaView';
 
 import { LocationFinder } from '../components/article/LocationFinder';
-import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
+import BackButton from '../components/BackButton';
 
 const COLORS = {
   beige: '#F5F1E6',
@@ -77,14 +77,7 @@ export default function BajenuGoxScreen() {
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
-          <Pressable
-            onPress={() => router.back()}
-            style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}
-            accessibilityRole="button"
-            accessibilityLabel={wo ? 'Dellu' : 'Retour'}
-          >
-            <Feather name="arrow-left" size={18} color={COLORS.deepGreen} />
-          </Pressable>
+          <BackButton />
           <View style={styles.headerText}>
             <Text style={styles.eyebrow}>{wo ? 'Wér ci gox yi' : 'Santé communautaire'}</Text>
             <Text style={styles.title}>Bajenu Gox</Text>
@@ -199,7 +192,7 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     color: COLORS.terracotta,
   },
-  title: { fontSize: 30, lineHeight: 36, fontWeight: '700', color: COLORS.deepGreen, fontFamily: Fonts.serif },
+  title: { fontSize: 30, lineHeight: 36, fontWeight: '700', color: COLORS.deepGreen },
   subtitle: { fontSize: 14, lineHeight: 22, color: COLORS.cocoa },
   introCard: {
     flexDirection: 'row',
@@ -235,7 +228,6 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontWeight: '700',
     color: COLORS.deepGreen,
-    fontFamily: Fonts.serif,
   },
   rolesList: { gap: 10 },
   roleCard: {

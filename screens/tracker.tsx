@@ -15,13 +15,13 @@ import CycleCircle from '../components/CycleCircle';
 import { HorizontalScroll } from '../components/HorizontalScroll';
 import { SymptomLogger } from '../components/SymptomLogger';
 import { CONTRACEPTION_METHODS } from '../constants/contraceptionMethods';
-import { Fonts } from '../constants/theme';
 import type { SymptomEntry } from '../context/appcontext';
 import { useApp } from '../context/appcontext';
 import { ARTICLES } from '../data/articles';
 import { MYTHS_REALITIES } from '../data/mythsRealities';
 import { usePredictiveNotifications } from '../hooks/usepredictivenotification';
 import { getNextPeriodDate, getPredictedOvulationDate, isOvulationDay as isOvulationDayShared } from '../utils/cyclePredictions';
+import BackButton from '../components/BackButton';
 
 const BASE = {
   beige: '#F5F1E6',
@@ -671,14 +671,7 @@ export default function TrackerScreen() {
     <SafeAreaView style={styles.safe}>
       <ScrollView contentContainerStyle={styles.scroll}>
         <View style={styles.headerRow}>
-          <Pressable
-            style={styles.back}
-            onPress={() => router.back()}
-            accessibilityRole="button"
-            accessibilityLabel={wo ? 'Dellu' : 'Retour'}
-          >
-            <Feather name="chevron-left" size={20} color={BASE.deepGreen} />
-          </Pressable>
+          <BackButton />
           <View style={{ flex: 1 }}>
             <Text style={styles.title}>{wo ? 'Suivi Cycle' : 'Suivi du Cycle'}</Text>
             <Text style={styles.subtitle}>{wo ? 'Sa boussole bu biir' : 'Ta boussole intérieure'}</Text>
@@ -1438,7 +1431,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  title: { color: BASE.deepGreen, fontSize: 22, fontWeight: '700', fontFamily: Fonts.serif },
+  title: { color: BASE.deepGreen, fontSize: 22, fontWeight: '700' },
   subtitle: { color: `${BASE.cocoa}AA`, fontSize: 12 },
   segment: {
     backgroundColor: '#fff',
@@ -1879,7 +1872,6 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: '700',
     color: BASE.deepGreen,
-    fontFamily: Fonts.serif,
   },
   phaseCard: {
     backgroundColor: '#fff',

@@ -5,7 +5,6 @@ import SafeAreaView from '../components/SafeAreaView';
 
 import BackButton from '../components/BackButton';
 import { colors } from '../constants/colors';
-import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
 import { useSeeds } from '../context/SeedsContext';
 import { supabaseConfig } from '../lib/supabase';
@@ -146,7 +145,7 @@ export default function TirageScreen() {
 const styles = StyleSheet.create({
 	safeArea: { flex: 1, backgroundColor: colors.beige },
 	content: { paddingHorizontal: 20, paddingBottom: 40, gap: 4 },
-	title: { fontSize: 26, fontWeight: '800', color: colors.deepGreen, marginTop: 8, fontFamily: Fonts.serif },
+	title: { fontSize: 26, fontWeight: '800', color: colors.deepGreen, marginTop: 8 },
 	subtitle: { fontSize: 14, lineHeight: 20, color: colors.mutedText, marginBottom: 16 },
 	card: {
 		backgroundColor: colors.white,
@@ -171,7 +170,7 @@ const styles = StyleSheet.create({
 	winCode: { fontSize: 26, fontWeight: '800', color: colors.cocoa, letterSpacing: 2, fontVariant: ['tabular-nums'] },
 	winDesc: { fontSize: 13, lineHeight: 19, color: colors.cocoa, textAlign: 'center' },
 	drawLabel: { fontSize: 11, fontWeight: '700', color: colors.terracotta, textTransform: 'uppercase', letterSpacing: 0.6 },
-	drawPrize: { fontSize: 19, fontWeight: '700', color: colors.deepGreen, fontFamily: Fonts.serif },
+	drawPrize: { fontSize: 19, fontWeight: '700', color: colors.deepGreen },
 	drawMeta: { fontSize: 12.5, color: colors.mutedText },
 	entriesRow: { marginTop: 6, gap: 2 },
 	entriesText: { fontSize: 14, fontWeight: '700', color: colors.deepGreen },

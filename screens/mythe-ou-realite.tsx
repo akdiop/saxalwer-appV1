@@ -6,7 +6,6 @@ import SafeAreaView from '../components/SafeAreaView';
 import BackButton from '../components/BackButton';
 import MythOrReality from '../components/MythOrReality';
 import { colors } from '../constants/colors';
-import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
 import { MYTHS_REALITIES } from '../data/mythsRealities';
 import { NEXT_ROUND_SIZE, newlyUnlocked, roundState } from '../utils/mythRounds';
@@ -193,7 +192,6 @@ const styles = StyleSheet.create({
 		fontWeight: '800',
 		color: colors.deepGreen,
 		marginTop: 8,
-		fontFamily: Fonts.serif,
 	},
 	subtitle: {
 		fontSize: 14,

@@ -1,5 +1,4 @@
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
 import React from 'react';
 import {
     Pressable,
@@ -16,6 +15,7 @@ import {
     type NotifFrequency,
     type NotificationPreferences
 } from '../context/appcontext';
+import BackButton from '../components/BackButton';
 
 const C = {
   beige: '#F5F1E6',
@@ -180,7 +180,6 @@ function CatIcon({ iconSet, icon, color, size = 16 }: { iconSet: 'feather' | 'mc
 }
 
 export default function NotificationCenterPage() {
-  const router = useRouter();
   const {
     language,
     cycleNotifications,
@@ -260,14 +259,7 @@ export default function NotificationCenterPage() {
     <SafeAreaView style={styles.safe}>
       <View style={styles.header}>
         <View style={styles.headerTop}>
-          <Pressable
-            onPress={() => router.back()}
-            style={styles.iconBtn}
-            accessibilityRole="button"
-            accessibilityLabel={wo ? 'Dellu' : 'Retour'}
-          >
-            <Feather name="chevron-left" size={20} color="white" />
-          </Pressable>
+          <BackButton variant="onDark" />
           <View style={styles.headerTopRight}>
             {unreadCount > 0 && (
               <Pressable onPress={markAllRead} style={styles.readAllBtn}>
@@ -387,7 +379,7 @@ export default function NotificationCenterPage() {
                           <Feather name={isExpanded ? 'chevron-down' : 'chevron-right'} size={14} color="rgba(74,47,39,0.45)" />
                         </Pressable>
                       ) : (
-                        <Text style={styles.prefDisabled}>{wo ? 'Tedd' : 'Desactive'}</Text>
+                        <Text style={styles.prefDisabled}>{wo ? 'Tedd' : 'Désactivé'}</Text>
                       )}
                       <Switch
                         value={enabled}

@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { usePathname, useRouter } from 'expo-router';
+import { usePathname } from 'expo-router';
 import React from 'react';
 import {
   Linking,
@@ -11,9 +11,9 @@ import {
 } from 'react-native';
 import SafeAreaView from '../components/SafeAreaView';
 
-import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
 import { LEGAL_DOCUMENTS, type LegalDocument } from '../data/legalContent';
+import BackButton from '../components/BackButton';
 
 // Ouvre directement le bon document selon la route d'entrée (/cgu,
 // /confidentialite, /mentions-legales, /avertissement-medical, /legal).
@@ -42,7 +42,6 @@ const HEADER = {
 } as const;
 
 export default function LegalScreen() {
-  const router = useRouter();
   const pathname = usePathname();
   const { language } = useApp();
   const wo = language === 'wo';
@@ -58,14 +57,7 @@ export default function LegalScreen() {
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
-          <Pressable
-            onPress={() => router.back()}
-            style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}
-            accessibilityRole="button"
-            accessibilityLabel={head.back}
-          >
-            <Ionicons name="arrow-back" size={18} color={COLORS.deepGreen} />
-          </Pressable>
+          <BackButton />
 
           <View style={styles.headerText}>
             <Text style={styles.eyebrow}>{head.eyebrow}</Text>
@@ -148,7 +140,7 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     color: COLORS.terracotta,
   },
-  title: { fontSize: 27, lineHeight: 33, fontWeight: '700', color: COLORS.deepGreen, fontFamily: Fonts.serif },
+  title: { fontSize: 27, lineHeight: 33, fontWeight: '700', color: COLORS.deepGreen },
   subtitle: { fontSize: 13, lineHeight: 20, color: COLORS.cocoa },
   tabsRow: { gap: 8, paddingVertical: 2, paddingRight: 8 },
   tab: {

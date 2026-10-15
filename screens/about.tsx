@@ -15,8 +15,8 @@ import {
 import SafeAreaView from '../components/SafeAreaView';
 import BecomePartner from '../components/BecomePartner';
 import ScienceSection from '../components/ScienceSection';
-import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
+import BackButton from '../components/BackButton';
 
 const BASE = {
   beige: '#F5F1E6',
@@ -222,14 +222,7 @@ export default function AboutScreen() {
         >
           <View style={[styles.pageInner, isWide && styles.pageInnerWide]}>
             <View style={[styles.header, isCompact && styles.headerCompact]}>
-              <Pressable
-                onPress={() => router.back()}
-                style={styles.backButton}
-                accessibilityRole="button"
-                accessibilityLabel={wo ? 'Dellu' : 'Retour'}
-              >
-                <Ionicons name="arrow-back" size={20} color={BASE.deepGreen} />
-              </Pressable>
+              <BackButton />
 
               <View style={styles.headerTextWrap}>
                 <Text style={[styles.headerTitle, isCompact && styles.headerTitleCompact]}>
@@ -561,7 +554,6 @@ const styles = StyleSheet.create({
     lineHeight: 38,
     fontWeight: '700',
     color: BASE.deepGreen,
-    fontFamily: Fonts.serif,
   },
   headerTitleCompact: {
     fontSize: 30,
@@ -650,7 +642,6 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     fontWeight: '700',
     marginBottom: 14,
-    fontFamily: Fonts.serif,
   },
   heroTitleCompact: {
     fontSize: 24,
@@ -672,7 +663,6 @@ const styles = StyleSheet.create({
     color: BASE.deepGreen,
     fontWeight: '700',
     marginBottom: 10,
-    fontFamily: Fonts.serif,
   },
   sectionTitleCompact: {
     fontSize: 24,
@@ -848,7 +838,6 @@ const styles = StyleSheet.create({
     color: BASE.deepGreen,
     marginBottom: 10,
     textAlign: 'center',
-    fontFamily: Fonts.serif,
   },
   ctaDescription: {
     fontSize: 14,

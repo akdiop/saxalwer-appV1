@@ -1,11 +1,10 @@
 import { Feather } from '@expo/vector-icons';
 import { useState } from 'react';
-import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { colors } from '../constants/colors';
 import { MythOrRealityCard } from '../data/mythsRealities';
 
-const SERIF = Platform.OS === 'ios' ? 'CormorantGaramond-Bold' : 'serif';
 
 type Props = {
 	card: MythOrRealityCard;
@@ -147,13 +146,11 @@ const styles = StyleSheet.create({
 		marginBottom: 10,
 	},
 	quote: {
-		fontFamily: SERIF,
 		fontSize: 52,
 		lineHeight: 40,
 		color: colors.copper,
 	},
 	statement: {
-		fontFamily: SERIF,
 		fontSize: 24,
 		lineHeight: 30,
 		fontWeight: '700',
@@ -192,7 +189,6 @@ const styles = StyleSheet.create({
 		marginBottom: 4,
 	},
 	stampLabel: {
-		fontFamily: SERIF,
 		fontWeight: '700',
 		fontSize: 15,
 		textTransform: 'uppercase',
@@ -205,7 +201,6 @@ const styles = StyleSheet.create({
 		marginBottom: 10,
 	},
 	statement2: {
-		fontFamily: SERIF,
 		fontSize: 19,
 		lineHeight: 25,
 		fontWeight: '700',

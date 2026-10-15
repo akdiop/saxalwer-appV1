@@ -17,7 +17,6 @@ import {
 import SafeAreaView from '../components/SafeAreaView';
 
 import BackButton from '../components/BackButton';
-import { Fonts } from '../constants/theme';
 import { useApp, type Language } from '../context/appcontext';
 import { confirmAction } from '../utils/confirm';
 
@@ -123,7 +122,7 @@ const COPY: Record<Language, Copy> = {
 			sensitiveEmpty: 'Aucune orientation sensible enregistrée pour le moment.',
 		},
 		values: {
-			ageRange: 'Tranche d`âge',
+			ageRange: 'Tranche d’âge',
 			livingContext: 'Je vis',
 			privacyLevel: 'Niveau de confidentialité',
 			socialNorms: 'Normes sociales',
@@ -134,7 +133,7 @@ const COPY: Record<Language, Copy> = {
 			personality: 'Personnalité suggérée',
 			maritalStatus: 'Situation familiale',
 			religiousFaith: 'Repère culturel ou spirituel',
-			desireChildren: 'Projet d`enfants',
+			desireChildren: 'Projet d’enfants',
 			contraception: 'Contraception',
 			healthConditions: 'Profil santé',
 			sensitiveLevel: 'Niveau détecté',
@@ -805,7 +804,6 @@ const styles = StyleSheet.create({
 		fontSize: 30,
 		lineHeight: 34,
 		fontWeight: '800',
-		fontFamily: Fonts.serif,
 		color: BASE.deepGreen,
 	},
 	heroSubtitle: {

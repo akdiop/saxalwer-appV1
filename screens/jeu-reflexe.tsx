@@ -5,7 +5,6 @@ import SafeAreaView from '../components/SafeAreaView';
 
 import BackButton from '../components/BackButton';
 import { colors } from '../constants/colors';
-import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
 import { SYMPTOM_REFLEX_CARDS, type ReflexLevel } from '../data/symptomReflexGame';
 
@@ -135,7 +134,7 @@ export default function JeuReflexeScreen() {
 const styles = StyleSheet.create({
 	safeArea: { flex: 1, backgroundColor: colors.beige },
 	content: { paddingHorizontal: 20, paddingBottom: 40, gap: 4 },
-	title: { fontSize: 26, fontWeight: '800', color: colors.deepGreen, marginTop: 8, fontFamily: Fonts.serif },
+	title: { fontSize: 26, fontWeight: '800', color: colors.deepGreen, marginTop: 8 },
 	subtitle: { fontSize: 14, lineHeight: 20, color: colors.mutedText, marginBottom: 14 },
 	scoreBanner: {
 		backgroundColor: colors.white,

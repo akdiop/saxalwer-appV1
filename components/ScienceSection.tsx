@@ -3,7 +3,6 @@ import { useRouter } from 'expo-router';
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { Fonts } from '../constants/theme';
 
 const C = {
   deepGreen: '#1A3C34',
@@ -81,7 +80,7 @@ const styles = StyleSheet.create({
   card: { backgroundColor: C.deepGreen, borderRadius: 24, padding: 20, gap: 12 },
   badge: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', borderWidth: 1, borderColor: 'rgba(212,175,55,0.5)', borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 },
   badgeText: { color: C.gold, fontSize: 12, fontWeight: '700' },
-  title: { fontFamily: Fonts.serif, color: C.beige, fontSize: 22, lineHeight: 28, fontWeight: '700' },
+  title: { color: C.beige, fontSize: 22, lineHeight: 28, fontWeight: '700' },
   lead: { color: C.beige, opacity: 0.9, fontSize: 14, lineHeight: 21 },
   point: { flexDirection: 'row', gap: 10 },
   pointIcon: { marginTop: 2 },

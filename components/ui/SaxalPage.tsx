@@ -1,9 +1,6 @@
-import { Ionicons } from '@expo/vector-icons';
-import { useApp } from '../../context/appcontext';
 import React from 'react';
 import {
   Image,
-  Pressable,
   ScrollView,
   StyleSheet,
   Text,
@@ -15,7 +12,7 @@ import {
 import SafeAreaView from '../SafeAreaView';
 
 import { colors } from '../../constants/colors';
-import { Fonts } from '../../constants/theme';
+import BackButton from '../BackButton';
 
 const LOGO_MARK = require('../../assets/brand/SAXALWER_Logo_fond-transparent.png');
 
@@ -81,20 +78,12 @@ export function SaxalPageHeading({
   rightSlot,
 }: SaxalPageHeadingProps) {
   const { width } = useWindowDimensions();
-  const { language } = useApp();
   const isCompact = width < 820;
 
   return (
     <View style={[styles.header, isCompact && styles.headerCompact]}>
       {onBack ? (
-        <Pressable
-          onPress={onBack}
-          style={styles.backButton}
-          accessibilityRole="button"
-          accessibilityLabel={language === 'wo' ? 'Dellu' : 'Retour'}
-        >
-          <Ionicons name="arrow-back" size={20} color={colors.deepGreen} />
-        </Pressable>
+        <BackButton onPress={onBack} />
       ) : null}
 
       <View style={styles.headerTextWrap}>
@@ -235,7 +224,6 @@ const styles = StyleSheet.create({
     fontSize: 30,
     lineHeight: 36,
     fontWeight: '600',
-    fontFamily: Fonts.serif,
   },
   headerTitleCompact: {
     fontSize: 26,
@@ -343,7 +331,6 @@ const styles = StyleSheet.create({
     fontSize: 30,
     lineHeight: 37,
     fontWeight: '600',
-    fontFamily: Fonts.serif,
   },
   heroTitleCompact: {
     fontSize: 23,

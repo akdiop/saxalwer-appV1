@@ -16,10 +16,10 @@ import {
 } from 'react-native';
 import SafeAreaView from '../components/SafeAreaView';
 import { LifeStagePoster } from '../components/article/LifeStagePoster';
-import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
 import { ARTICLES, type Article } from '../data/articles';
 import { useSpeak } from '../hooks/usespeak';
+import BackButton from '../components/BackButton';
 
 type StageKey = 'young' | 'autonomie' | 'fertilite' | 'pregnant' | 'postpartum' | 'mature';
 
@@ -256,14 +256,7 @@ export default function LifeStageDetailScreen() {
           <LifeStagePoster title="" stage={stage} height={200} />
           <View style={styles.heroOverlay} />
           {/* Back */}
-          <Pressable
-            onPress={() => router.back()}
-            style={styles.backBtn}
-            accessibilityRole="button"
-            accessibilityLabel={wo ? 'Dellu' : 'Retour'}
-          >
-            <Feather name="chevron-left" size={20} color="white" />
-          </Pressable>
+          <BackButton variant="onDark" />
           {/* Stage label */}
           <View style={styles.heroLabel}>
             <Text style={styles.heroLabelText}>{wo ? data.labelWo : data.label}</Text>
@@ -517,7 +510,7 @@ const styles = StyleSheet.create({
   heroLabel: {
     position: 'absolute', bottom: 20, left: 24, right: 24,
   },
-  heroLabelText: { fontSize: 28, fontWeight: '700', color: 'white', fontFamily: Fonts.serif },
+  heroLabelText: { fontSize: 28, fontWeight: '700', color: 'white' },
   heroSub: { fontSize: 13, color: 'rgba(255,255,255,0.7)', marginTop: 4 },
 
   content: { padding: 24, gap: 8 },

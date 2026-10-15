@@ -6,7 +6,6 @@ import SafeAreaView from '../components/SafeAreaView';
 
 import BackButton from '../components/BackButton';
 import { colors } from '../constants/colors';
-import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
 import { useSeeds } from '../context/SeedsContext';
 import { ARTICLES } from '../data/articles';
@@ -114,13 +113,13 @@ export default function ApprentissageScreen() {
 const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: colors.beige },
   content: { padding: 20, paddingBottom: 120, gap: 12 },
-  title: { fontFamily: Fonts.serif, fontSize: 30, fontWeight: '700', color: colors.deepGreen },
+  title: { fontSize: 30, fontWeight: '700', color: colors.deepGreen },
   subtitle: { fontSize: 15, lineHeight: 22, color: colors.mutedText },
-  sectionTitle: { fontFamily: Fonts.serif, fontSize: 20, fontWeight: '700', color: colors.deepGreen, marginTop: 6 },
+  sectionTitle: { fontSize: 20, fontWeight: '700', color: colors.deepGreen, marginTop: 6 },
   hint: { fontSize: 13, lineHeight: 19, color: colors.mutedText },
   statsGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   stat: { flexGrow: 1, width: '46%', backgroundColor: colors.white, borderRadius: 16, padding: 12, gap: 2, borderWidth: 1, borderColor: colors.border },
-  statValue: { fontFamily: Fonts.serif, fontSize: 26, fontWeight: '700', color: colors.deepGreen },
+  statValue: { fontSize: 26, fontWeight: '700', color: colors.deepGreen },
   statLabel: { fontSize: 12, color: colors.mutedText },
   row: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: colors.white, borderRadius: 14, padding: 12, borderWidth: 1, borderColor: colors.border },
   rowTitle: { flex: 1, fontSize: 14, fontWeight: '600', color: colors.cocoa },

@@ -13,6 +13,7 @@ import {
 } from 'react-native';
 import SafeAreaView from '../../components/SafeAreaView';
 
+import CommunityTestimonials from '../../components/CommunityTestimonials';
 import NoticeCard from '../../components/NoticeCard';
 import {
     COMMUNITY_COLORS,
@@ -433,6 +434,8 @@ export default function CommunityRoomsScreen() {
               </Pressable>
             ))}
           </View>
+
+          <CommunityTestimonials />
 
           <View style={styles.featurePanel}>
             <View style={styles.featurePanelHeader}>

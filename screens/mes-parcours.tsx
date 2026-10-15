@@ -6,7 +6,6 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import BackButton from '../components/BackButton';
 import SafeAreaView from '../components/SafeAreaView';
 import { colors } from '../constants/colors';
-import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
 import { PARCOURS_CATALOG, recommendedParcours } from '../data/parcoursCatalog';
 
@@ -58,7 +57,7 @@ export default function MesParcoursScreen() {
 const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: colors.beige },
   content: { padding: 20, paddingBottom: 120, gap: 12 },
-  title: { fontFamily: Fonts.serif, fontSize: 32, fontWeight: '700', color: colors.deepGreen },
+  title: { fontSize: 32, fontWeight: '700', color: colors.deepGreen },
   subtitle: { fontSize: 17, lineHeight: 25, color: colors.mutedText, marginBottom: 6 },
   card: {
     flexDirection: 'row',

@@ -19,7 +19,6 @@ import {
 } from 'react-native';
 import SafeAreaView from '../components/SafeAreaView';
 import NoticeCard from '../components/NoticeCard';
-import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
 import { notify } from '../utils/confirm';
 import { normalizeSearchText } from '../utils/normalizeSearchText';
@@ -36,6 +35,7 @@ import {
   scoreHealthCenterForSensitiveOrientation,
   type SensitiveMapPreset,
 } from '../utils/sensitiveOrientation';
+import BackButton from '../components/BackButton';
 
 const BASE = {
   deepGreen: '#1A3C34',
@@ -273,7 +273,6 @@ function CenterCard({
 // Main screen
 // ---------------------------------------------------------------------------
 export default function MapScreen() {
-  const router = useRouter();
   // Tag pré-sélectionné quand on arrive avec /carte?tag=... (ex. bouton
   // Bajenu Gox de Soutien & écoute), sinon le paramètre était ignoré.
   const rawParams = useLocalSearchParams<{ tag?: string; q?: string }>();
@@ -387,14 +386,7 @@ export default function MapScreen() {
     <>
       {/* Header */}
       <View style={styles.header}>
-          <Pressable
-            onPress={() => router.back()}
-            style={styles.backBtn}
-            accessibilityRole="button"
-            accessibilityLabel={wo ? 'Dellu' : 'Retour'}
-          >
-            <Feather name="chevron-left" size={20} color={BASE.deepGreen} />
-          </Pressable>
+          <BackButton />
           <View style={{ flex: 1 }}>
             <Text style={styles.headerTitle}>{wo ? 'Biir ji' : 'Carte des centres'}</Text>
             <View style={styles.geoRow}>
@@ -660,7 +652,7 @@ const styles = StyleSheet.create({
     alignItems: 'center', justifyContent: 'center',
     borderWidth: 1, borderColor: 'rgba(0,0,0,0.05)',
   },
-  headerTitle: { fontSize: 26, fontWeight: '600', color: BASE.deepGreen, fontFamily: Fonts.serif },
+  headerTitle: { fontSize: 26, fontWeight: '600', color: BASE.deepGreen },
   geoRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 3 },
   geoDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: '#22C55E' },
   geoText: { fontSize: 11, color: `${BASE.cocoa}70` },

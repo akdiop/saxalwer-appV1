@@ -5,8 +5,8 @@
  * trait d'accueil de l'iPhone (env(safe-area-inset-bottom)). La barre de
  * navigation du bas la compte déjà : la marge était donc doublée et laissait
  * une bande beige au-dessus de la barre. Ici, le bas n'est réservé que quand
- * la barre de navigation est masquée (onboarding, écrans plein écran, clavier
- * ouvert). Sur iOS et Android, rien ne change.
+ * la barre de navigation est masquée (onboarding, écrans plein écran) et
+ * clavier fermé. Sur iOS et Android, rien ne change.
  */
 import { useSegments } from 'expo-router';
 import React from 'react';
@@ -24,8 +24,10 @@ const WEB_INSETS = {
 function WebSafeAreaView({ style, ...rest }: ViewProps) {
   const segments = useSegments();
   const keyboardOpen = useWebKeyboardOpen();
-  const navVisible = !keyboardOpen && !shouldHideBottomNav(segments as string[]);
-  const insets = navVisible ? WEB_INSETS : { ...WEB_INSETS, paddingBottom: 'env(safe-area-inset-bottom)' };
+  // Clavier ouvert : il recouvre la zone du trait d'accueil, rien à réserver
+  // (sinon une bande vide apparaît entre le champ de saisie et le clavier).
+  const reserveBottom = !keyboardOpen && shouldHideBottomNav(segments as string[]);
+  const insets = reserveBottom ? { ...WEB_INSETS, paddingBottom: 'env(safe-area-inset-bottom)' } : WEB_INSETS;
   // Valeurs CSS env() : acceptées par react-native-web, pas par le typage RN.
   return <View {...rest} style={[insets as object, style]} />;
 }

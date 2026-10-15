@@ -1,13 +1,14 @@
 import { Feather } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import React from 'react';
-import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { LifeSituation, useApp } from '../context/appcontext';
 import { ARTICLES } from '../data/articles';
 import { GLOSSARY } from '../data/glossary';
 import { fetchArticleReadCounts } from '../utils/articleReads';
+import BackButton from '../components/BackButton';
 
 const COLORS = {
   bg: '#FDFAF5',
@@ -222,14 +223,7 @@ export default function RessourcesPage() {
     <SafeAreaView style={styles.safe}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
         <View style={styles.header}>
-          <Pressable
-            onPress={() => router.back()}
-            style={styles.backBtn}
-            accessibilityRole="button"
-            accessibilityLabel={wo ? 'Dellu' : 'Retour'}
-          >
-            <Feather name="chevron-left" size={20} color={COLORS.deepGreen} />
-          </Pressable>
+          <BackButton />
           <View style={{ flex: 1 }}>
             <Text style={styles.title}>{wo ? 'Xibaar yi' : 'Ressources'}</Text>
             <Text style={styles.subtitle}>
@@ -447,7 +441,6 @@ const styles = StyleSheet.create({
     fontSize: 34,
     fontWeight: '700',
     color: COLORS.deepGreen,
-    fontFamily: Platform.OS === 'ios' ? 'CormorantGaramond-Bold' : 'serif',
   },
   subtitle: { fontSize: 13, color: 'rgba(74,47,39,0.72)', marginTop: 4 },
   heroCard: {
@@ -483,7 +476,6 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     marginBottom: 10,
     maxWidth: 720,
-    fontFamily: Platform.OS === 'ios' ? 'CormorantGaramond-Bold' : 'serif',
   },
   heroDescription: {
     color: 'rgba(255,255,255,0.76)',

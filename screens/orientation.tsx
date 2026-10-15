@@ -3,9 +3,9 @@ import { useRouter } from 'expo-router';
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
 import { newInstanceId, trackEvent } from '../lib/datalab';
+import BackButton from '../components/BackButton';
 
 type SectionId = 'profil' | 'sante' | 'habitudes' | 'relationnel' | 'priorites';
 
@@ -33,11 +33,12 @@ const QUESTIONS: Question[] = [
     fr: 'Dans quelle tranche d\'âge te situes-tu ?',
     wo: 'Ci ban tranche d\'âge nga nekk ?',
     options: [
-      { id: '15-19', fr: '15-19', wo: '15-19' },
-      { id: '20-29', fr: '20-29', wo: '20-29' },
-      { id: '30-39', fr: '30-39', wo: '30-39' },
-      { id: '40-49', fr: '40-49', wo: '40-49' },
-      { id: '50+', fr: '50+', wo: '50+' },
+      // Mêmes tranches que l'onboarding (référence).
+      { id: '15-17', fr: '15 à 17 ans', wo: '15 ba 17 at' },
+      { id: '18-24', fr: '18 à 24 ans', wo: '18 ba 24 at' },
+      { id: '25-34', fr: '25 à 34 ans', wo: '25 ba 34 at' },
+      { id: '35-49', fr: '35 à 49 ans', wo: '35 ba 49 at' },
+      { id: '50+', fr: '50 ans et plus', wo: '50 at ak lu ëpp' },
     ],
   },
   {
@@ -101,13 +102,7 @@ const SECTION_LABELS: Record<SectionId, { fr: string; wo: string }> = {
 
 // L'onboarding sert de pré-réglage : les réponses déjà connues (âge,
 // situation de vie, préférences) sont pré-remplies et restent modifiables.
-const AGE_TO_BAND: Record<string, string> = {
-  '15-17': '15-19',
-  '18-24': '20-29',
-  '25-34': '30-39',
-  '35-49': '40-49',
-  '50+': '50+',
-};
+const AGE_BANDS = new Set(['15-17', '18-24', '25-34', '35-49', '50+']);
 
 const SITUATION_TO_CONCERN: Record<string, string> = {
   cycles: 'cycle',
@@ -139,8 +134,8 @@ export default function OrientationPage() {
 
   const prefilledAnswers = React.useMemo(() => {
     const prefill: Record<string, string> = {};
-    if (selectedAge && AGE_TO_BAND[selectedAge]) {
-      prefill['age-band'] = AGE_TO_BAND[selectedAge];
+    if (selectedAge && AGE_BANDS.has(selectedAge)) {
+      prefill['age-band'] = selectedAge;
     }
     if (lifeSituation && SITUATION_TO_CONCERN[lifeSituation]) {
       prefill['primary-concern'] = SITUATION_TO_CONCERN[lifeSituation];
@@ -271,14 +266,7 @@ export default function OrientationPage() {
     <SafeAreaView style={styles.safe}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
-          <Pressable
-            onPress={back}
-            style={styles.backBtn}
-            accessibilityRole="button"
-            accessibilityLabel={wo ? 'Dellu' : 'Retour'}
-          >
-            <Feather name="chevron-left" size={20} color={COLORS.deepGreen} />
-          </Pressable>
+          <BackButton onPress={back} />
           <View style={{ flex: 1 }}>
             <Text style={styles.title}>{wo ? 'Jubluwaay' : 'Orientation'}</Text>
             <Text style={styles.subtitle}>{wo ? `${completion}% jeex` : `${completion}% complété`}</Text>
@@ -353,7 +341,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: 'rgba(0,0,0,0.05)',
   },
-  title: { fontSize: 28, fontWeight: '700', color: COLORS.deepGreen, fontFamily: Fonts.serif },
+  title: { fontSize: 28, fontWeight: '700', color: COLORS.deepGreen },
   subtitle: { fontSize: 12, color: 'rgba(74,47,39,0.72)', marginTop: 2 },
   progressWrap: {
     height: 8,
@@ -446,7 +434,6 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: '700',
     color: COLORS.deepGreen,
-    fontFamily: Fonts.serif,
     textAlign: 'center',
   },
   resultLead: {

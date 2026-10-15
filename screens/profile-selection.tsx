@@ -9,7 +9,6 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import BackButton from '../components/BackButton';
-import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
 
 const PROFILES = [
@@ -123,7 +122,6 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 30,
     fontWeight: '700',
-    fontFamily: Fonts.serif,
     color: '#4A2F27',
     letterSpacing: 0.4,
   },

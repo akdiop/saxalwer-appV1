@@ -4,9 +4,9 @@ import { useRouter } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import SafeAreaView from '../components/SafeAreaView';
 
-import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
 import { notify } from '../utils/confirm';
+import BackButton from '../components/BackButton';
 
 const COLORS = {
   beige: '#F5F1E6',
@@ -129,9 +129,7 @@ export default function EmergencyScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <Pressable onPress={() => router.back()} style={styles.backButton} accessibilityRole="button" accessibilityLabel={wo ? 'Dellu' : 'Retour'}>
-          <Feather name="chevron-left" size={22} color={COLORS.deepGreen} />
-        </Pressable>
+        <BackButton />
 
         <Text style={styles.eyebrow}>{wo ? 'Jamp ci Senegaal' : 'Urgence Sénégal'}</Text>
         <Text style={styles.title}>{wo ? 'Ndimbal bu gaaw' : 'Consulter sans attendre'}</Text>
@@ -188,7 +186,7 @@ const styles = StyleSheet.create({
   content: { paddingHorizontal: 22, paddingTop: 18, paddingBottom: 44, gap: 16 },
   backButton: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: COLORS.white, borderWidth: 1, borderColor: COLORS.border, marginBottom: 8 },
   eyebrow: { fontSize: 12, fontWeight: '800', letterSpacing: 1.2, textTransform: 'uppercase', color: COLORS.terracotta },
-  title: { fontSize: 32, lineHeight: 38, fontWeight: '800', color: COLORS.deepGreen, fontFamily: Fonts.serif },
+  title: { fontSize: 32, lineHeight: 38, fontWeight: '800', color: COLORS.deepGreen },
   subtitle: { fontSize: 15, lineHeight: 23, color: COLORS.cocoa },
   notice: { flexDirection: 'row', gap: 12, borderRadius: 20, padding: 16, backgroundColor: '#FFF1E7', borderWidth: 1, borderColor: 'rgba(184,50,39,0.18)' },
   noticeText: { flex: 1, fontSize: 13.5, lineHeight: 20, color: COLORS.cocoa },

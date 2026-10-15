@@ -6,7 +6,6 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import BackButton from './BackButton';
 import SafeAreaView from './SafeAreaView';
 import { colors } from '../constants/colors';
-import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
 
 // Espace insécable avant « ? ! : ; » : évite un « ? » seul en début de ligne.
@@ -126,7 +125,7 @@ export function ParcoursSectionCard({
 const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: colors.beige },
   content: { padding: 20, paddingBottom: 120, gap: 14 },
-  title: { fontFamily: Fonts.serif, fontSize: 32, fontWeight: '700', color: colors.deepGreen },
+  title: { fontSize: 32, fontWeight: '700', color: colors.deepGreen },
   subtitle: { fontSize: 17, lineHeight: 25, color: colors.mutedText, marginBottom: 4 },
   card: { backgroundColor: colors.white, borderRadius: 22, borderWidth: 1, borderColor: colors.border, overflow: 'hidden' },
   cardAlert: { borderColor: 'rgba(166,93,64,0.35)', backgroundColor: '#FFF8F3' },

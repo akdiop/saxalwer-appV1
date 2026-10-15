@@ -1,11 +1,9 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import SafeAreaView from '../components/SafeAreaView';
 
 import { colors } from '../constants/colors';
-import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
 import {
   getConsentState,
@@ -17,6 +15,7 @@ import {
 } from '../lib/datalab';
 import { confirmAction } from '../utils/confirm';
 import { isPolicyConsentActive, loadPolicyConsent, setPolicyConsent, type PolicyConsent } from '../utils/policyConsent';
+import BackButton from '../components/BackButton';
 
 // Textes wolof : à faire relire par une locutrice native avant diffusion large.
 const T = {
@@ -151,14 +150,7 @@ export default function PrivacyChoicesScreen() {
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.header}>
-          <Pressable
-            onPress={() => router.back()}
-            style={styles.backButton}
-            accessibilityRole="button"
-            accessibilityLabel={wo ? 'Dellu' : 'Retour'}
-          >
-            <Ionicons name="chevron-back" size={20} color={colors.deepGreen} />
-          </Pressable>
+          <BackButton />
           <Text style={styles.title}>{t(T.title)}</Text>
         </View>
         <Text style={styles.intro}>{t(T.intro)}</Text>
@@ -264,7 +256,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  title: { flex: 1, fontSize: 24, color: colors.deepGreen, fontFamily: Fonts.serif, fontWeight: '700' },
+  title: { flex: 1, fontSize: 24, color: colors.deepGreen, fontWeight: '700' },
   intro: { fontSize: 15, lineHeight: 23, color: colors.cocoa },
   card: {
     backgroundColor: '#FFFDF8',

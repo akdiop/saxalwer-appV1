@@ -16,9 +16,9 @@ import {
 import SafeAreaView from '../components/SafeAreaView';
 
 import { colors } from '@/constants/colors';
-import { Fonts } from '@/constants/theme';
 
 import { useApp } from '../context/appcontext';
+import BackButton from '../components/BackButton';
 
 type FaqQuestion = {
   q: string;
@@ -80,11 +80,11 @@ const FAQ_ITEMS: Record<'fr' | 'wo', FaqCategory[]> = {
         },
         {
           q: 'Puis-je protéger l’application avec un code secret ?',
-          a: "Oui. Dans Parcours > Paramètres avancés > Code de l'application, active un code à 4 chiffres qui te sera demandé à chaque ouverture — utile si ton téléphone est partagé.",
+          a: "Oui. Dans Menu > Paramètres > Code d’ouverture, active un code à 4 chiffres qui te sera demandé à chaque ouverture — utile si ton téléphone est partagé.",
         },
         {
           q: 'Puis-je exporter ou sauvegarder mes données ?',
-          a: "Oui, depuis Profil > Exporter mes données : un fichier de sauvegarde est généré, à conserver ou transférer sur un nouvel appareil. Ce fichier n'est pas chiffré une fois partagé — choisis un moyen de partage que tu contrôles, pas un groupe public.",
+          a: "Oui, depuis Menu > Paramètres > Sauvegarder mes données : un fichier de sauvegarde est généré, à conserver ou transférer sur un nouvel appareil. Ce fichier n'est pas chiffré une fois partagé — choisis un moyen de partage que tu contrôles, pas un groupe public.",
         },
       ],
     },
@@ -166,7 +166,7 @@ const FAQ_ITEMS: Record<'fr' | 'wo', FaqCategory[]> = {
         },
         {
           q: 'Qu’est-ce que la fiche de consultation, et comment l’envoyer à mon médecin ?',
-          a: "Pendant une conversation avec le chatbot, vous pouvez lister vos symptômes ou vos doutes ; SaxalWér génère alors une fiche PDF claire et récapitulative que vous pouvez imprimer, partager ou montrer directement à un professionnel de santé lors de votre consultation. Retrouvez-la ensuite dans Parcours > Mes fiches synthétiques.",
+          a: "Pendant une conversation avec le chatbot, vous pouvez lister vos symptômes ou vos doutes ; SaxalWér génère alors une fiche PDF claire et récapitulative que vous pouvez imprimer, partager ou montrer directement à un professionnel de santé lors de votre consultation. Retrouvez-la ensuite dans SamaWér > Mes fiches synthétiques.",
         },
         {
           q: 'Comment personnaliser mon tableau de bord (Accès rapide) ?',
@@ -193,11 +193,11 @@ const FAQ_ITEMS: Record<'fr' | 'wo', FaqCategory[]> = {
       questions: [
         {
           q: "Puis-je changer la langue de l'application ?",
-          a: `Oui, SaxalWér est disponible en Français et en Wolof. Vous pouvez modifier la langue dans l'onglet Parcours > Réglages & Préférences > Langue & Audio.`,
+          a: `Oui, SaxalWér est disponible en Français et en Wolof. Vous pouvez modifier la langue avec le bouton FR / WO de l’accueil, ou dans Menu > Paramètres > Langue.`,
         },
         {
           q: 'Y a-t-il une version audio pour celles qui ne lisent pas ?',
-          a: "Oui. Chaque article et chaque message du chatbot peuvent être lus à voix haute : activez le Mode Audio dans Parcours > Préférences, ou touchez l'icône haut-parleur sur un article. La voix s'adapte à la langue choisie, français ou wolof.",
+          a: "Oui. Chaque article et chaque message du chatbot peuvent être lus à voix haute : activez le Mode écoute dans Menu > Paramètres, ou touchez l'icône haut-parleur sur un article. La voix s'adapte à la langue choisie, français ou wolof.",
         },
         {
           q: 'Qu’est-ce que le mode « explications simples » ?',
@@ -205,7 +205,7 @@ const FAQ_ITEMS: Record<'fr' | 'wo', FaqCategory[]> = {
         },
         {
           q: 'Quelle est la différence entre Mode Complet et Mode Simplifié ?',
-          a: "Le Mode Complet donne accès à toutes les rubriques, filtres et détails. Le Mode Simplifié réduit l'interface à l'essentiel — gros boutons, peu de texte, audio mis en avant — pensé pour les personnes qui lisent peu ou pas du tout. Changez de mode à tout moment dans Parcours > Préférences.",
+          a: "Le Mode Complet donne accès à toutes les rubriques, filtres et détails. Le Mode Simplifié réduit l'interface à l'essentiel — gros boutons, peu de texte, audio mis en avant — pensé pour les personnes qui lisent peu ou pas du tout. Changez de mode à tout moment dans Menu > Paramètres > Mode simplifié.",
         },
       ],
     },
@@ -239,7 +239,7 @@ const FAQ_ITEMS: Record<'fr' | 'wo', FaqCategory[]> = {
         },
         {
           q: "Comment puis-je contribuer à améliorer l'app ?",
-          a: 'Vos retours sont précieux ! Allez dans Parcours > Suggestions & Feedback pour partager vos idées, signaler des bugs ou proposer de nouvelles fonctionnalités. Vous co-construisez SaxalWér avec nous.',
+          a: 'Vos retours sont précieux ! Allez dans Menu > Paramètres > Donner un avis pour partager vos idées, signaler des bugs ou proposer de nouvelles fonctionnalités. Vous co-construisez SaxalWér avec nous.',
         },
         {
           q: 'Le contenu est-il vérifié par des professionnels de santé ?',
@@ -288,11 +288,11 @@ const FAQ_ITEMS: Record<'fr' | 'wo', FaqCategory[]> = {
         },
         {
           q: 'Ndax mën naa aar application bi ak kod bu nëbbu ?',
-          a: 'Waaw. Ci Parcours > Paramètres avancés > Kod bu app bi, defaral kod bu 4 chiffres, dinañu la ko laaj bu nekk ngay ubbi app bi — sutura bu am solo su fekkee sa téléphone bokk nañu ko.',
+          a: 'Waaw. Ci Menu > Paramètres > Code bu ubbi app bi, defaral kod bu 4 chiffres, dinañu la ko laaj bu nekk ngay ubbi app bi — sutura bu am solo su fekkee sa téléphone bokk nañu ko.',
         },
         {
           q: 'Ndax mën naa export walla sauvegarder sama xibaar yi ?',
-          a: 'Waaw, dem ci Profil > Export sama xibaar yi : fichier bu sauvegarde dina defar, ngir denc ko walla yónnee ko ci téléphone bu bees. Fichier bii du chiffré bu nga ko partager — tànnal fan bu nga wóolu, bul ko def ci group public.',
+          a: 'Waaw, dem ci Menu > Paramètres > Export sama xibaar yi : fichier bu sauvegarde dina defar, ngir denc ko walla yónnee ko ci téléphone bu bees. Fichier bii du chiffré bu nga ko partager — tànnal fan bu nga wóolu, bul ko def ci group public.',
         },
       ],
     },
@@ -370,7 +370,7 @@ const FAQ_ITEMS: Record<'fr' | 'wo', FaqCategory[]> = {
         },
         {
           q: 'Lan la fiche de consultation bi, ak naka laa ko yónnee sama médecin ?',
-          a: 'Ci diggante waxtaan ak assistant bi, mën nga bind sa symptômes walla sa xalaat yu jaaxle ; SaxalWér dina defar fiche PDF bu leer bu dajale lépp, ngir nga man ko imprimer, yónnee walla wone ko professionnel santé bi ci sa consultation. Gis ko ginnaaw ci Parcours > Mes fiches synthétiques.',
+          a: 'Ci diggante waxtaan ak assistant bi, mën nga bind sa symptômes walla sa xalaat yu jaaxle ; SaxalWér dina defar fiche PDF bu leer bu dajale lépp, ngir nga man ko imprimer, yónnee walla wone ko professionnel santé bi ci sa consultation. Gis ko ginnaaw ci SamaWér > Sama fiches yu woyof.',
         },
         {
           q: 'Naka laa man a soppi sama tableau de bord (Accès rapide) ?',
@@ -397,11 +397,11 @@ const FAQ_ITEMS: Record<'fr' | 'wo', FaqCategory[]> = {
       questions: [
         {
           q: 'Ndax mën na soppi làkk bi ?',
-          a: 'Waaw, SaxalWér am na ci Français ak Wolof. Mën nga soppi làkk bi ci Parcours > Réglages & Préférences > Langue & Audio.',
+          a: 'Waaw, SaxalWér am na ci Français ak Wolof. Mën nga soppi làkk bi ak bouton FR / WO bi ci xët wu njëkk wi, walla ci Menu > Paramètres > Làkk.',
         },
         {
           q: 'Ndax am na version audio ?',
-          a: 'Waaw. Article bu nekk ak message assistant bi mën nañu ko jàngal ci baat. Jëfandikoo Mode Audio bi ci Parcours > Préférences, walla bët ci ikon haut-parleur bi ci article bi. Baat bi dafay dëppóo ak làkk bi nga tànn, français walla wolof.',
+          a: 'Waaw. Article bu nekk ak message assistant bi mën nañu ko jàngal ci baat. Jëfandikoo Mode déglu bi ci Menu > Paramètres, walla bët ci ikon haut-parleur bi ci article bi. Baat bi dafay dëppóo ak làkk bi nga tànn, français walla wolof.',
         },
         {
           q: 'Lan la mode « xibaar yu woyof » mooy ?',
@@ -409,7 +409,7 @@ const FAQ_ITEMS: Record<'fr' | 'wo', FaqCategory[]> = {
         },
         {
           q: 'Lu wuute diggante Mode Complet ak Mode Simplifié ?',
-          a: 'Mode Complet moo la jox lépp rubrique yi, filtres yi ak détails yi. Mode Simplifié dafay wàññi interface bi ci li gën a am solo — bouton yu réy, tuuti bind, audio ci kanam — defar ngir ñi jàngul lool walla jàngunu dara. Soppi mode bi bu nekk ci Parcours > Préférences.',
+          a: 'Mode Complet moo la jox lépp rubrique yi, filtres yi ak détails yi. Mode Simplifié dafay wàññi interface bi ci li gën a am solo — bouton yu réy, tuuti bind, audio ci kanam — defar ngir ñi jàngul lool walla jàngunu dara. Soppi mode bi bu nekk ci Menu > Paramètres > Mode woyof.',
         },
       ],
     },
@@ -443,7 +443,7 @@ const FAQ_ITEMS: Record<'fr' | 'wo', FaqCategory[]> = {
         },
         {
           q: 'Naka laa man a dimbali ngir app bi gën a baax ?',
-          a: 'Sa xalaat am na solo ! Dem ci Parcours > Suggestions & Feedback ngir wax sa xalaat, wone bug walla iñananal fonctionnalités yu bees. Yaw ak nun dañuy defar SaxalWér ci lu bokk.',
+          a: 'Sa xalaat am na solo ! Dem ci Menu > Paramètres > Jox sa xalaat ngir wax sa xalaat, wone bug walla iñananal fonctionnalités yu bees. Yaw ak nun dañuy defar SaxalWér ci lu bokk.',
         },
         {
           q: 'Ndax contenu bi seetu nañu ko professionnels santé ?',
@@ -603,14 +603,7 @@ export default function FAQScreen() {
       >
         <View style={styles.headerWrap}>
           <View style={styles.headerRow}>
-            <Pressable
-              onPress={() => router.back()}
-              style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}
-              accessibilityRole="button"
-              accessibilityLabel={lang === 'wo' ? 'Dellu' : 'Retour'}
-            >
-              <Ionicons name="chevron-back" size={22} color={BASE.deepGreen} />
-            </Pressable>
+            <BackButton />
 
             <View style={styles.headerTextWrap}>
               <Text style={styles.headerTitle}>
@@ -726,7 +719,6 @@ const styles = StyleSheet.create({
   },
   headerTitle: {
     color: BASE.deepGreen,
-    fontFamily: Fonts.serif,
     fontSize: 24,
     fontWeight: '700',
   },
@@ -783,7 +775,6 @@ const styles = StyleSheet.create({
   categoryTitle: {
     flex: 1,
     color: BASE.deepGreen,
-    fontFamily: Fonts.serif,
     fontSize: 22,
     fontWeight: '700',
   },
@@ -875,7 +866,6 @@ const styles = StyleSheet.create({
   ctaTitle: {
     marginBottom: 8,
     color: BASE.white,
-    fontFamily: Fonts.serif,
     fontSize: 26,
     fontWeight: '700',
     textAlign: 'center',

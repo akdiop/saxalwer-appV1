@@ -1,5 +1,4 @@
 import { Feather } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
 import React from 'react';
 import {
     Pressable,
@@ -10,10 +9,10 @@ import {
 } from 'react-native';
 import SafeAreaView from '../components/SafeAreaView';
 
-import { Fonts } from '../constants/theme';
 import { useApp } from '../context/appcontext';
 import { computeDigitalAutonomy } from '../lib/scoring/digitalAutonomy';
 import { computeSocioCultural } from '../lib/scoring/socioCultural';
+import BackButton from '../components/BackButton';
 
 const COLORS = {
   beige: '#F5F1E6',
@@ -36,7 +35,6 @@ function ScoreBar({ value, color }: { value: number; color: string }) {
 }
 
 export default function ProfilNumeriqueScreen() {
-  const router = useRouter();
   const { personalization, language, hasCompletedTutorial, experienceMode, setExperienceMode } =
     useApp();
 
@@ -65,14 +63,7 @@ export default function ProfilNumeriqueScreen() {
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
-          <Pressable
-            onPress={() => router.back()}
-            style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}
-            accessibilityRole="button"
-            accessibilityLabel={wo ? 'Dellu' : 'Retour'}
-          >
-            <Feather name="arrow-left" size={18} color={COLORS.deepGreen} />
-          </Pressable>
+          <BackButton />
           <View style={styles.headerText}>
             <Text style={styles.eyebrow}>{wo ? 'Sama profil' : 'Mon profil'}</Text>
             <Text style={styles.title}>{wo ? 'Bopp-sa-bopp & xew-xew' : 'Autonomie & contexte'}</Text>
@@ -188,7 +179,7 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     color: COLORS.terracotta,
   },
-  title: { fontSize: 27, lineHeight: 33, fontWeight: '700', color: COLORS.deepGreen, fontFamily: Fonts.serif },
+  title: { fontSize: 27, lineHeight: 33, fontWeight: '700', color: COLORS.deepGreen },
   subtitle: { fontSize: 13, lineHeight: 20, color: COLORS.cocoa },
   card: {
     backgroundColor: COLORS.card,
