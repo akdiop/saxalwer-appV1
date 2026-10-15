@@ -42,7 +42,6 @@ type Props = {
 // des thèmes repliables, un encadré « quand consulter » et des liens vers
 // les outils de l'app.
 export default function ParcoursModule({ titleFr, titleWo, subtitleFr, subtitleWo, sections }: Props) {
-  const router = useRouter();
   const { language } = useApp();
   const wo = language === 'wo';
   const [open, setOpen] = React.useState<string | null>(sections[0]?.id ?? null);
@@ -54,50 +53,14 @@ export default function ParcoursModule({ titleFr, titleWo, subtitleFr, subtitleW
         <Text style={styles.title}>{wo ? titleWo : titleFr}</Text>
         <Text style={styles.subtitle}>{wo ? subtitleWo : subtitleFr}</Text>
 
-        {sections.map((section) => {
-          const expanded = open === section.id;
-          return (
-            <View key={section.id} style={[styles.card, section.alert && styles.cardAlert]}>
-              <Pressable
-                onPress={() => setOpen(expanded ? null : section.id)}
-                style={styles.head}
-                accessibilityRole="button"
-                accessibilityState={{ expanded }}
-              >
-                <View style={[styles.icon, section.alert && styles.iconAlert]}>
-                  <MaterialCommunityIcons
-                    name={section.icon as never}
-                    size={22}
-                    color={section.alert ? colors.terracotta : colors.deepGreen}
-                  />
-                </View>
-                <Text style={styles.topic}>{nbsp(wo ? section.wo : section.fr)}</Text>
-                <Feather name={expanded ? 'chevron-up' : 'chevron-down'} size={20} color={colors.mutedText} />
-              </Pressable>
-              {expanded ? (
-                <View style={styles.body}>
-                  {(wo ? section.pointsWo : section.pointsFr).map((point) => (
-                    <View key={point} style={styles.point}>
-                      <View style={[styles.bullet, section.alert && styles.bulletAlert]} />
-                      <Text style={styles.pointText}>{point}</Text>
-                    </View>
-                  ))}
-                  {section.links?.map((link) => (
-                    <Pressable
-                      key={link.route}
-                      onPress={() => router.push(link.route as never)}
-                      style={styles.link}
-                      accessibilityRole="button"
-                    >
-                      <Text style={styles.linkText}>{wo ? link.wo : link.fr}</Text>
-                      <Feather name="arrow-right" size={16} color={colors.copper} />
-                    </Pressable>
-                  ))}
-                </View>
-              ) : null}
-            </View>
-          );
-        })}
+        {sections.map((section) => (
+          <ParcoursSectionCard
+            key={section.id}
+            section={section}
+            expanded={open === section.id}
+            onToggle={() => setOpen(open === section.id ? null : section.id)}
+          />
+        ))}
 
         <Text style={styles.note}>
           {wo
@@ -106,6 +69,57 @@ export default function ParcoursModule({ titleFr, titleWo, subtitleFr, subtitleW
         </Text>
       </ScrollView>
     </SafeAreaView>
+  );
+}
+
+// Un thème repliable (titre, points, liens).
+export function ParcoursSectionCard({
+  section,
+  expanded,
+  onToggle,
+}: {
+  section: ParcoursSection;
+  expanded: boolean;
+  onToggle: () => void;
+}) {
+  const router = useRouter();
+  const { language } = useApp();
+  const wo = language === 'wo';
+  return (
+    <View style={[styles.card, section.alert && styles.cardAlert]}>
+      <Pressable onPress={onToggle} style={styles.head} accessibilityRole="button" accessibilityState={{ expanded }}>
+        <View style={[styles.icon, section.alert && styles.iconAlert]}>
+          <MaterialCommunityIcons
+            name={section.icon as never}
+            size={22}
+            color={section.alert ? colors.terracotta : colors.deepGreen}
+          />
+        </View>
+        <Text style={styles.topic}>{nbsp(wo ? section.wo : section.fr)}</Text>
+        <Feather name={expanded ? 'chevron-up' : 'chevron-down'} size={20} color={colors.mutedText} />
+      </Pressable>
+      {expanded ? (
+        <View style={styles.body}>
+          {(wo ? section.pointsWo : section.pointsFr).map((point) => (
+            <View key={point} style={styles.point}>
+              <View style={[styles.bullet, section.alert && styles.bulletAlert]} />
+              <Text style={styles.pointText}>{point}</Text>
+            </View>
+          ))}
+          {section.links?.map((link) => (
+            <Pressable
+              key={link.route}
+              onPress={() => router.push(link.route as never)}
+              style={styles.link}
+              accessibilityRole="button"
+            >
+              <Text style={styles.linkText}>{wo ? link.wo : link.fr}</Text>
+              <Feather name="arrow-right" size={16} color={colors.copper} />
+            </Pressable>
+          ))}
+        </View>
+      ) : null}
+    </View>
   );
 }
 

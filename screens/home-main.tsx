@@ -10,6 +10,7 @@ import ScienceInviteCard from '../components/ScienceInviteCard';
 import HamburgerMenu from '../components/HamburgerMenu';
 import { HorizontalScroll } from '../components/HorizontalScroll';
 import NextStep from '../components/NextStep';
+import { recommendedParcours } from '../data/parcoursCatalog';
 import SensitiveContent from '../components/SensitiveContent';
 import { useApp, type QuickAccessId } from '../context/appcontext';
 import { ARTICLES } from '../data/articles';
@@ -62,6 +63,7 @@ const QUICK_ACCESS_CATALOG: QuickAccessDef[] = [
   { id: 'calendrier', fr: 'Calendrier', wo: 'Kalendriye', route: '/calendrier', icon: 'calendar-month-outline' },
   { id: 'premieres-regles', fr: 'Premières règles', wo: 'Règles yu jëkk', route: '/premieres-regles', icon: 'flower-outline' },
   { id: 'parcours-menopause', fr: 'Ménopause', wo: 'Ménopause', route: '/parcours-menopause', icon: 'white-balance-sunny' },
+  { id: 'mes-parcours', fr: 'Mes parcours', wo: 'Sama yoon yi', route: '/mes-parcours', icon: 'map-marker-path' },
 ];
 
 // Les tuiles pointant vers le suivi du cycle doivent renvoyer vers le suivi
@@ -491,7 +493,7 @@ function getNeedsShortcuts(lifeSituation: string | null, pregnancyStatus?: strin
       ];
     case 'postpartum':
       return [
-        { key: 'soutien', label: wo ? 'Ndimbal ginnaaw wasin' : 'Soutien post-partum', icon: 'hand-heart-outline' as const, route: '/bibliotheque/133' },
+        { key: 'soutien', label: wo ? 'Ndimbal ginnaaw wasin' : 'Soutien post-partum', icon: 'hand-heart-outline' as const, route: '/parcours-postpartum' },
         { key: 'allaitement', label: wo ? 'Nàmpal' : 'Allaitement', icon: 'baby-bottle-outline' as const, route: '/bibliotheque/23' },
       ];
     case 'menopause':
@@ -505,7 +507,7 @@ function getNeedsShortcuts(lifeSituation: string | null, pregnancyStatus?: strin
         // Recherche par tag "Douleurs" trop large (remonte allaitement,
         // fibromes...) : renvoie directement vers la fiche dédiée aux
         // douleurs de règles/pelviennes.
-        { key: 'douleurs', label: wo ? 'Metit yu weer' : 'Douleurs de règles', icon: 'lightning-bolt-outline' as const, route: '/bibliotheque/101' },
+        { key: 'douleurs', label: wo ? 'Metit yu weer' : 'Douleurs de règles', icon: 'lightning-bolt-outline' as const, route: '/parcours-regles-douloureuses' },
       ];
     case 'contraception':
       return [
@@ -735,6 +737,8 @@ export default function HomeMainScreen() {
       : guided
         ? getDefaultQuickAccess(effectiveLifeSituation)
         : [];
+
+  const recommendedModule = recommendedParcours(effectiveLifeSituation, selectedAge, userProfile.pregnancyStatus);
 
   const greetingName = firstName(userProfile.name);
   const greetingPrefix =
@@ -1103,48 +1107,22 @@ export default function HomeMainScreen() {
 
         <InstallHint wo={language === 'wo'} />
 
-        {/* 15-17 ans : module « Mes premières règles ». */}
-        {selectedAge === '15-17' && !discreteMode ? (
+        {/* Parcours recommandé selon l'âge et la situation (premières règles, ménopause…). */}
+        {recommendedModule && !discreteMode ? (
           <Pressable
-            onPress={() => router.push('/premieres-regles' as never)}
+            onPress={() => router.push(recommendedModule.route as never)}
             style={styles.communityBanner}
             accessibilityRole="button"
           >
             <View style={styles.communityBannerIcon}>
-              <MaterialCommunityIcons name="flower-outline" size={22} color={BASE.deepGreen} />
+              <MaterialCommunityIcons name={recommendedModule.icon as never} size={22} color={BASE.deepGreen} />
             </View>
             <View style={{ flex: 1 }}>
               <Text style={styles.communityBannerTitle}>
-                {language === 'wo' ? 'Sama règles yu jëkk' : 'Mes premières règles'}
+                {language === 'wo' ? recommendedModule.wo : recommendedModule.fr}
               </Text>
               <Text style={styles.communityBannerText}>
-                {language === 'wo'
-                  ? 'Li nga wara xam, ci lu leer te amul gàcce.'
-                  : 'Tout savoir, simplement et sans gêne.'}
-              </Text>
-            </View>
-            <MaterialCommunityIcons name="chevron-right" size={22} color={BASE.copper} />
-          </Pressable>
-        ) : null}
-
-        {/* Ménopause déclarée (âge plausible) ou 50 ans et plus : module « Mon parcours ménopause ». */}
-        {(effectiveLifeSituation === 'menopause' || selectedAge === '50+') && !discreteMode ? (
-          <Pressable
-            onPress={() => router.push('/parcours-menopause' as never)}
-            style={styles.communityBanner}
-            accessibilityRole="button"
-          >
-            <View style={styles.communityBannerIcon}>
-              <MaterialCommunityIcons name="white-balance-sunny" size={22} color={BASE.deepGreen} />
-            </View>
-            <View style={{ flex: 1 }}>
-              <Text style={styles.communityBannerTitle}>
-                {language === 'wo' ? 'Sama yoonu ménopause' : 'Mon parcours ménopause'}
-              </Text>
-              <Text style={styles.communityBannerText}>
-                {language === 'wo'
-                  ? 'Xam li soppiku, gëna dal te xam kañ nga wara seetlu.'
-                  : 'Comprendre, se sentir mieux, savoir quand consulter.'}
+                {language === 'wo' ? recommendedModule.descWo : recommendedModule.descFr}
               </Text>
             </View>
             <MaterialCommunityIcons name="chevron-right" size={22} color={BASE.copper} />
