@@ -621,8 +621,8 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   heroTitle: {
-    fontSize: 28,
-    lineHeight: 35,
+    fontSize: 22,
+    lineHeight: 29,
     fontWeight: '700',
     fontFamily: Fonts.serif,
     color: COLORS.deepGreen,
