@@ -738,11 +738,13 @@ const styles = StyleSheet.create({
     color: 'rgba(74,47,39,0.72)',
     marginBottom: 8,
   },
-  // Lecture du jour mise en avant sur fond vert SaxalWér ; le titre reprend
-  // la taille et la police des cartes de la liste.
+  // Lecture du jour mise en avant (fond terracotta clair, liseré cuivre) ;
+  // le titre reprend la taille et la police des cartes de la liste.
   featuredCard: {
     borderRadius: 22,
-    backgroundColor: BASE.deepGreen,
+    backgroundColor: '#FBEEE4',
+    borderWidth: 1.5,
+    borderColor: '#B5622A',
     padding: 18,
     marginBottom: 18,
   },
@@ -751,20 +753,20 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     textTransform: 'uppercase',
     letterSpacing: 1.2,
-    color: '#D4AF37',
+    color: BASE.terracotta,
     marginBottom: 8,
   },
   featuredTitle: {
     fontSize: 24,
     lineHeight: 31,
     fontWeight: '700',
-    color: '#FFFFFF',
+    color: BASE.deepGreen,
     marginBottom: 10,
   },
   featuredDesc: {
     fontSize: 15,
     lineHeight: 25,
-    color: 'rgba(255,255,255,0.86)',
+    color: BASE.cocoa,
     marginBottom: 12,
   },
   featuredMetaRow: {
@@ -774,11 +776,11 @@ const styles = StyleSheet.create({
   },
   featuredMetaText: {
     fontSize: 12,
-    color: 'rgba(255,255,255,0.72)',
+    color: 'rgba(74,47,39,0.72)',
   },
   featuredMetaDivider: {
     fontSize: 12,
-    color: 'rgba(255,255,255,0.72)',
+    color: 'rgba(74,47,39,0.72)',
   },
   listContainer: { gap: 12 },
   articleCard: {

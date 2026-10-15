@@ -143,6 +143,11 @@ export default function HamburgerMenu({
   const menuSections = getMenuSections(wo, lifeSituation === 'pregnant');
 
   const handleEraseData = async () => {
+    // La confirmation s'affiche dans une fenêtre montée à la racine, qui
+    // restait cachée derrière le menu (lui-même dans une Modal) : il fallait
+    // fermer le menu pour la voir. On ferme donc le menu d'abord.
+    onClose?.();
+    await new Promise((resolve) => setTimeout(resolve, 250));
     const confirmed = await confirmAction({
       title: wo ? 'Fassal lépp xibaar yi ?' : 'Effacer toutes les données ?',
       message: wo
@@ -161,7 +166,6 @@ export default function HamburgerMenu({
     // stockage : sinon la carte réapparaît jusqu'au prochain rechargement.
     clearHistory();
     await resetAppState();
-    onClose?.();
     onNavigate?.('/welcome');
   };
 
