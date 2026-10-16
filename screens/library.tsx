@@ -281,8 +281,12 @@ export default function LibraryScreen() {
   // Pas de vedette pendant un filtre par tag ou une recherche : sinon les
   // articles « featured » disparaîtraient des résultats.
   const showFeatured =
-    activeTab === 'Tout' && activeSituation === 'all' && !tagFilter && !searchQuery && !!featuredArticle;
-  const listArticles = filteredArticles.filter((a) => !(showFeatured && a.featured));
+    activeTab === 'Tout' &&
+    !tagFilter &&
+    !searchQuery &&
+    !!featuredArticle &&
+    filteredArticles.some((a) => a.id === featuredArticle.id);
+  const listArticles = filteredArticles.filter((a) => !(showFeatured && a.id === featuredArticle?.id));
 
   const introCopy = wo
     ? 'Jàngale yu dal, yu leer, te mën a topp sa dund ak sa sutura.'
