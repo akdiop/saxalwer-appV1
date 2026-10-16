@@ -4,6 +4,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import ConsentedSpeedInsights from '../components/ConsentedSpeedInsights';
 import ConsentedWebAnalytics from '../components/ConsentedWebAnalytics';
+import UsagePing from '../components/UsagePing';
 import { ActionTrackingProvider } from '../context/ActionTrackingContext';
 import { AppProvider } from '../context/appcontext';
 import { OnboardingProvider } from '../context/OnboardingContext';
@@ -23,6 +24,7 @@ export default function Layout() {
               </SeedsProvider>
               <ConsentedWebAnalytics />
               <ConsentedSpeedInsights />
+              <UsagePing />
             </ActionTrackingProvider>
           </OnboardingProvider>
         </AppProvider>

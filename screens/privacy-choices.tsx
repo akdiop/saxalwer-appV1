@@ -49,8 +49,8 @@ const T = {
   analyticsTitle: { fr: "Statistiques d'utilisation", wo: 'Statistik yi ci jëfandikoo' },
   analyticsBadge: { fr: 'Facultatif · désactivé par défaut', wo: 'Du wajib · fay na ci njëkk' },
   analyticsBody: {
-    fr: "Si tu l'acceptes, nous comptons de façon anonyme comment l'application est utilisée (par exemple : nombre de lectures, d'écoutes ou de parcours terminés), pour l'améliorer et rendre compte du projet.",
-    wo: 'Su nga nangoo, dinañu lim ci anam bu nëbbu naka lañuy jëfandikoo app bi (misaal : ñaata jàng, déglu walla parcours yu jeex), ngir gën ko def te won liggéey bi.',
+    fr: "Si tu l'acceptes, nous comptons de façon anonyme comment l'application est utilisée (par exemple : nombre de lectures, d'écoutes ou de parcours terminés), pour l'améliorer et rendre compte du projet. Une fois par jour au plus, ton téléphone signale aussi qu'il a ouvert l'app : depuis l'écran d'accueil ou le navigateur, si c'est la première fois, et à quelle fréquence (1 jour, 2-3 jours ou 4 jours et plus sur la semaine). Sans aucun identifiant : seuls des totaux par jour sont gardés.",
+    wo: 'Su nga nangoo, dinañu lim ci anam bu nëbbu naka lañuy jëfandikoo app bi (misaal : ñaata jàng, déglu walla parcours yu jeex), ngir gën ko def te won liggéey bi. Benn yoon ci bés rekk, sa telefon dafay wax itam ne ubbi na app bi : ci ekraan bu njëkk bi walla ci navigateur, ndax mooy yoon wu njëkk, ak ñaata yoon (1 fan, 2-3 fan walla 4 fan ak lu ëpp ci ayu-bés bi). Amul benn identifiant : lim yu boole ci bés rekk lañuy denc.',
   },
   analyticsNever: {
     fr: "Jamais : tes messages, tes symptômes, tes réponses aux questionnaires, ton cycle, les articles précis que tu lis, les professionnels que tu contactes ni ta position.",

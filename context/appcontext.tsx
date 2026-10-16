@@ -10,6 +10,7 @@ import { notify } from '@/utils/confirm';
 import type { BackupData } from '@/utils/dataBackup';
 import { mapPersonalizationToProfile } from '@/utils/personalizationMapper';
 import { clearAllNotifications, scheduleAllNotifications } from '@/utils/pushNotifications';
+import { clearUsageData } from '@/utils/usagePing';
 import { secureStorage } from '@/utils/secureStorage';
 import { earnSeeds, resetSeeds } from '@/utils/seedsEvents';
 import { CONSULTATION_JOURNAL_KEY } from '@/utils/consultationJournal';
@@ -1564,6 +1565,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		await clearAllConsents();
 		await clearConsentRecord();
 		await purgeDataLab();
+		await clearUsageData();
 		// Rappels programmés (et, sur le web, adresse d'envoi côté serveur)
 		// avant la suppression du compte anonyme.
 		await clearAllNotifications();
