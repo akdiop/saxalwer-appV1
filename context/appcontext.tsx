@@ -308,7 +308,16 @@ export interface AppContextType extends AppState {
 	setNeeds: (needs: string[]) => void;
 	setGoals: (goals: GoalId[]) => void;
 	setLifeSituation: (situation: LifeSituation) => void;
+	/**
+	 * Activer : propose de créer un code s'il n'y en a pas.
+	 * Désactiver : demande le code s'il existe (components/DiscreteModeGate).
+	 */
 	toggleDiscreteMode: () => void;
+	/** Demande en cours pour le mode discret, affichée par DiscreteModeGate. */
+	discreteGate: 'offer-code' | 'verify' | null;
+	closeDiscreteGate: () => void;
+	/** Change le mode discret sans passer par le code (après vérification). */
+	setDiscreteModeDirect: (value: boolean) => void;
 	toggleOralMode: () => void;
 	setQuickHideActive: (active: boolean) => void;
 	setQuickHideRequireCode: (value: boolean) => void;
@@ -1129,18 +1138,23 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 	const setGoals = (goals: GoalId[]) => setState((prev) => ({ ...prev, selectedGoals: goals }));
 	const setLifeSituation = (situation: LifeSituation) =>
 		setState((prev) => ({ ...prev, lifeSituation: situation }));
+	const [discreteGate, setDiscreteGate] = React.useState<'offer-code' | 'verify' | null>(null);
+	const setDiscreteModeDirect = React.useCallback((value: boolean) => {
+		if (value) trackEvent('app_mode_discret_enabled', {});
+		setState((prev) => ({ ...prev, discreteMode: value, discreteModeManual: value }));
+	}, []);
 	const toggleDiscreteMode = React.useCallback(() => {
-		if (!state.discreteMode) trackEvent('app_mode_discret_enabled', {});
-		setState((prev) => {
-			const nextDiscreteMode = !prev.discreteMode;
-
-			return {
-				...prev,
-				discreteMode: nextDiscreteMode,
-				discreteModeManual: nextDiscreteMode,
-			};
-		});
-	}, [state.discreteMode]);
+		if (!state.discreteMode) {
+			setDiscreteModeDirect(true);
+			// Sans code, n'importe qui pourrait le désactiver : on propose d'en créer un.
+			if (!appLockEnabled) setDiscreteGate('offer-code');
+			return;
+		}
+		// Seule la personne qui connaît le code peut lever le mode discret.
+		if (appLockEnabled) setDiscreteGate('verify');
+		else setDiscreteModeDirect(false);
+	}, [state.discreteMode, appLockEnabled, setDiscreteModeDirect]);
+	const closeDiscreteGate = React.useCallback(() => setDiscreteGate(null), []);
 	const toggleOralMode = () => setState((prev) => ({ ...prev, oralMode: !prev.oralMode }));
 	const setQuickHideActive = (active: boolean) =>
 		setState((prev) => ({ ...prev, quickHideActive: active }));
@@ -1604,6 +1618,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			setGoals,
 			setLifeSituation,
 			toggleDiscreteMode,
+			discreteGate,
+			closeDiscreteGate,
+			setDiscreteModeDirect,
 			toggleOralMode,
 			completeOnboarding,
 			resetOnboarding,
@@ -1697,7 +1714,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			blockCommunityUser,
 			unblockCommunityUser,
 		}),
-		[state, isLoaded, toggleDiscreteMode, markRoomSeen, unreadCount, isFavorite, resetAppState, restoreFromBackup, networkStatus, refreshNetworkStatus, appLockEnabled, appLockReady, isAppLocked, lockAttempts, checkLockCode, saveLockAttempts, knowledgeScore]
+		[state, isLoaded, toggleDiscreteMode, discreteGate, closeDiscreteGate, setDiscreteModeDirect, markRoomSeen, unreadCount, isFavorite, resetAppState, restoreFromBackup, networkStatus, refreshNetworkStatus, appLockEnabled, appLockReady, isAppLocked, lockAttempts, checkLockCode, saveLockAttempts, knowledgeScore]
 	);
 
 	return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
