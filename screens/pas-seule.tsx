@@ -4,7 +4,7 @@ import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import SafeAreaView from '../components/SafeAreaView';
 
-import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
 import { colors } from '../constants/colors';
 import { useApp } from '../context/appcontext';
 import { NOT_ALONE_TOPICS } from '../data/notAlone';
@@ -18,8 +18,7 @@ export default function PasSeuleScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content}>
-        <BackButton />
-        <Text style={styles.title}>{wo ? 'Ndax maa ko am rekk ?' : 'Suis-je seule ?'}</Text>
+        <ScreenHeader title={wo ? 'Ndax maa ko am rekk ?' : 'Suis-je seule ?'} />
         <Text style={styles.subtitle}>
           {wo
             ? 'Am na lu bare lu jigéen ñi di dund te duñu ko wax. Tànnal li la soxal.'

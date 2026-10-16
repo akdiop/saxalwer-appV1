@@ -5,7 +5,7 @@ import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from
 import SafeAreaView from '../components/SafeAreaView';
 
 import AchievementsSection from '../components/AchievementsSection';
-import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
 import { colors } from '../constants/colors';
 import { useApp } from '../context/appcontext';
 import { useSeeds } from '../context/SeedsContext';
@@ -37,8 +37,7 @@ export default function GrainesScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content}>
-        <BackButton />
-        <Text style={styles.title}>{wo ? 'Sama jiwu' : 'Mes graines'}</Text>
+        <ScreenHeader title={wo ? 'Sama jiwu' : 'Mes graines'} />
         <GrainesBody />
       </ScrollView>
     </SafeAreaView>

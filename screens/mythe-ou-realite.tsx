@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import SafeAreaView from '../components/SafeAreaView';
 
-import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
 import MythOrReality from '../components/MythOrReality';
 import { colors } from '../constants/colors';
 import { useApp } from '../context/appcontext';
@@ -89,8 +89,7 @@ export default function MytheOuRealiteScreen() {
 	return (
 		<SafeAreaView style={styles.safeArea}>
 			<ScrollView contentContainerStyle={styles.content}>
-				<BackButton />
-				<Text style={styles.title}>{wo ? 'Njaaxum walla dëgg ?' : 'Mythe ou réalité ?'}</Text>
+				<ScreenHeader title={wo ? 'Njaaxum walla dëgg ?' : 'Mythe ou réalité ?'} />
 				<Text style={styles.subtitle}>
 					{wo
 						? 'Xalaatal balaa nga xam tontu bi. Benn xalaat bu bon ci yoon, ngir gën a xam sa yaram.'

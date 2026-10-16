@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import SafeAreaView from '../components/SafeAreaView';
 
-import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
 import { colors } from '../constants/colors';
 import { useApp } from '../context/appcontext';
 import { SCENARIOS, type ScenarioOption } from '../data/scenarios';
@@ -61,8 +61,7 @@ export default function JeuScenariosScreen() {
 	return (
 		<SafeAreaView style={styles.safeArea}>
 			<ScrollView contentContainerStyle={styles.content}>
-				<BackButton />
-				<Text style={styles.title}>{wo ? 'Lu ngay def ?' : 'Que ferais-tu ?'}</Text>
+				<ScreenHeader title={wo ? 'Lu ngay def ?' : 'Que ferais-tu ?'} />
 				<Text style={styles.subtitle}>
 					{wo
 						? 'Amul tontu bu jub rekk : xool bu nekk ay conséquence ngir gën a waajal sa bopp.'

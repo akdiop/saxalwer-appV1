@@ -3,7 +3,7 @@ import { useRouter } from 'expo-router';
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import BackButton from './BackButton';
+import ScreenHeader from './ScreenHeader';
 import SafeAreaView from './SafeAreaView';
 import { colors } from '../constants/colors';
 import { useApp } from '../context/appcontext';
@@ -50,8 +50,7 @@ export default function ParcoursModule({ titleFr, titleWo, subtitleFr, subtitleW
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content}>
-        <BackButton />
-        <Text style={styles.title}>{wo ? titleWo : soft(titleFr)}</Text>
+        <ScreenHeader title={wo ? titleWo : soft(titleFr)} />
         <Text style={styles.subtitle}>{wo ? subtitleWo : soft(subtitleFr)}</Text>
 
         {sections.map((section) => (

@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import SafeAreaView from '../components/SafeAreaView';
 
-import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
 import { colors } from '../constants/colors';
 import { useApp } from '../context/appcontext';
 import { GLOSSARY, GLOSSARY_CATEGORIES } from '../data/glossary';
@@ -87,8 +87,7 @@ export default function JeuGlossaireScreen() {
 	return (
 		<SafeAreaView style={styles.safeArea}>
 			<ScrollView contentContainerStyle={styles.content}>
-				<BackButton />
-				<Text style={styles.title}>{wo ? 'Xam baat yi' : 'Devine le mot'}</Text>
+				<ScreenHeader title={wo ? 'Xam baat yi' : 'Devine le mot'} />
 				<Text style={styles.subtitle}>
 					{wo
 						? 'Tànnal firnde bu jubal ak baat bi ñu joxe.'

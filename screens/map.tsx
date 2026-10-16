@@ -35,7 +35,7 @@ import {
   scoreHealthCenterForSensitiveOrientation,
   type SensitiveMapPreset,
 } from '../utils/sensitiveOrientation';
-import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
 
 const BASE = {
   deepGreen: '#1A3C34',
@@ -386,9 +386,8 @@ export default function MapScreen() {
     <>
       {/* Header */}
       <View style={styles.header}>
-          <BackButton />
           <View style={{ flex: 1 }}>
-            <Text style={styles.headerTitle}>{wo ? 'Biir ji' : 'Carte des centres'}</Text>
+            <ScreenHeader title={wo ? 'Biir ji' : 'Carte des centres'} />
             <View style={styles.geoRow}>
               {geoStatus === 'loading' && (
                 <>

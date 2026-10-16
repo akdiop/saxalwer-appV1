@@ -21,7 +21,7 @@ import {
   removeMyFiche,
   type MyFiche,
 } from '../utils/myFiches';
-import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
 
 const COLORS = {
   beige: '#F5F1E6',
@@ -86,18 +86,12 @@ export default function MesFichesScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <View style={styles.header}>
-          <BackButton />
-          <View style={styles.headerText}>
-            <Text style={styles.eyebrow}>{wo ? 'Sama bérab' : 'Mon espace'}</Text>
-            <Text style={styles.title}>{wo ? 'Sama fiches' : 'Mes fiches'}</Text>
-            <Text style={styles.subtitle}>
-              {wo
-                ? 'Fiches yu woyof yi nga sos jóge ci artikal yi — ngir jàngaat, séddoo walla print bala benn consultation.'
-                : 'Les fiches synthétiques que tu as créées depuis les articles — à relire, partager ou imprimer avant une consultation.'}
-            </Text>
-          </View>
-        </View>
+        <ScreenHeader title={wo ? 'Sama fiches' : 'Mes fiches'} subtitle={wo ? 'Sama bérab' : 'Mon espace'} />
+        <Text style={styles.subtitle}>
+          {wo
+            ? 'Fiches yu woyof yi nga sos jóge ci artikal yi — ngir jàngaat, séddoo walla print bala benn consultation.'
+            : 'Les fiches synthétiques que tu as créées depuis les articles — à relire, partager ou imprimer avant une consultation.'}
+        </Text>
 
         {fiches.length === 0 ? (
           <View style={styles.emptyCard}>

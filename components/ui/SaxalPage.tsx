@@ -12,7 +12,7 @@ import {
 import SafeAreaView from '../SafeAreaView';
 
 import { colors } from '../../constants/colors';
-import BackButton from '../BackButton';
+import ScreenHeader from '../ScreenHeader';
 
 const LOGO_MARK = require('../../assets/brand/SAXALWER_Logo_fond-transparent.png');
 
@@ -82,15 +82,7 @@ export function SaxalPageHeading({
 
   return (
     <View style={[styles.header, isCompact && styles.headerCompact]}>
-      {onBack ? (
-        <BackButton onPress={onBack} />
-      ) : null}
-
-      <View style={styles.headerTextWrap}>
-        {eyebrow ? <Text style={styles.eyebrow}>{eyebrow}</Text> : null}
-        <Text style={[styles.headerTitle, isCompact && styles.headerTitleCompact]}>{title}</Text>
-        {subtitle ? <Text style={styles.headerSubtitle}>{subtitle}</Text> : null}
-      </View>
+      <ScreenHeader style={styles.headerTextWrap} title={title} subtitle={subtitle ?? eyebrow} onBack={onBack ?? null} />
 
       {rightSlot ? (
         <View style={[styles.headerActions, isCompact && styles.headerActionsCompact]}>

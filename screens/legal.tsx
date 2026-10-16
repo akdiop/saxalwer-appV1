@@ -13,7 +13,7 @@ import SafeAreaView from '../components/SafeAreaView';
 
 import { useApp } from '../context/appcontext';
 import { LEGAL_DOCUMENTS, type LegalDocument } from '../data/legalContent';
-import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
 
 // Ouvre directement le bon document selon la route d'entrée (/cgu,
 // /confidentialite, /mentions-legales, /avertissement-medical, /legal).
@@ -56,15 +56,10 @@ export default function LegalScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <View style={styles.header}>
-          <BackButton />
-
-          <View style={styles.headerText}>
-            <Text style={styles.eyebrow}>{head.eyebrow}</Text>
-            <Text style={styles.title}>{(wo && activeDoc.titleWo) || activeDoc.title}</Text>
-            <Text style={styles.subtitle}>{(wo && activeDoc.updatedWo) || activeDoc.updated}</Text>
-          </View>
-        </View>
+        <ScreenHeader
+          title={(wo && activeDoc.titleWo) || activeDoc.title}
+          subtitle={(wo && activeDoc.updatedWo) || activeDoc.updated}
+        />
 
         {/* Sélecteur des 4 documents */}
         <ScrollView

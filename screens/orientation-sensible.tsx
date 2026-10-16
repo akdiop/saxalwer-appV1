@@ -6,7 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useApp, type SensitiveOrientationLevel } from '../context/appcontext';
 import { newInstanceId, trackEvent } from '../lib/datalab';
-import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
 
 type Step = 1 | 2 | 3 | 4 | 5;
 
@@ -388,17 +388,11 @@ export default function OrientationSensiblePage() {
   return (
     <SafeAreaView style={styles.safe}>
       <ScrollView ref={scrollRef} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <View style={styles.header}>
-          {step < 5 ? (
-            <BackButton onPress={() => (step === 1 ? router.back() : setStep((step - 1) as Step))} />
-          ) : null}
-          <View style={{ flex: 1 }}>
-            <Text style={styles.title}>{wo ? 'Jubluwaay bu nëbbu' : 'Orientation sensible'}</Text>
-            <Text style={styles.subtitle}>
-              {step < 5 ? (wo ? `Etape ${step}/4` : `Étape ${step}/4`) : (wo ? 'Jeexal' : 'Terminé')}
-            </Text>
-          </View>
-        </View>
+        <ScreenHeader
+          onBack={step < 5 ? () => (step === 1 ? router.back() : setStep((step - 1) as Step)) : null}
+          title={wo ? 'Jubluwaay bu nëbbu' : 'Orientation sensible'}
+          subtitle={step < 5 ? (wo ? `Etape ${step}/4` : `Étape ${step}/4`) : (wo ? 'Jeexal' : 'Terminé')}
+        />
 
         {step < 5 ? (
         <>

@@ -14,7 +14,7 @@ import { useDataBackup } from '../hooks/useDataBackup';
 import { getAnonUserId } from '../lib/supabase';
 import { shortUserId } from '../utils/shortId';
 import { confirmAction, notify } from '../utils/confirm';
-import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
 import { SOFT_CHOICES } from '../utils/softWords';
 
 type NotifKey = 'cycles' | 'contraception' | 'dailyTip' | 'predictive';
@@ -161,11 +161,11 @@ export default function ParametresScreen() {
     <SafeAreaView style={styles.safe}>
       <View style={{ flex: 1 }}>
         <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-          <View style={styles.header}>
-            <BackButton onPress={() => (router.canGoBack() ? router.back() : router.replace('/' as never))} />
-            <Ionicons name="settings-outline" size={24} color={colors.deepGreen} />
-            <Text style={styles.title}>{wo ? 'Paramètres yi' : 'Paramètres'}</Text>
-          </View>
+          <ScreenHeader
+            onBack={() => (router.canGoBack() ? router.back() : router.replace('/' as never))}
+            title={wo ? 'Paramètres yi' : 'Paramètres'}
+            subtitle={wo ? 'Sa app, ci sa yoon' : 'Ton app, à ta façon'}
+          />
 
           <Section title={wo ? 'Sutura ak kaarange' : 'Confidentialité et sécurité'}>
             <Row

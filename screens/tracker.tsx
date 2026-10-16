@@ -21,7 +21,7 @@ import { ARTICLES } from '../data/articles';
 import { MYTHS_REALITIES } from '../data/mythsRealities';
 import { usePredictiveNotifications } from '../hooks/usepredictivenotification';
 import { getNextPeriodDate, getPredictedOvulationDate, isOvulationDay as isOvulationDayShared } from '../utils/cyclePredictions';
-import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
 import { useSoftWords } from '../hooks/useSoftWords';
 
 const BASE = {
@@ -673,11 +673,11 @@ export default function TrackerScreen() {
     <SafeAreaView style={styles.safe}>
       <ScrollView contentContainerStyle={styles.scroll}>
         <View style={styles.headerRow}>
-          <BackButton />
-          <View style={{ flex: 1 }}>
-            <Text style={styles.title}>{wo ? 'Suivi Cycle' : 'Suivi du Cycle'}</Text>
-            <Text style={styles.subtitle}>{wo ? 'Sa boussole bu biir' : 'Ta boussole intérieure'}</Text>
-          </View>
+          <ScreenHeader
+            style={{ flex: 1 }}
+            title={wo ? 'Suivi cycle' : 'Mon cycle'}
+            subtitle={wo ? 'Sa boussole bu biir' : 'Ta boussole intérieure'}
+          />
           <Pressable
             style={styles.settingsBtn}
             onPress={() => router.push('/calendrier' as never)}

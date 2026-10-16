@@ -15,7 +15,7 @@ import SensitiveContent from '../components/SensitiveContent';
 import { useApp } from '../context/appcontext';
 import { SUPPORT_ARTICLES, VBG_EMERGENCY } from '../data/vbgContent';
 import { notify } from '../utils/confirm';
-import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
 
 const COLORS = {
   beige: '#F5F1E6',
@@ -52,18 +52,12 @@ export default function SoutienScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <View style={styles.header}>
-          <BackButton />
-          <View style={styles.headerText}>
-            <Text style={styles.eyebrow}>{wo ? 'Ndimbal & déglu' : 'Soutien & écoute'}</Text>
-            <Text style={styles.title}>{wo ? 'Doo ci sa bopp' : "Tu n'es pas seule"}</Text>
-            <Text style={styles.subtitle}>
-              {wo
-                ? 'Xibaar, déglu ak jubluwaay, ci sutura bu wóor. SaxalWér du la àtte te wuutewul benn doktoor.'
-                : 'Information, écoute et orientation, en toute confidentialité. SaxalWér ne juge pas et ne remplace pas une professionnelle de santé.'}
-            </Text>
-          </View>
-        </View>
+        <ScreenHeader title={wo ? 'Doo ci sa bopp' : "Tu n'es pas seule"} subtitle={wo ? 'Ndimbal & déglu' : 'Soutien & écoute'} />
+        <Text style={styles.subtitle}>
+          {wo
+            ? 'Xibaar, déglu ak jubluwaay, ci sutura bu wóor. SaxalWér du la àtte te wuutewul benn doktoor.'
+            : 'Information, écoute et orientation, en toute confidentialité. SaxalWér ne juge pas et ne remplace pas une professionnelle de santé.'}
+        </Text>
 
         {/* Bloc urgence VBG */}
         <View style={styles.emergencyCard}>

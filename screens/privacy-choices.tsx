@@ -15,7 +15,7 @@ import {
 } from '../lib/datalab';
 import { confirmAction } from '../utils/confirm';
 import { isPolicyConsentActive, loadPolicyConsent, setPolicyConsent, type PolicyConsent } from '../utils/policyConsent';
-import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
 
 // Textes wolof : à faire relire par une locutrice native avant diffusion large.
 const T = {
@@ -149,10 +149,7 @@ export default function PrivacyChoicesScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content}>
-        <View style={styles.header}>
-          <BackButton />
-          <Text style={styles.title}>{t(T.title)}</Text>
-        </View>
+        <ScreenHeader title={t(T.title)} />
         <Text style={styles.intro}>{t(T.intro)}</Text>
 
         <View style={styles.card}>

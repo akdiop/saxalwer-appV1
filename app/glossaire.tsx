@@ -16,7 +16,7 @@ import { submitGlossarySuggestion } from '../utils/glossarySuggestions';
 import { consumePendingGlossaryTerm } from '../utils/pendingGlossaryTerm';
 import { isNewContent } from '../utils/newContent';
 import { earnSeeds } from '../utils/seedsEvents';
-import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
 
 const COLORS = {
   bg: '#F5F1E6',
@@ -390,17 +390,12 @@ export default function GlossaireScreen() {
           setActiveLetter(current);
         }}
       >
-        <View style={styles.header}>
-          <BackButton />
-          <View style={styles.headerText}>
-            <Text style={styles.title}>{wo ? 'Baatuwaay yi' : 'Glossaire'}</Text>
-            <Text style={styles.subtitle}>
-              {wo
-                ? 'Dégg ay wax yu am solo ci santé sexuelle ak reproductive.'
-                : 'Les mots utiles, expliqués dans un langage plus simple et plus apaisé.'}
-            </Text>
-          </View>
-        </View>
+        <ScreenHeader title={wo ? 'Baatuwaay yi' : 'Glossaire'} subtitle={wo ? 'Baat yu am solo, leeral' : 'Les mots utiles, expliqués'} />
+        <Text style={styles.subtitle}>
+          {wo
+            ? 'Dégg ay wax yu am solo ci santé sexuelle ak reproductive.'
+            : 'Les mots utiles, expliqués dans un langage plus simple et plus apaisé.'}
+        </Text>
 
         <View style={styles.heroCard}>
           <Text style={styles.heroEyebrow}>{wo ? 'Yoon ngir jàng' : 'Repères de lecture'}</Text>

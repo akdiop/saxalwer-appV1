@@ -20,7 +20,7 @@ import { colors } from '../constants/colors';
 import { CONTRACEPTION_METHODS } from '../constants/contraceptionMethods';
 import { LIFE_SITUATION_OPTIONS } from '../constants/lifeSituations';
 import { useApp, type LifeSituation } from '../context/appcontext';
-import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
 
 if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
   UIManager.setLayoutAnimationEnabledExperimental(true);
@@ -323,14 +323,11 @@ function EditProfileContent() {
     <SafeAreaView style={styles.safe}>
       <View style={styles.root}>
         <View style={styles.header}>
-          <BackButton />
-
-          <View style={styles.headerTitleWrap}>
-            <Text style={styles.headerTitle}>{wo ? 'Soppi sa profil' : 'Modifier Mon Profil'}</Text>
-            <Text style={styles.headerSubtitle}>
-              {wo ? 'Sa xibaarkat' : 'Tes informations personnelles'}
-            </Text>
-          </View>
+          <ScreenHeader
+            style={{ flex: 1 }}
+            title={wo ? 'Soppi sa profil' : 'Modifier mon profil'}
+            subtitle={wo ? 'Sa xibaarkat' : 'Tes informations personnelles'}
+          />
 
           <Pressable
             style={[styles.headerSaveBtn, saved && styles.headerSaveBtnSaved]}

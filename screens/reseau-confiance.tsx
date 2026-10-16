@@ -4,7 +4,7 @@ import React from 'react';
 import { Linking, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import SafeAreaView from '../components/SafeAreaView';
 
-import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
 import { colors } from '../constants/colors';
 import { useApp } from '../context/appcontext';
 import { useSecureCollection } from '../hooks/useSecureCollection';
@@ -63,8 +63,7 @@ export default function ReseauConfianceScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-        <BackButton />
-        <Text style={styles.title}>{wo ? 'Sama mbooloo mu ma wóolu' : 'Mon réseau de confiance'}</Text>
+        <ScreenHeader title={wo ? 'Sama mbooloo mu ma wóolu' : 'Mon réseau de confiance'} />
         <Text style={styles.subtitle}>
           {wo
             ? `Ba ${MAX_TRUSTED_CONTACTS} nit yu la wóolu, ngir woo leen walla yónnee leen bataaxal ci benn yoon. Dañuy des ci sa téléphone rekk.`

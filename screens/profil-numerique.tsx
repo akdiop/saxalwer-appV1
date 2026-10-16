@@ -12,7 +12,7 @@ import SafeAreaView from '../components/SafeAreaView';
 import { useApp } from '../context/appcontext';
 import { computeDigitalAutonomy } from '../lib/scoring/digitalAutonomy';
 import { computeSocioCultural } from '../lib/scoring/socioCultural';
-import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
 
 const COLORS = {
   beige: '#F5F1E6',
@@ -62,18 +62,12 @@ export default function ProfilNumeriqueScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <View style={styles.header}>
-          <BackButton />
-          <View style={styles.headerText}>
-            <Text style={styles.eyebrow}>{wo ? 'Sama profil' : 'Mon profil'}</Text>
-            <Text style={styles.title}>{wo ? 'Bopp-sa-bopp & xew-xew' : 'Autonomie & contexte'}</Text>
-            <Text style={styles.subtitle}>
-              {wo
-                ? 'Xibaar yii dañuy jëfandikoo rekk ngir yeggale sa jëfandikukat. Ñu koy limtee ci sa telefon rekk, ñu duñu ko yónnee fenn.'
-                : 'Ces repères servent uniquement à adapter ton expérience. Ils sont calculés sur ton appareil et ne sont jamais transmis.'}
-            </Text>
-          </View>
-        </View>
+        <ScreenHeader title={wo ? 'Bopp-sa-bopp & xew-xew' : 'Autonomie & contexte'} subtitle={wo ? 'Sama profil' : 'Mon profil'} />
+        <Text style={styles.subtitle}>
+          {wo
+            ? 'Xibaar yii dañuy jëfandikoo rekk ngir yeggale sa jëfandikukat. Ñu koy limtee ci sa telefon rekk, ñu duñu ko yónnee fenn.'
+            : 'Ces repères servent uniquement à adapter ton expérience. Ils sont calculés sur ton appareil et ne sont jamais transmis.'}
+        </Text>
 
         {/* Autonomie numérique */}
         <View style={styles.card}>

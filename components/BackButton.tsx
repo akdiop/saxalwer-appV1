@@ -49,9 +49,9 @@ export default function BackButton({ onPress, variant = 'default', style }: Prop
 
 const styles = StyleSheet.create({
   button: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
+    width: 48,
+    height: 48,
+    borderRadius: 24,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.deepGreen,

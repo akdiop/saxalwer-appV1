@@ -3,7 +3,7 @@ import { useRouter } from 'expo-router';
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
 import SafeAreaView from '../components/SafeAreaView';
 import { colors } from '../constants/colors';
 import { useApp } from '../context/appcontext';
@@ -26,8 +26,7 @@ export default function MesParcoursScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content}>
-        <BackButton />
-        <Text style={styles.title}>{wo ? 'Sama yoon yi' : 'Mes parcours'}</Text>
+        <ScreenHeader title={wo ? 'Sama yoon yi' : 'Mes parcours'} />
         <Text style={styles.subtitle}>
           {wo
             ? 'Benn yoon ci benn jamono ci dund gi : li nga wara xam, ay digal ak kañ nga wara dem seetlu.'

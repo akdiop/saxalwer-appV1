@@ -4,7 +4,7 @@ import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import SafeAreaView from '../components/SafeAreaView';
 
-import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
 import { colors } from '../constants/colors';
 import { useApp } from '../context/appcontext';
 import { useSeeds } from '../context/SeedsContext';
@@ -39,8 +39,7 @@ export default function ApprentissageScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content}>
-        <BackButton />
-        <Text style={styles.title}>{wo ? 'Sama njàng' : 'Mon apprentissage'}</Text>
+        <ScreenHeader title={wo ? 'Sama njàng' : 'Mon apprentissage'} />
         <Text style={styles.subtitle}>
           {wo
             ? 'Li nga jàng, li nga xam : dafay des fii, ci sa téléphone, ngir nga mën a dellu ci saa su la neexee.'

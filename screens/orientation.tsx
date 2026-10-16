@@ -5,7 +5,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useApp } from '../context/appcontext';
 import { newInstanceId, trackEvent } from '../lib/datalab';
-import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
 
 type SectionId = 'profil' | 'sante' | 'habitudes' | 'relationnel' | 'priorites';
 
@@ -270,13 +270,11 @@ export default function OrientationPage() {
   return (
     <SafeAreaView style={styles.safe}>
       <ScrollView ref={scrollRef} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <View style={styles.header}>
-          <BackButton onPress={back} />
-          <View style={{ flex: 1 }}>
-            <Text style={styles.title}>{wo ? 'Jubluwaay' : 'Orientation'}</Text>
-            <Text style={styles.subtitle}>{wo ? `${completion}% jeex` : `${completion}% complété`}</Text>
-          </View>
-        </View>
+        <ScreenHeader
+          onBack={back}
+          title={wo ? 'Jubluwaay' : 'Orientation'}
+          subtitle={wo ? `${completion}% jeex` : `${completion}% complété`}
+        />
 
         <View style={styles.progressWrap}>
           <View style={[styles.progressInner, { width: `${completion}%` }]} />

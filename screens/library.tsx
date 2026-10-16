@@ -22,7 +22,7 @@ import { ageRangeMatches, pickFeaturedArticle } from '../utils/featuredArticle';
 import { isNewContent } from '../utils/newContent';
 import NewBadge from '../components/NewBadge';
 import { normalizeSearchText } from '../utils/normalizeSearchText';
-import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
 import { useSoftWords } from '../hooks/useSoftWords';
 
 const BASE = {
@@ -307,13 +307,8 @@ export default function LibraryScreen() {
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"
       >
-        <View style={styles.header}>
-          <BackButton />
-          <View style={styles.headerText}>
-            <Text style={styles.headerTitle}>{wo ? 'Jàngale yi' : 'Bibliothèque'}</Text>
-            <Text style={styles.headerSub}>{introCopy}</Text>
-          </View>
-        </View>
+        <ScreenHeader title={wo ? 'Jàngale yi' : 'Bibliothèque'} subtitle={wo ? 'Jàng ci sa yoon' : 'Lire à ton rythme'} />
+        <Text style={styles.headerSub}>{introCopy}</Text>
 
         <View style={styles.summaryCard}>
           <Text style={styles.summaryEyebrow}>{wo ? 'Bibliothèque bu sutura' : 'Bibliothèque sensible'}</Text>

@@ -18,7 +18,7 @@ import SafeAreaView from '../components/SafeAreaView';
 import { colors } from '@/constants/colors';
 
 import { useApp } from '../context/appcontext';
-import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
 
 type FaqQuestion = {
   q: string;
@@ -602,18 +602,10 @@ export default function FAQScreen() {
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.headerWrap}>
-          <View style={styles.headerRow}>
-            <BackButton />
-
-            <View style={styles.headerTextWrap}>
-              <Text style={styles.headerTitle}>
-                {lang === 'wo' ? 'Laaj yi gën a jàppante' : 'Questions Fréquentes'}
-              </Text>
-              <Text style={styles.headerSubtitle}>
-                {lang === 'wo' ? 'Yit-yit ak réponses' : 'Trouvez vos réponses'}
-              </Text>
-            </View>
-          </View>
+          <ScreenHeader
+            title={lang === 'wo' ? 'Laaj yi gën a jàppante' : 'Questions fréquentes'}
+            subtitle={lang === 'wo' ? 'Yit-yit ak réponses' : 'Trouve tes réponses'}
+          />
         </View>
 
         <View style={styles.body}>

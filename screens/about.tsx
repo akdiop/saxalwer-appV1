@@ -16,7 +16,7 @@ import SafeAreaView from '../components/SafeAreaView';
 import BecomePartner from '../components/BecomePartner';
 import ScienceSection from '../components/ScienceSection';
 import { useApp } from '../context/appcontext';
-import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
 
 const BASE = {
   beige: '#F5F1E6',
@@ -222,16 +222,11 @@ export default function AboutScreen() {
         >
           <View style={[styles.pageInner, isWide && styles.pageInnerWide]}>
             <View style={[styles.header, isCompact && styles.headerCompact]}>
-              <BackButton />
-
-              <View style={styles.headerTextWrap}>
-                <Text style={[styles.headerTitle, isCompact && styles.headerTitleCompact]}>
-                  {wo ? 'Ci biir SaxalWér' : 'À propos'}
-                </Text>
-                <Text style={[styles.headerSubtitle, isCompact && styles.headerSubtitleCompact]}>
-                  {wo ? 'Naka ñu jëfandikoo, naka ñu defar' : 'Notre méthodologie de co-conception'}
-                </Text>
-              </View>
+              <ScreenHeader
+                style={{ flex: 1 }}
+                title={wo ? 'Ci biir SaxalWér' : 'À propos'}
+                subtitle={wo ? 'Naka ñu jëfandikoo, naka ñu defar' : 'Notre méthodologie de co-conception'}
+              />
 
               <View style={[styles.headerActionsRow, isCompact && styles.headerActionsRowCompact]}>
                 <Pressable
