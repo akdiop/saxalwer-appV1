@@ -63,6 +63,7 @@ import {
     getSensitiveLocationTags,
 } from '../utils/sensitiveOrientation';
 import BackButton from '../components/BackButton';
+import { useSoftWords } from '../hooks/useSoftWords';
 
 const QUICK_ACTIONS: {
   route: string;
@@ -1957,6 +1958,7 @@ export default function ChatScreen() {
   } = useApp();
   const wo = language === 'wo';
   const keyboardOpen = useWebKeyboardOpen();
+  const soft = useSoftWords();
   const { declaredSymptoms, addDeclaredSymptom, savedQuestions, addQuestion } = useActionTracking();
   const lifeStage = inferLifeStage(personalization, lifeSituation, selectedGoals);
   const chipCategories = React.useMemo(
@@ -4055,7 +4057,8 @@ export default function ChatScreen() {
                         />
                       ) : (
                         <Text style={[styles.messageText, isUser ? styles.messageTextUser : styles.messageTextBot]}>
-                          {message.text}
+                          {/* Mots doux : seulement les réponses de l'assistante. */}
+                          {isUser ? message.text : soft(message.text)}
                         </Text>
                       )}
                     </View>

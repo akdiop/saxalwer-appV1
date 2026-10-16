@@ -18,6 +18,7 @@ import { TRUSTED_CONTACTS_KEY } from '@/utils/trustedContacts';
 import { POLICY_CONSENT_KEY } from '@/utils/policyConsent';
 import { deleteAllVoiceNotes } from '@/utils/voiceNotes';
 import * as ExpoCrypto from 'expo-crypto';
+import type { SoftChoice } from '@/utils/softWords';
 import {
 	NO_ATTEMPTS,
 	hashLockCode,
@@ -279,6 +280,8 @@ export interface AppState {
 	discreteModeManual: boolean | null; // null = auto, true/false = manuel
 	quickHideActive: boolean;
 	quickHideRequireCode: boolean;
+	/** Mode « Mots doux » : expression choisie à la place de « règles » (utils/softWords). */
+	softWords: SoftChoice;
 	biometricUnlockEnabled: boolean;
 	mythsAnswered: number[];
 	fichesRead: number[];
@@ -321,6 +324,7 @@ export interface AppContextType extends AppState {
 	toggleOralMode: () => void;
 	setQuickHideActive: (active: boolean) => void;
 	setQuickHideRequireCode: (value: boolean) => void;
+	setSoftWords: (choice: SoftChoice) => void;
 	/** Vérifie le code (soumis à la limitation des essais). */
 	verifyAppLockCode: (code: string) => Promise<boolean>;
 	recordMythAnswer: (id: number) => void;
@@ -504,6 +508,7 @@ const defaultState: AppState = {
 	discreteModeManual: null, // null = auto, true/false = manuel
 	quickHideActive: false,
 	quickHideRequireCode: false,
+	softWords: 'vrai',
 	biometricUnlockEnabled: false,
 	mythsAnswered: [],
 	fichesRead: [],
@@ -1158,6 +1163,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 	const toggleOralMode = () => setState((prev) => ({ ...prev, oralMode: !prev.oralMode }));
 	const setQuickHideActive = (active: boolean) =>
 		setState((prev) => ({ ...prev, quickHideActive: active }));
+	const setSoftWords = (choice: SoftChoice) => setState((prev) => ({ ...prev, softWords: choice }));
 	const setQuickHideRequireCode = (value: boolean) =>
 		setState((prev) => ({ ...prev, quickHideRequireCode: value }));
 	// Chaque nouvelle réponse de quiz rapporte des graines (une fois par question, plafond par jour).
@@ -1701,6 +1707,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 				setState((prev) => ({ ...prev, biometricUnlockEnabled: !prev.biometricUnlockEnabled })),
 			setQuickHideActive,
 			setQuickHideRequireCode,
+			setSoftWords,
 			verifyAppLockCode: checkLockCode,
 			recordMythAnswer,
 			recordFicheRead,

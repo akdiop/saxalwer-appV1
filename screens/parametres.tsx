@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Linking, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 
 import AppLockSheet from '../components/AppLockSheet';
+import SoftWordsSheet from '../components/SoftWordsSheet';
 import NotificationCategoryCard, { NotificationFrequency } from '../components/profile/NotificationCategoryCard';
 import SafeAreaView from '../components/SafeAreaView';
 import { colors } from '../constants/colors';
@@ -14,6 +15,7 @@ import { getAnonUserId } from '../lib/supabase';
 import { shortUserId } from '../utils/shortId';
 import { confirmAction, notify } from '../utils/confirm';
 import BackButton from '../components/BackButton';
+import { SOFT_CHOICES } from '../utils/softWords';
 
 type NotifKey = 'cycles' | 'contraception' | 'dailyTip' | 'predictive';
 
@@ -99,6 +101,7 @@ export default function ParametresScreen() {
     toggleOralMode,
     experienceMode,
     setExperienceMode,
+    softWords,
     appLockEnabled,
     notificationPreferences,
     setNotificationPreferences,
@@ -109,6 +112,7 @@ export default function ParametresScreen() {
   const { handleExportData, handleImportData } = useDataBackup(wo);
 
   const [lockOpen, setLockOpen] = useState(false);
+  const [softOpen, setSoftOpen] = useState(false);
   // /parametres?code=1 (suggestion de l'accueil) ouvre directement le code.
   const { code } = useLocalSearchParams<{ code?: string }>();
   useEffect(() => {
@@ -223,6 +227,12 @@ export default function ParametresScreen() {
                   label={wo ? 'Mode woyof' : 'Mode simplifié'}
                 />
               }
+            />
+            <Row
+              icon="leaf-outline"
+              title={wo ? 'Baat yu woyof' : 'Mots doux'}
+              subtitle={SOFT_CHOICES.find((choice) => choice.id === softWords)?.fr ?? ''}
+              onPress={() => setSoftOpen(true)}
             />
             <Row
               icon="headset-outline"
@@ -364,6 +374,7 @@ export default function ParametresScreen() {
         </ScrollView>
 
         <AppLockSheet open={lockOpen} onClose={() => setLockOpen(false)} wo={wo} />
+        <SoftWordsSheet open={softOpen} onClose={() => setSoftOpen(false)} wo={wo} />
       </View>
     </SafeAreaView>
   );

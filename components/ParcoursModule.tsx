@@ -7,6 +7,7 @@ import BackButton from './BackButton';
 import SafeAreaView from './SafeAreaView';
 import { colors } from '../constants/colors';
 import { useApp } from '../context/appcontext';
+import { useSoftWords } from '../hooks/useSoftWords';
 
 // Espace insécable avant « ? ! : ; » : évite un « ? » seul en début de ligne.
 const nbsp = (text: string) => text.replace(/ ([?!:;])/g, '\u00A0$1');
@@ -43,14 +44,15 @@ type Props = {
 export default function ParcoursModule({ titleFr, titleWo, subtitleFr, subtitleWo, sections }: Props) {
   const { language } = useApp();
   const wo = language === 'wo';
+  const soft = useSoftWords();
   const [open, setOpen] = React.useState<string | null>(sections[0]?.id ?? null);
 
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content}>
         <BackButton />
-        <Text style={styles.title}>{wo ? titleWo : titleFr}</Text>
-        <Text style={styles.subtitle}>{wo ? subtitleWo : subtitleFr}</Text>
+        <Text style={styles.title}>{wo ? titleWo : soft(titleFr)}</Text>
+        <Text style={styles.subtitle}>{wo ? subtitleWo : soft(subtitleFr)}</Text>
 
         {sections.map((section) => (
           <ParcoursSectionCard
@@ -84,6 +86,9 @@ export function ParcoursSectionCard({
   const router = useRouter();
   const { language } = useApp();
   const wo = language === 'wo';
+  // Mots doux, sauf dans l'encadré « quand consulter » (vrais mots).
+  const softWords = useSoftWords();
+  const soft = (text: string) => (section.alert ? text : softWords(text));
   return (
     <View style={[styles.card, section.alert && styles.cardAlert]}>
       <Pressable onPress={onToggle} style={styles.head} accessibilityRole="button" accessibilityState={{ expanded }}>
@@ -94,7 +99,7 @@ export function ParcoursSectionCard({
             color={section.alert ? colors.terracotta : colors.deepGreen}
           />
         </View>
-        <Text style={styles.topic}>{nbsp(wo ? section.wo : section.fr)}</Text>
+        <Text style={styles.topic}>{nbsp(wo ? section.wo : soft(section.fr))}</Text>
         <Feather name={expanded ? 'chevron-up' : 'chevron-down'} size={20} color={colors.mutedText} />
       </Pressable>
       {expanded ? (
@@ -102,7 +107,7 @@ export function ParcoursSectionCard({
           {(wo ? section.pointsWo : section.pointsFr).map((point) => (
             <View key={point} style={styles.point}>
               <View style={[styles.bullet, section.alert && styles.bulletAlert]} />
-              <Text style={styles.pointText}>{point}</Text>
+              <Text style={styles.pointText}>{wo ? point : soft(point)}</Text>
             </View>
           ))}
           {section.links?.map((link) => (
@@ -112,7 +117,7 @@ export function ParcoursSectionCard({
               style={styles.link}
               accessibilityRole="button"
             >
-              <Text style={styles.linkText}>{wo ? link.wo : link.fr}</Text>
+              <Text style={styles.linkText}>{wo ? link.wo : soft(link.fr)}</Text>
               <Feather name="arrow-right" size={16} color={colors.copper} />
             </Pressable>
           ))}

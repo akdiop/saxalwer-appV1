@@ -7,12 +7,14 @@ import BackButton from '../components/BackButton';
 import SafeAreaView from '../components/SafeAreaView';
 import { colors } from '../constants/colors';
 import { useApp } from '../context/appcontext';
+import { useSoftWords } from '../hooks/useSoftWords';
 import { PARCOURS_CATALOG, recommendedParcours } from '../data/parcoursCatalog';
 
 export default function MesParcoursScreen() {
   const router = useRouter();
   const { language, lifeSituation, selectedAge, userProfile, selectedNeeds } = useApp();
   const wo = language === 'wo';
+  const soft = useSoftWords();
   const recommended = recommendedParcours({
     lifeSituation: lifeSituation,
     selectedAge,
@@ -48,8 +50,8 @@ export default function MesParcoursScreen() {
                 {isRecommended ? (
                   <Text style={styles.badge}>{wo ? 'Ngir yaw' : 'Pour toi'}</Text>
                 ) : null}
-                <Text style={styles.cardTitle}>{wo ? entry.wo : entry.fr}</Text>
-                <Text style={styles.cardDesc}>{wo ? entry.descWo : entry.descFr}</Text>
+                <Text style={styles.cardTitle}>{wo ? entry.wo : soft(entry.fr)}</Text>
+                <Text style={styles.cardDesc}>{wo ? entry.descWo : soft(entry.descFr)}</Text>
               </View>
               <MaterialCommunityIcons name="chevron-right" size={22} color={colors.copper} />
             </Pressable>

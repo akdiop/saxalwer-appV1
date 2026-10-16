@@ -22,6 +22,7 @@ import { MYTHS_REALITIES } from '../data/mythsRealities';
 import { usePredictiveNotifications } from '../hooks/usepredictivenotification';
 import { getNextPeriodDate, getPredictedOvulationDate, isOvulationDay as isOvulationDayShared } from '../utils/cyclePredictions';
 import BackButton from '../components/BackButton';
+import { useSoftWords } from '../hooks/useSoftWords';
 
 const BASE = {
   beige: '#F5F1E6',
@@ -330,6 +331,7 @@ function PhaseIcon({ icon, iconSet, color, size = 20 }: { icon: string; iconSet:
 
 export default function TrackerScreen() {
   const router = useRouter();
+  const soft = useSoftWords();
   const { cycleData, updateCycleData, language, discreteMode, lifeSituation, userProfile, updateUserProfile } =
     useApp();
   usePredictiveNotifications();
@@ -391,7 +393,7 @@ export default function TrackerScreen() {
   const fertilityBadge = useMemo(() => {
     switch (currentPhase?.id) {
       case 'menstruation':
-        return { label: wo ? 'Bésu règles' : 'Règles', color: BASE.terracotta };
+        return { label: wo ? 'Bésu règles' : soft('Règles'), color: BASE.terracotta };
       case 'ovulation':
         return { label: wo ? 'Fécondité bu gëna réy' : 'Fécondité élevée', color: BASE.gold };
       case 'folliculaire':
@@ -651,7 +653,7 @@ export default function TrackerScreen() {
     if (lifeSituation === 'postpartum') {
       return wo
         ? 'Ginnaaw wasin, sa règles mën naa yàgg ba dellusi. Topp lu jëkk ni nga yëg.'
-        : 'Après l’accouchement, tes règles peuvent mettre plusieurs mois à revenir. Suis surtout comment tu te sens.';
+        : soft('Après l’accouchement, tes règles peuvent mettre plusieurs mois à revenir. Suis surtout comment tu te sens.');
     }
 
     return null;
@@ -741,14 +743,14 @@ export default function TrackerScreen() {
                       ? daysUntilNextPeriod <= 0
                         ? wo
                           ? 'Règles yu ëllëg yi : tey'
-                          : "Prochaines règles : aujourd'hui"
+                          : soft("Prochaines règles : aujourd'hui")
                         : daysUntilNextPeriod === 1
                           ? wo
                             ? 'Règles yu ëllëg yi : suba'
-                            : 'Prochaines règles : demain'
+                            : soft('Prochaines règles : demain')
                           : wo
                             ? `Règles yu ëllëg yi : ci ${daysUntilNextPeriod} fan (${formatShortDate(nextPeriodDate)})`
-                            : `Prochaines règles : dans ${daysUntilNextPeriod} jours (${formatShortDate(nextPeriodDate)})`
+                            : soft(`Prochaines règles : dans ${daysUntilNextPeriod} jours (${formatShortDate(nextPeriodDate)})`)
                       : undefined
                   }
                   editLabel={wo ? 'Soppi' : 'Modifier'}
@@ -815,7 +817,7 @@ export default function TrackerScreen() {
                   <Text style={styles.promptDesc}>
                     {wo
                       ? 'Won bésu sa règles yu mujj ngir suivi bu jëm ci yow.'
-                      : 'Indique la date de tes dernières règles pour un suivi personnalisé.'}
+                      : soft('Indique la date de tes dernières règles pour un suivi personnalisé.')}
                   </Text>
                 </View>
                 <Pressable
@@ -890,12 +892,12 @@ export default function TrackerScreen() {
                           accessibilityRole="button"
                           accessibilityLabel={
                             isPeriodDay
-                              ? `Retirer le ${day.getDate()} des jours de règles`
+                              ? soft(`Retirer le ${day.getDate()} des jours de règles`)
                               : isPredictedOvulation
                                 ? `${day.getDate()} : prévision du jour de l'ovulation`
                                 : isFertileDay
                                   ? `${day.getDate()} : jour prévu dans la fenêtre fertile`
-                                  : `Marquer le ${day.getDate()} comme jour de règles`
+                                  : soft(`Marquer le ${day.getDate()} comme jour de règles`)
                           }
                         >
                           <Text
@@ -917,7 +919,7 @@ export default function TrackerScreen() {
               <Text style={styles.calendarHint}>
                 {wo
                   ? 'Bësal benn bés ngir won walla wàññi bés yu sonn.'
-                  : 'Touche un jour pour le marquer (ou le retirer) comme jour de règles.'}
+                  : soft('Touche un jour pour le marquer (ou le retirer) comme jour de règles.')}
               </Text>
               {isCycleConfigured && predictedOvulationDateKey ? (
                 <View style={styles.ovulationLegendRow}>
@@ -936,7 +938,7 @@ export default function TrackerScreen() {
                 <Text style={styles.cardTitle}>{wo ? 'Résumé bu sa cycle' : 'Résumé de ton cycle'}</Text>
                 <View style={styles.statsList}>
                   <View style={styles.statsRow}>
-                    <Text style={styles.statsLabel}>{wo ? 'Diirub règles yu mujj' : 'Durée des dernières règles'}</Text>
+                    <Text style={styles.statsLabel}>{wo ? 'Diirub règles yu mujj' : soft('Durée des dernières règles')}</Text>
                     <View style={styles.statsValueWrap}>
                       <Text style={styles.statsValue}>
                         {wo ? `${cycleStats.lastPeriodLength} bés` : `${cycleStats.lastPeriodLength} jours`}
@@ -1052,7 +1054,7 @@ export default function TrackerScreen() {
                       <Text style={styles.timelineNextText}>
                         {wo
                           ? `Règles yu ñëw : ${formatShortDate(nextPeriodDate)}`
-                          : `Prochaines règles prévues : ${formatShortDate(nextPeriodDate)}`}
+                          : soft(`Prochaines règles prévues : ${formatShortDate(nextPeriodDate)}`)}
                       </Text>
                     </View>
                   ) : null}
@@ -1329,7 +1331,7 @@ export default function TrackerScreen() {
         <View style={styles.modalBg}>
           <View style={styles.periodCard}>
             <Text style={styles.cardTitle}>
-              {wo ? 'Bésu tàmbali sa règles yu mujj' : 'Date de début de tes dernières règles'}
+              {wo ? 'Bésu tàmbali sa règles yu mujj' : soft('Date de début de tes dernières règles')}
             </Text>
             <View style={styles.monthPickerHeader}>
               <Pressable

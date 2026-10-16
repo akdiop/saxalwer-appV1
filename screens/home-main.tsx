@@ -25,6 +25,7 @@ import { setPendingGlossaryTerm } from '../utils/pendingGlossaryTerm';
 import { getSituationTheme } from '../utils/situationAdaptation';
 import { getContextualMessage } from '../utils/situationMessages';
 import { speak as speakFluent, stopSpeech } from '../utils/speech';
+import { useSoftWords } from '../hooks/useSoftWords';
 
 const BASE = {
   beige: '#F5F1E6',
@@ -675,6 +676,7 @@ export default function HomeMainScreen() {
   // Mode simplifié : mêmes rubriques, éléments agrandis, sections redondantes
   // avec l'accès rapide masquées.
   const guided = experienceMode === 'guide';
+  const soft = useSoftWords();
 
   // Accès rapide vide tant que l'utilisatrice n'a rien choisi : une carte
   // l'invite à choisir ses raccourcis. Le mode simplifié garde des raccourcis
@@ -1143,10 +1145,10 @@ export default function HomeMainScreen() {
             </View>
             <View style={{ flex: 1 }}>
               <Text style={styles.communityBannerTitle}>
-                {language === 'wo' ? recommendedModule.wo : recommendedModule.fr}
+                {language === 'wo' ? recommendedModule.wo : soft(recommendedModule.fr)}
               </Text>
               <Text style={styles.communityBannerText}>
-                {language === 'wo' ? recommendedModule.descWo : recommendedModule.descFr}
+                {language === 'wo' ? recommendedModule.descWo : soft(recommendedModule.descFr)}
               </Text>
             </View>
             <MaterialCommunityIcons name="chevron-right" size={22} color={BASE.copper} />

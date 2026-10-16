@@ -23,6 +23,7 @@ import { isNewContent } from '../utils/newContent';
 import NewBadge from '../components/NewBadge';
 import { normalizeSearchText } from '../utils/normalizeSearchText';
 import BackButton from '../components/BackButton';
+import { useSoftWords } from '../hooks/useSoftWords';
 
 const BASE = {
   bg: '#F5F1E6',
@@ -90,6 +91,7 @@ function ArticleRow({
   onNavigate: () => void;
   realReaders?: number;
 }) {
+  const soft = useSoftWords();
   return (
     <Pressable onPress={onNavigate} style={styles.articleCard}>
       <View style={styles.articleTop}>
@@ -116,8 +118,8 @@ function ArticleRow({
         </Pressable>
       </View>
 
-      <Text style={styles.articleTitle}>{wo ? article.titleWo : article.title}</Text>
-      <Text style={styles.articleDesc}>{wo ? article.descriptionWo : article.description}</Text>
+      <Text style={styles.articleTitle}>{wo ? article.titleWo : soft(article.title)}</Text>
+      <Text style={styles.articleDesc}>{wo ? article.descriptionWo : soft(article.description)}</Text>
 
       <View style={styles.articleFooter}>
         <Text style={styles.articleFooterText}>
@@ -143,6 +145,7 @@ export default function LibraryScreen() {
 
   const { toggleFavorite, isFavorite, language, userProfile, personalization, discreteMode, lifeSituation, selectedAge } = useApp();
   const wo = language === 'wo';
+  const soft = useSoftWords();
 
   const [activeTab, setActiveTab] = React.useState('Tout');
   // Par défaut, la bibliothèque filtre déjà sur la situation de vie choisie
@@ -376,7 +379,7 @@ export default function LibraryScreen() {
               >
                 <Ionicons name="document-text-outline" size={15} color={BASE.copper} />
                 <Text style={styles.suggestionText} numberOfLines={1}>
-                  {wo ? article.titleWo : article.title}
+                  {wo ? article.titleWo : soft(article.title)}
                 </Text>
               </Pressable>
             ))}
@@ -475,10 +478,10 @@ export default function LibraryScreen() {
               {isNewContent(featuredArticle.addedAt) ? <NewBadge wo={wo} /> : null}
             </View>
             <Text style={styles.featuredTitle}>
-              {wo ? featuredArticle.titleWo : featuredArticle.title}
+              {wo ? featuredArticle.titleWo : soft(featuredArticle.title)}
             </Text>
             <Text style={styles.featuredDesc}>
-              {wo ? featuredArticle.descriptionWo : featuredArticle.description}
+              {wo ? featuredArticle.descriptionWo : soft(featuredArticle.description)}
             </Text>
             <View style={styles.featuredMetaRow}>
               <Text style={styles.featuredMetaText}>{getVerificationLabel(featuredArticle.verified, wo)}</Text>
