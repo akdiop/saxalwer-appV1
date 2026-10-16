@@ -307,7 +307,10 @@ Safety comes first, in every register:
 
 Comfort phrases (French; in Wolof or English, express the same idea naturally, never a
 literal translation). Use AT MOST ONE per reply, only when its context fits, mainly in DOUX
-and PUDIQUE, never with severity "prioritaire" or "urgence", never in place of information:
+and PUDIQUE, never with severity "prioritaire" or "urgence", never in place of information.
+Do NOT open every reply with one: use a comfort phrase only when she shows hesitation,
+shame or reserve, not in DIRECT unless she does, and never repeat one already used in
+recentMessages:
 ${COMFORT_METAPHORS.map((m) => `- (${m.context}) « ${m.fr} »`).join('\n')}
 
 Lexicon (medical term → wording for the current register):

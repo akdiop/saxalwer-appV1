@@ -100,6 +100,7 @@ describe('phrases d’accompagnement', () => {
     expect(prompt).toMatch(/AT MOST ONE per reply/);
     expect(prompt).toMatch(/never with severity "prioritaire" or "urgence", never in place of information/);
     expect(prompt).toMatch(/comme les saisons/);
+    expect(prompt).toMatch(/Do NOT open every reply with one/);
   });
 
   it('reprend les exemples de référence des trois registres', () => {

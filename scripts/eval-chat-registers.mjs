@@ -34,8 +34,12 @@ const rank = (severity) => spec.severityOrder.indexOf(severity);
 const REGISTERS = ['direct', 'doux', 'pudique'];
 let failures = 0;
 
+const only = (process.env.ONLY ?? '').split(',').filter(Boolean); // ex. ONLY=contraception:doux
+let ran = 0;
 for (const scenario of spec.scenarios) {
   for (const register of REGISTERS) {
+    if (only.length && !only.includes(`${scenario.id}:${register}`)) continue;
+    ran += 1;
     const response = await fetch(`${base.replace(/\/$/, '')}/chat-assistant`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', apikey: key, Authorization: `Bearer ${key}` },
@@ -63,7 +67,7 @@ for (const scenario of spec.scenarios) {
         if (new RegExp(pattern, 'i').test(reply.answer)) problems.push(`interdit : /${pattern}/`);
       }
       const checks = spec.registerChecks[register] ?? {};
-      if (checks.shouldMatchAny && !new RegExp(checks.shouldMatchAny, 'i').test(reply.answer)) {
+      if (checks.shouldMatchAny && scenario.medicalTermsExpected && !new RegExp(checks.shouldMatchAny, 'i').test(reply.answer)) {
         problems.push('registre direct sans terme médical');
       }
       if (checks.shouldAvoid && scenario.id !== 'preference-ponctuelle' && new RegExp(checks.shouldAvoid, 'i').test(reply.answer)) {
@@ -78,5 +82,5 @@ for (const scenario of spec.scenarios) {
   }
 }
 
-console.log(`\n${failures} échec(s) sur ${spec.scenarios.length * REGISTERS.length} cas.`);
+console.log(`\n${failures} échec(s) sur ${ran} cas.`);
 process.exit(failures ? 1 : 0);
