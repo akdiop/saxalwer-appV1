@@ -6,6 +6,9 @@
 -- Aucun lien avec un compte, aucune donnée de santé : le texte affiché est
 -- préparé sur le téléphone.
 
+create extension if not exists pg_cron with schema pg_catalog;
+create extension if not exists pg_net with schema extensions;
+
 create table if not exists public.push_subscriptions (
   endpoint text primary key,
   p256dh text not null,
@@ -34,7 +37,9 @@ revoke all on public.push_subscriptions from anon, authenticated;
 revoke all on public.push_config from anon, authenticated;
 
 -- Toutes les heures : la fonction envoie le signal aux abonnements dont
--- c'est l'heure locale.
+-- c'est l'heure locale. push-dispatch est déployée sans vérification JWT
+-- (`supabase functions deploy push-dispatch --no-verify-jwt`) : elle vérifie
+-- elle-même la clé x-cron-key, qui n'est lisible que par service_role.
 select cron.unschedule('push-dispatch-hourly')
 where exists (select 1 from cron.job where jobname = 'push-dispatch-hourly');
 

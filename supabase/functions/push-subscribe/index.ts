@@ -5,6 +5,8 @@ import { checkRateLimit, getClientIp } from '../_shared/rateLimit.ts';
 
 declare const Deno: { serve: (handler: (request: Request) => Promise<Response>) => void };
 
+// Déploiement : `supabase functions deploy push-subscribe --no-verify-jwt`
+// (appelée avec la clé publique seule, sans session ; limitée par IP).
 // Abonnement aux notifications web. Stocke seulement l'adresse d'envoi,
 // ses clés, l'heure et le fuseau : aucun identifiant de compte, aucune
 // donnée de santé (le texte est préparé sur le téléphone).

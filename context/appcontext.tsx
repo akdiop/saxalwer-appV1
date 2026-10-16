@@ -1564,6 +1564,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		await clearAllConsents();
 		await clearConsentRecord();
 		await purgeDataLab();
+		// Rappels programmés (et, sur le web, adresse d'envoi côté serveur)
+		// avant la suppression du compte anonyme.
+		await clearAllNotifications();
 		// Compte anonyme et données associées côté serveur (tickets, messages
 		// de la communauté...), puis fermeture de la session sur l'appareil.
 		await deleteMyAccount();
@@ -1571,9 +1574,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		// aussi une trace personnelle : sans ce removeItem, "Effacer mes
 		// données" laissait les échanges du chat intacts.
 		await secureStorage.removeItem('saxalwer_chat_history');
-		// Sinon les rappels programmés (règles à venir, pilule...) survivent
-		// à l'effacement des données jusqu'à leur prochaine échéance.
-		await clearAllNotifications();
 		setAppLockCodeState(null);
 		setLockAttempts(NO_ATTEMPTS);
 		setIsAppLocked(false);

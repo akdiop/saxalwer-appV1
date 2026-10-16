@@ -1,6 +1,6 @@
 import { Platform } from 'react-native';
 
-import { ensureAnonSession, supabaseConfig } from '../lib/supabase';
+import { supabaseConfig } from '../lib/supabase';
 import { FALLBACK_MESSAGE, type DailyPlan } from './webPushPlan';
 
 /**
@@ -81,13 +81,13 @@ export async function getWebPushStatus(): Promise<WebPushStatus> {
 
 const post = async (body: Record<string, unknown>): Promise<Response | null> => {
 	if (!supabaseConfig.functionsBaseUrl || !supabaseConfig.publicKey) return null;
-	const token = (await ensureAnonSession().catch(() => null)) ?? supabaseConfig.publicKey;
+	// Clé publique seulement, sans session anonyme : l'abonnement n'est lié à
+	// aucun compte, et « Effacer mes données » ne doit pas en recréer un.
 	return fetch(`${supabaseConfig.functionsBaseUrl}/push-subscribe`, {
 		method: 'POST',
 		headers: {
 			'Content-Type': 'application/json',
 			apikey: supabaseConfig.publicKey,
-			Authorization: `Bearer ${token}`,
 		},
 		body: JSON.stringify(body),
 	}).catch(() => null);

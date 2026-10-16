@@ -81,4 +81,29 @@ describe('plan des notifications web', () => {
     });
     expect(buildDailyPlan(params({ notificationPreferences: off }), FROM)).toEqual({});
   });
+
+  it('respecte la fréquence choisie (hebdo le lundi)', () => {
+    const only = prefs({
+      cycles: false,
+      contraception: false,
+      articleOfDay: false,
+      symptomLog: false,
+      orientation: false,
+      predictive: false,
+      dailyTip: true,
+      frequencies: { dailyTip: 'weekly' } as NotificationPreferences['frequencies'],
+    });
+    const days = Object.keys(buildDailyPlan(params({ notificationPreferences: only }), FROM));
+    expect(days.length).toBe(3);
+    for (const key of days) {
+      const [y, m, d] = key.split('-').map(Number);
+      expect(new Date(y, m - 1, d).getDay()).toBe(1);
+    }
+  });
+
+  it('avance par jour calendaire (pas de date en double)', () => {
+    const keys = Object.keys(buildDailyPlan(params(), new Date(2026, 9, 20)));
+    expect(new Set(keys).size).toBe(keys.length);
+    expect(keys).toHaveLength(PLAN_DAYS);
+  });
 });

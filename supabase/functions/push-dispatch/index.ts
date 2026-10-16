@@ -3,6 +3,8 @@ import { getPushConfig, restUrl, serviceHeaders, webpush } from '../_shared/push
 
 declare const Deno: { serve: (handler: (request: Request) => Promise<Response>) => void };
 
+// Déploiement : `supabase functions deploy push-dispatch --no-verify-jwt`
+// (l'accès est contrôlé par x-cron-key, pas par un JWT).
 // Appelée toutes les heures par pg_cron (clé partagée dans push_config).
 // Envoie un signal neutre aux abonnements dont c'est l'heure locale, une
 // fois par jour. Le contenu affiché est choisi par le téléphone.

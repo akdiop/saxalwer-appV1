@@ -1,4 +1,4 @@
-import type { CycleData, LifeSituation, NotificationPreferences, PregnancyData } from '../context/appcontext';
+import type { CycleData, LifeSituation, NotifFrequency, NotificationPreferences, PregnancyData } from '../context/appcontext';
 import { getCycleDayHint } from './cycleDayHint';
 import { dayInCycle, getNextPeriodDate, getPredictedOvulationDate } from './cyclePredictions';
 import { sensitiveNotificationBody, shouldShowNotificationDetails } from './notificationText';
@@ -28,6 +28,10 @@ export const dateKey = (date: Date): string => {
 
 const sameDay = (a: Date, b: Date) => dateKey(a) === dateKey(b);
 
+// Même cadence que les rappels natifs : hebdo le lundi, mensuel le 1er.
+const dueOn = (freq: NotifFrequency | undefined, day: Date) =>
+	freq === 'weekly' ? day.getDay() === 1 : freq === 'monthly' ? day.getDate() === 1 : true;
+
 export type PlanParams = {
 	cycleData: CycleData;
 	pregnancyData: PregnancyData;
@@ -47,9 +51,12 @@ export function buildDailyPlan(params: PlanParams, from: Date = new Date(), days
 	const start = new Date(from);
 	start.setHours(0, 0, 0, 0);
 	const cycleLength = cycleData.cycleLength > 0 ? cycleData.cycleLength : 28;
+	const freqs = prefs.frequencies || ({} as NotificationPreferences['frequencies']);
 
 	for (let offset = 0; offset < days; offset += 1) {
-		const day = new Date(start.getTime() + offset * 86400000);
+		// Jour calendaire (et non +24 h) : juste au changement d'heure.
+		const day = new Date(start);
+		day.setDate(start.getDate() + offset);
 		let body: string | null = null;
 
 		if (cycleData.lastPeriodDate && prefs.cycles) {
@@ -73,14 +80,14 @@ export function buildDailyPlan(params: PlanParams, from: Date = new Date(), days
 		if (!body && prefs.dailyTip && lifeSituation === 'pregnant' && pregnancyData.dueDate && day.getDay() === 1) {
 			body = sensitiveNotificationBody('pregnancyWeekly', { wo, detailed });
 		}
-		if (!body && prefs.symptomLog) body = sensitiveNotificationBody('symptomLog', { wo, detailed });
+		if (!body && prefs.symptomLog && dueOn(freqs.symptomLog, day)) body = sensitiveNotificationBody('symptomLog', { wo, detailed });
 		if (!body && prefs.orientation && !orientationCompleted && offset === 2) {
 			body = wo ? '5 laaj yu gaaw ngir am benn bilan jubluji.' : '5 questions rapides pour un bilan personnalisé.';
 		}
-		if (!body && prefs.articleOfDay) {
+		if (!body && prefs.articleOfDay && dueOn(freqs.articleOfDay, day)) {
 			body = wo ? 'Benn artikel bees mungi la xaar ci bibliothèque bi.' : "Un nouvel article t'attend dans la bibliothèque.";
 		}
-		if (!body && prefs.dailyTip) {
+		if (!body && prefs.dailyTip && dueOn(freqs.dailyTip, day)) {
 			body = wo ? 'Sa jamono ci wér-gu-yaram bés bii.' : "Ton petit conseil bien-être du jour t'attend.";
 		}
 		if (body) plan[dateKey(day)] = { title, body };
