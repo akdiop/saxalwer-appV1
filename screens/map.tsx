@@ -7,7 +7,6 @@ import * as Location from 'expo-location';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import React from 'react';
 import {
-  ActivityIndicator,
   FlatList,
   Linking,
   Pressable,
@@ -36,6 +35,7 @@ import {
   type SensitiveMapPreset,
 } from '../utils/sensitiveOrientation';
 import ScreenHeader from '../components/ScreenHeader';
+import { SW } from '../components/ui/SamaWer';
 
 const BASE = {
   deepGreen: '#1A3C34',
@@ -384,42 +384,6 @@ export default function MapScreen() {
   // ListHeaderComponent pour éviter deux listes défilantes imbriquées.
   const listHeader = (
     <>
-      {/* Header */}
-      <View style={styles.header}>
-          <View style={{ flex: 1 }}>
-            <ScreenHeader title={wo ? 'Biir ji' : 'Carte des centres'} />
-            <View style={styles.geoRow}>
-              {geoStatus === 'loading' && (
-                <>
-                  <ActivityIndicator size="small" color={BASE.copper} />
-                  <Text style={styles.geoText}>{wo ? 'Seetlu...' : 'Localisation...'}</Text>
-                </>
-              )}
-              {geoStatus === 'success' && (
-                <>
-                  <View style={styles.geoDot} />
-                  <Text style={styles.geoText}>{wo ? 'Yoon wi xam' : 'Position détectée'}</Text>
-                </>
-              )}
-              {geoStatus === 'denied' && (
-                <Text style={styles.geoTextDenied}>
-                  {wo ? 'Yoon wi dafa sàqq' : 'Localisation refusée'}
-                </Text>
-              )}
-              {geoStatus === 'error' && (
-                <Text style={styles.geoTextDenied}>
-                  {wo ? 'Manul jël sa position léegi' : 'Position indisponible pour le moment'}
-                </Text>
-              )}
-            </View>
-          </View>
-          <View style={styles.countBadge}>
-            <Text style={styles.countBadgeText}>
-              {filteredCenters.length} {wo ? 'biir' : 'centres'}
-            </Text>
-          </View>
-        </View>
-
         {/* Emergency strip */}
         <View style={styles.emergencyStrip}>
           <Feather name="alert-triangle" size={14} color="white" />
@@ -605,8 +569,27 @@ export default function MapScreen() {
     </>
   );
 
+  const geoLabel =
+    geoStatus === 'loading'
+      ? wo ? 'Seetlu...' : 'Localisation…'
+      : geoStatus === 'success'
+        ? wo ? 'Yoon wi xam' : 'Position détectée'
+        : geoStatus === 'denied'
+          ? wo ? 'Yoon wi dafa sàqq' : 'Localisation refusée'
+          : geoStatus === 'error'
+            ? wo ? 'Manul jël sa position léegi' : 'Position indisponible'
+            : null;
+  const countLabel = `${filteredCenters.length} ${wo ? 'biir' : 'centres'}`;
+
   return (
     <SafeAreaView style={styles.safe}>
+      {/* En-tête fixe : le nom de l'écran reste visible pendant le défilement. */}
+      <View style={styles.header}>
+        <ScreenHeader
+          title={wo ? 'Biir ji' : 'Carte des centres'}
+          subtitle={geoLabel ? `${geoLabel} · ${countLabel}` : countLabel}
+        />
+      </View>
       <FlatList
         data={filteredCenters}
         keyExtractor={(c) => String(c.id)}
@@ -643,9 +626,9 @@ export default function MapScreen() {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: '#FDFAF5' },
+  safe: { flex: 1, backgroundColor: SW.bg },
 
-  header: { padding: 24, flexDirection: 'row', alignItems: 'center', gap: 12 },
+  header: { paddingHorizontal: 20, paddingTop: 8, paddingBottom: 10, backgroundColor: SW.bg, borderBottomWidth: 1, borderBottomColor: 'rgba(74,47,39,0.08)' },
   backBtn: {
     width: 40, height: 40, backgroundColor: 'white', borderRadius: 12,
     alignItems: 'center', justifyContent: 'center',
@@ -663,7 +646,7 @@ const styles = StyleSheet.create({
   countBadgeText: { fontSize: 10, fontWeight: '700', color: BASE.deepGreen },
 
   emergencyStrip: {
-    marginHorizontal: 24, marginBottom: 16,
+    marginHorizontal: 24, marginTop: 16, marginBottom: 16,
     backgroundColor: BASE.terracotta, borderRadius: 14,
     padding: 12, flexDirection: 'row', alignItems: 'center', gap: 8,
   },
