@@ -217,6 +217,8 @@ export interface CycleData {
 	cycleLength: number;
 	periodLength: number;
 	pillTracking: boolean;
+	/** « Non, ça ne me concerne pas » sur l'onglet Contraception du suivi. */
+	contraceptionDeclined?: boolean;
 	pillLogs: Record<string, PillLog>;
 	dailyLogs: Record<string, DailyLog>;
 	periodDates: string[];

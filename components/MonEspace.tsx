@@ -184,7 +184,7 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
 
           <Section title={wo ? "Sama jataay" : "Mes contenus"} icon="heart" color={C.terracotta}>
             {favoriteArticles.length === 0 ? (
-              <Text style={styles.bodyText}>{wo ? "Amul benn xibaar bu bëgg fii — bësal xol bi ci benn xibaar ngir denc ko fi." : "Aucun article favori pour l&apos;instant — appuie sur le cœur d&apos;un article pour le garder ici."}</Text>
+              <Text style={styles.bodyText}>{wo ? "Amul benn xibaar bu bëgg fii — bësal xol bi ci benn xibaar ngir denc ko fi." : "Aucun article favori pour l’instant — appuie sur le cœur d’un article pour le garder ici."}</Text>
             ) : (
               favoriteArticles.map((article) => (
                 <LinkRow

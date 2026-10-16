@@ -11,9 +11,15 @@ import { PARCOURS_CATALOG, recommendedParcours } from '../data/parcoursCatalog';
 
 export default function MesParcoursScreen() {
   const router = useRouter();
-  const { language, lifeSituation, selectedAge, userProfile } = useApp();
+  const { language, lifeSituation, selectedAge, userProfile, selectedNeeds } = useApp();
   const wo = language === 'wo';
-  const recommended = recommendedParcours(lifeSituation, selectedAge, userProfile.pregnancyStatus);
+  const recommended = recommendedParcours({
+    lifeSituation: lifeSituation,
+    selectedAge,
+    pregnancyStatus: userProfile.pregnancyStatus,
+    needs: selectedNeeds,
+    healthConditions: userProfile.healthConditions,
+  });
 
   return (
     <SafeAreaView style={styles.safeArea}>

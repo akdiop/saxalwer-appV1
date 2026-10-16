@@ -152,6 +152,11 @@ export default function OrientationPage() {
   const hasPrefill = isOnboarded && Object.keys(prefilledAnswers).length > 0;
 
   const [currentIndex, setCurrentIndex] = React.useState(0);
+  // Question suivante : on repart du haut de la page.
+  const scrollRef = React.useRef<ScrollView>(null);
+  React.useEffect(() => {
+    scrollRef.current?.scrollTo({ y: 0, animated: false });
+  }, [currentIndex]);
   const [answers, setAnswers] = React.useState<Record<string, string>>(() =>
     isOnboarded ? { ...prefilledAnswers } : {}
   );
@@ -264,7 +269,7 @@ export default function OrientationPage() {
 
   return (
     <SafeAreaView style={styles.safe}>
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      <ScrollView ref={scrollRef} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
           <BackButton onPress={back} />
           <View style={{ flex: 1 }}>

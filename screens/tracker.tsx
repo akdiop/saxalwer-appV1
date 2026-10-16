@@ -1137,7 +1137,7 @@ export default function TrackerScreen() {
           </View>
         ) : null}
 
-        {view === 'pilule' && !userProfile.contraceptionActive && !cd.pillTracking ? (
+        {view === 'pilule' && !userProfile.contraceptionActive && !cd.pillTracking && !cd.contraceptionDeclined ? (
           <View style={[styles.card, discreteMode && styles.blurred]}>
             <Text style={styles.cardTitle}>{wo ? 'Suivi contraception' : 'Suivi contraception'}</Text>
             <Text style={styles.cardLine}>
@@ -1149,7 +1149,7 @@ export default function TrackerScreen() {
               style={styles.primaryBtn}
               onPress={() => {
                 updateUserProfile({ contraceptionActive: true });
-                updateCycleData({ pillTracking: true });
+                updateCycleData({ pillTracking: true, contraceptionDeclined: false });
               }}
             >
               <Feather name="check" size={16} color="#fff" />
@@ -1157,9 +1157,26 @@ export default function TrackerScreen() {
             </Pressable>
             <Pressable
               style={styles.ghostBtn}
-              onPress={() => updateUserProfile({ contraceptionActive: false })}
+              onPress={() => {
+                updateUserProfile({ contraceptionActive: false });
+                updateCycleData({ contraceptionDeclined: true });
+              }}
             >
               <Text style={styles.ghostText}>{wo ? 'Déet, bul ma laaj' : "Non, ça ne me concerne pas"}</Text>
+            </Pressable>
+          </View>
+        ) : null}
+
+        {view === 'pilule' && !userProfile.contraceptionActive && !cd.pillTracking && cd.contraceptionDeclined ? (
+          <View style={styles.card}>
+            <Text style={styles.cardTitle}>{wo ? 'Baax na' : 'C’est noté'}</Text>
+            <Text style={styles.cardLine}>
+              {wo
+                ? 'Dinañu la bàyyi ak suivi contraception bi. Mën nga ko ubbi bu nekk.'
+                : 'Pas de suivi contraception pour toi. Tu peux l’activer quand tu veux.'}
+            </Text>
+            <Pressable style={styles.ghostBtn} onPress={() => updateCycleData({ contraceptionDeclined: false })}>
+              <Text style={styles.ghostText}>{wo ? 'Soppi sama xalaat' : 'J’ai changé d’avis'}</Text>
             </Pressable>
           </View>
         ) : null}

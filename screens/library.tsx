@@ -281,7 +281,7 @@ export default function LibraryScreen() {
   const listArticles = filteredArticles.filter((a) => !(showFeatured && a.featured));
 
   const introCopy = wo
-    ? 'Jàngale yu dal, yu leer, te mën a topp sa xaalis ak sa sutura.'
+    ? 'Jàngale yu dal, yu leer, te mën a topp sa dund ak sa sutura.'
     : "Des lectures calmes, claires et adaptées à ton contexte, avec des définitions quand un terme demande plus d'explication.";
 
   const toneCopy =

@@ -1,9 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { colors } from '../constants/colors';
 import { useApp } from '../context/appcontext';
+import PinPad from './PinPad';
 
 type Props = {
   open: boolean;
@@ -15,18 +16,22 @@ type Props = {
 // maintenant). Sortie du profil pour être ouverte depuis les Paramètres.
 export default function AppLockSheet({ open, onClose, wo }: Props) {
   const { appLockEnabled, setAppLockCode, disableAppLock, lockApp } = useApp();
-  const [lockCode, setLockCode] = useState('');
-  const [lockConfirmCode, setLockConfirmCode] = useState('');
+  // Saisie au pavé SaxalWér (pas le clavier du téléphone) :
+  // activer = choisir puis confirmer ; retirer = code actuel.
+  const [step, setStep] = useState<'new' | 'confirm' | 'current'>('new');
+  const [code, setCode] = useState('');
+  const [firstCode, setFirstCode] = useState('');
   const [lockError, setLockError] = useState('');
   const [lockBusy, setLockBusy] = useState(false);
 
   useEffect(() => {
     if (open) {
-      setLockCode('');
-      setLockConfirmCode('');
+      setStep(appLockEnabled ? 'current' : 'new');
+      setCode('');
+      setFirstCode('');
       setLockError('');
     }
-  }, [open]);
+  }, [open, appLockEnabled]);
 
   const close = () => {
     if (lockBusy) {
@@ -35,49 +40,40 @@ export default function AppLockSheet({ open, onClose, wo }: Props) {
     onClose();
   };
 
-  const handleEnableAppLock = async () => {
-    const normalizedCode = lockCode.replace(/\D/g, '');
-    const normalizedConfirmCode = lockConfirmCode.replace(/\D/g, '');
-
-    if (normalizedCode.length !== 4) {
-      setLockError(wo ? 'Tànn benn code bu am 4 chiffre.' : 'Choisis un code à 4 chiffres.');
+  const handleComplete = async (value: string) => {
+    if (step === 'new') {
+      setFirstCode(value);
+      setCode('');
+      setStep('confirm');
       return;
     }
-
-    if (normalizedCode !== normalizedConfirmCode) {
-      setLockError(wo ? 'Ñaari code yi bokkuñu.' : 'Les deux codes ne correspondent pas.');
+    if (step === 'confirm') {
+      if (value !== firstCode) {
+        setLockError(wo ? 'Ñaari code yi bokkuñu. Tàmbaliwaat.' : 'Les deux codes ne correspondent pas. Recommence.');
+        setCode('');
+        setFirstCode('');
+        setStep('new');
+        return;
+      }
+      setLockBusy(true);
+      const success = await setAppLockCode(value);
+      setLockBusy(false);
+      if (!success) {
+        setLockError(wo ? 'Mënuma activé code bi léegi.' : "Impossible d'activer le code pour le moment.");
+        setCode('');
+        return;
+      }
+      onClose();
       return;
     }
-
     setLockBusy(true);
-    const success = await setAppLockCode(normalizedCode);
+    const success = await disableAppLock(value);
     setLockBusy(false);
-
-    if (!success) {
-      setLockError(wo ? 'Mënuma activé code bi léegi.' : "Impossible d'activer le code pour le moment.");
-      return;
-    }
-
-    onClose();
-  };
-
-  const handleDisableAppLock = async () => {
-    const normalizedCode = lockCode.replace(/\D/g, '');
-
-    if (normalizedCode.length !== 4) {
-      setLockError(wo ? 'Bind sa code bu léegi, 4 chiffre.' : 'Entre ton code actuel à 4 chiffres.');
-      return;
-    }
-
-    setLockBusy(true);
-    const success = await disableAppLock(normalizedCode);
-    setLockBusy(false);
-
     if (!success) {
       setLockError(wo ? 'Code bi léegi baaxul.' : 'Le code actuel est incorrect.');
+      setCode('');
       return;
     }
-
     onClose();
   };
 
@@ -86,6 +82,21 @@ export default function AppLockSheet({ open, onClose, wo }: Props) {
     lockApp();
   };
 
+  const title =
+    step === 'current'
+      ? (wo ? "Sarru app bi" : "Verrouillage de l'app")
+      : step === 'confirm'
+        ? (wo ? 'Wóoral code bi' : 'Confirme ton code')
+        : (wo ? 'Yokk benn code bu nëbbu' : 'Ajouter un code secret');
+  const subtitle =
+    step === 'current'
+      ? (wo ? 'Bindal sa code bu léegi ngir dindi sarr bi.' : 'Entre ton code actuel pour retirer le verrou.')
+      : step === 'confirm'
+        ? (wo ? 'Bindaatal ñeenti chiffre yi.' : 'Tape les mêmes 4 chiffres une seconde fois.')
+        : (wo
+            ? 'Tànnal 4 chiffre ngir aar ubbite app bi ci sa telefon.'
+            : "Choisis 4 chiffres pour protéger l'ouverture de l'app sur cet appareil.");
+
   return (
     <>
       {open ? (
@@ -93,103 +104,41 @@ export default function AppLockSheet({ open, onClose, wo }: Props) {
           <Pressable style={styles.lockBackdrop} onPress={close} />
           <View style={styles.lockSheet}>
             <View style={styles.lockHandle} />
-            <Text style={styles.lockSheetTitle}>
-              {appLockEnabled
-                ? (wo ? "Sarru app bi" : "Verrouillage de l'app")
-                : (wo ? 'Yokk benn code bu nëbbu' : 'Ajouter un code secret')}
-            </Text>
-            <Text style={styles.lockSheetSubtitle}>
-              {appLockEnabled
-                ? (wo
-                    ? 'Bindal sa code bu léegi ngir dindi sarr bi, walla sarru app bi léegi.'
-                    : "Entre ton code actuel pour retirer le verrou, ou verrouille immédiatement l'application.")
-                : (wo
-                    ? "Tànnal benn code bu nëbbu, 4 chiffre, ngir aar ubbite app bi ci sa telefon."
-                    : "Choisis un code secret à 4 chiffres pour protéger l'ouverture de l'app sur cet appareil.")}
-            </Text>
-
-            <View style={styles.lockInputGroup}>
-              <Text style={styles.lockInputLabel}>
-                {appLockEnabled ? (wo ? 'Code bu léegi' : 'Code actuel') : (wo ? 'Code bu nëbbu' : 'Code secret')}
-              </Text>
-              <TextInput
-                editable={!lockBusy}
-                keyboardType="number-pad"
-                maxLength={4}
-                onChangeText={(value) => {
-                  setLockCode(value.replace(/[^0-9]/g, ''));
-                  if (lockError) {
-                    setLockError('');
-                  }
-                }}
-                placeholder="0000"
-                placeholderTextColor="rgba(74,47,39,0.35)"
-                secureTextEntry
-                style={styles.lockInput}
-                textContentType="oneTimeCode"
-                value={lockCode}
-              />
-            </View>
-
-            {!appLockEnabled ? (
-              <View style={styles.lockInputGroup}>
-                <Text style={styles.lockInputLabel}>{wo ? 'Wóoral code bi' : 'Confirmer le code'}</Text>
-                <TextInput
-                  editable={!lockBusy}
-                  keyboardType="number-pad"
-                  maxLength={4}
-                  onChangeText={(value) => {
-                    setLockConfirmCode(value.replace(/[^0-9]/g, ''));
-                    if (lockError) {
-                      setLockError('');
-                    }
-                  }}
-                  placeholder="0000"
-                  placeholderTextColor="rgba(74,47,39,0.35)"
-                  secureTextEntry
-                  style={styles.lockInput}
-                  textContentType="oneTimeCode"
-                  value={lockConfirmCode}
-                />
-              </View>
-            ) : null}
+            <Text style={styles.lockSheetTitle}>{title}</Text>
+            <Text style={styles.lockSheetSubtitle}>{subtitle}</Text>
 
             {lockError ? <Text style={styles.lockErrorText}>{lockError}</Text> : null}
+
+            <PinPad
+              value={code}
+              onChange={(value) => {
+                setCode(value);
+                if (lockError && value) setLockError('');
+              }}
+              onComplete={(value) => void handleComplete(value)}
+              disabled={lockBusy}
+              wo={wo}
+            />
 
             <View style={styles.lockButtonsRow}>
               <Pressable
                 onPress={close}
                 style={({ pressed }) => [styles.lockSecondaryButton, pressed && styles.lockSecondaryButtonPressed]}
+                accessibilityRole="button"
               >
                 <Text style={styles.lockSecondaryButtonText}>{wo ? 'Bàyyi' : 'Annuler'}</Text>
               </Pressable>
-              <Pressable
-                onPress={() => void (appLockEnabled ? handleDisableAppLock() : handleEnableAppLock())}
-                style={({ pressed }) => [
-                  styles.lockPrimaryButton,
-                  lockBusy && styles.lockPrimaryButtonDisabled,
-                  pressed && !lockBusy ? styles.lockPrimaryButtonPressed : null,
-                ]}
-              >
-                <Text style={styles.lockPrimaryButtonText}>
-                  {appLockEnabled
-                    ? (wo ? 'Dindi code bi' : 'Retirer le code')
-                    : (wo ? 'Activé code bi' : 'Activer le code')}
-                </Text>
-              </Pressable>
+              {appLockEnabled ? (
+                <Pressable
+                  onPress={handleLockNow}
+                  style={({ pressed }) => [styles.lockNowButton, pressed && styles.lockNowButtonPressed]}
+                  accessibilityRole="button"
+                >
+                  <Ionicons name="lock-closed" size={14} color={colors.deepGreen} />
+                  <Text style={styles.lockNowButtonText}>{wo ? 'Sarru léegi' : 'Verrouiller maintenant'}</Text>
+                </Pressable>
+              ) : null}
             </View>
-
-            {appLockEnabled ? (
-              <Pressable
-                onPress={handleLockNow}
-                style={({ pressed }) => [styles.lockNowButton, pressed && styles.lockNowButtonPressed]}
-              >
-                <Ionicons name="lock-closed" size={14} color={colors.deepGreen} />
-                <Text style={styles.lockNowButtonText}>
-                  {wo ? 'Sarru léegi' : 'Verrouiller maintenant'}
-                </Text>
-              </Pressable>
-            ) : null}
 
             <Text style={styles.lockHintText}>
               {wo ? 'Code bi dafa nëbbu ci sa telefon rekk.' : 'Le code reste stocké sur cet appareil.'}
@@ -311,7 +260,8 @@ const styles = StyleSheet.create({
     fontWeight: '800',
   },
   lockNowButton: {
-    height: 46,
+    flex: 1,
+    height: 48,
     borderRadius: 14,
     borderWidth: 1,
     borderColor: '#DCE8E1',

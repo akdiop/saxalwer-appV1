@@ -17,15 +17,30 @@ describe('Modules parcours', () => {
 });
 
 describe('recommendedParcours', () => {
-  it('suit l’âge puis la situation de vie', () => {
-    expect(recommendedParcours('cycles', '15-17')?.id).toBe('premieres-regles');
-    expect(recommendedParcours('general', '50+')?.id).toBe('menopause');
-    expect(recommendedParcours('postpartum', '25-34')?.id).toBe('postpartum');
-    expect(recommendedParcours('general', '25-34', 'pregnant')?.id).toBe('grossesse');
-    expect(recommendedParcours('trying', '25-34')?.id).toBe('projet-bebe');
-    expect(recommendedParcours('contraception', '18-24')?.id).toBe('contraception');
-    expect(recommendedParcours('cycles', '25-34')?.id).toBe('regles-douloureuses');
-    expect(recommendedParcours('general', '25-34')).toBeNull();
+  const rec = (signals: Parameters<typeof recommendedParcours>[0]) => recommendedParcours(signals)?.id ?? null;
+
+  it('suit l’âge puis la situation de grossesse', () => {
+    expect(rec({ lifeSituation: 'cycles', selectedAge: '15-17' })).toBe('premieres-regles');
+    expect(rec({ lifeSituation: 'general', selectedAge: '50+' })).toBe('menopause');
+    expect(rec({ lifeSituation: 'postpartum', selectedAge: '25-34' })).toBe('postpartum');
+    expect(rec({ lifeSituation: 'general', selectedAge: '25-34', pregnancyStatus: 'pregnant' })).toBe('grossesse');
+  });
+
+  it('suit les besoins dans l’ordre choisi', () => {
+    expect(rec({ lifeSituation: 'cycles', selectedAge: '25-34', needs: ['Cycle & Règles', 'Contraception'] })).toBe('contraception');
+    expect(rec({ lifeSituation: 'trying', selectedAge: '25-34', needs: ['Fertilité'] })).toBe('projet-bebe');
+    expect(rec({ lifeSituation: 'general', selectedAge: '25-34', needs: ['Douleurs & Symptômes'] })).toBe('regles-douloureuses');
+  });
+
+  it('ne propose jamais « règles douloureuses » sans douleur déclarée', () => {
+    expect(rec({ lifeSituation: 'cycles', selectedAge: '25-34', needs: ['Cycle & Règles'] })).toBeNull();
+    expect(rec({ lifeSituation: 'cycles', selectedAge: '25-34' })).toBeNull();
+    expect(rec({ lifeSituation: 'cycles', selectedAge: '25-34', healthConditions: ['endometriosis'] })).toBe('regles-douloureuses');
+  });
+
+  it('rien sans signal', () => {
+    expect(rec({ lifeSituation: 'general', selectedAge: '25-34' })).toBeNull();
+    expect(rec({ lifeSituation: null, selectedAge: null, needs: ['Prévention IST'] })).toBeNull();
   });
 
   it('chaque entrée du catalogue a un titre wolof', () => {

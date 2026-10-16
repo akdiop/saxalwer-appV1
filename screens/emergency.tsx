@@ -135,7 +135,7 @@ export default function EmergencyScreen() {
         <Text style={styles.title}>{wo ? 'Ndimbal bu gaaw' : 'Consulter sans attendre'}</Text>
         <Text style={styles.subtitle}>
           {wo
-            ? 'Su la yaram jaaxalee walla xaalis bu metti amee, demal ci structure de santé bu gëna jege walla wooteel numéro urgence.'
+            ? 'Su la yaram jaaxalee walla mbir mu metti amee, demal ci structure de santé bu gëna jege walla wooteel numéro urgence.'
             : 'En cas de danger immédiat ou de symptôme inquiétant, rends-toi dans la structure de santé la plus proche ou appelle un numéro d’urgence.'}
         </Text>
 

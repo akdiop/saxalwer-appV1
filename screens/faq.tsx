@@ -381,7 +381,7 @@ const FAQ_ITEMS: Record<'fr' | 'wo', FaqCategory[]> = {
           a: 'Ci Bibliothèque bi, filtre bi dafay dajale articles yi ci sa situation bu dëgg (xam-xam, sama weer, contraception, gàtt, bëgg am doom, ginnaaw doom, ménopause, wér gu yaatu) te du ci sa at rekk. Mën nga ko soppi bu nekk, doonte lu nga wax ci njëkk bi.',
         },
         {
-          q: 'Lu « Mon contexte » (Sama xaalis) jariñ ?',
+          q: 'Lu « Mon contexte » (Sama xew-xew) jariñ ?',
           a: 'Mooy bérab bu dajale say réglages ci dund, jàng ak sutura (niveau lecture, situation personnelle, tànneef yu sell) ngir contenu yi dëppóo bu baax ak yaw, te doo ci war a bindaat fenn.',
         },
         {

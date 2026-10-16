@@ -92,7 +92,18 @@ export default function LegalScreen() {
           {activeDoc.sections.map((section) => (
             <View key={section.heading} style={styles.sectionCard}>
               <Text style={styles.sectionTitle}>{(wo && section.headingWo) || section.heading}</Text>
-              <Text style={styles.sectionBody}>{(wo && section.bodyWo) || section.body}</Text>
+              {/* Un bloc par paragraphe ou par puce : le texte respire. */}
+              <View style={styles.sectionParagraphs}>
+                {((wo && section.bodyWo) || section.body)
+                  .split(/\n+/)
+                  .map((line) => line.trim())
+                  .filter(Boolean)
+                  .map((line, index) => (
+                    <Text key={index} style={[styles.sectionBody, line.startsWith('•') && styles.sectionBullet]}>
+                      {line}
+                    </Text>
+                  ))}
+              </View>
             </View>
           ))}
         </View>
@@ -161,10 +172,12 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.card,
     borderWidth: 1,
     borderColor: COLORS.border,
-    gap: 6,
+    gap: 12,
   },
   sectionTitle: { fontSize: 16, fontWeight: '700', color: COLORS.deepGreen },
-  sectionBody: { fontSize: 14, lineHeight: 21, color: COLORS.cocoa },
+  sectionParagraphs: { gap: 12 },
+  sectionBody: { fontSize: 15, lineHeight: 24, color: COLORS.cocoa },
+  sectionBullet: { paddingLeft: 4 },
   canonicalLink: {
     flexDirection: 'row',
     alignItems: 'center',

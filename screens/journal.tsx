@@ -18,6 +18,7 @@ import { secureStorage } from '../utils/secureStorage';
 import { useVoiceDraft } from '../hooks/useVoiceDraft';
 import { deleteVoiceNote } from '../utils/voiceNotes';
 import BackButton from '../components/BackButton';
+import PinPad from '../components/PinPad';
 
 export const JOURNAL_PROTECTED_KEY = 'saxalwer_journal_protected';
 
@@ -74,8 +75,8 @@ export default function JournalScreen() {
     secureStorage.setItem(JOURNAL_PROTECTED_KEY, value ? '1' : '0').catch(() => undefined);
   };
 
-  const handleUnlock = async () => {
-    const ok = await verifyAppLockCode(code);
+  const handleUnlock = async (value: string = code) => {
+    const ok = await verifyAppLockCode(value);
     setCode('');
     setError(!ok);
     if (ok) setUnlocked(true);
@@ -91,28 +92,16 @@ export default function JournalScreen() {
           <Feather name="lock" size={32} color={COLORS.deepGreen} />
           <Text style={styles.title}>{wo ? 'Sama journal' : 'Journal intime'}</Text>
           <Text style={styles.subtitle}>{wo ? 'Bindal sa code ngir ubbi ko.' : 'Entre ton code pour l’ouvrir.'}</Text>
-          <TextInput
-            value={code}
-            onChangeText={(v) => {
-              setError(false);
-              setCode(v.replace(/\D/g, '').slice(0, 8));
-            }}
-            onSubmitEditing={handleUnlock}
-            secureTextEntry
-            keyboardType="number-pad"
-            style={styles.codeInput}
-            accessibilityLabel={wo ? 'Code' : 'Code'}
-            autoFocus
-          />
           {error ? <Text style={styles.lockError}>{wo ? 'Code bi baaxul.' : 'Code incorrect.'}</Text> : null}
-          <Pressable
-            onPress={handleUnlock}
-            disabled={code.length < 4}
-            style={[styles.unlockButton, code.length < 4 && styles.unlockButtonDisabled]}
-            accessibilityRole="button"
-          >
-            <Text style={styles.unlockText}>{wo ? 'Ubbi' : 'Ouvrir'}</Text>
-          </Pressable>
+          <PinPad
+            value={code}
+            onChange={(v) => {
+              setError(false);
+              setCode(v);
+            }}
+            onComplete={(v) => void handleUnlock(v)}
+            wo={wo}
+          />
         </View>
       </SafeAreaView>
     );

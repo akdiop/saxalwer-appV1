@@ -1523,7 +1523,7 @@ function adaptEducationLevel(text: string, personalization: PersonalizationConte
     const replacements = wo
       ? [
           ['professionnel de sante', 'sage-femme walla docteur'],
-          ['diagnostic', 'xam bu leer ci sa xaalis wergu-yaram'],
+          ['diagnostic', 'xam bu leer ci sa mbirum wér-gu-yaram'],
         ]
       : [
           ['professionnel de sante', 'sage-femme ou médecin'],
