@@ -240,7 +240,7 @@ export default function HamburgerMenu({
                   {wo ? 'Code, làkk, mode yi, sama xibaar, ndimbal' : 'Code, langue, modes, données, aide'}
                 </Text>
               </View>
-              <Feather name="chevron-right" size={18} color={C.copper} />
+              <Feather name="chevron-right" size={18} color={C.muted} />
             </Pressable>
           </View>
         </ScrollView>

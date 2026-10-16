@@ -1528,7 +1528,7 @@ const styles = StyleSheet.create({
     lineHeight: 17,
   },
   promptButton: {
-    backgroundColor: BASE.copper,
+    backgroundColor: BASE.deepGreen,
     borderRadius: 999,
     paddingHorizontal: 16,
     paddingVertical: 10,

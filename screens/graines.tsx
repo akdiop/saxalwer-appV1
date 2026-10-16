@@ -264,7 +264,7 @@ const styles = StyleSheet.create({
   rewardTitle: { fontSize: 15, fontWeight: '700', color: colors.cocoa },
   rewardSub: { fontSize: 13, color: colors.mutedText, marginTop: 2 },
   rewardCost: { fontSize: 16, fontWeight: '700', color: colors.gold },
-  buyButton: { backgroundColor: colors.terracotta, borderRadius: 999, paddingVertical: 12, alignItems: 'center' },
+  buyButton: { backgroundColor: colors.deepGreen, borderRadius: 999, paddingVertical: 12, alignItems: 'center' },
   buyButtonDisabled: { opacity: 0.45 },
   buyButtonText: { color: colors.white, fontWeight: '700', fontSize: 15 },
   message: { fontSize: 13, color: colors.deepGreen },

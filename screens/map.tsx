@@ -647,7 +647,7 @@ const styles = StyleSheet.create({
 
   emergencyStrip: {
     marginHorizontal: 24, marginTop: 16, marginBottom: 16,
-    backgroundColor: BASE.terracotta, borderRadius: 14,
+    backgroundColor: BASE.deepGreen, borderRadius: 14,
     padding: 12, flexDirection: 'row', alignItems: 'center', gap: 8,
   },
   emergencyText: { fontSize: 12, color: 'white', fontWeight: '600' },

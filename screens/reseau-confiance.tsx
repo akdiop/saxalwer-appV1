@@ -167,7 +167,7 @@ const styles = StyleSheet.create({
   actionTextAlt: { color: colors.deepGreen },
   input: { borderWidth: 1, borderColor: colors.border, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10, fontSize: 15, color: colors.cocoa, backgroundColor: colors.linen },
   error: { fontSize: 13, color: colors.terracotta },
-  primaryButton: { backgroundColor: colors.terracotta, borderRadius: 999, paddingVertical: 12, alignItems: 'center' },
+  primaryButton: { backgroundColor: colors.deepGreen, borderRadius: 999, paddingVertical: 12, alignItems: 'center' },
   primaryButtonText: { color: colors.white, fontWeight: '700', fontSize: 15 },
   note: { fontSize: 13, lineHeight: 19, color: colors.mutedText },
   helpCard: { flexDirection: 'row', gap: 10, backgroundColor: 'rgba(26,60,52,0.06)', borderRadius: 16, padding: 14 },

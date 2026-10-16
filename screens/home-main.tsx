@@ -932,8 +932,13 @@ export default function HomeMainScreen() {
           resizeMode="contain"
           accessibilityIgnoresInvertColors
         />
-        <Text style={styles.logoMain}>Saxal</Text>
-        <Text style={styles.logoAccent}>Wér</Text>
+        <View>
+          <Text>
+            <Text style={styles.logoMain}>Saxal</Text>
+            <Text style={styles.logoAccent}>Wér</Text>
+          </Text>
+          <Text style={styles.logoSlogan}>{language === 'wo' ? 'Sa wér-gu-yaram, sa doole' : 'Ta santé, ta force'}</Text>
+        </View>
       </View>
 
       <View style={styles.headerActions}>
@@ -1715,6 +1720,8 @@ const styles = StyleSheet.create({
     color: BASE.deepGreen,
     letterSpacing: 0.7,
   },
+  logoSlogan: { fontSize: 13, fontStyle: 'italic', color: 'rgba(74,47,39,0.72)', marginTop: -2 },
+
   logoAccent: {
     fontSize: 28,
     fontWeight: '700',

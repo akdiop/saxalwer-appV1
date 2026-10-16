@@ -242,7 +242,7 @@ const styles = StyleSheet.create({
   stepper: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   stepBtn: { width: 32, height: 32, borderRadius: 16, borderWidth: 1, borderColor: colors.border, alignItems: 'center', justifyContent: 'center' },
   stepValue: { fontSize: 16, fontWeight: '700', color: colors.cocoa, minWidth: 16, textAlign: 'center' },
-  primaryButton: { backgroundColor: colors.terracotta, borderRadius: 999, paddingVertical: 12, alignItems: 'center' },
+  primaryButton: { backgroundColor: colors.deepGreen, borderRadius: 999, paddingVertical: 12, alignItems: 'center' },
   buttonDisabled: { opacity: 0.45 },
   primaryButtonText: { color: colors.white, fontWeight: '700', fontSize: 15 },
   note: { fontSize: 13, lineHeight: 19, color: colors.mutedText },

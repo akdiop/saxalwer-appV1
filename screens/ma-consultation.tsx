@@ -561,7 +561,7 @@ const styles = StyleSheet.create({
   inputMultiline: { minHeight: 84, textAlignVertical: 'top' },
   checkRow: { flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
   checkText: { flex: 1, fontSize: 14, lineHeight: 20, color: colors.cocoa },
-  primaryButton: { backgroundColor: colors.terracotta, borderRadius: 999, paddingVertical: 12, alignItems: 'center' },
+  primaryButton: { backgroundColor: colors.deepGreen, borderRadius: 999, paddingVertical: 12, alignItems: 'center' },
   buttonDisabled: { opacity: 0.45 },
   primaryButtonText: { color: colors.white, fontWeight: '700', fontSize: 15 },
   success: { fontSize: 13, lineHeight: 19, color: colors.deepGreen },

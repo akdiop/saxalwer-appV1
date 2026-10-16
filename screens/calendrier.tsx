@@ -1015,7 +1015,7 @@ const styles = StyleSheet.create({
   },
   addButton: {
     borderRadius: 999,
-    backgroundColor: colors.terracotta,
+    backgroundColor: colors.deepGreen,
     paddingHorizontal: 14,
     paddingVertical: 10,
     flexDirection: 'row',
@@ -1310,7 +1310,7 @@ const styles = StyleSheet.create({
     flex: 1.1,
     minHeight: 48,
     borderRadius: 999,
-    backgroundColor: colors.terracotta,
+    backgroundColor: colors.deepGreen,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
