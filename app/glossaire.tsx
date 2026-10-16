@@ -17,6 +17,7 @@ import { consumePendingGlossaryTerm } from '../utils/pendingGlossaryTerm';
 import { isNewContent } from '../utils/newContent';
 import { earnSeeds } from '../utils/seedsEvents';
 import ScreenHeader from '../components/ScreenHeader';
+import { SW, SwSectionTitle } from '../components/ui/SamaWer';
 
 const COLORS = {
   bg: '#F5F1E6',
@@ -114,33 +115,6 @@ function getSearchScore(item: GlossaryItem, query: string) {
   }
 
   return score;
-}
-
-function getToneLabel(
-  personalization: ReturnType<typeof useApp>['personalization'],
-  language: 'fr' | 'wo'
-) {
-  if (language === 'wo') {
-    if (personalization.socialNorms === 'conservative' || personalization.privacyLevel === 'very-high') {
-      return 'Wax yu gëna sutura';
-    }
-
-    if (personalization.needsSupport) {
-      return 'Wax yu gëna andale';
-    }
-
-    return 'Wax yu leer';
-  }
-
-  if (personalization.socialNorms === 'conservative' || personalization.privacyLevel === 'very-high') {
-    return 'Ton plus discret';
-  }
-
-  if (personalization.needsSupport) {
-    return 'Ton plus rassurant';
-  }
-
-  return 'Ton clair et simple';
 }
 
 function GlossaryCard({
@@ -270,7 +244,7 @@ export default function GlossaireScreen() {
   // param, pour ne pas laisser une recherche santé dans l'historique du
   // navigateur ; on garde `?terme=` en repli pour d'éventuels autres liens.
   const rawParams = useLocalSearchParams<{ terme?: string }>();
-  const { language, trackGlossaryView, personalization } = useApp();
+  const { language, trackGlossaryView } = useApp();
   const wo = language === 'wo';
   const [query, setQuery] = React.useState(
     () => consumePendingGlossaryTerm() ?? (typeof rawParams.terme === 'string' ? rawParams.terme : '')
@@ -356,17 +330,6 @@ export default function GlossaireScreen() {
     scrollViewRef.current.scrollTo({ y: Math.max(0, y - 12), animated: true });
   };
 
-  const highlightedThemeLabel =
-    activeTheme === 'all'
-      ? wo
-        ? 'Lépp'
-        : 'Tous'
-      : wo
-        ? GLOSSARY_CATEGORIES[activeTheme].wo
-        : GLOSSARY_CATEGORIES[activeTheme].fr;
-
-  const toneLabel = getToneLabel(personalization, language);
-
   return (
     <SafeAreaView style={styles.safe}>
       <ScrollView
@@ -449,19 +412,6 @@ export default function GlossaireScreen() {
           </View>
         ) : null}
 
-        <View style={styles.summaryCard}>
-          <Text style={styles.summaryTitle}>
-            {wo ? `${glossaryItems.length} waxi-kàddu` : `${glossaryItems.length} termes`}
-          </Text>
-          <Text style={styles.summaryText}>
-            {wo ? 'Theme:' : 'Thème :'} {highlightedThemeLabel}
-          </Text>
-          <Text style={styles.summaryText}>
-            {wo ? 'Melokaanu wax ji:' : 'Ton :'} {toneLabel}
-          </Text>
-        </View>
-
-        <Text style={styles.sectionLabel}>{wo ? 'Themes' : 'Thèmes'}</Text>
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
@@ -482,6 +432,10 @@ export default function GlossaireScreen() {
             );
           })}
         </ScrollView>
+
+        <SwSectionTitle style={styles.countTitle}>
+          {wo ? `${glossaryItems.length} waxi-kàddu` : `${glossaryItems.length} termes`}
+        </SwSectionTitle>
 
         <View style={styles.list}>
           {glossaryItems.length === 0 ? (
@@ -595,45 +549,13 @@ const styles = StyleSheet.create({
   },
   backBtnText: { color: COLORS.deepGreen, fontSize: 13, fontWeight: '700' },
   title: { fontSize: 30, fontWeight: '700', color: COLORS.deepGreen, marginBottom: 6 },
-  subtitle: { fontSize: 14, lineHeight: 22, color: 'rgba(74,47,39,0.72)' },
-  heroCard: {
-    borderRadius: 26,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    backgroundColor: COLORS.surface,
-    padding: 20,
-    marginBottom: 16,
-  },
-  heroEyebrow: {
-    fontSize: 10,
-    fontWeight: '700',
-    letterSpacing: 1.1,
-    textTransform: 'uppercase',
-    color: COLORS.terracotta,
-    marginBottom: 8,
-  },
-  heroTitle: {
-    fontSize: 22,
-    lineHeight: 29,
-    fontWeight: '700',
-    color: COLORS.deepGreen,
-    marginBottom: 10,
-  },
-  heroDescription: {
-    fontSize: 15,
-    lineHeight: 24,
-    color: COLORS.cocoa,
-  },
-  searchBox: {
-    backgroundColor: COLORS.white,
-    borderRadius: 18,
-    borderWidth: 1,
-    borderColor: COLORS.softBorder,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    marginBottom: 16,
-  },
-  searchInput: { color: COLORS.cocoa, fontSize: 14, padding: 0 },
+  subtitle: { fontSize: 18, lineHeight: 27, color: SW.intro, marginTop: 14, marginBottom: 16 },
+  heroCard: { borderRadius: 28, borderWidth: 1, borderColor: SW.heroBorder, backgroundColor: SW.heroBg, padding: 22, marginBottom: 16 },
+  heroEyebrow: { fontSize: 15, color: SW.heroText, marginBottom: 8 },
+  heroTitle: { fontSize: 24, lineHeight: 29, fontWeight: '800', color: SW.title, marginBottom: 10 },
+  heroDescription: { fontSize: 15, lineHeight: 22, color: SW.heroText },
+  searchBox: { backgroundColor: COLORS.white, borderRadius: 22, paddingHorizontal: 16, minHeight: 52, justifyContent: 'center', marginBottom: 16 },
+  searchInput: { color: COLORS.cocoa, fontSize: 16, padding: 0 },
   suggestionsBlock: { marginBottom: 14 },
   sectionLabel: {
     fontSize: 10,
@@ -644,41 +566,15 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   suggestionsRow: { gap: 8, paddingBottom: 4 },
-  suggestionChip: {
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 999,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    backgroundColor: 'rgba(181,98,42,0.07)',
-  },
-  suggestionChipText: { fontSize: 12, color: COLORS.copper, fontWeight: '600' },
-  summaryCard: {
-    borderRadius: 22,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    backgroundColor: COLORS.white,
-    padding: 16,
-    marginBottom: 16,
-  },
-  summaryTitle: { fontSize: 18, fontWeight: '700', color: COLORS.deepGreen, marginBottom: 6 },
-  summaryText: { fontSize: 13, color: 'rgba(74,47,39,0.72)', lineHeight: 20 },
+  suggestionChip: { paddingHorizontal: 14, paddingVertical: 9, borderRadius: 16, backgroundColor: SW.chipBg },
+  suggestionChipText: { fontSize: 14, color: SW.cocoa, fontWeight: '600' },
   themesRow: { gap: 8, paddingBottom: 6, marginBottom: 16 },
-  themeChip: {
-    paddingHorizontal: 14,
-    paddingVertical: 8,
-    borderRadius: 999,
-    borderWidth: 1,
-    borderColor: COLORS.softBorder,
-    backgroundColor: COLORS.white,
-  },
-  themeChipActive: {
-    backgroundColor: 'rgba(181,98,42,0.10)',
-    borderColor: COLORS.border,
-  },
-  themeChipText: { fontSize: 12, color: COLORS.cocoa, fontWeight: '600' },
-  themeChipTextActive: { color: COLORS.copper },
+  themeChip: { paddingHorizontal: 14, paddingVertical: 9, borderRadius: 16, backgroundColor: SW.chipBg },
+  themeChipActive: { backgroundColor: SW.green },
+  themeChipText: { fontSize: 14, color: SW.cocoa, fontWeight: '600' },
+  themeChipTextActive: { color: COLORS.white, fontWeight: '700' },
   list: { gap: 10, paddingRight: 22 },
+  countTitle: { marginBottom: 12 },
   letterHeaderRow: {
     marginTop: 8,
     marginBottom: 4,
@@ -720,13 +616,7 @@ const styles = StyleSheet.create({
     color: COLORS.deepGreen,
     fontSize: 12,
   },
-  card: {
-    backgroundColor: COLORS.white,
-    borderRadius: 22,
-    borderWidth: 1,
-    borderColor: COLORS.softBorder,
-    padding: 16,
-  },
+  card: { backgroundColor: COLORS.white, borderRadius: 24, padding: 18 },
   cardTop: {
     flexDirection: 'row',
     alignItems: 'flex-start',
@@ -736,23 +626,10 @@ const styles = StyleSheet.create({
   cardTopExpanded: {
     marginBottom: 10,
   },
-  cardTerm: { flex: 1, fontSize: 20, lineHeight: 26, fontWeight: '700', color: COLORS.deepGreen },
-  badge: {
-    // Sans flexShrink/maxWidth, un intitulé de catégorie long ("Grossesse &
-    // Accouchement") gardait sa largeur naturelle et débordait de la carte
-    // blanche au lieu d'être tronqué avec ellipsis (numberOfLines sur le
-    // Text à l'intérieur).
-    flexShrink: 1,
-    maxWidth: '60%',
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: 999,
-    backgroundColor: 'rgba(26,60,52,0.06)',
-    borderWidth: 1,
-    borderColor: COLORS.softBorder,
-  },
-  badgeText: { fontSize: 11, color: COLORS.deepGreen, fontWeight: '600' },
-  cardDefinition: { fontSize: 15, lineHeight: 24, color: 'rgba(74,47,39,0.84)' },
+  cardTerm: { flex: 1, fontSize: 18, lineHeight: 23, fontWeight: '700', color: SW.title },
+  badge: { flexShrink: 1, maxWidth: '60%', paddingHorizontal: 10, paddingVertical: 5, borderRadius: 14, backgroundColor: SW.iconWarmBg },
+  badgeText: { fontSize: 12, color: SW.copper, fontWeight: '700' },
+  cardDefinition: { fontSize: 15, lineHeight: 23, color: SW.cocoa },
   emptyCard: {
     backgroundColor: COLORS.white,
     borderRadius: 22,

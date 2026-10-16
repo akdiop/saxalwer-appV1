@@ -24,12 +24,14 @@ import NewBadge from '../components/NewBadge';
 import { normalizeSearchText } from '../utils/normalizeSearchText';
 import ScreenHeader from '../components/ScreenHeader';
 import { useSoftWords } from '../hooks/useSoftWords';
+import { SW, SwChip, SwSectionTitle } from '../components/ui/SamaWer';
 
 const BASE = {
   bg: '#F5F1E6',
   surface: '#FFFCF7',
   white: '#FFFFFF',
   deepGreen: '#1A3C34',
+  title: '#0F3D2E',
   copper: '#B5622A',
   terracotta: '#A65D40',
   cocoa: '#4A2F27',
@@ -143,7 +145,7 @@ export default function LibraryScreen() {
   const rawParams = useLocalSearchParams();
   const urlTag = typeof rawParams.tag === 'string' ? rawParams.tag : '';
 
-  const { toggleFavorite, isFavorite, language, userProfile, personalization, discreteMode, lifeSituation, selectedAge } = useApp();
+  const { toggleFavorite, isFavorite, language, userProfile, discreteMode, lifeSituation, selectedAge } = useApp();
   const wo = language === 'wo';
   const soft = useSoftWords();
 
@@ -157,7 +159,6 @@ export default function LibraryScreen() {
   );
   const [searchQuery, setSearchQuery] = React.useState(urlTag);
   const [searchFocused, setSearchFocused] = React.useState(false);
-  const [categoryPickerOpen, setCategoryPickerOpen] = React.useState(false);
   const [situationPickerOpen, setSituationPickerOpen] = React.useState(false);
   const blurTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -287,19 +288,6 @@ export default function LibraryScreen() {
     ? 'Jàngale yu dal, yu leer, te mën a topp sa dund ak sa sutura.'
     : "Des lectures calmes, claires et adaptées à ton contexte, avec des définitions quand un terme demande plus d'explication.";
 
-  const toneCopy =
-    personalization.socialNorms === 'conservative' || personalization.privacyLevel === 'very-high'
-      ? wo
-        ? 'Wax yu gëna sutura'
-        : 'Ton plus discret'
-      : personalization.needsSupport
-        ? wo
-          ? 'Wax yu gëna andale'
-          : 'Ton plus rassurant'
-        : wo
-          ? 'Wax yu leer'
-          : 'Ton clair';
-
   return (
     <SafeAreaView style={styles.safe}>
       <ScrollView
@@ -309,16 +297,6 @@ export default function LibraryScreen() {
       >
         <ScreenHeader title={wo ? 'Jàngale yi' : 'Bibliothèque'} subtitle={wo ? 'Jàng ci sa yoon' : 'Lire à ton rythme'} />
         <Text style={styles.headerSub}>{introCopy}</Text>
-
-        <View style={styles.summaryCard}>
-          <Text style={styles.summaryEyebrow}>{wo ? 'Bibliothèque bu sutura' : 'Bibliothèque sensible'}</Text>
-          <Text style={styles.summaryTitle}>
-            {ARTICLES.length} {wo ? 'jàngale yu am' : 'lectures disponibles'}
-          </Text>
-          <Text style={styles.summaryText}>
-            {wo ? 'Melokaanu wax ji:' : 'Ajustement du ton :'} {toneCopy}
-          </Text>
-        </View>
 
         <View style={styles.disclaimerCard}>
           <Text style={styles.disclaimerTitle}>
@@ -381,6 +359,32 @@ export default function LibraryScreen() {
           </View>
         ) : null}
 
+        {showFeatured && featuredArticle && (
+          <Pressable
+            onPress={() => router.push(`/bibliotheque/${featuredArticle.id}` as any)}
+            style={styles.featuredCard}
+          >
+            <View style={styles.categoryRow}>
+              <Text style={styles.featuredEyebrow}>{wo ? 'Ngir jàng tey' : 'À lire en ce moment'}</Text>
+              {isNewContent(featuredArticle.addedAt) ? <NewBadge wo={wo} /> : null}
+            </View>
+            <Text style={styles.featuredTitle}>
+              {wo ? featuredArticle.titleWo : soft(featuredArticle.title)}
+            </Text>
+            <Text style={styles.featuredDesc}>
+              {wo ? featuredArticle.descriptionWo : soft(featuredArticle.description)}
+            </Text>
+            <View style={styles.featuredMetaRow}>
+              <Text style={styles.featuredMetaText}>{getVerificationLabel(featuredArticle.verified, wo)}</Text>
+              <Text style={styles.featuredMetaDivider}>•</Text>
+              <Text style={styles.featuredMetaText}>{featuredArticle.readTime}</Text>
+            </View>
+            <View style={styles.featuredButton}>
+              <Text style={styles.featuredButtonText}>{wo ? 'Jàng' : 'Lire'}</Text>
+            </View>
+          </Pressable>
+        )}
+
         <Text style={styles.filterLabel}>{wo ? 'Etapp ci dund' : 'Étape de vie'}</Text>
         <Pressable style={styles.categoryPicker} onPress={() => setSituationPickerOpen(true)}>
           <Text style={styles.categoryPickerText}>
@@ -422,69 +426,25 @@ export default function LibraryScreen() {
           </Pressable>
         </Modal>
 
-        <Text style={styles.filterLabel}>{wo ? 'Xeetu bi' : 'Catégorie'}</Text>
-        <Pressable style={styles.categoryPicker} onPress={() => setCategoryPickerOpen(true)}>
-          <Text style={styles.categoryPickerText}>
-            {getDiscreetTitle(wo ? (CATEGORIES.find((c) => c.value === activeTab)?.wo ?? activeTab) : (CATEGORIES.find((c) => c.value === activeTab)?.fr ?? activeTab), discreteMode)}
-          </Text>
-          <Ionicons name="chevron-down" size={18} color={BASE.cocoa} />
-        </Pressable>
-
-        <Modal
-          visible={categoryPickerOpen}
-          transparent
-          animationType="fade"
-          onRequestClose={() => setCategoryPickerOpen(false)}
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.chipsRow}
+          style={styles.chipsScroll}
         >
-          <Pressable style={styles.categoryModalOverlay} onPress={() => setCategoryPickerOpen(false)}>
-            <View style={styles.categoryModalCard}>
-              <Text style={styles.categoryModalTitle}>{wo ? 'Tànn catégorie' : 'Choisir une catégorie'}</Text>
-              <ScrollView style={styles.categoryModalList}>
-                {CATEGORIES.map((cat) => {
-                  const selected = activeTab === cat.value;
-                  return (
-                    <Pressable
-                      key={cat.value}
-                      style={[styles.categoryOption, selected && styles.categoryOptionActive]}
-                      onPress={() => {
-                        setActiveTab(cat.value);
-                        setCategoryPickerOpen(false);
-                      }}
-                    >
-                      <Text style={[styles.categoryOptionText, selected && styles.categoryOptionTextActive]}>
-                        {getDiscreetTitle(wo ? cat.wo : cat.fr, discreteMode)}
-                      </Text>
-                      {selected ? <Ionicons name="checkmark" size={18} color={BASE.copper} /> : null}
-                    </Pressable>
-                  );
-                })}
-              </ScrollView>
-            </View>
-          </Pressable>
-        </Modal>
+          {CATEGORIES.map((cat) => (
+            <SwChip
+              key={cat.value}
+              label={getDiscreetTitle(wo ? cat.wo : cat.fr, discreteMode)}
+              active={activeTab === cat.value}
+              onPress={() => setActiveTab(cat.value)}
+            />
+          ))}
+        </ScrollView>
 
-        {showFeatured && featuredArticle && (
-          <Pressable
-            onPress={() => router.push(`/bibliotheque/${featuredArticle.id}` as any)}
-            style={styles.featuredCard}
-          >
-            <View style={styles.categoryRow}>
-              <Text style={styles.featuredEyebrow}>{wo ? 'Ngir jàng tey' : 'À lire en ce moment'}</Text>
-              {isNewContent(featuredArticle.addedAt) ? <NewBadge wo={wo} /> : null}
-            </View>
-            <Text style={styles.featuredTitle}>
-              {wo ? featuredArticle.titleWo : soft(featuredArticle.title)}
-            </Text>
-            <Text style={styles.featuredDesc}>
-              {wo ? featuredArticle.descriptionWo : soft(featuredArticle.description)}
-            </Text>
-            <View style={styles.featuredMetaRow}>
-              <Text style={styles.featuredMetaText}>{getVerificationLabel(featuredArticle.verified, wo)}</Text>
-              <Text style={styles.featuredMetaDivider}>•</Text>
-              <Text style={styles.featuredMetaText}>{featuredArticle.readTime}</Text>
-            </View>
-          </Pressable>
-        )}
+        <SwSectionTitle style={styles.listTitle}>
+          {listArticles.length} {wo ? (listArticles.length > 1 ? 'jàngale' : 'jàngale') : listArticles.length > 1 ? 'lectures' : 'lecture'}
+        </SwSectionTitle>
 
         <View style={styles.listContainer}>
           {listArticles.length === 0 ? (
@@ -545,42 +505,8 @@ const styles = StyleSheet.create({
   },
   headerText: { flex: 1 },
   headerTitle: { fontSize: 30, fontWeight: '700', color: BASE.deepGreen, marginBottom: 6 },
-  headerSub: { fontSize: 14, lineHeight: 22, color: 'rgba(74,47,39,0.72)' },
-  summaryCard: {
-    borderRadius: 24,
-    borderWidth: 1,
-    borderColor: BASE.line,
-    backgroundColor: BASE.surface,
-    padding: 18,
-    marginBottom: 16,
-  },
-  summaryEyebrow: {
-    fontSize: 10,
-    fontWeight: '700',
-    textTransform: 'uppercase',
-    letterSpacing: 1,
-    color: BASE.copper,
-    marginBottom: 6,
-  },
-  summaryTitle: {
-    fontSize: 20,
-    fontWeight: '700',
-    color: BASE.deepGreen,
-    marginBottom: 6,
-  },
-  summaryText: {
-    fontSize: 13,
-    lineHeight: 20,
-    color: 'rgba(74,47,39,0.72)',
-  },
-  disclaimerCard: {
-    borderRadius: 18,
-    borderWidth: 1,
-    borderColor: 'rgba(166,93,64,0.18)',
-    backgroundColor: '#FFF8F1',
-    padding: 16,
-    marginBottom: 14,
-  },
+  headerSub: { fontSize: 18, lineHeight: 27, color: SW.intro, marginTop: 14, marginBottom: 16 },
+  disclaimerCard: { borderRadius: 20, backgroundColor: BASE.white, padding: 16, marginBottom: 14 },
   disclaimerTitle: {
     fontSize: 14,
     lineHeight: 20,
@@ -625,28 +551,15 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '700',
   },
-  searchBox: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    backgroundColor: BASE.white,
-    borderRadius: 18,
-    borderWidth: 1,
-    borderColor: BASE.softLine,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    marginBottom: 8,
-  },
+  searchBox: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: BASE.white, borderRadius: 22, borderWidth: 1, borderColor: 'transparent', paddingHorizontal: 16, minHeight: 52, marginBottom: 14 },
   searchBoxFocused: {
     borderColor: BASE.terracotta,
     borderWidth: 1.5,
   },
-  searchInput: { flex: 1, color: BASE.cocoa, fontSize: 14, padding: 0 },
+  searchInput: { flex: 1, color: BASE.cocoa, fontSize: 16, padding: 0 },
   suggestionsBox: {
     backgroundColor: BASE.white,
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: BASE.softLine,
+    borderRadius: 20,
     marginBottom: 18,
     overflow: 'hidden',
   },
@@ -665,23 +578,8 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: BASE.cocoa,
   },
-  categoryPicker: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    backgroundColor: BASE.white,
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: BASE.softLine,
-    paddingHorizontal: 16,
-    paddingVertical: 13,
-    marginBottom: 18,
-  },
-  categoryPickerText: {
-    fontSize: 14,
-    fontWeight: '700',
-    color: BASE.deepGreen,
-  },
+  categoryPicker: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: BASE.white, borderRadius: 22, paddingHorizontal: 16, minHeight: 52, marginBottom: 14 },
+  categoryPickerText: { fontSize: 16, fontWeight: '700', color: BASE.title },
   categoryModalOverlay: {
     flex: 1,
     backgroundColor: 'rgba(26,60,52,0.4)',
@@ -736,56 +634,24 @@ const styles = StyleSheet.create({
   },
   // Lecture du jour mise en avant (fond terracotta clair, liseré cuivre) ;
   // le titre reprend la taille et la police des cartes de la liste.
-  featuredCard: {
-    borderRadius: 22,
-    backgroundColor: '#FBEEE4',
-    borderWidth: 1.5,
-    borderColor: '#B5622A',
-    padding: 18,
-    marginBottom: 18,
-  },
-  featuredEyebrow: {
-    fontSize: 11,
-    fontWeight: '700',
-    textTransform: 'uppercase',
-    letterSpacing: 1.2,
-    color: BASE.terracotta,
-    marginBottom: 8,
-  },
-  featuredTitle: {
-    fontSize: 24,
-    lineHeight: 31,
-    fontWeight: '700',
-    color: BASE.deepGreen,
-    marginBottom: 10,
-  },
-  featuredDesc: {
-    fontSize: 15,
-    lineHeight: 25,
-    color: BASE.cocoa,
-    marginBottom: 12,
-  },
+  featuredCard: { borderRadius: 28, backgroundColor: SW.heroBg, borderWidth: 1, borderColor: SW.heroBorder, padding: 22, marginBottom: 18 },
+  featuredEyebrow: { fontSize: 15, color: SW.heroText, marginBottom: 8 },
+  featuredTitle: { fontSize: 26, lineHeight: 31, fontWeight: '800', color: BASE.title, marginBottom: 10 },
+  featuredDesc: { fontSize: 15, lineHeight: 22, color: SW.heroText, marginBottom: 12 },
   featuredMetaRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
   },
-  featuredMetaText: {
-    fontSize: 12,
-    color: 'rgba(74,47,39,0.72)',
-  },
-  featuredMetaDivider: {
-    fontSize: 12,
-    color: 'rgba(74,47,39,0.72)',
-  },
+  featuredMetaText: { fontSize: 13, color: SW.heroText },
+  featuredMetaDivider: { fontSize: 13, color: SW.heroText },
   listContainer: { gap: 12 },
-  articleCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 22,
-    borderWidth: 1,
-    borderColor: BASE.softLine,
-    padding: 18,
-  },
+  featuredButton: { alignSelf: 'flex-start', marginTop: 14, paddingHorizontal: 18, paddingVertical: 12, borderRadius: 16, backgroundColor: BASE.deepGreen },
+  featuredButtonText: { color: SW.bg, fontSize: 15, fontWeight: '700' },
+  chipsScroll: { marginHorizontal: -20, marginBottom: 6 },
+  chipsRow: { paddingHorizontal: 20, gap: 8 },
+  listTitle: { marginBottom: 12 },
+  articleCard: { backgroundColor: '#FFFFFF', borderRadius: 24, padding: 18 },
   articleTop: {
     flexDirection: 'row',
     alignItems: 'flex-start',
@@ -796,41 +662,14 @@ const styles = StyleSheet.create({
   articleTopLeft: {
     flex: 1,
   },
-  articleCategory: {
-    fontSize: 10,
-    fontWeight: '700',
-    color: BASE.terracotta,
-    textTransform: 'uppercase',
-    letterSpacing: 1,
-    marginBottom: 5,
-  },
+  articleCategory: { fontSize: 12, fontWeight: '700', color: BASE.copper, textTransform: 'uppercase', letterSpacing: 1, marginBottom: 5 },
   articleMeta: {
     fontSize: 12,
     color: 'rgba(74,47,39,0.72)',
   },
-  savePill: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    borderWidth: 1,
-    borderColor: BASE.line,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: BASE.surface,
-  },
-  articleTitle: {
-    fontSize: 24,
-    lineHeight: 31,
-    fontWeight: '700',
-    color: BASE.deepGreen,
-    marginBottom: 10,
-  },
-  articleDesc: {
-    fontSize: 15,
-    lineHeight: 24,
-    color: BASE.cocoa,
-    marginBottom: 14,
-  },
+  savePill: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: SW.iconWarmBg },
+  articleTitle: { fontSize: 20, lineHeight: 26, fontWeight: '700', color: BASE.title, marginBottom: 8 },
+  articleDesc: { fontSize: 15, lineHeight: 22, color: SW.intro, marginBottom: 12 },
   articleFooter: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -845,15 +684,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: 'rgba(74,47,39,0.72)',
   },
-  emptyState: {
-    borderRadius: 22,
-    borderWidth: 1,
-    borderColor: BASE.softLine,
-    backgroundColor: '#FFFFFF',
-    paddingVertical: 28,
-    paddingHorizontal: 18,
-    alignItems: 'center',
-  },
+  emptyState: { borderRadius: 24, backgroundColor: '#FFFFFF', paddingVertical: 28, paddingHorizontal: 18, alignItems: 'center' },
   emptyTitle: {
     fontSize: 16,
     fontWeight: '700',

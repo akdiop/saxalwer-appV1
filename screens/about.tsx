@@ -17,6 +17,7 @@ import BecomePartner from '../components/BecomePartner';
 import ScienceSection from '../components/ScienceSection';
 import { useApp } from '../context/appcontext';
 import ScreenHeader from '../components/ScreenHeader';
+import { SW } from '../components/ui/SamaWer';
 
 const BASE = {
   beige: '#F5F1E6',
@@ -281,14 +282,7 @@ export default function AboutScreen() {
                   { opacity: heroOpacity, transform: [{ translateY: heroTranslate }] },
                 ]}
               >
-                <View style={styles.heroCircleOne} />
-                <View style={styles.heroCircleTwo} />
-                <View style={styles.heroCircleThree} />
-
-                <View style={styles.heroBadge}>
-                  <Ionicons name="people-outline" size={14} color="rgba(255,255,255,0.8)" />
-                  <Text style={styles.heroBadgeText}>{wo ? 'Bokk-defar' : 'Co-conception'}</Text>
-                </View>
+                <Text style={styles.heroBadgeText}>{wo ? 'Bokk-defar' : 'Co-conception'}</Text>
 
                 <Text style={[styles.heroTitle, isCompact && styles.heroTitleCompact]}>
                   {wo
@@ -411,12 +405,12 @@ export default function AboutScreen() {
               <View style={styles.ctaCard}>
                 <Ionicons name="heart" size={24} color={BASE.terracotta} style={styles.ctaIcon} />
 
-                <Text style={styles.ctaTitle}>{wo ? 'Sa baat am na njariñ' : 'Votre voix compte'}</Text>
+                <Text style={styles.ctaTitle}>{wo ? 'Sa baat am na njariñ' : 'Ta voix compte'}</Text>
 
                 <Text style={styles.ctaDescription}>
                   {wo
                     ? 'SaxalWér dafay yokk ci seen xalaat. Ndax bëgg nga bokk ci liggéey bi? Jox nu sa xalaat!'
-                    : 'SaxalWér grandit avec vos retours. Envie de participer à notre prochaine session de co-conception ? Partagez-nous votre expérience !'}
+                    : 'SaxalWér grandit avec tes retours. Envie de participer à notre prochaine session de co-conception ? Partage-nous ton expérience !'}
                 </Text>
 
                 <Pressable onPress={() => router.push('/feedback' as never)} style={styles.ctaButton}>
@@ -463,34 +457,9 @@ const styles = StyleSheet.create({
   pageInnerWide: {
     maxWidth: 1560,
   },
-  header: {
-    paddingHorizontal: 24,
-    paddingTop: 8,
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: 12,
-  },
+  header: { paddingHorizontal: 20, paddingTop: 8, flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
   headerCompact: {
     flexWrap: 'wrap',
-  },
-  backButton: {
-    width: 52,
-    height: 52,
-    borderRadius: 26,
-    backgroundColor: '#FFFFFF',
-    borderWidth: 1,
-    borderColor: 'rgba(181,98,42,0.12)',
-    alignItems: 'center',
-    justifyContent: 'center',
-    shadowColor: '#000000',
-    shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.08,
-    shadowRadius: 20,
-    elevation: 5,
-  },
-  headerTextWrap: {
-    flex: 1,
-    paddingTop: 2,
   },
   headerActionsRow: {
     flexDirection: 'row',
@@ -544,151 +513,21 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  headerTitle: {
-    fontSize: 36,
-    lineHeight: 38,
-    fontWeight: '700',
-    color: BASE.deepGreen,
-  },
-  headerTitleCompact: {
-    fontSize: 30,
-    lineHeight: 32,
-  },
-  headerSubtitle: {
-    marginTop: 6,
-    fontSize: 14,
-    color: 'rgba(74,47,39,0.72)',
-  },
-  headerSubtitleCompact: {
-    fontSize: 13,
-  },
-  sectionWrap: {
-    paddingHorizontal: 24,
-    marginTop: 34,
-  },
-  sectionWrapLast: {
-    paddingHorizontal: 24,
-    marginTop: 34,
-    marginBottom: 24,
-  },
-  heroCard: {
-    borderRadius: 30,
-    paddingHorizontal: 28,
-    paddingVertical: 34,
-    backgroundColor: BASE.deepGreen,
-    overflow: 'hidden',
-    minHeight: 260,
-    justifyContent: 'center',
-  },
-  heroCardWide: {
-    minHeight: 300,
-  },
-  heroCircleOne: {
-    position: 'absolute',
-    top: -26,
-    right: -28,
-    width: 168,
-    height: 168,
-    borderRadius: 84,
-    borderWidth: 2,
-    borderColor: 'rgba(255,255,255,0.08)',
-  },
-  heroCircleTwo: {
-    position: 'absolute',
-    bottom: -32,
-    left: -28,
-    width: 104,
-    height: 104,
-    borderRadius: 52,
-    borderWidth: 2,
-    borderColor: 'rgba(255,255,255,0.05)',
-  },
-  heroCircleThree: {
-    position: 'absolute',
-    top: 36,
-    right: 34,
-    width: 52,
-    height: 52,
-    borderRadius: 26,
-    backgroundColor: 'rgba(255,255,255,0.04)',
-  },
-  heroBadge: {
-    alignSelf: 'flex-start',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    borderRadius: 999,
-    paddingVertical: 8,
-    paddingHorizontal: 14,
-    backgroundColor: 'rgba(255,255,255,0.12)',
-    marginBottom: 24,
-  },
-  heroBadgeText: {
-    fontSize: 11,
-    color: 'rgba(255,255,255,0.8)',
-    letterSpacing: 1,
-    textTransform: 'uppercase',
-    fontWeight: '800',
-  },
-  heroTitle: {
-    maxWidth: 760,
-    fontSize: 32,
-    lineHeight: 40,
-    color: '#FFFFFF',
-    fontWeight: '700',
-    marginBottom: 14,
-  },
-  heroTitleCompact: {
-    fontSize: 24,
-    lineHeight: 31,
-  },
-  heroDescription: {
-    maxWidth: 980,
-    fontSize: 16,
-    lineHeight: 32,
-    color: 'rgba(255,255,255,0.74)',
-  },
-  heroDescriptionCompact: {
-    fontSize: 15,
-    lineHeight: 28,
-  },
-  sectionTitle: {
-    fontSize: 34,
-    lineHeight: 40,
-    color: BASE.deepGreen,
-    fontWeight: '700',
-    marginBottom: 10,
-  },
-  sectionTitleCompact: {
-    fontSize: 24,
-    lineHeight: 30,
-  },
-  sectionLead: {
-    fontSize: 15,
-    lineHeight: 24,
-    color: 'rgba(74,47,39,0.72)',
-    marginBottom: 22,
-  },
-  columnGap14: {
-    gap: 18,
-  },
-  methodCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 26,
-    paddingVertical: 22,
-    paddingHorizontal: 24,
-    borderWidth: 1,
-    shadowColor: '#000000',
-    shadowOffset: { width: 0, height: 12 },
-    shadowOpacity: 0.06,
-    shadowRadius: 20,
-    elevation: 4,
-    overflow: 'hidden',
-  },
-  methodCardCompact: {
-    paddingVertical: 20,
-    paddingHorizontal: 18,
-  },
+  sectionWrap: { paddingHorizontal: 20, marginTop: 30 },
+  sectionWrapLast: { paddingHorizontal: 20, marginTop: 30, marginBottom: 24 },
+  heroCard: { borderRadius: 28, padding: 22, backgroundColor: SW.heroBg, borderWidth: 1, borderColor: SW.heroBorder, gap: 10 },
+  heroCardWide: { padding: 32 },
+  heroBadgeText: { fontSize: 15, color: SW.heroText },
+  heroTitle: { maxWidth: 760, fontSize: 28, lineHeight: 33, color: SW.title, fontWeight: '800' },
+  heroTitleCompact: { fontSize: 24, lineHeight: 29 },
+  heroDescription: { maxWidth: 980, fontSize: 16, lineHeight: 24, color: SW.heroText },
+  heroDescriptionCompact: { fontSize: 15, lineHeight: 22 },
+  sectionTitle: { fontSize: 26, lineHeight: 31, color: SW.title, fontWeight: '700', marginBottom: 8 },
+  sectionTitleCompact: { fontSize: 24, lineHeight: 29 },
+  sectionLead: { fontSize: 17, lineHeight: 25, color: SW.intro, marginBottom: 16 },
+  columnGap14: { gap: 12 },
+  methodCard: { backgroundColor: '#FFFFFF', borderRadius: 24, padding: 18, overflow: 'hidden' },
+  methodCardCompact: { padding: 18 },
   methodWatermark: {
     position: 'absolute',
     top: 18,
@@ -704,13 +543,7 @@ const styles = StyleSheet.create({
   methodIconColumn: {
     alignItems: 'center',
   },
-  methodIconWrap: {
-    width: 52,
-    height: 52,
-    borderRadius: 26,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+  methodIconWrap: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   connector: {
     width: 2,
     flex: 1,
@@ -726,33 +559,14 @@ const styles = StyleSheet.create({
   methodTextWrapCompact: {
     paddingRight: 18,
   },
-  methodTitle: {
-    fontSize: 18,
-    lineHeight: 25,
-    fontWeight: '700',
-    color: BASE.deepGreen,
-    marginBottom: 8,
-  },
-  methodDescription: {
-    fontSize: 14,
-    lineHeight: 28,
-    color: 'rgba(74,47,39,0.72)',
-  },
-  principlesCard: {
-    borderRadius: 24,
-    borderWidth: 1,
-    borderColor: 'rgba(181,98,42,0.12)',
-    backgroundColor: 'rgba(181,98,42,0.08)',
-    overflow: 'hidden',
-  },
+  methodTitle: { fontSize: 18, lineHeight: 23, fontWeight: '700', color: SW.title, marginBottom: 4 },
+  methodDescription: { fontSize: 15, lineHeight: 22, color: SW.intro },
+  principlesCard: { borderRadius: 24, backgroundColor: '#FFFFFF', overflow: 'hidden' },
   principleItem: {
     paddingHorizontal: 22,
     paddingVertical: 18,
   },
-  principleItemBorder: {
-    borderBottomWidth: 1,
-    borderBottomColor: 'rgba(181,98,42,0.10)',
-  },
+  principleItemBorder: { borderBottomWidth: 1, borderBottomColor: '#F0E8DA' },
   principleRow: {
     flexDirection: 'row',
     gap: 10,
@@ -764,19 +578,8 @@ const styles = StyleSheet.create({
   principleTextWrap: {
     flex: 1,
   },
-  principleTitle: {
-    fontSize: 15,
-    lineHeight: 22,
-    fontWeight: '700',
-    color: BASE.deepGreen,
-    marginBottom: 5,
-    fontStyle: 'italic',
-  },
-  principleDescription: {
-    fontSize: 13,
-    lineHeight: 22,
-    color: 'rgba(74,47,39,0.72)',
-  },
+  principleTitle: { fontSize: 17, lineHeight: 23, fontWeight: '700', color: SW.title, marginBottom: 4 },
+  principleDescription: { fontSize: 15, lineHeight: 22, color: SW.intro },
   partnerGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -802,73 +605,17 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginBottom: 8,
   },
-  partnerName: {
-    fontSize: 14,
-    lineHeight: 18,
-    fontWeight: '700',
-    color: BASE.deepGreen,
-    marginBottom: 4,
-  },
-  partnerRole: {
-    fontSize: 12,
-    lineHeight: 18,
-    color: 'rgba(74,47,39,0.72)',
-  },
-  ctaCard: {
-    borderRadius: 28,
-    borderWidth: 1,
-    borderColor: 'rgba(181,98,42,0.15)',
-    paddingHorizontal: 24,
-    paddingVertical: 28,
-    alignItems: 'center',
-    backgroundColor: BASE.beige2,
-  },
+  partnerName: { fontSize: 16, lineHeight: 21, fontWeight: '700', color: SW.title, marginBottom: 4 },
+  partnerRole: { fontSize: 14, lineHeight: 20, color: SW.intro },
+  ctaCard: { borderRadius: 28, borderWidth: 1, borderColor: SW.heroBorder, padding: 22, alignItems: 'flex-start', backgroundColor: SW.heroBg },
   ctaIcon: {
     marginBottom: 10,
   },
-  ctaTitle: {
-    fontSize: 24,
-    lineHeight: 31,
-    fontWeight: '700',
-    color: BASE.deepGreen,
-    marginBottom: 10,
-    textAlign: 'center',
-  },
-  ctaDescription: {
-    fontSize: 14,
-    lineHeight: 24,
-    color: 'rgba(74,47,39,0.72)',
-    textAlign: 'center',
-    marginBottom: 18,
-  },
-  ctaButton: {
-    backgroundColor: BASE.deepGreen,
-    borderRadius: 999,
-    paddingHorizontal: 30,
-    paddingVertical: 14,
-    shadowColor: BASE.deepGreen,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.25,
-    shadowRadius: 12,
-    elevation: 4,
-  },
-  ctaButtonText: {
-    color: '#FFFFFF',
-    fontSize: 14,
-    fontWeight: '700',
-  },
-  secondaryCtaButton: {
-    marginTop: 10,
-    borderRadius: 999,
-    paddingHorizontal: 26,
-    paddingVertical: 14,
-    borderWidth: 1,
-    borderColor: 'rgba(26,60,52,0.14)',
-    backgroundColor: 'rgba(255,255,255,0.84)',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
+  ctaTitle: { fontSize: 24, lineHeight: 29, fontWeight: '800', color: SW.title, marginBottom: 8 },
+  ctaDescription: { fontSize: 15, lineHeight: 22, color: SW.heroText, marginBottom: 16 },
+  ctaButton: { backgroundColor: SW.green, borderRadius: 16, paddingHorizontal: 18, paddingVertical: 12 },
+  ctaButtonText: { color: SW.bg, fontSize: 15, fontWeight: '700' },
+  secondaryCtaButton: { marginTop: 10, borderRadius: 16, paddingHorizontal: 16, paddingVertical: 12, backgroundColor: '#FFFFFF', flexDirection: 'row', alignItems: 'center', gap: 8 },
   secondaryCtaButtonText: {
     color: BASE.deepGreen,
     fontSize: 14,

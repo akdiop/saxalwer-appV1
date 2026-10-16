@@ -1,11 +1,10 @@
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import React from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text } from 'react-native';
 
 import ScreenHeader from '../components/ScreenHeader';
 import SafeAreaView from '../components/SafeAreaView';
-import { colors } from '../constants/colors';
+import { SW, SwCard, SwHero, SwIntro, SwSectionTitle } from '../components/ui/SamaWer';
 import { useApp } from '../context/appcontext';
 import { useSoftWords } from '../hooks/useSoftWords';
 import { PARCOURS_CATALOG, recommendedParcours } from '../data/parcoursCatalog';
@@ -23,77 +22,52 @@ export default function MesParcoursScreen() {
     healthConditions: userProfile.healthConditions,
   });
 
+  const others = PARCOURS_CATALOG.filter((entry) => entry.id !== recommended?.id);
+
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content}>
-        <ScreenHeader title={wo ? 'Sama yoon yi' : 'Mes parcours'} />
-        <Text style={styles.subtitle}>
+        <ScreenHeader
+          title={wo ? 'Sama yoon yi' : 'Mes parcours'}
+          subtitle={wo ? 'Benn yoon ci jamono ju nekk' : 'Un chemin pour chaque étape'}
+        />
+        <SwIntro>
           {wo
             ? 'Benn yoon ci benn jamono ci dund gi : li nga wara xam, ay digal ak kañ nga wara dem seetlu.'
-            : 'Un parcours pour chaque étape de la vie : l’essentiel, des conseils et quand consulter.'}
-        </Text>
+            : 'L’essentiel, des conseils, et quand consulter. Tu peux avancer à petits pas.'}
+        </SwIntro>
 
-        {PARCOURS_CATALOG.map((entry) => {
-          const isRecommended = recommended?.id === entry.id;
-          return (
-            <Pressable
-              key={entry.id}
-              onPress={() => router.push(entry.route as never)}
-              style={({ pressed }) => [styles.card, isRecommended && styles.cardRecommended, pressed && styles.pressed]}
-              accessibilityRole="button"
+        {recommended ? (
+          <Pressable onPress={() => router.push(recommended.route as never)} accessibilityRole="button">
+            <SwHero
+              label={wo ? 'Ngir yaw' : 'Pour toi'}
+              title={wo ? recommended.wo : soft(recommended.fr)}
+              text={wo ? recommended.descWo : soft(recommended.descFr)}
+              titleSize={28}
             >
-              <View style={styles.icon}>
-                <MaterialCommunityIcons name={entry.icon as never} size={22} color={colors.deepGreen} />
-              </View>
-              <View style={{ flex: 1 }}>
-                {isRecommended ? (
-                  <Text style={styles.badge}>{wo ? 'Ngir yaw' : 'Pour toi'}</Text>
-                ) : null}
-                <Text style={styles.cardTitle}>{wo ? entry.wo : soft(entry.fr)}</Text>
-                <Text style={styles.cardDesc}>{wo ? entry.descWo : soft(entry.descFr)}</Text>
-              </View>
-              <MaterialCommunityIcons name="chevron-right" size={22} color={colors.copper} />
-            </Pressable>
-          );
-        })}
+              <Text style={styles.heroLink}>{wo ? 'Ubbi ›' : 'Ouvrir ›'}</Text>
+            </SwHero>
+          </Pressable>
+        ) : null}
+
+        <SwSectionTitle>{wo ? 'Yoon yépp' : recommended ? 'Les autres parcours' : 'Tous les parcours'}</SwSectionTitle>
+        {others.map((entry, index) => (
+          <SwCard
+            key={entry.id}
+            icon={entry.icon as never}
+            warm={index % 2 === 1}
+            title={wo ? entry.wo : soft(entry.fr)}
+            text={wo ? entry.descWo : soft(entry.descFr)}
+            onPress={() => router.push(entry.route as never)}
+          />
+        ))}
       </ScrollView>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  safeArea: { flex: 1, backgroundColor: colors.beige },
-  content: { padding: 20, paddingBottom: 120, gap: 12 },
-  title: { fontSize: 32, fontWeight: '700', color: colors.deepGreen },
-  subtitle: { fontSize: 17, lineHeight: 25, color: colors.mutedText, marginBottom: 6 },
-  card: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 14,
-    padding: 16,
-    borderRadius: 20,
-    borderWidth: 1,
-    borderColor: '#E6DBCA',
-    backgroundColor: colors.white,
-  },
-  cardRecommended: { borderColor: colors.copper, borderWidth: 1.5, backgroundColor: '#FBEEE4' },
-  pressed: { opacity: 0.88 },
-  icon: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#F0EAD9',
-  },
-  badge: {
-    fontSize: 12,
-    fontWeight: '700',
-    letterSpacing: 0.6,
-    textTransform: 'uppercase',
-    color: colors.copper,
-    marginBottom: 2,
-  },
-  cardTitle: { fontSize: 17, fontWeight: '700', color: colors.deepGreen },
-  cardDesc: { fontSize: 14, lineHeight: 20, color: colors.mutedText, marginTop: 2 },
+  safeArea: { flex: 1, backgroundColor: SW.bg },
+  content: { padding: 20, paddingBottom: 120, gap: 14 },
+  heroLink: { fontSize: 15, fontWeight: '700', color: SW.title, marginTop: 2 },
 });

@@ -4,12 +4,7 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 
-const C = {
-  deepGreen: '#1A3C34',
-  beige: '#F5F1E6',
-  gold: '#D4AF37',
-  cocoa: '#4A2F27',
-};
+import { SW } from './ui/SamaWer';
 
 const POINTS = [
   {
@@ -47,10 +42,7 @@ export default function ScienceSection({ wo }: { wo: boolean }) {
   const router = useRouter();
   return (
     <View style={styles.card}>
-      <View style={styles.badge}>
-        <Ionicons name="flask-outline" size={14} color={C.gold} />
-        <Text style={styles.badgeText}>{wo ? 'Gëstu' : 'Démarche scientifique'}</Text>
-      </View>
+      <Text style={styles.badgeText}>{wo ? 'Gëstu' : 'Démarche scientifique'}</Text>
       <Text style={styles.title}>
         {wo ? 'Benn laboratoire donnée ngir wér-gu-yaramu jigéen' : 'Un laboratoire de données au service de la santé des femmes'}
       </Text>
@@ -61,7 +53,9 @@ export default function ScienceSection({ wo }: { wo: boolean }) {
       </Text>
       {POINTS.map((p) => (
         <View key={p.fr} style={styles.point}>
-          <Ionicons name={p.icon} size={18} color={C.gold} style={styles.pointIcon} />
+          <View style={styles.pointIcon}>
+            <Ionicons name={p.icon} size={20} color={SW.copper} />
+          </View>
           <View style={{ flex: 1 }}>
             <Text style={styles.pointTitle}>{wo ? p.wo : p.fr}</Text>
             <Text style={styles.pointDesc}>{wo ? p.descWo : p.descFr}</Text>
@@ -70,22 +64,22 @@ export default function ScienceSection({ wo }: { wo: boolean }) {
       ))}
       <Pressable onPress={() => router.push('/mes-choix' as never)} style={styles.button} accessibilityRole="button">
         <Text style={styles.buttonText}>{wo ? 'Tànn ndax dinga bokk' : 'Choisir de contribuer ou non'}</Text>
-        <Ionicons name="arrow-forward" size={16} color={C.deepGreen} />
+        <Ionicons name="arrow-forward" size={16} color={SW.bg} />
       </Pressable>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  card: { backgroundColor: C.deepGreen, borderRadius: 24, padding: 20, gap: 12 },
-  badge: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', borderWidth: 1, borderColor: 'rgba(212,175,55,0.5)', borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 },
-  badgeText: { color: C.gold, fontSize: 12, fontWeight: '700' },
-  title: { color: C.beige, fontSize: 22, lineHeight: 28, fontWeight: '700' },
-  lead: { color: C.beige, opacity: 0.9, fontSize: 14, lineHeight: 21 },
-  point: { flexDirection: 'row', gap: 10 },
-  pointIcon: { marginTop: 2 },
-  pointTitle: { color: C.beige, fontSize: 14, fontWeight: '700' },
-  pointDesc: { color: C.beige, opacity: 0.8, fontSize: 13, lineHeight: 19, marginTop: 2 },
-  button: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: C.gold, borderRadius: 999, paddingVertical: 12, marginTop: 4 },
-  buttonText: { color: C.deepGreen, fontWeight: '700', fontSize: 15 },
+  // Encadré terracotta doux de SamaWér, points en cartes blanches.
+  card: { backgroundColor: SW.heroBg, borderWidth: 1, borderColor: SW.heroBorder, borderRadius: 28, padding: 22, gap: 12 },
+  badgeText: { color: SW.heroText, fontSize: 15 },
+  title: { color: SW.title, fontSize: 24, lineHeight: 29, fontWeight: '800' },
+  lead: { color: SW.heroText, fontSize: 15, lineHeight: 22 },
+  point: { flexDirection: 'row', gap: 14, alignItems: 'center', backgroundColor: SW.white, borderRadius: 24, padding: 16 },
+  pointIcon: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: SW.iconWarmBg },
+  pointTitle: { color: SW.title, fontSize: 17, lineHeight: 22, fontWeight: '700' },
+  pointDesc: { color: SW.intro, fontSize: 15, lineHeight: 21, marginTop: 2 },
+  button: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: SW.green, borderRadius: 16, paddingVertical: 14, marginTop: 4 },
+  buttonText: { color: SW.bg, fontWeight: '700', fontSize: 15 },
 });
