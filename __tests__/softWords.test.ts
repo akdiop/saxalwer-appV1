@@ -63,7 +63,8 @@ describe('softenText — autres mots', () => {
       'Le préservatif protège des infections intimes pendant les relations intimes.'
     );
     expect(softenText('Une IST se soigne.', 'lune')).toBe('Une infection intime se soigne.');
-    expect(softenText('Le vagin se nettoie naturellement.', 'jours')).toBe('L’intimité se nettoie naturellement.');
+    expect(softenText('Le vagin se nettoie naturellement.', 'jours')).toBe('La zone intime se nettoie naturellement.');
     expect(softenText('La santé sexuelle compte.', 'lune')).toBe('La santé intime compte.');
+    expect(softenText('Ton vagin se protège.', 'lune')).toBe('Ta zone intime se protège.');
   });
 });
