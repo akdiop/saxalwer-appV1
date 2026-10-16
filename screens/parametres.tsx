@@ -159,7 +159,6 @@ export default function ParametresScreen() {
       <View style={{ flex: 1 }}>
         <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
           <ScreenHeader
-            onBack={() => (router.canGoBack() ? router.back() : router.replace('/' as never))}
             title={wo ? 'Paramètres yi' : 'Paramètres'}
             subtitle={wo ? 'Sa app, ci sa yoon' : 'Ton app, à ta façon'}
           />

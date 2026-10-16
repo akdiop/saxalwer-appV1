@@ -1,5 +1,6 @@
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
+import { useLeaveScreen } from '../components/BackButton';
+
 import { speak as speakFluent, stopSpeech } from '../utils/speech';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -124,7 +125,7 @@ function formatSelectedDate(date: Date) {
 }
 
 export default function CalendrierScreen() {
-  const router = useRouter();
+  const leaveScreen = useLeaveScreen();
   const { width } = useWindowDimensions();
   const {
     language,
@@ -289,7 +290,7 @@ export default function CalendrierScreen() {
           <SaxalPageHeading
             eyebrow={wo ? 'Topptoo' : 'Suivi'}
             title={wo ? 'Sama calendrier' : 'Mon calendrier'}
-            onBack={() => router.back()}
+            onBack={leaveScreen}
             rightSlot={
               <View style={styles.headerActions}>
                 <Pressable onPress={() => setLanguage(wo ? 'fr' : 'wo')} style={styles.actionPill}>

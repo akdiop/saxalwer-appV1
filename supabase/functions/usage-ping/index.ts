@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { corsHeaders } from '../_shared/cors.ts';
-import { checkRateLimit, getClientIp } from '../_shared/rateLimit.ts';
+import { checkRateLimit, hashedIpKey } from '../_shared/rateLimit.ts';
 
 declare const Deno: {
   serve: (handler: (request: Request) => Promise<Response>) => void;
@@ -29,7 +29,9 @@ Deno.serve(async (request: Request) => {
   if (request.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
   if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
 
-  const allowed = await checkRateLimit(`usage-ping:${getClientIp(request)}`, 20, 24 * 60 * 60 * 1000);
+  // Limite large : beaucoup de téléphones partagent une même IP publique
+  // (réseau mobile, Wi-Fi) ; elle ne sert qu'à freiner un envoi en masse.
+  const allowed = await checkRateLimit(await hashedIpKey('usage-ping', request), 1000, 60 * 60 * 1000);
   if (!allowed) return json({ error: 'Too many requests' }, 429);
 
   const body = await request.json().catch(() => ({}));

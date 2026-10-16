@@ -64,7 +64,7 @@ export default function ScienceSection({ wo }: { wo: boolean }) {
       ))}
       <Pressable onPress={() => router.push('/mes-choix' as never)} style={styles.button} accessibilityRole="button">
         <Text style={styles.buttonText}>{wo ? 'Tànn ndax dinga bokk' : 'Choisir de contribuer ou non'}</Text>
-        <Ionicons name="arrow-forward" size={16} color={SW.bg} />
+        <Ionicons name="arrow-forward" size={16} color={SW.green} />
       </Pressable>
     </View>
   );

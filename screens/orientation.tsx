@@ -1,4 +1,5 @@
 import { Feather } from '@expo/vector-icons';
+import { useLeaveScreen } from '../components/BackButton';
 import { useRouter } from 'expo-router';
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -116,6 +117,7 @@ const SITUATION_TO_CONCERN: Record<string, string> = {
 
 export default function OrientationPage() {
   const router = useRouter();
+  const leaveScreen = useLeaveScreen();
   // Mesure d'usage : ni réponses, ni niveau, ni parcours précis transmis.
   const orientationInstanceId = React.useRef(newInstanceId()).current;
   React.useEffect(() => {
@@ -218,7 +220,7 @@ export default function OrientationPage() {
 
   function back() {
     if (currentIndex === 0) {
-      router.back();
+      leaveScreen();
       return;
     }
     setCurrentIndex((v) => v - 1);

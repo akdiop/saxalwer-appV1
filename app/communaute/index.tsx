@@ -322,7 +322,7 @@ export default function CommunityRoomsScreen() {
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.screen}>
         <View style={styles.header}>
-          <ScreenHeader style={{ flex: 1 }} onBack={() => router.back()} title={copy.title} subtitle={copy.subtitle} />
+          <ScreenHeader style={{ flex: 1 }} title={copy.title} subtitle={copy.subtitle} />
 
           <Pressable
             onPress={() => setShowProfileSettings(true)}

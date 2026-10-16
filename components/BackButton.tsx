@@ -14,29 +14,37 @@ type Props = {
   style?: StyleProp<ViewStyle>;
 };
 
-// Bouton retour unique de l'application : rond vert foncé, flèche blanche
-// (modèle : Espace de discussion).
-export default function BackButton({ onPress, variant = 'default', style }: Props) {
+/**
+ * Retour par défaut : écran ouvert depuis le menu → le menu ; écran d'un
+ * onglet → page précédente du même onglet, sinon l'accueil ; sinon l'écran
+ * précédent. À utiliser aussi par les retours personnalisés (étapes d'un
+ * questionnaire…) quand ils quittent l'écran.
+ */
+export function useLeaveScreen() {
   const router = useRouter();
   const pathname = usePathname();
-  const { language } = useApp();
-  const label = language === 'wo' ? 'Dellu' : 'Retour';
-
-  const handlePress = () => {
-    if (onPress) {
-      onPress();
-      return;
-    }
-    // Écran ouvert depuis le menu : retour au menu.
+  return () => {
     if (consumeMenuOrigin(pathname)) {
       router.replace('/?menu=1' as never);
       return;
     }
-    // Écran d'un onglet : page précédente du même onglet, sinon l'accueil.
     const target = smartBackTarget(pathname);
     if (target) router.replace(target as never);
     else if (router.canGoBack()) router.back();
     else router.replace('/' as never);
+  };
+}
+
+// Bouton retour unique de l'application : rond vert foncé, flèche blanche
+// (modèle : Espace de discussion).
+export default function BackButton({ onPress, variant = 'default', style }: Props) {
+  const { language } = useApp();
+  const label = language === 'wo' ? 'Dellu' : 'Retour';
+
+  const leaveScreen = useLeaveScreen();
+  const handlePress = () => {
+    if (onPress) onPress();
+    else leaveScreen();
   };
 
   return (

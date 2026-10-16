@@ -17,6 +17,18 @@ export const getClientIp = (request: Request): string => {
   return request.headers.get('cf-connecting-ip') ?? 'unknown';
 };
 
+/**
+ * Clé de limitation sans adresse IP en clair : empreinte SHA-256 de l'IP.
+ * (Les compteurs sont de toute façon purgés après 24 h par la tâche
+ * saxalwer-purge-personal-data.)
+ */
+export const hashedIpKey = async (prefix: string, request: Request): Promise<string> => {
+  const bytes = new TextEncoder().encode(getClientIp(request));
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+  const hex = Array.from(digest, (b) => b.toString(16).padStart(2, '0')).join('');
+  return `${prefix}:${hex.slice(0, 32)}`;
+};
+
 export const checkRateLimit = async (
   bucketKey: string,
   limit: number,

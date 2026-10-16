@@ -1,4 +1,5 @@
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
+import { useLeaveScreen } from '../components/BackButton';
 import { useRouter } from 'expo-router';
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -310,6 +311,7 @@ function getLevel(answers: Record<string, string | null>): SensitiveOrientationL
 
 export default function OrientationSensiblePage() {
   const router = useRouter();
+  const leaveScreen = useLeaveScreen();
   // Mesure d'usage : le parcours sensible n'est pas distingué du parcours
   // général (catalogue : « parcours précis », « niveau de risque » et
   // « catégories de violence » interdits).
@@ -389,7 +391,7 @@ export default function OrientationSensiblePage() {
     <SafeAreaView style={styles.safe}>
       <ScrollView ref={scrollRef} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <ScreenHeader
-          onBack={step < 5 ? () => (step === 1 ? router.back() : setStep((step - 1) as Step)) : null}
+          onBack={step < 5 ? () => (step === 1 ? leaveScreen() : setStep((step - 1) as Step)) : null}
           title={wo ? 'Jubluwaay bu nëbbu' : 'Orientation sensible'}
           subtitle={step < 5 ? (wo ? `Etape ${step}/4` : `Étape ${step}/4`) : (wo ? 'Jeexal' : 'Terminé')}
         />
