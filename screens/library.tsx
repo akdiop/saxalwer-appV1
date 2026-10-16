@@ -204,6 +204,12 @@ export default function LibraryScreen() {
   React.useEffect(() => {
     setTagFilter(urlTag);
     setSearchQuery(urlTag);
+    // Un lien vers un thème (« Hygiène intime »…) montre tous les articles de
+    // ce thème, quelle que soit l'étape de vie filtrée par défaut.
+    if (urlTag) {
+      setActiveSituation('all');
+      setActiveTab('Tout');
+    }
   }, [urlTag]);
 
   // Suggestions de saisie automatique : dès 2 lettres, propose les articles
@@ -224,8 +230,10 @@ export default function LibraryScreen() {
 
   const filteredArticles = React.useMemo(() => {
     return ARTICLES.filter((a) => {
+      // Thème ou recherche : toute la bibliothèque, pas seulement l'étape de vie.
+      const searching = !!tagFilter || searchQuery.trim() !== '';
       const matchesSituation =
-        activeSituation === 'all' || a.lifeSituations.includes(activeSituation);
+        searching || activeSituation === 'all' || a.lifeSituations.includes(activeSituation);
 
       if (activeTab === 'PourToi') {
         // « Pour toi » s'appuie d'abord sur l'étape de vie et l'âge, toujours
