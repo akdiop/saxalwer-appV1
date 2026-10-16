@@ -11,6 +11,7 @@ import {
     TextInput,
     View,
 } from 'react-native';
+import ScreenHeader from '../../components/ScreenHeader';
 import SafeAreaView from '../../components/SafeAreaView';
 
 import CommunityTestimonials from '../../components/CommunityTestimonials';
@@ -321,19 +322,7 @@ export default function CommunityRoomsScreen() {
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.screen}>
         <View style={styles.header}>
-          <Pressable
-            onPress={() => router.back()}
-            style={styles.headerCircleButton}
-            accessibilityRole="button"
-            accessibilityLabel={language === 'fr' ? 'Retour' : 'Dellu'}
-          >
-            <Ionicons name="chevron-back" size={22} color={COMMUNITY_COLORS.beige} />
-          </Pressable>
-
-          <View style={styles.headerTextWrap}>
-            <Text style={styles.headerTitle}>{copy.title}</Text>
-            <Text style={styles.headerSubtitle}>{copy.subtitle}</Text>
-          </View>
+          <ScreenHeader style={{ flex: 1 }} onBack={() => router.back()} title={copy.title} subtitle={copy.subtitle} />
 
           <Pressable
             onPress={() => setShowProfileSettings(true)}

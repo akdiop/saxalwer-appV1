@@ -18,6 +18,7 @@ import { secureStorage } from '../utils/secureStorage';
 import { useVoiceDraft } from '../hooks/useVoiceDraft';
 import { deleteVoiceNote } from '../utils/voiceNotes';
 import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
 import PinPad from '../components/PinPad';
 
 export const JOURNAL_PROTECTED_KEY = 'saxalwer_journal_protected';
@@ -204,18 +205,12 @@ function JournalContent({ protection }: { protection: React.ReactNode }) {
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
       >
-        <View style={styles.header}>
-          <BackButton />
-          <View style={styles.headerText}>
-            <Text style={styles.eyebrow}>{wo ? 'Sama bérab' : 'Mon espace'}</Text>
-            <Text style={styles.title}>{wo ? 'Sama journal' : 'Journal intime'}</Text>
-            <Text style={styles.subtitle}>
-              {wo
-                ? 'Wax say xalaat ci kaaraange. Kenn du ko gis — mu ngi denc ci sa appareil rekk.'
-                : "Exprime-toi en toute sécurité. Personne d'autre ne le voit — tout reste sur ton appareil."}
-            </Text>
-          </View>
-        </View>
+        <ScreenHeader title={wo ? 'Sama journal' : 'Journal intime'} subtitle={wo ? 'Sama bérab' : 'Mon espace'} />
+        <Text style={styles.subtitle}>
+          {wo
+            ? 'Wax say xalaat ci kaaraange. Kenn du ko gis — mu ngi denc ci sa appareil rekk.'
+            : "Exprime-toi en toute sécurité. Personne d'autre ne le voit — tout reste sur ton appareil."}
+        </Text>
 
         {protection}
 
