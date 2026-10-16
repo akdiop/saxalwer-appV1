@@ -129,7 +129,7 @@ const styles = StyleSheet.create({
 		gap: 4,
 	},
 	title: {
-		fontSize: 26,
+		fontSize: 22,
 		fontWeight: '800',
 		color: colors.deepGreen,
 		marginTop: 8,
@@ -205,7 +205,7 @@ const styles = StyleSheet.create({
 		marginBottom: 10,
 	},
 	cardTitle: {
-		fontSize: 18,
+		fontSize: 16,
 		fontWeight: '700',
 		color: colors.deepGreen,
 		marginBottom: 4,

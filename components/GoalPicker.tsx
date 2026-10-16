@@ -90,7 +90,7 @@ export default function GoalPicker({ wo }: { wo: boolean }) {
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12 },
   label: { color: colors.cocoa, fontSize: 14, lineHeight: 20 },
-  value: { color: colors.deepGreen, fontSize: 17, fontWeight: '700', lineHeight: 24 },
+  value: { color: colors.deepGreen, fontSize: 16, fontWeight: '700', lineHeight: 23 },
   list: { gap: 6, paddingBottom: 8 },
   option: {
     flexDirection: 'row',

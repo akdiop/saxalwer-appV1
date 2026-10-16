@@ -961,8 +961,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 28,
   },
   notFoundTitle: {
-    fontSize: 28,
-    lineHeight: 34,
+    fontSize: 24,
+    lineHeight: 29,
     color: BASE.deepGreen,
     fontWeight: '700',
     textAlign: 'center',
@@ -1085,8 +1085,8 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   title: {
-    fontSize: 30,
-    lineHeight: 38,
+    fontSize: 26,
+    lineHeight: 33,
     fontWeight: '700',
     color: BASE.deepGreen,
     marginBottom: 12,
@@ -1280,8 +1280,8 @@ const styles = StyleSheet.create({
     marginBottom: 22,
   },
   headingText: {
-    fontSize: 27,
-    lineHeight: 34,
+    fontSize: 23,
+    lineHeight: 29,
     fontWeight: '700',
     color: BASE.deepGreen,
     marginBottom: 12,
@@ -1322,8 +1322,8 @@ const styles = StyleSheet.create({
   },
   listBullet: {
     color: BASE.copper,
-    fontSize: 18,
-    lineHeight: 26,
+    fontSize: 16,
+    lineHeight: 23,
     fontWeight: '700',
   },
   listItemText: {

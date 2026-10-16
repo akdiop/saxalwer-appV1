@@ -213,13 +213,13 @@ const styles = StyleSheet.create({
   },
   headerTitle: {
     color: colors.cocoa,
-    fontSize: 30,
-    lineHeight: 36,
+    fontSize: 26,
+    lineHeight: 31,
     fontWeight: '600',
   },
   headerTitleCompact: {
-    fontSize: 26,
-    lineHeight: 32,
+    fontSize: 22,
+    lineHeight: 27,
   },
   headerSubtitle: {
     maxWidth: 700,
@@ -320,13 +320,13 @@ const styles = StyleSheet.create({
   heroTitle: {
     maxWidth: 720,
     color: colors.white,
-    fontSize: 30,
-    lineHeight: 37,
+    fontSize: 26,
+    lineHeight: 32,
     fontWeight: '600',
   },
   heroTitleCompact: {
-    fontSize: 23,
-    lineHeight: 30,
+    fontSize: 20,
+    lineHeight: 26,
   },
   heroTitleLight: {
     color: colors.cocoa,

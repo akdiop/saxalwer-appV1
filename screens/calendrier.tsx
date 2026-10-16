@@ -1,5 +1,6 @@
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
+import { useLeaveScreen } from '../components/BackButton';
+
 import { speak as speakFluent, stopSpeech } from '../utils/speech';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -124,7 +125,7 @@ function formatSelectedDate(date: Date) {
 }
 
 export default function CalendrierScreen() {
-  const router = useRouter();
+  const leaveScreen = useLeaveScreen();
   const { width } = useWindowDimensions();
   const {
     language,
@@ -289,7 +290,7 @@ export default function CalendrierScreen() {
           <SaxalPageHeading
             eyebrow={wo ? 'Topptoo' : 'Suivi'}
             title={wo ? 'Sama calendrier' : 'Mon calendrier'}
-            onBack={() => router.back()}
+            onBack={leaveScreen}
             rightSlot={
               <View style={styles.headerActions}>
                 <Pressable onPress={() => setLanguage(wo ? 'fr' : 'wo')} style={styles.actionPill}>
@@ -856,8 +857,8 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingHorizontal: 12,
     textAlign: 'center',
-    fontSize: 28,
-    lineHeight: 32,
+    fontSize: 24,
+    lineHeight: 27,
     color: colors.cocoa,
     fontWeight: '600',
     textTransform: 'capitalize',
@@ -957,8 +958,8 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   legendTitle: {
-    fontSize: 24,
-    lineHeight: 28,
+    fontSize: 21,
+    lineHeight: 24,
     color: colors.cocoa,
     fontWeight: '600',
   },
@@ -1003,8 +1004,8 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   dayAppointmentsTitle: {
-    fontSize: 30,
-    lineHeight: 34,
+    fontSize: 26,
+    lineHeight: 29,
     color: colors.cocoa,
     fontWeight: '600',
     textTransform: 'capitalize',
@@ -1015,7 +1016,7 @@ const styles = StyleSheet.create({
   },
   addButton: {
     borderRadius: 999,
-    backgroundColor: colors.terracotta,
+    backgroundColor: colors.deepGreen,
     paddingHorizontal: 14,
     paddingVertical: 10,
     flexDirection: 'row',
@@ -1034,8 +1035,8 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   emptyAppointmentsTitle: {
-    fontSize: 20,
-    lineHeight: 24,
+    fontSize: 18,
+    lineHeight: 22,
     color: colors.cocoa,
     fontWeight: '600',
     textAlign: 'center',
@@ -1138,8 +1139,8 @@ const styles = StyleSheet.create({
     color: colors.terracotta,
   },
   emptySelectionTitle: {
-    fontSize: 30,
-    lineHeight: 34,
+    fontSize: 26,
+    lineHeight: 29,
     color: colors.cocoa,
     fontWeight: '600',
   },
@@ -1181,8 +1182,8 @@ const styles = StyleSheet.create({
   },
   modalTitle: {
     flex: 1,
-    fontSize: 30,
-    lineHeight: 34,
+    fontSize: 26,
+    lineHeight: 29,
     color: colors.cocoa,
     fontWeight: '600',
   },
@@ -1310,7 +1311,7 @@ const styles = StyleSheet.create({
     flex: 1.1,
     minHeight: 48,
     borderRadius: 999,
-    backgroundColor: colors.terracotta,
+    backgroundColor: colors.deepGreen,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',

@@ -86,8 +86,8 @@ const styles = StyleSheet.create({
   title: {
     textAlign: 'center',
     color: colors.cocoa,
-    fontSize: 26,
-    lineHeight: 32,
+    fontSize: 22,
+    lineHeight: 27,
     fontWeight: '700',
     marginBottom: 8,
   },

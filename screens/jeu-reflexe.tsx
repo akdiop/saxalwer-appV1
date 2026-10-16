@@ -133,7 +133,7 @@ export default function JeuReflexeScreen() {
 const styles = StyleSheet.create({
 	safeArea: { flex: 1, backgroundColor: colors.beige },
 	content: { paddingHorizontal: 20, paddingBottom: 40, gap: 4 },
-	title: { fontSize: 26, fontWeight: '800', color: colors.deepGreen, marginTop: 8 },
+	title: { fontSize: 22, fontWeight: '800', color: colors.deepGreen, marginTop: 8 },
 	subtitle: { fontSize: 14, lineHeight: 20, color: colors.mutedText, marginBottom: 14 },
 	scoreBanner: {
 		backgroundColor: colors.white,
@@ -153,7 +153,7 @@ const styles = StyleSheet.create({
 		padding: 20,
 		gap: 16,
 	},
-	situation: { fontSize: 17, lineHeight: 24, color: colors.deepGreen, fontWeight: '600' },
+	situation: { fontSize: 16, lineHeight: 23, color: colors.deepGreen, fontWeight: '600' },
 	levelBtn: {
 		flexDirection: 'row',
 		alignItems: 'center',

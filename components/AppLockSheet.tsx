@@ -5,6 +5,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { colors } from '../constants/colors';
 import { useApp } from '../context/appcontext';
 import PinPad from './PinPad';
+import { notify } from '../utils/confirm';
 
 type Props = {
   open: boolean;
@@ -64,6 +65,12 @@ export default function AppLockSheet({ open, onClose, wo }: Props) {
         return;
       }
       onClose();
+      notify(
+        wo ? 'Code bi defar na' : 'Code enregistré',
+        wo
+          ? 'Sa code bi dafa dox. Dinañu ko laaj saa yu nga ubbi SaxalWér.'
+          : 'Ton code est actif. Il te sera demandé à chaque ouverture de SaxalWér.'
+      );
       return;
     }
     setLockBusy(true);
@@ -75,6 +82,7 @@ export default function AppLockSheet({ open, onClose, wo }: Props) {
       return;
     }
     onClose();
+    notify(wo ? 'Code bi fey na' : 'Code désactivé', wo ? 'SaxalWér dina ubbiku te du laaj code.' : 'SaxalWér s’ouvrira sans code.');
   };
 
   const handleLockNow = () => {
@@ -183,7 +191,7 @@ const styles = StyleSheet.create({
   },
   lockSheetTitle: {
     color: colors.cocoaDark,
-    fontSize: 20,
+    fontSize: 18,
     fontWeight: '800',
   },
   lockSheetSubtitle: {
@@ -207,7 +215,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.white,
     paddingHorizontal: 16,
     color: colors.cocoa,
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: '700',
     textAlign: 'center',
     letterSpacing: 6,

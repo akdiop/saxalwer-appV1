@@ -827,7 +827,7 @@ const styles = StyleSheet.create({
   },
   notFoundText: {
     color: COMMUNITY_COLORS.deepGreen,
-    fontSize: 17,
+    fontSize: 16,
     fontWeight: '700',
   },
   notFoundButton: {
@@ -1161,7 +1161,7 @@ const styles = StyleSheet.create({
   reportTitle: {
     flex: 1,
     color: COMMUNITY_COLORS.deepGreen,
-    fontSize: 20,
+    fontSize: 18,
     fontWeight: '700',
   },
   reportDesc: {

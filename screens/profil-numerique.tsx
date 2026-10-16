@@ -173,7 +173,7 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     color: COLORS.terracotta,
   },
-  title: { fontSize: 27, lineHeight: 33, fontWeight: '700', color: COLORS.deepGreen },
+  title: { fontSize: 23, lineHeight: 28, fontWeight: '700', color: COLORS.deepGreen },
   subtitle: { fontSize: 13, lineHeight: 20, color: COLORS.cocoa },
   card: {
     backgroundColor: COLORS.card,

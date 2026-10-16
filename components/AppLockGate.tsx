@@ -197,7 +197,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginBottom: 6,
   },
-  title: { fontSize: 24, fontWeight: '800', color: COLORS.cocoa, textAlign: 'center' },
+  title: { fontSize: 21, fontWeight: '800', color: COLORS.cocoa, textAlign: 'center' },
   subtitle: { fontSize: 16, lineHeight: 23, color: 'rgba(74,47,39,0.8)', textAlign: 'center', marginBottom: 28 },
   messageSlot: { minHeight: 28, marginTop: 12, alignItems: 'center', justifyContent: 'center' },
   error: { color: '#8F3529', fontSize: 15, fontWeight: '600', textAlign: 'center' },

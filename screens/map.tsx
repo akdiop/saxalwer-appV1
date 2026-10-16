@@ -303,8 +303,9 @@ export default function MapScreen() {
     [sensitiveOrientation]
   );
 
-  // Request GPS on mount
-  React.useEffect(() => {
+  // Position : demandée à l'ouverture, et à nouveau sur « Activer ma
+  // position » si elle a été refusée.
+  const requestLocation = React.useCallback(() => {
     (async () => {
       try {
         setGeoStatus('loading');
@@ -322,6 +323,9 @@ export default function MapScreen() {
       }
     })();
   }, []);
+  React.useEffect(() => {
+    requestLocation();
+  }, [requestLocation]);
 
   const filteredCenters = React.useMemo(() => {
     let centers = HEALTH_CENTERS.filter((c) => c.country === 'Sénégal');
@@ -357,11 +361,18 @@ export default function MapScreen() {
             : null,
       }))
       .sort((a, b) => {
+        // Toujours le plus proche d'abord ; l'orientation sensible ne
+        // départage que des centres à distance comparable (même tranche
+        // de 2 km).
+        if (a.distance != null && b.distance != null) {
+          const bandA = Math.floor(a.distance / 2);
+          const bandB = Math.floor(b.distance / 2);
+          if (bandA !== bandB) return bandA - bandB;
+          if (b.score !== a.score) return b.score - a.score;
+          return a.distance - b.distance;
+        }
         if (b.score !== a.score) {
           return b.score - a.score;
-        }
-        if (a.distance != null && b.distance != null) {
-          return a.distance - b.distance;
         }
         return a.center.name.localeCompare(b.center.name);
       })
@@ -385,6 +396,20 @@ export default function MapScreen() {
   const listHeader = (
     <>
         {/* Emergency strip */}
+        {geoStatus === 'denied' || geoStatus === 'error' ? (
+          <View style={styles.locateCard}>
+            <Feather name="navigation" size={18} color={BASE.deepGreen} />
+            <Text style={styles.locateText}>
+              {wo
+                ? 'Ubbil sa position ngir gis centre yi gëna jege.'
+                : 'Active ta position pour voir d’abord les centres les plus proches.'}
+            </Text>
+            <Pressable onPress={requestLocation} style={styles.locateButton} accessibilityRole="button">
+              <Text style={styles.locateButtonText}>{wo ? 'Ubbi' : 'Activer'}</Text>
+            </Pressable>
+          </View>
+        ) : null}
+
         <View style={styles.emergencyStrip}>
           <Feather name="alert-triangle" size={14} color="white" />
           <Text style={styles.emergencyText}>
@@ -626,6 +651,13 @@ export default function MapScreen() {
 }
 
 const styles = StyleSheet.create({
+  locateCard: {
+    marginHorizontal: 24, marginTop: 16, padding: 14, borderRadius: 18,
+    backgroundColor: '#FFFFFF', flexDirection: 'row', alignItems: 'center', gap: 10,
+  },
+  locateText: { flex: 1, fontSize: 14, lineHeight: 20, color: BASE.cocoa },
+  locateButton: { paddingHorizontal: 14, paddingVertical: 9, borderRadius: 14, backgroundColor: BASE.deepGreen },
+  locateButtonText: { color: '#FFFFFF', fontSize: 14, fontWeight: '700' },
   safe: { flex: 1, backgroundColor: SW.bg },
 
   header: { paddingHorizontal: 20, paddingTop: 8, paddingBottom: 10, backgroundColor: SW.bg, borderBottomWidth: 1, borderBottomColor: 'rgba(74,47,39,0.08)' },
@@ -634,7 +666,7 @@ const styles = StyleSheet.create({
     alignItems: 'center', justifyContent: 'center',
     borderWidth: 1, borderColor: 'rgba(0,0,0,0.05)',
   },
-  headerTitle: { fontSize: 26, fontWeight: '600', color: BASE.deepGreen },
+  headerTitle: { fontSize: 22, fontWeight: '600', color: BASE.deepGreen },
   geoRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 3 },
   geoDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: '#22C55E' },
   geoText: { fontSize: 11, color: `${BASE.cocoa}70` },
@@ -647,7 +679,7 @@ const styles = StyleSheet.create({
 
   emergencyStrip: {
     marginHorizontal: 24, marginTop: 16, marginBottom: 16,
-    backgroundColor: BASE.terracotta, borderRadius: 14,
+    backgroundColor: BASE.deepGreen, borderRadius: 14,
     padding: 12, flexDirection: 'row', alignItems: 'center', gap: 8,
   },
   emergencyText: { fontSize: 12, color: 'white', fontWeight: '600' },

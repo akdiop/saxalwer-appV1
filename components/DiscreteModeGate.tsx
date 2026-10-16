@@ -120,7 +120,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  title: { fontSize: 19, fontWeight: '700', color: colors.deepGreen, textAlign: 'center' },
+  title: { fontSize: 17, fontWeight: '700', color: colors.deepGreen, textAlign: 'center' },
   text: { fontSize: 15, lineHeight: 22, color: colors.cocoa, textAlign: 'center' },
   error: { fontSize: 14, fontWeight: '700', color: '#9C2F1F' },
   primary: {

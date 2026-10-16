@@ -7,6 +7,7 @@ import SafeAreaView from '../components/SafeAreaView';
 import { LifeStagePoster } from '../components/article/LifeStagePoster';
 import AwarenessBanner from '../components/AwarenessBanner';
 import { SW } from '../components/ui/SamaWer';
+import { markOpenedFromMenu } from '../utils/navHistory';
 import InstallHint from '../components/InstallHint';
 import ScienceInviteCard from '../components/ScienceInviteCard';
 import HamburgerMenu from '../components/HamburgerMenu';
@@ -880,7 +881,15 @@ export default function HomeMainScreen() {
   // Les raccourcis conseillés pour la situation de vie viennent en premier.
   const suggestedQuickAccess = getDefaultQuickAccess(effectiveLifeSituation);
   // /?raccourcis=1 (depuis Paramètres › Mes raccourcis) ouvre l'éditeur.
-  const { raccourcis } = useLocalSearchParams<{ raccourcis?: string }>();
+  const { raccourcis, menu } = useLocalSearchParams<{ raccourcis?: string; menu?: string }>();
+  // /?menu=1 : retour depuis un écran ouvert par le menu, on le rouvre.
+  useEffect(() => {
+    if (menu === '1') {
+      setMenuOpen(true);
+      router.setParams({ menu: undefined } as never);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [menu]);
   useEffect(() => {
     if (raccourcis === '1') {
       openQuickAccessSettings();
@@ -932,8 +941,13 @@ export default function HomeMainScreen() {
           resizeMode="contain"
           accessibilityIgnoresInvertColors
         />
-        <Text style={styles.logoMain}>Saxal</Text>
-        <Text style={styles.logoAccent}>Wér</Text>
+        <View>
+          <Text>
+            <Text style={styles.logoMain}>Saxal</Text>
+            <Text style={styles.logoAccent}>Wér</Text>
+          </Text>
+          <Text style={styles.logoSlogan}>{language === 'wo' ? 'Sa wér-gu-yaram, sa doole' : 'Ta santé, ta force'}</Text>
+        </View>
       </View>
 
       <View style={styles.headerActions}>
@@ -990,6 +1004,7 @@ export default function HomeMainScreen() {
         onClose={() => setMenuOpen(false)}
         onNavigate={(route) => {
           setMenuOpen(false);
+          markOpenedFromMenu(route);
           router.push(route as never);
         }}
         experienceMode={experienceMode}
@@ -1095,7 +1110,7 @@ export default function HomeMainScreen() {
                 illisibles. On garde donc une teinte blanche fixe ici, comme le
                 titre et le sous-titre juste au-dessus. */}
             <View style={styles.badgePill}>
-              <MaterialCommunityIcons name="star-outline" size={14} color={SW.bg} />
+              <MaterialCommunityIcons name="star-outline" size={14} color={SW.green} />
               <Text style={styles.badgePillText}>
                 {language === 'wo'
                   ? situationTheme?.heroBadge.wo ?? 'Jàmm'
@@ -1265,7 +1280,7 @@ export default function HomeMainScreen() {
                 </Text>
                 <View style={styles.dailyArticleMetaRow}>
                   <Text style={styles.dailyArticleMetaText}>{dailyArticle.readTime}</Text>
-                  <MaterialCommunityIcons name="arrow-right" size={16} color={BASE.copper} />
+                  <MaterialCommunityIcons name="arrow-right" size={16} color={SW.heroTitle} />
                 </View>
               </Pressable>
             ) : null}
@@ -1710,13 +1725,15 @@ const styles = StyleSheet.create({
     marginRight: 4,
   },
   logoMain: {
-    fontSize: 28,
+    fontSize: 24,
     fontWeight: '700',
     color: BASE.deepGreen,
     letterSpacing: 0.7,
   },
+  logoSlogan: { fontSize: 13, fontStyle: 'italic', color: 'rgba(74,47,39,0.72)', marginTop: -2 },
+
   logoAccent: {
-    fontSize: 28,
+    fontSize: 24,
     fontWeight: '700',
     color: BASE.terracotta,
     letterSpacing: 0.7,
@@ -1842,10 +1859,10 @@ const styles = StyleSheet.create({
     position: 'relative',
   },
   greetingBlock: { gap: 10, padding: 22, borderRadius: 28, backgroundColor: SW.heroBg, borderWidth: 1, borderColor: SW.heroBorder },
-  greetingTitle: { fontSize: 34, lineHeight: 40, color: SW.title, fontWeight: '800' },
+  greetingTitle: { fontSize: 28, lineHeight: 33, color: SW.heroTitle, fontWeight: '800' },
   greetingSubtitle: { fontSize: 16, color: SW.heroText, lineHeight: 24 },
-  badgePill: { marginTop: 6, alignSelf: 'flex-start', borderRadius: 16, paddingHorizontal: 14, paddingVertical: 10, flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: SW.green },
-  badgePillText: { fontSize: 15, fontWeight: '700', color: SW.bg },
+  badgePill: { marginTop: 6, alignSelf: 'flex-start', borderRadius: 16, paddingHorizontal: 14, paddingVertical: 10, flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: SW.heroButtonBg },
+  badgePillText: { fontSize: 15, fontWeight: '700', color: SW.green },
   serenityTicker: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -1949,7 +1966,7 @@ const styles = StyleSheet.create({
   },
   communityBannerTitle: {
     color: BASE.deepGreen,
-    fontSize: 17,
+    fontSize: 16,
     fontWeight: '700',
     marginBottom: 4,
   },
@@ -2000,9 +2017,9 @@ const styles = StyleSheet.create({
     opacity: 1,
     backgroundColor: BASE.copper,
   },
-  sectionTitle: { fontSize: 26, lineHeight: 31, color: SW.title, fontWeight: '700', marginTop: 6 },
+  sectionTitle: { fontSize: 22, lineHeight: 26, color: SW.title, fontWeight: '700', marginTop: 6 },
   sectionTitleGuided: {
-    fontSize: 32,
+    fontSize: 26,
   },
   sectionTitleRow: {
     flexDirection: 'row',
@@ -2034,12 +2051,12 @@ const styles = StyleSheet.create({
   },
   suggestionCard: { borderRadius: 24, padding: 18, minHeight: 164, backgroundColor: '#FFFFFF' },
   suggestionIconWrap: { width: 44, height: 44, borderRadius: 22, backgroundColor: SW.iconWarmBg, alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
-  suggestionTitle: { fontSize: 18, lineHeight: 23, color: SW.title, fontWeight: '700', marginBottom: 4 },
+  suggestionTitle: { fontSize: 16, lineHeight: 20, color: SW.title, fontWeight: '700', marginBottom: 4 },
   suggestionSubtitle: { fontSize: 15, color: SW.intro, lineHeight: 21 },
   // Lecture du jour mise en avant : fond terracotta clair et liseré cuivre.
   dailyArticleCard: { borderRadius: 28, padding: 22, backgroundColor: SW.heroBg, borderWidth: 1, borderColor: SW.heroBorder, marginBottom: 4 },
   dailyArticleEyebrow: { fontSize: 15, color: SW.heroText, marginBottom: 8 },
-  dailyArticleTitle: { fontSize: 24, lineHeight: 29, fontWeight: '800', color: SW.title, marginBottom: 8 },
+  dailyArticleTitle: { fontSize: 21, lineHeight: 25, fontWeight: '800', color: SW.heroTitle, marginBottom: 8 },
   dailyArticleDesc: { fontSize: 15, color: SW.heroText, lineHeight: 22 },
   dailyArticleMetaRow: {
     flexDirection: 'row',
@@ -2234,7 +2251,7 @@ const styles = StyleSheet.create({
     maxHeight: '80%',
   },
   sheetTitle: {
-    fontSize: 19,
+    fontSize: 17,
     color: BASE.deepGreen,
     fontWeight: '700',
     marginBottom: 12,

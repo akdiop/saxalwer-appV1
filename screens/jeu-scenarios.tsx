@@ -151,7 +151,7 @@ export default function JeuScenariosScreen() {
 const styles = StyleSheet.create({
 	safeArea: { flex: 1, backgroundColor: colors.beige },
 	content: { paddingHorizontal: 20, paddingBottom: 40, gap: 4 },
-	title: { fontSize: 26, fontWeight: '800', color: colors.deepGreen, marginTop: 8 },
+	title: { fontSize: 22, fontWeight: '800', color: colors.deepGreen, marginTop: 8 },
 	subtitle: { fontSize: 14, lineHeight: 20, color: colors.mutedText, marginBottom: 14 },
 	chipsScroll: { marginBottom: 14 },
 	chipsRow: { gap: 8, paddingRight: 8 },
@@ -185,7 +185,7 @@ const styles = StyleSheet.create({
 		gap: 14,
 	},
 	category: { fontSize: 11, fontWeight: '700', color: colors.terracotta, textTransform: 'uppercase', letterSpacing: 0.6 },
-	situation: { fontSize: 17, lineHeight: 24, color: colors.deepGreen, fontWeight: '600' },
+	situation: { fontSize: 16, lineHeight: 23, color: colors.deepGreen, fontWeight: '600' },
 	optionBtn: {
 		borderWidth: 1.5,
 		borderColor: colors.border,

@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { corsHeaders } from '../_shared/cors.ts';
 import { getPushConfig, restUrl, serviceHeaders } from '../_shared/pushConfig.ts';
-import { checkRateLimit, getClientIp } from '../_shared/rateLimit.ts';
+import { checkRateLimit, hashedIpKey } from '../_shared/rateLimit.ts';
 
 declare const Deno: { serve: (handler: (request: Request) => Promise<Response>) => void };
 
@@ -39,7 +39,8 @@ Deno.serve(async (request: Request) => {
   if (request.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
   if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
 
-  const allowed = await checkRateLimit(`push-subscribe:${getClientIp(request)}`, 30, 60 * 60 * 1000);
+  // IP partagée par beaucoup de téléphones : limite large, clé hachée.
+  const allowed = await checkRateLimit(await hashedIpKey('push-subscribe', request), 300, 60 * 60 * 1000);
   if (!allowed) return json({ error: 'Too many requests' }, 429);
 
   const body = await request.json().catch(() => ({}));

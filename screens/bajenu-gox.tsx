@@ -186,7 +186,7 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     color: COLORS.terracotta,
   },
-  title: { fontSize: 30, lineHeight: 36, fontWeight: '700', color: COLORS.deepGreen },
+  title: { fontSize: 26, lineHeight: 31, fontWeight: '700', color: COLORS.deepGreen },
   subtitle: { fontSize: 14, lineHeight: 22, color: COLORS.cocoa },
   introCard: {
     flexDirection: 'row',
@@ -219,7 +219,7 @@ const styles = StyleSheet.create({
   },
   limitText: { flex: 1, fontSize: 12.5, lineHeight: 19, color: COLORS.cocoa },
   sectionTitle: {
-    fontSize: 20,
+    fontSize: 18,
     fontWeight: '700',
     color: COLORS.deepGreen,
   },

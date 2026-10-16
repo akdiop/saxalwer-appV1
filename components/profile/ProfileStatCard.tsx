@@ -64,7 +64,7 @@ const styles = StyleSheet.create({
     letterSpacing: 0.5,
   },
   value: {
-    fontSize: 18,
+    fontSize: 16,
     color: colors.terracotta,
     fontWeight: '800',
     marginBottom: 6,

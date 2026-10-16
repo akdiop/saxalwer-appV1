@@ -1,6 +1,7 @@
 import { Feather } from '@expo/vector-icons';
+import { useLeaveScreen } from '../components/BackButton';
 import { Audio, type AVPlaybackStatus } from 'expo-av';
-import { useRouter } from 'expo-router';
+
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
@@ -29,7 +30,7 @@ function formatDuration(seconds: number): string {
 }
 
 export default function AudioScreen() {
-  const router = useRouter();
+  const leaveScreen = useLeaveScreen();
   const { language, experienceMode } = useApp();
   const { width } = useWindowDimensions();
   const wo = language === 'wo';
@@ -156,7 +157,7 @@ export default function AudioScreen() {
             ? 'Ay xibaar yu gatt, ci wolof ak en français, ngir jangal ak yokk xel mu dal.'
             : 'Des pistes courtes, calmes et utiles pour avancer sans pression, dans la langue qui te parle.'
         }
-        onBack={() => router.back()}
+        onBack={leaveScreen}
         rightSlot={
           <View style={styles.headerActions}>
             <View style={styles.infoPill}>
@@ -424,8 +425,8 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     color: colors.cocoa,
-    fontSize: 32,
-    lineHeight: 36,
+    fontSize: 26,
+    lineHeight: 29,
     fontWeight: '600',
   },
   countPill: {
@@ -559,13 +560,13 @@ const styles = StyleSheet.create({
   },
   audioTitle: {
     color: colors.cocoa,
-    fontSize: 23,
-    lineHeight: 27,
+    fontSize: 20,
+    lineHeight: 23,
     fontWeight: '600',
   },
   audioTitleGuided: {
-    fontSize: 26,
-    lineHeight: 30,
+    fontSize: 22,
+    lineHeight: 25,
   },
   audioDesc: {
     fontSize: 14,

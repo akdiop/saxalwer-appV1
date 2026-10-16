@@ -322,7 +322,7 @@ export default function CommunityRoomsScreen() {
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.screen}>
         <View style={styles.header}>
-          <ScreenHeader style={{ flex: 1 }} onBack={() => router.back()} title={copy.title} subtitle={copy.subtitle} />
+          <ScreenHeader style={{ flex: 1 }} title={copy.title} subtitle={copy.subtitle} />
 
           <Pressable
             onPress={() => setShowProfileSettings(true)}
@@ -648,7 +648,7 @@ const styles = StyleSheet.create({
   },
   headerTitle: {
     color: COMMUNITY_COLORS.deepGreen,
-    fontSize: 22,
+    fontSize: 19,
     fontWeight: '700',
   },
   headerSubtitle: {
@@ -715,7 +715,7 @@ const styles = StyleSheet.create({
     marginTop: 4,
     marginBottom: 12,
     color: COMMUNITY_COLORS.deepGreen,
-    fontSize: 17,
+    fontSize: 16,
     fontWeight: '700',
   },
   featurePanel: {
@@ -947,7 +947,7 @@ const styles = StyleSheet.create({
   },
   modalTitle: {
     color: COMMUNITY_COLORS.deepGreen,
-    fontSize: 24,
+    fontSize: 21,
     fontWeight: '700',
   },
   modalSubtitle: {

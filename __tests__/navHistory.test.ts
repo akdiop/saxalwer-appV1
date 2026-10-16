@@ -1,4 +1,11 @@
-import { recordPath, resetNavHistory, smartBackTarget, tabForPath } from '../utils/navHistory';
+import {
+  consumeMenuOrigin,
+  markOpenedFromMenu,
+  recordPath,
+  resetNavHistory,
+  smartBackTarget,
+  tabForPath,
+} from '../utils/navHistory';
 
 const visit = (...paths: string[]) => paths.forEach(recordPath);
 
@@ -39,5 +46,27 @@ describe('retour par onglet', () => {
   it('laisse le retour classique aux écrans hors onglet', () => {
     visit('/', '/samawer', '/edit-profile');
     expect(smartBackTarget('/edit-profile')).toBeNull();
+  });
+
+  it('un écran ouvert depuis le menu ramène au menu, une seule fois', () => {
+    visit('/', '/glossaire');
+    markOpenedFromMenu('/glossaire');
+    expect(consumeMenuOrigin('/glossaire')).toBe(true);
+    expect(consumeMenuOrigin('/glossaire')).toBe(false);
+  });
+
+  it('les pages plus profondes gardent le retour normal', () => {
+    visit('/', '/bibliotheque');
+    markOpenedFromMenu('/bibliotheque');
+    recordPath('/bibliotheque/12');
+    expect(consumeMenuOrigin('/bibliotheque/12')).toBe(false);
+    expect(smartBackTarget('/bibliotheque/12')).toBe('/bibliotheque');
+    expect(consumeMenuOrigin('/bibliotheque')).toBe(true);
+  });
+
+  it("oublie le menu une fois revenue à l'accueil", () => {
+    markOpenedFromMenu('/faq');
+    recordPath('/');
+    expect(consumeMenuOrigin('/faq')).toBe(false);
   });
 });

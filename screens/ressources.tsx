@@ -435,7 +435,7 @@ const styles = StyleSheet.create({
     elevation: 4,
   },
   title: {
-    fontSize: 34,
+    fontSize: 28,
     fontWeight: '700',
     color: COLORS.deepGreen,
   },
@@ -468,8 +468,8 @@ const styles = StyleSheet.create({
   },
   heroTitle: {
     color: '#FFFFFF',
-    fontSize: 26,
-    lineHeight: 32,
+    fontSize: 22,
+    lineHeight: 27,
     fontWeight: '700',
     marginBottom: 10,
     maxWidth: 720,
@@ -520,7 +520,7 @@ const styles = StyleSheet.create({
     marginBottom: 18,
   },
   prepTitle: {
-    fontSize: 18,
+    fontSize: 16,
     color: COLORS.deepGreen,
     fontWeight: '700',
     marginBottom: 12,

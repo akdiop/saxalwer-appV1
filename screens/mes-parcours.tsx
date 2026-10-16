@@ -43,7 +43,7 @@ export default function MesParcoursScreen() {
               label={wo ? 'Ngir yaw' : 'Pour toi'}
               title={wo ? recommended.wo : soft(recommended.fr)}
               text={wo ? recommended.descWo : soft(recommended.descFr)}
-              titleSize={28}
+              titleSize={24}
             >
               <Text style={styles.heroLink}>{wo ? 'Ubbi ›' : 'Ouvrir ›'}</Text>
             </SwHero>
@@ -69,5 +69,5 @@ export default function MesParcoursScreen() {
 const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: SW.bg },
   content: { padding: 20, paddingBottom: 120, gap: 14 },
-  heroLink: { fontSize: 15, fontWeight: '700', color: SW.title, marginTop: 2 },
+  heroLink: { fontSize: 15, fontWeight: '700', color: SW.heroTitle, marginTop: 2 },
 });

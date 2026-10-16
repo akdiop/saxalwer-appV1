@@ -97,13 +97,13 @@ export default function WebPushCard() {
 					</Text>
 				</View>
 				{busy ? (
-					<ActivityIndicator color={SW.green} />
+					<ActivityIndicator color={GOLD} />
 				) : (
 					<Switch
 						value={status === 'on'}
 						onValueChange={toggle}
 						thumbColor="#FFFFFF"
-						trackColor={{ false: 'rgba(74,47,39,0.2)', true: SW.green }}
+						trackColor={{ false: 'rgba(245,241,230,0.3)', true: GOLD }}
 						accessibilityLabel={title}
 					/>
 				)}
@@ -135,16 +135,18 @@ export default function WebPushCard() {
 	);
 }
 
+// Encadré vert profond, écriture dorée.
+const GOLD = '#D4AF37';
 const styles = StyleSheet.create({
-	card: { backgroundColor: SW.heroBg, borderWidth: 1, borderColor: SW.heroBorder, borderRadius: 24, padding: 18, gap: 12 },
+	card: { backgroundColor: SW.green, borderRadius: 24, padding: 18, gap: 12 },
 	row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-	title: { fontSize: 17, fontWeight: '700', color: SW.title },
-	text: { fontSize: 15, lineHeight: 21, color: SW.heroText, marginTop: 2 },
+	title: { fontSize: 16, fontWeight: '700', color: GOLD },
+	text: { fontSize: 14, lineHeight: 20, color: 'rgba(245,241,230,0.85)', marginTop: 2 },
 	hours: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-	hour: { paddingHorizontal: 14, paddingVertical: 9, borderRadius: 16, backgroundColor: SW.white, minHeight: 38, justifyContent: 'center' },
-	hourActive: { backgroundColor: SW.green },
-	hourText: { fontSize: 14, fontWeight: '600', color: SW.cocoa },
-	hourTextActive: { color: SW.white, fontWeight: '700' },
-	error: { fontSize: 14, color: '#9C2F1F' },
-	note: { fontSize: 13, lineHeight: 19, color: SW.heroText },
+	hour: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 16, borderWidth: 1, borderColor: 'rgba(212,175,55,0.6)', minHeight: 36, justifyContent: 'center' },
+	hourActive: { backgroundColor: GOLD, borderColor: GOLD },
+	hourText: { fontSize: 14, fontWeight: '600', color: GOLD },
+	hourTextActive: { color: SW.green, fontWeight: '700' },
+	error: { fontSize: 14, color: '#F2B8A8' },
+	note: { fontSize: 13, lineHeight: 19, color: 'rgba(245,241,230,0.75)' },
 });

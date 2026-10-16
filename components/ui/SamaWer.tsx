@@ -9,9 +9,17 @@ export const SW = {
   bg: '#F5F1E6',
   title: '#0F3D2E',
   green: '#1A3C34',
-  heroBg: '#F3DCCB',
-  heroBorder: '#E6C2AA',
-  heroText: '#5C3A2C',
+  // Grand encadré : vert profond, texte clair (modèle « Mythe ou réalité »).
+  heroBg: '#1A3C34',
+  heroBorder: '#1A3C34',
+  heroText: 'rgba(245,241,230,0.82)',
+  heroTitle: '#F5F1E6',
+  heroButtonBg: '#F5F1E6',
+  heroTrack: 'rgba(245,241,230,0.22)',
+  // Encadré doux (alertes « quand consulter », réglages) : terracotta clair.
+  softBg: '#F3DCCB',
+  softBorder: '#E6C2AA',
+  softText: '#5C3A2C',
   intro: '#7D6A60',
   copper: '#B5622A',
   iconBg: '#F1E4D6',
@@ -46,7 +54,7 @@ type HeroProps = {
 };
 
 /** Carte vedette terracotta clair. */
-export function SwHero({ label, title, text, titleSize = 26, children, style }: HeroProps) {
+export function SwHero({ label, title, text, titleSize = 22, children, style }: HeroProps) {
   return (
     <View style={[styles.hero, style]}>
       {label ? <Text style={styles.heroLabel}>{label}</Text> : null}
@@ -148,8 +156,8 @@ export function SwChip({ label, active, onPress, small }: ChipProps) {
 }
 
 const styles = StyleSheet.create({
-  intro: { fontSize: 18, lineHeight: 27, color: SW.intro },
-  section: { fontSize: 26, lineHeight: 31, fontWeight: '700', color: SW.title, marginTop: 6 },
+  intro: { fontSize: 16, lineHeight: 24, color: SW.intro },
+  section: { fontSize: 22, lineHeight: 26, fontWeight: '700', color: SW.title, marginTop: 6 },
   hero: {
     backgroundColor: SW.heroBg,
     borderRadius: 28,
@@ -159,7 +167,7 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   heroLabel: { fontSize: 15, color: SW.heroText },
-  heroTitle: { fontWeight: '800', color: SW.title },
+  heroTitle: { fontWeight: '800', color: SW.heroTitle },
   heroText: { fontSize: 15, lineHeight: 22, color: SW.heroText },
   track: { height: 8, borderRadius: 4, backgroundColor: SW.track, overflow: 'hidden' },
   fill: { height: 8, borderRadius: 4, backgroundColor: SW.copper },
@@ -178,7 +186,7 @@ const styles = StyleSheet.create({
   cardRow: { flexDirection: 'row', alignItems: 'center', gap: 14 },
   cardText: { flex: 1, gap: 2 },
   eyebrow: { fontSize: 12, fontWeight: '700', letterSpacing: 1, textTransform: 'uppercase', color: SW.copper, marginBottom: 2 },
-  cardTitle: { fontSize: 18, lineHeight: 23, fontWeight: '700', color: SW.title },
+  cardTitle: { fontSize: 16, lineHeight: 20, fontWeight: '700', color: SW.title },
   cardDesc: { fontSize: 15, lineHeight: 21, color: SW.intro },
   chip: { paddingHorizontal: 14, paddingVertical: 9, borderRadius: 16, minHeight: 38, justifyContent: 'center' },
   chipSmall: { paddingHorizontal: 12, paddingVertical: 5, borderRadius: 14 },

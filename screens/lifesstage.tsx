@@ -510,7 +510,7 @@ const styles = StyleSheet.create({
   heroLabel: {
     position: 'absolute', bottom: 20, left: 24, right: 24,
   },
-  heroLabelText: { fontSize: 28, fontWeight: '700', color: 'white' },
+  heroLabelText: { fontSize: 24, fontWeight: '700', color: 'white' },
   heroSub: { fontSize: 13, color: 'rgba(255,255,255,0.7)', marginTop: 4 },
 
   content: { padding: 24, gap: 8 },
@@ -527,7 +527,7 @@ const styles = StyleSheet.create({
     width: 34, height: 34, borderRadius: 10,
     alignItems: 'center', justifyContent: 'center',
   },
-  sectionTitle: { fontSize: 17, fontWeight: '700', color: BASE.deepGreen },
+  sectionTitle: { fontSize: 16, fontWeight: '700', color: BASE.deepGreen },
   sectionSpeakBtn: {
     width: 30,
     height: 30,

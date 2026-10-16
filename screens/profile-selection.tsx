@@ -120,7 +120,7 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   title: {
-    fontSize: 30,
+    fontSize: 26,
     fontWeight: '700',
     color: '#4A2F27',
     letterSpacing: 0.4,
@@ -173,7 +173,7 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   cardLabel: {
-    fontSize: 17,
+    fontSize: 16,
     fontWeight: '600',
     color: '#4A2F27',
     letterSpacing: 0.2,

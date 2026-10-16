@@ -518,13 +518,13 @@ const styles = StyleSheet.create({
   heroCard: { borderRadius: 28, padding: 22, backgroundColor: SW.heroBg, borderWidth: 1, borderColor: SW.heroBorder, gap: 10 },
   heroCardWide: { padding: 32 },
   heroBadgeText: { fontSize: 15, color: SW.heroText },
-  heroTitle: { maxWidth: 760, fontSize: 28, lineHeight: 33, color: SW.title, fontWeight: '800' },
-  heroTitleCompact: { fontSize: 24, lineHeight: 29 },
+  heroTitle: { maxWidth: 760, fontSize: 24, lineHeight: 28, color: SW.heroTitle, fontWeight: '800' },
+  heroTitleCompact: { fontSize: 21, lineHeight: 25 },
   heroDescription: { maxWidth: 980, fontSize: 16, lineHeight: 24, color: SW.heroText },
   heroDescriptionCompact: { fontSize: 15, lineHeight: 22 },
-  sectionTitle: { fontSize: 26, lineHeight: 31, color: SW.title, fontWeight: '700', marginBottom: 8 },
-  sectionTitleCompact: { fontSize: 24, lineHeight: 29 },
-  sectionLead: { fontSize: 17, lineHeight: 25, color: SW.intro, marginBottom: 16 },
+  sectionTitle: { fontSize: 22, lineHeight: 26, color: SW.title, fontWeight: '700', marginBottom: 8 },
+  sectionTitleCompact: { fontSize: 21, lineHeight: 25 },
+  sectionLead: { fontSize: 16, lineHeight: 24, color: SW.intro, marginBottom: 16 },
   columnGap14: { gap: 12 },
   methodCard: { backgroundColor: '#FFFFFF', borderRadius: 24, padding: 18, overflow: 'hidden' },
   methodCardCompact: { padding: 18 },
@@ -559,7 +559,7 @@ const styles = StyleSheet.create({
   methodTextWrapCompact: {
     paddingRight: 18,
   },
-  methodTitle: { fontSize: 18, lineHeight: 23, fontWeight: '700', color: SW.title, marginBottom: 4 },
+  methodTitle: { fontSize: 16, lineHeight: 20, fontWeight: '700', color: SW.title, marginBottom: 4 },
   methodDescription: { fontSize: 15, lineHeight: 22, color: SW.intro },
   principlesCard: { borderRadius: 24, backgroundColor: '#FFFFFF', overflow: 'hidden' },
   principleItem: {
@@ -578,7 +578,7 @@ const styles = StyleSheet.create({
   principleTextWrap: {
     flex: 1,
   },
-  principleTitle: { fontSize: 17, lineHeight: 23, fontWeight: '700', color: SW.title, marginBottom: 4 },
+  principleTitle: { fontSize: 16, lineHeight: 22, fontWeight: '700', color: SW.title, marginBottom: 4 },
   principleDescription: { fontSize: 15, lineHeight: 22, color: SW.intro },
   partnerGrid: {
     flexDirection: 'row',
@@ -611,10 +611,10 @@ const styles = StyleSheet.create({
   ctaIcon: {
     marginBottom: 10,
   },
-  ctaTitle: { fontSize: 24, lineHeight: 29, fontWeight: '800', color: SW.title, marginBottom: 8 },
+  ctaTitle: { fontSize: 21, lineHeight: 25, fontWeight: '800', color: SW.heroTitle, marginBottom: 8 },
   ctaDescription: { fontSize: 15, lineHeight: 22, color: SW.heroText, marginBottom: 16 },
-  ctaButton: { backgroundColor: SW.green, borderRadius: 16, paddingHorizontal: 18, paddingVertical: 12 },
-  ctaButtonText: { color: SW.bg, fontSize: 15, fontWeight: '700' },
+  ctaButton: { backgroundColor: SW.heroButtonBg, borderRadius: 16, paddingHorizontal: 18, paddingVertical: 12 },
+  ctaButtonText: { color: SW.green, fontSize: 15, fontWeight: '700' },
   secondaryCtaButton: { marginTop: 10, borderRadius: 16, paddingHorizontal: 16, paddingVertical: 12, backgroundColor: '#FFFFFF', flexDirection: 'row', alignItems: 'center', gap: 8 },
   secondaryCtaButtonText: {
     color: BASE.deepGreen,

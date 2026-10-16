@@ -819,7 +819,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   headerTitle: {
-    fontSize: 22,
+    fontSize: 19,
     color: colors.cocoa,
     fontWeight: '700',
     letterSpacing: 0.2,
@@ -1011,7 +1011,7 @@ const styles = StyleSheet.create({
   },
   counterSymbol: {
     color: colors.cocoaDark,
-    fontSize: 20,
+    fontSize: 18,
     fontWeight: '500',
   },
   counterSymbolPlus: {
@@ -1029,7 +1029,7 @@ const styles = StyleSheet.create({
   },
   counterValue: {
     color: colors.cocoa,
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: '700',
   },
   cardGreenSoft: {

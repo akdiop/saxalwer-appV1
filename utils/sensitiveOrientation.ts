@@ -415,7 +415,7 @@ export function getSensitiveMapSummary(
   if (signals.prefersDiscretion) {
     parts.push(
       fr
-        ? 'Les lieux axes conseil et discretion remontent davantage.'
+        ? 'À distance comparable, les lieux axés conseil et discrétion passent en premier.'
         : 'Berab yu jëm ci conseils ak sutura yi dees leen yëkkati.'
     );
   }
@@ -423,7 +423,7 @@ export function getSensitiveMapSummary(
   if (signals.needsAffordableCare) {
     parts.push(
       fr
-        ? 'Les options publiques ou de premier recours sont aussi privilegiees.'
+        ? 'Les options publiques ou de premier recours sont aussi privilégiées.'
         : 'Options publiques walla premier recours yi dees leen jox solo it.'
     );
   }

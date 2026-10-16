@@ -69,7 +69,7 @@ export default function BecomePartner({ wo }: { wo: boolean }) {
 const styles = StyleSheet.create({
   card: { backgroundColor: C.white, borderRadius: 20, padding: 18, gap: 12, borderWidth: 1, borderColor: C.border, marginTop: 14 },
   head: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  title: { fontSize: 18, fontWeight: '800', color: C.deepGreen },
+  title: { fontSize: 16, fontWeight: '800', color: C.deepGreen },
   lead: { fontSize: 14, color: C.cocoa },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: { flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: 1, borderColor: C.border, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 8, backgroundColor: '#F5F1EA' },
@@ -77,7 +77,7 @@ const styles = StyleSheet.create({
   chipText: { fontSize: 13, fontWeight: '600', color: C.deepGreen },
   chipTextOn: { color: C.white },
   pitch: { fontSize: 14, lineHeight: 21, color: C.cocoa },
-  button: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: C.terracotta, borderRadius: 999, paddingVertical: 12 },
+  button: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: C.deepGreen, borderRadius: 999, paddingVertical: 12 },
   buttonText: { color: C.white, fontWeight: '700', fontSize: 15 },
   note: { fontSize: 12, color: 'rgba(74,47,39,0.72)' },
 });

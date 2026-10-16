@@ -492,7 +492,7 @@ const styles = StyleSheet.create({
   },
   avatarText: {
     color: colors.cocoa,
-    fontSize: 22,
+    fontSize: 19,
     fontWeight: '800',
   },
   badgeSparkle: {
@@ -539,7 +539,7 @@ const styles = StyleSheet.create({
   },
   headerTitle: {
     color: colors.white,
-    fontSize: 28,
+    fontSize: 24,
     fontWeight: '800',
     letterSpacing: 0.3,
   },
@@ -558,7 +558,7 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     color: colors.cocoaDark,
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: '800',
     marginBottom: 8,
   },

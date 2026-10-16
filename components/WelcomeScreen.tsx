@@ -268,7 +268,7 @@ const styles = StyleSheet.create({
   brandBlock: { alignItems: 'center', gap: 4 },
   logo: { width: 72, height: 72 },
   title: {
-    fontSize: 28,
+    fontSize: 24,
     fontWeight: '700',
     color: COLORS.deepGreen,
     letterSpacing: 3,

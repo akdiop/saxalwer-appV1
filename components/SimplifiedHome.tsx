@@ -154,8 +154,8 @@ export default function SimplifiedHome({
 
 const styles = StyleSheet.create({
   wrap: { gap: 18 },
-  greeting: { fontSize: 34, fontWeight: '700', color: colors.deepGreen },
-  question: { fontSize: 18, color: colors.mutedText, marginTop: 4 },
+  greeting: { fontSize: 28, fontWeight: '700', color: colors.deepGreen },
+  question: { fontSize: 16, color: colors.mutedText, marginTop: 4 },
   voice: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -175,7 +175,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  voiceText: { flex: 1, fontSize: 19, fontWeight: '700', color: colors.deepGreen },
+  voiceText: { flex: 1, fontSize: 17, fontWeight: '700', color: colors.deepGreen },
   hint: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -199,7 +199,7 @@ const styles = StyleSheet.create({
     borderColor: '#E6DBCA',
     backgroundColor: colors.white,
   },
-  discreteText: { flex: 1, fontSize: 18, fontWeight: '700', color: colors.deepGreen },
+  discreteText: { flex: 1, fontSize: 16, fontWeight: '700', color: colors.deepGreen },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
   tile: {
     width: '48%',
@@ -224,7 +224,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   tileIconHighlight: { backgroundColor: colors.white },
-  tileLabel: { fontSize: 18, fontWeight: '700', color: colors.deepGreen, textAlign: 'center' },
+  tileLabel: { fontSize: 16, fontWeight: '700', color: colors.deepGreen, textAlign: 'center' },
   emergency: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -234,7 +234,7 @@ const styles = StyleSheet.create({
     borderRadius: 24,
     backgroundColor: '#9C2F1F',
   },
-  emergencyText: { fontSize: 20, fontWeight: '700', color: colors.white },
+  emergencyText: { fontSize: 18, fontWeight: '700', color: colors.white },
   audioBar: {
     flexDirection: 'row',
     alignItems: 'center',

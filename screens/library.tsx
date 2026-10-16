@@ -523,8 +523,8 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   headerText: { flex: 1 },
-  headerTitle: { fontSize: 30, fontWeight: '700', color: BASE.deepGreen, marginBottom: 6 },
-  headerSub: { fontSize: 18, lineHeight: 27, color: SW.intro, marginTop: 14, marginBottom: 16 },
+  headerTitle: { fontSize: 26, fontWeight: '700', color: BASE.deepGreen, marginBottom: 6 },
+  headerSub: { fontSize: 16, lineHeight: 24, color: SW.intro, marginTop: 14, marginBottom: 16 },
   disclaimerCard: { borderRadius: 20, backgroundColor: BASE.white, padding: 16, marginBottom: 14 },
   disclaimerTitle: {
     fontSize: 14,
@@ -614,7 +614,7 @@ const styles = StyleSheet.create({
     maxHeight: '75%',
   },
   categoryModalTitle: {
-    fontSize: 17,
+    fontSize: 16,
     fontWeight: '700',
     color: BASE.deepGreen,
     marginBottom: 12,
@@ -655,7 +655,7 @@ const styles = StyleSheet.create({
   // le titre reprend la taille et la police des cartes de la liste.
   featuredCard: { borderRadius: 28, backgroundColor: SW.heroBg, borderWidth: 1, borderColor: SW.heroBorder, padding: 22, marginBottom: 18 },
   featuredEyebrow: { fontSize: 15, color: SW.heroText, marginBottom: 8 },
-  featuredTitle: { fontSize: 26, lineHeight: 31, fontWeight: '800', color: BASE.title, marginBottom: 10 },
+  featuredTitle: { fontSize: 22, lineHeight: 26, fontWeight: '800', color: SW.heroTitle, marginBottom: 10 },
   featuredDesc: { fontSize: 15, lineHeight: 22, color: SW.heroText, marginBottom: 12 },
   featuredMetaRow: {
     flexDirection: 'row',
@@ -665,12 +665,12 @@ const styles = StyleSheet.create({
   featuredMetaText: { fontSize: 13, color: SW.heroText },
   featuredMetaDivider: { fontSize: 13, color: SW.heroText },
   listContainer: { gap: 12 },
-  featuredButton: { alignSelf: 'flex-start', marginTop: 14, paddingHorizontal: 18, paddingVertical: 12, borderRadius: 16, backgroundColor: BASE.deepGreen },
-  featuredButtonText: { color: SW.bg, fontSize: 15, fontWeight: '700' },
+  featuredButton: { alignSelf: 'flex-start', marginTop: 14, paddingHorizontal: 18, paddingVertical: 12, borderRadius: 16, backgroundColor: SW.heroButtonBg },
+  featuredButtonText: { color: SW.green, fontSize: 15, fontWeight: '700' },
   chipsScroll: { marginHorizontal: -20, marginBottom: 6 },
   chipsRow: { paddingHorizontal: 20, gap: 8 },
   listTitle: { marginBottom: 12 },
-  listTotal: { fontSize: 18, fontWeight: '600', color: SW.intro },
+  listTotal: { fontSize: 16, fontWeight: '600', color: SW.intro },
   articleCard: { backgroundColor: '#FFFFFF', borderRadius: 24, padding: 18 },
   articleTop: {
     flexDirection: 'row',
@@ -688,7 +688,7 @@ const styles = StyleSheet.create({
     color: 'rgba(74,47,39,0.72)',
   },
   savePill: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: SW.iconWarmBg },
-  articleTitle: { fontSize: 20, lineHeight: 26, fontWeight: '700', color: BASE.title, marginBottom: 8 },
+  articleTitle: { fontSize: 18, lineHeight: 23, fontWeight: '700', color: BASE.title, marginBottom: 8 },
   articleDesc: { fontSize: 15, lineHeight: 22, color: SW.intro, marginBottom: 12 },
   articleFooter: {
     flexDirection: 'row',

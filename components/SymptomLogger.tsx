@@ -375,8 +375,8 @@ const styles = StyleSheet.create({
   },
   title: {
     color: C.deepGreen,
-    fontSize: 18,
-    lineHeight: 22,
+    fontSize: 16,
+    lineHeight: 20,
     fontWeight: "600",
   },
   dateText: {

@@ -236,7 +236,7 @@ const FAQ_ITEMS: Record<'fr' | 'wo', FaqCategory[]> = {
         },
         {
           q: 'Qui a créé cette application ?',
-          a: "SaxalWér a été co-conçue avec et pour les femmes du Sénégal. Nous sommes une équipe de professionnels de santé, designers et développeurs engagés pour l'accès à l'information de santé reproductive.",
+          a: "SaxalWér a été créée par Aïdalaye DIOP, pour les femmes du Sénégal : rendre l'information en santé sexuelle et reproductive claire, fiable et accessible à toutes.",
         },
         {
           q: "Comment puis-je contribuer à améliorer l'app ?",
@@ -440,7 +440,7 @@ const FAQ_ITEMS: Record<'fr' | 'wo', FaqCategory[]> = {
         },
         {
           q: 'Kan moo defar app bii ?',
-          a: 'SaxalWér defar nañu ko ak te ngir jigéen yi Sénégal. Nu bokk ci professionnels santé, designers ak développeurs yu jëfandikoo seen xam-xam ngir jigéen yi am xibaar bu wér ci SSR.',
+          a: 'Aïdalaye DIOP moo defar SaxalWér, ngir jigéen yi Sénégal : ngir ñu am xibaar bu leer, bu wóor te bu yomb ci wér-gu-yaram ci wàllu séy ak jur.',
         },
         {
           q: 'Naka laa man a dimbali ngir app bi gën a baax ?',
@@ -615,7 +615,7 @@ export default function FAQScreen() {
             label={lang === 'wo' ? 'Nu ngi fi ngir yaw' : 'On est là pour toi'}
             title={lang === 'wo' ? 'Sa laaj yi am nañu solo' : 'Tes questions sont importantes'}
             text={lang === 'wo' ? 'Tontu yu leer te lewet.' : 'Des réponses claires et bienveillantes.'}
-            titleSize={24}
+            titleSize={21}
           />
 
           {faqData.map((category, catIndex) => (
@@ -692,14 +692,14 @@ const styles = StyleSheet.create({
     paddingLeft: 4,
   },
   categoryIconWrap: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
-  categoryTitle: { flex: 1, color: SW.title, fontSize: 24, lineHeight: 29, fontWeight: '700' },
+  categoryTitle: { flex: 1, color: SW.title, fontSize: 21, lineHeight: 25, fontWeight: '700' },
   questionsCard: { overflow: 'hidden', borderRadius: 24, backgroundColor: BASE.white },
   questionItem: {
     backgroundColor: BASE.white,
   },
   questionDivider: { borderBottomWidth: 1, borderBottomColor: '#F0E8DA' },
   questionButton: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, width: '100%', paddingHorizontal: 18, paddingVertical: 18 },
-  questionText: { flex: 1, color: SW.title, fontSize: 17, lineHeight: 23, fontWeight: '600' },
+  questionText: { flex: 1, color: SW.title, fontSize: 16, lineHeight: 22, fontWeight: '600' },
   chevronWrap: {
     width: 20,
     alignItems: 'center',
@@ -708,10 +708,10 @@ const styles = StyleSheet.create({
   answerWrap: { paddingHorizontal: 18, paddingBottom: 18 },
   answerText: { color: SW.cocoa, fontSize: 16, lineHeight: 24 },
   contactCtaCard: { marginTop: 8, marginBottom: 8, borderRadius: 28, backgroundColor: SW.heroBg, borderWidth: 1, borderColor: SW.heroBorder, padding: 22, alignItems: 'flex-start', gap: 4 },
-  ctaTitle: { color: SW.title, fontSize: 24, lineHeight: 29, fontWeight: '800' },
+  ctaTitle: { color: SW.heroTitle, fontSize: 21, lineHeight: 25, fontWeight: '800' },
   ctaDesc: { marginBottom: 12, color: SW.heroText, fontSize: 15, lineHeight: 22 },
-  ctaButton: { borderRadius: 16, backgroundColor: SW.green, paddingHorizontal: 18, paddingVertical: 12 },
-  ctaButtonText: { color: SW.bg, fontSize: 15, fontWeight: '700' },
+  ctaButton: { borderRadius: 16, backgroundColor: SW.heroButtonBg, paddingHorizontal: 18, paddingVertical: 12 },
+  ctaButtonText: { color: SW.green, fontSize: 15, fontWeight: '700' },
   pressed: {
     transform: [{ scale: 0.98 }],
     opacity: 0.92,

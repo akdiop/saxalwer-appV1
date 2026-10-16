@@ -82,7 +82,7 @@ export default function CommunityTestimonials() {
 
 const styles = StyleSheet.create({
   wrap: { marginTop: 8, marginBottom: 16 },
-  title: { fontSize: 18, fontWeight: '700', color: colors.deepGreen },
+  title: { fontSize: 16, fontWeight: '700', color: colors.deepGreen },
   subtitle: {
     fontSize: 13,
     color: colors.mutedText,

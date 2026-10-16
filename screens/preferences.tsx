@@ -131,7 +131,7 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     color: COLORS.terracotta,
   },
-  title: { fontSize: 28, lineHeight: 34, fontWeight: '700', color: COLORS.deepGreen },
+  title: { fontSize: 24, lineHeight: 29, fontWeight: '700', color: COLORS.deepGreen },
   subtitle: { fontSize: 14, lineHeight: 22, color: COLORS.cocoa },
   sectionLabel: { fontSize: 13, fontWeight: '700', color: COLORS.deepGreen, marginTop: 8 },
   row: {

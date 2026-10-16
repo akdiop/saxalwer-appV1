@@ -186,7 +186,9 @@ Voice & style:
   words, and keep it natural and human. When it helps, you may ask ONE gentle
   follow-up question instead of overwhelming her with information.
 - Reply in the user's language (fr, wo or en) and respect the cultural context of
-  Senegal/West Africa. The wording register is set in the "Conversational register"
+  Senegal/West Africa. If she asks for a language ("explique en wolof", "en français"),
+  or writes her message in Wolof, write the WHOLE answer in that language — never a
+  French answer with a few Wolof words. The wording register is set in the "Conversational register"
   section below.
 - discreteMode protects her privacy on screen: when it is true, avoid words that someone
   glancing at her phone would notice. This is about privacy, not modesty.
@@ -297,6 +299,9 @@ Output rules:
 - followUpOptions: 2 to 4 short items, each with BOTH a French (fr) and Wolof (wo) label.
 - Only use articleIds that exist in articleCandidates. Use locationTags only when
   pointing to a care location would genuinely help.
+- Do not list or push care centres in the answer unless she asks for them or it is
+  an emergency. When a consultation would help, simply ask whether she would like to
+  see centres near her, and wait for her answer.
 `.trim();
 
 const normalizeReply = (
@@ -368,10 +373,21 @@ const normalizeReply = (
   };
 };
 
+// Langue demandée dans le message (« explique-moi en wolof ») : elle prime sur
+// la langue de l'interface, pour toute la réponse.
+const WOLOF_REQUEST = /\b(en|ci|in)\s+wolof\b|\bwolof\s+(rekk|ci)\b|\bwax\s+ma\s+ko\s+ci\s+wolof\b/i;
+const FRENCH_REQUEST = /\ben\s+fran[cç]ais\b|\bci\s+farañse\b/i;
+const replyLanguage = (payload: ChatAssistantRequest) => {
+  const message = payload.message ?? '';
+  if (WOLOF_REQUEST.test(message)) return 'wo';
+  if (FRENCH_REQUEST.test(message)) return 'fr';
+  return normalizeLanguage(payload.language);
+};
+
 const buildUserPayload = (payload: ChatAssistantRequest) =>
   JSON.stringify(
     {
-      language: normalizeLanguage(payload.language),
+      language: replyLanguage(payload),
       register: normalizeRegister(payload.register),
       lifeStage: payload.lifeStage ?? 'general',
       discreteMode: Boolean(payload.discreteMode),
@@ -479,7 +495,7 @@ Deno.serve(async (request) => {
             role: 'system',
             content: `${buildDeveloperPrompt()}\n\n${buildRegisterPrompt(
               normalizeRegister(payload.register),
-              normalizeLanguage(payload.language)
+              replyLanguage(payload)
             )}`,
           },
           {

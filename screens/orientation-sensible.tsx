@@ -1,4 +1,5 @@
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
+import { useLeaveScreen } from '../components/BackButton';
 import { useRouter } from 'expo-router';
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -310,6 +311,7 @@ function getLevel(answers: Record<string, string | null>): SensitiveOrientationL
 
 export default function OrientationSensiblePage() {
   const router = useRouter();
+  const leaveScreen = useLeaveScreen();
   // Mesure d'usage : le parcours sensible n'est pas distingué du parcours
   // général (catalogue : « parcours précis », « niveau de risque » et
   // « catégories de violence » interdits).
@@ -389,7 +391,7 @@ export default function OrientationSensiblePage() {
     <SafeAreaView style={styles.safe}>
       <ScrollView ref={scrollRef} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <ScreenHeader
-          onBack={step < 5 ? () => (step === 1 ? router.back() : setStep((step - 1) as Step)) : null}
+          onBack={step < 5 ? () => (step === 1 ? leaveScreen() : setStep((step - 1) as Step)) : null}
           title={wo ? 'Jubluwaay bu nëbbu' : 'Orientation sensible'}
           subtitle={step < 5 ? (wo ? `Etape ${step}/4` : `Étape ${step}/4`) : (wo ? 'Jeexal' : 'Terminé')}
         />
@@ -679,7 +681,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: COLORS.border,
   },
-  title: { fontSize: 27, fontWeight: '700', color: COLORS.deepGreen },
+  title: { fontSize: 23, fontWeight: '700', color: COLORS.deepGreen },
   subtitle: { fontSize: 12, color: 'rgba(74,47,39,0.72)', marginTop: 2 },
   progressWrap: { flexDirection: 'row', gap: 6, marginBottom: 4 },
   progressBar: { flex: 1, height: 6, borderRadius: 99, backgroundColor: '#E4ECE8' },
@@ -702,7 +704,7 @@ const styles = StyleSheet.create({
     padding: 16,
     gap: 14,
   },
-  sectionTitle: { fontSize: 17, fontWeight: '700', color: COLORS.deepGreen },
+  sectionTitle: { fontSize: 16, fontWeight: '700', color: COLORS.deepGreen },
   sectionDesc: { fontSize: 12, color: 'rgba(74,47,39,0.72)', lineHeight: 18 },
   topicBlock: { gap: 8 },
   topicTitle: { fontSize: 13, fontWeight: '700', color: COLORS.copper },
@@ -744,7 +746,7 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   resultTitle: {
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: '700',
     color: COLORS.deepGreen,
     textAlign: 'center',

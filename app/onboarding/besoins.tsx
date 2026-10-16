@@ -359,9 +359,9 @@ const styles = StyleSheet.create({
   },
   title: {
     color: COLORS.deepGreen,
-    fontSize: 36,
+    fontSize: 30,
     fontWeight: '700',
-    lineHeight: 46,
+    lineHeight: 38,
     letterSpacing: -0.8,
   },
   subtitle: {
@@ -411,7 +411,7 @@ const styles = StyleSheet.create({
   },
   primaryButtonText: {
     color: '#FFF9EF',
-    fontSize: 17,
+    fontSize: 16,
     fontWeight: '700',
     letterSpacing: 0.2,
   },

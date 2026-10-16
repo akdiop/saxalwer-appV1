@@ -124,7 +124,7 @@ export function KickCounter({ wo, onSave, onClose }: KickCounterProps) {
 const styles = StyleSheet.create({
   wrap: { backgroundColor: C.warmWhite, borderRadius: 22, padding: 20, gap: 14 },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  title: { fontSize: 17, fontWeight: '700', color: C.deepGreen },
+  title: { fontSize: 16, fontWeight: '700', color: C.deepGreen },
   hint: { fontSize: 13, lineHeight: 19, color: `${C.cacao}CC` },
   timerRow: { alignItems: 'center', gap: 4, paddingVertical: 8 },
   timerText: { fontSize: 34, fontWeight: '700', color: C.deepGreen, fontVariant: ['tabular-nums'] },
