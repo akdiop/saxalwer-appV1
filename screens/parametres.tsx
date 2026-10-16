@@ -15,6 +15,7 @@ import { getAnonUserId } from '../lib/supabase';
 import { shortUserId } from '../utils/shortId';
 import { confirmAction, notify } from '../utils/confirm';
 import ScreenHeader from '../components/ScreenHeader';
+import WebPushCard from '../components/WebPushCard';
 import { SOFT_CHOICES } from '../utils/softWords';
 
 type NotifKey = 'cycles' | 'contraception' | 'dailyTip' | 'predictive';
@@ -268,6 +269,7 @@ export default function ParametresScreen() {
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>{wo ? 'Xibaar yi' : 'Notifications'}</Text>
             <View style={{ gap: 10 }}>
+              {Platform.OS === 'web' ? <WebPushCard /> : null}
               <NotificationCategoryCard
                 title={wo ? 'Weer gi' : 'Cycle'}
                 description={wo ? 'Xalaatal ci wottu ak fan yu am solo' : 'Rappels de suivi et fenêtres importantes'}
