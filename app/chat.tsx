@@ -114,6 +114,8 @@ type Message = {
   text: string;
   articles?: Article[];
   showLocation?: boolean;
+  /** Centres demandés explicitement : affichés sans question préalable. */
+  locationRequested?: boolean;
   locationTags?: string[];
   audioUri?: string;
   audioDuration?: number;
@@ -1970,6 +1972,8 @@ export default function ChatScreen() {
   const [activeChipCat, setActiveChipCat] = useState(0);
   const [pendingImage, setPendingImage] = useState<string | null>(null);
   const [playingMsgId, setPlayingMsgId] = useState<string | null>(null);
+  // Messages dont elle a demandé à voir les centres proches.
+  const [revealedLocations, setRevealedLocations] = useState<string[]>([]);
   const [isRecording, setIsRecording] = useState(false);
   const [recordDuration, setRecordDuration] = useState(0);
   const [pendingBotSpeechId, setPendingBotSpeechId] = useState<string | null>(null);
@@ -2612,6 +2616,7 @@ export default function ChatScreen() {
           role: 'bot',
           text: adaptText(locationIntentText, { topic: 'orientation' }),
           showLocation: true,
+          locationRequested: true,
           locationTags: resolvedLocationTags(locationIntentTags),
           followUpOptions: getAdaptiveFollowUpOptions(
             'orientation',
@@ -4141,10 +4146,25 @@ export default function ChatScreen() {
                     </View>
                   ) : null}
 
+                  {/* Centres : affichés d'office seulement en urgence ou sur demande ;
+                      sinon l'Assistant propose et attend qu'elle confirme. */}
                   {message.showLocation && message.locationTags ? (
-                    <View style={styles.locationWrap}>
-                      <LocationFinder language={language} filterTags={message.locationTags} compact />
-                    </View>
+                    message.urgencyLevel === 'urgence' || message.locationRequested || revealedLocations.includes(message.id) ? (
+                      <View style={styles.locationWrap}>
+                        <LocationFinder language={language} filterTags={message.locationTags} compact />
+                      </View>
+                    ) : (
+                      <Pressable
+                        onPress={() => setRevealedLocations((prev) => [...prev, message.id])}
+                        style={styles.locationAsk}
+                        accessibilityRole="button"
+                      >
+                        <Ionicons name="location-outline" size={16} color={C.deepGreen} />
+                        <Text style={styles.locationAskText}>
+                          {wo ? 'Ndax nga bëgg gis centre yu jege ?' : 'Voir des centres proches ?'}
+                        </Text>
+                      </Pressable>
+                    )
                   ) : null}
 
                   {message.followUpOptions?.length ? (
@@ -4749,6 +4769,8 @@ const styles = StyleSheet.create({
     fontSize: 12,
     marginTop: 2,
   },
+  locationAsk: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 8, paddingHorizontal: 14, paddingVertical: 10, borderRadius: 16, backgroundColor: '#EDE3D2' },
+  locationAskText: { fontSize: 14, fontWeight: '700', color: C.deepGreen },
   locationWrap: {
     width: '82%',
     marginTop: 8,
