@@ -19,6 +19,7 @@ import { POLICY_CONSENT_KEY } from '@/utils/policyConsent';
 import { deleteAllVoiceNotes } from '@/utils/voiceNotes';
 import * as ExpoCrypto from 'expo-crypto';
 import type { SoftChoice } from '@/utils/softWords';
+import type { ConversationRegister } from '../supabase/functions/_shared/conversationRegister';
 import {
 	NO_ATTEMPTS,
 	hashLockCode,
@@ -282,6 +283,8 @@ export interface AppState {
 	quickHideRequireCode: boolean;
 	/** Mode « Mots doux » : expression choisie à la place de « règles » (utils/softWords). */
 	softWords: SoftChoice;
+	/** Registre de l'assistante : préférence de conversation, jamais déduite. */
+	chatRegister: ConversationRegister;
 	biometricUnlockEnabled: boolean;
 	mythsAnswered: number[];
 	fichesRead: number[];
@@ -325,6 +328,7 @@ export interface AppContextType extends AppState {
 	setQuickHideActive: (active: boolean) => void;
 	setQuickHideRequireCode: (value: boolean) => void;
 	setSoftWords: (choice: SoftChoice) => void;
+	setChatRegister: (register: ConversationRegister) => void;
 	/** Vérifie le code (soumis à la limitation des essais). */
 	verifyAppLockCode: (code: string) => Promise<boolean>;
 	recordMythAnswer: (id: number) => void;
@@ -509,6 +513,7 @@ const defaultState: AppState = {
 	quickHideActive: false,
 	quickHideRequireCode: false,
 	softWords: 'vrai',
+	chatRegister: 'doux',
 	biometricUnlockEnabled: false,
 	mythsAnswered: [],
 	fichesRead: [],
@@ -1163,6 +1168,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 	const toggleOralMode = () => setState((prev) => ({ ...prev, oralMode: !prev.oralMode }));
 	const setQuickHideActive = (active: boolean) =>
 		setState((prev) => ({ ...prev, quickHideActive: active }));
+	const setChatRegister = (register: ConversationRegister) =>
+		setState((prev) => ({ ...prev, chatRegister: register }));
 	const setSoftWords = (choice: SoftChoice) => setState((prev) => ({ ...prev, softWords: choice }));
 	const setQuickHideRequireCode = (value: boolean) =>
 		setState((prev) => ({ ...prev, quickHideRequireCode: value }));
@@ -1708,6 +1715,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			setQuickHideActive,
 			setQuickHideRequireCode,
 			setSoftWords,
+			setChatRegister,
 			verifyAppLockCode: checkLockCode,
 			recordMythAnswer,
 			recordFicheRead,

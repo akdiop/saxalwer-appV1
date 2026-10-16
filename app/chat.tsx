@@ -63,7 +63,6 @@ import {
     getSensitiveLocationTags,
 } from '../utils/sensitiveOrientation';
 import BackButton from '../components/BackButton';
-import { useSoftWords } from '../hooks/useSoftWords';
 
 const QUICK_ACTIONS: {
   route: string;
@@ -1471,6 +1470,13 @@ function detectBroadTopic(text: string): string | null {
   return null;
 }
 
+// Registres de l'assistante (supabase/functions/_shared/conversationRegister).
+const REGISTER_OPTIONS = [
+  { id: 'direct', fr: 'Médicaux', wo: 'Doktoor' },
+  { id: 'doux', fr: 'Doux', wo: 'Woyof' },
+  { id: 'pudique', fr: 'Pudiques', wo: 'Ak kersa' },
+] as const;
+
 function inferLifeStage(
   personalization: PersonalizationContext,
   lifeSituation: LifeSituation | null,
@@ -1492,29 +1498,6 @@ function inferLifeStage(
     return 'adolescent';
   }
   return 'general';
-}
-
-function applySocialNorms(text: string, personalization: PersonalizationContext, wo: boolean): string {
-  let adapted = text;
-
-  if (personalization.socialNorms === 'conservative') {
-    const replacements = wo
-      ? [
-          ['rapports sexuels', 'rapports intimes'],
-          ['sexe', 'intimite'],
-        ]
-      : [
-          ['rapports sexuels', 'rapports intimes'],
-          ['rapport sexuel', 'rapport intime'],
-          ['sexe', 'intimite'],
-        ];
-
-    replacements.forEach(([from, to]) => {
-      adapted = adapted.replace(new RegExp(from, 'gi'), to);
-    });
-  }
-
-  return adapted;
 }
 
 function adaptEducationLevel(text: string, personalization: PersonalizationContext, wo: boolean): string {
@@ -1554,8 +1537,9 @@ function buildAdaptiveText(
   wo: boolean
 ): string {
   const { text, topic = 'fallback', severity = 'information', skipPreamble } = options;
-  const transform = (value: string) =>
-    adaptEducationLevel(applySocialNorms(value, personalization, wo), personalization, wo);
+  // Plus de remplacement de mots selon les « normes sociales » : la pudeur est
+  // une préférence de conversation (registre), jamais déduite du profil.
+  const transform = (value: string) => adaptEducationLevel(value, personalization, wo);
 
   // L'accueil et les réponses déjà rédigées (assistante générative) ne reçoivent
   // aucun préambule : seules les adaptations de vocabulaire s'appliquent.
@@ -1951,6 +1935,8 @@ export default function ChatScreen() {
     toggleOralMode,
     userProfile,
     discreteMode,
+    chatRegister,
+    setChatRegister,
     personalization,
     selectedGoals,
     lifeSituation,
@@ -1958,7 +1944,6 @@ export default function ChatScreen() {
   } = useApp();
   const wo = language === 'wo';
   const keyboardOpen = useWebKeyboardOpen();
-  const soft = useSoftWords();
   const { declaredSymptoms, addDeclaredSymptom, savedQuestions, addQuestion } = useActionTracking();
   const lifeStage = inferLifeStage(personalization, lifeSituation, selectedGoals);
   const chipCategories = React.useMemo(
@@ -3219,6 +3204,7 @@ export default function ChatScreen() {
         const reply = await requestChatAssistantReply({
           message: messageText,
           language: overrideWo ? 'wo' : 'fr',
+          register: chatRegister,
           lifeStage,
           discreteMode,
           recentMessages: buildRecentMessagesForAssistant(messageText, imageUri),
@@ -3246,6 +3232,7 @@ export default function ChatScreen() {
     },
     [
       buildRecentMessagesForAssistant,
+      chatRegister,
       discreteMode,
       lifeStage,
       personalization,
@@ -3268,6 +3255,7 @@ export default function ChatScreen() {
           {
             message: messageText,
             language: overrideWo ? 'wo' : 'fr',
+            register: chatRegister,
             lifeStage,
             discreteMode,
             recentMessages: buildRecentMessagesForAssistant(messageText, imageUri),
@@ -3284,6 +3272,7 @@ export default function ChatScreen() {
     },
     [
       buildRecentMessagesForAssistant,
+      chatRegister,
       discreteMode,
       lifeStage,
       personalization,
@@ -4057,8 +4046,8 @@ export default function ChatScreen() {
                         />
                       ) : (
                         <Text style={[styles.messageText, isUser ? styles.messageTextUser : styles.messageTextBot]}>
-                          {/* Mots doux : seulement les réponses de l'assistante. */}
-                          {isUser ? message.text : soft(message.text)}
+                          {/* Aucun remplacement automatique : le registre est géré par l'assistante. */}
+                          {message.text}
                         </Text>
                       )}
                     </View>
@@ -4210,6 +4199,29 @@ export default function ChatScreen() {
             </View>
           ) : null}
         </View>
+
+        {/* Registre : préférence de conversation, modifiable à tout moment. */}
+        {!keyboardOpen ? (
+          <View style={styles.registerRow} accessibilityRole="radiogroup">
+            <Text style={styles.registerLabel}>{wo ? 'Sama baat :' : 'Mes mots :'}</Text>
+            {REGISTER_OPTIONS.map((option) => {
+              const active = chatRegister === option.id;
+              return (
+                <Pressable
+                  key={option.id}
+                  onPress={() => setChatRegister(option.id)}
+                  style={[styles.registerPill, active && styles.registerPillActive]}
+                  accessibilityRole="radio"
+                  accessibilityState={{ selected: active }}
+                >
+                  <Text style={[styles.registerPillText, active && styles.registerPillTextActive]}>
+                    {wo ? option.wo : option.fr}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
+        ) : null}
 
         {showChips && !chipsExpanded && !keyboardOpen ? (
           <View style={styles.chipsSection}>
@@ -4968,6 +4980,27 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '600',
   },
+  registerRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    gap: 6,
+    paddingHorizontal: 16,
+    paddingTop: 6,
+  },
+  registerLabel: { fontSize: 13, color: C.cocoa, marginRight: 2 },
+  registerPill: {
+    minHeight: 32,
+    paddingHorizontal: 12,
+    borderRadius: 99,
+    justifyContent: 'center',
+    borderWidth: 1,
+    borderColor: 'rgba(26,60,52,0.16)',
+    backgroundColor: 'rgba(26,60,52,0.04)',
+  },
+  registerPillActive: { backgroundColor: C.deepGreen, borderColor: C.deepGreen },
+  registerPillText: { fontSize: 13, fontWeight: '600', color: C.deepGreen },
+  registerPillTextActive: { color: C.beige },
   chipsSection: {
     paddingTop: 6,
     paddingBottom: 4,

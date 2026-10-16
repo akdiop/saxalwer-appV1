@@ -1,6 +1,7 @@
 import type { PersonalizationContext } from '../context/appcontext';
 import type { Article } from '../data/articles';
 import { ensureAnonSession, supabaseConfig } from '../lib/supabase';
+import { normalizeRegister, type ConversationRegister } from '../supabase/functions/_shared/conversationRegister';
 
 export type ChatAssistantTopic = 'symptom' | 'orientation' | 'definition' | 'fallback';
 export type ChatAssistantSeverity =
@@ -33,6 +34,8 @@ type ChatAssistantRequest = {
   message: string;
   stream?: boolean;
   language: ChatAssistantLanguage;
+  /** Registre choisi par l'utilisatrice : préférence de forme, aucune donnée de santé. */
+  register: ConversationRegister;
   lifeStage: ChatAssistantLifeStage;
   discreteMode: boolean;
   recentMessages: { role: 'user' | 'assistant'; text: string }[];
@@ -201,6 +204,7 @@ const normalizeReply = (raw: unknown): ChatAssistantReply | null => {
 export type AssistantInput = {
   message: string;
   language: ChatAssistantLanguage;
+  register?: ConversationRegister;
   lifeStage: ChatAssistantLifeStage;
   discreteMode: boolean;
   recentMessages: { role: 'user' | 'assistant'; text: string }[];
@@ -220,6 +224,7 @@ export type AssistantInput = {
 export const buildPayload = (input: AssistantInput): ChatAssistantRequest => ({
   message: scrubPii(input.message.trim()),
   language: input.language,
+  register: normalizeRegister(input.register),
   lifeStage: input.lifeStage,
   discreteMode: input.discreteMode,
   recentMessages: sanitizeRecentMessages(input.recentMessages),
