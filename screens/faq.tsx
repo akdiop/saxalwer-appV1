@@ -236,7 +236,7 @@ const FAQ_ITEMS: Record<'fr' | 'wo', FaqCategory[]> = {
         },
         {
           q: 'Qui a créé cette application ?',
-          a: "SaxalWér a été co-conçue avec et pour les femmes du Sénégal. Nous sommes une équipe de professionnels de santé, designers et développeurs engagés pour l'accès à l'information de santé reproductive.",
+          a: "SaxalWér a été créée par Aïdalaye DIOP, pour les femmes du Sénégal : rendre l'information en santé sexuelle et reproductive claire, fiable et accessible à toutes.",
         },
         {
           q: "Comment puis-je contribuer à améliorer l'app ?",
@@ -440,7 +440,7 @@ const FAQ_ITEMS: Record<'fr' | 'wo', FaqCategory[]> = {
         },
         {
           q: 'Kan moo defar app bii ?',
-          a: 'SaxalWér defar nañu ko ak te ngir jigéen yi Sénégal. Nu bokk ci professionnels santé, designers ak développeurs yu jëfandikoo seen xam-xam ngir jigéen yi am xibaar bu wér ci SSR.',
+          a: 'Aïdalaye DIOP moo defar SaxalWér, ngir jigéen yi Sénégal : ngir ñu am xibaar bu leer, bu wóor te bu yomb ci wér-gu-yaram ci wàllu séy ak jur.',
         },
         {
           q: 'Naka laa man a dimbali ngir app bi gën a baax ?',
