@@ -4,6 +4,7 @@ import { Image, Platform, Pressable, ScrollView, StyleSheet, Text, View } from '
 
 import { ARTICLES } from '../data/articles';
 import { SORTED_TERMS } from '../data/glossary';
+import { SW } from './ui/SamaWer';
 
 type HamburgerMenuProps = {
   isOpen?: boolean;
@@ -140,7 +141,7 @@ export default function HamburgerMenu({
             accessibilityIgnoresInvertColors
           />
           <View style={{ flex: 1 }}>
-            <Text style={styles.menuLogo}><Text style={{ color: C.deepGreen }}>Saxal</Text><Text style={{ color: C.terracotta }}>Wér</Text></Text>
+            <Text style={styles.menuLogo}>SaxalWér</Text>
             <Text style={styles.menuSlogan}>{wo ? 'Sa wér-gu-yaram, sa doole' : 'Ta santé, ta force'}</Text>
           </View>
           <Pressable
@@ -155,37 +156,70 @@ export default function HamburgerMenu({
             <Feather name="settings" size={20} color={C.deepGreen} />
           </Pressable>
           <Pressable
-            style={styles.menuCloseBtn}
+            style={[styles.menuCloseBtn, styles.menuCloseBtnDark]}
             onPress={onClose}
             accessibilityRole="button"
             accessibilityLabel={wo ? 'Tëj menu bi' : 'Fermer le menu'}
           >
-            <Feather name="x" size={22} color={C.cocoa} />
+            <Feather name="x" size={22} color={SW.bg} />
           </Pressable>
         </View>
 
         <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: 32 }} showsVerticalScrollIndicator={false}>
+          {/* Encadré terracotta doux : l'espace SamaWér en tête du menu. */}
+          <Pressable
+            style={styles.heroCard}
+            onPress={() => {
+              onClose?.();
+              onNavigate?.('/samawer');
+            }}
+            accessibilityRole="button"
+          >
+            <Text style={styles.heroLabel}>{wo ? 'Sa bérab' : 'Ton espace'}</Text>
+            <Text style={styles.heroTitle}>SamaWér</Text>
+            <Text style={styles.heroText}>
+              {wo ? 'Jàmm, sa yoon ak say jiwu.' : 'Bien-être, ton parcours et tes graines.'}
+            </Text>
+            <View style={styles.heroButton}>
+              <Text style={styles.heroButtonText}>{wo ? 'Ubbi' : 'Ouvrir'}</Text>
+            </View>
+          </Pressable>
+
           {visibleSections.map((section) => (
             <View key={section.title} style={styles.menuSection}>
               <Text style={styles.menuSectionTitle}>{section.title}</Text>
               <View style={styles.menuCard}>
-                {section.items.map((item) => (
+                {section.items.map((item, index) => {
+                  // Icônes harmonisées (cacao / cuivre en alternance), sauf
+                  // l'alerte rouge des numéros d'urgence, gardée telle quelle.
+                  const isUrgent = item.route === '/urgence';
+                  const warm = index % 2 === 1;
+                  const icon = isUrgent
+                    ? item.icon
+                    : React.cloneElement(item.icon as React.ReactElement<{ color?: string }>, {
+                        color: warm ? SW.copper : SW.cocoa,
+                      });
+                  const last = index === section.items.length - 1;
+                  return (
                   <Pressable
                     key={item.label}
-                    style={styles.menuItem}
+                    style={[styles.menuItem, last && styles.menuItemLast]}
                     onPress={() => {
                       onClose?.();
                       onNavigate?.(item.route);
                     }}
                   >
-                    <View style={styles.menuIconWrap}>{item.icon}</View>
+                    <View style={[styles.menuIconWrap, { backgroundColor: isUrgent ? '#FBE9E7' : warm ? SW.iconWarmBg : SW.iconBg }]}>
+                      {icon}
+                    </View>
                     <View style={{ flex: 1 }}>
                       <Text style={styles.menuItemLabel}>{item.label}</Text>
                       {!!item.subtitle && <Text style={styles.menuItemSubtitle}>{item.subtitle}</Text>}
                     </View>
                     <Feather name="chevron-right" size={18} color={C.muted} />
                   </Pressable>
-                ))}
+                  );
+                })}
               </View>
             </View>
           ))}
@@ -239,45 +273,20 @@ const styles = StyleSheet.create({
     shadowRadius: 18,
     elevation: 8,
   },
-  menuHeader: {
-    paddingHorizontal: 24,
-    paddingBottom: 16,
-    paddingTop: 8,
-    backgroundColor: C.white,
-    borderBottomWidth: 1,
-    borderBottomColor: '#E6DED6',
-    flexDirection: 'row',
-    alignItems: 'center',
-    position: 'relative',
-  },
-  menuLogoImage: {
-    width: 40,
-    height: 40,
-    marginRight: 10,
-  },
-  menuLogo: {
-    fontSize: 28,
-    fontWeight: '700',
-    letterSpacing: 0.5,
-  },
-  menuSlogan: {
-    fontSize: 14,
-    color: C.cocoa,
-    opacity: 0.6,
-  },
-  menuCloseBtn: {
-    width: 38,
-    height: 38,
-    borderRadius: 19,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#F5F1E6',
-    marginLeft: 8,
-  },
-  menuSection: {
-    marginTop: 18,
-    paddingHorizontal: 18,
-  },
+  menuHeader: { paddingHorizontal: 20, paddingBottom: 8, paddingTop: 8, backgroundColor: C.beige, flexDirection: 'row', alignItems: 'center', gap: 4 },
+  menuLogoImage: { width: 32, height: 32, marginRight: 10 },
+  menuLogo: { fontSize: 31, lineHeight: 36, fontWeight: '700', color: SW.title },
+  menuSlogan: { fontSize: 13, fontStyle: 'italic', color: 'rgba(74,47,39,0.72)' },
+  menuCloseBtn: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: SW.chipBg, marginLeft: 8 },
+  menuCloseBtnDark: { backgroundColor: SW.green },
+  menuItemLast: { borderBottomWidth: 0 },
+  heroCard: { marginTop: 14, marginHorizontal: 20, backgroundColor: SW.heroBg, borderWidth: 1, borderColor: SW.heroBorder, borderRadius: 28, padding: 22, gap: 8 },
+  heroLabel: { fontSize: 15, color: SW.heroText },
+  heroTitle: { fontSize: 26, lineHeight: 31, fontWeight: '800', color: SW.title },
+  heroText: { fontSize: 15, lineHeight: 22, color: SW.heroText },
+  heroButton: { alignSelf: 'flex-start', marginTop: 4, paddingHorizontal: 18, paddingVertical: 12, borderRadius: 16, backgroundColor: SW.green },
+  heroButtonText: { color: SW.bg, fontSize: 15, fontWeight: '700' },
+  menuSection: { marginTop: 18, paddingHorizontal: 20 },
   menuSectionTitle: {
     fontSize: 13,
     color: C.muted,
@@ -286,51 +295,10 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
     textTransform: 'uppercase',
   },
-  settingsRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 14,
-    paddingVertical: 14,
-    paddingHorizontal: 16,
-    borderRadius: 18,
-    backgroundColor: '#F0EAD9',
-  },
-  menuCard: {
-    backgroundColor: C.white,
-    borderRadius: 18,
-    paddingVertical: 2,
-    marginBottom: 2,
-    shadowColor: '#000',
-    shadowOpacity: 0.03,
-    shadowRadius: 2,
-    elevation: 1,
-  },
-  menuItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingVertical: 14,
-    paddingHorizontal: 14,
-    borderBottomWidth: 1,
-    borderBottomColor: '#F5F1E6',
-  },
-  menuIconWrap: {
-    width: 38,
-    height: 38,
-    borderRadius: 12,
-    backgroundColor: '#F5F1E6',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: 14,
-  },
-  menuItemLabel: {
-    fontSize: 16,
-    color: C.deepGreen,
-    fontWeight: '700',
-  },
-  menuItemSubtitle: {
-    fontSize: 13,
-    color: C.muted,
-    fontWeight: '400',
-    marginTop: 2,
-  },
+  settingsRow: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 14, paddingHorizontal: 16, borderRadius: 24, backgroundColor: SW.white },
+  menuCard: { backgroundColor: SW.white, borderRadius: 24, overflow: 'hidden' },
+  menuItem: { flexDirection: 'row', alignItems: 'center', paddingVertical: 14, paddingHorizontal: 16, borderBottomWidth: 1, borderBottomColor: '#F0E8DA' },
+  menuIconWrap: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', marginRight: 14 },
+  menuItemLabel: { fontSize: 17, lineHeight: 22, color: SW.title, fontWeight: '700' },
+  menuItemSubtitle: { fontSize: 14, color: SW.intro, fontWeight: '400', marginTop: 2 },
 });
