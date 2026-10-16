@@ -52,8 +52,8 @@ export const INTIMATE_LEXICON: LexiconEntry[] = [
   {
     id: 'vulve',
     medical: { fr: 'vulve', en: 'vulva' },
-    doux: { fr: ['la partie extérieure du sexe (lèvres, clitoris, entrée du vagin)'], en: ['the outer genitals (labia, clitoris, vaginal opening)'] },
-    pudique: { fr: ['l’extérieur de la zone intime'], en: ['the outside of the intimate area'] },
+    doux: { fr: ['zone intime externe'], en: ['external intimate area'] },
+    pudique: { fr: ['partie extérieure de ton intimité'], en: ['the outer part of your intimate area'] },
     wo: { forms: [], status: 'a-collecter', note: 'Aucune proposition : à recueillir auprès de locutrices et de sages-femmes.' },
     limits: 'Désigne uniquement l’extérieur. Pour des démangeaisons, boutons ou plaies, préciser « à l’extérieur ».',
     neverConfuseWith: ['vagin'],
@@ -61,8 +61,8 @@ export const INTIMATE_LEXICON: LexiconEntry[] = [
   {
     id: 'vagin',
     medical: { fr: 'vagin', en: 'vagina' },
-    doux: { fr: ['le conduit à l’intérieur, d’où sortent les règles'], en: ['the inner passage where periods flow out'] },
-    pudique: { fr: ['l’intérieur de la zone intime'], en: ['the inside of the intimate area'] },
+    doux: { fr: ['canal vaginal'], en: ['vaginal canal'] },
+    pudique: { fr: ['partie intérieure de ton intimité'], en: ['the inner part of your intimate area'] },
     wo: { forms: [], status: 'a-collecter', note: 'Aucune proposition : à recueillir.' },
     limits: 'Désigne l’intérieur. Pertes, douleurs pendant les relations, saignements : préciser « à l’intérieur ».',
     neverConfuseWith: ['vulve', 'uterus'],
@@ -70,11 +70,20 @@ export const INTIMATE_LEXICON: LexiconEntry[] = [
   {
     id: 'menstruations',
     medical: { fr: 'menstruations (règles)', en: 'menstruation (period)' },
-    doux: { fr: ['les règles'], en: ['your period'] },
-    pudique: { fr: ['tes jours', 'la période du mois'], en: ['your time of the month'] },
+    doux: { fr: ['ta période', 'tes règles'], en: ['your period'] },
+    pudique: { fr: ['tes jours du mois'], en: ['your days of the month'] },
     wo: { forms: ['weer'], status: 'a-valider', note: '« weer » (mois) sert déjà dans l’app pour « cycle » : vérifier s’il désigne aussi les règles, sans ambiguïté.' },
     limits: 'Seulement les jours de saignement. Pour la durée, l’abondance ou un retard, rester précise (nombre de jours, protections).',
     neverConfuseWith: ['cycle'],
+  },
+  {
+    id: 'sang-menstruel',
+    medical: { fr: 'sang menstruel', en: 'menstrual blood' },
+    doux: { fr: ['saignements des règles'], en: ['period bleeding'] },
+    pudique: { fr: ['le sang pendant tes jours'], en: ['the blood during your days'] },
+    wo: { forms: [], status: 'a-collecter', note: 'À recueillir.' },
+    limits: 'Toujours pouvoir préciser la quantité (protections par heure), la couleur et les caillots. Ne pas confondre avec un saignement hors des règles.',
+    neverConfuseWith: ['pertes'],
   },
   {
     id: 'cycle',
@@ -88,8 +97,8 @@ export const INTIMATE_LEXICON: LexiconEntry[] = [
   {
     id: 'pertes',
     medical: { fr: 'pertes vaginales (leucorrhées)', en: 'vaginal discharge' },
-    doux: { fr: ['les pertes blanches, ce qui s’écoule naturellement'], en: ['discharge, the fluid that naturally comes out'] },
-    pudique: { fr: ['les pertes'], en: ['discharge'] },
+    doux: { fr: ['sécrétions vaginales'], en: ['vaginal secretions'] },
+    pudique: { fr: ['pertes intimes'], en: ['intimate discharge'] },
     wo: { forms: [], status: 'a-collecter', note: 'À recueillir.' },
     limits: 'Toujours pouvoir demander couleur, odeur, quantité. Ne pas confondre avec un saignement.',
     neverConfuseWith: ['menstruations'],
@@ -97,8 +106,8 @@ export const INTIMATE_LEXICON: LexiconEntry[] = [
   {
     id: 'uterus',
     medical: { fr: 'utérus', en: 'uterus' },
-    doux: { fr: ['l’utérus, l’organe où grandit le bébé'], en: ['the uterus, where a baby grows'] },
-    pudique: { fr: ['là où grandit le bébé'], en: ['where a baby grows'] },
+    doux: { fr: ['matrice'], en: ['womb'] },
+    pudique: { fr: ['l’endroit où se développe un bébé pendant la grossesse'], en: ['where a baby develops during pregnancy'] },
     wo: { forms: [], status: 'a-collecter', note: 'À recueillir.' },
     limits: 'Ne jamais dire seulement « le ventre » : ambigu avec l’estomac et les intestins.',
     neverConfuseWith: ['vagin'],
@@ -106,28 +115,37 @@ export const INTIMATE_LEXICON: LexiconEntry[] = [
   {
     id: 'seins',
     medical: { fr: 'seins (glandes mammaires)', en: 'breasts' },
-    doux: { fr: ['les seins'], en: ['your breasts'] },
-    pudique: { fr: ['la poitrine'], en: ['your chest'] },
+    doux: { fr: ['poitrine'], en: ['chest'] },
+    pudique: { fr: ['ta poitrine'], en: ['your chest'] },
     wo: { forms: ['ween'], status: 'courant', note: 'Usage répandu, à confirmer par une locutrice.' },
     limits: 'Boule, écoulement, peau qui change : rester précise sur le côté et l’endroit.',
     neverConfuseWith: [],
   },
   {
+    id: 'mamelons',
+    medical: { fr: 'mamelons', en: 'nipples' },
+    doux: { fr: ['bout des seins'], en: ['tips of the breasts'] },
+    pudique: { fr: ['partie sensible de la poitrine'], en: ['the sensitive part of the chest'] },
+    wo: { forms: [], status: 'a-collecter', note: 'À recueillir.' },
+    limits: 'Écoulement, croûte, mamelon qui se rétracte : rester précise (quel côté, depuis quand).',
+    neverConfuseWith: [],
+  },
+  {
     id: 'douleurs-pelviennes',
     medical: { fr: 'douleurs pelviennes', en: 'pelvic pain' },
-    doux: { fr: ['des douleurs dans le bas-ventre'], en: ['pain in the lower belly'] },
-    pudique: { fr: ['avoir mal en bas du ventre'], en: ['pain low in the belly'] },
+    doux: { fr: ['douleurs dans le bas-ventre'], en: ['lower belly pain'] },
+    pudique: { fr: ['gêne dans le bas du ventre'], en: ['discomfort low in the belly'] },
     wo: { forms: [], status: 'a-collecter', note: 'À recueillir.' },
     limits: 'Toujours pouvoir situer (côté, intensité, lien avec les règles ou les relations). Douleur brutale d’un côté : alerte.',
     neverConfuseWith: [],
   },
   {
     id: 'demangeaisons',
-    medical: { fr: 'démangeaisons (prurit vulvaire ou vaginal)', en: 'itching' },
-    doux: { fr: ['ça gratte'], en: ['it itches'] },
-    pudique: { fr: ['une gêne qui gratte'], en: ['an itchy discomfort'] },
+    medical: { fr: 'démangeaisons vulvaires', en: 'itching' },
+    doux: { fr: ['irritations intimes'], en: ['intimate itching'] },
+    pudique: { fr: ['ça te gratte à l’extérieur'], en: ['it itches on the outside'] },
     wo: { forms: [], status: 'a-collecter', note: 'À recueillir.' },
-    limits: 'Une démangeaison n’est pas forcément une infection : demander pertes, brûlures, savons utilisés.',
+    limits: 'Une démangeaison n’est pas forcément une infection : demander pertes, brûlures, savons utilisés. Préciser extérieur (vulve) ou intérieur (vagin).',
     neverConfuseWith: ['infection', 'irritation'],
   },
   {
@@ -151,8 +169,8 @@ export const INTIMATE_LEXICON: LexiconEntry[] = [
   {
     id: 'rapports',
     medical: { fr: 'rapports sexuels', en: 'sexual intercourse' },
-    doux: { fr: ['les relations intimes'], en: ['intimate relations'] },
-    pudique: { fr: ['les moments à deux', 'être ensemble'], en: ['being together'] },
+    doux: { fr: ['relations intimes'], en: ['intimate relations'] },
+    pudique: { fr: ['moments d’intimité'], en: ['moments of intimacy'] },
     wo: { forms: [], status: 'a-collecter', note: 'À recueillir.' },
     limits: 'Quand le risque en dépend (grossesse, IST), préciser : avec pénétration, avec ou sans préservatif.',
     neverConfuseWith: [],
@@ -160,8 +178,8 @@ export const INTIMATE_LEXICON: LexiconEntry[] = [
   {
     id: 'contraception',
     medical: { fr: 'contraception', en: 'contraception' },
-    doux: { fr: ['les méthodes pour éviter une grossesse'], en: ['ways to avoid pregnancy'] },
-    pudique: { fr: ['l’espacement des naissances', 'la planification familiale'], en: ['family planning'] },
+    doux: { fr: ['protection contre une grossesse'], en: ['protection against pregnancy'] },
+    pudique: { fr: ['moyen d’éviter une grossesse'], en: ['a way to avoid pregnancy'] },
     wo: { forms: [], status: 'a-collecter', note: 'Vérifier les expressions des programmes de planification familiale au Sénégal.' },
     limits: 'Nommer la méthode quand la réponse en dépend (pilule, implant, préservatif…).',
     neverConfuseWith: [],
@@ -169,8 +187,8 @@ export const INTIMATE_LEXICON: LexiconEntry[] = [
   {
     id: 'ist',
     medical: { fr: 'infections sexuellement transmissibles (IST)', en: 'sexually transmitted infections (STIs)' },
-    doux: { fr: ['des infections qui se transmettent pendant les relations intimes'], en: ['infections passed on during intimate relations'] },
-    pudique: { fr: ['des infections intimes'], en: ['intimate infections'] },
+    doux: { fr: ['infection sexuellement transmissible'], en: ['sexually transmitted infection'] },
+    pudique: { fr: ['infection qui peut se transmettre lors de relations intimes'], en: ['an infection that can pass on during intimate relations'] },
     wo: { forms: [], status: 'a-collecter', note: 'À recueillir.' },
     limits: 'Ne jamais minimiser la transmission ni l’intérêt de traiter le partenaire.',
     neverConfuseWith: ['infection'],
@@ -187,8 +205,8 @@ export const INTIMATE_LEXICON: LexiconEntry[] = [
   {
     id: 'ovulation',
     medical: { fr: 'ovulation', en: 'ovulation' },
-    doux: { fr: ['le moment du cycle où un ovule est libéré, la période fertile'], en: ['when an egg is released, the fertile window'] },
-    pudique: { fr: ['les jours où l’on peut tomber enceinte'], en: ['the days when pregnancy is possible'] },
+    doux: { fr: ['libération d’un ovule'], en: ['release of an egg'] },
+    pudique: { fr: ['moment du cycle où un ovule est libéré'], en: ['the moment in the cycle when an egg is released'] },
     wo: { forms: [], status: 'a-collecter', note: 'À recueillir.' },
     limits: 'Ce n’est pas la période des règles.',
     neverConfuseWith: ['menstruations'],
@@ -196,8 +214,8 @@ export const INTIMATE_LEXICON: LexiconEntry[] = [
   {
     id: 'menopause',
     medical: { fr: 'ménopause', en: 'menopause' },
-    doux: { fr: ['l’arrêt naturel des règles avec l’âge'], en: ['when periods naturally stop with age'] },
-    pudique: { fr: ['le retour d’âge'], en: ['the change of life'] },
+    doux: { fr: ['arrêt naturel des règles'], en: ['natural end of periods'] },
+    pudique: { fr: ['période où les règles s’arrêtent définitivement'], en: ['the time when periods stop for good'] },
     wo: { forms: [], status: 'a-collecter', note: 'À recueillir.' },
     limits: 'Après 12 mois sans règles, tout saignement doit faire consulter : le dire clairement.',
     neverConfuseWith: [],
@@ -205,12 +223,28 @@ export const INTIMATE_LEXICON: LexiconEntry[] = [
   {
     id: 'consultation-gyneco',
     medical: { fr: 'consultation gynécologique', en: 'gynaecological consultation' },
-    doux: { fr: ['un rendez-vous avec une sage-femme ou une gynécologue'], en: ['an appointment with a midwife or gynaecologist'] },
-    pudique: { fr: ['un contrôle de santé de femme'], en: ['a women’s health check-up'] },
+    doux: { fr: ['consultation de santé intime'], en: ['intimate health consultation'] },
+    pudique: { fr: ['visite pour prendre soin de ta santé féminine'], en: ['a visit to look after your women’s health'] },
     wo: { forms: [], status: 'a-collecter', note: 'À recueillir.' },
     limits: 'Dire qu’elle peut demander une soignante femme et être accompagnée.',
     neverConfuseWith: [],
   },
+];
+
+/**
+ * Phrases d'accompagnement (fournies par l'équipe SaxalWér) : elles mettent
+ * à l'aise, elles ne remplacent jamais une information médicale. Au plus une
+ * par réponse, dans son contexte, jamais en « prioritaire » ou « urgence ».
+ */
+export const COMFORT_METAPHORS: { fr: string; context: string }[] = [
+  { fr: 'Certaines questions sont comme des portes : on peut les ouvrir doucement, à son rythme.', context: 'aborder un sujet intime' },
+  { fr: 'Ton corps a son propre langage. Apprenons à écouter ce qu’il essaie de te dire.', context: 'comprendre des symptômes' },
+  { fr: 'On n’a pas besoin de tout raconter pour commencer à se comprendre.', context: 'encourager une personne réservée' },
+  { fr: 'Parfois, il suffit d’une petite lumière pour mieux comprendre ce qui nous inquiète.', context: 'sensibilisation et information' },
+  { fr: 'Chaque corps suit son propre rythme, comme les saisons.', context: 'cycle menstruel et changements hormonaux' },
+  { fr: 'Certaines questions sont difficiles à poser à voix haute. Ici, tu peux commencer par quelques mots.', context: 'première interaction' },
+  { fr: 'Prendre soin de soi, c’est aussi apprendre à reconnaître les petits signaux de son corps.', context: 'prévention et orientation' },
+  { fr: 'Tu peux avancer à petits pas. L’important, c’est de trouver les réponses dont tu as besoin.', context: 'accompagnement progressif' },
 ];
 
 const REGISTER_LABEL: Record<ConversationRegister, string> = {
@@ -251,6 +285,12 @@ Conversational register — current choice: ${REGISTER_LABEL[register]}.
 - In every register: no childish words, no moralising, no reinforcement of taboos.
   Metaphors may accompany an explanation; they never replace essential medical information.
 
+Reference examples (same question, three registers) — follow this tone:
+- DIRECT: « Ressens-tu des démangeaisons au niveau de la vulve ? »
+- DOUX: « Est-ce que tu ressens des irritations sur la partie extérieure de ta zone intime ? »
+- PUDIQUE: « Est-ce que tu ressens une gêne ou quelque chose qui te gratte dans ta partie intime ?
+  Tu peux me répondre avec tes propres mots. »
+
 When she expresses shame, embarrassment or difficulty naming a part of her body:
 - welcome the question without judgment, with one short normalising sentence (no lecture);
 - invite her to describe it in her own words;
@@ -264,6 +304,11 @@ Safety comes first, in every register:
   words are needed for her to act.
 - Facts from articleCandidates keep their exact meaning: adapt the words, never the
   content (e.g. never turn "vagin" into "vulve").
+
+Comfort phrases (French; in Wolof or English, express the same idea naturally, never a
+literal translation). Use AT MOST ONE per reply, only when its context fits, mainly in DOUX
+and PUDIQUE, never with severity "prioritaire" or "urgence", never in place of information:
+${COMFORT_METAPHORS.map((m) => `- (${m.context}) « ${m.fr} »`).join('\n')}
 
 Lexicon (medical term → wording for the current register):
 ${lexiconLines(register, language)}

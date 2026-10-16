@@ -24,26 +24,56 @@ Chaque entrée garde son **terme médical de référence**, ses formulations dou
 (FR et EN), sa forme wolof avec un **statut**, ses **limites d'usage** et les notions à ne
 **jamais confondre**.
 
-| Notion | Médical | Doux | Très pudique | Ne pas confondre avec |
-| --- | --- | --- | --- | --- |
-| Vulve | vulve | la partie extérieure du sexe | l'extérieur de la zone intime | vagin |
-| Vagin | vagin | le conduit à l'intérieur, d'où sortent les règles | l'intérieur de la zone intime | vulve, utérus |
-| Menstruations | menstruations (règles) | les règles | tes jours, la période du mois | cycle |
-| Cycle | cycle menstruel | ton cycle, d'un début de règles au suivant | ton rythme du mois | menstruations |
-| Pertes | pertes vaginales | les pertes blanches | les pertes | menstruations |
-| Utérus | utérus | l'organe où grandit le bébé | là où grandit le bébé (jamais « le ventre » seul) | vagin |
-| Seins | seins | les seins | la poitrine | |
-| Douleurs pelviennes | douleurs pelviennes | douleurs dans le bas-ventre | avoir mal en bas du ventre | |
-| Démangeaisons | prurit | ça gratte | une gêne qui gratte | infection, irritation |
-| Irritation | irritation (sans infection) | peau irritée (savon, frottements) | une gêne de la peau | infection |
-| Infection | infection (mycose, vaginose, IST…) | causée par un champignon ou un microbe | une infection intime | irritation |
-| Rapports | rapports sexuels | relations intimes | moments à deux | |
-| Contraception | contraception | méthodes pour éviter une grossesse | espacement des naissances | |
-| IST | infections sexuellement transmissibles | infections transmises pendant les relations intimes | infections intimes | infection |
-| Grossesse | grossesse | être enceinte | attendre un enfant | |
-| Ovulation | ovulation | la période fertile | les jours où l'on peut tomber enceinte | menstruations |
-| Ménopause | ménopause | l'arrêt naturel des règles avec l'âge | le retour d'âge | |
-| Consultation | consultation gynécologique | rendez-vous avec une sage-femme ou une gynécologue | un contrôle de santé de femme | |
+| Terme médical | Formulation douce | Formulation très pudique | Ne pas confondre avec |
+| --- | --- | --- | --- |
+| Vulve | zone intime externe | partie extérieure de ton intimité | vagin |
+| Vagin | canal vaginal | partie intérieure de ton intimité | vulve, utérus |
+| Règles / menstruations | ta période, tes règles | tes jours du mois | cycle |
+| Sang menstruel | saignements des règles | le sang pendant tes jours | pertes |
+| Cycle menstruel | ton cycle, du premier jour des règles au suivant | ton rythme du mois | règles |
+| Pertes vaginales | sécrétions vaginales | pertes intimes | règles |
+| Utérus | matrice | l'endroit où se développe un bébé pendant la grossesse | vagin |
+| Seins | poitrine | ta poitrine | |
+| Mamelons | bout des seins | partie sensible de la poitrine | |
+| Démangeaisons vulvaires | irritations intimes | ça te gratte à l'extérieur | infection, irritation |
+| Irritation | peau irritée (savon, frottements) | une gêne de la peau | infection |
+| Infection | causée par un champignon ou un microbe | une infection intime | irritation |
+| Douleurs pelviennes | douleurs dans le bas-ventre | gêne dans le bas du ventre | |
+| Rapports sexuels | relations intimes | moments d'intimité | |
+| Contraception | protection contre une grossesse | moyen d'éviter une grossesse | |
+| IST | infection sexuellement transmissible | infection qui peut se transmettre lors de relations intimes | infection |
+| Grossesse | être enceinte | attendre un enfant | |
+| Ménopause | arrêt naturel des règles | période où les règles s'arrêtent définitivement | |
+| Ovulation | libération d'un ovule | moment du cycle où un ovule est libéré | règles |
+| Consultation gynécologique | consultation de santé intime | visite pour prendre soin de ta santé féminine | |
+
+Formulations proposées par l'équipe SaxalWér. Vulve et vagin restent distingués dans
+chaque registre (externe / intérieur) ; aucune métaphore ne les remplace.
+
+### Exemples de référence (même question, trois registres)
+
+1. **Direct et médical** : « Ressens-tu des démangeaisons au niveau de la vulve ? »
+2. **Doux et accessible** (par défaut) : « Est-ce que tu ressens des irritations sur la
+   partie extérieure de ta zone intime ? »
+3. **Très pudique** : « Est-ce que tu ressens une gêne ou quelque chose qui te gratte dans
+   ta partie intime ? Tu peux me répondre avec tes propres mots. »
+
+### Phrases d'accompagnement
+
+Au plus une par réponse, dans son contexte, surtout en registres doux et pudique, jamais
+en « prioritaire » ou « urgence », jamais à la place d'une information. En wolof et en
+anglais, l'idée est reformulée naturellement, pas traduite mot à mot.
+
+| Phrase | Contexte |
+| --- | --- |
+| Certaines questions sont comme des portes : on peut les ouvrir doucement, à son rythme. | Aborder un sujet intime |
+| Ton corps a son propre langage. Apprenons à écouter ce qu'il essaie de te dire. | Comprendre des symptômes |
+| On n'a pas besoin de tout raconter pour commencer à se comprendre. | Encourager une personne réservée |
+| Parfois, il suffit d'une petite lumière pour mieux comprendre ce qui nous inquiète. | Sensibilisation et information |
+| Chaque corps suit son propre rythme, comme les saisons. | Cycle menstruel, changements hormonaux |
+| Certaines questions sont difficiles à poser à voix haute. Ici, tu peux commencer par quelques mots. | Première interaction |
+| Prendre soin de soi, c'est aussi apprendre à reconnaître les petits signaux de son corps. | Prévention et orientation |
+| Tu peux avancer à petits pas. L'important, c'est de trouver les réponses dont tu as besoin. | Accompagnement progressif |
 
 ### Wolof : documenté ou à valider
 
@@ -84,6 +114,7 @@ Les métaphores ne sont jamais traduites littéralement. Statuts utilisés :
 
 Le mode « Mots doux » de l'app (Paramètres) reste un réglage d'**affichage** des écrans
 (articles, parcours, suivi). Il n'agit plus sur l'Assistant, qui gère son registre lui-même.
+Il ne remplace jamais « vulve » ni « vagin ».
 
 ## 4. Tests
 

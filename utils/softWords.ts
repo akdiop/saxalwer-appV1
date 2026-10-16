@@ -2,7 +2,7 @@
  * Mode « Mots doux » : pour celles que les mots crus gênent, le texte
  * français affiché remplace « règles » par l'expression qu'elle a choisie
  * (« la semaine des tomates », « mes affaires »…) et adoucit d'autres mots
- * (rapports sexuels, vagin → zone intime, IST…).
+ * (rapports sexuels, IST…). Vulve et vagin gardent toujours leur nom.
  *
  * Remplacement par expressions entières, avec accords (déterminant,
  * adjectifs, verbe) : « tes règles sont douloureuses » devient « ta semaine
@@ -190,14 +190,8 @@ const OTHER: Rule[] = [
   [/\bsexuels\b/gi, 'intimes'],
   [/\bsexuelle\b/gi, 'intime'],
   [/\bsexuel\b/gi, 'intime'],
-  [/\b(ton|mon|son|un|ce|au) (vagin|vulve)\b/gi, (m) =>
-    ({ ton: 'ta', mon: 'ma', son: 'sa', un: 'une', ce: 'cette', au: 'à la' })[m.split(' ')[0].toLowerCase() as 'ton'] + ' zone intime'],
-  [/\bdu vagin\b/gi, 'de la zone intime'],
-  [/\ble vagin\b/gi, 'la zone intime'],
-  [/\bvagin\b/gi, 'zone intime'],
-  [/\bde la vulve\b/gi, 'de la zone intime'],
-  [/\bla vulve\b/gi, 'la zone intime'],
-  [/\bvulve\b/gi, 'zone intime'],
+  // Vulve et vagin gardent leur nom : une métaphore les confondrait et
+  // pourrait renforcer une vision morale du corps (pas d'équivalent « doux »).
   [/\bdu pénis\b/gi, 'de l’organe masculin'],
   [/\ble pénis\b/gi, 'l’organe masculin'],
   [/\bpénis\b/gi, 'organe masculin'],

@@ -40,7 +40,7 @@ describe('lexique intime', () => {
   const REQUIRED = [
     'vulve', 'vagin', 'menstruations', 'cycle', 'pertes', 'uterus', 'seins', 'douleurs-pelviennes',
     'demangeaisons', 'irritation', 'infection', 'rapports', 'contraception', 'ist', 'grossesse',
-    'ovulation', 'menopause', 'consultation-gyneco',
+    'ovulation', 'menopause', 'consultation-gyneco', 'sang-menstruel', 'mamelons',
   ];
 
   it('contient toutes les notions demandées, ids uniques', () => {
@@ -94,6 +94,21 @@ describe('lexique intime', () => {
   });
 });
 
+describe('phrases d’accompagnement', () => {
+  it('limitées à une par réponse, jamais en alerte, jamais à la place d’une information', () => {
+    const prompt = buildRegisterPrompt('doux', 'fr');
+    expect(prompt).toMatch(/AT MOST ONE per reply/);
+    expect(prompt).toMatch(/never with severity "prioritaire" or "urgence", never in place of information/);
+    expect(prompt).toMatch(/comme les saisons/);
+  });
+
+  it('reprend les exemples de référence des trois registres', () => {
+    const prompt = buildRegisterPrompt('doux', 'fr');
+    expect(prompt).toMatch(/Ressens-tu des démangeaisons au niveau de la vulve/);
+    expect(prompt).toMatch(/Tu peux me répondre avec tes propres mots/);
+  });
+});
+
 describe('prompt de registre', () => {
   it('rappelle de ne jamais déduire la pudeur et de suivre une demande ponctuelle', () => {
     const prompt = buildRegisterPrompt('doux', 'fr');
@@ -112,8 +127,9 @@ describe('prompt de registre', () => {
 
   it('donne au modèle les formulations du registre choisi', () => {
     expect(buildRegisterPrompt('direct', 'fr')).toMatch(/vulve → vulve/);
-    expect(buildRegisterPrompt('pudique', 'fr')).toMatch(/vulve → l’extérieur de la zone intime/);
-    expect(buildRegisterPrompt('doux', 'en')).toMatch(/vulva → the outer genitals/);
+    expect(buildRegisterPrompt('pudique', 'fr')).toMatch(/vulve → partie extérieure de ton intimité/);
+    expect(buildRegisterPrompt('doux', 'fr')).toMatch(/vagin → canal vaginal/);
+    expect(buildRegisterPrompt('doux', 'en')).toMatch(/vulva → external intimate area/);
   });
 
   it('signale en wolof les formes non validées', () => {

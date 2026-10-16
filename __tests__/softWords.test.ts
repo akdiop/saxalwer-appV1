@@ -57,14 +57,20 @@ describe('softenText — règles', () => {
   });
 });
 
+describe('softenText — anatomie', () => {
+  it('vulve et vagin gardent toujours leur nom', () => {
+    expect(softenText('Le vagin se nettoie naturellement ; la vulve est à l’extérieur.', 'tomates')).toBe(
+      'Le vagin se nettoie naturellement ; la vulve est à l’extérieur.'
+    );
+  });
+});
+
 describe('softenText — autres mots', () => {
   it('adoucit avec les bons déterminants', () => {
     expect(softenText('Le préservatif protège des IST pendant les rapports sexuels.', 'tomates')).toBe(
       'Le préservatif protège des infections intimes pendant les relations intimes.'
     );
     expect(softenText('Une IST se soigne.', 'lune')).toBe('Une infection intime se soigne.');
-    expect(softenText('Le vagin se nettoie naturellement.', 'jours')).toBe('La zone intime se nettoie naturellement.');
     expect(softenText('La santé sexuelle compte.', 'lune')).toBe('La santé intime compte.');
-    expect(softenText('Ton vagin se protège.', 'lune')).toBe('Ta zone intime se protège.');
   });
 });
