@@ -23,7 +23,7 @@ type Contact = { name: string; nameWo: string; number: string; tel: string; desc
 // Numéros vérifiés (octobre 2026) : SAMU, pompiers, police ; gendarmerie
 // (123, gratuit, et 800 00 20 20, communiqué de la Gendarmerie) ; Allô 116
 // (Centre Ginddi, ministère de la Famille : enfants en danger et écoute des
-// victimes de violences, « Wallu Allo 116 ») ; COUS (cousenegal.sn, 24 h/24).
+// victimes de violences, « Wallu Allo 116 »).
 // Non repris faute de source officielle concordante : numéro vert police,
 // 800 00 50 50, centre antipoison, pharmacies de garde, SAMU social.
 const CONTACTS: Contact[] = [
@@ -66,17 +66,6 @@ const CONTACTS: Contact[] = [
     tel: 'tel:116',
     descFr: 'Écoute et orientation des femmes et des jeunes victimes de violences. Aussi pour un enfant en danger. Gratuit.',
     descWo: 'Déglu ak jubbanti jigéen ñi ak ndaw ñi ñu def fitna. Itam ngir xale bu nekk ci njàqare. Amul fay.',
-  },
-];
-
-const OTHER_CONTACTS: Contact[] = [
-  {
-    name: 'COUS — urgences sanitaires',
-    nameWo: 'COUS — jamp ci wér-gu-yaram',
-    number: '76 541 92 92',
-    tel: 'tel:+221765419292',
-    descFr: 'Signaler une alerte sanitaire (épidémie, intoxication collective). 24 h/24.',
-    descWo: 'Xamle benn njàqare ci wér-gu-yaram (feebar buy wasaare). 24 waxtu ci 24.',
   },
 ];
 
@@ -159,11 +148,6 @@ export default function EmergencyScreen() {
           ))}
         </View>
 
-        <Text style={styles.sectionLabel}>{wo ? 'Yeneen limu' : 'Autres numéros utiles'}</Text>
-        {OTHER_CONTACTS.map((contact) => (
-          <ContactCard key={contact.number} contact={contact} wo={wo} onCall={callContact} />
-        ))}
-
         <View style={styles.infoCard}>
           <Text style={styles.infoTitle}>{wo ? 'Foo mën a dem' : 'Où consulter'}</Text>
           <Text style={styles.infoText}>
@@ -194,7 +178,6 @@ const styles = StyleSheet.create({
   contactName: { fontSize: 16, fontWeight: '800', color: COLORS.deepGreen },
   number: { fontSize: 26, lineHeight: 31, fontWeight: '900', color: COLORS.red, letterSpacing: 0.5 },
   contactDesc: { fontSize: 14, lineHeight: 20, color: COLORS.cocoa, marginTop: 4 },
-  sectionLabel: { fontSize: 12, fontWeight: '800', letterSpacing: 1.2, textTransform: 'uppercase', color: COLORS.terracotta, marginTop: 6 },
   callPill: { flexDirection: 'row', alignItems: 'center', gap: 6, borderRadius: 999, paddingHorizontal: 13, paddingVertical: 9, backgroundColor: COLORS.red },
   callText: { color: COLORS.white, fontWeight: '800', fontSize: 13 },
   infoCard: { borderRadius: 22, padding: 18, backgroundColor: '#FFF9F1', borderWidth: 1, borderColor: COLORS.border, gap: 10 },
