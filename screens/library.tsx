@@ -655,7 +655,7 @@ const styles = StyleSheet.create({
   // le titre reprend la taille et la police des cartes de la liste.
   featuredCard: { borderRadius: 28, backgroundColor: SW.heroBg, borderWidth: 1, borderColor: SW.heroBorder, padding: 22, marginBottom: 18 },
   featuredEyebrow: { fontSize: 15, color: SW.heroText, marginBottom: 8 },
-  featuredTitle: { fontSize: 26, lineHeight: 31, fontWeight: '800', color: BASE.title, marginBottom: 10 },
+  featuredTitle: { fontSize: 26, lineHeight: 31, fontWeight: '800', color: SW.heroTitle, marginBottom: 10 },
   featuredDesc: { fontSize: 15, lineHeight: 22, color: SW.heroText, marginBottom: 12 },
   featuredMetaRow: {
     flexDirection: 'row',
@@ -665,8 +665,8 @@ const styles = StyleSheet.create({
   featuredMetaText: { fontSize: 13, color: SW.heroText },
   featuredMetaDivider: { fontSize: 13, color: SW.heroText },
   listContainer: { gap: 12 },
-  featuredButton: { alignSelf: 'flex-start', marginTop: 14, paddingHorizontal: 18, paddingVertical: 12, borderRadius: 16, backgroundColor: BASE.deepGreen },
-  featuredButtonText: { color: SW.bg, fontSize: 15, fontWeight: '700' },
+  featuredButton: { alignSelf: 'flex-start', marginTop: 14, paddingHorizontal: 18, paddingVertical: 12, borderRadius: 16, backgroundColor: SW.heroButtonBg },
+  featuredButtonText: { color: SW.green, fontSize: 15, fontWeight: '700' },
   chipsScroll: { marginHorizontal: -20, marginBottom: 6 },
   chipsRow: { paddingHorizontal: 20, gap: 8 },
   listTitle: { marginBottom: 12 },

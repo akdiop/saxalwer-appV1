@@ -43,53 +43,53 @@ function getMenuSections(wo: boolean, isPregnant: boolean) {
     {
       title: wo ? 'BOPP BI' : 'PRINCIPAL',
       items: [
-        { icon: <Feather name="home" size={22} color={C.deepGreen} />, label: wo ? 'Ker gi' : 'Accueil', subtitle: wo ? 'Tablo bi' : 'Tableau de bord', route: '/' },
-        { icon: <Feather name="message-square" size={22} color={C.deepGreen} />, label: wo ? 'Ndimbal IA' : 'Assistant IA', subtitle: wo ? 'Laajal sa laaj yi' : 'Pose tes questions', route: '/chat' },
-        { icon: <Feather name="bell" size={22} color={C.terracotta} />, label: wo ? 'Xibaar yi' : 'Notifications', subtitle: wo ? 'Bérab xibaar yi' : 'Centre de notifications', route: '/notifications' },
+        { icon: <Feather name="home" size={20} color={C.deepGreen} />, label: wo ? 'Ker gi' : 'Accueil', subtitle: wo ? 'Tablo bi' : 'Tableau de bord', route: '/' },
+        { icon: <Feather name="message-square" size={20} color={C.deepGreen} />, label: wo ? 'Ndimbal IA' : 'Assistant IA', subtitle: wo ? 'Laajal sa laaj yi' : 'Pose tes questions', route: '/chat' },
+        { icon: <Feather name="bell" size={20} color={C.terracotta} />, label: wo ? 'Xibaar yi' : 'Notifications', subtitle: wo ? 'Bérab xibaar yi' : 'Centre de notifications', route: '/notifications' },
       ],
     },
     {
       title: wo ? 'SAMA WEER & WER-GU-YARAM' : 'MON CYCLE & SANTÉ',
       items: [
         isPregnant
-          ? { icon: <Feather name="heart" size={22} color={C.terracotta} />, label: wo ? 'Wottu Gatt gi' : 'Suivi de Grossesse', subtitle: wo ? 'Semaine, bés bu muñ & journal' : 'Semaines, terme & journal', route: '/grossesse' }
-          : { icon: <Feather name="activity" size={22} color={C.terracotta} />, label: wo ? 'Wottu Weer gi' : 'Suivi du Cycle', subtitle: wo ? 'Kalandar, xët yi & journal' : 'Calendrier, phases & journal', route: '/suivi' },
-        { icon: <Feather name="calendar" size={22} color={C.gold} />, label: wo ? 'Kalandar Wér' : 'Suivi médical', subtitle: wo ? 'Rendez-vous & kalandar' : 'Rendez-vous & calendrier', route: '/calendrier' },
-        { icon: <Feather name="map" size={22} color={C.copper} />, label: wo ? 'Sama yoon yi' : 'Mes parcours', subtitle: wo ? 'Règles, biir, ménopause…' : 'Règles, grossesse, ménopause…', route: '/mes-parcours' },
-        { icon: <Feather name="target" size={22} color={C.gold} />, label: wo ? 'Jubluwaay Wér-gu-yaram' : 'Orientation Santé', subtitle: wo ? 'Yenn laaj, bilan bu jubluji la' : 'Quelques questions, bilan personnalisé', route: '/orientation' },
-        { icon: <Feather name="shield" size={22} color={C.sage} />, label: wo ? 'Jubluwaay bu nëbbu' : 'Orientation Sensible', subtitle: wo ? 'Xayma bu nëbbu' : 'Évaluation confidentielle', route: '/orientation-sensible' },
-        { icon: <Feather name="alert-triangle" size={22} color={C.red} />, label: wo ? "Limu jamp" : "Numéros d'urgence", subtitle: wo ? 'Ndimbal léegi léegi' : 'Aide immédiate', route: '/urgence' },
+          ? { icon: <Feather name="heart" size={20} color={C.terracotta} />, label: wo ? 'Wottu Gatt gi' : 'Suivi de Grossesse', subtitle: wo ? 'Semaine, bés bu muñ & journal' : 'Semaines, terme & journal', route: '/grossesse' }
+          : { icon: <Feather name="activity" size={20} color={C.terracotta} />, label: wo ? 'Wottu Weer gi' : 'Suivi du Cycle', subtitle: wo ? 'Kalandar, xët yi & journal' : 'Calendrier, phases & journal', route: '/suivi' },
+        { icon: <Feather name="calendar" size={20} color={C.gold} />, label: wo ? 'Kalandar Wér' : 'Suivi médical', subtitle: wo ? 'Rendez-vous & kalandar' : 'Rendez-vous & calendrier', route: '/calendrier' },
+        { icon: <Feather name="map" size={20} color={C.copper} />, label: wo ? 'Sama yoon yi' : 'Mes parcours', subtitle: wo ? 'Règles, biir, ménopause…' : 'Règles, grossesse, ménopause…', route: '/mes-parcours' },
+        { icon: <Feather name="target" size={20} color={C.gold} />, label: wo ? 'Jubluwaay Wér-gu-yaram' : 'Orientation Santé', subtitle: wo ? 'Yenn laaj, bilan bu jubluji la' : 'Quelques questions, bilan personnalisé', route: '/orientation' },
+        { icon: <Feather name="shield" size={20} color={C.sage} />, label: wo ? 'Jubluwaay bu nëbbu' : 'Orientation Sensible', subtitle: wo ? 'Xayma bu nëbbu' : 'Évaluation confidentielle', route: '/orientation-sensible' },
+        { icon: <Feather name="alert-triangle" size={20} color={C.red} />, label: wo ? "Limu jamp" : "Numéros d'urgence", subtitle: wo ? 'Ndimbal léegi léegi' : 'Aide immédiate', route: '/urgence' },
       ],
     },
     {
       title: wo ? 'JÀNG' : 'APPRENDRE',
       items: [
-        { icon: <Feather name="book-open" size={22} color={C.deepGreen} />, label: wo ? 'Bibliotheque' : 'Bibliothèque', subtitle: wo ? `${ARTICLES.length} xibaar ci ñaari làkk` : `${ARTICLES.length} articles bilingues`, route: '/bibliotheque' },
-        { icon: <Feather name="file-text" size={22} color={C.cocoa} />, label: wo ? 'Baatujaŋ doktoor' : 'Glossaire médical', subtitle: wo ? `${SORTED_TERMS.length} baat yu leer` : `${SORTED_TERMS.length} termes expliqués`, route: '/glossaire' },
-        { icon: <Feather name="help-circle" size={22} color={C.terracotta} />, label: wo ? 'Laaj yu bare' : 'Questions fréquentes', subtitle: wo ? 'Tontu ci laaj yu bare' : 'Réponses aux questions courantes', route: '/faq' },
-        { icon: <Feather name="headphones" size={22} color={C.copper} />, label: wo ? 'Déglu (audio)' : 'Écouter (audio)', subtitle: wo ? 'Jataay audio yu jàng' : 'Contenus audio éducatifs', route: '/audio' },
-        { icon: <Feather name="award" size={22} color={C.gold} />, label: wo ? 'Fell yi' : 'Jeux', subtitle: wo ? 'Jàng ci lu neex' : "Apprendre en s'amusant", route: '/jeux' },
-        { icon: <Feather name="file-text" size={22} color={C.deepGreen} />, label: wo ? 'Fiches jàng' : 'Fiches éducatives', subtitle: wo ? "Lu am solo ci benn xool" : "L'essentiel en un coup d'œil", route: '/fiches-educatives' },
+        { icon: <Feather name="book-open" size={20} color={C.deepGreen} />, label: wo ? 'Bibliotheque' : 'Bibliothèque', subtitle: wo ? `${ARTICLES.length} xibaar ci ñaari làkk` : `${ARTICLES.length} articles bilingues`, route: '/bibliotheque' },
+        { icon: <Feather name="file-text" size={20} color={C.cocoa} />, label: wo ? 'Baatujaŋ doktoor' : 'Glossaire médical', subtitle: wo ? `${SORTED_TERMS.length} baat yu leer` : `${SORTED_TERMS.length} termes expliqués`, route: '/glossaire' },
+        { icon: <Feather name="help-circle" size={20} color={C.terracotta} />, label: wo ? 'Laaj yu bare' : 'Questions fréquentes', subtitle: wo ? 'Tontu ci laaj yu bare' : 'Réponses aux questions courantes', route: '/faq' },
+        { icon: <Feather name="headphones" size={20} color={C.copper} />, label: wo ? 'Déglu (audio)' : 'Écouter (audio)', subtitle: wo ? 'Jataay audio yu jàng' : 'Contenus audio éducatifs', route: '/audio' },
+        { icon: <Feather name="award" size={20} color={C.gold} />, label: wo ? 'Fell yi' : 'Jeux', subtitle: wo ? 'Jàng ci lu neex' : "Apprendre en s'amusant", route: '/jeux' },
+        { icon: <Feather name="file-text" size={20} color={C.deepGreen} />, label: wo ? 'Fiches jàng' : 'Fiches éducatives', subtitle: wo ? "Lu am solo ci benn xool" : "L'essentiel en un coup d'œil", route: '/fiches-educatives' },
       ],
     },
     {
       title: wo ? 'GIS NDIMBAL' : "TROUVER DE L'AIDE",
       items: [
-        { icon: <Feather name="map-pin" size={22} color={C.copper} />, label: wo ? 'Bérab wér-gu-yaram' : 'Centres de santé', subtitle: wo ? 'Bérab yi ci Senegaal' : 'Centres au Sénégal', route: '/carte' },
+        { icon: <Feather name="map-pin" size={20} color={C.copper} />, label: wo ? 'Bérab wér-gu-yaram' : 'Centres de santé', subtitle: wo ? 'Bérab yi ci Senegaal' : 'Centres au Sénégal', route: '/carte' },
         {
-          icon: <MaterialCommunityIcons name="stethoscope" size={22} color={C.cocoa} />,
+          icon: <MaterialCommunityIcons name="stethoscope" size={20} color={C.cocoa} />,
           label: wo ? 'Limu doktoor yi' : 'Répertoire médecins',
           subtitle: wo ? 'Doktoor, sikoloog, ndimbal VBG' : 'Médecins, psychologues, soutien VBG',
           route: '/medecins',
         },
         {
-          icon: <Feather name="heart" size={22} color={C.terracotta} />,
+          icon: <Feather name="heart" size={20} color={C.terracotta} />,
           label: wo ? 'Ndimbal & déglu' : 'Soutien & écoute',
           subtitle: wo ? 'VBG ak wér-gu-xel' : 'VBG et santé mentale',
           route: '/soutien',
         },
         {
-          icon: <MaterialCommunityIcons name="hand-heart-outline" size={22} color={C.sage} />,
+          icon: <MaterialCommunityIcons name="hand-heart-outline" size={20} color={C.sage} />,
           label: wo ? 'Bajenu Gox' : 'Bajenu Gox',
           subtitle: wo ? 'Bajenu gox yi & wér-gu-yaram mbokk' : 'Marraines de quartier & santé communautaire',
           route: '/bajenu-gox',
@@ -99,8 +99,8 @@ function getMenuSections(wo: boolean, isPregnant: boolean) {
     {
       title: wo ? 'MBOKK YI & SAMA BÉRAB' : 'COMMUNAUTÉ & MON ESPACE',
       items: [
-        { icon: <Feather name="users" size={22} color={C.copper} />, label: wo ? 'Bérab waxtaan' : 'Espace discussion', subtitle: wo ? "Jokkoo ak yeneen jigéen" : "Connecte-toi avec d'autres femmes", route: '/communaute' },
-        { icon: <Feather name="heart" size={22} color={C.copper} />, label: 'SamaWér', subtitle: wo ? 'Wér-gu-yaram, sama yoon & xew-xew — sama bérab bépp' : 'Bien-être, parcours & contexte — tout mon espace', route: '/samawer' },
+        { icon: <Feather name="users" size={20} color={C.copper} />, label: wo ? 'Bérab waxtaan' : 'Espace discussion', subtitle: wo ? "Jokkoo ak yeneen jigéen" : "Connecte-toi avec d'autres femmes", route: '/communaute' },
+        { icon: <Feather name="heart" size={20} color={C.copper} />, label: 'SamaWér', subtitle: wo ? 'Wér-gu-yaram, sama yoon & xew-xew — sama bérab bépp' : 'Bien-être, parcours & contexte — tout mon espace', route: '/samawer' },
       ],
     },
   ];
@@ -233,7 +233,7 @@ export default function HamburgerMenu({
               }}
               accessibilityRole="button"
             >
-              <Feather name="settings" size={22} color={C.deepGreen} />
+              <Feather name="settings" size={20} color={C.deepGreen} />
               <View style={{ flex: 1 }}>
                 <Text style={styles.menuItemLabel}>{wo ? 'Paramètres yi' : 'Paramètres'}</Text>
                 <Text style={styles.menuItemSubtitle}>
@@ -275,17 +275,17 @@ const styles = StyleSheet.create({
   },
   menuHeader: { paddingHorizontal: 20, paddingBottom: 8, paddingTop: 8, backgroundColor: C.beige, flexDirection: 'row', alignItems: 'center', gap: 4 },
   menuLogoImage: { width: 32, height: 32, marginRight: 10 },
-  menuLogo: { fontSize: 31, lineHeight: 36, fontWeight: '700', color: SW.title },
+  menuLogo: { fontSize: 26, lineHeight: 31, fontWeight: '700', color: SW.title },
   menuSlogan: { fontSize: 13, fontStyle: 'italic', color: 'rgba(74,47,39,0.72)' },
   menuCloseBtn: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: SW.chipBg, marginLeft: 8 },
   menuCloseBtnDark: { backgroundColor: SW.green },
   menuItemLast: { borderBottomWidth: 0 },
   heroCard: { marginTop: 14, marginHorizontal: 20, backgroundColor: SW.heroBg, borderWidth: 1, borderColor: SW.heroBorder, borderRadius: 28, padding: 22, gap: 8 },
-  heroLabel: { fontSize: 15, color: SW.heroText },
-  heroTitle: { fontSize: 26, lineHeight: 31, fontWeight: '800', color: SW.title },
-  heroText: { fontSize: 15, lineHeight: 22, color: SW.heroText },
-  heroButton: { alignSelf: 'flex-start', marginTop: 4, paddingHorizontal: 18, paddingVertical: 12, borderRadius: 16, backgroundColor: SW.green },
-  heroButtonText: { color: SW.bg, fontSize: 15, fontWeight: '700' },
+  heroLabel: { fontSize: 14, color: SW.heroText },
+  heroTitle: { fontSize: 22, lineHeight: 27, fontWeight: '800', color: SW.heroTitle },
+  heroText: { fontSize: 14, lineHeight: 20, color: SW.heroText },
+  heroButton: { alignSelf: 'flex-start', marginTop: 4, paddingHorizontal: 18, paddingVertical: 12, borderRadius: 16, backgroundColor: SW.heroButtonBg },
+  heroButtonText: { color: SW.green, fontSize: 15, fontWeight: '700' },
   menuSection: { marginTop: 18, paddingHorizontal: 20 },
   menuSectionTitle: {
     fontSize: 13,
@@ -297,8 +297,8 @@ const styles = StyleSheet.create({
   },
   settingsRow: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 14, paddingHorizontal: 16, borderRadius: 24, backgroundColor: SW.white },
   menuCard: { backgroundColor: SW.white, borderRadius: 24, overflow: 'hidden' },
-  menuItem: { flexDirection: 'row', alignItems: 'center', paddingVertical: 14, paddingHorizontal: 16, borderBottomWidth: 1, borderBottomColor: '#F0E8DA' },
-  menuIconWrap: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', marginRight: 14 },
-  menuItemLabel: { fontSize: 17, lineHeight: 22, color: SW.title, fontWeight: '700' },
-  menuItemSubtitle: { fontSize: 14, color: SW.intro, fontWeight: '400', marginTop: 2 },
+  menuItem: { flexDirection: 'row', alignItems: 'center', paddingVertical: 12, paddingHorizontal: 16, borderBottomWidth: 1, borderBottomColor: '#F0E8DA' },
+  menuIconWrap: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', marginRight: 12 },
+  menuItemLabel: { fontSize: 15, lineHeight: 20, color: SW.title, fontWeight: '700' },
+  menuItemSubtitle: { fontSize: 13, lineHeight: 18, color: SW.intro, fontWeight: '400', marginTop: 1 },
 });

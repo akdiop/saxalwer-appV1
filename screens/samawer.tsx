@@ -2,7 +2,7 @@ import { usePathname, useRouter } from 'expo-router';
 import React from 'react';
 
 import MonEspace from '../components/MonEspace';
-import { smartBackTarget } from '../utils/navHistory';
+import { consumeMenuOrigin, smartBackTarget } from '../utils/navHistory';
 
 /**
  * Route /samawer — Espace personnel SaxalWér (« Mon Espace » / « SamaWér »).
@@ -11,6 +11,13 @@ import { smartBackTarget } from '../utils/navHistory';
 export default function SamawerScreen() {
   const router = useRouter();
   const pathname = usePathname();
-  // Onglet Profil : page précédente du même onglet, sinon l'accueil.
-  return <MonEspace onBack={() => router.replace((smartBackTarget(pathname) ?? '/') as never)} />;
+  // Ouvert depuis le menu : retour au menu ; sinon page précédente de
+  // l'onglet Profil, ou l'accueil.
+  return (
+    <MonEspace
+      onBack={() =>
+        router.replace((consumeMenuOrigin(pathname) ? '/?menu=1' : smartBackTarget(pathname) ?? '/') as never)
+      }
+    />
+  );
 }

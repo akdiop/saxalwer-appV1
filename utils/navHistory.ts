@@ -29,10 +29,15 @@ export function tabForPath(path: string): TabKey | null {
 }
 
 let stack: string[] = [];
+// Écran ouvert depuis le menu : son bouton retour rouvre le menu.
+let menuOrigin: string | null = null;
+
 
 /** À appeler à chaque changement de page. */
 export function recordPath(path: string): void {
 	if (!path) return;
+	// De retour à l'accueil : l'écran ouvert depuis le menu est quitté.
+	if (path === '/') menuOrigin = null;
 	const top = stack[stack.length - 1];
 	if (top === path) return;
 	// Retour navigateur ou router.back() : on revient sur l'avant-dernière page.
@@ -64,7 +69,25 @@ export function smartBackTarget(currentPath: string): string | null {
 	return '/';
 }
 
+/** À appeler quand le menu ouvre un écran. */
+export function markOpenedFromMenu(path: string): void {
+	menuOrigin = path.split('?')[0];
+}
+
+/**
+ * Vrai si l'écran courant est celui ouvert depuis le menu : on « consomme »
+ * l'information pour revenir au menu une seule fois.
+ */
+export function consumeMenuOrigin(currentPath: string): boolean {
+	if (menuOrigin && menuOrigin === currentPath.split('?')[0]) {
+		menuOrigin = null;
+		return true;
+	}
+	return false;
+}
+
 /** Pour les tests. */
 export function resetNavHistory(): void {
 	stack = [];
+	menuOrigin = null;
 }

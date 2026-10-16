@@ -7,6 +7,7 @@ import SafeAreaView from '../components/SafeAreaView';
 import { LifeStagePoster } from '../components/article/LifeStagePoster';
 import AwarenessBanner from '../components/AwarenessBanner';
 import { SW } from '../components/ui/SamaWer';
+import { markOpenedFromMenu } from '../utils/navHistory';
 import InstallHint from '../components/InstallHint';
 import ScienceInviteCard from '../components/ScienceInviteCard';
 import HamburgerMenu from '../components/HamburgerMenu';
@@ -880,7 +881,15 @@ export default function HomeMainScreen() {
   // Les raccourcis conseillés pour la situation de vie viennent en premier.
   const suggestedQuickAccess = getDefaultQuickAccess(effectiveLifeSituation);
   // /?raccourcis=1 (depuis Paramètres › Mes raccourcis) ouvre l'éditeur.
-  const { raccourcis } = useLocalSearchParams<{ raccourcis?: string }>();
+  const { raccourcis, menu } = useLocalSearchParams<{ raccourcis?: string; menu?: string }>();
+  // /?menu=1 : retour depuis un écran ouvert par le menu, on le rouvre.
+  useEffect(() => {
+    if (menu === '1') {
+      setMenuOpen(true);
+      router.setParams({ menu: undefined } as never);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [menu]);
   useEffect(() => {
     if (raccourcis === '1') {
       openQuickAccessSettings();
@@ -995,6 +1004,7 @@ export default function HomeMainScreen() {
         onClose={() => setMenuOpen(false)}
         onNavigate={(route) => {
           setMenuOpen(false);
+          markOpenedFromMenu(route);
           router.push(route as never);
         }}
         experienceMode={experienceMode}
@@ -1100,7 +1110,7 @@ export default function HomeMainScreen() {
                 illisibles. On garde donc une teinte blanche fixe ici, comme le
                 titre et le sous-titre juste au-dessus. */}
             <View style={styles.badgePill}>
-              <MaterialCommunityIcons name="star-outline" size={14} color={SW.bg} />
+              <MaterialCommunityIcons name="star-outline" size={14} color={SW.green} />
               <Text style={styles.badgePillText}>
                 {language === 'wo'
                   ? situationTheme?.heroBadge.wo ?? 'Jàmm'
@@ -1270,7 +1280,7 @@ export default function HomeMainScreen() {
                 </Text>
                 <View style={styles.dailyArticleMetaRow}>
                   <Text style={styles.dailyArticleMetaText}>{dailyArticle.readTime}</Text>
-                  <MaterialCommunityIcons name="arrow-right" size={16} color={BASE.copper} />
+                  <MaterialCommunityIcons name="arrow-right" size={16} color={SW.heroTitle} />
                 </View>
               </Pressable>
             ) : null}
@@ -1849,10 +1859,10 @@ const styles = StyleSheet.create({
     position: 'relative',
   },
   greetingBlock: { gap: 10, padding: 22, borderRadius: 28, backgroundColor: SW.heroBg, borderWidth: 1, borderColor: SW.heroBorder },
-  greetingTitle: { fontSize: 34, lineHeight: 40, color: SW.title, fontWeight: '800' },
+  greetingTitle: { fontSize: 34, lineHeight: 40, color: SW.heroTitle, fontWeight: '800' },
   greetingSubtitle: { fontSize: 16, color: SW.heroText, lineHeight: 24 },
-  badgePill: { marginTop: 6, alignSelf: 'flex-start', borderRadius: 16, paddingHorizontal: 14, paddingVertical: 10, flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: SW.green },
-  badgePillText: { fontSize: 15, fontWeight: '700', color: SW.bg },
+  badgePill: { marginTop: 6, alignSelf: 'flex-start', borderRadius: 16, paddingHorizontal: 14, paddingVertical: 10, flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: SW.heroButtonBg },
+  badgePillText: { fontSize: 15, fontWeight: '700', color: SW.green },
   serenityTicker: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -2046,7 +2056,7 @@ const styles = StyleSheet.create({
   // Lecture du jour mise en avant : fond terracotta clair et liseré cuivre.
   dailyArticleCard: { borderRadius: 28, padding: 22, backgroundColor: SW.heroBg, borderWidth: 1, borderColor: SW.heroBorder, marginBottom: 4 },
   dailyArticleEyebrow: { fontSize: 15, color: SW.heroText, marginBottom: 8 },
-  dailyArticleTitle: { fontSize: 24, lineHeight: 29, fontWeight: '800', color: SW.title, marginBottom: 8 },
+  dailyArticleTitle: { fontSize: 24, lineHeight: 29, fontWeight: '800', color: SW.heroTitle, marginBottom: 8 },
   dailyArticleDesc: { fontSize: 15, color: SW.heroText, lineHeight: 22 },
   dailyArticleMetaRow: {
     flexDirection: 'row',

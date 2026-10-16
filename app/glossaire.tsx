@@ -552,7 +552,7 @@ const styles = StyleSheet.create({
   subtitle: { fontSize: 18, lineHeight: 27, color: SW.intro, marginTop: 14, marginBottom: 16 },
   heroCard: { borderRadius: 28, borderWidth: 1, borderColor: SW.heroBorder, backgroundColor: SW.heroBg, padding: 22, marginBottom: 16 },
   heroEyebrow: { fontSize: 15, color: SW.heroText, marginBottom: 8 },
-  heroTitle: { fontSize: 24, lineHeight: 29, fontWeight: '800', color: SW.title, marginBottom: 10 },
+  heroTitle: { fontSize: 24, lineHeight: 29, fontWeight: '800', color: SW.heroTitle, marginBottom: 10 },
   heroDescription: { fontSize: 15, lineHeight: 22, color: SW.heroText },
   searchBox: { backgroundColor: COLORS.white, borderRadius: 22, paddingHorizontal: 16, minHeight: 52, justifyContent: 'center', marginBottom: 16 },
   searchInput: { color: COLORS.cocoa, fontSize: 16, padding: 0 },

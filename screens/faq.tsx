@@ -708,10 +708,10 @@ const styles = StyleSheet.create({
   answerWrap: { paddingHorizontal: 18, paddingBottom: 18 },
   answerText: { color: SW.cocoa, fontSize: 16, lineHeight: 24 },
   contactCtaCard: { marginTop: 8, marginBottom: 8, borderRadius: 28, backgroundColor: SW.heroBg, borderWidth: 1, borderColor: SW.heroBorder, padding: 22, alignItems: 'flex-start', gap: 4 },
-  ctaTitle: { color: SW.title, fontSize: 24, lineHeight: 29, fontWeight: '800' },
+  ctaTitle: { color: SW.heroTitle, fontSize: 24, lineHeight: 29, fontWeight: '800' },
   ctaDesc: { marginBottom: 12, color: SW.heroText, fontSize: 15, lineHeight: 22 },
-  ctaButton: { borderRadius: 16, backgroundColor: SW.green, paddingHorizontal: 18, paddingVertical: 12 },
-  ctaButtonText: { color: SW.bg, fontSize: 15, fontWeight: '700' },
+  ctaButton: { borderRadius: 16, backgroundColor: SW.heroButtonBg, paddingHorizontal: 18, paddingVertical: 12 },
+  ctaButtonText: { color: SW.green, fontSize: 15, fontWeight: '700' },
   pressed: {
     transform: [{ scale: 0.98 }],
     opacity: 0.92,

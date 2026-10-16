@@ -361,7 +361,7 @@ const styles = StyleSheet.create({
   nextText: { color: '#fff', fontSize: 17, fontWeight: '700' },
   resultCard: { backgroundColor: SW.heroBg, borderRadius: 28, borderWidth: 1, borderColor: SW.heroBorder, padding: 22, marginBottom: 16, alignItems: 'center', gap: 10 },
   resultIconWrap: { width: 44, height: 44, borderRadius: 22, backgroundColor: SW.white, alignItems: 'center', justifyContent: 'center', marginBottom: 4 },
-  resultTitle: { fontSize: 24, lineHeight: 29, fontWeight: '800', color: SW.title, textAlign: 'center' },
+  resultTitle: { fontSize: 24, lineHeight: 29, fontWeight: '800', color: SW.heroTitle, textAlign: 'center' },
   resultLead: { fontSize: 15, lineHeight: 22, color: SW.heroText, textAlign: 'center' },
   resultList: {
     alignSelf: 'stretch',
@@ -373,6 +373,6 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
     gap: 8,
   },
-  resultRowText: { flex: 1, fontSize: 15, lineHeight: 21, color: SW.cocoa },
-  resultRowLabel: { fontWeight: '700', color: SW.title },
+  resultRowText: { flex: 1, fontSize: 15, lineHeight: 21, color: SW.heroText },
+  resultRowLabel: { fontWeight: '700', color: SW.heroTitle },
 });

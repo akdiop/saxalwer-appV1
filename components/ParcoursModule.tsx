@@ -129,7 +129,7 @@ const styles = StyleSheet.create({
   content: { padding: 20, paddingBottom: 120, gap: 14 },
   card: { backgroundColor: SW.white, borderRadius: 24, overflow: 'hidden' },
   // « Quand consulter » : l'encadré terracotta doux de SamaWér.
-  cardAlert: { backgroundColor: SW.heroBg, borderWidth: 1, borderColor: SW.heroBorder },
+  cardAlert: { backgroundColor: SW.softBg, borderWidth: 1, borderColor: SW.softBorder },
   head: { flexDirection: 'row', alignItems: 'center', gap: 14, padding: 18 },
   topic: { flex: 1, fontSize: 18, lineHeight: 23, fontWeight: '700', color: SW.title },
   body: { paddingHorizontal: 18, paddingBottom: 18, gap: 12 },

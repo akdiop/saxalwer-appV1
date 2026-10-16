@@ -69,5 +69,5 @@ export default function MesParcoursScreen() {
 const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: SW.bg },
   content: { padding: 20, paddingBottom: 120, gap: 14 },
-  heroLink: { fontSize: 15, fontWeight: '700', color: SW.title, marginTop: 2 },
+  heroLink: { fontSize: 15, fontWeight: '700', color: SW.heroTitle, marginTop: 2 },
 });

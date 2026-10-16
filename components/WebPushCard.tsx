@@ -136,15 +136,15 @@ export default function WebPushCard() {
 }
 
 const styles = StyleSheet.create({
-	card: { backgroundColor: SW.heroBg, borderWidth: 1, borderColor: SW.heroBorder, borderRadius: 24, padding: 18, gap: 12 },
+	card: { backgroundColor: SW.softBg, borderWidth: 1, borderColor: SW.softBorder, borderRadius: 24, padding: 18, gap: 12 },
 	row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
 	title: { fontSize: 17, fontWeight: '700', color: SW.title },
-	text: { fontSize: 15, lineHeight: 21, color: SW.heroText, marginTop: 2 },
+	text: { fontSize: 15, lineHeight: 21, color: SW.softText, marginTop: 2 },
 	hours: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
 	hour: { paddingHorizontal: 14, paddingVertical: 9, borderRadius: 16, backgroundColor: SW.white, minHeight: 38, justifyContent: 'center' },
 	hourActive: { backgroundColor: SW.green },
 	hourText: { fontSize: 14, fontWeight: '600', color: SW.cocoa },
 	hourTextActive: { color: SW.white, fontWeight: '700' },
 	error: { fontSize: 14, color: '#9C2F1F' },
-	note: { fontSize: 13, lineHeight: 19, color: SW.heroText },
+	note: { fontSize: 13, lineHeight: 19, color: SW.softText },
 });

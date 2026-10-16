@@ -4,7 +4,7 @@ import { Pressable, StyleProp, StyleSheet, ViewStyle } from 'react-native';
 
 import { colors } from '../constants/colors';
 import { useApp } from '../context/appcontext';
-import { smartBackTarget } from '../utils/navHistory';
+import { consumeMenuOrigin, smartBackTarget } from '../utils/navHistory';
 
 type Props = {
   /** Par défaut : retour à l'écran précédent. */
@@ -25,6 +25,11 @@ export default function BackButton({ onPress, variant = 'default', style }: Prop
   const handlePress = () => {
     if (onPress) {
       onPress();
+      return;
+    }
+    // Écran ouvert depuis le menu : retour au menu.
+    if (consumeMenuOrigin(pathname)) {
+      router.replace('/?menu=1' as never);
       return;
     }
     // Écran d'un onglet : page précédente du même onglet, sinon l'accueil.
