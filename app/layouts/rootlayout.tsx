@@ -1,4 +1,4 @@
-import { Slot } from 'expo-router';
+import { Slot, usePathname } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -11,12 +11,16 @@ import ErrorBoundary from '../../components/ErrorBoundary';
 import InitialFlowGate from '../../components/InitialFlowGate';
 import QuickHideOverlay from '../../components/QuickHideOverlay';
 import SplashScreen from '../../screens/splash';
+import { recordPath } from '../../utils/navHistory';
 import { installVisualViewportFix } from '../../utils/webViewport';
 
 export function RootLayout() {
   const [showBootSplash, setShowBootSplash] = useState(true);
   // Version web : l'app suit la zone visible quand le clavier s'ouvre.
   useEffect(() => installVisualViewportFix(), []);
+  // Historique par onglet, pour le bouton retour (utils/navHistory.ts).
+  const pathname = usePathname();
+  useEffect(() => recordPath(pathname), [pathname]);
 
   if (showBootSplash) {
     return <SplashScreen onFinish={() => setShowBootSplash(false)} />;

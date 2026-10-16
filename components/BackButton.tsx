@@ -1,9 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
+import { usePathname, useRouter } from 'expo-router';
 import { Pressable, StyleProp, StyleSheet, ViewStyle } from 'react-native';
 
 import { colors } from '../constants/colors';
 import { useApp } from '../context/appcontext';
+import { smartBackTarget } from '../utils/navHistory';
 
 type Props = {
   /** Par défaut : retour à l'écran précédent. */
@@ -17,6 +18,7 @@ type Props = {
 // (modèle : Espace de discussion).
 export default function BackButton({ onPress, variant = 'default', style }: Props) {
   const router = useRouter();
+  const pathname = usePathname();
   const { language } = useApp();
   const label = language === 'wo' ? 'Dellu' : 'Retour';
 
@@ -25,7 +27,10 @@ export default function BackButton({ onPress, variant = 'default', style }: Prop
       onPress();
       return;
     }
-    if (router.canGoBack()) router.back();
+    // Écran d'un onglet : page précédente du même onglet, sinon l'accueil.
+    const target = smartBackTarget(pathname);
+    if (target) router.replace(target as never);
+    else if (router.canGoBack()) router.back();
     else router.replace('/' as never);
   };
 
