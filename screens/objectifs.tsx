@@ -3,7 +3,7 @@ import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import SafeAreaView from '../components/SafeAreaView';
 
-import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
 import { colors } from '../constants/colors';
 import { useApp } from '../context/appcontext';
 import { useSecureCollection } from '../hooks/useSecureCollection';
@@ -61,8 +61,7 @@ export default function ObjectifsScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-        <BackButton />
-        <Text style={styles.title}>{wo ? 'Sama jubluwaay wér-gu-yaram' : 'Mes objectifs santé'}</Text>
+        <ScreenHeader title={wo ? 'Sama jubluwaay wér-gu-yaram' : 'Mes objectifs santé'} />
         <Text style={styles.subtitle}>
           {wo
             ? 'Ay jubluwaay yu ndaw te yomb. Bësal « Def naa ko » bés bu nga ko defee.'

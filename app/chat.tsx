@@ -62,7 +62,7 @@ import {
     getSensitiveChatSupportLines,
     getSensitiveLocationTags,
 } from '../utils/sensitiveOrientation';
-import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
 
 const QUICK_ACTIONS: {
   route: string;
@@ -1470,6 +1470,13 @@ function detectBroadTopic(text: string): string | null {
   return null;
 }
 
+// Registres de l'assistante (supabase/functions/_shared/conversationRegister).
+const REGISTER_OPTIONS = [
+  { id: 'direct', fr: 'Médicaux', wo: 'Doktoor' },
+  { id: 'doux', fr: 'Doux', wo: 'Woyof' },
+  { id: 'pudique', fr: 'Pudiques', wo: 'Ak kersa' },
+] as const;
+
 function inferLifeStage(
   personalization: PersonalizationContext,
   lifeSituation: LifeSituation | null,
@@ -1493,29 +1500,6 @@ function inferLifeStage(
   return 'general';
 }
 
-function applySocialNorms(text: string, personalization: PersonalizationContext, wo: boolean): string {
-  let adapted = text;
-
-  if (personalization.socialNorms === 'conservative') {
-    const replacements = wo
-      ? [
-          ['rapports sexuels', 'rapports intimes'],
-          ['sexe', 'intimite'],
-        ]
-      : [
-          ['rapports sexuels', 'rapports intimes'],
-          ['rapport sexuel', 'rapport intime'],
-          ['sexe', 'intimite'],
-        ];
-
-    replacements.forEach(([from, to]) => {
-      adapted = adapted.replace(new RegExp(from, 'gi'), to);
-    });
-  }
-
-  return adapted;
-}
-
 function adaptEducationLevel(text: string, personalization: PersonalizationContext, wo: boolean): string {
   let adapted = text;
 
@@ -1523,7 +1507,7 @@ function adaptEducationLevel(text: string, personalization: PersonalizationConte
     const replacements = wo
       ? [
           ['professionnel de sante', 'sage-femme walla docteur'],
-          ['diagnostic', 'xam bu leer ci sa xaalis wergu-yaram'],
+          ['diagnostic', 'xam bu leer ci sa mbirum wér-gu-yaram'],
         ]
       : [
           ['professionnel de sante', 'sage-femme ou médecin'],
@@ -1553,8 +1537,9 @@ function buildAdaptiveText(
   wo: boolean
 ): string {
   const { text, topic = 'fallback', severity = 'information', skipPreamble } = options;
-  const transform = (value: string) =>
-    adaptEducationLevel(applySocialNorms(value, personalization, wo), personalization, wo);
+  // Plus de remplacement de mots selon les « normes sociales » : la pudeur est
+  // une préférence de conversation (registre), jamais déduite du profil.
+  const transform = (value: string) => adaptEducationLevel(value, personalization, wo);
 
   // L'accueil et les réponses déjà rédigées (assistante générative) ne reçoivent
   // aucun préambule : seules les adaptations de vocabulaire s'appliquent.
@@ -1950,6 +1935,8 @@ export default function ChatScreen() {
     toggleOralMode,
     userProfile,
     discreteMode,
+    chatRegister,
+    setChatRegister,
     personalization,
     selectedGoals,
     lifeSituation,
@@ -3217,6 +3204,7 @@ export default function ChatScreen() {
         const reply = await requestChatAssistantReply({
           message: messageText,
           language: overrideWo ? 'wo' : 'fr',
+          register: chatRegister,
           lifeStage,
           discreteMode,
           recentMessages: buildRecentMessagesForAssistant(messageText, imageUri),
@@ -3244,6 +3232,7 @@ export default function ChatScreen() {
     },
     [
       buildRecentMessagesForAssistant,
+      chatRegister,
       discreteMode,
       lifeStage,
       personalization,
@@ -3266,6 +3255,7 @@ export default function ChatScreen() {
           {
             message: messageText,
             language: overrideWo ? 'wo' : 'fr',
+            register: chatRegister,
             lifeStage,
             discreteMode,
             recentMessages: buildRecentMessagesForAssistant(messageText, imageUri),
@@ -3282,6 +3272,7 @@ export default function ChatScreen() {
     },
     [
       buildRecentMessagesForAssistant,
+      chatRegister,
       discreteMode,
       lifeStage,
       personalization,
@@ -3932,26 +3923,17 @@ export default function ChatScreen() {
         keyboardVerticalOffset={Platform.OS === 'ios' ? 8 : 0}
       >
         <View style={[styles.header, keyboardOpen && styles.headerCompact]}>
-          <View style={styles.headerDecorationOuter} />
-          <View style={styles.headerDecorationInner} />
-
           <View style={styles.headerRow}>
-            <BackButton variant="onDark" />
+            {/* Clavier ouvert : pas de sous-titre, pour laisser la place aux messages. */}
+            <ScreenHeader
+              style={styles.headerMain}
+              title="Assistant"
+              subtitle={keyboardOpen ? undefined : wo ? 'Sutura · du diagnostic' : 'Confidentiel · pas de diagnostic'}
+            />
+          </View>
 
-            <View style={styles.headerAvatar}>
-              <MaterialCommunityIcons name="star-four-points-outline" size={20} color={C.terracotta} />
-              <View style={styles.headerStatusDot} />
-            </View>
-
-            <View style={styles.headerTextWrap}>
-              <Text style={styles.headerTitle} numberOfLines={1}>Assistant</Text>
-              {/* Clavier ouvert : en-tête sur une ligne pour laisser la place aux messages. */}
-              {!keyboardOpen ? (
-                <Text style={styles.headerCaption} numberOfLines={1}>
-                  {wo ? 'Sutura · du diagnostic' : 'Confidentiel · pas de diagnostic'}
-                </Text>
-              ) : null}
-            </View>
+          {/* Actions sous le titre, alignées à droite (comme la bascule de SamaWér). */}
+          <View style={styles.headerActions}>
 
             <Pressable
               onPress={() => setCallModeActive(true)}
@@ -3959,7 +3941,7 @@ export default function ChatScreen() {
               accessibilityRole="button"
               accessibilityLabel={wo ? 'Tàmbali wax ci telefon' : "Parler à l'assistant comme au téléphone"}
             >
-              <Ionicons name="call-outline" size={15} color={C.beige} />
+              <Ionicons name="call-outline" size={18} color={C.cocoa} />
             </Pressable>
 
             <Pressable
@@ -3975,8 +3957,8 @@ export default function ChatScreen() {
             >
               <Ionicons
                 name={oralMode ? 'volume-high-outline' : 'volume-mute-outline'}
-                size={15}
-                color={C.beige}
+                size={18}
+                color={C.cocoa}
               />
             </Pressable>
 
@@ -3997,7 +3979,7 @@ export default function ChatScreen() {
               accessibilityRole="button"
               accessibilityLabel={wo ? 'Far waxtaan wi' : 'Effacer la conversation'}
             >
-              <Ionicons name="trash-outline" size={15} color={C.beige} />
+              <Ionicons name="trash-outline" size={18} color={C.cocoa} />
             </Pressable>
           </View>
         </View>
@@ -4055,6 +4037,7 @@ export default function ChatScreen() {
                         />
                       ) : (
                         <Text style={[styles.messageText, isUser ? styles.messageTextUser : styles.messageTextBot]}>
+                          {/* Aucun remplacement automatique : le registre est géré par l'assistante. */}
                           {message.text}
                         </Text>
                       )}
@@ -4207,6 +4190,29 @@ export default function ChatScreen() {
             </View>
           ) : null}
         </View>
+
+        {/* Registre : préférence de conversation, modifiable à tout moment. */}
+        {!keyboardOpen ? (
+          <View style={styles.registerRow} accessibilityRole="radiogroup">
+            <Text style={styles.registerLabel}>{wo ? 'Sama baat :' : 'Mes mots :'}</Text>
+            {REGISTER_OPTIONS.map((option) => {
+              const active = chatRegister === option.id;
+              return (
+                <Pressable
+                  key={option.id}
+                  onPress={() => setChatRegister(option.id)}
+                  style={[styles.registerPill, active && styles.registerPillActive]}
+                  accessibilityRole="radio"
+                  accessibilityState={{ selected: active }}
+                >
+                  <Text style={[styles.registerPillText, active && styles.registerPillTextActive]}>
+                    {wo ? option.wo : option.fr}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
+        ) : null}
 
         {showChips && !chipsExpanded && !keyboardOpen ? (
           <View style={styles.chipsSection}>
@@ -4578,119 +4584,14 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: C.beige,
   },
-  header: {
-    backgroundColor: C.deepGreen,
-    paddingHorizontal: 18,
-    paddingTop: 14,
-    paddingBottom: 14,
-    overflow: 'hidden',
-  },
-  headerDecorationOuter: {
-    position: 'absolute',
-    right: -50,
-    bottom: -70,
-    width: 180,
-    height: 180,
-    borderRadius: 90,
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.05)',
-  },
-  headerDecorationInner: {
-    position: 'absolute',
-    right: -20,
-    bottom: -40,
-    width: 120,
-    height: 120,
-    borderRadius: 60,
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.05)',
-  },
-  headerCompact: {
-    paddingTop: 8,
-    paddingBottom: 8,
-  },
-  headerRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-  },
-  headerBackButton: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: 'rgba(255,255,255,0.1)',
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.15)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  headerAvatar: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: 'rgba(255,255,255,0.1)',
-    borderWidth: 1.5,
-    borderColor: 'rgba(255,255,255,0.18)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  headerStatusDot: {
-    position: 'absolute',
-    right: 1,
-    bottom: 1,
-    width: 9,
-    height: 9,
-    borderRadius: 4.5,
-    backgroundColor: C.success,
-    borderWidth: 1.5,
-    borderColor: C.deepGreen,
-  },
-  headerTextWrap: {
-    flex: 1,
-  },
-  headerTitle: {
-    color: C.beige,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: 0.3,
-  },
-  headerCaption: {
-    color: 'rgba(245,241,230,0.8)',
-    fontSize: 15,
-    lineHeight: 21,
-    marginTop: 2,
-  },
-  headerStopSpeechButton: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
-    backgroundColor: C.terracotta,
-    alignItems: 'center',
-    justifyContent: 'center',
-    shadowColor: C.terracotta,
-    shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 0.4,
-    shadowRadius: 8,
-    elevation: 3,
-  },
-  headerClearButton: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
-    backgroundColor: 'rgba(245,241,230,0.14)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  headerCallButton: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
-    backgroundColor: 'rgba(76,175,80,0.22)',
-    borderWidth: 1,
-    borderColor: 'rgba(76,175,80,0.4)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+  header: { backgroundColor: C.beige, paddingHorizontal: 16, paddingTop: 14, paddingBottom: 10 },
+  headerCompact: { paddingTop: 6, paddingBottom: 6 },
+  headerMain: { flex: 1 },
+  headerActions: { flexDirection: 'row', justifyContent: 'flex-end', gap: 8, marginTop: 6 },
+  headerRow: { flexDirection: 'row', alignItems: 'center' },
+  headerStopSpeechButton: { width: 44, height: 44, borderRadius: 22, backgroundColor: C.terracotta, alignItems: 'center', justifyContent: 'center' },
+  headerClearButton: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#EDE3D2', alignItems: 'center', justifyContent: 'center' },
+  headerCallButton: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#EDE3D2', alignItems: 'center', justifyContent: 'center' },
   chatBodyWrap: {
     flex: 1,
     position: 'relative',
@@ -4741,40 +4642,14 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-end',
     flexDirection: 'row-reverse',
   },
-  messageBubble: {
-    // La bulle épouse son contenu dans une ligne bornée à 82 %.
-    flexShrink: 1,
-    borderRadius: 18,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-  },
-  messageBubbleBot: {
-    backgroundColor: C.white,
-    borderWidth: 1,
-    borderColor: 'rgba(181,98,42,0.08)',
-    borderBottomLeftRadius: 4,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.04,
-    shadowRadius: 10,
-    elevation: 2,
-  },
-  messageBubbleUser: {
-    backgroundColor: C.deepGreen,
-    borderBottomRightRadius: 4,
-    shadowColor: C.deepGreen,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.12,
-    shadowRadius: 12,
-    elevation: 3,
-  },
+  messageBubble: { flexShrink: 1, borderRadius: 22, paddingHorizontal: 16, paddingVertical: 14 },
+  messageBubbleBot: { backgroundColor: '#FFFFFF', borderBottomLeftRadius: 6 },
+  messageBubbleUser: { backgroundColor: C.deepGreen, borderBottomRightRadius: 6 },
   messageText: {
     fontSize: 16,
     lineHeight: 26,
   },
-  messageTextBot: {
-    color: C.deepGreen,
-  },
+  messageTextBot: { color: C.cocoa },
   messageTextUser: {
     color: C.beige,
   },
@@ -4965,6 +4840,27 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '600',
   },
+  registerRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    gap: 6,
+    paddingHorizontal: 16,
+    paddingTop: 6,
+  },
+  registerLabel: { fontSize: 13, color: C.cocoa, marginRight: 2 },
+  registerPill: {
+    minHeight: 32,
+    paddingHorizontal: 12,
+    borderRadius: 99,
+    justifyContent: 'center',
+    borderWidth: 1,
+    borderColor: 'rgba(26,60,52,0.16)',
+    backgroundColor: 'rgba(26,60,52,0.04)',
+  },
+  registerPillActive: { backgroundColor: C.deepGreen, borderColor: C.deepGreen },
+  registerPillText: { fontSize: 13, fontWeight: '600', color: C.deepGreen },
+  registerPillTextActive: { color: C.beige },
   chipsSection: {
     paddingTop: 6,
     paddingBottom: 4,
@@ -5018,22 +4914,8 @@ const styles = StyleSheet.create({
     paddingTop: 6,
     gap: 7,
   },
-  quickActionChip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-    backgroundColor: 'rgba(26,60,52,0.06)',
-    borderWidth: 1,
-    borderColor: 'rgba(26,60,52,0.16)',
-    borderRadius: 99,
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-  },
-  quickActionChipText: {
-    color: C.deepGreen,
-    fontSize: 16,
-    fontWeight: '600',
-  },
+  quickActionChip: { flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: '#EDE3D2', borderRadius: 16, paddingHorizontal: 14, paddingVertical: 10 },
+  quickActionChipText: { color: C.cocoa, fontSize: 16, fontWeight: '600' },
   chipsToggle: {
     alignSelf: 'flex-start',
     flexDirection: 'row',
@@ -5179,32 +5061,8 @@ const styles = StyleSheet.create({
     paddingTop: 6,
     paddingBottom: 6,
   },
-  inputBar: {
-    flexDirection: 'row',
-    alignItems: 'flex-end',
-    gap: 6,
-    backgroundColor: C.white,
-    borderRadius: 99,
-    paddingLeft: 14,
-    paddingRight: 6,
-    paddingTop: 8,
-    paddingBottom: 8,
-    shadowColor: C.deepGreen,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.07,
-    shadowRadius: 16,
-    elevation: 3,
-  },
-  inputIconButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: 'rgba(181,98,42,0.08)',
-    borderWidth: 1,
-    borderColor: 'rgba(181,98,42,0.12)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+  inputBar: { flexDirection: 'row', alignItems: 'flex-end', gap: 6, backgroundColor: '#FFFFFF', borderRadius: 26, paddingLeft: 16, paddingRight: 6, paddingTop: 6, paddingBottom: 6 },
+  inputIconButton: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#EDE3D2', alignItems: 'center', justifyContent: 'center' },
   input: {
     flex: 1,
     maxHeight: 90,

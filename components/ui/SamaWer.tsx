@@ -1,0 +1,191 @@
+import { MaterialCommunityIcons } from '@expo/vector-icons';
+import React from 'react';
+import { Pressable, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+
+// Briques de la direction artistique SamaWér (validée sur le canvas DA) :
+// titres vert profond, encadré terracotta doux, cartes blanches, phrase
+// d'accueil en gris chaud.
+export const SW = {
+  bg: '#F5F1E6',
+  title: '#0F3D2E',
+  green: '#1A3C34',
+  heroBg: '#F3DCCB',
+  heroBorder: '#E6C2AA',
+  heroText: '#5C3A2C',
+  intro: '#7D6A60',
+  copper: '#B5622A',
+  iconBg: '#F1E4D6',
+  iconWarmBg: '#FBEEE4',
+  chipBg: '#EDE3D2',
+  cocoa: '#4A2F27',
+  white: '#FFFFFF',
+  track: 'rgba(74,47,39,0.15)',
+};
+
+type IconName = keyof typeof MaterialCommunityIcons.glyphMap;
+
+export function SwIntro({ children, style }: { children: React.ReactNode; style?: StyleProp<TextStyle> }) {
+  return <Text style={[styles.intro, style]}>{children}</Text>;
+}
+
+export function SwSectionTitle({ children, style }: { children: React.ReactNode; style?: StyleProp<TextStyle> }) {
+  return (
+    <Text style={[styles.section, style]} accessibilityRole="header">
+      {children}
+    </Text>
+  );
+}
+
+type HeroProps = {
+  label?: string;
+  title: string;
+  text?: string;
+  titleSize?: number;
+  children?: React.ReactNode;
+  style?: StyleProp<ViewStyle>;
+};
+
+/** Carte vedette terracotta clair. */
+export function SwHero({ label, title, text, titleSize = 26, children, style }: HeroProps) {
+  return (
+    <View style={[styles.hero, style]}>
+      {label ? <Text style={styles.heroLabel}>{label}</Text> : null}
+      <Text style={[styles.heroTitle, { fontSize: titleSize, lineHeight: titleSize + 5 }]}>{title}</Text>
+      {text ? <Text style={styles.heroText}>{text}</Text> : null}
+      {children}
+    </View>
+  );
+}
+
+export function SwProgress({ value }: { value: number }) {
+  const pct = Math.max(0, Math.min(100, value));
+  return (
+    <View style={styles.track}>
+      <View style={[styles.fill, { width: `${pct}%` }]} />
+    </View>
+  );
+}
+
+export function SwButton({ label, onPress, style }: { label: string; onPress?: () => void; style?: StyleProp<ViewStyle> }) {
+  return (
+    <Pressable
+      onPress={onPress}
+      style={({ pressed }) => [styles.button, pressed && styles.pressed, style]}
+      accessibilityRole="button"
+    >
+      <Text style={styles.buttonText}>{label}</Text>
+    </Pressable>
+  );
+}
+
+export function SwIcon({ name, warm = false }: { name: IconName; warm?: boolean }) {
+  return (
+    <View style={[styles.icon, { backgroundColor: warm ? SW.iconWarmBg : SW.iconBg }]}>
+      <MaterialCommunityIcons name={name} size={22} color={warm ? SW.copper : SW.cocoa} />
+    </View>
+  );
+}
+
+type CardProps = {
+  title: string;
+  text?: string;
+  eyebrow?: string;
+  icon?: IconName;
+  warm?: boolean;
+  onPress?: () => void;
+  right?: React.ReactNode;
+  accessibilityLabel?: string;
+  style?: StyleProp<ViewStyle>;
+  children?: React.ReactNode;
+};
+
+/** Carte blanche : icône ronde, titre vert profond, texte d'appui. */
+export function SwCard({ title, text, eyebrow, icon, warm, onPress, right, accessibilityLabel, style, children }: CardProps) {
+  const body = (
+    <>
+      <View style={styles.cardRow}>
+        {icon ? <SwIcon name={icon} warm={warm} /> : null}
+        <View style={styles.cardText}>
+          {eyebrow ? <Text style={styles.eyebrow}>{eyebrow}</Text> : null}
+          <Text style={styles.cardTitle}>{title}</Text>
+          {text ? <Text style={styles.cardDesc}>{text}</Text> : null}
+        </View>
+        {right !== undefined ? right : onPress ? <MaterialCommunityIcons name="chevron-right" size={22} color={SW.intro} /> : null}
+      </View>
+      {children}
+    </>
+  );
+  if (!onPress) return <View style={[styles.card, style]}>{body}</View>;
+  return (
+    <Pressable
+      onPress={onPress}
+      style={({ pressed }) => [styles.card, pressed && styles.pressed, style]}
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
+    >
+      {body}
+    </Pressable>
+  );
+}
+
+type ChipProps = { label: string; active?: boolean; onPress?: () => void; small?: boolean };
+
+export function SwChip({ label, active, onPress, small }: ChipProps) {
+  return (
+    <Pressable
+      onPress={onPress}
+      style={({ pressed }) => [
+        small ? styles.chipSmall : styles.chip,
+        active ? styles.chipActive : small ? styles.chipOutline : styles.chipIdle,
+        pressed && styles.pressed,
+      ]}
+      accessibilityRole="button"
+      accessibilityState={{ selected: !!active }}
+    >
+      <Text style={[styles.chipText, active && styles.chipTextActive]}>{label}</Text>
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  intro: { fontSize: 18, lineHeight: 27, color: SW.intro },
+  section: { fontSize: 26, lineHeight: 31, fontWeight: '700', color: SW.title, marginTop: 6 },
+  hero: {
+    backgroundColor: SW.heroBg,
+    borderRadius: 28,
+    borderWidth: 1,
+    borderColor: SW.heroBorder,
+    padding: 22,
+    gap: 10,
+  },
+  heroLabel: { fontSize: 15, color: SW.heroText },
+  heroTitle: { fontWeight: '800', color: SW.title },
+  heroText: { fontSize: 15, lineHeight: 22, color: SW.heroText },
+  track: { height: 8, borderRadius: 4, backgroundColor: SW.track, overflow: 'hidden' },
+  fill: { height: 8, borderRadius: 4, backgroundColor: SW.copper },
+  button: {
+    alignSelf: 'flex-start',
+    paddingHorizontal: 18,
+    paddingVertical: 12,
+    borderRadius: 16,
+    backgroundColor: SW.green,
+    minHeight: 44,
+    justifyContent: 'center',
+  },
+  buttonText: { color: SW.bg, fontSize: 15, fontWeight: '700' },
+  icon: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
+  card: { backgroundColor: SW.white, borderRadius: 24, padding: 18, gap: 12 },
+  cardRow: { flexDirection: 'row', alignItems: 'center', gap: 14 },
+  cardText: { flex: 1, gap: 2 },
+  eyebrow: { fontSize: 12, fontWeight: '700', letterSpacing: 1, textTransform: 'uppercase', color: SW.copper, marginBottom: 2 },
+  cardTitle: { fontSize: 18, lineHeight: 23, fontWeight: '700', color: SW.title },
+  cardDesc: { fontSize: 15, lineHeight: 21, color: SW.intro },
+  chip: { paddingHorizontal: 14, paddingVertical: 9, borderRadius: 16, minHeight: 38, justifyContent: 'center' },
+  chipSmall: { paddingHorizontal: 12, paddingVertical: 5, borderRadius: 14 },
+  chipIdle: { backgroundColor: SW.chipBg },
+  chipOutline: { borderWidth: 1, borderColor: 'rgba(74,47,39,0.35)' },
+  chipActive: { backgroundColor: SW.green },
+  chipText: { fontSize: 14, fontWeight: '600', color: SW.cocoa },
+  chipTextActive: { color: SW.white, fontWeight: '700' },
+  pressed: { opacity: 0.88 },
+});

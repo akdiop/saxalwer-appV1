@@ -18,6 +18,8 @@ import { secureStorage } from '../utils/secureStorage';
 import { useVoiceDraft } from '../hooks/useVoiceDraft';
 import { deleteVoiceNote } from '../utils/voiceNotes';
 import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
+import PinPad from '../components/PinPad';
 
 export const JOURNAL_PROTECTED_KEY = 'saxalwer_journal_protected';
 
@@ -74,8 +76,8 @@ export default function JournalScreen() {
     secureStorage.setItem(JOURNAL_PROTECTED_KEY, value ? '1' : '0').catch(() => undefined);
   };
 
-  const handleUnlock = async () => {
-    const ok = await verifyAppLockCode(code);
+  const handleUnlock = async (value: string = code) => {
+    const ok = await verifyAppLockCode(value);
     setCode('');
     setError(!ok);
     if (ok) setUnlocked(true);
@@ -91,28 +93,16 @@ export default function JournalScreen() {
           <Feather name="lock" size={32} color={COLORS.deepGreen} />
           <Text style={styles.title}>{wo ? 'Sama journal' : 'Journal intime'}</Text>
           <Text style={styles.subtitle}>{wo ? 'Bindal sa code ngir ubbi ko.' : 'Entre ton code pour l’ouvrir.'}</Text>
-          <TextInput
-            value={code}
-            onChangeText={(v) => {
-              setError(false);
-              setCode(v.replace(/\D/g, '').slice(0, 8));
-            }}
-            onSubmitEditing={handleUnlock}
-            secureTextEntry
-            keyboardType="number-pad"
-            style={styles.codeInput}
-            accessibilityLabel={wo ? 'Code' : 'Code'}
-            autoFocus
-          />
           {error ? <Text style={styles.lockError}>{wo ? 'Code bi baaxul.' : 'Code incorrect.'}</Text> : null}
-          <Pressable
-            onPress={handleUnlock}
-            disabled={code.length < 4}
-            style={[styles.unlockButton, code.length < 4 && styles.unlockButtonDisabled]}
-            accessibilityRole="button"
-          >
-            <Text style={styles.unlockText}>{wo ? 'Ubbi' : 'Ouvrir'}</Text>
-          </Pressable>
+          <PinPad
+            value={code}
+            onChange={(v) => {
+              setError(false);
+              setCode(v);
+            }}
+            onComplete={(v) => void handleUnlock(v)}
+            wo={wo}
+          />
         </View>
       </SafeAreaView>
     );
@@ -215,18 +205,12 @@ function JournalContent({ protection }: { protection: React.ReactNode }) {
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
       >
-        <View style={styles.header}>
-          <BackButton />
-          <View style={styles.headerText}>
-            <Text style={styles.eyebrow}>{wo ? 'Sama bérab' : 'Mon espace'}</Text>
-            <Text style={styles.title}>{wo ? 'Sama journal' : 'Journal intime'}</Text>
-            <Text style={styles.subtitle}>
-              {wo
-                ? 'Wax say xalaat ci kaaraange. Kenn du ko gis — mu ngi denc ci sa appareil rekk.'
-                : "Exprime-toi en toute sécurité. Personne d'autre ne le voit — tout reste sur ton appareil."}
-            </Text>
-          </View>
-        </View>
+        <ScreenHeader title={wo ? 'Sama journal' : 'Journal intime'} subtitle={wo ? 'Sama bérab' : 'Mon espace'} />
+        <Text style={styles.subtitle}>
+          {wo
+            ? 'Wax say xalaat ci kaaraange. Kenn du ko gis — mu ngi denc ci sa appareil rekk.'
+            : "Exprime-toi en toute sécurité. Personne d'autre ne le voit — tout reste sur ton appareil."}
+        </Text>
 
         {protection}
 

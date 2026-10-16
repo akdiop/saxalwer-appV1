@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import SafeAreaView from '../components/SafeAreaView';
 
-import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
 import { colors } from '../constants/colors';
 import { useApp } from '../context/appcontext';
 import { SYMPTOM_REFLEX_CARDS, type ReflexLevel } from '../data/symptomReflexGame';
@@ -49,8 +49,7 @@ export default function JeuReflexeScreen() {
 	return (
 		<SafeAreaView style={styles.safeArea}>
 			<ScrollView contentContainerStyle={styles.content}>
-				<BackButton />
-				<Text style={styles.title}>{wo ? 'Jëfin bu jub' : 'Le bon réflexe'}</Text>
+				<ScreenHeader title={wo ? 'Jëfin bu jub' : 'Le bon réflexe'} />
 				<Text style={styles.subtitle}>
 					{wo
 						? 'Xool xewël bi, tànnal jëfin bi la gëna jub.'

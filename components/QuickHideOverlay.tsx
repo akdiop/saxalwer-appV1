@@ -2,10 +2,11 @@ import { Feather } from '@expo/vector-icons';
 import { BlurView } from 'expo-blur';
 import { useSegments } from 'expo-router';
 import React from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useApp } from '../context/appcontext';
+import PinPad from './PinPad';
 import { BOTTOM_NAV_HEIGHT, shouldHideBottomNav } from './BottomNav';
 import { useWebKeyboardOpen } from '../utils/webViewport';
 
@@ -55,9 +56,9 @@ export default function QuickHideOverlay() {
     setQuickHideActive(false);
   };
 
-  const handleVerify = async () => {
-    if (code.trim().length !== 4) return;
-    if (await verifyAppLockCode(code.trim())) {
+  const handleVerify = async (value: string = code) => {
+    if (value.trim().length !== 4) return;
+    if (await verifyAppLockCode(value.trim())) {
       setQuickHideActive(false);
       resetPrompt();
     } else {
@@ -86,22 +87,14 @@ export default function QuickHideOverlay() {
               <Text style={styles.promptTitle}>
                 {wo ? 'Dugal sa code ngir wone' : 'Entre ton code pour révéler'}
               </Text>
-              <TextInput
-                autoFocus
-                keyboardType="number-pad"
-                maxLength={4}
-                onChangeText={(value) => {
-                  setCode(value.replace(/[^0-9]/g, ''));
-                  if (error) setError('');
-                }}
-                onSubmitEditing={handleVerify}
-                placeholder="0000"
-                placeholderTextColor="rgba(74,47,39,0.35)"
-                secureTextEntry
-                selectTextOnFocus
-                style={styles.promptInput}
-                textContentType="oneTimeCode"
+              <PinPad
                 value={code}
+                onChange={(value) => {
+                  setCode(value);
+                  if (error && value) setError('');
+                }}
+                onComplete={(value) => void handleVerify(value)}
+                wo={wo}
               />
               {error ? <Text style={styles.promptError}>{error}</Text> : null}
               <View style={styles.promptActions}>
@@ -111,18 +104,6 @@ export default function QuickHideOverlay() {
                   accessibilityRole="button"
                 >
                   <Text style={styles.promptCancelText}>{wo ? 'Bàyyi' : 'Annuler'}</Text>
-                </Pressable>
-                <Pressable
-                  onPress={handleVerify}
-                  disabled={code.trim().length !== 4}
-                  style={({ pressed }) => [
-                    styles.promptSubmit,
-                    code.trim().length !== 4 && styles.promptSubmitDisabled,
-                    pressed && styles.pressed,
-                  ]}
-                  accessibilityRole="button"
-                >
-                  <Text style={styles.promptSubmitText}>{wo ? 'Wone' : 'Révéler'}</Text>
                 </Pressable>
               </View>
             </View>

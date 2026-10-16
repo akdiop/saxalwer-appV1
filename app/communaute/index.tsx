@@ -11,6 +11,7 @@ import {
     TextInput,
     View,
 } from 'react-native';
+import ScreenHeader from '../../components/ScreenHeader';
 import SafeAreaView from '../../components/SafeAreaView';
 
 import CommunityTestimonials from '../../components/CommunityTestimonials';
@@ -151,6 +152,7 @@ export default function CommunityRoomsScreen() {
     selectedAge,
     lifeSituation,
     selectedNeeds,
+    userProfile,
     isOffline,
     followedRooms,
     toggleFollowRoom,
@@ -265,12 +267,12 @@ export default function CommunityRoomsScreen() {
       );
     }
 
-    if (selectedNeeds.some((need) => /douleur|cycle|endom|sympt/i.test(need)) || lifeSituation === 'cycles') {
+    if (selectedNeeds.some((need) => /douleur|endom|sympt/i.test(need)) || userProfile.healthConditions.includes('endometriosis')) {
       addMatch(
         'endometriose',
         language === 'fr' ? "Douleurs et endométriose" : 'Mettit ak endométriose',
-        language === 'fr' ? 'Partager des repères utiles avec des femmes concernées.' : 'Sédd repères yu jariñ ak jigéen yu nekk ci xaalis bi.',
-        language === 'fr' ? 'Basé sur tes besoins liés au cycle ou à la douleur.' : 'Mi ngi aju ci sa soxla yu jëm ci cycle walla mettit.',
+        language === 'fr' ? 'Partager des repères utiles avec des femmes concernées.' : 'Sédd repères yu jariñ ak jigéen yu ko dund.',
+        language === 'fr' ? 'Basé sur les douleurs ou symptômes que tu as indiqués.' : 'Mi ngi aju ci metit walla xàmmiukaay yi nga wax.',
         COMMUNITY_COLORS.terracotta,
         'heart-outline'
       );
@@ -281,7 +283,7 @@ export default function CommunityRoomsScreen() {
         'contraception',
         language === 'fr' ? 'Contraception et choix' : 'Contraception ak tànn',
         language === 'fr' ? 'Comparer les méthodes avec des retours d’expérience.' : 'Melooy méthodes yi ak dégg seede yu dund.',
-        language === 'fr' ? 'Basé sur ton contexte de contraception.' : 'Mi ngi aju ci sa xaalis contraception.',
+        language === 'fr' ? 'Basé sur ton contexte de contraception.' : 'Mi ngi aju ci sa mbirum contraception.',
         COMMUNITY_COLORS.deepGreen,
         'shield-checkmark-outline'
       );
@@ -297,7 +299,7 @@ export default function CommunityRoomsScreen() {
     );
 
     return matches.slice(0, 3);
-  }, [language, lifeSituation, selectedAge, selectedNeeds]);
+  }, [language, lifeSituation, selectedAge, selectedNeeds, userProfile.healthConditions]);
 
   const visibleProfileSignals = useMemo(() => {
     return [
@@ -320,19 +322,7 @@ export default function CommunityRoomsScreen() {
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.screen}>
         <View style={styles.header}>
-          <Pressable
-            onPress={() => router.back()}
-            style={styles.headerCircleButton}
-            accessibilityRole="button"
-            accessibilityLabel={language === 'fr' ? 'Retour' : 'Dellu'}
-          >
-            <Ionicons name="chevron-back" size={22} color={COMMUNITY_COLORS.beige} />
-          </Pressable>
-
-          <View style={styles.headerTextWrap}>
-            <Text style={styles.headerTitle}>{copy.title}</Text>
-            <Text style={styles.headerSubtitle}>{copy.subtitle}</Text>
-          </View>
+          <ScreenHeader style={{ flex: 1 }} onBack={() => router.back()} title={copy.title} subtitle={copy.subtitle} />
 
           <Pressable
             onPress={() => setShowProfileSettings(true)}

@@ -16,6 +16,7 @@ import {
     type NotificationPreferences
 } from '../context/appcontext';
 import BackButton from '../components/BackButton';
+import { useSoftWords } from '../hooks/useSoftWords';
 
 const C = {
   beige: '#F5F1E6',
@@ -195,6 +196,7 @@ export default function NotificationCenterPage() {
   } = useApp();
 
   const wo = language === 'wo';
+  const soft = useSoftWords();
 
   const [activeFilter, setActiveFilter] = React.useState<PrefKey | 'all'>('all');
   const [showPrefs, setShowPrefs] = React.useState(false);
@@ -532,10 +534,10 @@ export default function NotificationCenterPage() {
                     </View>
                     <View style={{ flex: 1 }}>
                       <View style={styles.notifTitleRow}>
-                        <Text style={styles.notifMetaphor} numberOfLines={1}>{wo && notif.metaphorWo ? notif.metaphorWo : notif.metaphor}</Text>
+                        <Text style={styles.notifMetaphor} numberOfLines={1}>{wo && notif.metaphorWo ? notif.metaphorWo : soft(notif.metaphor)}</Text>
                         <Text style={styles.notifTime}>{formatTimeAgo(notif.timestamp, wo)}</Text>
                       </View>
-                      <Text style={styles.notifMessage}>{wo && notif.messageWo ? notif.messageWo : notif.message}</Text>
+                      <Text style={styles.notifMessage}>{wo && notif.messageWo ? notif.messageWo : soft(notif.message)}</Text>
                     </View>
                   </Pressable>
                 </View>

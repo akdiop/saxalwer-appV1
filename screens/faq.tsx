@@ -18,7 +18,8 @@ import SafeAreaView from '../components/SafeAreaView';
 import { colors } from '@/constants/colors';
 
 import { useApp } from '../context/appcontext';
-import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
+import { SW, SwHero } from '../components/ui/SamaWer';
 
 type FaqQuestion = {
   q: string;
@@ -381,7 +382,7 @@ const FAQ_ITEMS: Record<'fr' | 'wo', FaqCategory[]> = {
           a: 'Ci Bibliothèque bi, filtre bi dafay dajale articles yi ci sa situation bu dëgg (xam-xam, sama weer, contraception, gàtt, bëgg am doom, ginnaaw doom, ménopause, wér gu yaatu) te du ci sa at rekk. Mën nga ko soppi bu nekk, doonte lu nga wax ci njëkk bi.',
         },
         {
-          q: 'Lu « Mon contexte » (Sama xaalis) jariñ ?',
+          q: 'Lu « Mon contexte » (Sama xew-xew) jariñ ?',
           a: 'Mooy bérab bu dajale say réglages ci dund, jàng ak sutura (niveau lecture, situation personnelle, tànneef yu sell) ngir contenu yi dëppóo bu baax ak yaw, te doo ci war a bindaat fenn.',
         },
         {
@@ -602,28 +603,20 @@ export default function FAQScreen() {
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.headerWrap}>
-          <View style={styles.headerRow}>
-            <BackButton />
-
-            <View style={styles.headerTextWrap}>
-              <Text style={styles.headerTitle}>
-                {lang === 'wo' ? 'Laaj yi gën a jàppante' : 'Questions Fréquentes'}
-              </Text>
-              <Text style={styles.headerSubtitle}>
-                {lang === 'wo' ? 'Yit-yit ak réponses' : 'Trouvez vos réponses'}
-              </Text>
-            </View>
-          </View>
+          <ScreenHeader
+            title={lang === 'wo' ? 'Laaj yi gën a jàppante' : 'Questions fréquentes'}
+            subtitle={lang === 'wo' ? 'Yit-yit ak réponses' : 'Trouve tes réponses'}
+          />
         </View>
 
         <View style={styles.body}>
-          <View style={styles.introCard}>
-            <Text style={styles.introText}>
-              {lang === 'wo'
-                ? 'Sa laaj yooyu important na. Waxal ñu ngir dimbali ci xam-xam bu baax.'
-                : 'Vos questions sont importantes. Nous sommes là pour vous accompagner avec des réponses claires et bienveillantes.'}
-            </Text>
-          </View>
+          <SwHero
+            style={styles.introHero}
+            label={lang === 'wo' ? 'Nu ngi fi ngir yaw' : 'On est là pour toi'}
+            title={lang === 'wo' ? 'Sa laaj yi am nañu solo' : 'Tes questions sont importantes'}
+            text={lang === 'wo' ? 'Tontu yu leer te lewet.' : 'Des réponses claires et bienveillantes.'}
+            titleSize={24}
+          />
 
           {faqData.map((category, catIndex) => (
             <View key={`${category.category}-${catIndex}`} style={styles.categorySection}>
@@ -654,14 +647,11 @@ export default function FAQScreen() {
           ))}
 
           <View style={styles.contactCtaCard}>
-            <View style={styles.ctaOrbPrimary} />
-            <View style={styles.ctaOrbSecondary} />
-            <Ionicons name="notifications-outline" size={32} color="rgba(255,255,255,0.92)" style={styles.ctaBell} />
             <Text style={styles.ctaTitle}>{lang === 'wo' ? 'Am na laaj wu yëg ?' : 'Une autre question ?'}</Text>
             <Text style={styles.ctaDesc}>
               {lang === 'wo'
                 ? 'Waxal ñu ci Suggestions & Feedback.'
-                : "N'hésitez pas à nous la partager dans Suggestions & Feedback."}
+                : "N'hésite pas à nous la partager dans Ton avis."}
             </Text>
             <Pressable
               onPress={() => router.push('/feedback' as never)}
@@ -688,73 +678,9 @@ const styles = StyleSheet.create({
   scrollContent: {
     paddingBottom: 100,
   },
-  headerWrap: {
-    paddingHorizontal: 24,
-    paddingTop: 14,
-    paddingBottom: 16,
-    backgroundColor: BASE.white,
-    borderBottomWidth: 1,
-    borderBottomColor: 'rgba(181, 98, 42, 0.1)',
-    shadowColor: '#000000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.04,
-    shadowRadius: 8,
-    elevation: 3,
-    zIndex: 10,
-  },
-  headerRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-  },
-  backButton: {
-    width: 38,
-    height: 38,
-    borderRadius: 19,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  headerTextWrap: {
-    flex: 1,
-  },
-  headerTitle: {
-    color: BASE.deepGreen,
-    fontSize: 24,
-    fontWeight: '700',
-  },
-  headerSubtitle: {
-    marginTop: 2,
-    color: BASE.terracotta,
-    fontSize: 11,
-    fontWeight: '700',
-    letterSpacing: 1.2,
-    textTransform: 'uppercase',
-  },
-  body: {
-    paddingHorizontal: 24,
-    paddingTop: 24,
-  },
-  introCard: {
-    marginBottom: 24,
-    borderRadius: 24,
-    backgroundColor: BASE.white,
-    paddingHorizontal: 24,
-    paddingVertical: 22,
-    shadowColor: BASE.deepGreen,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.05,
-    shadowRadius: 12,
-    elevation: 2,
-    borderWidth: 1,
-    borderColor: 'rgba(181, 98, 42, 0.1)',
-  },
-  introText: {
-    color: BASE.cocoa,
-    fontSize: 14,
-    lineHeight: 24,
-    textAlign: 'center',
-    fontStyle: 'italic',
-  },
+  headerWrap: { paddingHorizontal: 20, paddingTop: 14, paddingBottom: 14, backgroundColor: SW.bg, zIndex: 10 },
+  body: { paddingHorizontal: 20, paddingTop: 8 },
+  introHero: { marginBottom: 24 },
   categorySection: {
     marginBottom: 24,
   },
@@ -765,136 +691,27 @@ const styles = StyleSheet.create({
     marginBottom: 12,
     paddingLeft: 4,
   },
-  categoryIconWrap: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  categoryTitle: {
-    flex: 1,
-    color: BASE.deepGreen,
-    fontSize: 22,
-    fontWeight: '700',
-  },
-  questionsCard: {
-    overflow: 'hidden',
-    borderRadius: 24,
-    backgroundColor: BASE.white,
-    shadowColor: BASE.deepGreen,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.04,
-    shadowRadius: 12,
-    elevation: 2,
-    borderWidth: 1,
-    borderColor: 'rgba(181, 98, 42, 0.08)',
-  },
+  categoryIconWrap: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
+  categoryTitle: { flex: 1, color: SW.title, fontSize: 24, lineHeight: 29, fontWeight: '700' },
+  questionsCard: { overflow: 'hidden', borderRadius: 24, backgroundColor: BASE.white },
   questionItem: {
     backgroundColor: BASE.white,
   },
-  questionDivider: {
-    borderBottomWidth: 1,
-    borderBottomColor: 'rgba(181, 98, 42, 0.08)',
-  },
-  questionButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: 12,
-    width: '100%',
-    paddingHorizontal: 20,
-    paddingVertical: 20,
-  },
-  questionText: {
-    flex: 1,
-    color: BASE.deepGreen,
-    fontSize: 14,
-    lineHeight: 20,
-    fontWeight: '600',
-  },
+  questionDivider: { borderBottomWidth: 1, borderBottomColor: '#F0E8DA' },
+  questionButton: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, width: '100%', paddingHorizontal: 18, paddingVertical: 18 },
+  questionText: { flex: 1, color: SW.title, fontSize: 17, lineHeight: 23, fontWeight: '600' },
   chevronWrap: {
     width: 20,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  answerWrap: {
-    paddingHorizontal: 20,
-    paddingBottom: 20,
-  },
-  answerText: {
-    color: 'rgba(74, 47, 39, 0.88)',
-    fontSize: 13,
-    lineHeight: 22,
-  },
-  contactCtaCard: {
-    overflow: 'hidden',
-    marginTop: 8,
-    marginBottom: 8,
-    borderRadius: 24,
-    backgroundColor: BASE.deepGreen,
-    paddingHorizontal: 24,
-    paddingVertical: 26,
-    alignItems: 'center',
-    shadowColor: BASE.deepGreen,
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.25,
-    shadowRadius: 24,
-    elevation: 5,
-  },
-  ctaOrbPrimary: {
-    position: 'absolute',
-    top: -34,
-    right: -22,
-    width: 120,
-    height: 120,
-    borderRadius: 60,
-    backgroundColor: 'rgba(181, 98, 42, 0.35)',
-  },
-  ctaOrbSecondary: {
-    position: 'absolute',
-    bottom: -32,
-    left: -18,
-    width: 100,
-    height: 100,
-    borderRadius: 50,
-    backgroundColor: 'rgba(212, 175, 55, 0.18)',
-  },
-  ctaBell: {
-    marginBottom: 16,
-  },
-  ctaTitle: {
-    marginBottom: 8,
-    color: BASE.white,
-    fontSize: 26,
-    fontWeight: '700',
-    textAlign: 'center',
-  },
-  ctaDesc: {
-    marginBottom: 16,
-    color: 'rgba(255,255,255,0.86)',
-    fontSize: 13,
-    lineHeight: 21,
-    textAlign: 'center',
-  },
-  ctaButton: {
-    minWidth: 190,
-    borderRadius: 16,
-    backgroundColor: BASE.white,
-    paddingHorizontal: 24,
-    paddingVertical: 14,
-    shadowColor: '#000000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.1,
-    shadowRadius: 12,
-    elevation: 2,
-  },
-  ctaButtonText: {
-    color: BASE.deepGreen,
-    fontSize: 14,
-    fontWeight: '700',
-    textAlign: 'center',
-  },
+  answerWrap: { paddingHorizontal: 18, paddingBottom: 18 },
+  answerText: { color: SW.cocoa, fontSize: 16, lineHeight: 24 },
+  contactCtaCard: { marginTop: 8, marginBottom: 8, borderRadius: 28, backgroundColor: SW.heroBg, borderWidth: 1, borderColor: SW.heroBorder, padding: 22, alignItems: 'flex-start', gap: 4 },
+  ctaTitle: { color: SW.title, fontSize: 24, lineHeight: 29, fontWeight: '800' },
+  ctaDesc: { marginBottom: 12, color: SW.heroText, fontSize: 15, lineHeight: 22 },
+  ctaButton: { borderRadius: 16, backgroundColor: SW.green, paddingHorizontal: 18, paddingVertical: 12 },
+  ctaButtonText: { color: SW.bg, fontSize: 15, fontWeight: '700' },
   pressed: {
     transform: [{ scale: 0.98 }],
     opacity: 0.92,

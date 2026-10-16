@@ -6,7 +6,7 @@ import SafeAreaView from '../components/SafeAreaView';
 
 import { useApp } from '../context/appcontext';
 import { notify } from '../utils/confirm';
-import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
 
 const COLORS = {
   beige: '#F5F1E6',
@@ -129,13 +129,13 @@ export default function EmergencyScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <BackButton />
-
-        <Text style={styles.eyebrow}>{wo ? 'Jamp ci Senegaal' : 'Urgence Sénégal'}</Text>
-        <Text style={styles.title}>{wo ? 'Ndimbal bu gaaw' : 'Consulter sans attendre'}</Text>
+        <ScreenHeader
+          title={wo ? 'Ndimbal bu gaaw' : 'Consulter sans attendre'}
+          subtitle={wo ? 'Jamp ci Senegaal' : 'Urgence Sénégal'}
+        />
         <Text style={styles.subtitle}>
           {wo
-            ? 'Su la yaram jaaxalee walla xaalis bu metti amee, demal ci structure de santé bu gëna jege walla wooteel numéro urgence.'
+            ? 'Su la yaram jaaxalee walla mbir mu metti amee, demal ci structure de santé bu gëna jege walla wooteel numéro urgence.'
             : 'En cas de danger immédiat ou de symptôme inquiétant, rends-toi dans la structure de santé la plus proche ou appelle un numéro d’urgence.'}
         </Text>
 

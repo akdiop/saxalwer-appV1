@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import SafeAreaView from '../components/SafeAreaView';
 
-import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
 import { colors } from '../constants/colors';
 import { useApp } from '../context/appcontext';
 import { useSeeds } from '../context/SeedsContext';
@@ -56,8 +56,7 @@ export default function TirageScreen() {
 	return (
 		<SafeAreaView style={styles.safeArea}>
 			<ScrollView contentContainerStyle={styles.content}>
-				<BackButton />
-				<Text style={styles.title}>{wo ? 'Bant bu ñuy defe' : 'Tirage au sort'}</Text>
+				<ScreenHeader title={wo ? 'Bant bu ñuy defe' : 'Tirage au sort'} />
 				<Text style={styles.subtitle}>
 					{wo
 						? 'Sa point xam-xam yi dañuy jox la chance. Amunu sa téléphone walla email : su nga bindóo, dinga gis ko fi.'

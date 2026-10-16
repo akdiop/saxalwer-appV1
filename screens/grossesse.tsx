@@ -20,7 +20,7 @@ import { SymptomLogger } from '../components/SymptomLogger';
 import type { ContractionEntry, SymptomEntry } from '../context/appcontext';
 import { useApp } from '../context/appcontext';
 import { countChecklistItems, PREGNANCY_CHECKLISTS, type ChecklistDef } from '../data/pregnancyChecklists';
-import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
 
 const BASE = {
   beige: '#F5F1E6',
@@ -636,11 +636,11 @@ export default function GrossesseScreen() {
     <SafeAreaView style={styles.safe}>
       <ScrollView contentContainerStyle={styles.scroll}>
         <View style={styles.headerRow}>
-          <BackButton />
-          <View style={{ flex: 1 }}>
-            <Text style={styles.title}>{wo ? 'Wottu Gatt Gi' : 'Suivi de Grossesse'}</Text>
-            <Text style={styles.subtitle}>{wo ? 'Sa yoon jëm ci yaayoo' : 'Ton chemin vers la maternité'}</Text>
-          </View>
+          <ScreenHeader
+            style={{ flex: 1 }}
+            title={wo ? 'Wottu gatt gi' : 'Ma grossesse'}
+            subtitle={wo ? 'Sa yoon jëm ci yaayoo' : 'Ton chemin vers la maternité'}
+          />
           <Pressable
             style={styles.settingsBtn}
             onPress={openDueDateModal}

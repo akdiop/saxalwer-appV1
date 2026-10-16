@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Linking, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 
 import AppLockSheet from '../components/AppLockSheet';
+import SoftWordsSheet from '../components/SoftWordsSheet';
 import NotificationCategoryCard, { NotificationFrequency } from '../components/profile/NotificationCategoryCard';
 import SafeAreaView from '../components/SafeAreaView';
 import { colors } from '../constants/colors';
@@ -13,7 +14,8 @@ import { useDataBackup } from '../hooks/useDataBackup';
 import { getAnonUserId } from '../lib/supabase';
 import { shortUserId } from '../utils/shortId';
 import { confirmAction, notify } from '../utils/confirm';
-import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
+import { SOFT_CHOICES } from '../utils/softWords';
 
 type NotifKey = 'cycles' | 'contraception' | 'dailyTip' | 'predictive';
 
@@ -99,6 +101,7 @@ export default function ParametresScreen() {
     toggleOralMode,
     experienceMode,
     setExperienceMode,
+    softWords,
     appLockEnabled,
     notificationPreferences,
     setNotificationPreferences,
@@ -109,6 +112,7 @@ export default function ParametresScreen() {
   const { handleExportData, handleImportData } = useDataBackup(wo);
 
   const [lockOpen, setLockOpen] = useState(false);
+  const [softOpen, setSoftOpen] = useState(false);
   // /parametres?code=1 (suggestion de l'accueil) ouvre directement le code.
   const { code } = useLocalSearchParams<{ code?: string }>();
   useEffect(() => {
@@ -157,11 +161,11 @@ export default function ParametresScreen() {
     <SafeAreaView style={styles.safe}>
       <View style={{ flex: 1 }}>
         <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-          <View style={styles.header}>
-            <BackButton onPress={() => (router.canGoBack() ? router.back() : router.replace('/' as never))} />
-            <Ionicons name="settings-outline" size={24} color={colors.deepGreen} />
-            <Text style={styles.title}>{wo ? 'Paramètres yi' : 'Paramètres'}</Text>
-          </View>
+          <ScreenHeader
+            onBack={() => (router.canGoBack() ? router.back() : router.replace('/' as never))}
+            title={wo ? 'Paramètres yi' : 'Paramètres'}
+            subtitle={wo ? 'Sa app, ci sa yoon' : 'Ton app, à ta façon'}
+          />
 
           <Section title={wo ? 'Sutura ak kaarange' : 'Confidentialité et sécurité'}>
             <Row
@@ -223,6 +227,12 @@ export default function ParametresScreen() {
                   label={wo ? 'Mode woyof' : 'Mode simplifié'}
                 />
               }
+            />
+            <Row
+              icon="leaf-outline"
+              title={wo ? 'Baat yu woyof' : 'Mots doux'}
+              subtitle={SOFT_CHOICES.find((choice) => choice.id === softWords)?.fr ?? ''}
+              onPress={() => setSoftOpen(true)}
             />
             <Row
               icon="headset-outline"
@@ -364,6 +374,7 @@ export default function ParametresScreen() {
         </ScrollView>
 
         <AppLockSheet open={lockOpen} onClose={() => setLockOpen(false)} wo={wo} />
+        <SoftWordsSheet open={softOpen} onClose={() => setSoftOpen(false)} wo={wo} />
       </View>
     </SafeAreaView>
   );

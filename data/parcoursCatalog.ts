@@ -77,22 +77,53 @@ export const PARCOURS_CATALOG: ParcoursEntry[] = [
   },
 ];
 
+// Besoin choisi à l'onboarding → parcours. « Cycle & Règles » seul ne dit
+// rien de douleurs : pas de parcours imposé pour lui.
+const NEED_TO_PARCOURS: Record<string, string> = {
+  'Douleurs & Symptômes': 'regles-douloureuses',
+  Contraception: 'contraception',
+  Fertilité: 'projet-bebe',
+  'Suivi de grossesse': 'grossesse',
+  Ménopause: 'menopause',
+  'Infos ménopause 50+': 'menopause',
+};
+
+export type ParcoursSignals = {
+  lifeSituation: string | null;
+  selectedAge: string | null;
+  pregnancyStatus?: string | null;
+  /** Besoins de l'onboarding, dans l'ordre choisi. */
+  needs?: string[];
+  healthConditions?: string[];
+};
+
 /**
- * Parcours mis en avant sur l'accueil selon la situation de vie (déjà passée
- * par le garde-fou d'âge) et la tranche d'âge. null : rien à recommander.
+ * Parcours mis en avant (accueil, Mes parcours, mode simplifié) : seulement
+ * à partir de ce que l'utilisatrice a dit elle-même. null : rien à proposer.
+ * Ordre : âge (15-17, 50+), situation de grossesse déclarée, puis les besoins
+ * dans l'ordre où elle les a choisis, puis une endométriose déclarée.
  */
-export function recommendedParcours(
-  lifeSituation: string | null,
-  selectedAge: string | null,
-  pregnancyStatus?: string | null
-): ParcoursEntry | null {
+export function recommendedParcours({
+  lifeSituation,
+  selectedAge,
+  pregnancyStatus,
+  needs = [],
+  healthConditions = [],
+}: ParcoursSignals): ParcoursEntry | null {
   const byId = (id: string) => PARCOURS_CATALOG.find((entry) => entry.id === id) ?? null;
   if (selectedAge === '15-17') return byId('premieres-regles');
   if (lifeSituation === 'menopause' || selectedAge === '50+') return byId('menopause');
   if (lifeSituation === 'postpartum' || pregnancyStatus === 'postpartum') return byId('postpartum');
   if (lifeSituation === 'pregnant' || pregnancyStatus === 'pregnant') return byId('grossesse');
-  if (lifeSituation === 'trying') return byId('projet-bebe');
-  if (lifeSituation === 'contraception') return byId('contraception');
-  if (lifeSituation === 'cycles') return byId('regles-douloureuses');
+  for (const need of needs) {
+    const id = NEED_TO_PARCOURS[need];
+    if (id) return byId(id);
+  }
+  // Pas de besoins enregistrés (ancien profil) : la situation de vie choisie.
+  if (needs.length === 0) {
+    if (lifeSituation === 'trying') return byId('projet-bebe');
+    if (lifeSituation === 'contraception') return byId('contraception');
+  }
+  if (healthConditions.includes('endometriosis')) return byId('regles-douloureuses');
   return null;
 }

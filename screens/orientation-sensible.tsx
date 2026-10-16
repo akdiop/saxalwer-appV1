@@ -6,7 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useApp, type SensitiveOrientationLevel } from '../context/appcontext';
 import { newInstanceId, trackEvent } from '../lib/datalab';
-import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
 
 type Step = 1 | 2 | 3 | 4 | 5;
 
@@ -25,8 +25,9 @@ type QuestionBlockProps = {
   descWo?: string;
   options: Choice[];
   value: string | null;
-  onChange: (value: string) => void;
+  onChange: (value: string | null) => void;
   wo: boolean;
+  multiple?: boolean;
 };
 
 const COLORS = {
@@ -147,16 +148,32 @@ function QuestionBlock({
   value,
   onChange,
   wo,
+  multiple = false,
 }: QuestionBlockProps) {
+  // Choix multiples : ids séparés par des virgules dans la même réponse.
+  const selected = multiple ? (value ? value.split(',') : []) : [];
+  const toggle = (id: string) => {
+    const next = selected.includes(id) ? selected.filter((v) => v !== id) : [...selected, id];
+    onChange(next.length ? next.join(',') : null);
+  };
   return (
     <View style={styles.topicBlock}>
       <Text style={styles.topicTitle}>{wo ? titleWo : titleFr}</Text>
       {descFr || descWo ? <Text style={styles.topicDesc}>{wo ? descWo : descFr}</Text> : null}
+      {multiple ? (
+        <Text style={styles.topicHint}>{wo ? 'Mën nga tànn lu ëpp benn.' : 'Plusieurs choix possibles.'}</Text>
+      ) : null}
       <View style={styles.grid}>
         {options.map((item) => {
-          const active = value === item.id;
+          const active = multiple ? selected.includes(item.id) : value === item.id;
           return (
-            <Pressable key={item.id} style={[styles.choice, active && styles.choiceActive]} onPress={() => onChange(item.id)}>
+            <Pressable
+              key={item.id}
+              style={[styles.choice, active && styles.choiceActive]}
+              onPress={() => (multiple ? toggle(item.id) : onChange(item.id))}
+              accessibilityRole={multiple ? 'checkbox' : 'radio'}
+              accessibilityState={multiple ? { checked: active } : { selected: active }}
+            >
               <ChoiceIcon item={item} />
               <Text style={[styles.choiceText, active && styles.choiceTextActive]}>{wo ? item.wo : item.fr}</Text>
             </Pressable>
@@ -304,6 +321,11 @@ export default function OrientationSensiblePage() {
   const wo = language === 'wo';
 
   const [step, setStep] = React.useState<Step>(1);
+  // Nouvelle étape : on repart du haut de la page.
+  const scrollRef = React.useRef<ScrollView>(null);
+  React.useEffect(() => {
+    scrollRef.current?.scrollTo({ y: 0, animated: false });
+  }, [step]);
   const [mood, setMood] = React.useState<string | null>(null);
   const [taboos, setTaboos] = React.useState<string | null>(null);
   const [judgment, setJudgment] = React.useState<string | null>(null);
@@ -365,18 +387,12 @@ export default function OrientationSensiblePage() {
 
   return (
     <SafeAreaView style={styles.safe}>
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <View style={styles.header}>
-          {step < 5 ? (
-            <BackButton onPress={() => (step === 1 ? router.back() : setStep((step - 1) as Step))} />
-          ) : null}
-          <View style={{ flex: 1 }}>
-            <Text style={styles.title}>{wo ? 'Jubluwaay bu nëbbu' : 'Orientation sensible'}</Text>
-            <Text style={styles.subtitle}>
-              {step < 5 ? (wo ? `Etape ${step}/4` : `Étape ${step}/4`) : (wo ? 'Jeexal' : 'Terminé')}
-            </Text>
-          </View>
-        </View>
+      <ScrollView ref={scrollRef} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+        <ScreenHeader
+          onBack={step < 5 ? () => (step === 1 ? router.back() : setStep((step - 1) as Step)) : null}
+          title={wo ? 'Jubluwaay bu nëbbu' : 'Orientation sensible'}
+          subtitle={step < 5 ? (wo ? `Etape ${step}/4` : `Étape ${step}/4`) : (wo ? 'Jeexal' : 'Terminé')}
+        />
 
         {step < 5 ? (
         <>
@@ -548,7 +564,7 @@ export default function OrientationSensiblePage() {
         {step === 4 ? (
           <View style={[styles.section, discreteMode && styles.blurred]}>
             <Text style={styles.sectionTitle}>
-              {wo ? 'Bu consultation mën a am, ci ban xaalis nga mën a agsi fa ?' : 'Quand une consultation devient possible, dans quelles conditions peux-tu vraiment y accéder ?'}
+              {wo ? 'Bu consultation mën a am, ci ban anam nga mën a agsi fa ?' : 'Quand une consultation devient possible, dans quelles conditions peux-tu vraiment y accéder ?'}
             </Text>
             <Text style={styles.sectionDesc}>
               {wo ? 'Lii dafa xool accès bi ci boppam: ndax am na ndigël, ndax man nga wax ci sutura, ak ban ndimbal nga gëna soxla' : 'On regarde ici l’accès autorisé à la consultation, la possibilité de parler en privé avec le personnel de santé, et le type d’appui qui t’aiderait le plus'}
@@ -582,6 +598,7 @@ export default function OrientationSensiblePage() {
               value={access}
               onChange={setAccess}
               wo={wo}
+              multiple
             />
 
             <Pressable style={[styles.nextBtn, !canSubmit && styles.nextBtnDisabled]} onPress={submit}>
@@ -690,6 +707,7 @@ const styles = StyleSheet.create({
   topicBlock: { gap: 8 },
   topicTitle: { fontSize: 13, fontWeight: '700', color: COLORS.copper },
   topicDesc: { fontSize: 12, color: 'rgba(74,47,39,0.72)', lineHeight: 18 },
+  topicHint: { fontSize: 12, fontWeight: '700', color: COLORS.deepGreen },
   grid: { gap: 8 },
   choice: {
     borderRadius: 12,

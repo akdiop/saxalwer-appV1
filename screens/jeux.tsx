@@ -3,7 +3,7 @@ import { useRouter } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import SafeAreaView from '../components/SafeAreaView';
 
-import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
 import { colors } from '../constants/colors';
 import { useApp } from '../context/appcontext';
 import { GLOSSARY } from '../data/glossary';
@@ -71,8 +71,7 @@ export default function JeuxScreen() {
 	return (
 		<SafeAreaView style={styles.safeArea}>
 			<ScrollView contentContainerStyle={styles.content}>
-				<BackButton />
-				<Text style={styles.title}>{wo ? 'Fell yi' : 'Jeux'}</Text>
+				<ScreenHeader title={wo ? 'Fell yi' : 'Jeux'} />
 				<Text style={styles.subtitle}>
 					{wo
 						? 'Jàng ci lu neex, ci sa yoon.'

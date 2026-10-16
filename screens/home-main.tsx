@@ -25,6 +25,7 @@ import { setPendingGlossaryTerm } from '../utils/pendingGlossaryTerm';
 import { getSituationTheme } from '../utils/situationAdaptation';
 import { getContextualMessage } from '../utils/situationMessages';
 import { speak as speakFluent, stopSpeech } from '../utils/speech';
+import { useSoftWords } from '../hooks/useSoftWords';
 
 const BASE = {
   beige: '#F5F1E6',
@@ -452,10 +453,9 @@ function getNeedsShortcuts(lifeSituation: string | null, pregnancyStatus?: strin
     case 'cycles':
       return [
         { key: 'cycle', label: wo ? 'Xam sama cycle' : 'Comprendre mon cycle', icon: 'moon-waning-crescent' as const, route: '/bibliotheque/25' },
-        // Recherche par tag "Douleurs" trop large (remonte allaitement,
-        // fibromes...) : renvoie directement vers la fiche dédiée aux
-        // douleurs de règles/pelviennes.
-        { key: 'douleurs', label: wo ? 'Metit yu weer' : 'Douleurs de règles', icon: 'lightning-bolt-outline' as const, route: '/parcours-regles-douloureuses' },
+        // « Cycle & Règles » ne dit rien de douleurs : suivi plutôt que
+        // parcours douleur (proposé seulement si elle les a déclarées).
+        { key: 'suivi', label: wo ? 'Topp sama weer' : 'Suivre mon cycle', icon: 'calendar-heart' as const, route: '/suivi' },
       ];
     case 'contraception':
       return [
@@ -676,6 +676,7 @@ export default function HomeMainScreen() {
   // Mode simplifié : mêmes rubriques, éléments agrandis, sections redondantes
   // avec l'accès rapide masquées.
   const guided = experienceMode === 'guide';
+  const soft = useSoftWords();
 
   // Accès rapide vide tant que l'utilisatrice n'a rien choisi : une carte
   // l'invite à choisir ses raccourcis. Le mode simplifié garde des raccourcis
@@ -687,7 +688,13 @@ export default function HomeMainScreen() {
         ? getDefaultQuickAccess(effectiveLifeSituation)
         : [];
 
-  const recommendedModule = recommendedParcours(effectiveLifeSituation, selectedAge, userProfile.pregnancyStatus);
+  const recommendedModule = recommendedParcours({
+    lifeSituation: effectiveLifeSituation,
+    selectedAge,
+    pregnancyStatus: userProfile.pregnancyStatus,
+    needs: selectedNeeds,
+    healthConditions: userProfile.healthConditions,
+  });
 
   const greetingName = firstName(userProfile.name);
   const greetingPrefix =
@@ -1138,10 +1145,10 @@ export default function HomeMainScreen() {
             </View>
             <View style={{ flex: 1 }}>
               <Text style={styles.communityBannerTitle}>
-                {language === 'wo' ? recommendedModule.wo : recommendedModule.fr}
+                {language === 'wo' ? recommendedModule.wo : soft(recommendedModule.fr)}
               </Text>
               <Text style={styles.communityBannerText}>
-                {language === 'wo' ? recommendedModule.descWo : recommendedModule.descFr}
+                {language === 'wo' ? recommendedModule.descWo : soft(recommendedModule.descFr)}
               </Text>
             </View>
             <MaterialCommunityIcons name="chevron-right" size={22} color={BASE.copper} />

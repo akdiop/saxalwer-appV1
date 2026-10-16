@@ -36,6 +36,7 @@ import {
   trackEvent,
 } from '../lib/datalab';
 import { confirmAction } from '../utils/confirm';
+import { softenArticle } from '../utils/softWords';
 import { saveMyFiche } from '../utils/myFiches';
 import { hasMythMarkers, splitMythMarkers } from '../utils/mythMarkers';
 import { getFicheHighlight } from '../data/ficheHighlights';
@@ -200,6 +201,7 @@ export default function ArticleDetailScreen() {
     personalization,
     appOpenCount,
     userProfile,
+    softWords,
   } = useApp();
   // Lecture vocale phrase par phrase : pause et reprise là où on s'est arrêté
   // (utils/speechReader.ts), au lieu de repartir du début à chaque fois.
@@ -241,7 +243,14 @@ export default function ArticleDetailScreen() {
   };
 
   const articleId = Number(params.id);
-  const article = ARTICLES.find((a) => a.id === articleId);
+  const rawArticle = ARTICLES.find((a) => a.id === articleId);
+  // Mode « Mots doux » (français) : texte adouci, texte exact à un appui.
+  const [showExactWords, setShowExactWords] = useState(false);
+  const softActive = !!rawArticle && language !== 'wo' && softWords !== 'vrai';
+  const article = useMemo(
+    () => (rawArticle && softActive && !showExactWords ? softenArticle(rawArticle, softWords) : rawArticle),
+    [rawArticle, softActive, showExactWords, softWords]
+  );
   const wo = language === 'wo';
 
   // Deep-link depuis « Votre prochain pas » (ex. ?focus=consultationPrep) :
@@ -684,6 +693,22 @@ export default function ArticleDetailScreen() {
             {wo ? 'Sos sama fiche synthétique' : 'Créer ma fiche synthétique'}
           </Text>
         </Pressable>
+
+        {softActive ? (
+          <Pressable
+            onPress={() => setShowExactWords((v) => !v)}
+            style={styles.softBanner}
+            accessibilityRole="button"
+          >
+            <Ionicons name={showExactWords ? 'leaf-outline' : 'text-outline'} size={16} color="#1A3C34" />
+            <Text style={styles.softBannerText}>
+              {showExactWords ? 'Texte exact affiché' : 'Version mots doux'}
+            </Text>
+            <Text style={styles.softBannerAction}>
+              {showExactWords ? 'Revenir aux mots doux' : 'Voir le texte exact'}
+            </Text>
+          </Pressable>
+        ) : null}
 
         <View style={styles.articleCard}>
           {article.content.map((section, index) => {
@@ -1264,6 +1289,19 @@ const styles = StyleSheet.create({
   headingSpaced: {
     marginTop: 18,
   },
+  softBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: 8,
+    marginBottom: 12,
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+    borderRadius: 14,
+    backgroundColor: '#E8F0EB',
+  },
+  softBannerText: { flex: 1, fontSize: 14, fontWeight: '700', color: '#1A3C34' },
+  softBannerAction: { fontSize: 14, fontWeight: '700', color: '#A65D40' },
   paragraphText: {
     fontSize: 16,
     lineHeight: 28,

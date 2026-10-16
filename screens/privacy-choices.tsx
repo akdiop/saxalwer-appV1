@@ -15,7 +15,7 @@ import {
 } from '../lib/datalab';
 import { confirmAction } from '../utils/confirm';
 import { isPolicyConsentActive, loadPolicyConsent, setPolicyConsent, type PolicyConsent } from '../utils/policyConsent';
-import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
 
 // Textes wolof : à faire relire par une locutrice native avant diffusion large.
 const T = {
@@ -33,8 +33,8 @@ const T = {
   readPolicy: { fr: 'Lire la politique de confidentialité', wo: 'Jàng politig sutura' },
   chatbotTitle: { fr: 'Assistante IA', wo: 'Ndimbal IA' },
   chatbotBody: {
-    fr: "Quand tu écris à l'assistante, ton message, les derniers échanges de la conversation et des éléments de ton profil (étape de vie, tranche d'âge, contraception, grossesse, conditions de santé et foi si tu les as indiquées) sont envoyés à un service d'intelligence artificielle externe pour préparer la réponse. Les numéros de téléphone et adresses e-mail sont masqués avant l'envoi. Sans ton accord, l'assistante ne reçoit rien.",
-    wo: 'Bu nga bindee ndimbal bi, sa bataaxal, waxtaan yi mujj ak yenn xibaar ci sa profil (sa jamono, sa at, contraception, gàtt, sa wér-gi-yaram ak sa diine su nga leen indi) dañu leen yónnee ci benn service intelligence artificielle bu biti ngir waajal tontu bi. Nimero telefon ak adres e-mail dañu leen nëbb balaa ñu yónnee. Su nangoowul, ndimbal bi du jot dara.',
+    fr: "Quand tu écris à l'assistante, ton message, les derniers échanges de la conversation, ton étape de vie (par exemple grossesse ou ménopause), le mode discret et tes préférences de langage (niveau, ton, façon de parler) sont envoyés à un service d'intelligence artificielle externe pour préparer la réponse. Ton profil de santé (contraception, conditions de santé, foi) et ton questionnaire restent sur ton téléphone. Les numéros de téléphone et adresses e-mail sont masqués avant l'envoi. Sans ton accord, l'assistante ne reçoit rien.",
+    wo: 'Bu nga bindee ndimbal bi, sa bataaxal, waxtaan yi mujj, sa jamono ci dund (misaal gàtt walla ménopause), mode nëbbu bi ak ni nga bëgg ñu wax ak yaw dañu leen yónnee ci benn service intelligence artificielle bu biti ngir waajal tontu bi. Sa profil wér-gu-yaram (contraception, wér-gi-yaram, diine) ak sa tontu yi ñu ngi des ci sa telefon. Nimero telefon ak adres e-mail dañu leen nëbb balaa ñu yónnee. Su nangoowul, ndimbal bi du jot dara.',
   },
   chatbotGranted: { fr: 'Accord donné', wo: 'Nangu nga' },
   chatbotNotGranted: {
@@ -149,10 +149,7 @@ export default function PrivacyChoicesScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content}>
-        <View style={styles.header}>
-          <BackButton />
-          <Text style={styles.title}>{t(T.title)}</Text>
-        </View>
+        <ScreenHeader title={t(T.title)} />
         <Text style={styles.intro}>{t(T.intro)}</Text>
 
         <View style={styles.card}>

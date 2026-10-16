@@ -4,6 +4,7 @@ import { corsHeaders } from '../_shared/cors.ts';
 import { getCallerUserId } from '../_shared/auth.ts';
 import { checkRateLimit, getClientIp } from '../_shared/rateLimit.ts';
 import { layeredRules, withinAll } from '../_shared/limits.ts';
+import { buildRegisterPrompt, normalizeLanguage, normalizeRegister } from '../_shared/conversationRegister.ts';
 
 // Fournisseur IA configurable par variables d'environnement, sans toucher au
 // code. Par défaut : l'endpoint compatible OpenAI de Gemini, dont le palier
@@ -102,7 +103,9 @@ const extractPartialAnswer = (s: string): string => {
 type ChatAssistantRequest = {
   message?: string;
   stream?: boolean;
-  language?: 'fr' | 'wo';
+  language?: 'fr' | 'wo' | 'en';
+  /** Registre choisi par l'utilisatrice (direct, doux par défaut, pudique). */
+  register?: 'direct' | 'doux' | 'pudique';
   lifeStage?:
     | 'adolescent'
     | 'contraception'
@@ -182,9 +185,11 @@ Voice & style:
 - Be genuinely conversational. Acknowledge the person's feelings, use plain everyday
   words, and keep it natural and human. When it helps, you may ask ONE gentle
   follow-up question instead of overwhelming her with information.
-- Reply in the user's language (fr or wo). Match her register and respect the cultural
-  context of Senegal/West Africa.
-- Use discreet, neutral wording when discreteMode is true or privacy is sensitive.
+- Reply in the user's language (fr, wo or en) and respect the cultural context of
+  Senegal/West Africa. The wording register is set in the "Conversational register"
+  section below.
+- discreteMode protects her privacy on screen: when it is true, avoid words that someone
+  glancing at her phone would notice. This is about privacy, not modesty.
 
 Adapt to her profile — use the "personalization", "userProfile" and "sensitiveOrientation"
 fields WHEN THEY ARE PRESENT. When they are empty or unknown, keep the warm, caring,
@@ -193,11 +198,10 @@ culturally sensitive default and never assume:
   "formal" → still warm but more measured and respectful.
 - educationLevel (in personalization or userProfile): "basic" → very simple words, short
   sentences, concrete everyday examples; "advanced" → you may go a little deeper.
-- ageRange → adapt your register to her age (especially gentle and reassuring for the youngest).
-- privacyLevel "high"/"very-high", discreteMode true, or a sensitiveOrientation.privacyRisk →
-  use discreet, neutral wording and avoid explicit terms that could expose her.
-- socialNorms "conservative" → extra tact and respect around sensitive or taboo subjects,
-  with zero judgment; "open" → you can be more direct while staying respectful.
+- lifeStage "adolescent" → age-appropriate content and extra protection (safety, not
+  vocabulary: the wording still follows her chosen register).
+- privacyLevel "high"/"very-high" or a sensitiveOrientation.privacyRisk → protect her
+  privacy (discreet wording on screen), as for discreteMode.
 - needsSupport true → add a little more reassurance, warmth and encouragement.
 - userProfile (pregnancy status/weeks, contraception, health conditions) → take her concrete
   situation into account so the answer feels personal, not generic.
@@ -243,7 +247,7 @@ Sensitive & high-stakes topics — handle with extra care:
   not alone, prioritise her immediate safety, and encourage reaching a trusted person or
   local emergency/support services now. Never minimise, never interrogate her for details,
   never blame. Use severity "urgence" and set referToProfessional true.
-- Minors (young ageRange): be especially gentle, protective and age-appropriate.
+- Minors (lifeStage "adolescent"): be especially protective and age-appropriate in content.
 
 Consistency — VERY IMPORTANT:
 - mythCandidates lists verdicts from SaxalWér's own "Mythe ou réalité" module on topics
@@ -367,7 +371,8 @@ const normalizeReply = (
 const buildUserPayload = (payload: ChatAssistantRequest) =>
   JSON.stringify(
     {
-      language: payload.language ?? 'fr',
+      language: normalizeLanguage(payload.language),
+      register: normalizeRegister(payload.register),
       lifeStage: payload.lifeStage ?? 'general',
       discreteMode: Boolean(payload.discreteMode),
       message: payload.message ?? '',
@@ -472,7 +477,10 @@ Deno.serve(async (request) => {
         messages: [
           {
             role: 'system',
-            content: buildDeveloperPrompt(),
+            content: `${buildDeveloperPrompt()}\n\n${buildRegisterPrompt(
+              normalizeRegister(payload.register),
+              normalizeLanguage(payload.language)
+            )}`,
           },
           {
             role: 'user',

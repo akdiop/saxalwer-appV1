@@ -4,7 +4,7 @@ import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import SafeAreaView from '../components/SafeAreaView';
 
-import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
 import VoiceNotes from '../components/VoiceNotes';
 import { colors } from '../constants/colors';
 import { useActionTracking } from '../context/ActionTrackingContext';
@@ -55,8 +55,7 @@ export default function MaConsultationScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-        <BackButton />
-        <Text style={styles.title}>{wo ? 'Sama consultation' : 'Ma consultation'}</Text>
+        <ScreenHeader title={wo ? 'Sama consultation' : 'Ma consultation'} />
         <Text style={styles.subtitle}>
           {wo
             ? 'Bala ngay dem, su nga demul, walla ginnaaw consultation bi : ci sa yoon. Lépp dafay des ci sa téléphone, nëbbu.'

@@ -5,7 +5,7 @@ import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from
 import SafeAreaView from '../components/SafeAreaView';
 
 import AchievementsSection from '../components/AchievementsSection';
-import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
 import { colors } from '../constants/colors';
 import { useApp } from '../context/appcontext';
 import { useSeeds } from '../context/SeedsContext';
@@ -37,8 +37,7 @@ export default function GrainesScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content}>
-        <BackButton />
-        <Text style={styles.title}>{wo ? 'Sama jiwu' : 'Mes graines'}</Text>
+        <ScreenHeader title={wo ? 'Sama jiwu' : 'Mes graines'} />
         <GrainesBody />
       </ScrollView>
     </SafeAreaView>
@@ -166,6 +165,18 @@ export function GrainesBody() {
             </Text>
           )}
         </Pressable>
+        {/* Bouton grisé : on dit pourquoi. */}
+        {draw && !busy && !canBuy && !message ? (
+          <Text style={styles.message}>
+            {tickets >= MAX_TICKETS_PER_DRAW
+              ? wo
+                ? 'Am nga lepp ticket yi mën a am ci bant bii.'
+                : 'Tu as déjà le maximum de tickets pour ce tirage.'
+              : wo
+                ? `Soxla nga ${TICKET_COST - seeds.balance} jiwu ngir weccee.`
+                : `Il te faut encore ${TICKET_COST - seeds.balance} graines pour échanger.`}
+          </Text>
+        ) : null}
         {message ? <Text style={styles.message}>{message}</Text> : null}
         <Text style={styles.prizes}>
           {wo

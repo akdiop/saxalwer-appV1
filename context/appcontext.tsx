@@ -18,6 +18,8 @@ import { TRUSTED_CONTACTS_KEY } from '@/utils/trustedContacts';
 import { POLICY_CONSENT_KEY } from '@/utils/policyConsent';
 import { deleteAllVoiceNotes } from '@/utils/voiceNotes';
 import * as ExpoCrypto from 'expo-crypto';
+import type { SoftChoice } from '@/utils/softWords';
+import type { ConversationRegister } from '../supabase/functions/_shared/conversationRegister';
 import {
 	NO_ATTEMPTS,
 	hashLockCode,
@@ -217,6 +219,8 @@ export interface CycleData {
 	cycleLength: number;
 	periodLength: number;
 	pillTracking: boolean;
+	/** « Non, ça ne me concerne pas » sur l'onglet Contraception du suivi. */
+	contraceptionDeclined?: boolean;
 	pillLogs: Record<string, PillLog>;
 	dailyLogs: Record<string, DailyLog>;
 	periodDates: string[];
@@ -277,6 +281,10 @@ export interface AppState {
 	discreteModeManual: boolean | null; // null = auto, true/false = manuel
 	quickHideActive: boolean;
 	quickHideRequireCode: boolean;
+	/** Mode « Mots doux » : expression choisie à la place de « règles » (utils/softWords). */
+	softWords: SoftChoice;
+	/** Registre de l'assistante : préférence de conversation, jamais déduite. */
+	chatRegister: ConversationRegister;
 	biometricUnlockEnabled: boolean;
 	mythsAnswered: number[];
 	fichesRead: number[];
@@ -306,10 +314,21 @@ export interface AppContextType extends AppState {
 	setNeeds: (needs: string[]) => void;
 	setGoals: (goals: GoalId[]) => void;
 	setLifeSituation: (situation: LifeSituation) => void;
+	/**
+	 * Activer : propose de créer un code s'il n'y en a pas.
+	 * Désactiver : demande le code s'il existe (components/DiscreteModeGate).
+	 */
 	toggleDiscreteMode: () => void;
+	/** Demande en cours pour le mode discret, affichée par DiscreteModeGate. */
+	discreteGate: 'offer-code' | 'verify' | null;
+	closeDiscreteGate: () => void;
+	/** Change le mode discret sans passer par le code (après vérification). */
+	setDiscreteModeDirect: (value: boolean) => void;
 	toggleOralMode: () => void;
 	setQuickHideActive: (active: boolean) => void;
 	setQuickHideRequireCode: (value: boolean) => void;
+	setSoftWords: (choice: SoftChoice) => void;
+	setChatRegister: (register: ConversationRegister) => void;
 	/** Vérifie le code (soumis à la limitation des essais). */
 	verifyAppLockCode: (code: string) => Promise<boolean>;
 	recordMythAnswer: (id: number) => void;
@@ -493,6 +512,8 @@ const defaultState: AppState = {
 	discreteModeManual: null, // null = auto, true/false = manuel
 	quickHideActive: false,
 	quickHideRequireCode: false,
+	softWords: 'vrai',
+	chatRegister: 'doux',
 	biometricUnlockEnabled: false,
 	mythsAnswered: [],
 	fichesRead: [],
@@ -1127,21 +1148,29 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 	const setGoals = (goals: GoalId[]) => setState((prev) => ({ ...prev, selectedGoals: goals }));
 	const setLifeSituation = (situation: LifeSituation) =>
 		setState((prev) => ({ ...prev, lifeSituation: situation }));
+	const [discreteGate, setDiscreteGate] = React.useState<'offer-code' | 'verify' | null>(null);
+	const setDiscreteModeDirect = React.useCallback((value: boolean) => {
+		if (value) trackEvent('app_mode_discret_enabled', {});
+		setState((prev) => ({ ...prev, discreteMode: value, discreteModeManual: value }));
+	}, []);
 	const toggleDiscreteMode = React.useCallback(() => {
-		if (!state.discreteMode) trackEvent('app_mode_discret_enabled', {});
-		setState((prev) => {
-			const nextDiscreteMode = !prev.discreteMode;
-
-			return {
-				...prev,
-				discreteMode: nextDiscreteMode,
-				discreteModeManual: nextDiscreteMode,
-			};
-		});
-	}, [state.discreteMode]);
+		if (!state.discreteMode) {
+			setDiscreteModeDirect(true);
+			// Sans code, n'importe qui pourrait le désactiver : on propose d'en créer un.
+			if (!appLockEnabled) setDiscreteGate('offer-code');
+			return;
+		}
+		// Seule la personne qui connaît le code peut lever le mode discret.
+		if (appLockEnabled) setDiscreteGate('verify');
+		else setDiscreteModeDirect(false);
+	}, [state.discreteMode, appLockEnabled, setDiscreteModeDirect]);
+	const closeDiscreteGate = React.useCallback(() => setDiscreteGate(null), []);
 	const toggleOralMode = () => setState((prev) => ({ ...prev, oralMode: !prev.oralMode }));
 	const setQuickHideActive = (active: boolean) =>
 		setState((prev) => ({ ...prev, quickHideActive: active }));
+	const setChatRegister = (register: ConversationRegister) =>
+		setState((prev) => ({ ...prev, chatRegister: register }));
+	const setSoftWords = (choice: SoftChoice) => setState((prev) => ({ ...prev, softWords: choice }));
 	const setQuickHideRequireCode = (value: boolean) =>
 		setState((prev) => ({ ...prev, quickHideRequireCode: value }));
 	// Chaque nouvelle réponse de quiz rapporte des graines (une fois par question, plafond par jour).
@@ -1602,6 +1631,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			setGoals,
 			setLifeSituation,
 			toggleDiscreteMode,
+			discreteGate,
+			closeDiscreteGate,
+			setDiscreteModeDirect,
 			toggleOralMode,
 			completeOnboarding,
 			resetOnboarding,
@@ -1682,6 +1714,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 				setState((prev) => ({ ...prev, biometricUnlockEnabled: !prev.biometricUnlockEnabled })),
 			setQuickHideActive,
 			setQuickHideRequireCode,
+			setSoftWords,
+			setChatRegister,
 			verifyAppLockCode: checkLockCode,
 			recordMythAnswer,
 			recordFicheRead,
@@ -1695,7 +1729,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			blockCommunityUser,
 			unblockCommunityUser,
 		}),
-		[state, isLoaded, toggleDiscreteMode, markRoomSeen, unreadCount, isFavorite, resetAppState, restoreFromBackup, networkStatus, refreshNetworkStatus, appLockEnabled, appLockReady, isAppLocked, lockAttempts, checkLockCode, saveLockAttempts, knowledgeScore]
+		[state, isLoaded, toggleDiscreteMode, discreteGate, closeDiscreteGate, setDiscreteModeDirect, markRoomSeen, unreadCount, isFavorite, resetAppState, restoreFromBackup, networkStatus, refreshNetworkStatus, appLockEnabled, appLockReady, isAppLocked, lockAttempts, checkLockCode, saveLockAttempts, knowledgeScore]
 	);
 
 	return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

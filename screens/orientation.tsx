@@ -5,7 +5,8 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useApp } from '../context/appcontext';
 import { newInstanceId, trackEvent } from '../lib/datalab';
-import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
+import { SW, SwHero } from '../components/ui/SamaWer';
 
 type SectionId = 'profil' | 'sante' | 'habitudes' | 'relationnel' | 'priorites';
 
@@ -152,6 +153,11 @@ export default function OrientationPage() {
   const hasPrefill = isOnboarded && Object.keys(prefilledAnswers).length > 0;
 
   const [currentIndex, setCurrentIndex] = React.useState(0);
+  // Question suivante : on repart du haut de la page.
+  const scrollRef = React.useRef<ScrollView>(null);
+  React.useEffect(() => {
+    scrollRef.current?.scrollTo({ y: 0, animated: false });
+  }, [currentIndex]);
   const [answers, setAnswers] = React.useState<Record<string, string>>(() =>
     isOnboarded ? { ...prefilledAnswers } : {}
   );
@@ -264,14 +270,12 @@ export default function OrientationPage() {
 
   return (
     <SafeAreaView style={styles.safe}>
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <View style={styles.header}>
-          <BackButton onPress={back} />
-          <View style={{ flex: 1 }}>
-            <Text style={styles.title}>{wo ? 'Jubluwaay' : 'Orientation'}</Text>
-            <Text style={styles.subtitle}>{wo ? `${completion}% jeex` : `${completion}% complété`}</Text>
-          </View>
-        </View>
+      <ScrollView ref={scrollRef} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+        <ScreenHeader
+          onBack={back}
+          title={wo ? 'Jubluwaay' : 'Orientation'}
+          subtitle={wo ? `${completion}% jeex` : `${completion}% complété`}
+        />
 
         <View style={styles.progressWrap}>
           <View style={[styles.progressInner, { width: `${completion}%` }]} />
@@ -303,8 +307,13 @@ export default function OrientationPage() {
           })}
         </View>
 
+        <SwHero
+          style={styles.questionHero}
+          label={wo ? `Laaj ${currentIndex + 1}` : `Question ${currentIndex + 1}`}
+          title={wo ? current.wo : current.fr}
+          titleSize={24}
+        />
         <View style={styles.card}>
-          <Text style={styles.question}>{wo ? current.wo : current.fr}</Text>
           <View style={styles.options}>
             {current.options.map((opt) => {
               const active = currentValue === opt.id;
@@ -329,119 +338,31 @@ export default function OrientationPage() {
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: COLORS.bg },
-  content: { padding: 22, paddingBottom: 110 },
-  header: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 12 },
-  backBtn: {
-    width: 40,
-    height: 40,
-    borderRadius: 12,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: 'rgba(0,0,0,0.05)',
-  },
-  title: { fontSize: 28, fontWeight: '700', color: COLORS.deepGreen },
-  subtitle: { fontSize: 12, color: 'rgba(74,47,39,0.72)', marginTop: 2 },
-  progressWrap: {
-    height: 8,
-    borderRadius: 99,
-    backgroundColor: '#E4ECE8',
-    overflow: 'hidden',
-    marginBottom: 12,
-  },
-  progressInner: { height: '100%', backgroundColor: COLORS.deepGreen },
-  prefillBanner: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    backgroundColor: '#E8F0EB',
-    borderRadius: 12,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    marginBottom: 12,
-  },
-  prefillText: { flex: 1, fontSize: 12, color: COLORS.deepGreen, lineHeight: 17 },
-  sectionsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 7, marginBottom: 14 },
-  sectionBadge: {
-    borderRadius: 99,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    backgroundColor: '#EEF3F0',
-  },
-  sectionBadgeActive: { backgroundColor: '#F4E2D6' },
-  sectionBadgeDone: { borderWidth: 1, borderColor: 'rgba(26,60,52,0.35)' },
-  sectionBadgeText: { fontSize: 11, color: 'rgba(26,60,52,0.75)' },
-  sectionBadgeTextActive: { color: COLORS.copper, fontWeight: '700' },
-  card: {
-    backgroundColor: '#fff',
-    borderRadius: 18,
-    borderWidth: 1,
-    borderColor: 'rgba(0,0,0,0.05)',
-    padding: 16,
-    marginBottom: 14,
-  },
-  question: { fontSize: 18, fontWeight: '700', color: COLORS.deepGreen, marginBottom: 12, lineHeight: 25 },
-  options: { gap: 9 },
-  option: {
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: 'rgba(26,60,52,0.12)',
-    backgroundColor: '#F4F7F5',
-    paddingHorizontal: 12,
-    paddingVertical: 11,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  optionActive: {
-    borderColor: 'rgba(181,98,42,0.55)',
-    backgroundColor: '#F8E8DE',
-  },
-  optionText: { fontSize: 14, color: COLORS.deepGreen, fontWeight: '600' },
-  optionTextActive: { color: COLORS.copper },
-  nextBtn: {
-    borderRadius: 12,
-    backgroundColor: COLORS.deepGreen,
-    paddingVertical: 12,
-    alignItems: 'center',
-    justifyContent: 'center',
-    flexDirection: 'row',
-    gap: 6,
-  },
+  content: { padding: 20, paddingBottom: 110 },
+  progressWrap: { height: 8, borderRadius: 4, backgroundColor: SW.track, overflow: 'hidden', marginTop: 14, marginBottom: 14 },
+  progressInner: { height: '100%', backgroundColor: SW.copper },
+  prefillBanner: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: SW.white, borderRadius: 20, paddingHorizontal: 16, paddingVertical: 14, marginBottom: 14 },
+  prefillText: { flex: 1, fontSize: 15, color: SW.cocoa, lineHeight: 21 },
+  sectionsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 14 },
+  sectionBadge: { borderRadius: 14, paddingHorizontal: 12, paddingVertical: 6, backgroundColor: SW.chipBg },
+  sectionBadgeActive: { backgroundColor: SW.green },
+  sectionBadgeDone: { borderWidth: 1, borderColor: 'rgba(74,47,39,0.35)' },
+  sectionBadgeText: { fontSize: 14, color: SW.cocoa, fontWeight: '600' },
+  sectionBadgeTextActive: { color: SW.white, fontWeight: '700' },
+  card: { backgroundColor: SW.white, borderRadius: 24, overflow: 'hidden', marginBottom: 16 },
+  questionHero: { marginBottom: 12 },
+  options: {},
+  option: { borderBottomWidth: 1, borderBottomColor: '#F0E8DA', paddingHorizontal: 18, paddingVertical: 16, minHeight: 52, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  optionActive: { backgroundColor: SW.iconWarmBg },
+  optionText: { fontSize: 17, color: SW.title, fontWeight: '600' },
+  optionTextActive: { color: SW.copper, fontWeight: '700' },
+  nextBtn: { borderRadius: 18, backgroundColor: SW.green, paddingVertical: 16, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 6 },
   nextBtnDisabled: { opacity: 0.45 },
-  nextText: { color: '#fff', fontSize: 14, fontWeight: '700' },
-  resultCard: {
-    backgroundColor: '#fff',
-    borderRadius: 18,
-    borderWidth: 1,
-    borderColor: 'rgba(0,0,0,0.05)',
-    padding: 20,
-    marginBottom: 16,
-    alignItems: 'center',
-    gap: 10,
-  },
-  resultIconWrap: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: 'rgba(26,60,52,0.1)',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 4,
-  },
-  resultTitle: {
-    fontSize: 18,
-    fontWeight: '700',
-    color: COLORS.deepGreen,
-    textAlign: 'center',
-  },
-  resultLead: {
-    fontSize: 14,
-    lineHeight: 21,
-    color: COLORS.cocoa,
-    textAlign: 'center',
-  },
+  nextText: { color: '#fff', fontSize: 17, fontWeight: '700' },
+  resultCard: { backgroundColor: SW.heroBg, borderRadius: 28, borderWidth: 1, borderColor: SW.heroBorder, padding: 22, marginBottom: 16, alignItems: 'center', gap: 10 },
+  resultIconWrap: { width: 44, height: 44, borderRadius: 22, backgroundColor: SW.white, alignItems: 'center', justifyContent: 'center', marginBottom: 4 },
+  resultTitle: { fontSize: 24, lineHeight: 29, fontWeight: '800', color: SW.title, textAlign: 'center' },
+  resultLead: { fontSize: 15, lineHeight: 22, color: SW.heroText, textAlign: 'center' },
   resultList: {
     alignSelf: 'stretch',
     marginTop: 6,
@@ -452,14 +373,6 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
     gap: 8,
   },
-  resultRowText: {
-    flex: 1,
-    fontSize: 13,
-    lineHeight: 19,
-    color: COLORS.cocoa,
-  },
-  resultRowLabel: {
-    fontWeight: '700',
-    color: COLORS.deepGreen,
-  },
+  resultRowText: { flex: 1, fontSize: 15, lineHeight: 21, color: SW.cocoa },
+  resultRowLabel: { fontWeight: '700', color: SW.title },
 });

@@ -13,7 +13,7 @@ import SafeAreaView from '../components/SafeAreaView';
 
 import ExperienceModeToggle from '../components/ExperienceModeToggle';
 import { useApp } from '../context/appcontext';
-import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
 
 const COLORS = {
   beige: '#F5F1E6',
@@ -41,18 +41,12 @@ export default function PreferencesScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <View style={styles.header}>
-          <BackButton />
-          <View style={styles.headerText}>
-            <Text style={styles.eyebrow}>{wo ? 'Tànneef yi' : 'Préférences'}</Text>
-            <Text style={styles.title}>{wo ? 'Sama jëfandiku' : 'Mon expérience'}</Text>
-            <Text style={styles.subtitle}>
-              {wo
-                ? 'Mën nga soppi réglages yii saa su nekk. Duñu génn ci sa appareil.'
-                : 'Tu peux changer ces réglages à tout moment. Ils restent sur ton appareil.'}
-            </Text>
-          </View>
-        </View>
+        <ScreenHeader title={wo ? 'Sama jëfandiku' : 'Mon expérience'} subtitle={wo ? 'Tànneef yi' : 'Préférences'} />
+        <Text style={styles.subtitle}>
+          {wo
+            ? 'Mën nga soppi réglages yii saa su nekk. Duñu génn ci sa appareil.'
+            : 'Tu peux changer ces réglages à tout moment. Ils restent sur ton appareil.'}
+        </Text>
 
         <Text style={styles.sectionLabel}>{wo ? "Mode jëfandiku" : "Mode d'expérience"}</Text>
         <ExperienceModeToggle />

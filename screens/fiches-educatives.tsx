@@ -4,7 +4,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import SafeAreaView from '../components/SafeAreaView';
 import { Feather } from '@expo/vector-icons';
 
-import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
 import { colors } from '../constants/colors';
 import { useApp } from '../context/appcontext';
 import { ARTICLES } from '../data/articles';
@@ -38,8 +38,7 @@ export default function FichesEducativesScreen() {
 	return (
 		<SafeAreaView style={styles.safeArea}>
 			<ScrollView contentContainerStyle={styles.content}>
-				<BackButton />
-				<Text style={styles.title}>{wo ? 'Fiches jàng' : 'Fiches éducatives'}</Text>
+				<ScreenHeader title={wo ? 'Fiches jàng' : 'Fiches éducatives'} />
 				<Text style={styles.subtitle}>
 					{wo
 						? "Lu am solo ci benn sujet, ci benn xool : njariñ yi, lu war a topp, ak kañ nga wara wër doktoor. Fiches yu mën a séddoo, print walla denc, ci PDF."

@@ -13,7 +13,7 @@ import SafeAreaView from '../components/SafeAreaView';
 
 import { useApp } from '../context/appcontext';
 import { LEGAL_DOCUMENTS, type LegalDocument } from '../data/legalContent';
-import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
 
 // Ouvre directement le bon document selon la route d'entrée (/cgu,
 // /confidentialite, /mentions-legales, /avertissement-medical, /legal).
@@ -56,15 +56,10 @@ export default function LegalScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <View style={styles.header}>
-          <BackButton />
-
-          <View style={styles.headerText}>
-            <Text style={styles.eyebrow}>{head.eyebrow}</Text>
-            <Text style={styles.title}>{(wo && activeDoc.titleWo) || activeDoc.title}</Text>
-            <Text style={styles.subtitle}>{(wo && activeDoc.updatedWo) || activeDoc.updated}</Text>
-          </View>
-        </View>
+        <ScreenHeader
+          title={(wo && activeDoc.titleWo) || activeDoc.title}
+          subtitle={(wo && activeDoc.updatedWo) || activeDoc.updated}
+        />
 
         {/* Sélecteur des 4 documents */}
         <ScrollView
@@ -92,7 +87,18 @@ export default function LegalScreen() {
           {activeDoc.sections.map((section) => (
             <View key={section.heading} style={styles.sectionCard}>
               <Text style={styles.sectionTitle}>{(wo && section.headingWo) || section.heading}</Text>
-              <Text style={styles.sectionBody}>{(wo && section.bodyWo) || section.body}</Text>
+              {/* Un bloc par paragraphe ou par puce : le texte respire. */}
+              <View style={styles.sectionParagraphs}>
+                {((wo && section.bodyWo) || section.body)
+                  .split(/\n+/)
+                  .map((line) => line.trim())
+                  .filter(Boolean)
+                  .map((line, index) => (
+                    <Text key={index} style={[styles.sectionBody, line.startsWith('•') && styles.sectionBullet]}>
+                      {line}
+                    </Text>
+                  ))}
+              </View>
             </View>
           ))}
         </View>
@@ -161,10 +167,12 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.card,
     borderWidth: 1,
     borderColor: COLORS.border,
-    gap: 6,
+    gap: 12,
   },
   sectionTitle: { fontSize: 16, fontWeight: '700', color: COLORS.deepGreen },
-  sectionBody: { fontSize: 14, lineHeight: 21, color: COLORS.cocoa },
+  sectionParagraphs: { gap: 12 },
+  sectionBody: { fontSize: 15, lineHeight: 24, color: COLORS.cocoa },
+  sectionBullet: { paddingLeft: 4 },
   canonicalLink: {
     flexDirection: 'row',
     alignItems: 'center',

@@ -8,7 +8,7 @@ import { LifeSituation, useApp } from '../context/appcontext';
 import { ARTICLES } from '../data/articles';
 import { GLOSSARY } from '../data/glossary';
 import { fetchArticleReadCounts } from '../utils/articleReads';
-import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
 
 const COLORS = {
   bg: '#FDFAF5',
@@ -222,21 +222,18 @@ export default function RessourcesPage() {
   return (
     <SafeAreaView style={styles.safe}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
-        <View style={styles.header}>
-          <BackButton />
-          <View style={{ flex: 1 }}>
-            <Text style={styles.title}>{wo ? 'Xibaar yi' : 'Ressources'}</Text>
-            <Text style={styles.subtitle}>
-              {isConsultationFocus
-                ? wo
-                  ? 'Waajal sa consultation ak ay repères yu leer'
-                  : 'Prépare ta consultation avec des repères clairs'
-                : wo
-                  ? 'Seetlu ndimbal yi ngay soxla'
-                  : "Trouve rapidement l'aide qui te correspond"}
-            </Text>
-          </View>
-        </View>
+        <ScreenHeader
+          title={wo ? 'Xibaar yi' : 'Ressources'}
+          subtitle={
+            isConsultationFocus
+              ? wo
+                ? 'Waajal sa consultation ak ay repères yu leer'
+                : 'Prépare ta consultation avec des repères clairs'
+              : wo
+                ? 'Seetlu ndimbal yi ngay soxla'
+                : "Trouve rapidement l'aide qui te correspond"
+          }
+        />
 
         <View style={styles.heroCard}>
           <View style={styles.heroBadge}>

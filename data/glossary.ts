@@ -121,7 +121,7 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 	},
 	spotting: {
 		fr: 'Petit saignement léger entre les règles. Il peut survenir avec certaines contraceptions, autour de l’ovulation ou dans certaines situations médicales.',
-		wo: 'Deret bu ndaw te dul bari ci diggante ay weer. Man na am ak yenn contraceptions, ci ovulation walla ci yenn xaalis wergu-yaram.',
+		wo: 'Deret bu ndaw te dul bari ci diggante ay weer. Man na am ak yenn contraceptions, ci ovulation walla ci yenn jafe-jafe wér-gu-yaram.',
 		category: 'menstruation',
 	},
 	'retard de règles': {

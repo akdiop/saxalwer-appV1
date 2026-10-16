@@ -6,7 +6,7 @@ import SafeAreaView from '../components/SafeAreaView';
 
 import { LocationFinder } from '../components/article/LocationFinder';
 import { useApp } from '../context/appcontext';
-import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
 
 const COLORS = {
   beige: '#F5F1E6',
@@ -76,18 +76,12 @@ export default function BajenuGoxScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <View style={styles.header}>
-          <BackButton />
-          <View style={styles.headerText}>
-            <Text style={styles.eyebrow}>{wo ? 'Wér ci gox yi' : 'Santé communautaire'}</Text>
-            <Text style={styles.title}>Bajenu Gox</Text>
-            <Text style={styles.subtitle}>
-              {wo
-                ? 'Jigéen ñu am xam-xam, taxawal ci gox yi ngir taxawu jigéen ñi ak njaboot yi — ci dara.'
-                : 'Les « marraines de quartier » : des femmes relais formées, présentes dans les quartiers et villages pour accompagner les femmes et les familles — gratuitement.'}
-            </Text>
-          </View>
-        </View>
+        <ScreenHeader title="Bajenu Gox" subtitle={wo ? 'Wér ci gox yi' : 'Santé communautaire'} />
+        <Text style={styles.subtitle}>
+          {wo
+            ? 'Jigéen ñu am xam-xam, taxawal ci gox yi ngir taxawu jigéen ñi ak njaboot yi — ci dara.'
+            : 'Les « marraines de quartier » : des femmes relais formées, présentes dans les quartiers et villages pour accompagner les femmes et les familles — gratuitement.'}
+        </Text>
 
         <View style={styles.introCard}>
           <MaterialCommunityIcons name="hand-heart" size={22} color={COLORS.terracotta} />

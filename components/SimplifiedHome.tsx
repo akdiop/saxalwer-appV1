@@ -1,7 +1,7 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Switch, Text, View } from 'react-native';
 
 import { colors } from '../constants/colors';
 import { useApp } from '../context/appcontext';
@@ -36,10 +36,16 @@ export default function SimplifiedHome({
   onDismissLockHint,
 }: Props) {
   const router = useRouter();
-  const { language, selectedAge, userProfile, oralMode, toggleOralMode, discreteMode } = useApp();
+  const { language, selectedAge, userProfile, oralMode, toggleOralMode, discreteMode, toggleDiscreteMode, selectedNeeds } = useApp();
   const wo = language === 'wo';
   const pregnant = lifeSituation === 'pregnant' || userProfile.pregnancyStatus === 'pregnant';
-  const parcours = recommendedParcours(lifeSituation, selectedAge, userProfile.pregnancyStatus);
+  const parcours = recommendedParcours({
+    lifeSituation: lifeSituation,
+    selectedAge,
+    pregnancyStatus: userProfile.pregnancyStatus,
+    needs: selectedNeeds,
+    healthConditions: userProfile.healthConditions,
+  });
 
   const tiles: Tile[] = [
     pregnant
@@ -95,6 +101,18 @@ export default function SimplifiedHome({
           </Pressable>
         </View>
       ) : null}
+
+      <View style={styles.discreteRow}>
+        <MaterialCommunityIcons name={discreteMode ? 'eye-off-outline' : 'eye-outline'} size={24} color={colors.deepGreen} />
+        <Text style={styles.discreteText}>{wo ? 'Mode nëbbu' : 'Mode discret'}</Text>
+        <Switch
+          value={discreteMode}
+          onValueChange={toggleDiscreteMode}
+          thumbColor="#FFFFFF"
+          trackColor={{ false: 'rgba(74,47,39,0.2)', true: colors.deepGreen }}
+          accessibilityLabel={wo ? 'Mode nëbbu' : 'Mode discret'}
+        />
+      </View>
 
       <View style={styles.grid}>
         {tiles.map((tile) => (
@@ -170,6 +188,18 @@ const styles = StyleSheet.create({
   },
   hintText: { fontSize: 16, fontWeight: '600', color: colors.deepGreen },
   hintClose: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  discreteRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    minHeight: 64,
+    paddingHorizontal: 18,
+    borderRadius: 22,
+    borderWidth: 1.5,
+    borderColor: '#E6DBCA',
+    backgroundColor: colors.white,
+  },
+  discreteText: { flex: 1, fontSize: 18, fontWeight: '700', color: colors.deepGreen },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
   tile: {
     width: '48%',

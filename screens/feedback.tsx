@@ -18,7 +18,7 @@ import { useApp } from '../context/appcontext';
 import { notify } from '../utils/confirm';
 import { submitFeedbackRemote, type RemoteFeedback } from '../utils/feedbackApi';
 import { FEEDBACK_TYPES as DATALAB_FEEDBACK_TYPES, newInstanceId, trackEvent } from '../lib/datalab';
-import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
 
 const BASE = {
   beige: '#F5F1E6',
@@ -165,13 +165,10 @@ export default function FeedbackScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
-        <View style={styles.headerRow}>
-          <BackButton />
-          <View style={{ flex: 1 }}>
-            <Text style={styles.title}>{wo ? 'Sa xalaat' : 'Suggestions & Feedback'}</Text>
-            <Text style={styles.subTitle}>{wo ? 'Co-conception ak yeneen' : 'Co-concevons ensemble'}</Text>
-          </View>
-        </View>
+        <ScreenHeader
+          title={wo ? 'Sa xalaat' : 'Ton avis'}
+          subtitle={wo ? 'Co-conception ak yeneen' : 'Co-concevons ensemble'}
+        />
 
         <View style={styles.introCard}>
           <View style={styles.introIcon}>
