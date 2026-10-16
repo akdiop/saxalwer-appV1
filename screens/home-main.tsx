@@ -6,6 +6,7 @@ import {
 import SafeAreaView from '../components/SafeAreaView';
 import { LifeStagePoster } from '../components/article/LifeStagePoster';
 import AwarenessBanner from '../components/AwarenessBanner';
+import { SW } from '../components/ui/SamaWer';
 import InstallHint from '../components/InstallHint';
 import ScienceInviteCard from '../components/ScienceInviteCard';
 import HamburgerMenu from '../components/HamburgerMenu';
@@ -1094,7 +1095,7 @@ export default function HomeMainScreen() {
                 illisibles. On garde donc une teinte blanche fixe ici, comme le
                 titre et le sous-titre juste au-dessus. */}
             <View style={styles.badgePill}>
-              <MaterialCommunityIcons name="star-outline" size={14} color="#FFFFFF" />
+              <MaterialCommunityIcons name="star-outline" size={14} color={SW.bg} />
               <Text style={styles.badgePillText}>
                 {language === 'wo'
                   ? situationTheme?.heroBadge.wo ?? 'Jàmm'
@@ -1207,7 +1208,7 @@ export default function HomeMainScreen() {
                   style={({ pressed }) => [styles.needsPill, pressed && styles.cardPressed]}
                 >
                   <View style={styles.needsPillIcon}>
-                    <MaterialCommunityIcons name={item.icon} size={18} color={BASE.deepGreen} />
+                    <MaterialCommunityIcons name={item.icon} size={20} color={SW.cocoa} />
                   </View>
                   <Text style={styles.needsPillLabel}>{item.label}</Text>
                 </Pressable>
@@ -1235,13 +1236,12 @@ export default function HomeMainScreen() {
                   }
                   style={({ pressed }) => [
                     styles.suggestionCard,
-                    { backgroundColor: item.tone },
                     pressed && styles.cardPressed,
                     discreteMode && styles.discreteMask,
                   ]}
                 >
                   <View style={styles.suggestionIconWrap}>
-                    <MaterialCommunityIcons name={item.icon as never} size={20} color={BASE.deepGreen} />
+                    <MaterialCommunityIcons name={item.icon as never} size={20} color={SW.copper} />
                   </View>
                   <Text style={styles.suggestionTitle}>{language === 'wo' ? item.titleWo : item.title}</Text>
                   <Text style={styles.suggestionSubtitle}>{language === 'wo' ? item.subtitleWo : item.subtitle}</Text>
@@ -1841,47 +1841,11 @@ const styles = StyleSheet.create({
   sensitiveBlock: {
     position: 'relative',
   },
-  greetingBlock: {
-    gap: 9,
-    padding: 24,
-    borderRadius: 30,
-    backgroundColor: '#173A32',
-    overflow: 'hidden',
-    shadowColor: '#000000',
-    shadowOffset: { width: 0, height: 14 },
-    shadowOpacity: 0.1,
-    shadowRadius: 22,
-    elevation: 6,
-  },
-  greetingTitle: {
-    fontSize: 36,
-    color: '#FFFFFF',
-    fontWeight: '700',
-    letterSpacing: 0.5,
-  },
-  greetingSubtitle: {
-    fontSize: 16,
-    color: 'rgba(255,255,255,0.76)',
-    lineHeight: 26,
-  },
-  badgePill: {
-    marginTop: 8,
-    alignSelf: 'flex-start',
-    borderRadius: 999,
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.16)',
-    paddingHorizontal: 12,
-    paddingVertical: 7,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    backgroundColor: 'rgba(255,255,255,0.1)',
-  },
-  badgePillText: {
-    fontSize: 14,
-    fontWeight: '700',
-    color: '#FFFFFF',
-  },
+  greetingBlock: { gap: 10, padding: 22, borderRadius: 28, backgroundColor: SW.heroBg, borderWidth: 1, borderColor: SW.heroBorder },
+  greetingTitle: { fontSize: 34, lineHeight: 40, color: SW.title, fontWeight: '800' },
+  greetingSubtitle: { fontSize: 16, color: SW.heroText, lineHeight: 24 },
+  badgePill: { marginTop: 6, alignSelf: 'flex-start', borderRadius: 16, paddingHorizontal: 14, paddingVertical: 10, flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: SW.green },
+  badgePillText: { fontSize: 15, fontWeight: '700', color: SW.bg },
   serenityTicker: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -1999,34 +1963,9 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     gap: 10,
   },
-  needsPill: {
-    // Deux cartes par ligne ; un élément seul occupe toute la ligne.
-    flexGrow: 1,
-    flexBasis: '46%',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    borderRadius: 18,
-    borderWidth: 1,
-    borderColor: BASE.border,
-    backgroundColor: '#FFFFFF',
-    paddingHorizontal: 12,
-    paddingVertical: 12,
-  },
-  needsPillIcon: {
-    width: 30,
-    height: 30,
-    borderRadius: 15,
-    backgroundColor: '#F0EAD9',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  needsPillLabel: {
-    flex: 1,
-    fontSize: 15,
-    fontWeight: '700',
-    color: BASE.deepGreen,
-  },
+  needsPill: { flexGrow: 1, flexBasis: '46%', flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 22, backgroundColor: '#FFFFFF', paddingHorizontal: 12, paddingVertical: 12 },
+  needsPillIcon: { width: 40, height: 40, borderRadius: 20, backgroundColor: SW.iconBg, alignItems: 'center', justifyContent: 'center' },
+  needsPillLabel: { flex: 1, fontSize: 16, lineHeight: 21, fontWeight: '700', color: SW.title },
   sectionHeaderRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -2061,12 +2000,7 @@ const styles = StyleSheet.create({
     opacity: 1,
     backgroundColor: BASE.copper,
   },
-  sectionTitle: {
-    fontSize: 28,
-    color: BASE.deepGreen,
-    fontWeight: '700',
-    marginTop: 4,
-  },
+  sectionTitle: { fontSize: 26, lineHeight: 31, color: SW.title, fontWeight: '700', marginTop: 6 },
   sectionTitleGuided: {
     fontSize: 32,
   },
@@ -2098,93 +2032,23 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: BASE.deepGreen,
   },
-  suggestionCard: {
-    borderRadius: 24,
-    padding: 16,
-    minHeight: 164,
-    borderWidth: 1,
-    borderColor: '#FFFFFF99',
-    shadowColor: '#000000',
-    shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.05,
-    shadowRadius: 18,
-    elevation: 3,
-  },
-  suggestionIconWrap: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: '#FFFFFFAA',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 10,
-  },
-  suggestionTitle: {
-    fontSize: 15,
-    color: BASE.deepGreen,
-    fontWeight: '700',
-    marginBottom: 6,
-  },
-  suggestionSubtitle: {
-    fontSize: 15,
-    color: BASE.cocoa,
-    lineHeight: 21,
-  },
+  suggestionCard: { borderRadius: 24, padding: 18, minHeight: 164, backgroundColor: '#FFFFFF' },
+  suggestionIconWrap: { width: 44, height: 44, borderRadius: 22, backgroundColor: SW.iconWarmBg, alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
+  suggestionTitle: { fontSize: 18, lineHeight: 23, color: SW.title, fontWeight: '700', marginBottom: 4 },
+  suggestionSubtitle: { fontSize: 15, color: SW.intro, lineHeight: 21 },
   // Lecture du jour mise en avant : fond terracotta clair et liseré cuivre.
-  dailyArticleCard: {
-    borderRadius: 20,
-    padding: 16,
-    backgroundColor: '#FBEEE4',
-    borderWidth: 1.5,
-    borderColor: BASE.copper,
-    marginBottom: 4,
-  },
-  dailyArticleEyebrow: {
-    fontSize: 13,
-    fontWeight: '700',
-    letterSpacing: 0.4,
-    textTransform: 'uppercase',
-    color: BASE.copper,
-    marginBottom: 6,
-  },
-  dailyArticleTitle: {
-    fontSize: 16,
-    fontWeight: '700',
-    color: BASE.deepGreen,
-    marginBottom: 4,
-  },
-  dailyArticleDesc: {
-    fontSize: 15,
-    color: BASE.muted,
-    lineHeight: 21,
-  },
+  dailyArticleCard: { borderRadius: 28, padding: 22, backgroundColor: SW.heroBg, borderWidth: 1, borderColor: SW.heroBorder, marginBottom: 4 },
+  dailyArticleEyebrow: { fontSize: 15, color: SW.heroText, marginBottom: 8 },
+  dailyArticleTitle: { fontSize: 24, lineHeight: 29, fontWeight: '800', color: SW.title, marginBottom: 8 },
+  dailyArticleDesc: { fontSize: 15, color: SW.heroText, lineHeight: 22 },
   dailyArticleMetaRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     marginTop: 10,
   },
-  dailyArticleMetaText: {
-    fontSize: 14,
-    color: BASE.muted,
-    fontWeight: '600',
-  },
-  searchBar: {
-    borderRadius: 22,
-    backgroundColor: '#FFFFFF',
-    borderWidth: 1,
-    borderColor: BASE.border,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    paddingHorizontal: 14,
-    paddingVertical: 14,
-    shadowColor: '#000000',
-    shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.04,
-    shadowRadius: 18,
-    elevation: 3,
-  },
+  dailyArticleMetaText: { fontSize: 14, color: SW.heroText, fontWeight: '600' },
+  searchBar: { borderRadius: 22, backgroundColor: '#FFFFFF', flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16, paddingVertical: 12, minHeight: 52 },
   searchBarGuided: {
     paddingVertical: 18,
     borderWidth: 1.5,

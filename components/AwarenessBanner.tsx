@@ -5,6 +5,7 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { activeCampaign } from '../data/awarenessCampaigns';
+import { SW } from './ui/SamaWer';
 
 const dismissKey = (id: string, year: number) => `saxalwer_campaign_dismissed_${id}_${year}`;
 
@@ -40,22 +41,22 @@ export default function AwarenessBanner({ wo }: { wo: boolean }) {
   };
 
   return (
-    <View style={[styles.card, { backgroundColor: theme.background, borderColor: `${theme.accent}33` }]}>
+    <View style={styles.card}>
       <View style={styles.header}>
         <View style={[styles.icon, { backgroundColor: theme.accent }]}>
           <MaterialCommunityIcons name={campaign.icon} size={20} color="#FFFFFF" />
         </View>
-        <Text style={[styles.title, { color: theme.text }]}>{t(campaign.title)}</Text>
+        <Text style={styles.title}>{t(campaign.title)}</Text>
         <Pressable
           onPress={dismiss}
           hitSlop={10}
           accessibilityRole="button"
           accessibilityLabel={wo ? 'Tëj' : 'Fermer la bannière'}
         >
-          <MaterialCommunityIcons name="close" size={18} color={theme.text} />
+          <MaterialCommunityIcons name="close" size={20} color={SW.intro} />
         </Pressable>
       </View>
-      <Text style={[styles.text, { color: theme.text }]}>{t(campaign.text)}</Text>
+      <Text style={styles.text}>{t(campaign.text)}</Text>
       <View style={styles.actions}>
         <Pressable
           onPress={() => router.push(campaign.cta.route as never)}
@@ -74,14 +75,16 @@ export default function AwarenessBanner({ wo }: { wo: boolean }) {
   );
 }
 
+// Carte blanche de SamaWér ; la couleur de la campagne (ruban rose…) reste
+// sur l'icône et le bouton.
 const styles = StyleSheet.create({
-  card: { borderRadius: 20, borderWidth: 1, padding: 16, gap: 10 },
-  header: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  icon: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center' },
-  title: { flex: 1, fontSize: 17, fontWeight: '700' },
-  text: { fontSize: 14, lineHeight: 20 },
+  card: { borderRadius: 24, backgroundColor: SW.white, padding: 18, gap: 10 },
+  header: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  icon: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
+  title: { flex: 1, fontSize: 18, lineHeight: 23, fontWeight: '700', color: SW.title },
+  text: { fontSize: 15, lineHeight: 22, color: SW.intro },
   actions: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 14 },
-  primary: { borderRadius: 999, paddingHorizontal: 14, paddingVertical: 8 },
-  primaryText: { color: '#FFFFFF', fontWeight: '700', fontSize: 13 },
-  secondaryText: { fontWeight: '600', fontSize: 13 },
+  primary: { borderRadius: 16, paddingHorizontal: 16, paddingVertical: 11 },
+  primaryText: { color: '#FFFFFF', fontWeight: '700', fontSize: 15 },
+  secondaryText: { fontWeight: '700', fontSize: 15 },
 });

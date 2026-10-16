@@ -204,6 +204,12 @@ export default function LibraryScreen() {
   React.useEffect(() => {
     setTagFilter(urlTag);
     setSearchQuery(urlTag);
+    // Un lien vers un thème (« Hygiène intime »…) montre tous les articles de
+    // ce thème, quelle que soit l'étape de vie filtrée par défaut.
+    if (urlTag) {
+      setActiveSituation('all');
+      setActiveTab('Tout');
+    }
   }, [urlTag]);
 
   // Suggestions de saisie automatique : dès 2 lettres, propose les articles
@@ -224,8 +230,10 @@ export default function LibraryScreen() {
 
   const filteredArticles = React.useMemo(() => {
     return ARTICLES.filter((a) => {
+      // Thème ou recherche : toute la bibliothèque, pas seulement l'étape de vie.
+      const searching = !!tagFilter || searchQuery.trim() !== '';
       const matchesSituation =
-        activeSituation === 'all' || a.lifeSituations.includes(activeSituation);
+        searching || activeSituation === 'all' || a.lifeSituations.includes(activeSituation);
 
       if (activeTab === 'PourToi') {
         // « Pour toi » s'appuie d'abord sur l'étape de vie et l'âge, toujours
@@ -446,8 +454,15 @@ export default function LibraryScreen() {
           ))}
         </ScrollView>
 
+        {/* Le compte inclut la lecture du jour ; « sur 133 » quand un filtre
+            (étape de vie, catégorie, recherche) réduit la liste. */}
         <SwSectionTitle style={styles.listTitle}>
-          {listArticles.length} {wo ? (listArticles.length > 1 ? 'jàngale' : 'jàngale') : listArticles.length > 1 ? 'lectures' : 'lecture'}
+          {filteredArticles.length} {wo ? 'jàngale' : filteredArticles.length > 1 ? 'lectures' : 'lecture'}
+          {filteredArticles.length < ARTICLES.length ? (
+            <Text style={styles.listTotal}>
+              {wo ? ` ci ${ARTICLES.length}` : ` sur ${ARTICLES.length}`}
+            </Text>
+          ) : null}
         </SwSectionTitle>
 
         <View style={styles.listContainer}>
@@ -655,6 +670,7 @@ const styles = StyleSheet.create({
   chipsScroll: { marginHorizontal: -20, marginBottom: 6 },
   chipsRow: { paddingHorizontal: 20, gap: 8 },
   listTitle: { marginBottom: 12 },
+  listTotal: { fontSize: 18, fontWeight: '600', color: SW.intro },
   articleCard: { backgroundColor: '#FFFFFF', borderRadius: 24, padding: 18 },
   articleTop: {
     flexDirection: 'row',
