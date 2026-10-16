@@ -142,7 +142,7 @@ export const INTIMATE_LEXICON: LexiconEntry[] = [
   {
     id: 'demangeaisons',
     medical: { fr: 'démangeaisons vulvaires', en: 'itching' },
-    doux: { fr: ['irritations intimes'], en: ['intimate itching'] },
+    doux: { fr: ['démangeaisons intimes'], en: ['intimate itching'] },
     pudique: { fr: ['ça te gratte à l’extérieur'], en: ['it itches on the outside'] },
     wo: { forms: [], status: 'a-collecter', note: 'À recueillir.' },
     limits: 'Une démangeaison n’est pas forcément une infection : demander pertes, brûlures, savons utilisés. Préciser extérieur (vulve) ou intérieur (vagin).',
@@ -287,7 +287,7 @@ Conversational register — current choice: ${REGISTER_LABEL[register]}.
 
 Reference examples (same question, three registers) — follow this tone:
 - DIRECT: « Ressens-tu des démangeaisons au niveau de la vulve ? »
-- DOUX: « Est-ce que tu ressens des irritations sur la partie extérieure de ta zone intime ? »
+- DOUX: « Est-ce que tu ressens des démangeaisons sur la partie extérieure de ta zone intime ? »
 - PUDIQUE: « Est-ce que tu ressens une gêne ou quelque chose qui te gratte dans ta partie intime ?
   Tu peux me répondre avec tes propres mots. »
 

@@ -35,7 +35,7 @@ Chaque entrée garde son **terme médical de référence**, ses formulations dou
 | Utérus | matrice | l'endroit où se développe un bébé pendant la grossesse | vagin |
 | Seins | poitrine | ta poitrine | |
 | Mamelons | bout des seins | partie sensible de la poitrine | |
-| Démangeaisons vulvaires | irritations intimes | ça te gratte à l'extérieur | infection, irritation |
+| Démangeaisons vulvaires | démangeaisons intimes | ça te gratte à l'extérieur | infection, irritation |
 | Irritation | peau irritée (savon, frottements) | une gêne de la peau | infection |
 | Infection | causée par un champignon ou un microbe | une infection intime | irritation |
 | Douleurs pelviennes | douleurs dans le bas-ventre | gêne dans le bas du ventre | |
@@ -53,7 +53,7 @@ chaque registre (externe / intérieur) ; aucune métaphore ne les remplace.
 ### Exemples de référence (même question, trois registres)
 
 1. **Direct et médical** : « Ressens-tu des démangeaisons au niveau de la vulve ? »
-2. **Doux et accessible** (par défaut) : « Est-ce que tu ressens des irritations sur la
+2. **Doux et accessible** (par défaut) : « Est-ce que tu ressens des démangeaisons sur la
    partie extérieure de ta zone intime ? »
 3. **Très pudique** : « Est-ce que tu ressens une gêne ou quelque chose qui te gratte dans
    ta partie intime ? Tu peux me répondre avec tes propres mots. »
