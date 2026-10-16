@@ -380,7 +380,7 @@ const styles = StyleSheet.create({
   completionTitle: {
     textAlign: 'center',
     color: colors.cocoa,
-    fontSize: 31,
+    fontSize: 26,
     fontWeight: '800',
     marginBottom: 12,
   },

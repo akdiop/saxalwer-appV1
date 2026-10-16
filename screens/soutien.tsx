@@ -191,7 +191,7 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     color: COLORS.terracotta,
   },
-  title: { fontSize: 28, lineHeight: 34, fontWeight: '700', color: COLORS.deepGreen },
+  title: { fontSize: 24, lineHeight: 29, fontWeight: '700', color: COLORS.deepGreen },
   subtitle: { fontSize: 14, lineHeight: 22, color: COLORS.cocoa },
 
   emergencyCard: {
@@ -238,7 +238,7 @@ const styles = StyleSheet.create({
   catTagText: { fontSize: 11, fontWeight: '700', color: COLORS.deepGreen },
   audioTag: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   audioTagText: { fontSize: 11, fontWeight: '600', color: COLORS.copper },
-  articleTitle: { fontSize: 17, fontWeight: '700', color: COLORS.deepGreen, lineHeight: 23 },
+  articleTitle: { fontSize: 16, fontWeight: '700', color: COLORS.deepGreen, lineHeight: 22 },
   articleSummary: { fontSize: 13, lineHeight: 20, color: COLORS.terracotta },
   articleBody: { fontSize: 14, lineHeight: 22, color: COLORS.cocoa },
   disclaimerBox: {

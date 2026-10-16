@@ -17,7 +17,7 @@ import {
 } from 'react-native';
 import SafeAreaView from '../components/SafeAreaView';
 
-import BackButton from '../components/BackButton';
+import ScreenHeader from '../components/ScreenHeader';
 import NoticeCard from '../components/NoticeCard';
 import VerifiedBadge from '../components/VerifiedBadge';
 import { colors } from '../constants/colors';
@@ -1354,50 +1354,15 @@ function ProvidersModuleContent() {
     <SafeAreaView style={styles.safe}>
       <View style={styles.root}>
         <View style={styles.backRow}>
-          <BackButton />
+          <ScreenHeader
+            title={isWo ? 'Medecins bi yegg' : 'Professionnels de santé'}
+            subtitle={isWo ? 'Gis ni nga man a wool' : 'Trouve le soutien adapté'}
+          />
         </View>
 
         <View style={styles.headerCard}>
-          <View style={styles.headerTopRow}>
-            <View style={styles.titleWrap}>
-              <View style={styles.accentBar} />
-              <Text style={styles.title}>
-                {isWo ? 'Medecins bi yegg' : 'Professionnels de Santé'}
-              </Text>
-              <Text style={styles.subtitle}>
-                {isWo ? 'Gis ni nga man a wool' : 'Trouvez le soutien adapté'}
-              </Text>
-            </View>
-
-            <View style={styles.headerBtnRow}>
-              <Pressable
-                style={styles.infoToggle}
-                onPress={() => setShowInfoBubble(true)}
-                accessibilityRole="button"
-                accessibilityLabel={isWo ? 'Leeral bu am solo' : 'À propos de ce répertoire'}
-              >
-                <MaterialCommunityIcons name="information-outline" size={18} color={colors.copper} />
-              </Pressable>
-
-              <Pressable
-                style={[styles.filterToggle, showFilters && styles.filterToggleActive]}
-                onPress={toggleFilters}
-              >
-                <MaterialCommunityIcons
-                  name="filter-variant"
-                  size={18}
-                  color={showFilters ? colors.white : colors.deepGreen}
-                />
-                {activeFiltersCount > 0 ? (
-                  <View style={styles.filterBadge}>
-                    <Text style={styles.filterBadgeText}>{activeFiltersCount}</Text>
-                  </View>
-                ) : null}
-              </Pressable>
-            </View>
-          </View>
-
-          <View style={styles.searchRow}>
+          <View style={styles.searchLine}>
+          <View style={[styles.searchRow, styles.searchRowFlex]}>
             <MaterialCommunityIcons name="magnify" size={18} color="rgba(74, 47, 39, 0.6)" />
             <TextInput
               value={searchQuery}
@@ -1418,6 +1383,33 @@ function ProvidersModuleContent() {
                 <MaterialCommunityIcons name="close" size={14} color={colors.cocoaDark} />
               </Pressable>
             ) : null}
+          </View>
+          <View style={styles.headerBtnRow}>
+            <Pressable
+              style={styles.infoToggle}
+              onPress={() => setShowInfoBubble(true)}
+              accessibilityRole="button"
+              accessibilityLabel={isWo ? 'Leeral bu am solo' : 'À propos de ce répertoire'}
+            >
+              <MaterialCommunityIcons name="information-outline" size={18} color={colors.copper} />
+            </Pressable>
+
+            <Pressable
+              style={[styles.filterToggle, showFilters && styles.filterToggleActive]}
+              onPress={toggleFilters}
+            >
+              <MaterialCommunityIcons
+                name="filter-variant"
+                size={18}
+                color={showFilters ? colors.white : colors.deepGreen}
+              />
+              {activeFiltersCount > 0 ? (
+                <View style={styles.filterBadge}>
+                  <Text style={styles.filterBadgeText}>{activeFiltersCount}</Text>
+                </View>
+              ) : null}
+            </Pressable>
+          </View>
           </View>
         </View>
 
@@ -1841,6 +1833,8 @@ export default function ProvidersModuleScreen() {
 }
 
 const styles = StyleSheet.create({
+  searchLine: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  searchRowFlex: { flex: 1 },
   safe: {
     flex: 1,
     backgroundColor: colors.beige,
@@ -1924,7 +1918,7 @@ const styles = StyleSheet.create({
   },
   title: {
     color: colors.cocoa,
-    fontSize: 23,
+    fontSize: 20,
     fontWeight: '700',
     letterSpacing: 0.2,
   },

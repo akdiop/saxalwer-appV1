@@ -592,7 +592,7 @@ const styles = StyleSheet.create({
   },
   readAllText: { color: 'white', fontSize: 11, fontWeight: '700' },
   headerTitleRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 4 },
-  headerTitle: { color: 'white', fontSize: 24, fontWeight: '700', flex: 1 },
+  headerTitle: { color: 'white', fontSize: 21, fontWeight: '700', flex: 1 },
   headerSub: { color: 'rgba(255,255,255,0.75)', fontSize: 12 },
   content: { padding: 16, paddingBottom: 100 },
   discreteContent: { opacity: 0.06 },

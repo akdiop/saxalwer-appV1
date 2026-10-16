@@ -254,8 +254,8 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   modalTerm: {
-    fontSize: 20,
-    lineHeight: 24,
+    fontSize: 18,
+    lineHeight: 22,
     color: C.deepGreen,
     fontWeight: '800',
   },
@@ -274,8 +274,8 @@ const styles = StyleSheet.create({
   },
   closeButtonText: {
     color: C.cocoa,
-    fontSize: 18,
-    lineHeight: 20,
+    fontSize: 16,
+    lineHeight: 18,
     fontWeight: '700',
   },
 });

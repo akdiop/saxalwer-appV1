@@ -113,7 +113,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(26,60,52,0.08)',
   },
   body: { flex: 1, gap: 6 },
-  title: { color: colors.deepGreen, fontSize: 17, fontWeight: '700', lineHeight: 23 },
+  title: { color: colors.deepGreen, fontSize: 16, fontWeight: '700', lineHeight: 22 },
   text: { color: colors.cocoa, fontSize: 15, lineHeight: 22 },
   close: { padding: 4 },
 });

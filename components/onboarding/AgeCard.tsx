@@ -37,7 +37,7 @@ const styles = StyleSheet.create({
   },
   label: {
     color: '#4A2F27',
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: '700',
   },
   labelSelected: {

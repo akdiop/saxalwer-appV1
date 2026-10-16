@@ -1245,7 +1245,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  title: { color: BASE.deepGreen, fontSize: 22, fontWeight: '700' },
+  title: { color: BASE.deepGreen, fontSize: 19, fontWeight: '700' },
   subtitle: { color: `${BASE.cocoa}AA`, fontSize: 12 },
   segment: {
     backgroundColor: '#fff',
@@ -1275,7 +1275,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   blurred: { opacity: 0.06 },
-  cardTitle: { fontSize: 18, fontWeight: '700', color: BASE.deepGreen },
+  cardTitle: { fontSize: 16, fontWeight: '700', color: BASE.deepGreen },
   milestoneSubtitle: { fontSize: 14, fontWeight: '700', color: BASE.copper },
   milestoneText: { fontSize: 13, lineHeight: 20, color: `${BASE.cocoa}CC` },
   trimesterBadge: {
@@ -1539,7 +1539,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   sectionHeading: {
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: '700',
     color: BASE.deepGreen,
   },

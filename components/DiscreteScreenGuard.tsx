@@ -65,7 +65,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  title: { fontSize: 18, fontWeight: '700', color: colors.deepGreen },
+  title: { fontSize: 16, fontWeight: '700', color: colors.deepGreen },
   text: { fontSize: 15, color: colors.cocoa, textAlign: 'center' },
   button: {
     marginTop: 6,

@@ -54,7 +54,7 @@ type HeroProps = {
 };
 
 /** Carte vedette terracotta clair. */
-export function SwHero({ label, title, text, titleSize = 26, children, style }: HeroProps) {
+export function SwHero({ label, title, text, titleSize = 22, children, style }: HeroProps) {
   return (
     <View style={[styles.hero, style]}>
       {label ? <Text style={styles.heroLabel}>{label}</Text> : null}
@@ -156,8 +156,8 @@ export function SwChip({ label, active, onPress, small }: ChipProps) {
 }
 
 const styles = StyleSheet.create({
-  intro: { fontSize: 18, lineHeight: 27, color: SW.intro },
-  section: { fontSize: 26, lineHeight: 31, fontWeight: '700', color: SW.title, marginTop: 6 },
+  intro: { fontSize: 16, lineHeight: 24, color: SW.intro },
+  section: { fontSize: 22, lineHeight: 26, fontWeight: '700', color: SW.title, marginTop: 6 },
   hero: {
     backgroundColor: SW.heroBg,
     borderRadius: 28,
@@ -186,7 +186,7 @@ const styles = StyleSheet.create({
   cardRow: { flexDirection: 'row', alignItems: 'center', gap: 14 },
   cardText: { flex: 1, gap: 2 },
   eyebrow: { fontSize: 12, fontWeight: '700', letterSpacing: 1, textTransform: 'uppercase', color: SW.copper, marginBottom: 2 },
-  cardTitle: { fontSize: 18, lineHeight: 23, fontWeight: '700', color: SW.title },
+  cardTitle: { fontSize: 16, lineHeight: 20, fontWeight: '700', color: SW.title },
   cardDesc: { fontSize: 15, lineHeight: 21, color: SW.intro },
   chip: { paddingHorizontal: 14, paddingVertical: 9, borderRadius: 16, minHeight: 38, justifyContent: 'center' },
   chipSmall: { paddingHorizontal: 12, paddingVertical: 5, borderRadius: 14 },

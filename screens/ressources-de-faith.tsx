@@ -752,10 +752,10 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   headerTitle: {
-    fontSize: 30,
+    fontSize: 26,
     fontWeight: '600',
     color: 'white',
-    lineHeight: 34,
+    lineHeight: 29,
   },
   headerSubtitle: {
     fontSize: 12,
@@ -821,7 +821,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   sectionTitle: {
-    fontSize: 28,
+    fontSize: 24,
     fontWeight: '600',
     color: BASE.deepGreen,
   },
@@ -875,11 +875,11 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   resourceTitle: {
-    fontSize: 17,
+    fontSize: 16,
     fontWeight: '600',
     color: BASE.deepGreen,
     marginBottom: 8,
-    lineHeight: 22,
+    lineHeight: 21,
   },
   resourceText: {
     fontSize: 12,

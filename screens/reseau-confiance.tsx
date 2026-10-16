@@ -151,9 +151,9 @@ export default function ReseauConfianceScreen() {
 const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: colors.beige },
   content: { padding: 20, paddingBottom: 120, gap: 14 },
-  title: { fontSize: 30, fontWeight: '700', color: colors.deepGreen },
+  title: { fontSize: 26, fontWeight: '700', color: colors.deepGreen },
   subtitle: { fontSize: 15, lineHeight: 22, color: colors.mutedText },
-  sectionTitle: { fontSize: 20, fontWeight: '700', color: colors.deepGreen },
+  sectionTitle: { fontSize: 18, fontWeight: '700', color: colors.deepGreen },
   card: { backgroundColor: colors.white, borderRadius: 20, padding: 16, gap: 12, borderWidth: 1, borderColor: colors.border },
   cardHead: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   avatar: { width: 40, height: 40, borderRadius: 20, backgroundColor: colors.deepGreen, alignItems: 'center', justifyContent: 'center' },

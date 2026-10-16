@@ -253,7 +253,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  title: { flex: 1, fontSize: 24, color: colors.deepGreen, fontWeight: '700' },
+  title: { flex: 1, fontSize: 21, color: colors.deepGreen, fontWeight: '700' },
   intro: { fontSize: 15, lineHeight: 23, color: colors.cocoa },
   card: {
     backgroundColor: '#FFFDF8',
@@ -264,7 +264,7 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   cardHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
-  cardTitle: { fontSize: 17, fontWeight: '700', color: colors.deepGreen, flexShrink: 1 },
+  cardTitle: { fontSize: 16, fontWeight: '700', color: colors.deepGreen, flexShrink: 1 },
   badge: {
     fontSize: 11,
     fontWeight: '700',

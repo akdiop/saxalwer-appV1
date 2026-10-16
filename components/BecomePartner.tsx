@@ -69,7 +69,7 @@ export default function BecomePartner({ wo }: { wo: boolean }) {
 const styles = StyleSheet.create({
   card: { backgroundColor: C.white, borderRadius: 20, padding: 18, gap: 12, borderWidth: 1, borderColor: C.border, marginTop: 14 },
   head: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  title: { fontSize: 18, fontWeight: '800', color: C.deepGreen },
+  title: { fontSize: 16, fontWeight: '800', color: C.deepGreen },
   lead: { fontSize: 14, color: C.cocoa },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: { flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: 1, borderColor: C.border, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 8, backgroundColor: '#F5F1EA' },

@@ -240,7 +240,7 @@ export default function HamburgerMenu({
                   {wo ? 'Code, làkk, mode yi, sama xibaar, ndimbal' : 'Code, langue, modes, données, aide'}
                 </Text>
               </View>
-              <Feather name="chevron-right" size={18} color={C.muted} />
+              <Feather name="chevron-right" size={18} color={C.deepGreen} />
             </Pressable>
           </View>
         </ScrollView>
@@ -275,14 +275,14 @@ const styles = StyleSheet.create({
   },
   menuHeader: { paddingHorizontal: 20, paddingBottom: 8, paddingTop: 8, backgroundColor: C.beige, flexDirection: 'row', alignItems: 'center', gap: 4 },
   menuLogoImage: { width: 32, height: 32, marginRight: 10 },
-  menuLogo: { fontSize: 26, lineHeight: 31, fontWeight: '700', color: SW.title },
+  menuLogo: { fontSize: 22, lineHeight: 26, fontWeight: '700', color: SW.title },
   menuSlogan: { fontSize: 13, fontStyle: 'italic', color: 'rgba(74,47,39,0.72)' },
   menuCloseBtn: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: SW.chipBg, marginLeft: 8 },
   menuCloseBtnDark: { backgroundColor: SW.green },
   menuItemLast: { borderBottomWidth: 0 },
   heroCard: { marginTop: 14, marginHorizontal: 20, backgroundColor: SW.heroBg, borderWidth: 1, borderColor: SW.heroBorder, borderRadius: 28, padding: 22, gap: 8 },
   heroLabel: { fontSize: 14, color: SW.heroText },
-  heroTitle: { fontSize: 22, lineHeight: 27, fontWeight: '800', color: SW.heroTitle },
+  heroTitle: { fontSize: 19, lineHeight: 23, fontWeight: '800', color: SW.heroTitle },
   heroText: { fontSize: 14, lineHeight: 20, color: SW.heroText },
   heroButton: { alignSelf: 'flex-start', marginTop: 4, paddingHorizontal: 18, paddingVertical: 12, borderRadius: 16, backgroundColor: SW.heroButtonBg },
   heroButtonText: { color: SW.green, fontSize: 15, fontWeight: '700' },
@@ -295,7 +295,7 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
     textTransform: 'uppercase',
   },
-  settingsRow: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 14, paddingHorizontal: 16, borderRadius: 24, backgroundColor: SW.white },
+  settingsRow: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 14, paddingHorizontal: 16, borderRadius: 24, backgroundColor: '#E3EFE8' },
   menuCard: { backgroundColor: SW.white, borderRadius: 24, overflow: 'hidden' },
   menuItem: { flexDirection: 'row', alignItems: 'center', paddingVertical: 12, paddingHorizontal: 16, borderBottomWidth: 1, borderBottomColor: '#F0E8DA' },
   menuIconWrap: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', marginRight: 12 },

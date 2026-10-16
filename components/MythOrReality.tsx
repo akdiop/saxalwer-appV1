@@ -151,8 +151,8 @@ const styles = StyleSheet.create({
 		color: colors.copper,
 	},
 	statement: {
-		fontSize: 24,
-		lineHeight: 30,
+		fontSize: 21,
+		lineHeight: 26,
 		fontWeight: '700',
 		color: colors.deepGreen,
 		marginBottom: 22,
@@ -201,8 +201,8 @@ const styles = StyleSheet.create({
 		marginBottom: 10,
 	},
 	statement2: {
-		fontSize: 19,
-		lineHeight: 25,
+		fontSize: 17,
+		lineHeight: 22,
 		fontWeight: '700',
 		color: colors.deepGreen,
 		marginBottom: 10,

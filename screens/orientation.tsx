@@ -311,7 +311,7 @@ export default function OrientationPage() {
           style={styles.questionHero}
           label={wo ? `Laaj ${currentIndex + 1}` : `Question ${currentIndex + 1}`}
           title={wo ? current.wo : current.fr}
-          titleSize={24}
+          titleSize={21}
         />
         <View style={styles.card}>
           <View style={styles.options}>
@@ -354,14 +354,14 @@ const styles = StyleSheet.create({
   options: {},
   option: { borderBottomWidth: 1, borderBottomColor: '#F0E8DA', paddingHorizontal: 18, paddingVertical: 16, minHeight: 52, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   optionActive: { backgroundColor: SW.iconWarmBg },
-  optionText: { fontSize: 17, color: SW.title, fontWeight: '600' },
+  optionText: { fontSize: 16, color: SW.title, fontWeight: '600' },
   optionTextActive: { color: SW.copper, fontWeight: '700' },
   nextBtn: { borderRadius: 18, backgroundColor: SW.green, paddingVertical: 16, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 6 },
   nextBtnDisabled: { opacity: 0.45 },
-  nextText: { color: '#fff', fontSize: 17, fontWeight: '700' },
+  nextText: { color: '#fff', fontSize: 16, fontWeight: '700' },
   resultCard: { backgroundColor: SW.heroBg, borderRadius: 28, borderWidth: 1, borderColor: SW.heroBorder, padding: 22, marginBottom: 16, alignItems: 'center', gap: 10 },
   resultIconWrap: { width: 44, height: 44, borderRadius: 22, backgroundColor: SW.white, alignItems: 'center', justifyContent: 'center', marginBottom: 4 },
-  resultTitle: { fontSize: 24, lineHeight: 29, fontWeight: '800', color: SW.heroTitle, textAlign: 'center' },
+  resultTitle: { fontSize: 21, lineHeight: 25, fontWeight: '800', color: SW.heroTitle, textAlign: 'center' },
   resultLead: { fontSize: 15, lineHeight: 22, color: SW.heroText, textAlign: 'center' },
   resultList: {
     alignSelf: 'stretch',

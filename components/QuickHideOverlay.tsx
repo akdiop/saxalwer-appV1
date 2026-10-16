@@ -221,7 +221,7 @@ const styles = StyleSheet.create({
     borderColor: '#D7C9B8',
     backgroundColor: '#FFFFFF',
     paddingHorizontal: 16,
-    fontSize: 18,
+    fontSize: 16,
     letterSpacing: 6,
     textAlign: 'center',
     color: COLORS.cocoa,

@@ -356,7 +356,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS.border,
     borderRadius: 14,
     paddingVertical: 12,
-    fontSize: 22,
+    fontSize: 19,
     letterSpacing: 8,
     textAlign: 'center',
     color: COLORS.cocoa,
@@ -400,7 +400,7 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     color: COLORS.terracotta,
   },
-  title: { fontSize: 28, lineHeight: 34, fontWeight: '700', color: COLORS.deepGreen },
+  title: { fontSize: 24, lineHeight: 29, fontWeight: '700', color: COLORS.deepGreen },
   subtitle: { fontSize: 13, lineHeight: 20, color: COLORS.cocoa },
   composerCard: {
     backgroundColor: COLORS.card,

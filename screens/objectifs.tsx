@@ -216,9 +216,9 @@ export default function ObjectifsScreen() {
 const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: colors.beige },
   content: { padding: 20, paddingBottom: 120, gap: 14 },
-  title: { fontSize: 30, fontWeight: '700', color: colors.deepGreen },
+  title: { fontSize: 26, fontWeight: '700', color: colors.deepGreen },
   subtitle: { fontSize: 15, lineHeight: 22, color: colors.mutedText },
-  sectionTitle: { fontSize: 20, fontWeight: '700', color: colors.deepGreen },
+  sectionTitle: { fontSize: 18, fontWeight: '700', color: colors.deepGreen },
   card: { backgroundColor: colors.white, borderRadius: 20, padding: 16, gap: 10, borderWidth: 1, borderColor: colors.border },
   cardHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8 },
   goalTitle: { flex: 1, fontSize: 16, fontWeight: '700', color: colors.cocoa },

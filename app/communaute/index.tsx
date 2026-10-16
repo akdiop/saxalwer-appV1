@@ -648,7 +648,7 @@ const styles = StyleSheet.create({
   },
   headerTitle: {
     color: COMMUNITY_COLORS.deepGreen,
-    fontSize: 22,
+    fontSize: 19,
     fontWeight: '700',
   },
   headerSubtitle: {
@@ -715,7 +715,7 @@ const styles = StyleSheet.create({
     marginTop: 4,
     marginBottom: 12,
     color: COMMUNITY_COLORS.deepGreen,
-    fontSize: 17,
+    fontSize: 16,
     fontWeight: '700',
   },
   featurePanel: {
@@ -947,7 +947,7 @@ const styles = StyleSheet.create({
   },
   modalTitle: {
     color: COMMUNITY_COLORS.deepGreen,
-    fontSize: 24,
+    fontSize: 21,
     fontWeight: '700',
   },
   modalSubtitle: {

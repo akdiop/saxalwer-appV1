@@ -96,8 +96,8 @@ const styles = StyleSheet.create({
   titleText: {
     marginTop: 8,
     color: '#FFFFFF',
-    fontSize: 26,
-    lineHeight: 32,
+    fontSize: 22,
+    lineHeight: 27,
     fontWeight: '700',
     maxWidth: '75%',
   },

@@ -96,8 +96,8 @@ const styles = StyleSheet.create({
     elevation: 8,
   },
   title: {
-    fontSize: 34,
-    lineHeight: 38,
+    fontSize: 28,
+    lineHeight: 31,
     fontWeight: '800',
     color: BASE.deepGreen,
     textAlign: 'center',

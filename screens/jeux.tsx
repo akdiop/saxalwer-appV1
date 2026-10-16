@@ -122,7 +122,7 @@ export default function JeuxScreen() {
 const styles = StyleSheet.create({
 	safeArea: { flex: 1, backgroundColor: colors.beige },
 	content: { paddingHorizontal: 20, paddingBottom: 40, gap: 4 },
-	title: { fontSize: 26, fontWeight: '800', color: colors.deepGreen, marginTop: 8 },
+	title: { fontSize: 22, fontWeight: '800', color: colors.deepGreen, marginTop: 8 },
 	subtitle: { fontSize: 14, lineHeight: 20, color: colors.mutedText, marginBottom: 14 },
 	scoreBanner: {
 		flexDirection: 'row',

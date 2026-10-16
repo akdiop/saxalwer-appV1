@@ -410,8 +410,8 @@ const styles = StyleSheet.create({
   },
   title: {
     marginTop: 6,
-    fontSize: 31,
-    lineHeight: 36,
+    fontSize: 26,
+    lineHeight: 30,
     color: C.deepGreen,
     fontWeight: "600",
   },
@@ -498,8 +498,8 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   sectionTitle: {
-    fontSize: 20,
-    lineHeight: 24,
+    fontSize: 18,
+    lineHeight: 22,
     color: C.deepGreen,
     fontWeight: "600",
   },
@@ -754,7 +754,7 @@ const styles = StyleSheet.create({
   },
   lockSheetTitle: {
     color: C.cocoa,
-    fontSize: 20,
+    fontSize: 18,
     fontWeight: '800',
   },
   lockSheetSubtitle: {
@@ -778,7 +778,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
     paddingHorizontal: 16,
     color: C.cocoa,
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: '700',
     textAlign: 'center',
     letterSpacing: 6,

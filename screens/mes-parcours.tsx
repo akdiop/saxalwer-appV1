@@ -43,7 +43,7 @@ export default function MesParcoursScreen() {
               label={wo ? 'Ngir yaw' : 'Pour toi'}
               title={wo ? recommended.wo : soft(recommended.fr)}
               text={wo ? recommended.descWo : soft(recommended.descFr)}
-              titleSize={28}
+              titleSize={24}
             >
               <Text style={styles.heroLink}>{wo ? 'Ubbi ›' : 'Ouvrir ›'}</Text>
             </SwHero>

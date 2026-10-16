@@ -60,7 +60,7 @@ export default function AchievementsSection() {
 
 const styles = StyleSheet.create({
   wrap: { gap: 8 },
-  sectionTitle: { fontSize: 22, fontWeight: '700', color: colors.deepGreen, marginTop: 8 },
+  sectionTitle: { fontSize: 19, fontWeight: '700', color: colors.deepGreen, marginTop: 8 },
   sub: { fontSize: 13, color: colors.mutedText },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   badge: { width: '31%', flexGrow: 1, minWidth: 96, backgroundColor: colors.white, borderRadius: 16, padding: 10, gap: 6, alignItems: 'center', borderWidth: 1, borderColor: colors.border },

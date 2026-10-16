@@ -119,7 +119,7 @@ const styles = StyleSheet.create({
 		marginBottom: 4,
 	},
 	title: {
-		fontSize: 18,
+		fontSize: 16,
 		fontWeight: '700',
 		color: COLORS.deepGreen,
 		textAlign: 'center',

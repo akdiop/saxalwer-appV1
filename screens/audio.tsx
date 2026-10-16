@@ -424,8 +424,8 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     color: colors.cocoa,
-    fontSize: 32,
-    lineHeight: 36,
+    fontSize: 26,
+    lineHeight: 29,
     fontWeight: '600',
   },
   countPill: {
@@ -559,13 +559,13 @@ const styles = StyleSheet.create({
   },
   audioTitle: {
     color: colors.cocoa,
-    fontSize: 23,
-    lineHeight: 27,
+    fontSize: 20,
+    lineHeight: 23,
     fontWeight: '600',
   },
   audioTitleGuided: {
-    fontSize: 26,
-    lineHeight: 30,
+    fontSize: 22,
+    lineHeight: 25,
   },
   audioDesc: {
     fontSize: 14,

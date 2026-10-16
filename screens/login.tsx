@@ -208,7 +208,7 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   title: {
-    fontSize: 32,
+    fontSize: 26,
     fontWeight: '700',
     color: '#4A2F27',
     letterSpacing: 0.5,

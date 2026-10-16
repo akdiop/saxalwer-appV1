@@ -341,7 +341,7 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(0,0,0,0.06)',
   },
   title: {
-    fontSize: 24,
+    fontSize: 21,
     fontWeight: '800',
     color: BASE.deepGreen,
     marginBottom: 2,
@@ -374,7 +374,7 @@ const styles = StyleSheet.create({
   introTitle: {
     color: BASE.deepGreen,
     textAlign: 'center',
-    fontSize: 20,
+    fontSize: 18,
     fontWeight: '800',
     marginBottom: 8,
   },
@@ -554,7 +554,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginBottom: 16,
   },
-  overlayTitle: { fontSize: 30, fontWeight: '800', color: 'white', marginBottom: 6, textAlign: 'center' },
+  overlayTitle: { fontSize: 26, fontWeight: '800', color: 'white', marginBottom: 6, textAlign: 'center' },
   overlayDesc: {
     color: 'rgba(255,255,255,0.88)',
     textAlign: 'center',

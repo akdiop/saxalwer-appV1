@@ -801,8 +801,8 @@ const styles = StyleSheet.create({
 		gap: 6,
 	},
 	heroTitle: {
-		fontSize: 30,
-		lineHeight: 34,
+		fontSize: 26,
+		lineHeight: 29,
 		fontWeight: '800',
 		color: BASE.deepGreen,
 	},
@@ -850,8 +850,8 @@ const styles = StyleSheet.create({
 		color: BASE.beige,
 	},
 	sectionTitle: {
-		fontSize: 22,
-		lineHeight: 28,
+		fontSize: 19,
+		lineHeight: 24,
 		fontWeight: '800',
 		color: BASE.deepGreen,
 		marginTop: 8,

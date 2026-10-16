@@ -1450,7 +1450,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  title: { color: BASE.deepGreen, fontSize: 22, fontWeight: '700' },
+  title: { color: BASE.deepGreen, fontSize: 19, fontWeight: '700' },
   subtitle: { color: `${BASE.cocoa}AA`, fontSize: 12 },
   segment: {
     backgroundColor: '#fff',
@@ -1480,7 +1480,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   blurred: { opacity: 0.06 },
-  cardTitle: { fontSize: 18, fontWeight: '700', color: BASE.deepGreen },
+  cardTitle: { fontSize: 16, fontWeight: '700', color: BASE.deepGreen },
   cardTitleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   changeMethodText: { fontSize: 13, fontWeight: '600', color: BASE.copper },
   cardLine: { fontSize: 14, color: BASE.cocoa },
@@ -1888,7 +1888,7 @@ const styles = StyleSheet.create({
     color: `${BASE.cocoa}99`,
   },
   sectionHeading: {
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: '700',
     color: BASE.deepGreen,
   },

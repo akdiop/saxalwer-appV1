@@ -638,8 +638,8 @@ const styles = StyleSheet.create({
     maxWidth: 720,
     textAlign: 'center',
     color: COLORS.deepGreen,
-    fontSize: 34,
-    lineHeight: 44,
+    fontSize: 28,
+    lineHeight: 36,
     fontWeight: '700',
     letterSpacing: -0.7,
   },
@@ -699,8 +699,8 @@ const styles = StyleSheet.create({
   },
   optionLabel: {
     color: COLORS.deepGreen,
-    fontSize: 17,
-    lineHeight: 24,
+    fontSize: 16,
+    lineHeight: 23,
     fontWeight: '800',
     marginBottom: 4,
   },
@@ -757,8 +757,8 @@ const styles = StyleSheet.create({
   },
   primaryButtonText: {
     color: '#FFFFFF',
-    fontSize: 18,
-    lineHeight: 24,
+    fontSize: 16,
+    lineHeight: 21,
     fontWeight: '800',
   },
   skipButton: {

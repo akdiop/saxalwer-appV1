@@ -60,8 +60,8 @@ const styles = StyleSheet.create({
     minWidth: 0,
   },
   title: {
-    fontSize: 31,
-    lineHeight: 36,
+    fontSize: 26,
+    lineHeight: 30,
     fontWeight: '700',
     color: SCREEN_HEADER_COLORS.title,
   },

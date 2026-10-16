@@ -89,6 +89,6 @@ export default function InitialFlowGate({ children }: { children: React.ReactNod
 const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: colors.beige },
   centered: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
-  brand: { color: colors.deepGreen, fontSize: 28, fontWeight: '700' },
+  brand: { color: colors.deepGreen, fontSize: 24, fontWeight: '700' },
   text: { color: colors.cocoa, fontSize: 15, lineHeight: 23 },
 });

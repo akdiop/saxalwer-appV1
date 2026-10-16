@@ -116,9 +116,9 @@ const styles = StyleSheet.create({
   title: {
     textAlign: 'center',
     color: '#4A2F27',
-    fontSize: 32,
+    fontSize: 26,
     fontWeight: '800',
-    lineHeight: 38,
+    lineHeight: 31,
   },
   subtitle: {
     textAlign: 'center',

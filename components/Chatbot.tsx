@@ -232,7 +232,7 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.deepGreen, padding: 16, paddingTop: Platform.OS === 'ios' ? 48 : 24, gap: 12 },
   headerBtn: { width: 36, height: 36, borderRadius: 18, backgroundColor: 'rgba(255,255,255,0.12)', alignItems: 'center', justifyContent: 'center', marginRight: 8 },
   headerAvatar: { width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(255,255,255,0.12)', alignItems: 'center', justifyContent: 'center', marginRight: 8 },
-  headerTitle: { color: C.beige, fontWeight: '700', fontSize: 18, letterSpacing: 0.2 },
+  headerTitle: { color: C.beige, fontWeight: '700', fontSize: 16, letterSpacing: 0.2 },
   headerSub: { color: 'rgba(245,241,230,0.52)', fontSize: 11, fontStyle: 'italic', marginTop: 2 },
   langTabs: { flexDirection: 'row', gap: 8, backgroundColor: C.deepGreen, paddingHorizontal: 16, paddingBottom: 8 },
   langTab: { paddingVertical: 6, paddingHorizontal: 16, borderRadius: 99, backgroundColor: 'rgba(255,255,255,0.06)', marginRight: 6 },

@@ -116,7 +116,7 @@ export default function SamaWerSimple() {
 
 const styles = StyleSheet.create({
   wrap: { gap: 16, paddingHorizontal: 18, paddingTop: 8, paddingBottom: 40 },
-  question: { fontSize: 18, color: colors.mutedText },
+  question: { fontSize: 16, color: colors.mutedText },
   discreteRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -128,7 +128,7 @@ const styles = StyleSheet.create({
     borderColor: '#E6DBCA',
     backgroundColor: colors.white,
   },
-  discreteText: { fontSize: 18, fontWeight: '700', color: colors.deepGreen },
+  discreteText: { fontSize: 16, fontWeight: '700', color: colors.deepGreen },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
   tile: {
     width: '48%',
@@ -153,7 +153,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   tileIconHighlight: { backgroundColor: colors.white },
-  tileLabel: { fontSize: 18, fontWeight: '700', color: colors.deepGreen, textAlign: 'center' },
+  tileLabel: { fontSize: 16, fontWeight: '700', color: colors.deepGreen, textAlign: 'center' },
   favorites: { gap: 8 },
   favoritesEmpty: { fontSize: 16, lineHeight: 23, color: colors.cocoa },
   favoriteRow: {
@@ -177,6 +177,6 @@ const styles = StyleSheet.create({
     borderColor: '#E6DBCA',
     backgroundColor: colors.white,
   },
-  profileText: { fontSize: 17, fontWeight: '700', color: colors.deepGreen },
+  profileText: { fontSize: 16, fontWeight: '700', color: colors.deepGreen },
   pressed: { opacity: 0.88 },
 });

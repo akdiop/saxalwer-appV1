@@ -583,6 +583,9 @@ const mergeLoadedState = (loadedState: Partial<AppState>): AppState => {
 	return {
 		...defaultState,
 		...loadedState,
+		// « Mots doux » retiré des réglages : on revient aux vrais mots, même
+		// si l'expression avait été choisie avant.
+		softWords: 'vrai',
 		orientationSession: {
 			...defaultState.orientationSession,
 			...(loadedOrientationSession ?? {}),

@@ -239,7 +239,7 @@ const styles = StyleSheet.create({
   title: {
     marginBottom: 12,
     color: BASE.deepGreen,
-    fontSize: 32,
+    fontSize: 26,
     fontWeight: '700',
     textAlign: 'center',
   },

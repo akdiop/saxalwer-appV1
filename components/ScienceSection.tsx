@@ -74,11 +74,11 @@ const styles = StyleSheet.create({
   // Encadré terracotta doux de SamaWér, points en cartes blanches.
   card: { backgroundColor: SW.heroBg, borderWidth: 1, borderColor: SW.heroBorder, borderRadius: 28, padding: 22, gap: 12 },
   badgeText: { color: SW.heroText, fontSize: 15 },
-  title: { color: SW.heroTitle, fontSize: 24, lineHeight: 29, fontWeight: '800' },
+  title: { color: SW.heroTitle, fontSize: 21, lineHeight: 25, fontWeight: '800' },
   lead: { color: SW.heroText, fontSize: 15, lineHeight: 22 },
   point: { flexDirection: 'row', gap: 14, alignItems: 'center', backgroundColor: SW.white, borderRadius: 24, padding: 16 },
   pointIcon: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: SW.iconWarmBg },
-  pointTitle: { color: SW.title, fontSize: 17, lineHeight: 22, fontWeight: '700' },
+  pointTitle: { color: SW.title, fontSize: 16, lineHeight: 21, fontWeight: '700' },
   pointDesc: { color: SW.intro, fontSize: 15, lineHeight: 21, marginTop: 2 },
   button: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: SW.heroButtonBg, borderRadius: 16, paddingVertical: 14, marginTop: 4 },
   buttonText: { color: SW.green, fontWeight: '700', fontSize: 15 },

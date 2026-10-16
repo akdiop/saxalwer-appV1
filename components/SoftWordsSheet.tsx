@@ -66,7 +66,7 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   handle: { alignSelf: 'center', width: 42, height: 4, borderRadius: 2, backgroundColor: '#E2D5C3' },
-  title: { fontSize: 20, fontWeight: '700', color: colors.deepGreen },
+  title: { fontSize: 18, fontWeight: '700', color: colors.deepGreen },
   subtitle: { fontSize: 14, lineHeight: 21, color: colors.cocoa },
   option: {
     flexDirection: 'row',

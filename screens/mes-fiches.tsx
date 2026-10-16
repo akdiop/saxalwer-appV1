@@ -221,7 +221,7 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     color: COLORS.terracotta,
   },
-  title: { fontSize: 30, lineHeight: 36, fontWeight: '700', color: COLORS.deepGreen },
+  title: { fontSize: 26, lineHeight: 31, fontWeight: '700', color: COLORS.deepGreen },
   subtitle: { fontSize: 14, lineHeight: 22, color: COLORS.cocoa },
   emptyCard: {
     alignItems: 'center',
@@ -232,7 +232,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS.border,
     padding: 26,
   },
-  emptyTitle: { fontSize: 17, fontWeight: '700', color: COLORS.deepGreen },
+  emptyTitle: { fontSize: 16, fontWeight: '700', color: COLORS.deepGreen },
   emptyText: { fontSize: 13, lineHeight: 20, color: COLORS.cocoa, textAlign: 'center' },
   emptyButton: {
     marginTop: 6,

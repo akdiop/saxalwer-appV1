@@ -1725,7 +1725,7 @@ const styles = StyleSheet.create({
     marginRight: 4,
   },
   logoMain: {
-    fontSize: 28,
+    fontSize: 24,
     fontWeight: '700',
     color: BASE.deepGreen,
     letterSpacing: 0.7,
@@ -1733,7 +1733,7 @@ const styles = StyleSheet.create({
   logoSlogan: { fontSize: 13, fontStyle: 'italic', color: 'rgba(74,47,39,0.72)', marginTop: -2 },
 
   logoAccent: {
-    fontSize: 28,
+    fontSize: 24,
     fontWeight: '700',
     color: BASE.terracotta,
     letterSpacing: 0.7,
@@ -1859,7 +1859,7 @@ const styles = StyleSheet.create({
     position: 'relative',
   },
   greetingBlock: { gap: 10, padding: 22, borderRadius: 28, backgroundColor: SW.heroBg, borderWidth: 1, borderColor: SW.heroBorder },
-  greetingTitle: { fontSize: 34, lineHeight: 40, color: SW.heroTitle, fontWeight: '800' },
+  greetingTitle: { fontSize: 28, lineHeight: 33, color: SW.heroTitle, fontWeight: '800' },
   greetingSubtitle: { fontSize: 16, color: SW.heroText, lineHeight: 24 },
   badgePill: { marginTop: 6, alignSelf: 'flex-start', borderRadius: 16, paddingHorizontal: 14, paddingVertical: 10, flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: SW.heroButtonBg },
   badgePillText: { fontSize: 15, fontWeight: '700', color: SW.green },
@@ -1966,7 +1966,7 @@ const styles = StyleSheet.create({
   },
   communityBannerTitle: {
     color: BASE.deepGreen,
-    fontSize: 17,
+    fontSize: 16,
     fontWeight: '700',
     marginBottom: 4,
   },
@@ -2017,9 +2017,9 @@ const styles = StyleSheet.create({
     opacity: 1,
     backgroundColor: BASE.copper,
   },
-  sectionTitle: { fontSize: 26, lineHeight: 31, color: SW.title, fontWeight: '700', marginTop: 6 },
+  sectionTitle: { fontSize: 22, lineHeight: 26, color: SW.title, fontWeight: '700', marginTop: 6 },
   sectionTitleGuided: {
-    fontSize: 32,
+    fontSize: 26,
   },
   sectionTitleRow: {
     flexDirection: 'row',
@@ -2051,12 +2051,12 @@ const styles = StyleSheet.create({
   },
   suggestionCard: { borderRadius: 24, padding: 18, minHeight: 164, backgroundColor: '#FFFFFF' },
   suggestionIconWrap: { width: 44, height: 44, borderRadius: 22, backgroundColor: SW.iconWarmBg, alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
-  suggestionTitle: { fontSize: 18, lineHeight: 23, color: SW.title, fontWeight: '700', marginBottom: 4 },
+  suggestionTitle: { fontSize: 16, lineHeight: 20, color: SW.title, fontWeight: '700', marginBottom: 4 },
   suggestionSubtitle: { fontSize: 15, color: SW.intro, lineHeight: 21 },
   // Lecture du jour mise en avant : fond terracotta clair et liseré cuivre.
   dailyArticleCard: { borderRadius: 28, padding: 22, backgroundColor: SW.heroBg, borderWidth: 1, borderColor: SW.heroBorder, marginBottom: 4 },
   dailyArticleEyebrow: { fontSize: 15, color: SW.heroText, marginBottom: 8 },
-  dailyArticleTitle: { fontSize: 24, lineHeight: 29, fontWeight: '800', color: SW.heroTitle, marginBottom: 8 },
+  dailyArticleTitle: { fontSize: 21, lineHeight: 25, fontWeight: '800', color: SW.heroTitle, marginBottom: 8 },
   dailyArticleDesc: { fontSize: 15, color: SW.heroText, lineHeight: 22 },
   dailyArticleMetaRow: {
     flexDirection: 'row',
@@ -2251,7 +2251,7 @@ const styles = StyleSheet.create({
     maxHeight: '80%',
   },
   sheetTitle: {
-    fontSize: 19,
+    fontSize: 17,
     color: BASE.deepGreen,
     fontWeight: '700',
     marginBottom: 12,
