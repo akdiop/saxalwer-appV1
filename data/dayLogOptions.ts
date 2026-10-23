@@ -199,7 +199,7 @@ export const FLOW_CLOTS_OPTION: DayLogOption = {
   hint: {
     fr: 'De petits caillots sont fréquents. Des caillots plus gros qu’une pièce, souvent, avec un flux très abondant : parles-en à un professionnel.',
     wo: 'Deret bu dëgër bu ndaw dafay faral di am. Su ñu gëna mag ab xaalis, te sang bi bari lool : waxal ko ak doktoor.',
-    articleId: 19,
+    articleId: 25,
   },
 };
 
