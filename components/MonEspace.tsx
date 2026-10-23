@@ -37,6 +37,13 @@ interface MonEspaceProps {
   onBack: () => void;
 }
 
+type EspaceTab = "bienetre" | "parcours" | "graines";
+
+// Onglet et défilement gardés le temps de la session : au retour d'une page
+// ouverte depuis SamaWér, on retrouve l'onglet et l'endroit où l'on était.
+let lastTab: EspaceTab = "bienetre";
+const lastScroll: Record<EspaceTab, number> = { bienetre: 0, parcours: 0, graines: 0 };
+
 export default function MonEspace({ onBack }: MonEspaceProps) {
   const router = useRouter();
   const {
@@ -51,7 +58,26 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
   const wo = language === 'wo';
   const simple = experienceMode === 'guide';
   // SamaWér et Mon Parcours sont fusionnés : un seul espace, plusieurs onglets.
-  const [tab, setTab] = React.useState<"bienetre" | "parcours" | "graines">("bienetre");
+  const [tab, setTabState] = React.useState<EspaceTab>(lastTab);
+  const setTab = (next: EspaceTab) => {
+    lastTab = next;
+    setTabState(next);
+  };
+  const scrollRef = React.useRef<ScrollView>(null);
+  const restoredTab = React.useRef<EspaceTab | null>(null);
+  const scrollProps = {
+    ref: scrollRef,
+    scrollEventThrottle: 100,
+    onScroll: (event: { nativeEvent: { contentOffset: { y: number } } }) => {
+      lastScroll[tab] = event.nativeEvent.contentOffset.y;
+    },
+    // Remet le défilement de l'onglet une fois son contenu affiché.
+    onContentSizeChange: () => {
+      if (restoredTab.current === tab) return;
+      restoredTab.current = tab;
+      if (lastScroll[tab] > 0) scrollRef.current?.scrollTo({ y: lastScroll[tab], animated: false });
+    },
+  };
   // Mode discret : le réglage global de l'app (et plus un état local à cet écran).
   const [audioEdu, setAudioEdu] = React.useState(false);
   const [audioCalm, setAudioCalm] = React.useState(false);
@@ -170,11 +196,11 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
         </View>
 
         {tab === "graines" ? (
-        <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+        <ScrollView key={tab} {...scrollProps} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
           <GrainesBody />
         </ScrollView>
         ) : tab === "parcours" ? (
-        <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+        <ScrollView key={tab} {...scrollProps} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
           <Section title={wo ? "Sama profil" : "Mon profil"} icon="user" color={C.deepGreen}>
             <LinkRow label={wo ? "Soppi sama profil" : "Modifier mon profil"} sub={wo ? "Tur, nekkin, wér-gu-yaram" : "Nom, situation, santé"} onPress={() => router.push('/edit-profile')} />
             <LinkRow label={wo ? "Sama tur ci mbootaay" : "Pseudonyme communauté"} sub={wo ? "Tur wu ñuy gis ci Espace discussion" : "Le nom affiché dans l'Espace discussion"} onPress={() => router.push('/login')} />
@@ -227,7 +253,7 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
           </View>
         </ScrollView>
         ) : (
-        <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+        <ScrollView key={tab} {...scrollProps} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
           <Section title={wo ? "Sama journal" : "Journal personnel"} icon="edit-3" color={C.terracotta}>
             <Text style={styles.bodyText}>{modeDiscret ? "██████ ██████████ ████..." : (wo ? "Tey mangi gëna dégglu sama yaram." : "Aujourd'hui, je me sens plus à l'écoute de mon corps.")}</Text>
             <Pressable onPress={() => router.push('/journal')} style={styles.primaryAction}>
