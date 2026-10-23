@@ -13,7 +13,7 @@ import SafeAreaView from '../components/SafeAreaView';
 
 import CycleCircle from '../components/CycleCircle';
 import { HorizontalScroll } from '../components/HorizontalScroll';
-import { SymptomLogger } from '../components/SymptomLogger';
+import { SymptomLogger, type DayLogExtras } from '../components/SymptomLogger';
 import { CONTRACEPTION_METHODS } from '../constants/contraceptionMethods';
 import type { SymptomEntry } from '../context/appcontext';
 import { useApp } from '../context/appcontext';
@@ -222,6 +222,33 @@ const PHASE_SUGGESTIONS: Record<string, { articleId: number; tipFr: string; tipW
   },
 };
 
+// « En fonction de ton cycle actuel » : lectures de la bibliothèque choisies
+// pour chaque phase (après les règles : autopalpation, dépistage ; autour de
+// l'ovulation : fertilité, pertes, contraception ; avant les règles :
+// émotions, signes de grossesse).
+const PHASE_ARTICLE_IDS: Record<string, number[]> = {
+  menstruation: [25, 101, 125, 19, 129],
+  folliculaire: [245, 102, 236, 108],
+  ovulation: [3, 102, 1, 218],
+  luteale: [18, 135, 120, 25],
+};
+
+const CATEGORY_ICONS: Record<string, keyof typeof MaterialCommunityIcons.glyphMap> = {
+  'Cycle & règles': 'water',
+  'Douleurs gynécologiques': 'heart-pulse',
+  'Maladies chroniques': 'heart-pulse',
+  Fertilité: 'flower-outline',
+  'Pertes vaginales': 'water-outline',
+  Contraception: 'shield-check-outline',
+  Grossesse: 'baby-carriage',
+  'Bien-être & corps': 'spa-outline',
+  'Bien-être': 'spa-outline',
+  'Col & dépistage': 'magnify',
+  'Cancers & SSR': 'ribbon',
+  'Sexualité & rapports': 'heart-outline',
+  'Savoirs traditionnels': 'leaf',
+};
+
 type MicroTipCategory = 'food' | 'activity' | 'soin';
 
 interface MicroTip {
@@ -388,6 +415,14 @@ export default function TrackerScreen() {
   );
 
   // Niveau de fécondité affiché dans la bulle circulaire (façon Flo) : dérivé
+  const phaseArticles = useMemo(
+    () =>
+      (currentPhase ? PHASE_ARTICLE_IDS[currentPhase.id] ?? [] : [])
+        .map((id) => ARTICLES.find((article) => article.id === id))
+        .filter((article): article is (typeof ARTICLES)[number] => Boolean(article)),
+    [currentPhase]
+  );
+
   // de la même phase que la carte "Les saisons de ton cycle" plus bas, pour
   // ne jamais afficher deux informations contradictoires.
   const fertilityBadge = useMemo(() => {
@@ -556,16 +591,19 @@ export default function TrackerScreen() {
     setShowSymptomLogger(true);
   };
 
-  const onSymptomSave = (symptoms: SymptomEntry[], notes?: string) => {
+  const onSymptomSave = (symptoms: SymptomEntry[], notes: string | undefined, extras: DayLogExtras) => {
     const logs = { ...(cd.dailyLogs || {}) };
     logs[selectedDateKey] = {
       ...logs[selectedDateKey],
       mood: selectedMood || undefined,
-      flow: selectedFlow,
+      flow: extras.flow,
+      tags: extras.tags.length ? extras.tags : undefined,
       symptoms,
       notes,
     };
     updateCycleData({ dailyLogs: logs });
+    // Le flux choisi dans le journal remplace celui de la carte du jour.
+    setSelectedFlow(extras.flow);
     setShowSymptomLogger(false);
   };
 
@@ -785,6 +823,44 @@ export default function TrackerScreen() {
                   <Text style={styles.phaseSuggestionLink}>{wo ? 'Xool jàngale bi →' : 'Lire l’article →'}</Text>
                 </View>
               </Pressable>
+            ) : null}
+
+            {isCycleConfigured && currentPhase && phaseArticles.length ? (
+              <View style={[styles.phaseArticlesCard, discreteMode && styles.blurred]}>
+                <Text style={styles.phaseArticlesTitle}>
+                  {wo ? 'Ci sa waxtu cycle wii' : 'En fonction de ton cycle actuel'}
+                </Text>
+                <HorizontalScroll itemMinWidth={150} gap={12}>
+                  {phaseArticles.map((article) => (
+                    <Pressable
+                      key={article.id}
+                      style={styles.phaseArticle}
+                      onPress={() => router.push(`/${article.id}` as never)}
+                      accessibilityRole="link"
+                      accessibilityLabel={wo ? article.titleWo : article.title}
+                    >
+                      <View style={[styles.phaseArticleTile, { backgroundColor: `${currentPhase.color}1F` }]}>
+                        <MaterialCommunityIcons
+                          name={CATEGORY_ICONS[article.category] ?? 'book-open-variant'}
+                          size={34}
+                          color={currentPhase.color}
+                        />
+                      </View>
+                      <Text style={styles.phaseArticleText} numberOfLines={3}>
+                        {wo ? article.titleWo : article.title}
+                      </Text>
+                      <Text style={styles.phaseArticleTime}>{article.readTime}</Text>
+                    </Pressable>
+                  ))}
+                </HorizontalScroll>
+                <Pressable
+                  style={styles.phaseArticlesMore}
+                  onPress={() => router.push('/bibliotheque' as never)}
+                  accessibilityRole="link"
+                >
+                  <Text style={styles.phaseArticlesMoreText}>{wo ? 'Gis yeneen' : 'Voir plus'}</Text>
+                </Pressable>
+              </View>
             ) : null}
 
             {isCycleConfigured && currentPhase && PHASE_MICRO_TIPS[currentPhase.id] ? (
@@ -1318,10 +1394,13 @@ export default function TrackerScreen() {
           <View style={styles.modalCard}>
             <SymptomLogger
               date={selectedDateKey}
+              cycleDay={selectedDateKey === toDateKey(today) && isCycleConfigured ? cycleDay : null}
               onSave={onSymptomSave}
               onCancel={() => setShowSymptomLogger(false)}
               existingSymptoms={cd.dailyLogs?.[selectedDateKey]?.symptoms || []}
               existingNotes={cd.dailyLogs?.[selectedDateKey]?.notes}
+              existingFlow={selectedFlow}
+              existingTags={cd.dailyLogs?.[selectedDateKey]?.tags || []}
             />
           </View>
         </View>
@@ -1550,6 +1629,20 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
   },
   moodText: { color: BASE.cocoa, fontSize: 12, fontWeight: '600' },
+  phaseArticlesCard: { backgroundColor: '#FDFAF5', borderRadius: 20, padding: 16, gap: 12 },
+  phaseArticlesTitle: { fontSize: 18, fontWeight: '700', color: BASE.deepGreen },
+  phaseArticle: { width: 150, gap: 6 },
+  phaseArticleTile: { height: 120, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
+  phaseArticleText: { fontSize: 14, lineHeight: 19, fontWeight: '600', color: BASE.cocoa },
+  phaseArticleTime: { fontSize: 12, color: `${BASE.cocoa}99` },
+  phaseArticlesMore: {
+    minHeight: 42,
+    borderRadius: 21,
+    backgroundColor: `${BASE.deepGreen}10`,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  phaseArticlesMoreText: { fontSize: 14, fontWeight: '700', color: BASE.deepGreen },
   flowRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   flowBtn: {
     borderRadius: 10,

@@ -205,6 +205,8 @@ export interface DailyLog {
 	mood?: string;
 	symptoms?: SymptomEntry[];
 	flow?: number | null;
+	/** Pastilles du journal du jour (data/dayLogOptions.ts), ex. « discharge:creamy ». */
+	tags?: string[];
 	notes?: string;
 	weightKg?: number;
 	bloodPressure?: { systolic: number; diastolic: number };
