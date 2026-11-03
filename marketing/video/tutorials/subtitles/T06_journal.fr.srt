@@ -1,0 +1,31 @@
+1
+00:00:00,150 --> 00:00:03,750
+Ton journal intime, rien qu’à toi.
+
+2
+00:00:04,150 --> 00:00:07,750
+Ton journal reste sur ton appareil. Toi seule le vois.
+
+3
+00:00:08,150 --> 00:00:11,250
+Choisis comment tu te sens.
+
+4
+00:00:11,650 --> 00:00:15,250
+Écris quelques mots.
+
+5
+00:00:15,650 --> 00:00:18,250
+Puis enregistre.
+
+6
+00:00:18,650 --> 00:00:22,250
+Retrouve tes entrées précédentes.
+
+7
+00:00:22,650 --> 00:00:26,250
+Tu peux le protéger par ton code d’ouverture.
+
+8
+00:00:26,650 --> 00:00:31,250
+Ton journal reste sur ton appareil.

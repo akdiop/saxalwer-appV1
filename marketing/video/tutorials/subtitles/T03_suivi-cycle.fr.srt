@@ -1,0 +1,35 @@
+1
+00:00:00,150 --> 00:00:03,750
+Suivre ton cycle, simplement, sur ton téléphone.
+
+2
+00:00:04,150 --> 00:00:06,750
+Ouvre Mon cycle.
+
+3
+00:00:07,150 --> 00:00:10,750
+Touche Choisir pour indiquer tes dernières règles.
+
+4
+00:00:11,150 --> 00:00:14,750
+Touche le premier jour, puis enregistre.
+
+5
+00:00:15,150 --> 00:00:19,250
+Voici ton jour du cycle et tes prochaines règles estimées.
+
+6
+00:00:19,650 --> 00:00:23,250
+Un conseil s’affiche pour ta phase.
+
+7
+00:00:23,650 --> 00:00:27,750
+Touche un jour pour le marquer comme jour de règles.
+
+8
+00:00:28,150 --> 00:00:32,250
+Tes prochaines phases sont des estimations, pas des certitudes.
+
+9
+00:00:32,650 --> 00:00:37,250
+Ton cycle, à ton rythme. En cas de doute, parle-en à une professionnelle.

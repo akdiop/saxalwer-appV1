@@ -1,0 +1,133 @@
+{
+  "id": "T02",
+  "slug": "assistante",
+  "title": "Poser une question à l’assistante",
+  "subtitle": "Avec prudence et en confiance",
+  "intro": {
+    "character": "kit/bulles_dialogue.png",
+    "portrait": "kit/portrait_03_explique.png"
+  },
+  "outro": {
+    "character": "kit/medecin.png",
+    "line": "L’assistante informe. Elle ne remplace pas une consultation."
+  },
+  "beats": [
+    {
+      "img": "captures/T02/01.jpg",
+      "label": "Ouvre l’Assistant",
+      "sub": null,
+      "dur": 3,
+      "url": "/",
+      "tap": {
+        "x": 164,
+        "y": 812,
+        "w": 62,
+        "h": 26
+      }
+    },
+    {
+      "img": "captures/T02/02.jpg",
+      "label": "Lis ce qui est envoyé",
+      "sub": "Ton journal et ton cycle ne le sont pas",
+      "dur": 5,
+      "url": "/chat",
+      "box": {
+        "x": 40,
+        "y": 241,
+        "w": 310,
+        "h": 348
+      }
+    },
+    {
+      "img": "captures/T02/03.jpg",
+      "label": "Accepte pour continuer",
+      "sub": "Ou refuse : tu reviens en arrière",
+      "dur": 4,
+      "url": "/chat",
+      "tap": {
+        "x": 113,
+        "y": 606,
+        "w": 164,
+        "h": 31
+      }
+    },
+    {
+      "img": "captures/T02/04.jpg",
+      "label": "Choisis tes mots",
+      "sub": "Médicaux, doux ou pudiques",
+      "dur": 4,
+      "url": "/chat",
+      "box": {
+        "x": 10,
+        "y": 599,
+        "w": 318,
+        "h": 28
+      }
+    },
+    {
+      "img": "captures/T02/05.jpg",
+      "label": "Écris ta question",
+      "sub": "Sans nom, adresse ni numéro",
+      "dur": 4,
+      "url": "/chat",
+      "tap": {
+        "x": 126,
+        "y": 689,
+        "w": 152,
+        "h": 72
+      }
+    },
+    {
+      "img": "captures/T02/06.jpg",
+      "label": "Envoie",
+      "sub": null,
+      "dur": 2.5,
+      "url": "/chat"
+    },
+    {
+      "img": "captures/T02/07.jpg",
+      "label": "Réponds à ses questions",
+      "sub": "Elles l’aident à t’orienter",
+      "dur": 4,
+      "url": "/chat",
+      "tap": {
+        "x": 178,
+        "y": 514,
+        "w": 55,
+        "h": 28
+      }
+    },
+    {
+      "img": "captures/T02/08.jpg",
+      "label": "Une information, pas un diagnostic",
+      "sub": null,
+      "dur": 5,
+      "url": "/chat",
+      "box": {
+        "x": 26,
+        "y": 65,
+        "w": 266,
+        "h": 584
+      }
+    },
+    {
+      "img": "captures/T02/09.jpg",
+      "label": "Des lectures et des centres proches",
+      "sub": null,
+      "dur": 4.5,
+      "url": "/chat",
+      "box": {
+        "x": 46,
+        "y": 592,
+        "w": 194,
+        "h": 29
+      }
+    }
+  ],
+  "capturedAt": "2026-11-03T15:12:16.782Z",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "dpr": 3
+}

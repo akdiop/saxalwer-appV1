@@ -1,0 +1,139 @@
+{
+  "id": "T07",
+  "slug": "confidentialite",
+  "title": "Confidentialité et contrôle",
+  "subtitle": "Sans compte, et c’est toi qui décides",
+  "intro": {
+    "character": "kit/securite.png",
+    "portrait": "kit/portrait_06_heureuse.png"
+  },
+  "outro": {
+    "character": "kit/securite.png",
+    "line": "Tes choix, modifiables à tout moment."
+  },
+  "beats": [
+    {
+      "img": "captures/T07/01.jpg",
+      "label": "Pas de compte, pas d’e-mail",
+      "sub": "Tes données restent sur ton téléphone",
+      "dur": 4,
+      "url": "/",
+      "box": {
+        "x": 35,
+        "y": 279,
+        "w": 320,
+        "h": 45
+      }
+    },
+    {
+      "img": "captures/T07/02.jpg",
+      "label": "Masque l’écran en un geste",
+      "sub": null,
+      "dur": 3.5,
+      "url": "/",
+      "tap": {
+        "x": 312,
+        "y": 706,
+        "w": 64,
+        "h": 64
+      }
+    },
+    {
+      "img": "captures/T07/03.jpg",
+      "label": "Touche à nouveau pour revenir",
+      "sub": null,
+      "dur": 3.5,
+      "url": "/",
+      "tap": {
+        "x": 312,
+        "y": 706,
+        "w": 64,
+        "h": 64
+      }
+    },
+    {
+      "img": "captures/T07/04.jpg",
+      "label": "Ouvre les paramètres",
+      "sub": "Menu ☰ en haut à droite",
+      "dur": 4,
+      "url": "/parametres",
+      "box": {
+        "x": 10,
+        "y": 78,
+        "w": 370,
+        "h": 27
+      }
+    },
+    {
+      "img": "captures/T07/05.jpg",
+      "label": "Un code d’ouverture",
+      "sub": "Personne d’autre n’ouvre l’app",
+      "dur": 3.5,
+      "url": "/parametres",
+      "box": {
+        "x": 75,
+        "y": 116,
+        "w": 230,
+        "h": 32
+      }
+    },
+    {
+      "img": "captures/T07/06.jpg",
+      "label": "Le mode discret",
+      "sub": "Notifications et contenus adoucis",
+      "dur": 4,
+      "url": "/parametres",
+      "box": {
+        "x": 75,
+        "y": 207,
+        "w": 236,
+        "h": 30
+      }
+    },
+    {
+      "img": "captures/T07/07.jpg",
+      "label": "Tes choix de confidentialité",
+      "sub": null,
+      "dur": 3.5,
+      "url": "/parametres",
+      "tap": {
+        "x": 75,
+        "y": 276,
+        "w": 258,
+        "h": 30
+      }
+    },
+    {
+      "img": "captures/T07/08.jpg",
+      "label": "Facultatif, désactivé par défaut",
+      "sub": "Modifiable à tout moment",
+      "dur": 4.5,
+      "url": "/mes-choix",
+      "box": {
+        "x": 33,
+        "y": 376,
+        "w": 324,
+        "h": 27
+      }
+    },
+    {
+      "img": "captures/T07/09.jpg",
+      "label": "Effacer toutes tes données",
+      "sub": "Une confirmation est demandée",
+      "dur": 4.5,
+      "url": "/parametres",
+      "box": {
+        "x": 75,
+        "y": 373,
+        "w": 258,
+        "h": 32
+      }
+    }
+  ],
+  "capturedAt": "2026-11-03T15:29:13.417Z",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "dpr": 3
+}

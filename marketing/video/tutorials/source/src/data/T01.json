@@ -1,0 +1,152 @@
+{
+  "id": "T01",
+  "slug": "bienvenue",
+  "title": "Bienvenue dans SaxalWér",
+  "subtitle": "Premiers pas, en moins d’une minute",
+  "intro": {
+    "character": "kit/presentatrice.png",
+    "portrait": "kit/portrait_01_accueillante.png"
+  },
+  "outro": {
+    "character": "kit/trois_femmes.png",
+    "line": "Ton espace est prêt."
+  },
+  "beats": [
+    {
+      "img": "captures/T01/01.jpg",
+      "label": "Choisis ta langue",
+      "sub": "Français ou wolof",
+      "dur": 4,
+      "url": "/",
+      "box": {
+        "x": 116,
+        "y": 85,
+        "w": 158,
+        "h": 31
+      }
+    },
+    {
+      "img": "captures/T01/02.jpg",
+      "label": "Coche le premier accord",
+      "sub": null,
+      "dur": 3,
+      "url": "/",
+      "tap": {
+        "x": 77,
+        "y": 457,
+        "w": 274,
+        "h": 52
+      }
+    },
+    {
+      "img": "captures/T01/03.jpg",
+      "label": "Puis le second",
+      "sub": "Tes données de santé restent sur ton téléphone",
+      "dur": 4,
+      "url": "/",
+      "tap": {
+        "x": 77,
+        "y": 519,
+        "w": 274,
+        "h": 112
+      }
+    },
+    {
+      "img": "captures/T01/04.jpg",
+      "label": "Entre dans SaxalWér",
+      "sub": null,
+      "dur": 3,
+      "url": "/",
+      "tap": {
+        "x": 90,
+        "y": 790,
+        "w": 180,
+        "h": 32
+      }
+    },
+    {
+      "img": "captures/T01/05.jpg",
+      "label": "Choisis ta tranche d’âge",
+      "sub": "Pour un accompagnement adapté",
+      "dur": 4,
+      "url": "/onboarding/age",
+      "tap": {
+        "x": 76,
+        "y": 481,
+        "w": 61,
+        "h": 32
+      }
+    },
+    {
+      "img": "captures/T01/06.jpg",
+      "label": "Choisis tes besoins",
+      "sub": "Le premier devient ton objectif principal",
+      "dur": 4,
+      "url": "/onboarding/besoins",
+      "tap": {
+        "x": 36,
+        "y": 316,
+        "w": 137,
+        "h": 33
+      }
+    },
+    {
+      "img": "captures/T01/07.jpg",
+      "label": "Ajoutes-en d’autres si besoin",
+      "sub": null,
+      "dur": 3,
+      "url": "/onboarding/besoins",
+      "tap": {
+        "x": 36,
+        "y": 519,
+        "w": 137,
+        "h": 33
+      }
+    },
+    {
+      "img": "captures/T01/08.jpg",
+      "label": "Découvre ton espace",
+      "sub": null,
+      "dur": 3,
+      "url": "/onboarding/besoins",
+      "tap": {
+        "x": 84,
+        "y": 772,
+        "w": 192,
+        "h": 32
+      }
+    },
+    {
+      "img": "captures/T01/09.jpg",
+      "label": "Ton accueil",
+      "sub": "Adapté à tes besoins",
+      "dur": 4,
+      "url": "/",
+      "box": {
+        "x": 35,
+        "y": 279,
+        "w": 320,
+        "h": 45
+      }
+    },
+    {
+      "img": "captures/T01/10.jpg",
+      "label": "Complet ou simplifié",
+      "sub": "Moins d’écrans, plus gros boutons",
+      "dur": 4,
+      "url": "/",
+      "box": {
+        "x": 197,
+        "y": 85,
+        "w": 177,
+        "h": 44
+      }
+    }
+  ],
+  "capturedAt": "2026-11-03T19:57:50.466Z",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "dpr": 3
+}

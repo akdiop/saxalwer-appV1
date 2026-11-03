@@ -1,0 +1,47 @@
+1
+00:00:00,150 --> 00:00:03,750
+Bienvenue dans SaxalWér. Voici tes premiers pas.
+
+2
+00:00:04,150 --> 00:00:07,750
+Choisis d’abord ta langue : français ou wolof.
+
+3
+00:00:08,150 --> 00:00:10,750
+Coche le premier accord.
+
+4
+00:00:11,150 --> 00:00:14,750
+Puis le second : tes données restent sur ton téléphone.
+
+5
+00:00:15,150 --> 00:00:17,750
+Entre dans SaxalWér.
+
+6
+00:00:18,150 --> 00:00:21,750
+Indique ta tranche d’âge.
+
+7
+00:00:22,150 --> 00:00:25,750
+Choisis ton besoin principal.
+
+8
+00:00:26,150 --> 00:00:28,750
+Tu peux en ajouter d’autres.
+
+9
+00:00:29,150 --> 00:00:31,750
+Puis découvre ton espace.
+
+10
+00:00:32,150 --> 00:00:35,750
+Ton accueil s’adapte à tes besoins.
+
+11
+00:00:36,150 --> 00:00:39,750
+Le mode simplifié : moins d’écrans, plus gros boutons.
+
+12
+00:00:40,150 --> 00:00:44,750
+Ton espace est prêt. SaxalWér informe, et ne remplace pas une consultation.
