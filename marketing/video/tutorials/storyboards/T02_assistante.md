@@ -2,7 +2,7 @@
 
 Avec prudence et en confiance
 
-Illustrations : ouverture `kit/bulles_dialogue.png` + portrait `kit/portrait_03_explique.png`, fin `kit/medecin.png`.
+Illustrations : ouverture `kit/bulles_dialogue.png`, fin `kit/medecin.png`.
 
 | Plan | Temps | Écran réel (capture) | Route | Animation | Libellé à l'écran | Voix off |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -13,9 +13,8 @@ Illustrations : ouverture `kit/bulles_dialogue.png` + portrait `kit/portrait_03_
 | Plan 4 | 0:16.0–0:20.0 | `source/public/captures/T02/04.jpg` | /chat | surligner | Choisis tes mots — Médicaux, doux ou pudiques | Choisis tes mots : médicaux, doux ou pudiques. |
 | Plan 5 | 0:20.0–0:24.0 | `source/public/captures/T02/05.jpg` | /chat | toucher | Écris ta question — Sans nom, adresse ni numéro | Écris ta question, sans nom, adresse ni numéro. |
 | Plan 6 | 0:24.0–0:26.5 | `source/public/captures/T02/06.jpg` | /chat | — | Envoie | Envoie. |
-| Plan 7 | 0:26.5–0:30.5 | `source/public/captures/T02/07.jpg` | /chat | toucher | Réponds à ses questions — Elles l’aident à t’orienter | Réponds à ses questions : elles l’aident à t’orienter. |
-| Plan 8 | 0:30.5–0:35.5 | `source/public/captures/T02/08.jpg` | /chat | surligner | Une information, pas un diagnostic | Elle donne une information, jamais un diagnostic. |
-| Plan 9 | 0:35.5–0:40.0 | `source/public/captures/T02/09.jpg` | /chat | surligner | Des lectures et des centres proches | Elle propose des lectures et des centres proches. |
-| Fin | 0:40.0–0:45.0 | carte titre (illustration du kit) | — | fondu, léger mouvement de l’illustration | L’assistante informe. Elle ne remplace pas une consultation. | En cas de doute, consulte une professionnelle. En urgence : 1515. |
+| Plan 7 | 0:26.5–0:32.5 | `source/public/captures/T02/07.jpg` | /chat | — | L’assistante te répond — Avec des mots simples | L’assistante te répond avec des mots simples. |
+| Plan 8 | 0:32.5–0:37.5 | `source/public/captures/T02/08.jpg` | /chat | surligner | Une information, pas un diagnostic — Avec une lecture pour aller plus loin | C’est une information, jamais un diagnostic. Une lecture t’aide à aller plus loin. |
+| Fin | 0:37.5–0:42.5 | carte titre (illustration du kit) | — | fondu, léger mouvement de l’illustration | L’assistante informe. Elle ne remplace pas une consultation. | En cas de doute, consulte une professionnelle. En urgence : 1515. |
 
 Transitions : fondu de 0.33 s entre deux écrans, glissement vertical après un défilement. Pointeur (cercle terracotta) qui se déplace puis « touche » la cible ; surlignage doré pour les zones à lire.

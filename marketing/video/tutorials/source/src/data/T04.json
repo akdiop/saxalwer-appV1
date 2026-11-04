@@ -4,8 +4,7 @@
   "title": "Trouver un centre de santé",
   "subtitle": "Près de toi, avec les bonnes précautions",
   "intro": {
-    "character": "kit/guide_centre.png",
-    "portrait": "kit/portrait_10_determinee.png"
+    "character": "kit/guide_centre.png"
   },
   "outro": {
     "character": "kit/presente_centre.png",
@@ -40,19 +39,6 @@
     },
     {
       "img": "captures/T04/03.jpg",
-      "label": "Liste en cours de validation",
-      "sub": "Confirme horaires et tarifs avant d’y aller",
-      "dur": 5,
-      "url": "/carte",
-      "box": {
-        "x": 33,
-        "y": 149,
-        "w": 324,
-        "h": 28
-      }
-    },
-    {
-      "img": "captures/T04/04.jpg",
       "label": "Urgence : SAMU 1515",
       "sub": null,
       "dur": 3.5,
@@ -65,7 +51,7 @@
       }
     },
     {
-      "img": "captures/T04/05.jpg",
+      "img": "captures/T04/04.jpg",
       "label": "Cherche un centre",
       "sub": "Par nom ou par quartier",
       "dur": 3.5,
@@ -78,7 +64,7 @@
       }
     },
     {
-      "img": "captures/T04/06.jpg",
+      "img": "captures/T04/05.jpg",
       "label": "Ou filtre par type",
       "sub": "Hôpital, pharmacie, consultations…",
       "dur": 4,
@@ -91,7 +77,7 @@
       }
     },
     {
-      "img": "captures/T04/07.jpg",
+      "img": "captures/T04/06.jpg",
       "label": "Appelle ou fais-toi guider",
       "sub": "« Y aller » ouvre l’itinéraire",
       "dur": 4.5,
@@ -104,7 +90,7 @@
       }
     }
   ],
-  "capturedAt": "2026-11-03T15:29:03.254Z",
+  "capturedAt": "2026-11-03T20:23:50.630Z",
   "viewport": {
     "width": 390,
     "height": 844

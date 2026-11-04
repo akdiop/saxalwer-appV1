@@ -2,7 +2,7 @@
 
 Un espace rien qu’à toi
 
-Illustrations : ouverture `kit/pensive_carnet.png` + portrait `kit/portrait_08_rassuree.png`, fin `kit/pensive_carnet.png`.
+Illustrations : ouverture `kit/pensive_carnet.png`, fin `kit/pensive_carnet.png`.
 
 | Plan | Temps | Écran réel (capture) | Route | Animation | Libellé à l'écran | Voix off |
 | --- | --- | --- | --- | --- | --- | --- |

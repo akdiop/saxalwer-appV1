@@ -4,8 +4,7 @@
   "title": "Bienvenue dans SaxalWér",
   "subtitle": "Premiers pas, en moins d’une minute",
   "intro": {
-    "character": "kit/presentatrice.png",
-    "portrait": "kit/portrait_01_accueillante.png"
+    "character": "kit/presentatrice.png"
   },
   "outro": {
     "character": "kit/trois_femmes.png",

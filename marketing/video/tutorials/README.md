@@ -19,7 +19,7 @@ source/             projet éditable (Remotion + capture Playwright)
   gen-docs.js             génère scripts/, subtitles/, storyboards/
   src/                    composition Remotion (Tutorial.jsx)
   public/captures/        captures réelles 1170×2532 (@3x)
-  public/kit/             illustrations et portraits choisis du kit (copies redimensionnées)
+  public/kit/             illustrations choisies du kit (copies redimensionnées)
   public/fonts/           Playfair Display + Inter (licence OFL)
 ```
 
@@ -44,13 +44,13 @@ Pour modifier ou prévisualiser dans le studio Remotion : `npm run studio`. Le r
 
 - Profil de démonstration : 25-34 ans, besoins « Cycle & Règles » puis « Contraception », sans prénom.
 - Position fictive : Dakar (Castor), pour la carte des centres.
-- Question à l'assistante : « J'ai mal au ventre pendant mes règles depuis ce matin » → intensité « 2 sur 5 ». Ce parcours de questions **tourne sur le téléphone** (règles locales de `app/chat.tsx`). Aucun appel à l'IA ni à Supabase n'a été fait pendant la capture.
+- Question à l'assistante (T02) : « Comment fonctionne l'implant ? ». T02 est capturé avec un export web connecté au projet Supabase SaxalWér : `EXPO_PUBLIC_SUPABASE_URL` et `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` sont passés à `npx expo export`, puis on lance `APP_URL=http://localhost:8090 node capture/capture.js T02`. La réponse est générée en direct par l'IA. Les autres tutoriels n'ont besoin d'aucun serveur.
 - Entrée de journal fictive : « Journée calme. J'ai bien dormi et j'ai marché un peu. »
 - Captures réalisées le 3 novembre 2026, avec l'export web de la branche principale. Les dates visibles (novembre 2026) viennent de ce jour de capture.
 
 ## Droits et licences
 
-- **Illustrations et portraits :** kit SaxalWér fourni, généré par IA. Personnages fictifs, qui ne sont pas de vraies utilisatrices ni de vraies soignantes. À ne jamais présenter comme des témoignages.
+- **Illustrations :** kit SaxalWér fourni, généré par IA (les portraits photoréalistes ne sont pas utilisés). Personnages fictifs, qui ne sont pas de vraies utilisatrices ni de vraies soignantes. À ne jamais présenter comme des témoignages.
 - **Polices :** Playfair Display et Inter, licence SIL OFL (`source/public/fonts/OFL-*.txt`).
 - **Remotion :** gratuit pour les particuliers et les entreprises de 3 personnes au plus. Au-delà, une licence entreprise est nécessaire : vérifier les conditions à jour sur remotion.dev/license.
 - Aucun média, voix ou musique tiers n'est inclus.

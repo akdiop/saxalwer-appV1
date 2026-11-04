@@ -50,7 +50,7 @@ for (const id of Object.keys(VO)) {
   fs.writeFileSync(path.join(OUT, 'scripts', `${name}.md`), md);
 
   // Storyboard plan par plan.
-  let sb = `# Storyboard ${id} — ${data.title}\n\n${data.subtitle}\n\nIllustrations : ouverture \`${data.intro.character}\` + portrait \`${data.intro.portrait}\`, fin \`${data.outro.character}\`.\n\n`;
+  let sb = `# Storyboard ${id} — ${data.title}\n\n${data.subtitle}\n\nIllustrations : ouverture \`${data.intro.character}\`, fin \`${data.outro.character}\`.\n\n`;
   sb += `| Plan | Temps | Écran réel (capture) | Route | Animation | Libellé à l'écran | Voix off |\n| --- | --- | --- | --- | --- | --- | --- |\n`;
   for (const s of segs) {
     sb += `| ${s.shot} | ${mmss(s.start)}–${mmss(s.end)} | ${s.img ? `\`source/public/${s.img}\`` : 'carte titre (illustration du kit)'} | ${s.url || '—'} | ${s.action || 'fondu, léger mouvement de l’illustration'} | ${s.label} | ${s.text} |\n`;

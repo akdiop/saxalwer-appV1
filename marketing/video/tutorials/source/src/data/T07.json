@@ -4,8 +4,7 @@
   "title": "Confidentialité et contrôle",
   "subtitle": "Sans compte, et c’est toi qui décides",
   "intro": {
-    "character": "kit/securite.png",
-    "portrait": "kit/portrait_06_heureuse.png"
+    "character": "kit/securite.png"
   },
   "outro": {
     "character": "kit/securite.png",

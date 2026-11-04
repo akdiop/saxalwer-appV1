@@ -4,8 +4,7 @@
   "title": "Mon journal intime",
   "subtitle": "Un espace rien qu’à toi",
   "intro": {
-    "character": "kit/pensive_carnet.png",
-    "portrait": "kit/portrait_08_rassuree.png"
+    "character": "kit/pensive_carnet.png"
   },
   "outro": {
     "character": "kit/pensive_carnet.png",

@@ -11,25 +11,21 @@ Touche Localiser.
 Les centres proches s’affichent, classés par distance.
 
 4
-00:00:11,150 --> 00:00:15,750
-Liste en cours de validation : confirme horaires et tarifs.
-
-5
-00:00:16,150 --> 00:00:19,250
+00:00:11,150 --> 00:00:14,250
 En urgence, appelle le SAMU au 1515.
 
-6
-00:00:19,650 --> 00:00:22,750
+5
+00:00:14,650 --> 00:00:17,750
 Cherche un centre par nom ou par quartier.
 
-7
-00:00:23,150 --> 00:00:26,750
+6
+00:00:18,150 --> 00:00:21,750
 Ou filtre par type de structure.
 
-8
-00:00:27,150 --> 00:00:31,250
+7
+00:00:22,150 --> 00:00:26,250
 Appelle, ou touche Y aller pour l’itinéraire.
 
-9
-00:00:31,650 --> 00:00:36,250
+8
+00:00:26,650 --> 00:00:31,250
 Pense à appeler avant de te déplacer.

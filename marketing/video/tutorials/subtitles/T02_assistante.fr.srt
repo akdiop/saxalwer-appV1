@@ -27,17 +27,13 @@ Choisis tes mots : médicaux, doux ou pudiques.
 Envoie.
 
 8
-00:00:26,650 --> 00:00:30,250
-Réponds à ses questions : elles l’aident à t’orienter.
+00:00:26,650 --> 00:00:32,250
+L’assistante te répond avec des mots simples.
 
 9
-00:00:30,650 --> 00:00:35,250
-Elle donne une information, jamais un diagnostic.
+00:00:32,650 --> 00:00:37,250
+C’est une information, jamais un diagnostic. Une lecture t’aide à aller plus loin.
 
 10
-00:00:35,650 --> 00:00:39,750
-Elle propose des lectures et des centres proches.
-
-11
-00:00:40,150 --> 00:00:44,750
+00:00:37,650 --> 00:00:42,250
 En cas de doute, consulte une professionnelle. En urgence : 1515.

@@ -4,8 +4,7 @@
   "title": "Suivre mon cycle",
   "subtitle": "Repères simples, sur ton téléphone",
   "intro": {
-    "character": "kit/smartphone.png",
-    "portrait": "kit/portrait_05_telephone.png"
+    "character": "kit/smartphone.png"
   },
   "outro": {
     "character": "kit/connectee.png",

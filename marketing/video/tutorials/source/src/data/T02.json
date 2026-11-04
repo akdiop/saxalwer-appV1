@@ -4,8 +4,7 @@
   "title": "Poser une question à l’assistante",
   "subtitle": "Avec prudence et en confiance",
   "intro": {
-    "character": "kit/bulles_dialogue.png",
-    "portrait": "kit/portrait_03_explique.png"
+    "character": "kit/bulles_dialogue.png"
   },
   "outro": {
     "character": "kit/medecin.png",
@@ -86,45 +85,26 @@
     },
     {
       "img": "captures/T02/07.jpg",
-      "label": "Réponds à ses questions",
-      "sub": "Elles l’aident à t’orienter",
-      "dur": 4,
-      "url": "/chat",
-      "tap": {
-        "x": 178,
-        "y": 514,
-        "w": 55,
-        "h": 28
-      }
+      "label": "L’assistante te répond",
+      "sub": "Avec des mots simples",
+      "dur": 6,
+      "url": "/chat"
     },
     {
       "img": "captures/T02/08.jpg",
       "label": "Une information, pas un diagnostic",
-      "sub": null,
+      "sub": "Avec une lecture pour aller plus loin",
       "dur": 5,
       "url": "/chat",
       "box": {
-        "x": 26,
-        "y": 65,
-        "w": 266,
-        "h": 584
-      }
-    },
-    {
-      "img": "captures/T02/09.jpg",
-      "label": "Des lectures et des centres proches",
-      "sub": null,
-      "dur": 4.5,
-      "url": "/chat",
-      "box": {
-        "x": 46,
-        "y": 592,
-        "w": 194,
-        "h": 29
+        "x": 35,
+        "y": 384,
+        "w": 113,
+        "h": 24
       }
     }
   ],
-  "capturedAt": "2026-11-03T15:12:16.782Z",
+  "capturedAt": "2026-11-03T20:23:02.448Z",
   "viewport": {
     "width": 390,
     "height": 844

@@ -2,7 +2,7 @@
 
 Repères simples, sur ton téléphone
 
-Illustrations : ouverture `kit/smartphone.png` + portrait `kit/portrait_05_telephone.png`, fin `kit/connectee.png`.
+Illustrations : ouverture `kit/smartphone.png`, fin `kit/connectee.png`.
 
 | Plan | Temps | Écran réel (capture) | Route | Animation | Libellé à l'écran | Voix off |
 | --- | --- | --- | --- | --- | --- | --- |

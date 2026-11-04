@@ -145,10 +145,6 @@ const Intro = ({ data, frame }) => {
         <div style={{ fontFamily: serif, fontWeight: 700, fontSize: 92, lineHeight: 1.04, color: C.beige, marginTop: 18 }}>{data.title}</div>
         <div style={{ fontFamily: sans, fontWeight: 500, fontSize: 40, color: "rgba(245,241,230,0.85)", marginTop: 24 }}>{data.subtitle}</div>
       </div>
-      <Img
-    src={staticFile(data.intro.portrait)}
-    style={{ position: "absolute", left: 72, top: 860, width: 260, height: 260, objectFit: "cover", borderRadius: 130, border: `6px solid ${C.gold}`, opacity: b }}
-  />
     </AbsoluteFill>;
 };
 const Outro = ({ data, frame }) => {

@@ -2,7 +2,7 @@
 
 Premiers pas, en moins d’une minute
 
-Illustrations : ouverture `kit/presentatrice.png` + portrait `kit/portrait_01_accueillante.png`, fin `kit/trois_femmes.png`.
+Illustrations : ouverture `kit/presentatrice.png`, fin `kit/trois_femmes.png`.
 
 | Plan | Temps | Écran réel (capture) | Route | Animation | Libellé à l'écran | Voix off |
 | --- | --- | --- | --- | --- | --- | --- |

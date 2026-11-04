@@ -2,7 +2,7 @@
 
 Sans compte, et c’est toi qui décides
 
-Illustrations : ouverture `kit/securite.png` + portrait `kit/portrait_06_heureuse.png`, fin `kit/securite.png`.
+Illustrations : ouverture `kit/securite.png`, fin `kit/securite.png`.
 
 | Plan | Temps | Écran réel (capture) | Route | Animation | Libellé à l'écran | Voix off |
 | --- | --- | --- | --- | --- | --- | --- |

@@ -7,10 +7,10 @@ Les MP4 de `exports/` sont des **masters sans son** : pas de voix, pas de musiqu
 | Tutoriel | Vidéo (sans son) | Script minuté | Sous-titres d'origine |
 | --- | --- | --- | --- |
 | T01 Bienvenue (45 s) | `exports/T01_bienvenue.mp4` | `scripts/T01_bienvenue.md` | `subtitles/T01_bienvenue.fr.srt` |
-| T02 Assistante (45 s) | `exports/T02_assistante.mp4` | `scripts/T02_assistante.md` | `subtitles/T02_assistante.fr.srt` |
+| T02 Assistante (42,5 s) | `exports/T02_assistante.mp4` | `scripts/T02_assistante.md` | `subtitles/T02_assistante.fr.srt` |
 | T03 Suivi du cycle (37,5 s) | `exports/T03_suivi-cycle.mp4` | `scripts/T03_suivi-cycle.md` | `subtitles/T03_suivi-cycle.fr.srt` |
-| T04 Centres de santé (36,5 s) | `exports/T04_centres-de-sante.mp4` | `scripts/T04_centres-de-sante.md` | `subtitles/T04_centres-de-sante.fr.srt` |
-| T05 Bibliothèque (32 s) | `exports/T05_bibliotheque.mp4` | `scripts/T05_bibliotheque.md` | `subtitles/T05_bibliotheque.fr.srt` |
+| T04 Centres de santé (31,5 s) | `exports/T04_centres-de-sante.mp4` | `scripts/T04_centres-de-sante.md` | `subtitles/T04_centres-de-sante.fr.srt` |
+| T05 Bibliothèque (27,5 s) | `exports/T05_bibliotheque.mp4` | `scripts/T05_bibliotheque.md` | `subtitles/T05_bibliotheque.fr.srt` |
 | T06 Journal (31,5 s) | `exports/T06_journal.mp4` | `scripts/T06_journal.md` | `subtitles/T06_journal.fr.srt` |
 | T07 Confidentialité (44 s) | `exports/T07_confidentialite.mp4` | `scripts/T07_confidentialite.md` | `subtitles/T07_confidentialite.fr.srt` |
 
@@ -44,7 +44,6 @@ Chaque SRT contient exactement le texte de la voix off, une phrase par plan, cal
 ## À ne pas faire
 
 - Ne pas ajouter d'affirmation qui n'est pas dans le script (efficacité, validation médicale, partenariats).
-- Ne pas présenter la bibliothèque ni la carte des centres comme « validées ». Dans l'app, elles sont indiquées comme **en cours de vérification ou de validation**.
 - Ne pas utiliser une voix ou une musique sans licence pour un usage commercial.
 
 ## Langues suivantes

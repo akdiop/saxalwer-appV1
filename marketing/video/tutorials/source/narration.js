@@ -27,9 +27,8 @@ module.exports = {
       'Choisis tes mots : médicaux, doux ou pudiques.',
       'Écris ta question, sans nom, adresse ni numéro.',
       'Envoie.',
-      'Réponds à ses questions : elles l’aident à t’orienter.',
-      'Elle donne une information, jamais un diagnostic.',
-      'Elle propose des lectures et des centres proches.',
+      'L’assistante te répond avec des mots simples.',
+      'C’est une information, jamais un diagnostic. Une lecture t’aide à aller plus loin.',
     ],
     outro: 'En cas de doute, consulte une professionnelle. En urgence : 1515.',
   },
@@ -51,7 +50,6 @@ module.exports = {
     beats: [
       'Touche Localiser.',
       'Les centres proches s’affichent, classés par distance.',
-      'Liste en cours de validation : confirme horaires et tarifs.',
       'En urgence, appelle le SAMU au 1515.',
       'Cherche un centre par nom ou par quartier.',
       'Ou filtre par type de structure.',
@@ -63,7 +61,6 @@ module.exports = {
     intro: 'Explorer la bibliothèque santé.',
     beats: [
       'Des lectures calmes et claires, à ton rythme.',
-      'Les contenus sont en cours de vérification par des professionnels.',
       'Choisis un thème.',
       'Ouvre une lecture.',
       'Tu peux l’écouter, ou la lire en wolof.',
