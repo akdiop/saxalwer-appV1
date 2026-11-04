@@ -1,0 +1,20 @@
+{
+  "name": "saxalwer-tutorial-videos",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Sources Remotion des tutoriels vidéo SaxalWér (isolé de l'application).",
+  "scripts": {
+    "studio": "remotion studio src/index.js",
+    "capture": "node capture/capture.js",
+    "render": "node render.js"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.533",
+    "@remotion/cli": "4.0.533",
+    "@remotion/renderer": "4.0.533",
+    "playwright": "1.63.0",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.533"
+  }
+}

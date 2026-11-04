@@ -1,0 +1,39 @@
+1
+00:00:00,150 --> 00:00:03,750
+Comment poser une question à l’assistante, en toute prudence.
+
+2
+00:00:04,150 --> 00:00:06,750
+Ouvre l’Assistant.
+
+3
+00:00:07,150 --> 00:00:11,750
+Lis ce qui est envoyé. Ton journal et ton cycle, non.
+
+4
+00:00:12,150 --> 00:00:15,750
+Accepte pour continuer, ou refuse pour revenir en arrière.
+
+5
+00:00:16,150 --> 00:00:19,750
+Choisis tes mots : médicaux, doux ou pudiques.
+
+6
+00:00:20,150 --> 00:00:23,750
+Écris ta question, sans nom, adresse ni numéro.
+
+7
+00:00:24,150 --> 00:00:26,250
+Envoie.
+
+8
+00:00:26,650 --> 00:00:32,250
+L’assistante te répond avec des mots simples.
+
+9
+00:00:32,650 --> 00:00:37,250
+C’est une information, jamais un diagnostic. Une lecture t’aide à aller plus loin.
+
+10
+00:00:37,650 --> 00:00:42,250
+En cas de doute, consulte une professionnelle. En urgence : 1515.

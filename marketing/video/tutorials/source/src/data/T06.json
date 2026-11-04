@@ -1,0 +1,99 @@
+{
+  "id": "T06",
+  "slug": "journal",
+  "title": "Mon journal intime",
+  "subtitle": "Un espace rien qu’à toi",
+  "intro": {
+    "character": "kit/pensive_carnet.png"
+  },
+  "outro": {
+    "character": "kit/pensive_carnet.png",
+    "line": "Ton journal reste sur ton appareil."
+  },
+  "beats": [
+    {
+      "img": "captures/T06/01.jpg",
+      "label": "Ton journal",
+      "sub": "Personne d’autre ne le voit",
+      "dur": 4,
+      "url": "/journal",
+      "box": {
+        "x": 18,
+        "y": 76,
+        "w": 354,
+        "h": 52
+      }
+    },
+    {
+      "img": "captures/T06/02.jpg",
+      "label": "Comment te sens-tu ?",
+      "sub": null,
+      "dur": 3.5,
+      "url": "/journal",
+      "tap": {
+        "x": 175,
+        "y": 278,
+        "w": 49,
+        "h": 27
+      }
+    },
+    {
+      "img": "captures/T06/03.jpg",
+      "label": "Écris quelques mots",
+      "sub": null,
+      "dur": 4,
+      "url": "/journal",
+      "tap": {
+        "x": 35,
+        "y": 355,
+        "w": 320,
+        "h": 122
+      }
+    },
+    {
+      "img": "captures/T06/04.jpg",
+      "label": "Enregistre",
+      "sub": null,
+      "dur": 3,
+      "url": "/journal",
+      "tap": {
+        "x": 212,
+        "y": 536,
+        "w": 125,
+        "h": 28
+      }
+    },
+    {
+      "img": "captures/T06/05.jpg",
+      "label": "Retrouve tes entrées",
+      "sub": null,
+      "dur": 4,
+      "url": "/journal",
+      "box": {
+        "x": 18,
+        "y": 599,
+        "w": 354,
+        "h": 28
+      }
+    },
+    {
+      "img": "captures/T06/06.jpg",
+      "label": "Protège-le par ton code",
+      "sub": "Si tu as créé un code d’ouverture",
+      "dur": 4,
+      "url": "/journal",
+      "box": {
+        "x": 57,
+        "y": 143,
+        "w": 252,
+        "h": 29
+      }
+    }
+  ],
+  "capturedAt": "2026-11-03T15:13:28.944Z",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "dpr": 3
+}

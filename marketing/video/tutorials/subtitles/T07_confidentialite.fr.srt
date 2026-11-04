@@ -1,0 +1,43 @@
+1
+00:00:00,150 --> 00:00:03,750
+Confidentialité : c’est toi qui décides.
+
+2
+00:00:04,150 --> 00:00:07,750
+Pas de compte, pas d’e-mail : tout reste ici.
+
+3
+00:00:08,150 --> 00:00:11,250
+Le bouton œil masque l’écran en un geste.
+
+4
+00:00:11,650 --> 00:00:14,750
+Touche-le à nouveau pour revenir.
+
+5
+00:00:15,150 --> 00:00:18,750
+Dans les paramètres, la confidentialité vient en premier.
+
+6
+00:00:19,150 --> 00:00:22,250
+Un code d’ouverture : personne d’autre n’ouvre l’application.
+
+7
+00:00:22,650 --> 00:00:26,250
+Le mode discret adoucit les notifications et les contenus.
+
+8
+00:00:26,650 --> 00:00:29,750
+Ouvre tes choix de confidentialité.
+
+9
+00:00:30,150 --> 00:00:34,250
+Les options facultatives sont désactivées par défaut.
+
+10
+00:00:34,650 --> 00:00:38,750
+Tu peux effacer toutes tes données. Une confirmation est demandée.
+
+11
+00:00:39,150 --> 00:00:43,750
+Tes choix restent modifiables à tout moment.

@@ -1,0 +1,27 @@
+1
+00:00:00,150 --> 00:00:03,750
+Explorer la bibliothèque santé.
+
+2
+00:00:04,150 --> 00:00:07,250
+Des lectures calmes et claires, à ton rythme.
+
+3
+00:00:07,650 --> 00:00:10,750
+Choisis un thème.
+
+4
+00:00:11,150 --> 00:00:14,250
+Ouvre une lecture.
+
+5
+00:00:14,650 --> 00:00:18,250
+Tu peux l’écouter, ou la lire en wolof.
+
+6
+00:00:18,650 --> 00:00:22,250
+Chaque lecture te dit quand consulter.
+
+7
+00:00:22,650 --> 00:00:27,250
+Des lectures claires, en français et en wolof.

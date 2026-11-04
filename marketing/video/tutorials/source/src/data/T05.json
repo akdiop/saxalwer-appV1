@@ -1,0 +1,86 @@
+{
+  "id": "T05",
+  "slug": "bibliotheque",
+  "title": "Explorer la bibliothèque santé",
+  "subtitle": "Lire et écouter à ton rythme",
+  "intro": {
+    "character": "kit/reflechissant.png"
+  },
+  "outro": {
+    "character": "kit/conversation.png",
+    "line": "Des lectures claires, en français et en wolof."
+  },
+  "beats": [
+    {
+      "img": "captures/T05/01.jpg",
+      "label": "La bibliothèque",
+      "sub": "Des lectures calmes et claires",
+      "dur": 3.5,
+      "url": "/bibliotheque",
+      "box": {
+        "x": 118,
+        "y": 46,
+        "w": 258,
+        "h": 30
+      }
+    },
+    {
+      "img": "captures/T05/02.jpg",
+      "label": "Choisis un thème",
+      "sub": null,
+      "dur": 3.5,
+      "url": "/bibliotheque",
+      "tap": {
+        "x": 183,
+        "y": 756,
+        "w": 109,
+        "h": 29
+      }
+    },
+    {
+      "img": "captures/T05/03.jpg",
+      "label": "Ouvre une lecture",
+      "sub": null,
+      "dur": 3.5,
+      "url": "/bibliotheque",
+      "tap": {
+        "x": 32,
+        "y": 604,
+        "w": 326,
+        "h": 35
+      }
+    },
+    {
+      "img": "captures/T05/04.jpg",
+      "label": "Écoute l’article",
+      "sub": "Ou passe au wolof",
+      "dur": 4,
+      "url": "/bibliotheque/1",
+      "box": {
+        "x": 105,
+        "y": 499,
+        "w": 252,
+        "h": 31
+      }
+    },
+    {
+      "img": "captures/T05/05.jpg",
+      "label": "Quand consulter ?",
+      "sub": null,
+      "dur": 4,
+      "url": "/bibliotheque/1",
+      "box": {
+        "x": 81,
+        "y": 321,
+        "w": 137,
+        "h": 29
+      }
+    }
+  ],
+  "capturedAt": "2026-11-03T20:23:49.997Z",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "dpr": 3
+}

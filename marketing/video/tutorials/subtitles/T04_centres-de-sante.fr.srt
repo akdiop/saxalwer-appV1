@@ -1,0 +1,31 @@
+1
+00:00:00,150 --> 00:00:03,750
+Trouver un centre de santé près de toi.
+
+2
+00:00:04,150 --> 00:00:06,750
+Touche Localiser.
+
+3
+00:00:07,150 --> 00:00:10,750
+Les centres proches s’affichent, classés par distance.
+
+4
+00:00:11,150 --> 00:00:14,250
+En urgence, appelle le SAMU au 1515.
+
+5
+00:00:14,650 --> 00:00:17,750
+Cherche un centre par nom ou par quartier.
+
+6
+00:00:18,150 --> 00:00:21,750
+Ou filtre par type de structure.
+
+7
+00:00:22,150 --> 00:00:26,250
+Appelle, ou touche Y aller pour l’itinéraire.
+
+8
+00:00:26,650 --> 00:00:31,250
+Pense à appeler avant de te déplacer.

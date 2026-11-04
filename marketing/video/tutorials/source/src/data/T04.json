@@ -1,0 +1,99 @@
+{
+  "id": "T04",
+  "slug": "centres-de-sante",
+  "title": "Trouver un centre de santé",
+  "subtitle": "Près de toi, avec les bonnes précautions",
+  "intro": {
+    "character": "kit/guide_centre.png"
+  },
+  "outro": {
+    "character": "kit/presente_centre.png",
+    "line": "Appelle avant de te déplacer."
+  },
+  "beats": [
+    {
+      "img": "captures/T04/01.jpg",
+      "label": "Touche « Localiser »",
+      "sub": null,
+      "dur": 3,
+      "url": "/",
+      "tap": {
+        "x": 243,
+        "y": 812,
+        "w": 60,
+        "h": 26
+      }
+    },
+    {
+      "img": "captures/T04/02.jpg",
+      "label": "Les centres proches de toi",
+      "sub": "Classés par distance",
+      "dur": 4,
+      "url": "/carte",
+      "box": {
+        "x": 118,
+        "y": 34,
+        "w": 258,
+        "h": 30
+      }
+    },
+    {
+      "img": "captures/T04/03.jpg",
+      "label": "Urgence : SAMU 1515",
+      "sub": null,
+      "dur": 3.5,
+      "url": "/carte",
+      "box": {
+        "x": 52,
+        "y": 91,
+        "w": 139,
+        "h": 27
+      }
+    },
+    {
+      "img": "captures/T04/04.jpg",
+      "label": "Cherche un centre",
+      "sub": "Par nom ou par quartier",
+      "dur": 3.5,
+      "url": "/carte",
+      "box": {
+        "x": 61,
+        "y": 324,
+        "w": 236,
+        "h": 29
+      }
+    },
+    {
+      "img": "captures/T04/05.jpg",
+      "label": "Ou filtre par type",
+      "sub": "Hôpital, pharmacie, consultations…",
+      "dur": 4,
+      "url": "/carte",
+      "box": {
+        "x": 312,
+        "y": 308,
+        "w": 60,
+        "h": 60
+      }
+    },
+    {
+      "img": "captures/T04/06.jpg",
+      "label": "Appelle ou fais-toi guider",
+      "sub": "« Y aller » ouvre l’itinéraire",
+      "dur": 4.5,
+      "url": "/carte",
+      "box": {
+        "x": 83,
+        "y": 553,
+        "w": 182,
+        "h": 28
+      }
+    }
+  ],
+  "capturedAt": "2026-11-03T20:23:50.630Z",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "dpr": 3
+}
