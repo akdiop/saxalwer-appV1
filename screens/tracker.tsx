@@ -44,7 +44,7 @@ const MOODS = [
 
 const FLOW = [
   { value: 0, fr: 'Aucun', wo: 'Amul' },
-  { value: 1, fr: 'Leger', wo: 'Tuuti' },
+  { value: 1, fr: 'Léger', wo: 'Tuuti' },
   { value: 2, fr: 'Moyen', wo: 'Diggante' },
   { value: 3, fr: 'Abondant', wo: 'Bari' },
 ];
@@ -156,14 +156,14 @@ const CYCLE_PHASES = [
   {
     id: 'menstruation',
     label: 'Menstruation',
-    labelWo: 'Sonn yi',
+    labelWo: 'Weer gi',
     days: 'Jours 1-5',
     daysWo: 'Fan 1-5',
     icon: 'droplet' as const,
     iconSet: 'feather' as const,
     color: '#A65D40',
     desc: 'Période de repos. Ton corps se renouvelle. Écoute-le et ralentis.',
-    descWo: 'Waxtu noflaay. Sa yaram dafay yeesal boppam. Dégluko te ralentiwaale.',
+    descWo: 'Waxtu noflaay. Sa yaram dafay yeesal boppam. Déglul ko te noppalu.',
   },
   {
     id: 'folliculaire',
@@ -187,7 +187,7 @@ const CYCLE_PHASES = [
     iconSet: 'mci' as const,
     color: '#D4AF37',
     desc: "Pic d'énergie et de confiance. Le moment idéal pour socialiser et créer.",
-    descWo: 'Doole ak wolof gëna yaatu. Waxtu bu baax ngir jappale ak sos.',
+    descWo: 'Doole ak wóolu sa bopp dañuy yokku. Jamono ju baax ngir gis nit ñi te sos.',
   },
   {
     id: 'luteale',
@@ -199,7 +199,7 @@ const CYCLE_PHASES = [
     iconSet: 'mci' as const,
     color: '#5C7C6B',
     desc: 'Ton corps se prépare. Prends soin de toi et ralentis le rythme si besoin.',
-    descWo: 'Sa yaram dafay waajal. Topp sa boppam te ralentiwaale su ko soxla.',
+    descWo: 'Sa yaram dafay waajal. Toppatool sa bopp te noppalu su ko soxla.',
   },
 ];
 
@@ -283,7 +283,7 @@ const PHASE_MICRO_TIPS: Record<string, MicroTip[]> = {
     { icon: 'sprout', category: 'food', labelFr: 'Arachide', labelWo: 'Gerte' },
     { icon: 'food-apple', category: 'food', labelFr: 'Mangue ou orange', labelWo: 'Mango walla orange' },
     { icon: 'run', category: 'activity', labelFr: 'Marche dynamique ou danse', labelWo: 'Dox bu gaaw walla fecc' },
-    { icon: 'weight-lifter', category: 'activity', labelFr: 'Sport un peu plus intense', labelWo: 'Sport bu doy waar' },
+    { icon: 'weight-lifter', category: 'activity', labelFr: 'Sport un peu plus intense', labelWo: 'Sport bu gën a dëgër' },
     { icon: 'white-balance-sunny', category: 'soin', labelFr: 'Bon moment pour planifier', labelWo: 'Waxtu bu baax ngir waajal' },
     { icon: 'emoticon-happy-outline', category: 'activity', labelFr: 'Sortir, voir du monde', labelWo: 'Génn, seetsi say xarit' },
   ],
@@ -291,7 +291,7 @@ const PHASE_MICRO_TIPS: Record<string, MicroTip[]> = {
     { icon: 'water', category: 'food', labelFr: 'Bien s’hydrater', labelWo: 'Naan ndox bu bari' },
     { icon: 'cup-water', category: 'food', labelFr: 'Bissap non sucré', labelWo: 'Bisaap bu amul suukar' },
     { icon: 'food-apple', category: 'food', labelFr: 'Pastèque ou orange', labelWo: 'Xaal walla orange' },
-    { icon: 'sprout', category: 'food', labelFr: 'Légumes verts (jaxatu…)', labelWo: 'Ñam yu verdóo (jaxatu…)' },
+    { icon: 'sprout', category: 'food', labelFr: 'Légumes verts (jaxatu…)', labelWo: 'Xob yu wert (jaxatu…)' },
     { icon: 'walk', category: 'activity', labelFr: 'Natation ou marche', labelWo: 'Féey walla dox' },
     { icon: 'white-balance-sunny', category: 'soin', labelFr: 'Prendre l’air', labelWo: 'Génn taxaw ci biti' },
     { icon: 'emoticon-happy-outline', category: 'activity', labelFr: 'Moment social', labelWo: 'Waxtu ak sa gaa yi' },
@@ -684,7 +684,7 @@ export default function TrackerScreen() {
 
     if (lifeSituation === 'contraception') {
       return wo
-        ? 'Wottu bii dinaa la dimbali ngir seetlu effets segondaire yu sa méthode contraceptive.'
+        ? 'Wottu bii dina la dimbali ngir seetlu effets secondaires yu sa méthode contraceptive.'
         : 'Ce suivi t’aide à repérer d’éventuels effets secondaires de ta méthode contraceptive.';
     }
 
@@ -696,7 +696,7 @@ export default function TrackerScreen() {
 
     if (lifeSituation === 'postpartum') {
       return wo
-        ? 'Ginnaaw wasin, sa règles mën naa yàgg ba dellusi. Topp lu jëkk ni nga yëg.'
+        ? 'Ginnaaw wasin, sa règles mën na yàgg ba dellusi. Topp lu jëkk ni nga yëg.'
         : soft('Après l’accouchement, tes règles peuvent mettre plusieurs mois à revenir. Suis surtout comment tu te sens.');
     }
 
@@ -707,7 +707,7 @@ export default function TrackerScreen() {
     return (
       <SafeAreaView style={styles.safe}>
         <View style={styles.redirectingWrap}>
-          <Text style={styles.redirectingText}>{wo ? 'Dellu ci wottu gatt gi…' : 'Direction ton suivi de grossesse…'}</Text>
+          <Text style={styles.redirectingText}>{wo ? 'Dellu ci wottu ëmb gi…' : 'Direction ton suivi de grossesse…'}</Text>
         </View>
       </SafeAreaView>
     );
@@ -1023,7 +1023,7 @@ export default function TrackerScreen() {
               </View>
               <Text style={styles.calendarHint}>
                 {wo
-                  ? 'Bësal benn bés ngir won walla wàññi bés yu sonn.'
+                  ? 'Bësal benn bés ngir won walla wàññi bés yu règles.'
                   : soft('Touche un jour pour le marquer (ou le retirer) comme jour de règles.')}
               </Text>
               {isCycleConfigured && predictedOvulationDateKey ? (
@@ -1112,10 +1112,10 @@ export default function TrackerScreen() {
                           <Text style={styles.statsBadgeText}>
                             {cycleStats.cycleVariation <= 7
                               ? wo
-                                ? 'RÉGULER'
+                                ? 'DAFA SAX'
                                 : 'RÉGULIER'
                               : wo
-                                ? 'BU YEES'
+                                ? 'SAXUL'
                                 : 'IRRÉGULIER'}
                           </Text>
                         </View>
@@ -1134,7 +1134,7 @@ export default function TrackerScreen() {
 
             {isCycleConfigured && upcomingPhases.length > 0 ? (
               <View style={{ gap: 10 }}>
-                <Text style={styles.sectionHeading}>{wo ? 'Yoon yi ñuy ñëw' : 'Tes prochaines phases'}</Text>
+                <Text style={styles.sectionHeading}>{wo ? 'Say jamono yiy ñëw' : 'Tes prochaines phases'}</Text>
                 <View style={[styles.card, discreteMode && styles.blurred]}>
                   {upcomingPhases.map((entry, index) => (
                     <View
@@ -1322,7 +1322,7 @@ export default function TrackerScreen() {
                 <Text style={styles.changeMethodText}>{wo ? 'Soppi' : 'Changer'}</Text>
               </Pressable>
             </View>
-            <Text style={styles.cardLine}>{wo ? 'Bés yu sax' : 'Serie actuelle'}: {pillStreak}</Text>
+            <Text style={styles.cardLine}>{wo ? 'Bés yu sax' : 'Série actuelle'}: {pillStreak}</Text>
 
             <Pressable
               style={styles.todayPill}
