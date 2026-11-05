@@ -13,7 +13,8 @@ const WO_TODO = '[à écrire en wolof par l’équipe]';
 // Règle de marque du playbook : pas de trait d'union dans le texte à l'écran.
 // Typographie française : espace insécable avant ? ! : ;
 const noHyphen = (s) => s.replace(/(\S)-(\S)/g, '$1 $2').replace(/ ([?!:;»])/g, '\u00A0$1').replace(/« /g, '«\u00A0');
-const sentences = (t) => t.match(/[^.!?]+[.!?]+(\s|$)/g).map((s) => s.trim());
+// « ... » devient « … » pour ne pas couper une phrase au milieu (ex. « HPV... »).
+const sentences = (t) => t.replace(/\.\.\./g, '…').match(/[^.!?]+(?:[.!?]+|$)/g).map((s) => s.trim()).filter(Boolean);
 const dur = (text, min = 3.5) => Math.max(min, Math.round((text.split(/\s+/).length / 2.4 + 1.2) * 2) / 2);
 
 // ---------------------------------------------------------------- S01
@@ -52,15 +53,18 @@ const S02 = {
 };
 
 // ---------------------------------------------------------------- Série « Mythe ou réalité »
-const PICK = [
-  { id: 21, character: 'kit/reflechissant.png' },
-  { id: 2, character: 'kit/pensive_carnet.png' },
-  { id: 25, character: 'kit/connectee.png' },
-  { id: 7, character: 'kit/presentatrice.png' },
-  { id: 26, character: 'kit/conversation.png' },
-  { id: 24, character: 'kit/smartphone.png' },
-];
-const SLUG = { 21: 'contraception_sterile', 2: 'regles_douloureuses', 25: 'se_laver_pendant_regles', 7: 'menopause_brutale', 26: 'douches_vaginales', 24: 'cycle_28_jours' };
+// Ordre de la série : les 6 premières (sujets cités par le playbook), puis
+// les 24 autres cartes de l'app, dans l'ordre de data/mythsRealities.ts.
+const CHARS = ['kit/reflechissant.png', 'kit/pensive_carnet.png', 'kit/connectee.png', 'kit/presentatrice.png', 'kit/conversation.png', 'kit/smartphone.png', 'kit/bulles_dialogue.png', 'kit/securite.png', 'kit/guide_centre.png', 'kit/medecin.png'];
+const SLUG = {
+  21: 'contraception_sterile', 2: 'regles_douloureuses', 25: 'se_laver_pendant_regles', 7: 'menopause_brutale', 26: 'douches_vaginales', 24: 'cycle_28_jours',
+  1: 'enceinte_pendant_regles', 3: 'pilule_du_lendemain', 4: 'mycose_hygiene', 5: 'sterilet_sans_enfant', 6: 'pertes_blanches_normales', 8: 'premier_rapport',
+  9: 'produits_parfumes', 10: 'endometriose_sans_enfant', 11: 'ist_sans_penetration', 12: 'sauter_ses_regles', 13: 'manger_pour_deux', 14: 'consultations_prenatales',
+  15: 'sport_grossesse', 16: 'allaitement_contraception', 17: 'tristesse_post_partum', 18: 'depistage_col', 19: 'vaccin_hpv', 20: 'boule_sein',
+  22: 'preservatif_ist', 23: 'ist_sans_symptome', 27: 'saignements_menopause', 28: 'infertilite_couple', 29: 'douleur_rapports', 30: 'pertes_changent',
+};
+const ORDER = [21, 2, 25, 7, 26, 24, ...MYTHS.map((m) => m.id).filter((id) => ![21, 2, 25, 7, 26, 24].includes(id))];
+const PICK = ORDER.map((id, i) => ({ id, character: CHARS[i % CHARS.length] }));
 
 function mythVideo({ id, character }, n) {
   const c = MYTHS.find((m) => m.id === id);

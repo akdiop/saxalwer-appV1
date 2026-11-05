@@ -34,10 +34,10 @@ const Kicker = ({ children, color = C.terracotta }) => (
 
 const Question = ({ s, f }) => (
   <AbsoluteFill style={{ background: BEIGE }}>
-    <Char src={s.character} f={f} h={s.text.length > 60 ? 820 : 1050} style={{ right: -80, bottom: 0 }} />
+    <Char src={s.character} f={f} h={s.text.length > 85 ? 700 : s.text.length > 60 ? 820 : 1050} style={{ right: -80, bottom: 0 }} />
     <div style={{ position: 'absolute', left: 72, right: 72, top: 230 }}>
       <Kicker>{s.kicker}</Kicker>
-      <Big f={f} d={2} style={{ marginTop: 26 }}>{s.text}</Big>
+      <Big f={f} d={2} size={s.text.length > 85 ? 88 : 104} style={{ marginTop: 26 }}>{s.text}</Big>
     </div>
     <LogoMark />
   </AbsoluteFill>
@@ -205,10 +205,10 @@ export const Social = ({ video }) => {
 // en bas à droite, toujours au même endroit.
 export const Cover = ({ video }) => (
   <AbsoluteFill style={{ background: BEIGE }}>
-    <Img src={staticFile(video.cover.character)} style={{ position: 'absolute', height: video.cover.title.length > 60 ? 780 : 1000, right: -60, bottom: 0 }} />
+    <Img src={staticFile(video.cover.character)} style={{ position: 'absolute', height: video.cover.title.length > 85 ? 680 : video.cover.title.length > 60 ? 780 : 1000, right: -60, bottom: 0 }} />
     <div style={{ position: 'absolute', left: 72, right: 72, top: 220 }}>
       <Kicker>{video.cover.kicker}</Kicker>
-      <div style={{ fontFamily: serif, fontWeight: 700, fontSize: video.cover.title.length > 60 ? 96 : 112, lineHeight: 1, color: C.deepGreen, marginTop: 26 }}>{video.cover.title}</div>
+      <div style={{ fontFamily: serif, fontWeight: 700, fontSize: video.cover.title.length > 85 ? 86 : video.cover.title.length > 60 ? 96 : 112, lineHeight: 1, color: C.deepGreen, marginTop: 26 }}>{video.cover.title}</div>
     </div>
     <LogoMark />
   </AbsoluteFill>
