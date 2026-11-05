@@ -28,7 +28,12 @@ export type ChatAssistantReply = {
   referToProfessional: boolean;
   followUpOptions: { fr: string; wo: string }[];
   sources: { title: string; url: string }[];
+  /** Langue de la réponse rédigée par le serveur, si elle est indiquée. */
+  replyLanguage?: ChatAssistantReplyLanguage;
 };
+
+export type ChatAssistantReplyLanguage = 'fr' | 'wo' | 'en';
+const VALID_REPLY_LANGUAGES: ChatAssistantReplyLanguage[] = ['fr', 'wo', 'en'];
 
 type ChatAssistantRequest = {
   message: string;
@@ -211,6 +216,9 @@ const normalizeReply = (raw: unknown): ChatAssistantReply | null => {
     referToProfessional: Boolean(candidate.referToProfessional),
     followUpOptions,
     sources,
+    ...(VALID_REPLY_LANGUAGES.includes(candidate.replyLanguage as ChatAssistantReplyLanguage)
+      ? { replyLanguage: candidate.replyLanguage as ChatAssistantReplyLanguage }
+      : {}),
   };
 };
 

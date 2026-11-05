@@ -232,9 +232,11 @@ const FLOW_CANCEL_PATTERN =
  * Mots wolof de base qui n'apparaissent pratiquement jamais seuls dans une
  * phrase française (y compris « am naa », « dama am », « bu la metti »).
  * Permet de répondre dans la langue du message plutôt que celle du réglage.
+ * « bu », « am » et « ci » seuls sont exclus : trop ambigus (« j'ai bu de
+ * l'alcool », « ci-joint ») ; « am naa », « dama am » restent couverts.
  */
 const WOLOF_MARKERS =
-  /\b(naka|dëgg|degg|jàng|jang|xamul|xamuma|xam(?:oo|ngoo)?|dama|damay|dafa|dañu|nga|nañu|nanu|ngeen|moo|maa|ñu|ñoo|yaw|yow|ndax|waaw|déedéet|deedeet|bëgg|begg|bëggoon|soxla|mën|men|mënu|menu|dinaa|dinga|dina|leegi|léegi|jigéen|jigeen|góor|goor|doom|yaram|feebar|garab|liggéey|jamono|kañ|xool|laaj|wax|waxtaan|sama|seen|bopp|kenn|lépp|lepp|itam|walla|rekk|sax|ci|ak|bu|su|war|am|naa|koo|def|defal|mel|metti|metit|sonn|suba|guddi|demb|ëllëg|tey|bés|xale|jàpp|dëkk|dund|amul)\b/i;
+  /\b(naka|dëgg|degg|jàng|jang|xamul|xamuma|xam(?:oo|ngoo)?|dama|damay|dafa|dañu|nga|nañu|nanu|ngeen|moo|maa|ñu|ñoo|yaw|yow|ndax|waaw|déedéet|deedeet|bëgg|begg|bëggoon|soxla|mën|men|mënu|menu|dinaa|dinga|dina|leegi|léegi|jigéen|jigeen|góor|goor|doom|yaram|feebar|garab|liggéey|jamono|kañ|xool|laaj|wax|waxtaan|sama|seen|bopp|kenn|lépp|lepp|itam|walla|rekk|sax|ak|su|war|naa|koo|def|defal|mel|metti|metit|sonn|suba|guddi|demb|ëllëg|tey|bés|xale|jàpp|dëkk|dund|amul)\b/i;
 
 /**
  * true = wolof, false = français, null = signal trop faible (l'appelant garde
@@ -2930,9 +2932,26 @@ export default function ChatScreen() {
     ]
   );
 
+  // Le prénom (accueil, réponses de politesse) ne part jamais vers le
+  // fournisseur d'IA : il est remplacé par un jeton neutre dans l'historique.
+  const neutralizeFirstName = useCallback(
+    (text: string) => {
+      const firstName = getFirstName();
+      if (firstName.length < 2) return text;
+      const escaped = firstName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return text.replace(
+        new RegExp(`(^|[^A-Za-zÀ-ÖØ-öø-ÿ])${escaped}(?=$|[^A-Za-zÀ-ÖØ-öø-ÿ])`, 'gi'),
+        '$1[prénom]'
+      );
+    },
+    [getFirstName]
+  );
+
   const buildRecentMessagesForAssistant = useCallback(
     (currentUserText: string, imageUri?: string) => {
       const recentMessages: { role: 'user' | 'assistant'; text: string }[] = messagesRef.current
+        // L'accueil, construit localement, contient le prénom : jamais envoyé.
+        .filter((message) => message.id !== 'welcome')
         .slice(-11)
         .map((message) => {
           const role: 'user' | 'assistant' =
@@ -2957,6 +2976,7 @@ export default function ChatScreen() {
             text: message.text,
           };
         })
+        .map((message) => ({ ...message, text: neutralizeFirstName(message.text) }))
         .filter((message) => message.text.trim().length > 0);
 
       recentMessages.push({
@@ -2968,7 +2988,7 @@ export default function ChatScreen() {
 
       return recentMessages.slice(-12);
     },
-    [wo]
+    [neutralizeFirstName, wo]
   );
 
   const buildGenerativeMessage = useCallback(
@@ -2979,8 +2999,9 @@ export default function ChatScreen() {
       overrideWo: boolean = wo
     ): Message => {
       // cf. generateLocalResponse : langue détectée du message plutôt que le
-      // réglage global.
-      const wo = overrideWo;
+      // réglage global. Si le serveur indique la langue de sa réponse, elle
+      // prime ('en' : suffixe et puces en français, l'app n'a pas d'anglais).
+      const wo = reply.replyLanguage ? reply.replyLanguage === 'wo' : overrideWo;
       const matchedArticles = reply.articleIds
         .map((id) => ARTICLES.find((article) => article.id === id))
         .filter((article): article is Article => Boolean(article));
@@ -3041,6 +3062,7 @@ export default function ChatScreen() {
         followUpOptions,
         sources: reply.sources && reply.sources.length > 0 ? reply.sources : undefined,
         engine: 'generative',
+        ...(reply.replyLanguage ? { lang: wo ? 'wo' : 'fr' } : {}),
       };
     },
     [lifeStage, personalization, sensitiveOrientation, wo]
@@ -3348,7 +3370,9 @@ export default function ChatScreen() {
           };
 
           const rawBotMessage = await generateResponse(text, imageUri, onDelta, turnWo);
-          const botMessage = relabelMessageForLanguage(rawBotMessage, turnWo, wo);
+          // Langue annoncée par le serveur (buildGenerativeMessage), sinon celle du tour.
+          const replyWo = rawBotMessage.lang ? rawBotMessage.lang === 'wo' : turnWo;
+          const botMessage = relabelMessageForLanguage(rawBotMessage, replyWo, wo);
           setPendingBotSpeechId(botMessage.id);
           const engine = botMessage.engine ?? 'rules';
           trackEvent(
@@ -3553,7 +3577,7 @@ export default function ChatScreen() {
                   ...(rawBotMessage.followUpOptions ?? []),
                 ].slice(0, 4),
               },
-              turnWo,
+              rawBotMessage.lang ? rawBotMessage.lang === 'wo' : turnWo,
               wo
             );
             setPendingBotSpeechId(withSheetOption.id);
@@ -3683,8 +3707,8 @@ export default function ChatScreen() {
             </Text>
             <Text style={styles.consentBody}>
               {wo
-                ? "Ngir tontu la, sunu serveur dafay yónnee Gemini, IA bu Google : sa laaj, waxtaan yi mujj (ak say tontu ci laaj yi assistant bi la laaj ci say metit) ak fan nga tollu ci sa dund (misaal biir, contraception, ménopause), ngir jubluji tontu bi. Sa journal, sa topp weer, sa profil bu mat ak laaj yu nëbbu yi duñu leen yónnee. Bataaxal yu baat yi, Whisper bu OpenAI moo leen di bind. Prestataire yooyu nekkuñu ci Senegaal. Bul bind sa tur, sa adres walla sa nimero. Assistant bi dafay jox xibaar rekk, du diagnostic, te du wuutu benn doktoor."
-                : "Pour te répondre, nos serveurs envoient à Gemini, l'intelligence artificielle de Google : ta question, les derniers échanges (y compris tes réponses aux questions de l'assistant sur tes symptômes) et ton étape de vie (par exemple grossesse, contraception, ménopause), pour adapter la réponse. Ton journal, ton suivi de cycle, ton profil détaillé et le questionnaire d'orientation sensible ne sont pas envoyés. Les messages vocaux sont transcrits par Whisper (OpenAI). Ces prestataires sont situés hors du Sénégal. N'écris pas ton nom, ton adresse ou ton numéro. L'assistant donne des informations, jamais un diagnostic, et ne remplace pas une professionnelle de santé."}
+                ? "Ci jamono ji ñuy seetlu app bi, say laaj dañu leen di yónnee benn prestataire IA bu bitti : Gemini, IA bu Google. Sunu serveur dafay yónnee : sa laaj, waxtaan yi mujj (ak say tontu ci laaj yi assistant bi la laaj ci say metit) ak fan nga tollu ci sa dund (misaal biir, contraception, ménopause), ngir jubluji tontu bi. Sa journal, sa topp weer, sa profil bu mat ak laaj yu nëbbu yi duñu leen yónnee. Bataaxal yu baat yi, Whisper bu OpenAI moo leen di bind. Prestataire yooyu nekkuñu ci Senegaal. Google mën na jëfandikoo li mu jot ngir gën a defar ay modelam : moo tax, bul bind sa tur, sa nimero walla benn xibaar bu mën a tax ñu xàmme la. Assistant bi dafay jox xibaar rekk, du diagnostic, te du wuutu benn doktoor."
+                : "Pendant la phase de test, tes questions sont envoyées à un fournisseur d'intelligence artificielle externe : Gemini, de Google. Nos serveurs lui envoient ta question, les derniers échanges (y compris tes réponses aux questions de l'assistant sur tes symptômes) et ton étape de vie (par exemple grossesse, contraception, ménopause), pour adapter la réponse. Ton journal, ton suivi de cycle, ton profil détaillé et le questionnaire d'orientation sensible ne sont pas envoyés. Les messages vocaux sont transcrits par Whisper (OpenAI). Ces prestataires sont situés hors du Sénégal. Google peut utiliser ces données pour améliorer ses modèles : n'écris donc ni ton nom, ni ton numéro, ni aucun détail permettant de t'identifier. L'assistant donne des informations, jamais un diagnostic, et ne remplace pas une professionnelle de santé."}
             </Text>
             <Pressable style={styles.consentAccept} onPress={acceptAiConsent} accessibilityRole="button">
               <Text style={styles.consentAcceptText}>
@@ -4031,8 +4055,15 @@ export default function ChatScreen() {
                         accessibilityRole="button"
                       >
                         <Ionicons name="location-outline" size={16} color={C.deepGreen} />
+                        {/* Prioritaire : on insiste sur la rapidité. Wolof prioritaire à valider. */}
                         <Text style={styles.locationAskText}>
-                          {wo ? 'Ndax nga bëgg gis centre yu jege ?' : 'Voir des centres proches ?'}
+                          {message.urgencyLevel === 'prioritaire'
+                            ? wo
+                              ? 'Xool ay centre (ngir dem fa gaaw)'
+                              : 'Voir des centres (à consulter rapidement)'
+                            : wo
+                              ? 'Ndax nga bëgg gis centre yu jege ?'
+                              : 'Voir des centres proches ?'}
                         </Text>
                       </Pressable>
                     )

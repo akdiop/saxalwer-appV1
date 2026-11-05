@@ -23,11 +23,16 @@ export type { ConsentSnapshot } from './tracker';
 export const DATALAB_ENABLED = false;
 
 export const ANALYTICS_CONSENT_KEY = 'saxalwer_analytics_consent_v1';
+// L'accord statistiques est stocké sous forme de version : depuis l'ajout du
+// compteur d'usage (usage-ping) et de Speed Insights, un accord sans version
+// ('true') ou d'une version plus ancienne n'est plus repris et la question est reposée.
+export const ANALYTICS_CONSENT_VERSION = '2026-11';
 export const RESEARCH_CONSENT_KEY = 'saxalwer_research_consent_v1';
-// v2 : notice d'octobre 2026 qui nomme Google et OpenAI ; l'accord donné
-// sur l'ancienne notice (v1) n'est plus repris et la question est reposée.
-export const CHATBOT_CONSENT_KEY = 'saxalwer_ai_consent_v2';
-const LEGACY_CHATBOT_CONSENT_KEY = 'saxalwer_ai_consent_v1';
+// v3 : notice de novembre 2026 (fournisseur d'IA externe pendant la phase de
+// test, réutilisation possible par ce fournisseur) ; l'accord donné sur une
+// ancienne notice (v1, v2) n'est plus repris et la question est reposée.
+export const CHATBOT_CONSENT_KEY = 'saxalwer_ai_consent_v3';
+const LEGACY_CHATBOT_CONSENT_KEYS = ['saxalwer_ai_consent_v2', 'saxalwer_ai_consent_v1'];
 /** Version de la notice de confidentialité à laquelle se rapportent les choix. */
 export const CONSENT_NOTICE_VERSION = 'v1';
 const ONBOARDING_ATTEMPT_KEY = 'saxalwer_datalab_onboarding_attempt';
@@ -61,7 +66,7 @@ const loadConsent = () => {
           AsyncStorage.getItem(RESEARCH_CONSENT_KEY),
           secureStorage.getItem(CHATBOT_CONSENT_KEY),
         ]);
-        consent.analytics = analytics === 'true';
+        consent.analytics = analytics === ANALYTICS_CONSENT_VERSION;
         consent.research = research === 'true';
         consent.chatbot = chatbot === 'true';
       } catch {
@@ -139,7 +144,7 @@ const recordConsentChange = (scope: 'chatbot' | 'analytics' | 'research', grante
 export async function setAnalyticsConsent(granted: boolean): Promise<void> {
   await loadConsent();
   if (granted) {
-    await AsyncStorage.setItem(ANALYTICS_CONSENT_KEY, 'true');
+    await AsyncStorage.setItem(ANALYTICS_CONSENT_KEY, ANALYTICS_CONSENT_VERSION);
   } else {
     await AsyncStorage.removeItem(ANALYTICS_CONSENT_KEY);
   }
@@ -220,7 +225,7 @@ export async function clearAllConsents(): Promise<void> {
     AsyncStorage.removeItem(ANALYTICS_CONSENT_KEY),
     AsyncStorage.removeItem(RESEARCH_CONSENT_KEY),
     secureStorage.removeItem(CHATBOT_CONSENT_KEY),
-    secureStorage.removeItem(LEGACY_CHATBOT_CONSENT_KEY),
+    ...LEGACY_CHATBOT_CONSENT_KEYS.map((key) => secureStorage.removeItem(key)),
   ]).catch(() => undefined);
   consent.analytics = false;
   consent.research = false;
