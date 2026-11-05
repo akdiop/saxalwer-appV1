@@ -28,6 +28,14 @@ import UrgencyBadge from '../components/UrgencyBadge';
 import type { UrgencyLevel } from '../constants/urgency';
 import { confirmAction, notify } from '../utils/confirm';
 import { secureStorage } from '../utils/secureStorage';
+import { CHAT_HISTORY_KEY } from '../constants/storageKeys';
+import {
+  detectCrisisIntent,
+  hasUrgentSignal,
+  localUrgencyFloor,
+  maxUrgency,
+  type CrisisKind,
+} from '../utils/crisis';
 import {
     useApp,
     type GoalId,
@@ -63,6 +71,7 @@ import {
     getSensitiveLocationTags,
 } from '../utils/sensitiveOrientation';
 import ScreenHeader from '../components/ScreenHeader';
+import { useLeaveScreen } from '../components/BackButton';
 
 const QUICK_ACTIONS: {
   route: string;
@@ -90,7 +99,6 @@ const QUICK_ACTIONS: {
   },
 ];
 
-const CHAT_HISTORY_KEY = 'saxalwer_chat_history';
 const CHAT_HISTORY_MAX_MESSAGES = 60;
 
 const C = {
@@ -405,34 +413,6 @@ type AdaptiveResponseOptions = {
 
 type FollowUpOption = { fr: string; wo: string };
 
-const URGENT_KEYWORDS = [
-  'urgence',
-  'urgent',
-  'hémorragie',
-  'hemorragie',
-  'saignement abondant',
-  'beaucoup de sang',
-  'douleur intense',
-  'douleur insupportable',
-  // Formes verbales et racines : « je me suis évanouie », « je saigne
-  // énormément »... doivent déclencher autant que les formes nominales.
-  'évanoui',
-  'evanoui',
-  'malaise',
-  // « fièvre » seule passe par son flux de triage (SYMPTOM_FLOWS), pas par l'urgence.
-  'je saigne beaucoup',
-  'saigne énormément',
-  'saigne enormement',
-  'saigne trop',
-  'perds beaucoup de sang',
-  'perds connaissance',
-  'perdu connaissance',
-  // Les violences basées sur le genre passent par detectCrisisIntent.
-  'impossible de respirer',
-  'mal à respirer',
-  'mal a respirer',
-];
-
 // ⚠️ RESSOURCES À VALIDER AVANT PRODUCTION ⚠️
 // Numéros d'urgence nationaux du Sénégal, vérifiés et stables : SAMU 1515,
 // Police-secours 17, Sapeurs-pompiers 18. AVANT ouverture à de vraies
@@ -443,120 +423,6 @@ const SENEGAL_EMERGENCY = {
   samu: '1515',
   police: '17',
   pompiers: '18',
-};
-
-// Détection de crise en tête du pipeline : idées suicidaires et violences
-// basées sur le genre ne passent ni par le triage ni par l'assistante distante.
-type CrisisKind = 'suicide' | 'violence' | 'ambiguous';
-
-// ⚠️ SÛRETÉ : un signal manqué (suicide/VBG) est bien plus grave qu'un faux
-// positif (qui ne fait qu'afficher un message de soutien). On privilégie donc
-// délibérément la SENSIBILITÉ (couvrir large, tournures indirectes, wolof) à la
-// précision, et on N'AJOUTE PAS de suppression par négation.
-// ⚠️ LEXIQUE WOLOF À FAIRE VALIDER par une locutrice native / experte SSR avant
-// production : une traduction approximative peut créer des faux négatifs.
-//
-// Le texte est normalisé (minuscules, accents retirés) avant le test, pour
-// que « bëgg naa dee » et « begg naa dee » (tapé sans accent, cas courant sur
-// clavier basique) soient détectés de façon identique — les motifs ci-dessous
-// sont donc écrits sans accent.
-function normalizeCrisisText(value: string): string {
-  return value
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '');
-}
-
-const SUICIDE_ALTERNATIVES = [
-  'suicid\\w*',
-  'me\\s*suicider',
-  'me\\s*tuer',
-  'me\\s*faire\\s*du\\s*mal',
-  // "plus/pas envie de vivre", en tolérant quelques mots insérés
-  // ("je n'ai plus tellement envie de vivre").
-  '(?:plus|pu|pas)(?:\\s+\\w+){0,3}\\s*envie\\s*de\\s*vivre',
-  'envie\\s*de\\s*mourir',
-  'veux\\s*mourir',
-  '(?:veux|voudrais)\\s*plus\\s*(?:vivre|etre\\s*la|me\\s*reveiller)',
-  '(?:envie\\s*de|pense[r]?\\s*a)\\s*disparaitre',
-  'plus\\s*rien\\s*n\'?a\\s*(?:de\\s*sens|d\'?importance)',
-  '(?:ca|ce)\\s*serait\\s*plus\\s*simple\\s*si.{0,20}plus\\s*la\\b',
-  'en\\s*finir',
-  'mettre\\s*fin\\s*a\\s*(?:ma\\s*vie|mes\\s*jours)',
-  'idees?\\s*noires?',
-  'me\\s*supprimer',
-  '(?:j\'?en\\s*)?peux\\s*plus',
-  'bout\\s*de\\s*(?:nerfs?|forces?|rouleau)',
-  'plus\\s*la\\s*force',
-  'que\\s*ca\\s*(?:s\'?arrete|finisse)',
-  'la\\s*vie\\s*ne\\s*(?:vaut|sert)',
-  // Wolof
-  'begg(?:uma|u\\s*ma)?\\s*dund',
-  'begg\\s*naa\\s*dee',
-].join('|');
-
-const VIOLENCE_ALTERNATIVES = [
-  'viole?es?',
-  'm\'?a\\s*violee?',
-  'me\\s*viole',
-  'agressee?',
-  'agression',
-  'excision',
-  'mutilation\\s*genitale',
-  'mgf',
-  'mariage\\s*forcee?',
-  'il\\s*(?:me|m\'?)\\s*(?:frappe|bat|tape|force|oblige|maltraite|fait\\s*mal)',
-  'on\\s*m\'?a\\s*forcee?',
-  'me\\s*bat\\b',
-  'me\\s*frappe',
-  // Formes sans "il" — importantes pour la coercition conjugale/reproductive
-  // ("mon mari me force à...") qui n'utilise pas forcément ce pronom.
-  'me\\s*force\\b',
-  'me\\s*tape\\b',
-  'm\'?oblige\\b',
-  'tabassee?',
-  'battue?',
-  'coups?\\b',
-  'maltrait\\w*',
-  'abusee?\\s*sexuel',
-  'violences?',
-  'victime',
-  // Peur d'un proche : pas seulement le conjoint.
-  'peur\\s*de\\s*(?:mon|ma)\\s*(?:mari|jekker|conjoint|pere|frere|belle[\\s-]famille|belle[\\s-]mere|beau[\\s-]pere)',
-  // Coercition reproductive : empêcher/forcer sur la contraception ou une grossesse.
-  '(?:refuse|veut\\s*pas|empeche\\w*|interdit\\w*).{0,20}(?:contraception|pilule|preservatif|me\\s*protege)',
-  'cache\\w*\\s*mes\\s*pilules?',
-  // Contrôle coercitif / menaces, sans coup nécessairement.
-  'controle\\s*tout\\s*ce\\s*que\\s*je\\s*fais',
-  'ai\\s*pas\\s*le\\s*droit\\s*de\\s*sortir',
-  'menace\\s*de\\s*me\\s*quitter',
-  'me\\s*surveille',
-  // Wolof
-  'jekker.{0,25}door',
-  'danu\\s*ma\\s*door',
-].join('|');
-
-// Appels à l'aide très courts (« SOS », « aidez-moi ») : réponse orientée
-// sécurité. Ancré ^…$ pour ignorer « aide-moi à comprendre ».
-const BARE_SOS_PATTERN =
-  /^[\s!.?]*(?:sos|aidez[\s-]?moi|aide[\s-]?moi|au\s*secours|help|ndimbal(?:\s*ma)?)[\s!.?]*$/i;
-
-const CRISIS_PATTERNS: { kind: CrisisKind; pattern: RegExp }[] = [
-  { kind: 'suicide', pattern: new RegExp(`\\b(?:${SUICIDE_ALTERNATIVES})\\b`, 'i') },
-  { kind: 'violence', pattern: new RegExp(`\\b(?:${VIOLENCE_ALTERNATIVES})\\b`, 'i') },
-];
-
-const detectCrisisIntent = (text: string): CrisisKind | null => {
-  const normalized = normalizeCrisisText(text);
-  for (const { kind, pattern } of CRISIS_PATTERNS) {
-    if (pattern.test(normalized)) {
-      return kind;
-    }
-  }
-  if (BARE_SOS_PATTERN.test(text.trim())) {
-    return 'ambiguous';
-  }
-  return null;
 };
 
 const CRISIS_MESSAGES: Record<CrisisKind, { fr: string; wo: string }> = {
@@ -1355,25 +1221,6 @@ function detectLocationTags(text: string): string[] | null {
   return null;
 }
 
-function hasUrgentSignal(text: string) {
-  const lower = text.toLowerCase();
-  return URGENT_KEYWORDS.some((keyword) => lower.includes(keyword));
-}
-
-// Le triage local reste le plancher de sévérité : la synthèse rédigée par
-// l'assistant peut relever le palier, jamais l'abaisser.
-const URGENCY_RANK: Record<UrgencyLevel, number> = {
-  information: 0,
-  prevention: 1,
-  consultation: 2,
-  prioritaire: 3,
-  urgence: 4,
-};
-
-function maxUrgency(a: UrgencyLevel, b: UrgencyLevel): UrgencyLevel {
-  return URGENCY_RANK[a] >= URGENCY_RANK[b] ? a : b;
-}
-
 function buildGlossaryCandidates(text: string) {
   const lower = text.toLowerCase();
   const matches: { term: string; definition: string; definitionWo: string }[] = [];
@@ -1931,6 +1778,7 @@ function VoiceMessagePlayer({
 
 export default function ChatScreen() {
   const router = useRouter();
+  const leaveScreen = useLeaveScreen();
   const {
     language,
     oralMode,
@@ -3205,6 +3053,8 @@ export default function ChatScreen() {
       imageUri?: string,
       overrideWo: boolean = wo
     ): Promise<ChatAssistantReply | null> => {
+      // Sans accord explicite pour l'assistant, rien ne part vers le serveur.
+      if (aiConsent !== true) return null;
       try {
         const reply = await requestChatAssistantReply({
           message: messageText,
@@ -3236,6 +3086,7 @@ export default function ChatScreen() {
       }
     },
     [
+      aiConsent,
       buildRecentMessagesForAssistant,
       chatRegister,
       discreteMode,
@@ -3255,6 +3106,7 @@ export default function ChatScreen() {
       onDelta: (text: string) => void,
       overrideWo: boolean = wo
     ): Promise<ChatAssistantReply | null> => {
+      if (aiConsent !== true) return null;
       try {
         return await streamChatAssistantReply(
           {
@@ -3276,6 +3128,7 @@ export default function ChatScreen() {
       }
     },
     [
+      aiConsent,
       buildRecentMessagesForAssistant,
       chatRegister,
       discreteMode,
@@ -3388,7 +3241,10 @@ export default function ChatScreen() {
             label: wo ? activeFlow.flow.labelWo : activeFlow.flow.labelFr,
             qa: questions.map((question, index) => ({ question, answer: updatedAnswers[index] ?? '' })),
           });
-          const flooredSeverity = maxUrgency(floorUrgency, reply.severity);
+          const flooredSeverity = maxUrgency(
+            maxUrgency(floorUrgency, localUrgencyFloor(userText)),
+            reply.severity
+          );
           const needsReferral =
             flooredSeverity === 'consultation' ||
             flooredSeverity === 'prioritaire' ||
@@ -3427,7 +3283,14 @@ export default function ChatScreen() {
           (await tryAssistantReply(userText, fallbackArticles, imageUri, wo))
         : await tryAssistantReply(userText, fallbackArticles, imageUri, wo);
       if (reply) {
-        return buildGenerativeMessage(reply, fallbackArticles, fallbackLocationTags, wo);
+        // Plancher local : la gravité détectée sur le texte de l'utilisatrice
+        // ne peut pas être abaissée par l'assistante.
+        return buildGenerativeMessage(
+          { ...reply, severity: maxUrgency(localUrgencyFloor(userText), reply.severity) },
+          fallbackArticles,
+          fallbackLocationTags,
+          wo
+        );
       }
 
       return generateLocalResponse(userText, imageUri, wo);
@@ -3808,7 +3671,7 @@ export default function ChatScreen() {
         visible={aiConsent === false}
         transparent
         animationType="fade"
-        onRequestClose={() => router.back()}
+        onRequestClose={leaveScreen}
       >
         <View style={styles.consentBackdrop}>
           <View style={styles.consentCard}>
@@ -3828,7 +3691,7 @@ export default function ChatScreen() {
                 {wo ? 'Nangu naa, ma tàmbali' : "J'accepte, continuer"}
               </Text>
             </Pressable>
-            <Pressable style={styles.consentDecline} onPress={() => router.back()} accessibilityRole="button">
+            <Pressable style={styles.consentDecline} onPress={leaveScreen} accessibilityRole="button">
               <Text style={styles.consentDeclineText}>{wo ? 'Nanguwuma, dellu ginnaaw' : 'Je refuse, retour'}</Text>
             </Pressable>
           </View>
@@ -4112,6 +3975,10 @@ export default function ChatScreen() {
                           key={article.id}
                           onPress={() => router.push(`/bibliotheque/${article.id}` as never)}
                           style={styles.articleCard}
+                          accessibilityRole="link"
+                          accessibilityLabel={
+                            wo ? `Jàng article bi : ${article.titleWo}` : `Lire l'article : ${article.title}`
+                          }
                         >
                           <View style={styles.articleIconWrap}>
                             <Ionicons name="book-outline" size={15} color={C.deepGreen} />
@@ -4136,6 +4003,10 @@ export default function ChatScreen() {
                           key={`${message.id}-src-${index}`}
                           onPress={() => Linking.openURL(source.url).catch(() => {})}
                           style={styles.sourceRow}
+                          accessibilityRole="link"
+                          accessibilityLabel={
+                            wo ? `Ubbi fu ko jële : ${source.title}` : `Ouvrir la source : ${source.title}`
+                          }
                         >
                           <Ionicons name="link-outline" size={13} color={C.copper} />
                           <Text style={styles.sourceText} numberOfLines={1}>
@@ -4178,6 +4049,8 @@ export default function ChatScreen() {
                               : handleSend(wo ? option.wo : option.fr)
                           }
                           style={styles.followUpChip}
+                          accessibilityRole={option.route ? 'link' : 'button'}
+                          accessibilityLabel={wo ? option.wo : option.fr}
                         >
                           <View style={styles.followUpDot} />
                           <Text style={styles.followUpText}>{wo ? option.wo : option.fr}</Text>
@@ -4273,6 +4146,9 @@ export default function ChatScreen() {
                     key={category.labelFr}
                     onPress={() => setActiveChipCat(index)}
                     style={[styles.categoryChip, active && styles.categoryChipActive]}
+                    accessibilityRole="button"
+                    accessibilityLabel={wo ? category.labelWo : category.labelFr}
+                    accessibilityState={{ selected: active }}
                   >
                     {renderCategoryIcon(category, active ? C.deepGreen : 'rgba(74,47,39,0.6)')}
                     <Text style={[styles.categoryChipText, active && styles.categoryChipTextActive]}>
@@ -4293,6 +4169,8 @@ export default function ChatScreen() {
                   key={`${chip.fr}-${index}`}
                   onPress={() => handleSend(wo ? chip.wo : chip.fr)}
                   style={styles.topicChip}
+                  accessibilityRole="button"
+                  accessibilityLabel={wo ? chip.wo : chip.fr}
                 >
                   <Text style={styles.topicChipText}>{wo ? chip.wo : chip.fr}</Text>
                 </Pressable>
@@ -4419,6 +4297,7 @@ export default function ChatScreen() {
                 }
               }}
               placeholder={wo ? 'Bindal sa laaj…' : 'Écris ta question…'}
+              accessibilityLabel={wo ? 'Sa bataaxal ci assistant bi' : "Ton message à l'assistant"}
               placeholderTextColor="rgba(74,47,39,0.42)"
               style={styles.input}
               multiline
@@ -4443,6 +4322,7 @@ export default function ChatScreen() {
               ]}
               accessibilityRole="button"
               accessibilityLabel={wo ? 'Yónnee' : 'Envoyer'}
+              accessibilityState={{ disabled: !(input.trim() || pendingImage) }}
             >
               <Ionicons
                 name="send"

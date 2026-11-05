@@ -145,16 +145,29 @@ const isFollowUpOption = (value: unknown): value is { fr: string; wo: string } =
   return typeof candidate.fr === 'string' && typeof candidate.wo === 'string';
 };
 
+// Début de DEFAULT_REPLY.answer (supabase/functions/chat-assistant/index.ts).
+const DEFAULT_FALLBACK_ANSWER_PREFIX = "Je suis là pour t'aider avec des informations générales";
+
 const normalizeReply = (raw: unknown): ChatAssistantReply | null => {
   if (!raw || typeof raw !== 'object') {
     return null;
   }
 
   const candidate = raw as Record<string, unknown>;
+  // Réponse de repli du serveur (JSON du modèle inexploitable) : null, pour
+  // que l'écran bascule sur son triage local plutôt que d'afficher le texte générique.
+  if (candidate.fallback === true) {
+    return null;
+  }
   const answer = typeof candidate.answer === 'string' ? candidate.answer.trim() : '';
   const topic = VALID_TOPICS.includes(candidate.topic as ChatAssistantTopic)
     ? (candidate.topic as ChatAssistantTopic)
     : 'fallback';
+  // Même règle pour la réponse par défaut connue, si le serveur n'a pas encore
+  // été redéployé avec le drapeau `fallback`.
+  if (topic === 'fallback' && answer.startsWith(DEFAULT_FALLBACK_ANSWER_PREFIX)) {
+    return null;
+  }
   const severity = VALID_SEVERITIES.includes(candidate.severity as ChatAssistantSeverity)
     ? (candidate.severity as ChatAssistantSeverity)
     : 'information';

@@ -669,7 +669,12 @@ Deno.serve(async (request) => {
               }
             }
             const parsed = parseModelJson(content);
-            const reply = normalizeReply(parsed ?? DEFAULT_REPLY, articleIds);
+            // fallback: true signale au client une réponse de repli (JSON du
+            // modèle inexploitable) : il bascule alors sur son triage local.
+            const reply = {
+              ...normalizeReply(parsed ?? DEFAULT_REPLY, articleIds),
+              ...(parsed ? {} : { fallback: true }),
+            };
             send({ type: 'done', reply });
             logEvent({
               evt: 'ok_stream',
@@ -710,7 +715,10 @@ Deno.serve(async (request) => {
     };
     const content = result.choices?.[0]?.message?.content;
     const parsed = typeof content === 'string' ? parseModelJson(content) : null;
-    const reply = normalizeReply(parsed ?? DEFAULT_REPLY, articleIds);
+    const reply = {
+      ...normalizeReply(parsed ?? DEFAULT_REPLY, articleIds),
+      ...(parsed ? {} : { fallback: true }),
+    };
 
     logEvent({
       evt: 'ok',

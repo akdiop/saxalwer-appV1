@@ -8,6 +8,7 @@ import { clearConsentRecord } from '@/utils/consentRecord';
 import { pickClearSlice, pickSensitiveSlice, type SensitiveStateSlice } from '@/utils/sensitiveState';
 import { notify } from '@/utils/confirm';
 import type { BackupData } from '@/utils/dataBackup';
+import { CHAT_HISTORY_KEY } from '@/constants/storageKeys';
 import { mapPersonalizationToProfile } from '@/utils/personalizationMapper';
 import { clearAllNotifications, scheduleAllNotifications } from '@/utils/pushNotifications';
 import { clearUsageData } from '@/utils/usagePing';
@@ -573,6 +574,27 @@ const probeNetworkStatus = async (): Promise<NetworkStatus> => {
 	}
 };
 
+// Journal du jour : `tags` ne garde que des chaînes (un fichier de sauvegarde
+// modifié ou un état ancien ne doit pas faire planter l'affichage du journal).
+const sanitizeDailyLogTags = <T extends { dailyLogs?: unknown }>(data: T): T => {
+	const logs = data.dailyLogs;
+	if (!logs || typeof logs !== 'object' || Array.isArray(logs)) {
+		return data;
+	}
+	const cleaned: Record<string, unknown> = {};
+	for (const [date, log] of Object.entries(logs as Record<string, unknown>)) {
+		if (log && typeof log === 'object' && 'tags' in log) {
+			const { tags, ...rest } = log as DailyLog & { tags?: unknown };
+			cleaned[date] = Array.isArray(tags)
+				? { ...rest, tags: tags.filter((tag): tag is string => typeof tag === 'string') }
+				: rest;
+		} else {
+			cleaned[date] = log;
+		}
+	}
+	return { ...data, dailyLogs: cleaned };
+};
+
 const mergeLoadedState = (loadedState: Partial<AppState>): AppState => {
 	const loadedNotificationPreferences = loadedState.notificationPreferences;
 	const loadedCycleData = loadedState.cycleData;
@@ -608,14 +630,14 @@ const mergeLoadedState = (loadedState: Partial<AppState>): AppState => {
 				...(loadedNotificationPreferences?.lastSent || {}),
 			},
 		},
-		cycleData: {
+		cycleData: sanitizeDailyLogTags({
 			...defaultState.cycleData,
 			...(loadedCycleData || {}),
-		},
-		pregnancyData: {
+		}),
+		pregnancyData: sanitizeDailyLogTags({
 			...defaultState.pregnancyData,
 			...(loadedPregnancyData || {}),
-		},
+		}),
 		userProfile: {
 			...defaultState.userProfile,
 			...(loadedUserProfile || {}),
@@ -1580,7 +1602,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		// L'historique de conversation avec l'Assistant IA (app/chat.tsx) est
 		// aussi une trace personnelle : sans ce removeItem, "Effacer mes
 		// données" laissait les échanges du chat intacts.
-		await secureStorage.removeItem('saxalwer_chat_history');
+		await secureStorage.removeItem(CHAT_HISTORY_KEY);
 		setAppLockCodeState(null);
 		setLockAttempts(NO_ATTEMPTS);
 		setIsAppLocked(false);
@@ -1595,7 +1617,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 	const restoreFromBackup = React.useCallback((data: BackupData) => {
 		// Clés déjà filtrées par parseBackupPayload ; pas de validation profonde
 		// des valeurs (lues avec garde partout).
-		setState((prev) => ({ ...prev, ...data }) as AppState);
+		const safe = { ...data };
+		for (const key of ['cycleData', 'pregnancyData'] as const) {
+			const value = safe[key];
+			if (value && typeof value === 'object' && !Array.isArray(value)) {
+				safe[key] = sanitizeDailyLogTags(value as { dailyLogs?: unknown });
+			}
+		}
+		setState((prev) => ({ ...prev, ...safe }) as AppState);
 	}, []);
 
 	const saveLockAttempts = React.useCallback(async (next: AttemptState) => {

@@ -1,5 +1,7 @@
 import * as DocumentPicker from 'expo-document-picker';
-import { File, Paths } from 'expo-file-system';
+import { Directory, File, Paths } from 'expo-file-system';
+import { useEffect } from 'react';
+import { Platform } from 'react-native';
 import * as Sharing from 'expo-sharing';
 
 import { useApp } from '../context/appcontext';
@@ -10,9 +12,36 @@ import { collectVoiceNoteNames, selectNotesForBackup } from '../utils/voiceNoteN
 import { readVoiceNoteBase64, voiceNoteSize, writeVoiceNoteBase64 } from '../utils/voiceNotes';
 import { secureStorage } from '../utils/secureStorage';
 
+// Suppression best-effort d'un fichier temporaire (absent ou non supprimable : ignoré).
+function deleteQuietly(file: File | null) {
+  try {
+    if (file?.exists) file.delete();
+  } catch {
+    // ignoré
+  }
+}
+
+const BACKUP_PREFIX = 'saxalwer-sauvegarde-';
+
+// Supprime les sauvegardes en clair restées dans le cache (exports précédents).
+function purgeOldBackups() {
+  try {
+    for (const entry of new Directory(Paths.cache).list()) {
+      if (entry instanceof File && entry.name.startsWith(BACKUP_PREFIX)) deleteQuietly(entry);
+    }
+  } catch {
+    // ignoré
+  }
+}
+
 // Exporter / importer une sauvegarde (fichier JSON non chiffré, confirmé
 // avant création). Utilisé par l'écran Paramètres.
 export function useDataBackup(wo: boolean) {
+  // À l'ouverture de l'écran : plus aucune ancienne sauvegarde en clair.
+  useEffect(() => {
+    if (Platform.OS !== 'web') purgeOldBackups();
+  }, []);
+
   const app = useApp();
   const { restoreFromBackup } = app;
 
@@ -32,6 +61,10 @@ export function useDataBackup(wo: boolean) {
     }
 
     let skippedAudio = 0;
+    // Copie en clair dans le cache : supprimée après le partage (cf. finally).
+    // Sur Android, le partage rend la main avant que l'appli choisie ait lu le
+    // fichier : on le laisse, il est purgé au prochain passage sur l'écran.
+    let backupFile: File | null = null;
     try {
       const consultation = parseJournal(await secureStorage.getJSON<unknown>(CONSULTATION_JOURNAL_KEY).catch(() => null));
       const names = collectVoiceNoteNames(app.journalEntries, consultation.notes);
@@ -47,12 +80,13 @@ export function useDataBackup(wo: boolean) {
         voiceNotes,
       });
       const dateStamp = new Date().toISOString().slice(0, 10);
-      const file = new File(Paths.cache, `saxalwer-sauvegarde-${dateStamp}.json`);
+      const file = new File(Paths.cache, `${BACKUP_PREFIX}${dateStamp}.json`);
       if (file.exists) {
         file.delete();
       }
       file.create();
       file.write(JSON.stringify(payload, null, 2));
+      backupFile = file;
 
       const canShare = await Sharing.isAvailableAsync();
       if (!canShare) {
@@ -79,10 +113,14 @@ export function useDataBackup(wo: boolean) {
         'SaxalWér',
         wo ? 'Mënuma export sa xibaar yi.' : "Impossible d'exporter tes données pour le moment."
       );
+    } finally {
+      if (Platform.OS !== 'android') deleteQuietly(backupFile);
     }
   };
 
   const handleImportData = async () => {
+    // Copie temporaire faite par le sélecteur (copyToCacheDirectory) : supprimée après l'import.
+    let pickedCopy: File | null = null;
     try {
       const result = await DocumentPicker.getDocumentAsync({
         type: ['application/json', 'text/*', '*/*'],
@@ -92,7 +130,8 @@ export function useDataBackup(wo: boolean) {
         return;
       }
 
-      const raw = await new File(result.assets[0].uri).text();
+      pickedCopy = new File(result.assets[0].uri);
+      const raw = await pickedCopy.text();
       const json = JSON.parse(raw);
       const parsed = parseBackupPayload(json);
       const extras = parseBackupExtras(json);
@@ -134,6 +173,8 @@ export function useDataBackup(wo: boolean) {
         'SaxalWér',
         wo ? 'Mënuma jàng fichier bii.' : "Impossible de lire ce fichier de sauvegarde."
       );
+    } finally {
+      deleteQuietly(pickedCopy);
     }
   };
 
