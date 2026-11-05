@@ -142,8 +142,9 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
                 key={opt.mode}
                 onPress={() => setExperienceMode(opt.mode)}
                 style={[styles.modeSwitchOption, active && styles.modeSwitchOptionActive]}
+                hitSlop={{ top: 7, bottom: 7 }}
                 accessibilityRole="radio"
-                accessibilityState={{ selected: active }}
+                accessibilityState={{ checked: active }}
               >
                 <Text style={[styles.modeSwitchText, active && styles.modeSwitchTextActive]}>{wo ? opt.wo : opt.fr}</Text>
               </Pressable>
@@ -157,7 +158,14 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
           </ScrollView>
         ) : (
         <>
-        <Pressable onPress={toggleDiscreteMode} style={styles.discreteCard}>
+        <Pressable
+          onPress={toggleDiscreteMode}
+          style={styles.discreteCard}
+          accessibilityRole="switch"
+          accessibilityState={{ checked: modeDiscret }}
+          accessibilityLabel={wo ? "Mode nëbbu" : "Mode discret"}
+          accessibilityHint={wo ? "Nëbbu xibaar yu am solo" : "Masque les informations sensibles"}
+        >
           <View style={styles.discreteLeft}>
             <View style={[styles.discreteIcon, modeDiscret && styles.discreteIconOn]}>
               <Feather name={modeDiscret ? "eye-off" : "eye"} size={15} color={modeDiscret ? C.beige : C.deepGreen} />
@@ -171,25 +179,40 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
               </Text>
             </View>
           </View>
-          <Switch value={modeDiscret} onValueChange={toggleDiscreteMode} thumbColor="#FFFFFF" trackColor={{ false: "rgba(74,47,39,0.2)", true: C.deepGreen }} />
+          {/* Doublon de la carte (qui porte déjà le rôle switch) : masqué au lecteur d'écran. */}
+          <Switch
+            value={modeDiscret}
+            onValueChange={toggleDiscreteMode}
+            accessible={false}
+            importantForAccessibility="no-hide-descendants"
+            accessibilityElementsHidden
+            thumbColor="#FFFFFF"
+            trackColor={{ false: "rgba(74,47,39,0.2)", true: C.deepGreen }}
+          />
         </Pressable>
 
-        <View style={styles.tabsRow}>
+        <View style={styles.tabsRow} accessibilityRole="tablist">
           <Pressable
             onPress={() => setTab("bienetre")}
             style={[styles.tabBtn, tab === "bienetre" && styles.tabBtnActive]}
+            accessibilityRole="tab"
+            accessibilityState={{ selected: tab === "bienetre" }}
           >
             <Text style={[styles.tabText, tab === "bienetre" && styles.tabTextActive]}>{wo ? "Wér-gu-yaram" : "Bien-être"}</Text>
           </Pressable>
           <Pressable
             onPress={() => setTab("parcours")}
             style={[styles.tabBtn, tab === "parcours" && styles.tabBtnActive]}
+            accessibilityRole="tab"
+            accessibilityState={{ selected: tab === "parcours" }}
           >
             <Text style={[styles.tabText, tab === "parcours" && styles.tabTextActive]}>{wo ? "Sama yoon" : "Mon parcours"}</Text>
           </Pressable>
           <Pressable
             onPress={() => setTab("graines")}
             style={[styles.tabBtn, tab === "graines" && styles.tabBtnActive]}
+            accessibilityRole="tab"
+            accessibilityState={{ selected: tab === "graines" }}
           >
             <Text style={[styles.tabText, tab === "graines" && styles.tabTextActive]}>{wo ? "Jiwu" : "Graines"}</Text>
           </Pressable>
@@ -255,8 +278,12 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
         ) : (
         <ScrollView key={tab} {...scrollProps} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
           <Section title={wo ? "Sama journal" : "Journal personnel"} icon="edit-3" color={C.terracotta}>
-            <Text style={styles.bodyText}>{modeDiscret ? "██████ ██████████ ████..." : (wo ? "Tey mangi gëna dégglu sama yaram." : "Aujourd'hui, je me sens plus à l'écoute de mon corps.")}</Text>
-            <Pressable onPress={() => router.push('/journal')} style={styles.primaryAction}>
+            <Text
+              style={styles.bodyText}
+              accessibilityLabel={modeDiscret ? (wo ? "Lu ñu nëbbu" /* wo : à valider */ : "Contenu masqué") : undefined}
+            >
+              {modeDiscret ? "██████ ██████████ ████..." : (wo ? "Tey mangi gëna dégglu sama yaram." : "Aujourd'hui, je me sens plus à l'écoute de mon corps.")}</Text>
+            <Pressable onPress={() => router.push('/journal')} style={styles.primaryAction} accessibilityRole="button">
               <Feather name="edit-3" size={14} color={C.beige} />
               <Text style={styles.primaryActionText}>{wo ? "Bind tey" : "Écrire aujourd'hui"}</Text>
             </Pressable>
@@ -276,6 +303,7 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
                   setAudioEdu((v) => !v);
                 }}
                 style={styles.audioButton}
+                hitSlop={2}
                 accessibilityRole="button"
                 accessibilityLabel={
                   educatifTrack.status !== "disponible"
@@ -311,6 +339,7 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
                   setAudioCalm((v) => !v);
                 }}
                 style={[styles.audioButton, { backgroundColor: C.green2 }]}
+                hitSlop={2}
                 accessibilityRole="button"
                 accessibilityLabel={
                   apaisementTrack.status !== "disponible"

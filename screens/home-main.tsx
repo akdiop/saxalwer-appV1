@@ -71,6 +71,9 @@ const QUICK_ACCESS_CATALOG: QuickAccessDef[] = [
   { id: 'mes-parcours', fr: 'Mes parcours', wo: 'Sama yoon yi', route: '/mes-parcours', icon: 'map-marker-path' },
 ];
 
+// Raccourcis masqués à l'accueil, uniquement quand le mode discret est actif.
+const SENSITIVE_QUICK_ACCESS_IDS = new Set(['journal', 'orientation-sensible']);
+
 // Les tuiles pointant vers le suivi du cycle doivent renvoyer vers le suivi
 // de grossesse dédié une fois enceinte : suivre ses règles n'a plus de sens
 // à ce stade du parcours.
@@ -954,11 +957,12 @@ export default function HomeMainScreen() {
         <Pressable
           onPress={() => setLanguage(language === 'fr' ? 'wo' : 'fr')}
           style={({ pressed }) => [styles.languageButton, pressed && styles.headerPressed]}
+          hitSlop={3}
           accessibilityRole="button"
           accessibilityLabel={
             language === 'fr'
-              ? 'Passer l application en Wolof'
-              : "Passer l application en Français"
+              ? 'Passer l’application en wolof'
+              : 'Soppi làkk wi, jëm ci français' // wo : à valider
           }
         >
           <MaterialCommunityIcons name="translate" size={16} color={BASE.deepGreen} />
@@ -970,8 +974,17 @@ export default function HomeMainScreen() {
         <Pressable
           onPress={() => router.push('/notifications' as never)}
           style={({ pressed }) => [styles.headerIconButton, pressed && styles.headerPressed]}
+          hitSlop={3}
           accessibilityRole="button"
-          accessibilityLabel={language === 'wo' ? 'Ubbi xibaar yi' : 'Ouvrir les notifications'}
+          accessibilityLabel={
+            unreadCount > 0
+              ? language === 'wo'
+                ? `Ubbi xibaar yi, ${unreadCount} yu ñu jangagul` // wo : à valider
+                : `Ouvrir les notifications, ${unreadCount} non lue${unreadCount > 1 ? 's' : ''}`
+              : language === 'wo'
+                ? 'Ubbi xibaar yi'
+                : 'Ouvrir les notifications'
+          }
         >
           <MaterialCommunityIcons name="bell-outline" size={20} color={BASE.deepGreen} />
           {unreadCount > 0 ? (
@@ -987,6 +1000,7 @@ export default function HomeMainScreen() {
         <Pressable
           onPress={() => setMenuOpen(true)}
           style={({ pressed }) => [styles.headerIconButton, pressed && styles.headerPressed]}
+          hitSlop={3}
           accessibilityRole="button"
           accessibilityLabel={language === 'wo' ? 'Ubbi menu bi' : 'Ouvrir le menu'}
         >
@@ -1188,6 +1202,7 @@ export default function HomeMainScreen() {
                   <Pressable
                     onPress={() => router.push(hint.route as never)}
                     style={styles.hintCardCta}
+                    accessibilityRole="button"
                   >
                     <Text style={styles.hintCardCtaText}>
                       {language === 'wo' ? 'Waaw, dem foofu' : 'Oui, allons-y'}
@@ -1198,6 +1213,7 @@ export default function HomeMainScreen() {
                 <Pressable
                   onPress={() => dismissSuggestionCard(hint.id)}
                   style={styles.hintCardClose}
+                  hitSlop={10}
                   accessibilityRole="button"
                   accessibilityLabel={language === 'wo' ? 'Tëj' : 'Fermer'}
                 >
@@ -1221,6 +1237,7 @@ export default function HomeMainScreen() {
                   key={item.key}
                   onPress={() => router.push(item.route as never)}
                   style={({ pressed }) => [styles.needsPill, pressed && styles.cardPressed]}
+                  accessibilityRole="button"
                 >
                   <View style={styles.needsPillIcon}>
                     <MaterialCommunityIcons name={item.icon} size={20} color={SW.cocoa} />
@@ -1254,6 +1271,16 @@ export default function HomeMainScreen() {
                     pressed && styles.cardPressed,
                     discreteMode && styles.discreteMask,
                   ]}
+                  accessibilityRole="button"
+                  // Mode discret : la carte est masquée à l'écran, le lecteur d'écran
+                  // ne doit pas en lire le contenu non plus.
+                  accessibilityLabel={
+                    discreteMode
+                      ? language === 'wo'
+                        ? 'Ndigal bu nëbbu' // wo : à valider
+                        : 'Suggestion masquée'
+                      : undefined
+                  }
                 >
                   <View style={styles.suggestionIconWrap}>
                     <MaterialCommunityIcons name={item.icon as never} size={20} color={SW.copper} />
@@ -1268,6 +1295,7 @@ export default function HomeMainScreen() {
               <Pressable
                 onPress={() => router.push(`/bibliotheque/${dailyArticle.id}` as never)}
                 style={({ pressed }) => [styles.dailyArticleCard, pressed && styles.cardPressed]}
+                accessibilityRole="button"
               >
                 <Text style={styles.dailyArticleEyebrow}>
                   {language === 'wo' ? 'Jàngale bu tey' : 'Suggestion de lecture du jour'}
@@ -1310,6 +1338,7 @@ export default function HomeMainScreen() {
             <Pressable
               onPress={handleVoiceSearch}
               style={[styles.voiceSearchBtn, voiceInput.isRecording && styles.voiceSearchBtnActive]}
+              hitSlop={7}
               accessibilityRole="button"
               accessibilityLabel={
                 language === 'wo'
@@ -1335,6 +1364,8 @@ export default function HomeMainScreen() {
           <Pressable
             onPress={handleSearch}
             style={styles.searchButton}
+            hitSlop={5}
+            accessibilityRole="button"
             accessibilityLabel={language === 'wo' ? 'Konfirme seet bi' : 'Valider la recherche'}
           >
             <MaterialCommunityIcons name="arrow-right" size={18} color="#FFFFFF" />
@@ -1348,6 +1379,7 @@ export default function HomeMainScreen() {
                 key={suggestion.key}
                 style={styles.searchSuggestionRow}
                 onPress={() => handleSuggestionPress(suggestion)}
+                accessibilityRole="button"
               >
                 <MaterialCommunityIcons
                   name={suggestion.kind === 'article' ? 'text-box-outline' : 'book-alphabet'}
@@ -1430,10 +1462,16 @@ export default function HomeMainScreen() {
                     styles.quickCard,
                     guided && styles.quickCardGuided,
                     pressed && styles.cardPressed,
-                    (discreteMode && item.id === 'journal') || item.id === 'orientation-sensible'
-                      ? styles.discreteMask
-                      : null,
+                    discreteMode && SENSITIVE_QUICK_ACCESS_IDS.has(item.id) ? styles.discreteMask : null,
                   ]}
+                  accessibilityRole="button"
+                  accessibilityLabel={
+                    discreteMode && SENSITIVE_QUICK_ACCESS_IDS.has(item.id)
+                      ? language === 'wo'
+                        ? 'Jotu gaaw bu nëbbu' // wo : à valider
+                        : 'Raccourci masqué'
+                      : display.label
+                  }
                 >
                   <View style={[styles.quickCardIconWrap, guided && styles.quickCardIconWrapGuided]}>
                     <MaterialCommunityIcons name={item.icon} size={guided ? 26 : 20} color={BASE.deepGreen} />
@@ -1448,14 +1486,24 @@ export default function HomeMainScreen() {
           {language === 'wo' ? 'Yoon ak jumtukaay yi' : 'Parcours & ressources'}
         </Text>
         <HorizontalScroll itemMinWidth={guided ? 300 : 292} gap={14}>
-          <Pressable onPress={() => router.push(`/etape/${lifeStage}` as never)}>
+          <Pressable
+            onPress={() => router.push(`/etape/${lifeStage}` as never)}
+            accessibilityRole="button"
+            accessibilityLabel={language === 'wo' ? 'Xam sama gëstu' : 'Découvrir mon rythme'}
+          >
             <LifeStagePoster
               title={language === 'wo' ? 'Xam sama gëstu' : 'Découvrir mon rythme'}
               stage={lifeStage}
               height={guided ? 320 : 280}
             />
           </Pressable>
-          <Pressable onPress={() => router.push('/ressources?focus=consultation' as never)}>
+          <Pressable
+            onPress={() => router.push('/ressources?focus=consultation' as never)}
+            accessibilityRole="button"
+            accessibilityLabel={
+              language === 'wo' ? 'Jumtukaay : Waajal sama xayma' : 'Ressource : Préparer ma consultation'
+            }
+          >
             <LifeStagePoster
               title={language === 'wo' ? 'Waajal sama xayma' : 'Préparer ma consultation'}
               stage="young"
@@ -1463,7 +1511,13 @@ export default function HomeMainScreen() {
               height={guided ? 320 : 280}
             />
           </Pressable>
-          <Pressable onPress={() => router.push('/ressources-de-faith' as never)}>
+          <Pressable
+            onPress={() => router.push('/ressources-de-faith' as never)}
+            accessibilityRole="button"
+            accessibilityLabel={
+              language === 'wo' ? 'Jumtukaay : Yaram, ngëm ak jàmm' : 'Ressource : Corps, foi et équilibre'
+            }
+          >
             <LifeStagePoster
               title={language === 'wo' ? 'Yaram, ngëm ak jàmm' : 'Corps, foi et équilibre'}
               stage="mature"
@@ -1585,7 +1639,13 @@ export default function HomeMainScreen() {
                   </View>
                   <View style={styles.availableWrap}>
                     {unusedQuickAccess.map((item) => (
-                      <Pressable key={item.id} onPress={() => addQuickAccess(item.id)} style={styles.availableChip}>
+                      <Pressable
+                        key={item.id}
+                        onPress={() => addQuickAccess(item.id)}
+                        style={styles.availableChip}
+                        accessibilityRole="button"
+                        accessibilityLabel={language === 'wo' ? `Yokk ${item.wo}` : `Ajouter ${item.fr}`}
+                      >
                         <Text style={styles.availableChipText}>+ {language === 'wo' ? item.wo : item.fr}</Text>
                       </Pressable>
                     ))}
@@ -1595,7 +1655,11 @@ export default function HomeMainScreen() {
             </ScrollView>
 
             <View style={styles.sheetActions}>
-              <Pressable onPress={() => setSettingsOpen(false)} style={styles.sheetSecondaryButton}>
+              <Pressable
+                onPress={() => setSettingsOpen(false)}
+                style={styles.sheetSecondaryButton}
+                accessibilityRole="button"
+              >
                 <Text style={styles.sheetSecondaryText}>{language === 'wo' ? 'Bàyyi' : 'Annuler'}</Text>
               </Pressable>
               <Pressable

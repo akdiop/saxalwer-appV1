@@ -142,20 +142,20 @@ export default function EmergencyScreen() {
         ))}
 
         <View style={styles.infoCard}>
-          <Text style={styles.infoTitle}>{wo ? 'Bu ngay woo, wax' : 'Quand tu appelles, dis'}</Text>
+          <Text style={styles.infoTitle} accessibilityRole="header">{wo ? 'Bu ngay woo, wax' : 'Quand tu appelles, dis'}</Text>
           {(wo ? CALL_TIPS.wo : CALL_TIPS.fr).map((tip) => (
             <Text key={tip} style={styles.infoText}>• {tip}</Text>
           ))}
         </View>
 
         <View style={styles.infoCard}>
-          <Text style={styles.infoTitle}>{wo ? 'Foo mën a dem' : 'Où consulter'}</Text>
+          <Text style={styles.infoTitle} accessibilityRole="header">{wo ? 'Foo mën a dem' : 'Où consulter'}</Text>
           <Text style={styles.infoText}>
             {wo
               ? 'Hôpital yi, centre de santé yi, poste de santé yi, maternité yi ak bérab gynécologie yi ci Senegaal.'
               : 'Hôpitaux, centres de santé, postes de santé, maternités et services gynécologiques au Sénégal.'}
           </Text>
-          <Pressable style={styles.secondaryButton} onPress={() => router.push('/carte' as never)}>
+          <Pressable style={styles.secondaryButton} onPress={() => router.push('/carte' as never)} accessibilityRole="button">
             <Feather name="map-pin" size={16} color={COLORS.deepGreen} />
             <Text style={styles.secondaryButtonText}>{wo ? 'Xool centres yi' : 'Voir les centres de santé'}</Text>
           </Pressable>

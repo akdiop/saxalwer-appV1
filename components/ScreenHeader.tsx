@@ -27,7 +27,16 @@ export default function ScreenHeader({ title, subtitle, onBack, right, style }: 
     <View style={[styles.row, style]}>
       {onBack === null ? null : <BackButton onPress={onBack} />}
       {!discreteMode ? (
-        <Image source={LOGO} style={styles.logo} resizeMode="contain" accessibilityIgnoresInvertColors />
+        <Image
+          source={LOGO}
+          style={styles.logo}
+          resizeMode="contain"
+          accessibilityIgnoresInvertColors
+          // Logo décoratif : le titre de l'écran suffit au lecteur d'écran.
+          accessible={false}
+          importantForAccessibility="no"
+          accessibilityElementsHidden
+        />
       ) : null}
       <View style={styles.text}>
         <Text style={styles.title} accessibilityRole="header">
