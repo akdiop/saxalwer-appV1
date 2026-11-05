@@ -160,14 +160,14 @@ export function SymptomLogger({
               </View>
             ))}
             <Text style={styles.tipConsultText}>
-              <Text style={styles.tipConsultLabel}>{wo ? "Kañ laa wara seetlu : " : "Quand consulter : "}</Text>
+              <Text style={styles.tipConsultLabel}>{wo ? "Kañ laa war a dem ci fajkat : " : "Quand consulter : "}</Text>
               {wo ? tip.consultWo : tip.consultFr}
             </Text>
             <View style={styles.intensityRow}>
               {([
-                [1, "Léger", "Ndaw"],
-                [2, "Modéré", "Taxaw"],
-                [3, "Intense", "Gatt"],
+                [1, "Léger", "Tuuti"],
+                [2, "Modéré", "Diggante"],
+                [3, "Intense", "Bari lool"],
               ] as const).map(([level, fr, w]) => {
                 const active = intensity === level;
                 return (
@@ -206,7 +206,7 @@ export function SymptomLogger({
         <View style={styles.headerText}>
           <Text style={styles.title}>{dateLabel}</Text>
           {cycleDay ? (
-            <Text style={styles.subtitle}>{wo ? `Fan ${cycleDay} ci cycle bi` : `Jour ${cycleDay} du cycle`}</Text>
+            <Text style={styles.subtitle}>{wo ? `Bés ${cycleDay} ci cycle bi` : `Jour ${cycleDay} du cycle`}</Text>
           ) : null}
         </View>
         <View style={styles.headerSpacer} />
@@ -280,7 +280,7 @@ export function SymptomLogger({
           <TextInput
             value={notes}
             onChangeText={setNotes}
-            placeholder={wo ? "Naka nga fees tey ?" : "Comment te sens-tu aujourd'hui ?"}
+            placeholder={wo ? "Naka nga yëge sa bopp tey ?" : "Comment te sens-tu aujourd'hui ?"}
             placeholderTextColor={`${C.deepGreen}66`}
             multiline
             style={styles.notesInput}

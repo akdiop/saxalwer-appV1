@@ -5815,8 +5815,8 @@ const BASE_ARTICLES: Article[] = [
 			},
 			{
 				type: 'text',
-				fr: "Un test urinaire de grossesse (vendu en pharmacie, peu coûteux) devient fiable environ 1 à 2 semaines après un rapport à risque, ou dès le premier jour de retard de règles. Fais-le de préférence avec les premières urines du matin, plus concentrées en hormone de grossesse (hCG). Un test positif est presque toujours fiable ; un test négatif alors que le retard persiste mérite d'être refait quelques jours plus tard ou confirmé par une prise de sang, plus précise. Une ligne pâle, même très légère, signale en général la présence d'hormone de grossesse, souvent parce que le test a été fait tôt : lis le résultat dans le délai indiqué sur la notice, puis refais un test 2 à 3 jours plus tard avec les urines du matin. Si la grossesse évolue, la ligne devient plus nette ; en cas de doute, une prise de sang permet de trancher. Une ligne pâle accompagnée de saignements ou de douleurs mérite une consultation.",
-				wo: "Test urinaire gàtt (ñu koy jaay ci pharmacie, du jafe fay) dafay fiable ci 1 ba 2 semaine ginnaaw jëfu sexuel bu risque, walla li dale ci njëkk bés bu retard règles bi. Defal ko ak njëkk suuxat bu suba, buy gën a am hormone gàtt (hCG). Test bu positif dafa fiable ci lu ëpp; test bu négatif te retard bi di sax war na ñu ko def ginnaaw ay fan walla ñu wóorale ko ak prise de sang, bu gën a précis. Rëdd bu leeral, doonte tuuti la, dafay faral di wone ne hormone gàtt am na, ndax test bi dafa gaaw : jàng njeexital bi ci waxtu wi ñu bind ci notice bi, te defaat test ginnaaw 2 ba 3 fan ak suuxat bu suba. Su gàtt gi di dox, rëdd bi dafay gën a leer ; su sik amee, prise de sang mën na ko leeral. Rëdd bu leeral bu ànd ak deret walla metit, war nga dem ci consultation.",
+				fr: "Un test urinaire de grossesse (vendu en pharmacie, peu coûteux) est fiable dès le premier jour de retard de règles, ou au moins 3 semaines après le rapport si tu ne connais pas la date de tes règles. Fais-le de préférence avec les premières urines du matin, plus concentrées en hormone de grossesse (hCG). Un test positif est presque toujours fiable ; un test négatif alors que le retard persiste mérite d'être refait quelques jours plus tard ou confirmé par une prise de sang, plus précise. Une ligne pâle, même très légère, signale en général la présence d'hormone de grossesse, souvent parce que le test a été fait tôt : lis le résultat dans le délai indiqué sur la notice, puis refais un test 2 à 3 jours plus tard avec les urines du matin. Si la grossesse évolue, la ligne devient plus nette ; en cas de doute, une prise de sang permet de trancher. Une ligne pâle accompagnée de saignements, d'une douleur d'un côté du ventre, d'une douleur à l'épaule ou d'un malaise : consulte le jour même, ou appelle le 1515 si la douleur est forte (signes possibles d'une grossesse extra-utérine).",
+				wo: "Test urinaire biir (ñu koy jaay ci pharmacie, du jafe fay) dafay fiable li dale ci njëkk bés bu retard règles bi, walla 3 ayu-bés ginnaaw jëf bu amul préservatif su nga xamul bésu say règles. Defal ko ak njëkk suuxat bu suba, buy gën a am hormone biir (hCG). Test bu positif dafa fiable ci lu ëpp; test bu négatif te retard bi di sax war na ñu ko def ginnaaw ay fan walla ñu wóorale ko ak prise de sang, bu gën a précis. Rëdd bu néew, doonte tuuti la, dafay faral di wone ne hormone biir am na, ndax test bi dafa gaaw : jàng njeexital bi ci waxtu wi ñu bind ci notice bi, te defaat test ginnaaw 2 ba 3 fan ak suuxat bu suba. Su gàtt gi di dox, rëdd bi dafay gën a leer ; su sik amee, prise de sang mën na ko leeral. Rëdd bu néew bu ànd ak deret, metit ci benn wetu biir, metit ci mbagg walla xiif-xiif : dem ci doktoor bés boobu, walla woo 1515 su metit bi tar.",
 			},
 			{
 				type: 'heading',
@@ -6078,7 +6078,7 @@ const BASE_ARTICLES: Article[] = [
 			},
 			{
 				type: 'text',
-				fr: "La mycose vaginale (candidose) est extrêmement courante — 3 femmes sur 4 en feront au moins une dans leur vie. Elle n'est pas une IST : elle vient d'un déséquilibre de la flore vaginale, favorisé par les antibiotiques, l'humidité, les vêtements serrés ou les toilettes intimes agressives. Elle se soigne facilement avec un traitement antifongique (ovule et crème). La vaginose bactérienne, elle aussi fréquente, se traite par antibiotiques. Enfin, certaines pertes anormales peuvent signaler une IST (trichomonase, chlamydia, gonorrhée) : d'où l'importance de consulter plutôt que de deviner, car les traitements sont différents.",
+				fr: "La mycose vaginale (candidose) est très courante : beaucoup de femmes en font au moins une dans leur vie. Elle n'est pas une IST : elle vient d'un déséquilibre de la flore vaginale, favorisé par les antibiotiques, l'humidité, les vêtements serrés ou les toilettes intimes agressives. Elle se soigne bien avec un traitement prescrit après examen. La vaginose bactérienne, elle aussi fréquente, a son propre traitement. Enfin, certaines pertes anormales peuvent signaler une IST (trichomonase, chlamydia, gonorrhée) : d'où l'importance de consulter plutôt que de deviner, car les traitements sont différents.",
 				wo: "Mycose vaginale (candidose) dafa bari lool — 3 jigéen ci 4 dañuy am lu mat benn ci seen dund. Du IST : dafay bawoo ci jubadi bu flore vaginale, te antibiotiques, tooy, yére yu wex walla setal biir bu tar dañuy ko yombal. Dañu koy faj bu yomb ak garab antifongique (ovule ak crème). Vaginose bactérienne, moom itam bu bari, dañu koy faj ak antibiotiques. Mujj gi, yenn pertes yu bon mën nañu wone IST (trichomonase, chlamydia, gonorrhée) : moo tax woolu moo gën foog, ndax garab yi dañu wuute.",
 			},
 			{
@@ -8289,8 +8289,8 @@ const BASE_ARTICLES: Article[] = [
       { type: 'heading', fr: 'Protéger ta santé', wo: 'Aar sa wérgu-yaram' },
       {
         type: 'text',
-        fr: "Après une violence, surtout sexuelle, consulter rapidement un centre de santé est important : pour être soignée, pour prévenir une grossesse ou une infection, et parce que certaines prises en charge sont plus efficaces dans les premières heures. Le personnel de santé est là pour t'aider, pas pour te juger.",
-        wo: "Ci gannaaw fitna, rawatina bu séy, seetu gaaw ci centre bu wér am na solo : ngir ñu faj la, fañ biir walla feebar, te ndax ay pare dañuy gën a jariñ ci waxtu yi njëkk. Liggéeykat yu wérgu-yaram ñu ngi fi ngir dimbali la, du àtte la.",
+        fr: "Après une violence, surtout sexuelle, consulter rapidement un centre de santé est important : pour être soignée, pour prévenir une grossesse ou une infection, et parce que certains soins ont un délai : au plus tôt, idéalement dans les 72 heures (prévention du VIH, contraception d'urgence jusqu'à 5 jours). Le personnel de santé est là pour t'aider, pas pour te juger.",
+        wo: "Ci gannaaw fitna, rawatina bu séy, seetu gaaw ci centre bu wér am na solo : ngir ñu faj la, fañ biir walla feebar, te ndax ay pare am nañu jamono : ci gaaw, li gën mooy ci 72 waxtu yi (aar VIH, contraception d'urgence ba 5 fan). Liggéeykat yu wérgu-yaram ñu ngi fi ngir dimbali la, du àtte la.",
       },
       {
         type: 'heading',
@@ -8331,8 +8331,8 @@ const BASE_ARTICLES: Article[] = [
       },
       {
         type: 'warning',
-        fr: "Si tu es en danger immédiat, mets-toi à l'abri et cherche de l'aide auprès d'une personne de confiance, d'un centre de santé ou d'une structure de soutien. Tu n'as pas à affronter cela seule.",
-        wo: "Su nga nekkee ci ay bu jamono, wuutu te seet ndimbal ci nit ku nga wóolu, centre bu wér walla mbootaayu ndimbal. Warloo koy jànkoonteel sa doom.",
+        fr: "Si tu es en danger immédiat, mets-toi à l'abri et cherche de l'aide auprès d'une personne de confiance, d'un centre de santé ou d'une structure de soutien. Tu peux appeler la Police (17), la Gendarmerie (123) ou le SAMU (1515). Tu n'as pas à affronter cela seule.",
+        wo: "Su nga nekkee ci ay bu jamono, wuutu te seet ndimbal ci nit ku nga wóolu, centre bu wér walla mbootaayu ndimbal. Mën nga woo Police (17), Gendarmerie (123) walla SAMU (1515). Warloo koy jànkoonteel sa bopp rekk.",
       },
       {
         type: 'tip',
@@ -8391,29 +8391,27 @@ const BASE_ARTICLES: Article[] = [
       },
       {
         type: 'heading',
-        fr: 'Astuces si tu envisages cette décision',
-        wo: 'Ay digal su nga xalaate dogal bii',
+        fr: 'Si tu es face à une grossesse non désirée',
+        wo: 'Su fekkee dangaa ëmb te bëggoo ko',
       },
       {
         type: 'list',
         itemsFr: [
           'Parle d\'abord à une sage-femme ou un médecin, même si tu crains d\'être jugée : leur rôle est de te soigner, pas de te condamner',
           'Ne prends jamais de produits « traditionnels » ou médicaments non prescrits pour provoquer une fausse couche : les risques d\'hémorragie et d\'infection sont très élevés',
-          'Si une décision est prise en cadre médical, suis scrupuleusement les consignes de surveillance données par le soignant',
           'Prépare-toi à reconnaître les signes de complication (fièvre, saignement abondant, douleur intense) même après une prise en charge médicale',
-          'Sache que la confidentialité médicale s\'applique : ce que tu confies à un soignant reste entre toi et lui',
+          'Le personnel de santé est tenu au secret médical : tu peux lui parler de ta situation',
         ],
         itemsWo: [
           'Waxal njëkk sage-femme walla dokkeer, doonte nga ragalee ñu la àtte : seen liggéey mooy faj la, du dee la',
           'Bul jël mukk produits « cosaan » walla garab yu ñu la digalul ngir jur fausse couche : risques hémorragie ak infection dañu réy lool',
-          'Su dogal bi jël ci wàllu médical, topp bu wóor consignes topptoo yi soignant bi jox',
           'Waajal xàmmee siin complications (tàngoor, deret bu bari, metit bu tar) doonte ginnaaw topptoo médical',
-          'Xam ne sekk médical dafay dox : li nga wax soignant bi, diggante yaw ak moom la des',
+          'Liggéeykat yu wér-gu-yaram war nañu denc sekk médical : mën nga leen wax sa mbir',
         ],
       },
       {
         type: 'text',
-        fr: "❌ Mythe : « Les produits traditionnels ou « faits maison » sont plus sûrs que les procédures médicales. »\n✅ Réalité : Ce sont justement ces méthodes non encadrées qui causent la majorité des complications graves (hémorragie, infection, perforation utérine) partout où elles sont pratiquées.\n\n❌ Mythe : « Si j'ai des complications après un avortement pratiqué hors cadre médical, je risque d'être dénoncée ou punie si je vais à l'hôpital. »\n✅ Réalité : Le rôle du personnel de santé est de te soigner. Les soins post-avortement (pour hémorragie ou infection) sont un droit et une urgence médicale, traités avec confidentialité.\n\n❌ Mythe : « Une fois la grossesse expulsée, il n'y a plus de risque. »\n✅ Réalité : Des complications (rétention de tissus, infection) peuvent apparaître dans les jours suivants, même si le saignement initial semble terminé — la surveillance reste importante.",
+        fr: "❌ Mythe : « Les produits traditionnels ou « faits maison » sont plus sûrs que les procédures médicales. »\n✅ Réalité : Ce sont justement ces méthodes non encadrées qui causent la majorité des complications graves (hémorragie, infection, perforation utérine) partout où elles sont pratiquées.\n\n❌ Mythe : « Si j'ai des complications après un avortement pratiqué hors cadre médical, je risque d'être dénoncée ou punie si je vais à l'hôpital. »\n✅ Réalité : Le rôle du personnel de santé est de te soigner. Les soins post-avortement (pour hémorragie ou infection) sont un droit et une urgence médicale. Le personnel de santé doit te soigner en priorité et est tenu au secret médical.\n\n❌ Mythe : « Une fois la grossesse expulsée, il n'y a plus de risque. »\n✅ Réalité : Des complications (rétention de tissus, infection) peuvent apparaître dans les jours suivants, même si le saignement initial semble terminé — la surveillance reste importante.",
         wo: "❌ Fen : « Produits cosaan walla « bu kër » ñoo gën a wóor ci procédures médicales. »\n✅ Dëgg : Méthodes yii yu amul topptoo ñoo jur ci ëpp jafe-jafe yu réy (hémorragie, infection, perforation utérine) fu ñu leen di def.\n\n❌ Fen : « Su amee complications ginnaaw génnee biir bu biti wàllu médical, mën nañu ma denoncer walla mbugal su nga dem hôpital. »\n✅ Dëgg : Liggéeyu personnel santé mooy faj la. Soins post-avortement (ngir hémorragie walla infection) ab droit lañu te urgence médicale, ñu koy faj ci sekk.\n\n❌ Fen : « Bu gàtt bi génnee, amatul risque. »\n✅ Dëgg : Complications (rétention tissus, infection) mën nañu feeñ ci bés yiy topp, doonte deret bu njëkk bi feeñ mu jeex — topptoo bi dafa des am solo.",
       },
       {
@@ -8478,8 +8476,8 @@ const BASE_ARTICLES: Article[] = [
       },
       {
         type: 'warning',
-        fr: "Retard de règles + douleur d'un côté + malaise ou vertige = va aux urgences immédiatement, surtout après une infection pelvienne passée ou un antécédent de grossesse extra-utérine. Chaque heure compte.",
-        wo: "Weer bu yàgg + metit ci benn wàll + ndoxe-ndoxe walla jaaxle = dem ci aajo léegi, rawatina su nga amoon feebaru biir walla amoon biir bu génn utérus bu jàll. Waxtu wu nekk am na solo.",
+        fr: "Retard de règles + douleur d'un côté + malaise ou vertige = va aux urgences immédiatement ou appelle le SAMU (1515), surtout après une infection pelvienne passée ou un antécédent de grossesse extra-utérine. Chaque heure compte.",
+        wo: "Weer bu yàgg + metit ci benn wàll + ndoxe-ndoxe walla jaaxle = dem ci aajo léegi walla woo SAMU (1515), rawatina su nga amoon feebaru biir walla amoon biir bu génn utérus bu jàll. Waxtu wu nekk am na solo.",
       },
       {
         type: 'heading',
@@ -12358,7 +12356,7 @@ const BASE_ARTICLES: Article[] = [
     tags: ["Contraception d'urgence", 'Pilule du lendemain', 'Urgence'],
     tagsWo: ['Contraception urgence', 'Pilule du lendemain', 'Urgence'],
     sources: [
-      { title: 'Elsan — Pilule du lendemain : définition, efficacité', url: 'https://www.elsan.care/fr/pathologie-et-traitement/maladies-gynecologiques/pilule-du-lendemain' },
+      { title: 'OMS — Contraception d’urgence (aide-mémoire)', url: 'https://www.who.int/news-room/fact-sheets/detail/emergency-contraception' },
     ],
     content: [
       {
@@ -12378,8 +12376,8 @@ const BASE_ARTICLES: Article[] = [
       },
       {
         type: 'text',
-        fr: "Il existe deux options : le lévonorgestrel, à prendre dans les 72 heures après le rapport, et l'ulipristal, efficace jusqu'à 120 heures. Dans les deux cas, le principe est le même : plus elle est prise tôt, plus elle est efficace. N'attends pas.",
-        wo: "Ñaari options am nañu : lévonorgestrel, buñ jël ci 72 waxtu ginnaaw jaxaan bi, ak ulipristal, efficace ba 120 waxtu. Ci ñaar yi, njëlbeen bi bokk na : su ko gën a jël gaaw, la gën a efficace. Bul xaar.",
+        fr: "La pilule du lendemain peut être prise jusqu'à 5 jours (120 heures) après le rapport, mais elle est d'autant plus efficace qu'elle est prise tôt : idéalement dans les 3 premiers jours. Le lévonorgestrel est le plus répandu ; l'ulipristal n'est pas toujours disponible au Sénégal, demande au pharmacien. Si tu vomis dans les 2 heures qui suivent la prise, demande conseil au pharmacien : il faudra peut-être la reprendre.",
+        wo: "Pilule du lendemain mën nañu ko jël ba 5 fan (120 waxtu) ginnaaw jëf bi, waaye su ko gën a jël gaaw, la gën a efficace : li gën mooy ci 3 fan yi njëkk. Lévonorgestrel mooy li ëpp ; ulipristal amul saa su ne ci Senegaal, laajal pharmacien bi. Su nga waccu ci 2 waxtu yi topp, laajal pharmacien bi : mën na am nga koy jëlaat.",
       },
       {
         type: 'heading',
@@ -12388,8 +12386,8 @@ const BASE_ARTICLES: Article[] = [
       },
       {
         type: 'text',
-        fr: "L'efficacité varie de 58 à 95% selon le délai entre le rapport et la prise. Ce n'est donc pas garanti à 100% : si tes règles n'arrivent pas dans les jours qui suivent, fais un test de grossesse pour en avoir le cœur net. Une alternative encore plus efficace, si tu peux y accéder rapidement, est la pose d'un stérilet au cuivre dans les jours suivant le rapport.",
-        wo: "Efficacité bi dafay wuute li dale 58 ba 95% ci lu dëppóo ak délai diggante jaxaan bi ak jël bi. Du garanti 100% : su say règles ñëwul ci fan yiy topp, def test de grossesse ngir xam bu wóor. Beneen alternative bu gëna efficace, su nga ko mën a ame gaaw, mooy teg stérilet cuivre ci fan yiy topp jaxaan bi.",
+        fr: "Bien prise, elle évite la grande majorité des grossesses (environ 1 à 2 grossesses sur 100 femmes qui la prennent), et son efficacité baisse avec le délai. Ce n'est donc pas garanti à 100% : si tes règles n'arrivent pas dans les jours qui suivent, fais un test de grossesse pour en avoir le cœur net. Une alternative encore plus efficace, si tu peux y accéder rapidement, est la pose d'un stérilet au cuivre dans les 5 jours suivant le rapport (efficace à plus de 99 %).",
+        wo: "Su ñu ko jël bu baax, dafay aar ci li ëpp (lu tollu ci 1 ba 2 ëmb ci 100 jigéen yu ko jël), te efficacité bi dafay wàññeeku su yàggee. Du garanti 100% : su say règles ñëwul ci fan yiy topp, def test de grossesse ngir xam bu wóor. Beneen alternative bu gëna efficace, su nga ko mën a ame gaaw, mooy teg stérilet cuivre ci fan yiy topp jaxaan bi.",
       },
       {
         type: 'heading',

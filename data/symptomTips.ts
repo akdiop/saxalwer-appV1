@@ -29,9 +29,9 @@ export const SYMPTOM_TIPS: Record<SymptomId, SymptomTip> = {
       'Naan ndox mu tàng walla benn tisane.',
     ],
     consultFr:
-      'Si la douleur t’empêche de vivre normalement, ne passe pas, ou s’accompagne de fièvre. Enceinte : douleur forte ou saignement, consulte vite.',
+      'Si la douleur t’empêche de vivre normalement, ne passe pas, ou s’accompagne de fièvre. Douleur d’un seul côté avec retard de règles, ou enceinte avec douleur forte ou saignement : consulte vite.',
     consultWo:
-      'Su metit bi la tere dund ni nga miinee, du wàcc, walla am na tàngaay. Su nga ëmb : metit bu metti walla deret, demal seetlu gaaw.',
+      'Su metit bi la tere dund ni nga miinee, du wàcc, walla am na tàngaay. Metit ci benn wet te weer gi yàgg, walla nga ëmb te am metit bu metti walla deret : demal gaaw ci doktoor.',
   },
   'back-pain': {
     reassureFr: 'Le bas du dos peut tirer pendant les règles ou la grossesse.',
@@ -46,8 +46,8 @@ export const SYMPTOM_TIPS: Record<SymptomId, SymptomTip> = {
       'Tëdd tuuti, say tànk ci kaw tuuti.',
       'Yëngal sa yaram ndànk te toog bu baax.',
     ],
-    consultFr: 'Si la douleur est intense, avec de la fièvre ou des brûlures en urinant.',
-    consultWo: 'Su metit bi metti lool, am tàngaay walla dafay lakk bu ngay saw.',
+    consultFr: 'Si la douleur est intense, avec de la fièvre ou des brûlures en urinant. Enceinte : douleur qui revient par vagues avant 37 semaines, ou fièvre : consulte vite.',
+    consultWo: 'Su metit bi metti lool, am tàngaay walla dafay lakk bu ngay saw. Su nga ëmb : metit buy dellu ni ay duus balaa 37 ayu-bés, walla tàngaay : demal gaaw.',
   },
   bloating: {
     reassureFr: 'Le ventre gonflé est courant avant les règles, à cause des hormones.',
@@ -130,8 +130,8 @@ export const SYMPTOM_TIPS: Record<SymptomId, SymptomTip> = {
       'Naan ndànk ndànk ; jinjeer dafay dimbali yenn jigéen.',
       'Moytu xeeñ yu metti te jóg ndànk suba.',
     ],
-    consultFr: 'Si tu vomis souvent, ne gardes plus l’eau, ou perds du poids.',
-    consultWo: 'Su ngay waccu lu bari, ndox du des ci yow, walla danga wàññeeku.',
+    consultFr: 'Si tu ne gardes rien, même l’eau : consulte le jour même. Consulte aussi si tu vomis souvent ou perds du poids.',
+    consultWo: 'Su dara desul ci yow, doonte ndox : dem ci doktoor bés boobu. Dem itam su ngay waccu lu bari walla danga wàññeeku.',
   },
   acne: {
     reassureFr: 'Des boutons avant les règles, c’est lié aux hormones et très courant.',
@@ -193,9 +193,9 @@ export const SYMPTOM_TIPS: Record<SymptomId, SymptomTip> = {
       'Bind li nga yég ci sa journal.',
     ],
     consultFr:
-      'Si la tristesse dure plus de deux semaines, ou si tu as des idées noires : parles-en sans attendre (rubrique Soutien).',
+      'Si la tristesse dure plus de deux semaines, ou si tu as des idées noires : parles-en sans attendre à une personne de confiance. Si tu penses à te faire du mal, appelle le SAMU (1515) ou va au centre de santé tout de suite.',
     consultWo:
-      'Su naqar wi yàggee ñaari ayu-bés walla am nga xalaat yu ñuul : waxal ko léegi (xaaj Soutien).',
+      'Su naqar wi yàggee ñaari ayu-bés walla am nga xalaat yu ñuul : waxal ko léegi ak nit ku nga wóolu. Su nga xalaat di gaañu sa bopp, woo SAMU (1515) walla dem ci poste de santé léegi.',
   },
   irritability: {
     reassureFr: 'Être plus vite à bout avant les règles est courant.',
