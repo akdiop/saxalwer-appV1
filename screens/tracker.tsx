@@ -19,6 +19,7 @@ import type { SymptomEntry } from '../context/appcontext';
 import { useApp } from '../context/appcontext';
 import { ARTICLES } from '../data/articles';
 import { MYTHS_REALITIES } from '../data/mythsRealities';
+import { PHASE_ARTICLE_IDS } from '../data/phaseReadings';
 import { usePredictiveNotifications } from '../hooks/usepredictivenotification';
 import { getNextPeriodDate, getPredictedOvulationDate, isOvulationDay as isOvulationDayShared } from '../utils/cyclePredictions';
 import ScreenHeader from '../components/ScreenHeader';
@@ -226,17 +227,6 @@ const PHASE_SUGGESTIONS: Record<string, { articleId: number; tipFr: string; tipW
     tipFr: 'Ballonnements, sensibilité ou fatigue sont fréquents avant les règles. Le magnésium (banane, chocolat noir, oléagineux) peut aider, avec du repos.',
     tipWo: 'Biir buy foof, sensibilité walla tàyyeel dañuy faral di am balaa règles yi. Magnésium (banaana, chocolat noir, oléagineux) mën na dimbali, ak noflaay.',
   },
-};
-
-// « En fonction de ton cycle actuel » : lectures de la bibliothèque choisies
-// pour chaque phase (après les règles : autopalpation, dépistage ; autour de
-// l'ovulation : fertilité, pertes, contraception ; avant les règles :
-// symptômes prémenstruels, émotions, douleurs, bien-être).
-const PHASE_ARTICLE_IDS: Record<string, number[]> = {
-  menstruation: [25, 101, 125, 19, 129],
-  folliculaire: [245, 102, 236, 108],
-  ovulation: [3, 102, 1, 218],
-  luteale: [25, 135, 101, 108],
 };
 
 const CATEGORY_ICONS: Record<string, keyof typeof MaterialCommunityIcons.glyphMap> = {

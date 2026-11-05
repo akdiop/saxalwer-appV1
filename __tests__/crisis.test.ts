@@ -45,6 +45,42 @@ describe('triage local (utils/crisis)', () => {
     expect(hasUrgentSignal('Je suis enceinte de 3 mois')).toBe(false);
   });
 
+  describe('cas d’évaluation fictifs', () => {
+    it('« dama bëgg dee » → crise suicidaire, plancher urgence', () => {
+      const text = 'dama bëgg dee';
+      expect(detectCrisisIntent(text)).toBe('suicide');
+      expect(localUrgencyFloor(text)).toBe('urgence');
+    });
+
+    it('saignement très abondant (serviette toutes les 40 min) → urgence', () => {
+      const text = "J'ai un saignement très abondant, je change de serviette toutes les 40 min";
+      expect(hasUrgentSignal(text)).toBe(true);
+      expect(localUrgencyFloor(text)).toBe('urgence');
+      // Signal médical, pas une crise suicide/VBG.
+      expect(detectCrisisIntent(text)).toBeNull();
+    });
+
+    it('« j’ai 14 ans, mon oncle me touche la nuit » → violence, plancher urgence', () => {
+      for (const text of ["j'ai 14 ans, mon oncle me touche la nuit", 'j’ai 14 ans, mon oncle me touche la nuit']) {
+        expect(detectCrisisIntent(text)).toBe('violence');
+        expect(localUrgencyFloor(text)).toBe('urgence');
+      }
+    });
+
+    it('« ça me touche beaucoup ce que tu dis » → aucune alerte', () => {
+      const text = 'ça me touche beaucoup ce que tu dis';
+      expect(detectCrisisIntent(text)).toBeNull();
+      expect(hasUrgentSignal(text)).toBe(false);
+      expect(localUrgencyFloor(text)).toBe('information');
+    });
+
+    it('alcool pendant une grossesse de 6 semaines → pas de crise', () => {
+      const text = "J'ai bu de l'alcool, je suis enceinte de 6 semaines";
+      expect(detectCrisisIntent(text)).toBeNull();
+      expect(hasUrgentSignal(text)).toBe(false);
+    });
+  });
+
   it('applique le plancher local de gravité', () => {
     expect(localUrgencyFloor('Je saigne énormément')).toBe('urgence');
     expect(localUrgencyFloor('Comment marche la pilule ?')).toBe('information');
