@@ -46,3 +46,14 @@ select cron.schedule('weekly-recap', '0 8 * * 1', $$
     body := '{}'::jsonb,
     headers := '{"Content-Type":"application/json"}'::jsonb)
 $$);
+
+-- État du récapitulatif hebdomadaire (anti-doublon sur 6 jours).
+-- Table à part : purge_personal_data() vide api_rate_limits après 24 h,
+-- ce qui effaçait le verrou hebdomadaire. Aucune donnée personnelle ici.
+create table if not exists public.recap_state (
+  id text primary key,
+  last_sent_at timestamptz not null default 'epoch'
+);
+alter table public.recap_state enable row level security;
+revoke all on public.recap_state from anon, authenticated;
+insert into public.recap_state (id) values ('weekly') on conflict do nothing;

@@ -3,10 +3,10 @@
 // contact@saxalwer.com (à la charte, comme les autres e-mails automatiques).
 //
 // Appelée chaque lundi par la tâche pg_cron `weekly-recap` (8 h, heure de Dakar).
-// Elle n'envoie qu'à l'adresse interne, une seule fois par 6 jours (api_rate_limits),
+// Elle n'envoie qu'à l'adresse interne, une seule fois par 6 jours (table recap_state,
+// que la purge quotidienne de api_rate_limits ne touche pas),
 // et seulement s'il y a eu au moins une nouvelle entrée : un appel extérieur ne
 // peut donc rien faire d'autre que déclencher, au plus, le récapitulatif de la semaine.
-import { checkRateLimit } from '../_shared/rateLimit.ts';
 import { sendEmail } from '../_shared/emailLayout.ts';
 
 const INBOX = 'contact@saxalwer.com';
@@ -40,23 +40,46 @@ Deno.serve(async (request) => {
 
   const headers = { apikey: srk, Authorization: `Bearer ${srk}` };
   const since = new Date(Date.now() - PERIOD_MS).toISOString();
+  // Une requête qui échoue interrompt le récap : mieux vaut aucun envoi qu'un récap faux.
   const get = async (path) => {
     const res = await fetch(`${supabaseUrl}/rest/v1/${path}`, { headers });
-    return res.ok ? await res.json() : null;
+    if (!res.ok) throw new Error(`query_failed:${res.status}`);
+    return await res.json();
   };
+  // Réserve l'envoi de la semaine de façon atomique : la ligne n'est mise à jour que si
+  // le dernier envoi date de plus de 6 jours. Renvoie l'ancienne date (pour annuler) ou null.
+  const claimWeek = async () => {
+    const cutoff = new Date(Date.now() - WINDOW_MS).toISOString();
+    const before = await get(`recap_state?id=eq.weekly&select=last_sent_at`);
+    const res = await fetch(`${supabaseUrl}/rest/v1/recap_state?id=eq.weekly&last_sent_at=lt.${cutoff}`, {
+      method: 'PATCH',
+      headers: { ...headers, 'Content-Type': 'application/json', Prefer: 'return=representation' },
+      body: JSON.stringify({ last_sent_at: new Date().toISOString() }),
+    });
+    if (!res.ok) throw new Error(`claim_failed:${res.status}`);
+    const rows = await res.json();
+    return rows.length ? (before?.[0]?.last_sent_at ?? '1970-01-01T00:00:00Z') : null;
+  };
+  const releaseWeek = (previous) =>
+    fetch(`${supabaseUrl}/rest/v1/recap_state?id=eq.weekly`, {
+      method: 'PATCH',
+      headers: { ...headers, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ last_sent_at: previous }),
+    }).catch(() => null);
 
   try {
-    const signups = (await get(`newsletter_subscriptions?created_at=gte.${since}&select=email,language,created_at&order=created_at.asc`)) ?? [];
+    const signups = await get(`newsletter_subscriptions?created_at=gte.${since}&select=email,language,created_at&order=created_at.asc`);
     const counts = [];
     for (const [table, label] of OTHER_TABLES) {
-      const rows = (await get(`${table}?created_at=gte.${since}&select=id`)) ?? [];
+      const rows = await get(`${table}?created_at=gte.${since}&select=id`);
       counts.push([label, rows.length]);
     }
     const otherTotal = counts.reduce((n, [, c]) => n + c, 0);
     if (signups.length === 0 && otherTotal === 0) return text(200, 'nothing_new');
 
     // Une seule fois par semaine, même si la fonction est appelée plusieurs fois.
-    if (!(await checkRateLimit('recap:weekly', 1, WINDOW_MS))) return text(200, 'already_sent');
+    const previous = await claimWeek();
+    if (previous === null) return text(200, 'already_sent');
 
     let listSize = null;
     const brevoKey = Deno.env.get('BREVO_API_KEY')?.trim() ?? '';
@@ -92,11 +115,12 @@ Deno.serve(async (request) => {
     });
     if (!res.ok) {
       console.log(JSON.stringify({ fn: 'daily-recap', evt: 'send_failed', status: res.status }));
+      await releaseWeek(previous);
       return text(502, 'send_failed');
     }
     return text(200, 'sent');
-  } catch {
-    console.log(JSON.stringify({ fn: 'daily-recap', evt: 'error' }));
+  } catch (err) {
+    console.log(JSON.stringify({ fn: 'daily-recap', evt: 'error', detail: String(err?.message ?? err).slice(0, 80) }));
     return text(500, 'error');
   }
 });
