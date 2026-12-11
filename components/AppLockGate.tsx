@@ -154,7 +154,11 @@ export default function AppLockGate({ children }: { children: React.ReactNode })
                 'Mënuma jàng sa code léegi. Say xibaar ñu ngi ci sa telefon. Jéemaatal.'
               : "Impossible de lire ton code pour le moment. Tes données restent sur ton téléphone. Réessaie."}
           </Text>
-          <SwButton label={wo ? 'Jéemaat' : 'Réessayer'} onPress={() => void handleRetry()} />
+          <SwButton
+            label={wo ? 'Jéemaat' : 'Réessayer'}
+            onPress={() => void handleRetry()}
+            style={styles.retryButton}
+          />
           <View style={styles.messageSlot}>
             {retrying ? (
               <ActivityIndicator color={COLORS.deepGreen} />
@@ -248,5 +252,6 @@ const styles = StyleSheet.create({
   title: { fontSize: 21, fontWeight: '800', color: COLORS.cocoa, textAlign: 'center' },
   subtitle: { fontSize: 16, lineHeight: 23, color: 'rgba(74,47,39,0.8)', textAlign: 'center', marginBottom: 28 },
   messageSlot: { minHeight: 28, marginTop: 12, alignItems: 'center', justifyContent: 'center' },
+  retryButton: { alignSelf: 'center' },
   error: { color: '#8F3529', fontSize: 15, fontWeight: '600', textAlign: 'center' },
 });
