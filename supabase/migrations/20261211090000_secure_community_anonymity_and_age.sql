@@ -4,8 +4,9 @@
 -- directe), DB-04 et PRIV-07 (15-17 ans dans les salons des adultes).
 --
 -- PRÉPARATOIRE : à appliquer seulement avec l'accord explicite de la
--- responsable, d'un seul bloc (transaction), APRÈS le déploiement de la
--- fonction community correspondante (voir la note de déploiement).
+-- responsable, d'un seul bloc (transaction), AVANT le déploiement de la
+-- fonction community (qui appelle les RPC créées ici). La fonction n'est
+-- pas encore déployée : aucun client en production n'en dépend.
 -- Testée sur une base locale : supabase/tests/community_isolation.test.sql
 -- Rejouable : create or replace, if exists / if not exists, on conflict.
 --
