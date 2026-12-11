@@ -116,8 +116,8 @@ const BASE_ARTICLES: Article[] = [
 			},
 			{
 				type: 'text',
-				fr: "Placé dans l'utérus par un·e professionnel·le, le stérilet existe en version hormonale (dure 3-5 ans) ou au cuivre, sans hormones (dure 5-10 ans). Très fiable (plus de 99 %), il convient aussi bien aux femmes qui ont déjà eu des enfants qu'à celles qui n'en ont pas encore, contrairement à une idée reçue répandue. Le stérilet au cuivre peut augmenter légèrement le flux des règles ; le stérilet hormonal a tendance à les réduire, voire à les faire disparaître.",
-				wo: "Ñu koy dugal ci utérus bi ak benn professionnel, stérilet am na version hormonal (dëkk 3-5 at) walla cuivre, bu amul hormones (dëkk 5-10 at). Dafa fiable lool (ëpp 99%), dafay dëppóo ak jigéen yu am doom yi ak yu amuñu ko, ci lu wuute ak njuumte bu siiw. Stérilet cuivre mën na yokku tuuti deret règles, stérilet hormonal dafay wàññi ko, mën ba ñàkk.",
+				fr: "Placé dans l'utérus par un·e professionnel·le, le stérilet existe en version hormonale (dure 3 à 8 ans selon le modèle) ou au cuivre, sans hormones (dure jusqu'à 10 ans, parfois 12 selon le modèle). Très fiable (plus de 99 %), il convient aussi bien aux femmes qui ont déjà eu des enfants qu'à celles qui n'en ont pas encore, contrairement à une idée reçue répandue. Le stérilet au cuivre peut augmenter légèrement le flux des règles ; le stérilet hormonal a tendance à les réduire, voire à les faire disparaître.",
+				wo: "Ñu koy dugal ci utérus bi ak benn professionnel, stérilet am na version hormonal (dëkk 3 ba 8 at, mu aju ci modèle bi) walla cuivre, bu amul hormones (dëkk ba 10 at, sorewaay 12 at mu aju ci modèle bi). Dafa fiable lool (ëpp 99%), dafay dëppóo ak jigéen yu am doom yi ak yu amuñu ko, ci lu wuute ak njuumte bu siiw. Stérilet cuivre mën na yokku tuuti deret règles, stérilet hormonal dafay wàññi ko, mën ba ñàkk.",
 			},
 			{
 				type: 'heading',
@@ -668,14 +668,15 @@ const BASE_ARTICLES: Article[] = [
 					'Utilise-le à chaque rapport, du début à la fin, y compris pour les rapports oraux avec un nouveau partenaire',
 					'Fais un dépistage complet avec ton/ta partenaire avant d\'abandonner le préservatif dans une relation stable',
 					'Vaccins disponibles : hépatite B (dès la naissance) et HPV (idéalement entre 9 et 14 ans, possible après)',
-					'En cas de rapport à risque, un traitement post-exposition contre le VIH existe : consulte dans les 48-72 heures maximum',
+					'En cas de rapport à risque, un traitement post-exposition contre le VIH existe : consulte le plus vite possible, au plus tard dans les 72 heures (3 jours) — plus il commence tôt, mieux il protège',
 				],
 				itemsWo: [
 					'Préservatif (bu góor walla bu jigéen) mooy wàll bi kenn buy aar ci IST ak gàtt bu ñu bëggul',
 					'Jëfandikoo ko ci jaxaan bu nekk, ci njëkk ba jeex, boole ci jaxaan oral ak àndandoo bu bees',
 					'Def dépistage bu mat ak sa àndandoo balaa ngeen bàyyi préservatif ci relation bu sax',
 					'Vaccins yi am : hépatite B (li dale juddu) ak HPV (li gëna baax diggante 9 ak 14 at, mën na am ginnaaw)',
-					'Su amee jaxaan bu am risque, traitement post-exposition ci VIH am na : woolu ci 48-72 waxtu lu ëpp',
+					// Wolof à valider par une locutrice (délai TPE : au plus tard 72 h, OMS 2024).
+					'Su amee jaxaan bu am risque, traitement post-exposition ci VIH am na : woolu bu gaaw-gaaw, te bul weesu 72 waxtu (3 fan) — lu mu gëna gaaw tàmbali, lu mu gëna aar',
 				],
 			},
 			{
@@ -5597,8 +5598,8 @@ const BASE_ARTICLES: Article[] = [
 			},
 			{
 				type: 'text',
-				fr: "Un oubli de moins de 12 heures (pilule combinée) : prends le comprimé oublié dès que tu t'en rends compte, puis continue normalement — la protection reste assurée. Au-delà de 12 heures (ou de 3 heures pour la micropilule), prends le comprimé oublié, continue la plaquette, mais utilise un préservatif en plus pendant les 7 jours suivants, et pense à la contraception d'urgence si un rapport a eu lieu dans les jours précédant l'oubli. Dans le doute, une pharmacienne ou une sage-femme peut toujours t'aider à savoir quoi faire selon ta situation précise.",
-				wo: "Fàttaliku bu néew 12 waxtu (pilule combinée) : jël comprimé bi nga fàttaliku bu gaaw, topp ci normal — aar bi dafa des. Su ëppee 12 waxtu (walla 3 waxtu ngir micropilule), jël comprimé bi, topp plaquette bi, waaye jëfandikoo préservatif itam ci 7 fan yu ci topp, te xalaat ci contraception d'urgence su fekkee amoon na rapport ci fan yi jiitu fàttaliku bi. Su nga xalaat ñaar, pharmacienne walla sage-femme mën na la dimbali xam lu nga war a def ci sa situation.",
+				fr: "Un oubli de moins de 12 heures (pilule combinée) : prends le comprimé oublié dès que tu t'en rends compte, puis continue normalement — la protection reste assurée. Au-delà de 12 heures (ou de 3 heures pour une micropilule classique ; 12 heures pour la micropilule au désogestrel — vérifie la notice), prends le dernier comprimé oublié même si cela fait deux comprimés le même jour, continue la plaquette, mais utilise un préservatif en plus pendant les 7 jours suivants. Si l'oubli tombe dans les 7 derniers comprimés actifs, enchaîne directement avec la plaquette suivante sans faire de pause. Si l'oubli a lieu dans la première semaine de la plaquette et qu'il y a eu un rapport pendant la semaine de pause ou depuis la reprise, pense à la contraception d'urgence. Dans le doute, une pharmacienne ou une sage-femme peut toujours t'aider à savoir quoi faire selon ta situation précise.",
+				wo: "Fàttaliku bu néew 12 waxtu (pilule combinée) : jël comprimé bi nga fàttaliku bu gaaw, topp ci normal — aar bi dafa des. Su ëppee 12 waxtu (walla 3 waxtu ngir micropilule bu classique ; 12 waxtu ngir micropilule désogestrel — seetal notice bi), jël comprimé bu mujj bi nga fàtte, doonte dafay def ñaari comprimé ci benn bés, topp plaquette bi, waaye jëfandikoo préservatif itam ci 7 fan yu ci topp. Su fàtte bi amee ci 7 comprimé actif yu mujj yi, tàmbali plaquette bu ci topp ci saa si, bul noppaliku. Su fàtte bi amee ci ayu-bés bu njëkk ci plaquette bi te amoon nga rapport ci ayu-bés bi nga noppaliku walla ginnaaw bi nga tàmbaliwaat, xalaatal contraception d'urgence. Su nga xalaat ñaar, pharmacienne walla sage-femme mën na la dimbali xam lu nga war a def ci sa situation.",
 			},
 			{
 				type: 'heading',
@@ -12153,12 +12154,12 @@ const BASE_ARTICLES: Article[] = [
     lifeStageWo: 'Jafe',
     lifeSituations: ['contraception', 'general', 'curious'],
     ageRange: 'all',
-    title: "L'implant contraceptif : discret et efficace pendant 3 ans",
-    titleWo: 'Implant contraceptif bi : sutura te efficace diirub 3 at',
+    title: "L'implant contraceptif : discret et efficace 3 à 5 ans",
+    titleWo: 'Implant contraceptif bi : sutura te efficace diirub 3 ba 5 at',
     description:
-      "Un petit bâtonnet sous la peau du bras, invisible et efficace 3 ans : comment il fonctionne, sa pose, son retrait, et ce qu'il faut savoir.",
+      "Un petit bâtonnet sous la peau du bras, invisible et efficace 3 à 5 ans selon le modèle : comment il fonctionne, sa pose, son retrait, et ce qu'il faut savoir.",
     descriptionWo:
-      "Bant bu ndaw ci suuf deru loxo bi, sutura te efficace 3 at : ni mu doxe, pose ak retrait bi, ak lu nga war a xam.",
+      "Bant bu ndaw ci suuf deru loxo bi, sutura te efficace 3 ba 5 at, mu aju ci modèle bi : ni mu doxe, pose ak retrait bi, ak lu nga war a xam.",
     stage: 'young',
     audio: true,
     readTime: '10 min',
@@ -12167,8 +12168,8 @@ const BASE_ARTICLES: Article[] = [
     rating: 4.6,
     readers: 0,
     featured: false,
-    tags: ['Implant', 'Contraception', 'Hormones', '3 ans'],
-    tagsWo: ['Implant', 'Contraception', 'Hormones', '3 at'],
+    tags: ['Implant', 'Contraception', 'Hormones', '3 à 5 ans'],
+    tagsWo: ['Implant', 'Contraception', 'Hormones', '3 ba 5 at'],
     sources: [
       { title: 'Elsan — Implant contraceptif : définition, pose', url: 'https://www.elsan.care/fr/pathologie-et-traitement/maladies-gynecologiques/implant-contraceptif-definition-pose' },
     ],
@@ -12180,8 +12181,8 @@ const BASE_ARTICLES: Article[] = [
       },
       {
         type: 'text',
-        fr: "L'implant est un petit bâtonnet flexible, inséré sous la peau du bras par un(e) professionnel(le) de santé. Il diffuse en continu une hormone progestative (étonogestrel) pendant 3 ans, empêchant l'ovulation. C'est une bonne alternative à la pilule ou au stérilet, notamment pour les femmes qui craignent les oublis, ou qui ne peuvent pas prendre d'œstrogènes.",
-        wo: "Implant bi mooy bant bu ndaw te flexible, buñ dugal ci suuf deru loxo bi ak ndimbalu professionnel santé. Dafay génne bu sax hormone progestative (étonogestrel) diirub 3 at, di tere ovulation bi. Alternative bu baax la ci pilule bi walla stérilet bi, rawatina ngir jigéen yi ragal fàtte, walla yi mënul jël œstrogènes.",
+        fr: "L'implant est un petit bâtonnet flexible, inséré sous la peau du bras par un(e) professionnel(le) de santé. Il diffuse en continu une hormone progestative qui empêche l'ovulation : l'étonogestrel (Implanon/Nexplanon, un bâtonnet) pendant 3 ans, ou le lévonorgestrel (Jadelle, deux bâtonnets, très utilisé au Sénégal) pendant 5 ans. Demande au soignant quel modèle tu as et note la date de retrait. C'est une bonne alternative à la pilule ou au stérilet, notamment pour les femmes qui craignent les oublis, ou qui ne peuvent pas prendre d'œstrogènes.",
+        wo: "Implant bi mooy bant bu ndaw te flexible, buñ dugal ci suuf deru loxo bi ak ndimbalu professionnel santé. Dafay génne bu sax hormone progestative buy tere ovulation bi : étonogestrel (Implanon/Nexplanon, benn bant) diirub 3 at, walla lévonorgestrel (Jadelle, ñaari bant, bu bari ci Senegaal) diirub 5 at. Laajal soignant bi ban modèle nga am te bindal bés bi ñuy ko génne. Alternative bu baax la ci pilule bi walla stérilet bi, rawatina ngir jigéen yi ragal fàtte, walla yi mënul jël œstrogènes.",
       },
       {
         type: 'heading',
@@ -12311,8 +12312,8 @@ const BASE_ARTICLES: Article[] = [
       },
       {
         type: 'text',
-        fr: "Si le préservatif se déchire ou glisse, consulte rapidement pour évaluer si un traitement post-exposition au VIH est nécessaire (idéalement dans les 4h, au plus tard dans les 48h), et envisage la pilule du lendemain si une grossesse n'est pas souhaitée.",
-        wo: "Su préservatif bi feccee walla glissé, woolu bu gaaw ngir seetal ndax traitement post-exposition VIH war na (bu baax ci 4h, au plus tard ci 48h), te xalaat pilule du lendemain su gàtt doonul li nga bëgg.",
+        fr: "Si le préservatif se déchire ou glisse, consulte rapidement pour évaluer si un traitement post-exposition au VIH est nécessaire (le plus tôt possible, idéalement dans les premières heures, au plus tard dans les 72 h), et envisage la pilule du lendemain si une grossesse n'est pas souhaitée.",
+        wo: "Su préservatif bi feccee walla glissé, woolu bu gaaw ngir seetal ndax traitement post-exposition VIH war na (lu gëna gaaw, bu baax ci waxtu yu njëkk yi, te bul weesu 72 waxtu), te xalaat pilule du lendemain su gàtt doonul li nga bëgg.",
       },
       {
         type: 'text',

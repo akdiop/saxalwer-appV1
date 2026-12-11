@@ -261,13 +261,13 @@ export const CONTRACEPTION_SECTIONS: ParcoursSection[] = [
     fr: 'Les méthodes',
     wo: 'Pexe yi',
     pointsFr: [
-      'Longue durée, sans y penser : implant (3 ans), stérilet au cuivre ou hormonal (5 à 10 ans). Ce sont les plus efficaces.',
+      'Longue durée, sans y penser : implant (3 à 5 ans), stérilet hormonal (3 à 8 ans) ou au cuivre (jusqu’à 10 ans), selon le modèle. Ce sont les plus efficaces.',
       'Courte durée : pilule (chaque jour), injection (tous les 2 ou 3 mois), anneau ou patch.',
       'Préservatif masculin ou féminin : le seul qui protège aussi des IST et du VIH.',
       'Méthodes naturelles (calcul des jours, retrait) : beaucoup moins fiables.',
     ],
     pointsWo: [
-      'Yu yàgg, te soxlawoo cee xalaat : implant (3 at), stérilet bu cuivre walla bu hormone (5 ba 10 at). Ñoo gëna wóor.',
+      'Yu yàgg, te soxlawoo cee xalaat : implant (3 ba 5 at), stérilet bu hormone (3 ba 8 at) walla bu cuivre (ba 10 at), mu aju ci modèle bi. Ñoo gëna wóor.',
       'Yu gàtt : pilule (bés bu nekk), piqûre (2 walla 3 weer yu nekk), anneau walla patch.',
       'Préservatif bu góor walla bu jigéen : moom rekk moo aar itam ci IST ak VIH.',
       'Pexe yu cosaan (waññ fan yi, génne) : wóoruñu lu bare.',

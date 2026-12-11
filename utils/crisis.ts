@@ -208,6 +208,16 @@ export function maxUrgency(a: UrgencyLevel, b: UrgencyLevel): UrgencyLevel {
   return URGENCY_RANK[a] >= URGENCY_RANK[b] ? a : b;
 }
 
+// Palier d'un questionnaire : baseUrgency de la pathologie retenue, relevé à
+// urgencyIfYes quand un signe d'alerte est présent (MED-03). Jamais abaissé.
+export function flowUrgency(
+  pathology: { baseUrgency: UrgencyLevel; urgencyIfYes: UrgencyLevel } | null | undefined,
+  redFlag: boolean
+): UrgencyLevel {
+  if (!pathology) return 'information';
+  return redFlag ? maxUrgency(pathology.baseUrgency, pathology.urgencyIfYes) : pathology.baseUrgency;
+}
+
 // Gravité minimale détectée localement sur le texte de l'utilisatrice,
 // appliquée comme plancher à toute réponse de l'assistante distante.
 export function localUrgencyFloor(text: string): UrgencyLevel {

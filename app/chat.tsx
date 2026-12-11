@@ -31,6 +31,7 @@ import { secureStorage } from '../utils/secureStorage';
 import { CHAT_HISTORY_KEY } from '../constants/storageKeys';
 import {
   detectCrisisIntent,
+  flowUrgency,
   hasUrgentSignal,
   localUrgencyFloor,
   maxUrgency,
@@ -186,6 +187,12 @@ type SymptomFlow = {
   pathologyId: number;
   /** Pathologie plus grave à utiliser quand severePattern matche (même rubrique). */
   severePathologyId: number;
+  /**
+   * Signes d'alerte (« oui » aux questions d'alerte du déclencheur) : le palier
+   * monte à urgencyIfYes de la pathologie (MED-03), au lieu de rester plafonné
+   * à baseUrgency.
+   */
+  redFlagPattern?: RegExp;
 };
 
 /** Index de la première question sans réponse connue, ou -1 si tout est déjà couvert. */
@@ -722,6 +729,8 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
       ],
     ],
     severePattern: /\b(poitrine|essoufflement|jambe|gonflement)\b|non\s*protégé|sans\s*protection/i,
+    // Signes thromboemboliques sous contraception : urgence, pas « prioritaire ».
+    redFlagPattern: /\b(poitrine|essoufflement|jambe|gonflement|souffle|d[eë]nn|t[aà]nk)\b/i,
     articleIds: [1, 17],
     locationTags: ['Planning familial', 'Gynecologie'],
     pathologyId: 21,
@@ -2519,7 +2528,10 @@ export default function ChatScreen() {
         const completeAnswers = answers.filter((answer): answer is string => answer !== null);
         const severe = isSevere(completeAnswers, flow);
         const matchedPathology = getMatchedPathology(flow, severe);
-        const urgencyLevel = matchedPathology?.baseUrgency ?? 'information';
+        const urgencyLevel = flowUrgency(
+          matchedPathology,
+          Boolean(flow.redFlagPattern?.test(completeAnswers.join(' ')))
+        );
         const explanation = buildExplanationText(matchedPathology, urgencyLevel, wo);
         const articles = ARTICLES.filter((article) => flow.articleIds.includes(article.id)).slice(0, 2);
 
@@ -3233,7 +3245,10 @@ export default function ChatScreen() {
         const completeAnswers = updatedAnswers.filter((answer): answer is string => answer !== null);
         const severe = isSevere(completeAnswers, activeFlow.flow);
         const matchedPathology = getMatchedPathology(activeFlow.flow, severe);
-        const floorUrgency = matchedPathology?.baseUrgency ?? 'information';
+        const floorUrgency = flowUrgency(
+          matchedPathology,
+          Boolean(activeFlow.flow.redFlagPattern?.test(completeAnswers.join(' ')))
+        );
         const flowArticles = ARTICLES.filter((article) =>
           activeFlow.flow.articleIds.includes(article.id)
         );
