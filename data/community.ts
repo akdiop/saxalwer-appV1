@@ -20,8 +20,22 @@ export type CommunityMessage = {
   text: string;
   timestamp: number;
   isAnonymous: boolean;
+  /** Renseigné par le serveur : message de l'utilisatrice courante. */
+  isOwn?: boolean;
   syncStatus?: 'synced' | 'pending' | 'local-only';
 };
+
+/**
+ * Public d'un salon. Les 15-17 ans n'accèdent qu'aux salons 'teen', les
+ * adultes qu'aux salons 'adult' (même règle côté serveur, migration
+ * 20261211090000). Âge inconnu = 'teen' (prudence).
+ */
+export type CommunityAudience = 'adult' | 'teen';
+
+const ADULT_AGE_RANGES = new Set(['18-24', '25-34', '35-49', '50+']);
+
+export const communityAudienceForAge = (ageRange: string | null | undefined): CommunityAudience =>
+  ageRange && ADULT_AGE_RANGES.has(ageRange) ? 'adult' : 'teen';
 
 export type CommunityRoom = {
   id: string;
@@ -37,6 +51,7 @@ export type CommunityRoom = {
     | 'moon'
     | 'people';
   color: string;
+  audience: CommunityAudience;
 };
 
 export type CommunityProfile = {
@@ -62,6 +77,7 @@ export const THEMATIC_ROOMS: CommunityRoom[] = [
     descWo: 'Salon bu ñuy sédd seen dund, seen repères ngir consultation ak seen pexe ngir wàññi mettit.',
     iconName: 'heart',
     color: COMMUNITY_COLORS.terracotta,
+    audience: 'adult',
   },
   {
     id: 'contraception',
@@ -71,6 +87,7 @@ export const THEMATIC_ROOMS: CommunityRoom[] = [
     descWo: 'Melooy méthodes yi, laaj sa laaj yi te wax ci seen effets te amul xaste.',
     iconName: 'shield-checkmark',
     color: COMMUNITY_COLORS.deepGreen,
+    audience: 'adult',
   },
   {
     id: 'maternite',
@@ -80,6 +97,7 @@ export const THEMATIC_ROOMS: CommunityRoom[] = [
     descWo: 'Bereb bu ñuy wax bëgg am doom, gàtt, waajal ak ndimbal ci diggante jigéen.',
     iconName: 'sparkles',
     color: COMMUNITY_COLORS.gold,
+    audience: 'adult',
   },
   {
     id: 'menopause',
@@ -89,6 +107,7 @@ export const THEMATIC_ROOMS: CommunityRoom[] = [
     descWo: 'Bouffées, nelaw, humeur, confort : wax ci etape bii ak dal ak expérience.',
     iconName: 'leaf',
     color: COMMUNITY_COLORS.green2,
+    audience: 'adult',
   },
   {
     id: 'intimite',
@@ -98,6 +117,7 @@ export const THEMATIC_ROOMS: CommunityRoom[] = [
     descWo: 'Bereb bu sutura ngir wax ci intimité, confort ak wér sexuelle.',
     iconName: 'moon',
     color: COMMUNITY_COLORS.copper,
+    audience: 'adult',
   },
   {
     id: 'soutien',
@@ -107,5 +127,43 @@ export const THEMATIC_ROOMS: CommunityRoom[] = [
     descWo: 'Ci jamono yu gën a metti, salon bu am yërmandé ngir wone li nga di jaar.',
     iconName: 'people',
     color: COMMUNITY_COLORS.cacao,
+    audience: 'adult',
+  },
+  // Salons réservés aux 15-17 ans. Wolof : à valider par une relectrice.
+  {
+    id: 'ados-regles',
+    titleFr: 'Mes règles et mon corps',
+    titleWo: 'Sama règles ak sama yaram',
+    descFr: 'Premières règles, cycle, douleurs : poser ses questions entre filles du même âge.',
+    descWo: 'Règles yu jëkk, cycle, metit : laaj sa laaj yi ak janq yu am sa at.',
+    iconName: 'moon',
+    color: COMMUNITY_COLORS.terracotta,
+    audience: 'teen',
+  },
+  {
+    id: 'ados-questions',
+    titleFr: 'Mes questions santé',
+    titleWo: 'Sama laaj yu wér-gu-yaram',
+    descFr: 'Puberté, hygiène intime, relations, respect de soi : échanger sans jugement.',
+    descWo: 'Puberté, set ci sa yaram, diggante ak nit ñi, teral sa bopp : waxtaan te amul xaste.',
+    iconName: 'sparkles',
+    color: COMMUNITY_COLORS.deepGreen,
+    audience: 'teen',
+  },
+  {
+    id: 'ados-soutien',
+    titleFr: 'Écoute et entraide',
+    titleWo: 'Déglu ak jappale',
+    descFr: 'Pour les moments difficiles, un espace bienveillant. En cas de danger, parle à un adulte de confiance.',
+    descWo: 'Ci jamono yu metti, bereb bu am yërmandé. Su amee loo xam ni dafa tiis, waxal ak mag bu nga wóolu.',
+    iconName: 'people',
+    color: COMMUNITY_COLORS.cacao,
+    audience: 'teen',
   },
 ];
+
+export const roomsForAudience = (audience: CommunityAudience): CommunityRoom[] =>
+  THEMATIC_ROOMS.filter((room) => room.audience === audience);
+
+export const isRoomAllowed = (roomId: string, audience: CommunityAudience): boolean =>
+  THEMATIC_ROOMS.some((room) => room.id === roomId && room.audience === audience);

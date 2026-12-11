@@ -20,7 +20,8 @@ import {
     COMMUNITY_COLORS,
     CommunityProfile,
     DEFAULT_COMMUNITY_PROFILE,
-    THEMATIC_ROOMS,
+    isRoomAllowed,
+    roomsForAudience,
 } from '../../data/community';
 import {
   communityHasRemoteApi,
@@ -31,6 +32,7 @@ import {
 } from '../../utils/communityApi';
 import { useApp } from '../../context/appcontext';
 import { useSpeak } from '../../hooks/usespeak';
+import { useCommunityAudience } from '../../hooks/useCommunityAudience';
 
 const TEXT = {
   fr: {
@@ -45,7 +47,7 @@ const TEXT = {
     pseudoLabel: 'Pseudonyme (optionnel)',
     pseudoPlaceholder: 'Ex: BaobabCalme247',
     pseudoHint:
-      'Si tu laisses ce champ vide, un pseudonyme local sera généré automatiquement. Tu peux le modifier à tout moment.',
+      'Si tu laisses ce champ vide, un pseudonyme local sera généré automatiquement. Tu peux le modifier à tout moment. Dans les salons en ligne, un pseudonyme différent t’est attribué dans chaque salon pour protéger ton anonymat.',
     visibleInfo: 'Informations visibles',
     showAge: 'Afficher mon âge',
     showSituation: 'Afficher ma situation',
@@ -70,6 +72,9 @@ const TEXT = {
     sixRoomsTitle: '6 salons thématiques',
     sixRoomsDesc:
       'Endométriose, contraception, maternité, ménopause, intimité et soutien émotionnel.',
+    teenRoomsTitle: '3 salons pour les 15-17 ans',
+    teenRoomsDesc:
+      'Règles et corps, questions santé, écoute et entraide : des salons réservés aux filles de ton âge.',
     offlineTitle: 'Mode hors ligne',
     offlineDesc:
       'Tu peux continuer à lire les salons. Les nouveaux messages partiront dès le retour de la connexion.',
@@ -93,8 +98,9 @@ const TEXT = {
     profileDesc: 'Tannal lu nga begg wax ak communaute bi',
     pseudoLabel: 'Pseudonyme (bu nekk)',
     pseudoPlaceholder: 'Misaal: BaobabCalme247',
+    // Phrase ajoutée en wolof : à valider.
     pseudoHint:
-      'Su féexee binduloo dara, app bi dina la sosal pseudonyme bu local. Men nga ko soppi sa saa sa.',
+      'Su féexee binduloo dara, app bi dina la sosal pseudonyme bu local. Men nga ko soppi sa saa sa. Ci salons yi ci internet, salon bu nekk dañu la ciy jox pseudonyme bu wuute ngir aar sa sutura.',
     visibleInfo: 'Xetu yu gem',
     showAge: 'Wone sama at',
     showSituation: 'Wone sama waxtu',
@@ -119,6 +125,10 @@ const TEXT = {
     sixRoomsTitle: '6 salons thématiques',
     sixRoomsDesc:
       'Endométriose, contraception, maternité, ménopause, intimité ak soutien émotionnel.',
+    // Wolof à valider.
+    teenRoomsTitle: '3 salons ngir ñi am 15 ba 17 at',
+    teenRoomsDesc:
+      'Règles ak yaram, laaj yu wér-gu-yaram, déglu ak jappale : salons yu ñu jagleel janq yu am sa at.',
     offlineTitle: 'Mode hors ligne',
     offlineDesc:
       'Man nga jàng salons yi. Messages yees yi dinañu dem bu connexion dellusee.',
@@ -161,6 +171,14 @@ export default function CommunityRoomsScreen() {
   const { speak } = useSpeak();
 
   const copy = TEXT[language];
+  // Cloisonnement par âge (aussi appliqué par le serveur) : 15-17 ans ou âge
+  // inconnu -> salons ados uniquement ; adultes -> salons adultes uniquement.
+  const audience = useCommunityAudience();
+  const visibleRooms = useMemo(() => roomsForAudience(audience), [audience]);
+  const visibleFollowedRooms = useMemo(
+    () => followedRooms.filter((roomId) => isRoomAllowed(roomId, audience)),
+    [audience, followedRooms]
+  );
   const [showProfileSettings, setShowProfileSettings] = useState(false);
   const [communityProfile, setCommunityProfile] = useState<CommunityProfile>(DEFAULT_COMMUNITY_PROFILE);
   const [unreadByRoom, setUnreadByRoom] = useState<Record<string, number>>({});
@@ -180,7 +198,7 @@ export default function CommunityRoomsScreen() {
 
     const checkFollowedRooms = async () => {
       const entries = await Promise.all(
-        followedRooms.map(async (roomId) => {
+        visibleFollowedRooms.map(async (roomId) => {
           try {
             const messages = await loadRoomMessages(roomId, { offline: isOffline });
             const lastSeen = roomLastSeen[roomId] ?? 0;
@@ -197,7 +215,7 @@ export default function CommunityRoomsScreen() {
       }
     };
 
-    if (followedRooms.length > 0) {
+    if (visibleFollowedRooms.length > 0) {
       checkFollowedRooms();
     } else {
       setUnreadByRoom({});
@@ -206,7 +224,7 @@ export default function CommunityRoomsScreen() {
     return () => {
       active = false;
     };
-  }, [followedRooms, isOffline, roomLastSeen]);
+  }, [visibleFollowedRooms, isOffline, roomLastSeen]);
 
   const needsSummary = useMemo(() => {
     if (!selectedNeeds || selectedNeeds.length === 0) {
@@ -298,8 +316,25 @@ export default function CommunityRoomsScreen() {
       'people-outline'
     );
 
+    if (audience === 'teen') {
+      // Aucune suggestion de salon adulte pour une 15-17 ans.
+      const teenRoom = visibleRooms.find((room) => room.id === 'ados-soutien') ?? visibleRooms[0];
+      return teenRoom
+        ? [{
+            id: `${teenRoom.id}-0`,
+            roomId: teenRoom.id,
+            title: language === 'fr' ? teenRoom.titleFr : teenRoom.titleWo,
+            subtitle: language === 'fr' ? teenRoom.descFr : teenRoom.descWo,
+            // Wolof à valider.
+            reason: language === 'fr' ? 'Un salon réservé aux filles de ton âge.' : 'Salon bu ñu jagleel janq yu am sa at.',
+            color: teenRoom.color,
+            iconName: 'people-outline' as const,
+          }]
+        : [];
+    }
+
     return matches.slice(0, 3);
-  }, [language, lifeSituation, selectedAge, selectedNeeds, userProfile.healthConditions]);
+  }, [audience, language, lifeSituation, selectedAge, selectedNeeds, userProfile.healthConditions, visibleRooms]);
 
   const visibleProfileSignals = useMemo(() => {
     return [
@@ -372,7 +407,7 @@ export default function CommunityRoomsScreen() {
           <Text style={styles.thematicTitle}>{copy.thematic}</Text>
 
           <View style={styles.roomsWrap}>
-            {THEMATIC_ROOMS.map((room) => (
+            {visibleRooms.map((room) => (
               <Pressable
                 key={room.id}
                 onPress={() => {
@@ -433,8 +468,12 @@ export default function CommunityRoomsScreen() {
                 <Ionicons name="grid-outline" size={18} color={COMMUNITY_COLORS.deepGreen} />
               </View>
               <View style={styles.featureTextWrap}>
-                <Text style={styles.featureTitle}>{copy.sixRoomsTitle}</Text>
-                <Text style={styles.featureDesc}>{copy.sixRoomsDesc}</Text>
+                <Text style={styles.featureTitle}>
+                  {audience === 'teen' ? copy.teenRoomsTitle : copy.sixRoomsTitle}
+                </Text>
+                <Text style={styles.featureDesc}>
+                  {audience === 'teen' ? copy.teenRoomsDesc : copy.sixRoomsDesc}
+                </Text>
               </View>
             </View>
           </View>
