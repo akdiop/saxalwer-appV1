@@ -30,6 +30,7 @@ import { confirmAction, notify } from '../utils/confirm';
 import { secureStorage } from '../utils/secureStorage';
 import { CHAT_HISTORY_KEY } from '../constants/storageKeys';
 import {
+  declaredMinorAge,
   detectCrisisIntent,
   flowUrgency,
   hasUrgentSignal,
@@ -143,6 +144,27 @@ type Message = {
   consultationFiche?: { symptomsCount: number; questionsCount: number };
   /** Origine de la réponse, pour la mesure d'usage (jamais le contenu). */
   engine?: 'generative' | 'rules';
+  /**
+   * Échange de crise traité sur le téléphone : jamais renvoyé à l'assistante
+   * distante, même dans l'historique des tours suivants (AI-02).
+   */
+  localOnly?: boolean;
+};
+
+// Remplace un échange de crise dans l'historique envoyé à l'assistante.
+const LOCAL_ONLY_PLACEHOLDER = {
+  fr: '[échange confidentiel traité localement]',
+  // Wolof à valider par une locutrice.
+  wo: '[waxtaan bu sutura, ñu ko def ci telefon bi rekk]',
+};
+
+// Une ligne de soutien ajoutée à l'orientation médicale quand un message
+// décrit à la fois une urgence médicale et des violences (AI-07) : la prise
+// en charge médicale passe d'abord.
+const VIOLENCE_SUPPORT_LINE = {
+  fr: "Si quelqu'un te fait du mal, tu as le droit d'être protégée : en danger immédiat, appelle le 17 (police). Je peux aussi t'aider à trouver un lieu d'écoute.",
+  // Wolof à valider par une locutrice.
+  wo: 'Su fekkee kenn dafa lay def lu bon, am nga yelleef ci ñu aar la : su am risku bu tar léegi, woo 17 (alkaati). Man naa la dimbali itam gis fu ñu lay déglu.',
 };
 
 // Catégorie générique d'échec (catalogue chat_error : « code générique
@@ -243,7 +265,7 @@ const FLOW_CANCEL_PATTERN =
  * l'alcool », « ci-joint ») ; « am naa », « dama am » restent couverts.
  */
 const WOLOF_MARKERS =
-  /\b(naka|dëgg|degg|jàng|jang|xamul|xamuma|xam(?:oo|ngoo)?|dama|damay|dafa|dañu|nga|nañu|nanu|ngeen|moo|maa|ñu|ñoo|yaw|yow|ndax|waaw|déedéet|deedeet|bëgg|begg|bëggoon|soxla|mën|men|mënu|menu|dinaa|dinga|dina|leegi|léegi|jigéen|jigeen|góor|goor|doom|yaram|feebar|garab|liggéey|jamono|kañ|xool|laaj|wax|waxtaan|sama|seen|bopp|kenn|lépp|lepp|itam|walla|rekk|sax|ak|su|war|naa|koo|def|defal|mel|metti|metit|sonn|suba|guddi|demb|ëllëg|tey|bés|xale|jàpp|dëkk|dund|amul)\b/i;
+  /\b(naka|dëgg|degg|jàng|jang|xamul|xamuma|xam(?:oo|ngoo)?|dama|damay|dafa|dañu|nga|nañu|nanu|ngeen|moo|maa|ñu|ñoo|yaw|yow|ndax|waaw|déedéet|deedeet|bëgg|begg|bëggoon|soxla|mën|men|mënu|menu|dinaa|dinga|dina|leegi|léegi|jigéen|jigeen|góor|goor|doom|yaram|feebar|garab|liggéey|jamono|kañ|xool|laaj|wax|waxtaan|sama|seen|bopp|kenn|lépp|lepp|itam|walla|rekk|sax|ak|war|naa|koo|def|defal|mel|metti|metit|sonn|suba|guddi|demb|ëllëg|tey|bés|xale|jàpp|dëkk|dund|amul)\b/i;
 
 /**
  * true = wolof, false = français, null = signal trop faible (l'appelant garde
@@ -559,7 +581,8 @@ const BRIEF_RESPONSES: Record<number, { fr: string; wo: string }> = {
   },
   4: {
     fr: "Le dépistage régulier est essentiel : beaucoup d'IST sont silencieuses mais traitables.",
-    wo: 'Depistage bu siiw am na solo : IST yu bari danyu siiw waaye men nanu ko faj.',
+    // « siiw » (connu de tous) remplacé (LANG-11) ; wolof à valider par une locutrice.
+    wo: 'Def dépistage saa yu nekk am na solo lool : IST yu bari duñu wone dara, waaye mën nañu leen faj.',
   },
   5: {
     fr: "L'endométriose touche environ 1 femme sur 10. Un diagnostic précoce permet une meilleure prise en charge.",
@@ -1888,7 +1911,8 @@ export default function ChatScreen() {
           ? 'Soo bëggee, men nga wax ak baat yu gatt ngir nga des ci sutura.'
           : 'Si tu veux, tu peux parler de façon très discrète et avec peu de détails.'
         : wo
-          ? 'Lu nekk siiw la fii.'
+          ? // « siiw » = connu de tous (LANG-11) ; wolof à valider par une locutrice.
+            'Lépp lu nga wax fii, sutura la.'
           : 'Tout est confidentiel ici.';
     const stageHint = (() => {
       if (wo) {
@@ -2228,11 +2252,36 @@ export default function ChatScreen() {
       // basées sur le genre passent avant tout (urgence, questionnaire, sujet
       // en cours) et ne partent jamais vers l'assistante distante.
       const crisis = detectCrisisIntent(userText);
+      if (crisis === 'violence' && hasUrgentSignal(userText)) {
+        // Urgence médicale ET violences : l'orientation médicale passe
+        // d'abord, avec une ligne de soutien (AI-07).
+        symptomFlowRef.current = null;
+        pendingSwitchRef.current = null;
+        pendingTopicRef.current = null;
+        return {
+          id: `bot-${Date.now()}`,
+          role: 'bot',
+          text: adaptText(
+            `${
+              wo
+                ? 'Li ngay wax dafay wone ne dafa wara jëfandikoo jàppale bu gaaw. Demal léegi ci urgences yi gën a jege walla woo SAMU 1515.'
+                : 'Ce que tu décris demande une aide médicale rapide. Va maintenant aux urgences les plus proches ou appelle le SAMU au 1515.'
+            }\n\n${wo ? VIOLENCE_SUPPORT_LINE.wo : VIOLENCE_SUPPORT_LINE.fr}`,
+            { topic: 'orientation', severity: 'urgence', skipPreamble: true }
+          ),
+          referToProfessional: true,
+          urgencyLevel: 'urgence',
+          showLocation: true,
+          locationTags: resolvedLocationTags(['Urgences', 'Gynecologie']),
+          localOnly: true,
+        };
+      }
       if (crisis) {
         symptomFlowRef.current = null;
         pendingSwitchRef.current = null;
         pendingTopicRef.current = null;
         return {
+          localOnly: true,
           id: `bot-${Date.now()}`,
           role: 'bot',
           text: adaptText(wo ? CRISIS_MESSAGES[crisis].wo : CRISIS_MESSAGES[crisis].fr, {
@@ -2959,6 +3008,20 @@ export default function ChatScreen() {
     [getFirstName]
   );
 
+  // Âge déclaré < 18 ans dans la conversation : mode adolescente imposé à
+  // l'assistante, quel que soit le profil (AI-08).
+  const assistantLifeStage = useCallback(
+    (currentUserText: string) => {
+      const declaredMinor =
+        declaredMinorAge(currentUserText) ||
+        messagesRef.current.some(
+          (message) => message.role === 'user' && declaredMinorAge(message.text ?? '')
+        );
+      return declaredMinor ? ('adolescent' as const) : lifeStage;
+    },
+    [lifeStage]
+  );
+
   const buildRecentMessagesForAssistant = useCallback(
     (currentUserText: string, imageUri?: string) => {
       const recentMessages: { role: 'user' | 'assistant'; text: string }[] = messagesRef.current
@@ -2968,6 +3031,14 @@ export default function ChatScreen() {
         .map((message) => {
           const role: 'user' | 'assistant' =
             message.role === 'bot' ? 'assistant' : 'user';
+
+          // Crise traitée en local : son contenu ne part jamais (AI-02).
+          if (
+            message.localOnly ||
+            (message.role === 'user' && detectCrisisIntent(message.text ?? ''))
+          ) {
+            return { role, text: wo ? LOCAL_ONLY_PLACEHOLDER.wo : LOCAL_ONLY_PLACEHOLDER.fr };
+          }
 
           if (message.audioUri) {
             return {
@@ -2989,7 +3060,16 @@ export default function ChatScreen() {
           };
         })
         .map((message) => ({ ...message, text: neutralizeFirstName(message.text) }))
-        .filter((message) => message.text.trim().length > 0);
+        .filter((message) => message.text.trim().length > 0)
+        // Une crise = deux tours (message + réponse) : un seul marqueur suffit.
+        .filter(
+          (message, index, list) =>
+            index === 0 ||
+            !(
+              message.text === list[index - 1].text &&
+              (message.text === LOCAL_ONLY_PLACEHOLDER.fr || message.text === LOCAL_ONLY_PLACEHOLDER.wo)
+            )
+        );
 
       recentMessages.push({
         role: 'user',
@@ -3094,7 +3174,7 @@ export default function ChatScreen() {
           message: messageText,
           language: overrideWo ? 'wo' : 'fr',
           register: chatRegister,
-          lifeStage,
+          lifeStage: assistantLifeStage(messageText),
           discreteMode,
           recentMessages: buildRecentMessagesForAssistant(messageText, imageUri),
           articleCandidates,
@@ -3121,10 +3201,10 @@ export default function ChatScreen() {
     },
     [
       aiConsent,
+      assistantLifeStage,
       buildRecentMessagesForAssistant,
       chatRegister,
       discreteMode,
-      lifeStage,
       personalization,
       wo,
     ]
@@ -3147,7 +3227,7 @@ export default function ChatScreen() {
             message: messageText,
             language: overrideWo ? 'wo' : 'fr',
             register: chatRegister,
-            lifeStage,
+            lifeStage: assistantLifeStage(messageText),
             discreteMode,
             recentMessages: buildRecentMessagesForAssistant(messageText, imageUri),
             articleCandidates,
@@ -3163,10 +3243,10 @@ export default function ChatScreen() {
     },
     [
       aiConsent,
+      assistantLifeStage,
       buildRecentMessagesForAssistant,
       chatRegister,
       discreteMode,
-      lifeStage,
       personalization,
       wo,
     ]

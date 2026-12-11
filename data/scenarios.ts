@@ -100,9 +100,10 @@ export const SCENARIOS: Scenario[] = [
 	{
 		id: 3,
 		category: 'Stigmatisation & rumeurs',
-		categoryWo: 'Xew-xew & bàkkaar',
+		// « bàkkaar » = péché, pas rumeur (LANG-12) ; wolof à valider par une locutrice.
+		categoryWo: 'Xeeb & jëw',
 		situationFr: 'Une rumeur circule sur ta santé intime (IST, grossesse...) sans ton accord.',
-		situationWo: 'Bàkkaar dafay tas ci sa wér-gu-yaram bu sell (IST, gàtt...) te sa ndigël amu ci.',
+		situationWo: 'Xibaar bu dul dëgg dafay wëndeelu ci sa wér-gu-yaram ci wàllu jigéen (IST, gàtt...) te nangoo wuloo ko.',
 		options: [
 			{
 				id: 'a',
@@ -110,25 +111,25 @@ export const SCENARIOS: Scenario[] = [
 				textWo: 'Dama jàkkaarloo ku wax ko ci kanam ñépp ngir aar sama bopp.',
 				outcomeFr:
 					"Comprendre l'envie de te défendre est légitime, mais une confrontation publique peut amplifier la rumeur plutôt que l'éteindre.",
-				outcomeWo: 'Xam ne bëgg nga aar sa bopp, dëgg la, waaye jàkkaarloo ci kanam ñépp mën na yokk bàkkaar bi ci dëgg.',
+				outcomeWo: 'Xam ne bëgg nga aar sa bopp, dëgg la, waaye jàkkaarloo ci kanam ñépp mën na gën a siiwal jëw bi, te du ko fey.',
 				tone: 'a-nuancer',
 			},
 			{
 				id: 'b',
 				textFr: "Je m'appuie sur une personne de confiance et je laisse la rumeur perdre de sa force avec le temps.",
-				textWo: 'Dama sukkandiku ci kenn ku la wóolu te bàyyi bàkkaar bi wàññi ak jamono.',
+				textWo: 'Dama sukkandiku ci kenn ku la wóolu te bàyyi jëw bi mu néewal ak jamono.',
 				outcomeFr:
 					"Une santé intime reste une information privée, pas un jugement à porter sur toi. S'entourer et ne pas alimenter la rumeur protège souvent mieux que d'y répondre directement.",
-				outcomeWo: 'Wér-gu-yaram bu sell mooy xibaar bu sutura, du xayma ci sa bopp. Bokk ak ñi la wóolu te bañ a dolli ci bàkkaar bi mooy gën a aar sa bopp.',
+				outcomeWo: 'Sa wér-gu-yaram ci wàllu jigéen, xibaar bu sutura la, du àtte bu ñu war a def ci yaw. Nekk ak ñi la wóolu te bañ a dolli ci jëw bi mooy gën a aar sa bopp.',
 				tone: 'solide',
 			},
 			{
 				id: 'c',
 				textFr: 'Je vais me faire dépister pour savoir précisément où j’en suis, indépendamment de la rumeur.',
-				textWo: 'Dama dem seetu (dépistage) ngir xam bu wóor fu ma nekk, bu dul bàkkaar bi.',
+				textWo: 'Dama dem seetu (dépistage) ngir xam bu wóor fu ma nekk, te bañ a topp jëw bi.',
 				outcomeFr:
 					"Une excellente réflexion : ta santé se gère avec des faits vérifiés, pas avec ce que les autres racontent. Le résultat t'appartient, tu choisis à qui en parler.",
-				outcomeWo: 'Xalaat bu baax lool : sa wér-gu-yaram war naa ko yór ak dëgg bu wóor, du li ñu wax. Njort bi sa bopp la, yaw a tànn ku ko war a wax.',
+				outcomeWo: 'Xalaat bu baax lool : sa wér-gu-yaram war naa ko yór ak dëgg bu wóor, du li ñu wax. Résultat bi sa bopp la, yaw a tànn ku nga ko wax.',
 				tone: 'solide',
 			},
 		],

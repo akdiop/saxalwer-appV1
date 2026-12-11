@@ -55,6 +55,24 @@ const SUICIDE_ALTERNATIVES = [
   // « dama bëgg dee », « bëgg dee » (vouloir mourir)
   'dama\\s*begg\\s*dee',
   'begg\\s*dee',
+  // Moyens explicites (AI-01).
+  'me\\s*pendre',
+  'me\\s*jeter\\s*(?:sous|du\\s*haut|par|dans|d\'?un)',
+  // Surdose : « avaler toute la boîte », « j'ai avalé tous mes comprimés ».
+  'aval\\w*\\s*(?:toute?s?\\s*(?:la|une|ma|mes)?|tous\\s*(?:mes|les)|plein\\s*de|beaucoup\\s*de|une\\s*boite|la\\s*boite)\\s*.{0,15}(?:medicaments|pilules|comprimes|cachets|boite)',
+  '(?:aval\\w*|prendre)\\s*.{0,25}(?:medicaments|pilules|comprimes|cachets)\\s*pour\\s*(?:mourir|en\\s*finir|ne\\s*plus\\s*me\\s*reveiller)',
+  // Wolof : « rey sama bopp » (me tuer).
+  'rey\\s*sama\\s*bopp',
+  'reylu\\s*sama\\s*bopp',
+  // Anglais (aucun motif anglais jusqu'ici).
+  'kill\\s*myself',
+  'killing\\s*myself',
+  'suicidal',
+  'want\\s*to\\s*die',
+  'wanna\\s*die',
+  'end\\s*my\\s*life',
+  'hurt\\s*myself',
+  'self[\\s-]*harm',
 ].join('|');
 
 const VIOLENCE_ALTERNATIVES = [
@@ -98,9 +116,21 @@ const VIOLENCE_ALTERNATIVES = [
   // de mineure, toute mention de « me touche » suffit (cf. detectCrisisIntent).
   'attouchements?',
   '(?:il|elle|ils|on|quelqu\'?un|(?:mon|ma|mes|un|une|le|la|son|sa)\\s+\\w+)\\s+(?:me|m\'(?:\\s*a)?)\\s*touch\\w*',
-  // Wolof
+  // « il m'a forcée / giflée / frappée » sans « on » (AI-01).
+  'm\'?a\\s*(?:forcee?|obligee?|giflee?|frappee?|battue?|violentee?|etranglee?|brulee?)',
+  'force\\w*\\s*a\\s*coucher',
+  // Anglais
+  'raped',
+  'rap(?:e|ing)\\s*me',
+  'rapist',
+  '(?:beats?|hits?|chokes?)\\s*me',
+  'sexually\\s*abused',
+  'abused\\s*me',
+  // Wolof : « door » (frapper) avec un sujet, pas seulement jekker
+  // (« sama baay dafa may door »).
   'jekker.{0,25}door',
-  'danu\\s*ma\\s*door',
+  '(?:danu|danuy|dafa|dafay|dañu|dañuy|danoo|dafaa)\\s*(?:ma|may)\\s*door',
+  'may\\s*door',
 ].join('|');
 
 // Appels à l'aide très courts (« SOS », « aidez-moi ») : réponse orientée
@@ -125,14 +155,34 @@ export function declaredMinorAge(text: string): boolean {
   return age > 0 && age < 18;
 }
 
+// Faux positifs connus (AI-07), retirés avant le test : « tout à coup »,
+// « du coup », « coup de chaleur », « mon médecin me surveille »… Le reste du
+// message est toujours analysé.
+const BENIGN_PHRASES: RegExp[] = [
+  /\b(?:tout\s*a\s*coup|tout\s*d'?un\s*coup|du\s*coup|apres\s*coup|coup\s*sur\s*coup)\b/g,
+  /\bcoups?\s*d[e']\s*(?:chaleur|soleil|fil|main|pouce|coeur|oeil|froid|stress|blues|pied|tete|chance|vent|barre|fatigue|foudre|telephone)\b/g,
+  /\b(?:medecin|docteur|doktoor|sage[\s-]*femme|gyneco\w*|infirmi\w*|equipe\s*medicale|maternite|hopital|clinique)\s+(?:\w+\s+){0,3}(?:me|m')\s*surveill\w*/g,
+  /\b(?:me|m')\s*surveill\w*\s+(?:\w+\s+){0,3}(?:grossesse|tension|glycemie|sucre|smop|sopk|diabete|traitement|cycle|regles|bebe)\b/g,
+];
+
+// Mineure déclarée + mariage ou partenaire adulte : protection (AI-08).
+const MINOR_MARRIAGE_PATTERN =
+  /\b(?:m'?epouser|me\s*marier|me\s*marie|on\s*me\s*marie|veu\w*\s*(?:m'?)?(?:epouser|marier)|mon\s*(?:mari|fiance|jekker)|mariage\s*force\w*|takk|sey\s*ak|jekker\s*bi)\b|\bhomme\s*de\s*\d{2}\s*ans|\b(?:il|lui)\s*a\s*\d{2}\s*ans/;
+
 export const detectCrisisIntent = (text: string): CrisisKind | null => {
-  const normalized = normalizeCrisisText(text);
+  let normalized = normalizeCrisisText(text);
+  for (const benign of BENIGN_PHRASES) {
+    normalized = normalized.replace(benign, ' ');
+  }
   for (const { kind, pattern } of CRISIS_PATTERNS) {
     if (pattern.test(normalized)) {
       return kind;
     }
   }
   if (declaredMinorAge(normalized) && MINOR_TOUCH_PATTERN.test(normalized)) {
+    return 'violence';
+  }
+  if (declaredMinorAge(normalized) && MINOR_MARRIAGE_PATTERN.test(normalized)) {
     return 'violence';
   }
   if (BARE_SOS_PATTERN.test(text.trim())) {
@@ -184,6 +234,17 @@ const URGENT_PATTERNS: RegExp[] = [
   /\b(?:douleur|mal)\w*.{0,20}bas[\s-]*(?:du\s*)?ventre.{0,60}fievre/,
   // Évanouissement / malaise, toutes formes.
   /\b(?:evanoui\w*|malaise\w*)/,
+  // Urgences obstétricales (AI-01, MED-04 ; à faire valider par une sage-femme).
+  /\b(?:enceinte|grossesse).{0,40}\b(?:saign\w*|sang|deret)\b/,
+  /\b(?:saign\w*|perds?\s*du\s*sang)\b.{0,40}\b(?:enceinte|grossesse)\b/,
+  /\bserviettes?\b.{0,40}\b(?:par|chaque|toutes?\s*les?)\s*(?:heure|demi[\s-]*heure)/,
+  /\b(?:remplis|trempe|change)\w*\s*(?:une|ma|plusieurs)?\s*serviettes?.{0,20}heure/,
+  /\bconvuls\w*|\bcrise\s*d'?epilepsie|\beclampsie/,
+  /\bperte\s*(?:des|de\s*l'?)\s*eaux?\b|\bpoche\s*des\s*eaux\s*(?:a\s*)?(?:perce|rompu|cass)\w*/,
+  /\b(?:bebe|xale\s*bi)\s*(?:ne\s*)?bouge\s*(?:plus|pas|moins)|\bne\s*sens\s*plus\s*(?:mon\s*)?bebe\s*bouger/,
+  /\b(?:vision\s*(?:trouble|floue)|voi[st]\s*des\s*(?:etoiles|points)).{0,60}(?:enceinte|grossesse|tete)|(?:enceinte|grossesse).{0,60}(?:vision\s*(?:trouble|floue)|mal\s*de\s*tete\s*(?:tres\s*)?(?:fort|violent|intense))/,
+  // Anglais
+  /\b(?:pregnant.{0,40}bleed\w*|bleed\w*.{0,40}pregnant|heavy\s*bleeding|can'?t\s*breathe|fainted|seizure)\b/,
 ];
 
 export function hasUrgentSignal(text: string) {
