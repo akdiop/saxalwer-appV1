@@ -15,9 +15,7 @@
 // La table airtable_brevo_sync ne garde que l'identifiant Airtable de la ligne et la date :
 // aucune donnée personnelle n'est copiée dans Supabase.
 //
-// Corps JSON facultatif : { "mode": "inspect" } renvoie seulement des compteurs, sans rien écrire ;
-// { "mode": "mark_existing" } numérote et marque comme déjà synchronisées les candidatures
-// présentes, sans rien envoyer à Brevo (pour ne pas renvoyer d'email de bienvenue aux anciennes).
+// Corps JSON facultatif : { "mode": "inspect" } renvoie seulement des compteurs, sans rien écrire.
 //
 // Secrets : AIRTABLE_TOKEN (data.records:read, data.records:write, schema.bases:read),
 // BREVO_API_KEY.
@@ -68,7 +66,7 @@ Deno.serve(async (request) => {
   let mode = 'run';
   try {
     const body = await request.json();
-    if (['inspect', 'mark_existing'].includes(body?.mode)) mode = body.mode;
+    if (body?.mode === 'inspect') mode = 'inspect';
   } catch {
     mode = 'run';
   }
@@ -99,9 +97,15 @@ Deno.serve(async (request) => {
     } while (offset);
     records.sort((a, b) => String(a.createdTime).localeCompare(String(b.createdTime)));
 
-    const syncedRes = await fetch(`${supabaseUrl}/rest/v1/airtable_brevo_sync?select=record_id`, { headers: sbHeaders });
-    if (!syncedRes.ok) return text(502, { error: 'state_table', status: syncedRes.status });
-    const synced = new Set((await syncedRes.json()).map((r) => r.record_id));
+    // État complet, page par page (l'API REST renvoie au plus 1 000 lignes par réponse).
+    const synced = new Set();
+    for (let from = 0; ; from += 1000) {
+      const res = await fetch(`${supabaseUrl}/rest/v1/airtable_brevo_sync?select=record_id&order=record_id.asc&limit=1000&offset=${from}`, { headers: sbHeaders });
+      if (!res.ok) return text(502, { error: 'state_table', status: res.status });
+      const rows = await res.json();
+      rows.forEach((r) => synced.add(r.record_id));
+      if (rows.length < 1000) break;
+    }
 
     const stats = {
       total: records.length,
@@ -130,18 +134,20 @@ Deno.serve(async (request) => {
       if (!res.ok) return text(502, { error: 'airtable_update', status: res.status });
     }
 
-    const mark = async (recordId) =>
-      fetch(`${supabaseUrl}/rest/v1/airtable_brevo_sync`, {
+    // Enregistre qu'une ligne est traitée. En cas d'échec, la ligne sera reprise au passage
+    // suivant : l'ajout Brevo est idempotent et ne relance pas l'email de bienvenue.
+    let markFailures = 0;
+    const mark = async (recordId) => {
+      const res = await fetch(`${supabaseUrl}/rest/v1/airtable_brevo_sync`, {
         method: 'POST',
         headers: { ...sbHeaders, Prefer: 'resolution=ignore-duplicates' },
         body: JSON.stringify({ record_id: recordId }),
-      });
+      }).catch(() => null);
+      if (!res?.ok) markFailures++;
+      return Boolean(res?.ok);
+    };
 
     const pending = records.filter((r) => !synced.has(r.id));
-    if (mode === 'mark_existing') {
-      for (const r of pending) await mark(r.id);
-      return text(200, { numbered: toNumber.length, marked: pending.length });
-    }
 
     // 4. Brevo : attribut PARTICIPANT_ID et liste des mineures
     if (pending.length) {
@@ -249,8 +255,9 @@ Deno.serve(async (request) => {
       }
     }
 
+    result.state_write_failures = markFailures;
     log('done', result);
-    return text(200, result);
+    return text(markFailures ? 207 : 200, result);
   } catch (err) {
     log('error', { detail: String(err?.message ?? err).slice(0, 80) });
     return text(500, 'error');
