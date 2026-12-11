@@ -10,6 +10,7 @@
 //  4. envoie chaque nouvelle demande du formulaire « Devenir partenaire » vers la liste
 //     « Partenaires » (NOM, ORGANISATION). Le formulaire promet que l'adresse sert uniquement
 //     aux échanges sur la collaboration : cette liste ne reçoit pas la newsletter.
+//     Chaque nouvelle demande reçoit un accusé de réception à la charte (Resend), une seule fois.
 //
 // Seules les candidatures qui ont coché « Utilisation de tes informations » partent vers Brevo.
 // La table airtable_brevo_sync ne garde que l'identifiant Airtable de la ligne et la date :
@@ -18,7 +19,9 @@
 // Corps JSON facultatif : { "mode": "inspect" } renvoie seulement des compteurs, sans rien écrire.
 //
 // Secrets : AIRTABLE_TOKEN (data.records:read, data.records:write, schema.bases:read),
-// BREVO_API_KEY.
+// BREVO_API_KEY, RESEND_API_KEY (accusé de réception des partenaires).
+
+import { sendEmail, SITE } from '../_shared/emailLayout.ts';
 
 /** Numéro sénégalais au format international, ou null (même règle que brevo-sync). */
 const toPhone = (raw) => {
@@ -61,6 +64,7 @@ Deno.serve(async (request) => {
   const brevo = Deno.env.get('BREVO_API_KEY')?.trim() ?? '';
   const supabaseUrl = Deno.env.get('SUPABASE_URL')?.trim() ?? '';
   const srk = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')?.trim() ?? '';
+  const resendKey = Deno.env.get('RESEND_API_KEY')?.trim() ?? '';
   if (!at || !brevo || !supabaseUrl || !srk) return text(503, 'not_configured');
 
   let mode = 'run';
@@ -173,6 +177,24 @@ Deno.serve(async (request) => {
     };
     const ensureMinorsList = () => ensureList(MINORS_LIST_NAME);
 
+    // Crée ou met à jour un contact. Un numéro déjà connu de Brevo (contact créé par SMS)
+    // fait échouer la création : on met alors à jour ce contact par son numéro.
+    const upsertContact = async (contact, attributes, listId) => {
+      const res = await fetch('https://api.brevo.com/v3/contacts', {
+        method: 'POST',
+        headers: brevoHeaders,
+        body: JSON.stringify({ ...contact, attributes: { ...attributes, ...(contact.attributes ?? {}) }, listIds: [listId], updateEnabled: true }),
+      });
+      if (res.ok || contact.email || res.status !== 400) return res.ok;
+      const phone = contact.attributes?.SMS;
+      const put = await fetch(`https://api.brevo.com/v3/contacts/${encodeURIComponent(phone)}?identifierType=phone_id`, {
+        method: 'PUT',
+        headers: brevoHeaders,
+        body: JSON.stringify({ attributes, listIds: [listId] }),
+      });
+      return put.ok;
+    };
+
     const result = { numbered: toNumber.length, sent: 0, skipped: 0, failed: 0 };
     for (const r of pending) {
       const f = r.fields;
@@ -195,16 +217,11 @@ Deno.serve(async (request) => {
         result.failed++;
         continue;
       }
-      const res = await fetch('https://api.brevo.com/v3/contacts', {
-        method: 'POST',
-        headers: brevoHeaders,
-        body: JSON.stringify({ ...contact, attributes: { ...attributes, ...(contact.attributes ?? {}) }, listIds: [listId], updateEnabled: true }),
-      });
-      if (res.ok) {
+      if (await upsertContact(contact, attributes, listId)) {
         await mark(r.id);
         result.sent++;
       } else {
-        log('brevo_failed', { status: res.status });
+        log('brevo_failed');
         result.failed++;
       }
     }
@@ -246,8 +263,24 @@ Deno.serve(async (request) => {
           body: JSON.stringify({ email, attributes, listIds: [listId], updateEnabled: true }),
         });
         if (res.ok) {
-          await mark(r.id);
-          result.partners_sent++;
+          if (await mark(r.id)) {
+            result.partners_sent++;
+            if (resendKey) {
+              const ack = await sendEmail(resendKey, email, 'Votre demande de partenariat a bien été reçue | SaxalWér', {
+                eyebrow: 'Partenariats',
+                title: 'Votre demande de partenariat a bien été reçue',
+                paragraphs: [
+                  'Bonjour,',
+                  "Merci pour votre intérêt à collaborer avec SaxalWér. Votre proposition a bien été reçue par notre équipe.",
+                  "Nous l'étudierons attentivement et reviendrons vers vous dans les meilleurs délais. Pour toute question, vous pouvez écrire à contact@saxalwer.com.",
+                  "À bientôt,\nL'équipe SaxalWér",
+                ],
+                button: { label: 'Découvrir SaxalWér', url: SITE },
+              }).catch(() => null);
+              if (ack?.ok) result.partner_acks = (result.partner_acks ?? 0) + 1;
+              else log('partner_ack_failed', { status: ack?.status ?? 0 });
+            }
+          }
         } else {
           log('brevo_partner_failed', { status: res.status });
           result.failed++;

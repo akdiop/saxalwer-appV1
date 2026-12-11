@@ -21,3 +21,6 @@ select cron.schedule(
       headers := '{"Content-Type":"application/json"}'::jsonb,
       timeout_milliseconds := 60000)$$
 );
+
+-- Reprise ponctuelle Supabase -> Airtable (fonction airtable-import) : verrou dans recap_state
+-- (id 'airtable_import'). Supprimer cette ligne pour autoriser une nouvelle tentative.
