@@ -23,6 +23,13 @@ const OTHER_TABLES = [
   ['health_professionals', "Demandes d'adhésion à l'annuaire"],
 ];
 
+// Formulaires Airtable (testeuses, partenaires), comptés sur la même période.
+const AIRTABLE_BASE = 'appXMF9cGz2rgksQ6';
+const AIRTABLE_TABLES = [
+  ['tblzWpUCHODDdW47b', 'Candidatures testeuses (Airtable)', 'fldHZzuoBRAi9ekbd'],
+  ['tbl6XMSHmGP9VGfMj', 'Demandes de partenariat (Airtable)', null],
+];
+
 const time = (value) => {
   try {
     return new Date(value).toLocaleString('fr-FR', { timeZone: 'Africa/Dakar', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
@@ -74,7 +81,35 @@ Deno.serve(async (request) => {
       const rows = await get(`${table}?created_at=gte.${since}&select=id`);
       counts.push([label, rows.length]);
     }
-    const otherTotal = counts.reduce((n, [, c]) => n + c, 0);
+    // Airtable : facultatif. En cas d'échec, le récap le signale au lieu d'afficher zéro.
+    const airtableToken = Deno.env.get('AIRTABLE_TOKEN')?.trim() ?? '';
+    const airtable = [];
+    let airtableTotal = 0;
+    if (airtableToken) {
+      const formula = encodeURIComponent(`IS_AFTER(CREATED_TIME(), '${since}')`);
+      for (const [table, label, ageField] of AIRTABLE_TABLES) {
+        try {
+          let n = 0;
+          let minors = 0;
+          let offset = '';
+          do {
+            const url = `https://api.airtable.com/v0/${AIRTABLE_BASE}/${table}?returnFieldsByFieldId=true&pageSize=100&filterByFormula=${formula}${ageField ? `&fields%5B%5D=${ageField}` : ''}${offset ? `&offset=${offset}` : ''}`;
+            const res = await fetch(url, { headers: { Authorization: `Bearer ${airtableToken}` } });
+            if (!res.ok) throw new Error(`airtable_${res.status}`);
+            const page = await res.json();
+            n += page.records.length;
+            if (ageField) minors += page.records.filter((r) => /^13/.test(String(r.fields?.[ageField]?.name ?? r.fields?.[ageField] ?? ''))).length;
+            offset = page.offset ?? '';
+          } while (offset);
+          airtable.push([label, minors ? `${n} (dont ${minors} de 13 à 17 ans)` : String(n)]);
+          airtableTotal += n;
+        } catch {
+          airtable.push([label, 'non disponible']);
+        }
+      }
+    }
+
+    const otherTotal = counts.reduce((n, [, c]) => n + c, 0) + airtableTotal;
     if (signups.length === 0 && otherTotal === 0) return text(200, 'nothing_new');
 
     // Une seule fois par semaine, même si la fonction est appelée plusieurs fois.
@@ -101,13 +136,14 @@ Deno.serve(async (request) => {
     });
     if (listSize !== null) sections.push({ fields: [['Total de la liste Brevo Newsletter', String(listSize)]] });
     sections.push({ title: 'Autres formulaires (7 jours)', fields: counts.map(([label, c]) => [label, String(c)]) });
+    if (airtable.length) sections.push({ title: 'Formulaires Airtable (7 jours)', fields: airtable });
 
     const subject = `Récap de la semaine : ${signups.length} inscription${signups.length > 1 ? 's' : ''} newsletter${otherTotal ? `, ${otherTotal} autre${otherTotal > 1 ? 's' : ''} demande${otherTotal > 1 ? 's' : ''}` : ''} | SaxalWér`;
     const res = await sendEmail(resendApiKey, INBOX, subject, {
       eyebrow: 'Récapitulatif hebdomadaire',
       title: 'Ce qui s’est passé sur le site cette semaine',
       paragraphs: [
-        'Les nouvelles inscrites à la newsletter sont ajoutées automatiquement à la liste Brevo et reçoivent l’email de bienvenue. Les autres demandes ont fait l’objet d’une notification séparée au moment de leur arrivée.',
+        'Les nouvelles inscrites à la newsletter sont ajoutées automatiquement à la liste Brevo et reçoivent l’email de bienvenue. Les demandes du site ont fait l’objet d’une notification séparée. Les candidatures et demandes Airtable sont dans ta base Airtable et dans les listes Brevo correspondantes.',
       ],
       sections,
       button: { label: 'Ouvrir mes listes Brevo', url: BREVO_LISTS_URL },
