@@ -42,6 +42,10 @@ insert into public.community_messages (room_id, participant_key, user_id, user_n
   ('soutien', 'pk-1', '11111111-1111-1111-1111-111111111111', 'Baobab', 'message fictif');
 insert into public.community_room_memberships (room_id, participant_key, user_id, user_name) values
   ('soutien', 'pk-1', '11111111-1111-1111-1111-111111111111', 'Baobab');
+-- Depuis 20261211090000, les salons adultes ne sont lisibles que par les
+-- adultes (âge inconnu = mineure) : les deux comptes fictifs sont adultes.
+update public.user_preferences set age_range = '25-34'
+  where user_id in ('11111111-1111-1111-1111-111111111111', '22222222-2222-2222-2222-222222222222');
 insert into public.health_professionals (full_name, email, phone, status, consent_directory, consent_contact_display)
   values ('Dr Fictif', 'dr@exemple.sn', '770000000', 'approved', true, false);
 insert into public.health_professionals (full_name, email, status, consent_directory, created_at) values
@@ -68,9 +72,15 @@ do $$ begin
   if (select count(*) from public.community_messages) <> 1 then
     raise exception 'les messages du salon doivent rester lisibles';
   end if;
-  if (select count(*) from public.community_room_memberships) <> 0 then
-    raise exception 'l''appartenance d''une autre doit être invisible';
-  end if;
+  -- Invisible : zéro ligne (privacy_hardening) ou plus aucun droit
+  -- (20261211090000).
+  begin
+    if (select count(*) from public.community_room_memberships) <> 0 then
+      raise exception 'l''appartenance d''une autre doit être invisible';
+    end if;
+  exception when insufficient_privilege then
+    null;
+  end;
 end $$;
 
 -- Anonyme sans session : suppression refusée.

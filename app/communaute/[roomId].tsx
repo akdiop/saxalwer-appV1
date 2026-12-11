@@ -13,7 +13,7 @@ import {
 import SafeAreaView from '../../components/SafeAreaView';
 
 import NoticeCard from '../../components/NoticeCard';
-import { COMMUNITY_COLORS, CommunityMessage } from '../../data/community';
+import { COMMUNITY_COLORS, CommunityMessage, isRoomAllowed } from '../../data/community';
 import { confirmAction, notify } from '../../utils/confirm';
 import {
     communityHasRemoteApi,
@@ -28,11 +28,13 @@ import {
 } from '../../utils/communityApi';
 import { useApp } from '../../context/appcontext';
 import { useSpeak } from '../../hooks/usespeak';
+import { useCommunityAudience } from '../../hooks/useCommunityAudience';
 import BackButton from '../../components/BackButton';
 
 const TEXT = {
   fr: {
     roomNotFound: 'Salon introuvable',
+    roomRestricted: 'Ce salon est réservé à une autre tranche d’âge.',
     anonymous: 'Anonyme',
     visible: 'Visible',
     messagesCount: 'messages',
@@ -47,7 +49,7 @@ const TEXT = {
     reportDone: 'Message signale',
     blockTitle: 'Bloquer cette personne ?',
     blockDesc:
-      "Tu ne verras plus ses messages dans aucun salon. Elle ne sera pas prévenue. Tu peux la débloquer à tout moment.",
+      "Tu ne verras plus ses messages dans ce salon. Elle ne sera pas prévenue. Tu peux la débloquer à tout moment.",
     block: 'Bloquer',
     blockDone: 'Personne bloquée',
     blockedListTitle: 'Personnes bloquées',
@@ -78,6 +80,8 @@ const TEXT = {
   },
   wo: {
     roomNotFound: 'Room bi amul',
+    // Wolof à valider.
+    roomRestricted: 'Salon bii, ñeneen ñu am at yu wuute lañu ko jagleel.',
     anonymous: 'Anonyme',
     visible: 'Visible',
     messagesCount: 'messages yi',
@@ -91,7 +95,8 @@ const TEXT = {
     reportDone: 'Message yi signale nanu',
     blockTitle: 'Bloquer nit kii ?',
     blockDesc:
-      "Doo gis messages moom yi ci benn salon. Xamu ko. Mën nga ko débloquer bés bu nekk.",
+      // Wolof à valider.
+      "Doo gis messages moom yi ci salon bii. Xamu ko. Mën nga ko débloquer bés bu nekk.",
     block: 'Bloquer',
     blockDone: 'Nit bloqué na',
     blockedListTitle: 'Ñi bloqué',
@@ -234,6 +239,10 @@ export default function CommunityRoomScreen() {
   const copy = TEXT[language];
   const selectedRoomId = typeof roomId === 'string' ? roomId : '';
   const room = roomById(selectedRoomId);
+  // Cloisonnement par âge (également appliqué par le serveur) : une 15-17 ans
+  // (ou d'âge inconnu) n'ouvre que les salons ados, une adulte que les autres.
+  const audience = useCommunityAudience();
+  const roomAllowed = room ? isRoomAllowed(room.id, audience) : false;
 
   const [messages, setMessages] = useState<CommunityMessage[]>([]);
   const [newMessage, setNewMessage] = useState('');
@@ -242,19 +251,24 @@ export default function CommunityRoomScreen() {
   const [reportingMessageId, setReportingMessageId] = useState<string | null>(null);
   const [showBlockedList, setShowBlockedList] = useState(false);
   const [communityPseudo, setCommunityPseudo] = useState('');
+  // Pseudonyme attribué par le serveur pour CE salon (différent ailleurs).
+  const [roomPseudonym, setRoomPseudonym] = useState<string | null>(null);
   const [userId, setUserId] = useState('');
   const [isLoaded, setIsLoaded] = useState(false);
   const [syncingQueued, setSyncingQueued] = useState(false);
 
   const scrollRef = useRef<ScrollView | null>(null);
+  // Garde contre le double envoi (BUG-08) : double appui, ou bouton +
+  // touche « Envoyer » du clavier avant le rendu de `loading`.
+  const sendingRef = useRef(false);
 
   const currentDisplayName = useMemo(() => {
     if (isAnonymous) {
       return copy.anonymous;
     }
 
-    return communityPseudo || copy.anonymous;
-  }, [communityPseudo, copy.anonymous, isAnonymous]);
+    return roomPseudonym || communityPseudo || copy.anonymous;
+  }, [communityPseudo, copy.anonymous, isAnonymous, roomPseudonym]);
 
   const pendingMessagesCount = useMemo(
     () => messages.filter((message) => message.syncStatus === 'pending').length,
@@ -355,7 +369,7 @@ export default function CommunityRoomScreen() {
   }, []);
 
   useEffect(() => {
-    if (!selectedRoomId || !isLoaded) {
+    if (!selectedRoomId || !isLoaded || !roomAllowed) {
       return;
     }
 
@@ -381,10 +395,10 @@ export default function CommunityRoomScreen() {
     };
     // markRoomSeen est un appel impératif, pas une entrée réactive de l'effet.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isLoaded, isOffline, selectedRoomId]);
+  }, [isLoaded, isOffline, roomAllowed, selectedRoomId]);
 
   useEffect(() => {
-    if (!selectedRoomId || !isLoaded || !communityHasRemoteApi || !isOnline) {
+    if (!selectedRoomId || !isLoaded || !roomAllowed || !communityHasRemoteApi || !isOnline) {
       return;
     }
 
@@ -414,16 +428,26 @@ export default function CommunityRoomScreen() {
     return () => {
       active = false;
     };
-  }, [isLoaded, isOnline, selectedRoomId]);
+  }, [isLoaded, isOnline, roomAllowed, selectedRoomId]);
 
   useEffect(() => {
-    if (!selectedRoomId || !userId) {
+    if (!selectedRoomId || !roomAllowed) {
       return;
     }
 
-    const nameToJoin = isAnonymous ? copy.anonymous : communityPseudo || copy.anonymous;
-    joinCommunityRoom(selectedRoomId, userId, nameToJoin, { offline: isOffline }).catch(() => undefined);
-  }, [communityPseudo, copy.anonymous, isAnonymous, isOffline, selectedRoomId, userId]);
+    let active = true;
+    joinCommunityRoom(selectedRoomId, { offline: isOffline })
+      .then((pseudonym) => {
+        if (active && pseudonym) {
+          setRoomPseudonym(pseudonym);
+        }
+      })
+      .catch(() => undefined);
+
+    return () => {
+      active = false;
+    };
+  }, [isOffline, roomAllowed, selectedRoomId]);
 
   useEffect(() => {
     requestAnimationFrame(() => {
@@ -433,10 +457,11 @@ export default function CommunityRoomScreen() {
 
   const handleSendMessage = async () => {
     const content = newMessage.trim();
-    if (!content || !selectedRoomId || !userId || !room) {
+    if (sendingRef.current || !content || !selectedRoomId || !userId || !room || !roomAllowed) {
       return;
     }
 
+    sendingRef.current = true;
     setLoading(true);
     try {
       const next = await sendRoomMessage({
@@ -458,6 +483,7 @@ export default function CommunityRoomScreen() {
     } catch {
       notify('SaxalWér', language === 'wo' ? 'Mënuma yónnee bataaxal bi léegi.' : 'Impossible d’envoyer le message pour le moment.');
     } finally {
+      sendingRef.current = false;
       setLoading(false);
     }
   };
@@ -504,11 +530,11 @@ export default function CommunityRoomScreen() {
     }
   };
 
-  if (!room) {
+  if (!room || !roomAllowed) {
     return (
       <SafeAreaView style={styles.safeArea}>
         <View style={styles.notFoundWrap}>
-          <Text style={styles.notFoundText}>{copy.roomNotFound}</Text>
+          <Text style={styles.notFoundText}>{room ? copy.roomRestricted : copy.roomNotFound}</Text>
           <Pressable style={styles.notFoundButton} onPress={() => router.replace('/communaute' as never)}>
             <Text style={styles.notFoundButtonText}>{language === 'wo' ? 'Dellu' : 'Retour'}</Text>
           </Pressable>
@@ -625,7 +651,9 @@ export default function CommunityRoomScreen() {
               </View>
             ) : (
               visibleMessages.map((message) => {
-                const isOwn = message.userId === userId;
+                // Messages synchronisés : `isOwn` vient du serveur (aucun
+                // identifiant stable n'est partagé). Messages locaux : id local.
+                const isOwn = message.isOwn ?? message.userId === userId;
                 const isPending = message.syncStatus === 'pending';
                 const isLocalOnly = message.syncStatus === 'local-only';
 

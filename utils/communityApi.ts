@@ -1,8 +1,10 @@
 import {
+  CommunityAudience,
   CommunityMessage,
   CommunityProfile,
   DEFAULT_COMMUNITY_PROFILE,
   THEMATIC_ROOMS,
+  communityAudienceForAge,
 } from '../data/community';
 import { supabase, supabaseConfig } from '../lib/supabase';
 import { secureStorage } from './secureStorage';
@@ -20,6 +22,21 @@ const functionsBaseUrl = supabaseConfig.functionsBaseUrl;
 export const communityHasRemoteApi = Boolean(functionsBaseUrl && publicAnonKey);
 
 type MessageStore = Record<string, CommunityMessage[]>;
+
+// Le client ne lit ni n'écrit jamais directement les tables community_* :
+// tout passe par la fonction community (service_role côté serveur), qui
+// vérifie la tranche d'âge et ne renvoie jamais participant_key.
+
+/** Erreur HTTP de la fonction community (refus explicite du serveur). */
+export class CommunityApiError extends Error {
+  constructor(readonly status: number) {
+    super(`community_api_${status}`);
+  }
+}
+
+// Refus définitifs : inutile de garder le message en file d'attente.
+const isPermanentRejection = (error: unknown) =>
+  error instanceof CommunityApiError && [400, 403, 404, 413].includes(error.status);
 
 type SendMessageInput = {
   roomId: string;
@@ -219,15 +236,15 @@ const sendRemoteMessage = async (input: SendMessageInput) => {
   const response = await fetch(buildApiUrl(`/rooms/${input.roomId}/messages`), {
     method: 'POST',
     headers: buildAuthHeaders(token),
+    // Ni identifiant ni pseudonyme envoyés : le serveur les dérive par salon.
     body: JSON.stringify({
-      userName: input.userName,
       text: input.text,
       isAnonymous: input.isAnonymous,
     }),
   });
 
   if (!response.ok) {
-    throw new Error('Unable to send room message');
+    throw new CommunityApiError(response.status);
   }
 
   const data = (await response.json()) as { message?: CommunityMessage };
@@ -282,31 +299,14 @@ export const ensureCommunityProfile = async (): Promise<CommunityProfile> => {
   });
 };
 
+// Identifiant LOCAL de l'appareil, pour reconnaître ses propres messages
+// en attente ou hors ligne. Jamais envoyé au serveur ; les messages
+// synchronisés portent `isOwn`, calculé côté serveur.
 export const getCommunityUserId = async (fallbackName: string) => {
-  if (communityHasRemoteApi) {
-    const token = await getAccessToken();
-
-    if (token) {
-      try {
-        const response = await fetch(buildApiUrl('/profile'), {
-          headers: buildAuthHeaders(token),
-        });
-
-        if (response.ok) {
-          const data = (await response.json()) as { participantKey?: string };
-          if (data.participantKey) {
-            await secureStorage.setItem(COMMUNITY_USER_ID_KEY, data.participantKey);
-            return data.participantKey;
-          }
-        }
-      } catch {
-        // Fall back to the local identifier below.
-      }
-    }
-  }
-
   const raw = await secureStorage.getItem(COMMUNITY_USER_ID_KEY);
-  if (raw) {
+  // Les anciennes versions stockaient ici le participant_key du serveur
+  // (UUID) : on le remplace par un identifiant purement local.
+  if (raw && !/^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(raw)) {
     return raw;
   }
 
@@ -314,6 +314,52 @@ export const getCommunityUserId = async (fallbackName: string) => {
   const generated = `${base}_${Math.random().toString(36).slice(2, 11)}`;
   await secureStorage.setItem(COMMUNITY_USER_ID_KEY, generated);
   return generated;
+};
+
+/**
+ * Audience (adultes / 15-17 ans) de l'utilisatrice. Transmet la tranche
+ * d'âge connue localement au serveur, qui reste l'autorité (une 15-17 ans
+ * ne peut pas repasser adulte). Par prudence, on retient 'teen' dès que
+ * l'appareil OU le serveur l'indique ; âge inconnu = 'teen'.
+ */
+export const syncCommunityAudience = async (
+  ageRange: string | null | undefined,
+  options: CommunityApiOptions = {}
+): Promise<CommunityAudience> => {
+  const localAudience = communityAudienceForAge(ageRange);
+
+  if (!communityHasRemoteApi || options.offline) {
+    return localAudience;
+  }
+
+  const token = await getAccessToken();
+  if (!token) {
+    return localAudience;
+  }
+
+  try {
+    const response = ageRange
+      ? await fetch(buildApiUrl('/age'), {
+          method: 'POST',
+          headers: buildAuthHeaders(token),
+          body: JSON.stringify({ ageRange }),
+        })
+      : await fetch(buildApiUrl('/session'), { headers: buildAuthHeaders(token) });
+
+    if (response.ok) {
+      const data = (await response.json()) as { audience?: string };
+      if (data.audience === 'teen' || localAudience === 'teen') {
+        return 'teen';
+      }
+      if (data.audience === 'adult') {
+        return 'adult';
+      }
+    }
+  } catch {
+    // Réseau indisponible : audience locale.
+  }
+
+  return localAudience;
 };
 
 export const loadRoomMessages = async (
@@ -355,31 +401,39 @@ export const loadRoomMessages = async (
   return localMessages;
 };
 
+/**
+ * Entrée dans un salon : renvoie le pseudonyme propre à ce salon (différent
+ * d'un salon à l'autre), ou null hors ligne / en mode local.
+ */
 export const joinCommunityRoom = async (
   roomId: string,
-  _userId: string,
-  userName: string,
   options: CommunityApiOptions = {}
-) => {
+): Promise<string | null> => {
   if (!communityHasRemoteApi || options.offline) {
-    return;
+    return null;
   }
 
   const token = await getAccessToken();
 
   if (!token) {
-    return;
+    return null;
   }
 
   try {
-    await fetch(buildApiUrl('/rooms/join'), {
+    const response = await fetch(buildApiUrl('/rooms/join'), {
       method: 'POST',
       headers: buildAuthHeaders(token),
-      body: JSON.stringify({ roomId, userName }),
+      body: JSON.stringify({ roomId }),
     });
+    if (response.ok) {
+      const data = (await response.json()) as { pseudonym?: string | null };
+      return typeof data.pseudonym === 'string' ? data.pseudonym : null;
+    }
   } catch {
     // Silent fail to preserve chat usability in local mode.
   }
+
+  return null;
 };
 
 export const sendRoomMessage = async (
@@ -396,8 +450,13 @@ export const sendRoomMessage = async (
       }
 
       return nextMessage;
-    } catch {
-      // Fall back to local queue below.
+    } catch (error) {
+      // Refus du serveur (salon d'une autre tranche d'âge, texte invalide,
+      // débit) : on ne met pas en file, l'écran affiche l'erreur.
+      if (error instanceof CommunityApiError && error.status < 500) {
+        throw error;
+      }
+      // Sinon (réseau, serveur indisponible) : file locale ci-dessous.
     }
   }
 
@@ -444,7 +503,16 @@ export const syncQueuedRoomMessages = async () => {
         await replaceQueuedMessage(queuedMessage.roomId, queuedMessage.localId, syncedMessage);
         continue;
       }
-    } catch {
+    } catch (error) {
+      if (isPermanentRejection(error)) {
+        // Refus définitif : retiré de la file et de l'affichage local.
+        const roomMessages = await getRoomMessagesFromStore(queuedMessage.roomId);
+        await upsertRoomMessages(
+          queuedMessage.roomId,
+          roomMessages.filter((message) => message.id !== queuedMessage.localId)
+        );
+        continue;
+      }
       // Keep the message in queue for the next sync cycle.
     }
 
