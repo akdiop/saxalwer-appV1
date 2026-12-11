@@ -33,3 +33,13 @@ l'expéditeur `SaxalWér <contact@saxalwer.com>` et des objets au format `… | 
 
 Le déploiement et les déclencheurs sont décrits dans
 `supabase/migrations_pending/20261210130000_brevo_sync_recap_annuaire.sql`.
+
+## Airtable → Brevo (fonction `airtable-sync`, toutes les 15 min)
+
+- **Formulaire « Devenir testeuse »** : chaque candidature reçoit un identifiant `SW-P-0001`, `SW-P-0002`… dans le champ Airtable « Participant ID ».
+  - 18 ans et plus, avec la case « Utilisation de tes informations » cochée → liste Brevo « Futures testeuses » (attributs `PRENOM`, `PARTICIPANT_ID`) → email de bienvenue (modèle 4), qui affiche l'identifiant.
+  - 13–17 ans → liste « Futures testeuses 13-17 ans », **sans automatisation** : contact manuel après la procédure d'assentiment.
+  - Contact par téléphone seulement : ajoutée avec l'attribut `SMS` ; pas d'email possible.
+- **Formulaire « Devenir partenaire »** → liste « Partenaires » (attributs `NOM`, `ORGANISATION`). Le formulaire promet que l'adresse ne sert qu'aux échanges sur la collaboration : ne pas envoyer la newsletter à cette liste.
+- Secret `AIRTABLE_TOKEN` (jeton limité à la base : `data.records:read`, `data.records:write`, `schema.bases:read`).
+- Lancement des tests : automatisation Brevo 4 (déclenchement manuel) = modèle 7 à J0, relance J+3, relance J+10, avec le formulaire « Retour testeuse ».
