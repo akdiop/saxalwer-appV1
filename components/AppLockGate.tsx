@@ -12,6 +12,7 @@ import SafeAreaView from './SafeAreaView';
 
 import { useApp } from '../context/appcontext';
 import PinPad from './PinPad';
+import { SwButton } from './ui/SamaWer';
 
 const COLORS = {
   beige: '#F5F1E6',
@@ -32,6 +33,8 @@ export default function AppLockGate({ children }: { children: React.ReactNode })
     unlockAppWithBiometrics,
     biometricUnlockEnabled,
     language,
+    appLockUnreadable,
+    retryAppLockLoad,
   } = useApp();
   const wo = language === 'wo';
 
@@ -39,6 +42,7 @@ export default function AppLockGate({ children }: { children: React.ReactNode })
   const [error, setError] = React.useState('');
   const [busy, setBusy] = React.useState(false);
   const [biometricAvailable, setBiometricAvailable] = React.useState(false);
+  const [retrying, setRetrying] = React.useState(false);
 
   const locked = appLockEnabled && isAppLocked;
 
@@ -59,7 +63,8 @@ export default function AppLockGate({ children }: { children: React.ReactNode })
   const waitSeconds = throttled ? Math.ceil((appLockRetryAt - now) / 1000) : 0;
 
   React.useEffect(() => {
-    if (!locked || !biometricUnlockEnabled) {
+    // Code illisible : on ne sait pas si un code existe, pas de raccourci.
+    if (!locked || !biometricUnlockEnabled || appLockUnreadable) {
       setBiometricAvailable(false);
       return;
     }
@@ -82,7 +87,7 @@ export default function AppLockGate({ children }: { children: React.ReactNode })
     return () => {
       active = false;
     };
-  }, [locked, biometricUnlockEnabled]);
+  }, [locked, biometricUnlockEnabled, appLockUnreadable]);
 
   const attemptBiometric = React.useCallback(async () => {
     try {
@@ -119,6 +124,49 @@ export default function AppLockGate({ children }: { children: React.ReactNode })
 
   if (!locked) {
     return <>{children}</>;
+  }
+
+  // Lecture du code en échec (trousseau indisponible…) : l'app reste
+  // verrouillée, avec un nouvel essai possible. Rien n'est effacé.
+  if (appLockUnreadable) {
+    const handleRetry = async () => {
+      if (retrying) return;
+      setRetrying(true);
+      setError('');
+      const ok = await retryAppLockLoad();
+      setRetrying(false);
+      if (!ok) {
+        // Wolof à valider.
+        setError(wo ? 'Mënul a jàng ba léegi. Jéemaatal ci kanam.' : 'Toujours illisible. Réessaie dans un instant.');
+      }
+    };
+
+    return (
+      <SafeAreaView style={styles.safeArea}>
+        <View style={styles.centered}>
+          <View style={styles.iconWrap}>
+            <Feather name="lock" size={26} color={COLORS.deepGreen} />
+          </View>
+          <Text style={styles.title}>{wo ? 'SaxalWér nëbbu na' : 'SaxalWér est verrouillé'}</Text>
+          <Text style={styles.subtitle}>
+            {wo
+              ? // Wolof à valider.
+                'Mënuma jàng sa code léegi. Say xibaar ñu ngi ci sa telefon. Jéemaatal.'
+              : "Impossible de lire ton code pour le moment. Tes données restent sur ton téléphone. Réessaie."}
+          </Text>
+          <SwButton label={wo ? 'Jéemaat' : 'Réessayer'} onPress={() => void handleRetry()} />
+          <View style={styles.messageSlot}>
+            {retrying ? (
+              <ActivityIndicator color={COLORS.deepGreen} />
+            ) : error ? (
+              <Text style={styles.error} accessibilityLiveRegion="polite">
+                {error}
+              </Text>
+            ) : null}
+          </View>
+        </View>
+      </SafeAreaView>
+    );
   }
 
   const handleVerify = async (value: string) => {
