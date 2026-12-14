@@ -31,6 +31,8 @@ import {
 	NO_ATTEMPTS,
 	hashLockCode,
 	isLockHash,
+	APP_LOCK_EXISTS_KEY,
+	appLockStateOnReadError,
 	isThrottled,
 	parseAttemptState,
 	registerFailure,
@@ -388,7 +390,8 @@ export interface AppContextType extends AppState {
 	updateCycleData: (data: Partial<CycleData>) => void;
 	updatePregnancyData: (data: Partial<PregnancyData>) => void;
 	setPersonalization: (context: PersonalizationContext) => void;
-	resetAppState: () => Promise<void>;
+	/** false si une partie du stockage sécurisé n'a pas pu être effacée. */
+	resetAppState: () => Promise<boolean>;
 	restoreFromBackup: (data: BackupData) => void;
 	appLockEnabled: boolean;
 	appLockReady: boolean;
@@ -410,6 +413,23 @@ export interface AppContextType extends AppState {
 const STORAGE_KEY = 'samawer_state';
 const APP_LOCK_CODE_KEY = 'saxalwer_app_lock_code';
 const APP_LOCK_ATTEMPTS_KEY = 'saxalwer_app_lock_attempts_v1';
+const readLockExistsFlag = async (): Promise<boolean | null> => {
+	try {
+		const raw = await AsyncStorage.getItem(APP_LOCK_EXISTS_KEY);
+		return raw === 'true' ? true : raw === 'false' ? false : null;
+	} catch (error) {
+		console.error('Failed to read app lock flag', error);
+		return null;
+	}
+};
+
+const writeLockExistsFlag = async (exists: boolean) => {
+	try {
+		await AsyncStorage.setItem(APP_LOCK_EXISTS_KEY, exists ? 'true' : 'false');
+	} catch (error) {
+		console.error('Failed to save app lock flag', error);
+	}
+};
 const lockRandomBytes = (n: number) => ExpoCrypto.getRandomBytes(n);
 // Données de santé et de situation (liste : utils/sensitiveState.ts) : stockées
 // chiffrées via secureStorage, jamais dans le blob AsyncStorage en clair.
@@ -741,6 +761,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
 	// Le code de verrouillage est un secret : secureStorage, pas AsyncStorage.
 	const loadAppLock = React.useCallback(async (isActive: () => boolean = () => true) => {
+		const lockExists = await readLockExistsFlag();
 		const codeResult = await secureStorage.getItemResult(APP_LOCK_CODE_KEY);
 		const savedAttempts = await secureStorage.getItem(APP_LOCK_ATTEMPTS_KEY);
 
@@ -751,6 +772,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		setLockAttempts(parseAttemptState(savedAttempts));
 
 		if (codeResult.status === 'error') {
+			if (appLockStateOnReadError(lockExists) === 'open') {
+				// Aucun code n'a jamais été créé : rien à protéger, l'app s'ouvre.
+				setAppLockUnreadable(false);
+				setAppLockCodeState(null);
+				setIsAppLocked(false);
+				return false;
+			}
 			setAppLockUnreadable(true);
 			setIsAppLocked(true);
 			return false;
@@ -771,6 +799,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
 		if (!isActive()) {
 			return false;
+		}
+
+		// Installation antérieure au drapeau, ou drapeau désynchronisé :
+		// initialisé (ou corrigé) à chaque lecture réussie du trousseau.
+		if (lockExists !== Boolean(savedCode)) {
+			await writeLockExistsFlag(Boolean(savedCode));
 		}
 
 		setAppLockUnreadable(false);
@@ -1629,7 +1663,18 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		});
 	};
 
+	// Renvoie false si une clé du stockage sécurisé n'a pas pu être effacée
+	// (trousseau indisponible) : le reste de l'effacement est mené quand même.
 	const resetAppState = React.useCallback(async () => {
+		let complete = true;
+		const removeSecure = async (key: string) => {
+			try {
+				await secureStorage.removeItem(key);
+			} catch (error) {
+				complete = false;
+				console.error('Failed to remove secure item during reset', error);
+			}
+		};
 		// "Effacer mes données" doit couvrir toutes les traces locales, pas
 		// seulement l'état principal : suivi d'actions ("Votre prochain pas"),
 		// questions enregistrées, files d'attente et compteurs locaux.
@@ -1648,9 +1693,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			'saxalwer_community_message_queue',
 			POLICY_CONSENT_KEY,
 		]);
-		await secureStorage.removeItem(APP_LOCK_CODE_KEY);
-		await secureStorage.removeItem(APP_LOCK_ATTEMPTS_KEY);
-		await secureStorage.removeItem(SENSITIVE_STORAGE_KEY);
+		await removeSecure(APP_LOCK_CODE_KEY);
+		await removeSecure(APP_LOCK_ATTEMPTS_KEY);
+		await removeSecure(SENSITIVE_STORAGE_KEY);
+		// Plus de code : un trousseau illisible au prochain démarrage n'a plus
+		// rien à protéger.
+		await writeLockExistsFlag(false);
 		// Historique d'actions, questions, symptômes déclarés et file de
 		// suggestions vivent dans le stockage sécurisé (trousseau natif), que
 		// multiRemove ci-dessus n'atteint pas.
@@ -1671,7 +1719,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			'saxalwer_community_messages',
 			'saxalwer_community_message_queue',
 		]) {
-			await secureStorage.removeItem(key);
+			await removeSecure(key);
 		}
 		// Avant les appels réseau ci-dessous : un échec ne doit pas laisser
 		// l'ancien solde de graines en mémoire.
@@ -1690,7 +1738,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		// L'historique de conversation avec l'Assistant IA (app/chat.tsx) est
 		// aussi une trace personnelle : sans ce removeItem, "Effacer mes
 		// données" laissait les échanges du chat intacts.
-		await secureStorage.removeItem(CHAT_HISTORY_KEY);
+		await removeSecure(CHAT_HISTORY_KEY);
 		setAppLockCodeState(null);
 		setAppLockUnreadable(false);
 		setLockAttempts(NO_ATTEMPTS);
@@ -1703,6 +1751,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		setAppLockCodeState(null);
 		setIsAppLocked(false);
 		setAppLockReady(true);
+		return complete;
 	}, []);
 
 	// Fusionne les champs autorisés par parseBackupPayload dans l'état courant,
@@ -1825,6 +1874,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			},
 			setAppLockCode: async (code: string) => {
 				const hashed = hashLockCode(code, lockRandomBytes);
+				// Drapeau posé avant le code : en cas d'échec entre les deux, on
+				// reste du côté prudent (corrigé à la prochaine lecture réussie).
+				await writeLockExistsFlag(true);
 				try {
 					await secureStorage.setItem(APP_LOCK_CODE_KEY, hashed);
 				} catch (error) {
@@ -1839,6 +1891,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 				if (await checkLockCode(code)) {
 					try {
 						await secureStorage.removeItem(APP_LOCK_CODE_KEY);
+						await writeLockExistsFlag(false);
 					} catch (error) {
 						console.error('Failed to remove app lock code', error);
 					}

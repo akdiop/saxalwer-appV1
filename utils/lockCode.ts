@@ -154,3 +154,20 @@ export function parseAttemptState(raw: string | null): AttemptState {
   }
   return NO_ATTEMPTS;
 }
+
+/**
+ * Drapeau non secret « un code existe » ('true' / 'false'), en clair dans
+ * AsyncStorage, mis à jour à la création et à la suppression du code (et
+ * initialisé à la première lecture réussie du trousseau pour les
+ * installations existantes).
+ */
+export const APP_LOCK_EXISTS_KEY = 'saxalwer_app_lock_exists_v1';
+
+/**
+ * Trousseau illisible au démarrage : on ne peut pas relire le code. Sans
+ * code déclaré (false), rien à protéger, l'app s'ouvre ; avec code (true)
+ * ou drapeau inconnu (null, installation antérieure), elle reste verrouillée.
+ */
+export function appLockStateOnReadError(lockExists: boolean | null): 'open' | 'locked' {
+  return lockExists === false ? 'open' : 'locked';
+}
