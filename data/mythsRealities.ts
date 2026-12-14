@@ -18,7 +18,7 @@ export const MYTHS_REALITIES: MythOrRealityCard[] = [
 	{
 		id: 1,
 		category: 'Cycle & règles',
-		categoryWo: 'Weer & Fajar',
+		categoryWo: 'Weer & weer',
 		statementFr: 'On ne peut pas tomber enceinte pendant les règles.',
 		statementWo: 'Mënuma am doom ci diggante fajar.',
 		verdict: 'mythe',
@@ -97,7 +97,7 @@ export const MYTHS_REALITIES: MythOrRealityCard[] = [
 		explanationFr:
 			"C'est en général une transition progressive (périménopause) qui peut durer plusieurs années, avec des cycles qui s'espacent peu à peu avant de s'arrêter.",
 		explanationWo:
-			"Coppite gu ndank ndank la (périménopause) buy mën a yagg at yu bare, weer yi di yàgg diggante bi la ba ñu ne taxaw.",
+			"Coppite gu ndànk ndànk la (périménopause) buy mën a yàgg at yu bare, weer yi di yàgg diggante bi la ba ñu ne taxaw.",
 	},
 	{
 		id: 8,
@@ -133,7 +133,7 @@ export const MYTHS_REALITIES: MythOrRealityCard[] = [
 		explanationFr:
 			"L'endométriose peut toucher des femmes à tout âge de leur vie reproductive, qu'elles aient eu des enfants ou non. Le signe principal reste des douleurs marquées liées au cycle.",
 		explanationWo:
-			"Endométriose mën na am ci jigéen bu ne ci mboor-mag am doom, am doom walla amul. Xàmmiukaay bu njëkk mooy metit yu réy ci weer gi.",
+			"Endométriose mën na am ci jigéen bu ne ci mboor-mag am doom, am doom walla amul. Màndarga bu njëkk mooy metit yu réy ci weer gi.",
 	},
 	{
 		id: 11,
@@ -162,7 +162,7 @@ export const MYTHS_REALITIES: MythOrRealityCard[] = [
 	{
 		id: 13,
 		category: 'Grossesse',
-		categoryWo: 'Gatt',
+		categoryWo: 'Ëmb',
 		statementFr: 'Une femme enceinte doit manger pour deux.',
 		statementWo: 'Jigéen ju ëmb war na lekk ni ñaari nit.',
 		verdict: 'mythe',
@@ -174,19 +174,19 @@ export const MYTHS_REALITIES: MythOrRealityCard[] = [
 	{
 		id: 14,
 		category: 'Grossesse',
-		categoryWo: 'Gatt',
+		categoryWo: 'Ëmb',
 		statementFr: 'Les consultations prénatales sont utiles même quand tout va bien.',
 		statementWo: 'Consultations prénatales yi am nañu njariñ su lépp baaxee sax.',
 		verdict: 'realite',
 		explanationFr:
 			"Beaucoup de problèmes de grossesse (anémie, tension trop haute, infections) ne donnent pas de signes au début. Les consultations régulières permettent de les repérer tôt et de préparer l'accouchement.",
 		explanationWo:
-			"Jafe-jafe yu bare ci gatt (anémie, tension bu kawe, jangoro) duñu wone dara ci njëlbéen. Consultations yu toppante mën nañu leen gis ci teel te waajal wàcc gi.",
+			"Jafe-jafe yu bare ci ëmb (anémie, tension bu kawe, jangoro) duñu wone dara ci njëlbéen. Consultations yu toppante mën nañu leen gis ci teel te waajal wàcc gi.",
 	},
 	{
 		id: 15,
 		category: 'Grossesse',
-		categoryWo: 'Gatt',
+		categoryWo: 'Ëmb',
 		statementFr: "Pendant la grossesse, il faut éviter toute activité physique.",
 		statementWo: 'Ci diggante gatt, war nga bàyyi yëngu yépp.',
 		verdict: 'mythe',
@@ -277,7 +277,7 @@ export const MYTHS_REALITIES: MythOrRealityCard[] = [
 		explanationFr:
 			"Le préservatif, masculin ou féminin, est la seule méthode qui protège à la fois d'une grossesse et des infections sexuellement transmissibles, dont le VIH. On peut l'associer à une autre contraception.",
 		explanationWo:
-			"Préservatif, bu góor walla bu jigéen, mooy fexe kese buy aar ci gatt ak ci IST, ak VIH itam. Mën nga ko boole ak beneen contraception.",
+			"Préservatif, bu góor walla bu jigéen, mooy fexe kese buy aar ci ëmb ak ci IST, ak VIH itam. Mën nga ko boole ak beneen contraception.",
 	},
 	{
 		id: 23,
@@ -294,19 +294,19 @@ export const MYTHS_REALITIES: MythOrRealityCard[] = [
 	{
 		id: 24,
 		category: 'Cycle & règles',
-		categoryWo: 'Weer & Fajar',
+		categoryWo: 'Weer & weer',
 		statementFr: 'Un cycle normal dure toujours exactement 28 jours.',
 		statementWo: 'Weer bu baax dafay am 28 fan rekk.',
 		verdict: 'mythe',
 		explanationFr:
 			"Un cycle compris environ entre 21 et 35 jours est considéré comme normal chez l'adulte, et il peut varier d'un mois à l'autre. Ce qui doit alerter, ce sont des changements importants ou des saignements entre les règles.",
 		explanationWo:
-			"Weer bu am diggante 21 ak 35 fan, ñu ngi ko jàppe ni lu baax ci jigéen ju mag, te mën na soppiku weer ci weer. Li war a tiital mooy soppiku yu réy walla deret ci diggante fajar yi.",
+			"Weer bu am diggante 21 ak 35 fan, ñu ngi ko jàppe ni lu baax ci jigéen ju mag, te mën na soppiku weer ci weer. Li war a tiital mooy soppiku yu réy walla deret ci diggante weer yi.",
 	},
 	{
 		id: 25,
 		category: 'Cycle & règles',
-		categoryWo: 'Weer & Fajar',
+		categoryWo: 'Weer & weer',
 		statementFr: 'Pendant les règles, on peut se laver et bouger normalement.',
 		statementWo: 'Ci diggante fajar, mën nga sangu te yëngu ni nga baaxoo.',
 		verdict: 'realite',

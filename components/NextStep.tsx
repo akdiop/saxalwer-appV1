@@ -36,11 +36,11 @@ export default function NextStep({ onPress, wo = false }: NextStepProps) {
         </View>
         <View style={styles.content}>
           <Text style={styles.prepareTitle}>
-            {wo ? 'Waajal ab xayma' : 'Préparer une consultation'}
+            {wo ? 'Waajal ab consultation' : 'Préparer une consultation'}
           </Text>
           <Text style={styles.prepareSubtitle}>
             {wo
-              ? 'Sa laaj yi, sa jeexiit yi : lépp ci benn bérab.'
+              ? 'Say laaj ak say màndarga, pare nañu ngir rendez-vous bi.'
               : 'Tes questions et tes symptômes, prêts pour le rendez-vous.'}
           </Text>
         </View>
@@ -63,9 +63,9 @@ export default function NextStep({ onPress, wo = false }: NextStepProps) {
   const handlePress = async () => {
     if (isOrientation) {
       const confirmed = await confirmAction({
-        title: wo ? 'Dem nga seetlu ?' : 'Tu as consulté ?',
-        message: wo ? 'Bind ne jubluwaay bii jeex na ?' : 'Marquer cette orientation comme complétée ?',
-        confirmLabel: wo ? 'Waaw, dem naa seetlu' : "Oui, j'ai consulté",
+        title: wo ? 'Seetsi nga doktoor ?' : 'Tu as consulté ?',
+        message: wo ? 'Ndax nu bind ne jubbal bii mat na ?' : 'Marquer cette orientation comme complétée ?',
+        confirmLabel: wo ? 'Waaw, seetsi naa doktoor' : "Oui, j'ai consulté",
         cancelLabel: wo ? 'Ci kanam' : 'Plus tard',
       });
 
@@ -103,8 +103,8 @@ export default function NextStep({ onPress, wo = false }: NextStepProps) {
         />
         <Text style={styles.label}>
           {isOrientation
-            ? wo ? 'Jubluwaay bu jiitu' : 'Orientation prioritaire'
-            : wo ? 'Sa pas bu ci topp' : 'Ton prochain pas'}
+            ? wo ? 'Jubbal bu jiitu' : 'Orientation prioritaire'
+            : wo ? 'Sa jéego bu ci topp' : 'Ton prochain pas'}
         </Text>
       </View>
 

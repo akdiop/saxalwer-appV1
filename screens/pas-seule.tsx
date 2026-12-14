@@ -18,10 +18,10 @@ export default function PasSeuleScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content}>
-        <ScreenHeader title={wo ? 'Ndax maa ko am rekk ?' : 'Suis-je seule ?'} />
+        <ScreenHeader title={wo ? 'Ndax man kese laa ko am ?' : 'Suis-je seule ?'} />
         <Text style={styles.subtitle}>
           {wo
-            ? 'Am na lu bare lu jigéen ñi di dund te duñu ko wax. Tànnal li la soxal.'
+            ? 'Lu bare ci li jigéen ñi di dund dañu koy nëbb. Tànnal li la soxal.'
             : 'Beaucoup de choses vécues par les femmes restent tues. Choisis ce qui te concerne.'}
         </Text>
 
@@ -61,7 +61,7 @@ export default function PasSeuleScreen() {
         <View style={styles.helpCard}>
           <Text style={styles.helpText}>
             {wo
-              ? 'Bëgg nga waxtaan ak yeneen jigéen, ci sutura ? Espace discussion bi, walla benn Bajenu Gox, mën nañu la déglu.'
+              ? 'Bëgg nga waxtaan ak yeneen jigéen te kenn du xam ku nga doon ? Bérabu waxtaan bi walla ab Bajenu Gox mën nañu la déglu.'
               : "Envie d'échanger avec d'autres femmes, en restant anonyme ? L'espace discussion ou une Bajenu Gox peuvent t'écouter."}
           </Text>
           <View style={styles.row}>

@@ -33,19 +33,19 @@ function Fallback({ language, onRetry }: FallbackProps) {
 			<View style={styles.iconWrap}>
 				<Feather name="alert-triangle" size={28} color={COLORS.copper} />
 			</View>
-			<Text style={styles.title}>{wo ? 'Am na problème' : "Quelque chose s'est mal passé"}</Text>
+			<Text style={styles.title}>{wo ? 'Am na lu baaxul' : "Quelque chose s'est mal passé"}</Text>
 			<Text style={styles.body}>
 				{wo
-					? "Xew na erreur bu ñu waroon. Sa xibaar yi dañuy nekk fi ni mu meloon — jéemal reessayer walla dellu ci ker gi."
+					? "Am na njuumte gu ñu xaarul. Say xibaar yi, dara laalu leen : jéemaatal, walla dellu ci xëtu dalal bi."
 					: "Une erreur inattendue est survenue. Tes données restent intactes — réessaie, ou reviens à l'accueil."}
 			</Text>
 			<View style={styles.actions}>
 				<Pressable onPress={onRetry} style={styles.secondaryButton} accessibilityRole="button">
-					<Text style={styles.secondaryButtonText}>{wo ? 'Reessayer' : 'Réessayer'}</Text>
+					<Text style={styles.secondaryButtonText}>{wo ? 'Jéemaat' : 'Réessayer'}</Text>
 				</Pressable>
 				<Pressable onPress={handleGoHome} style={styles.primaryButton} accessibilityRole="button">
 					<Feather name="home" size={16} color={COLORS.white} />
-					<Text style={styles.primaryButtonText}>{wo ? 'Dellu ci ker gi' : "Retour à l'accueil"}</Text>
+					<Text style={styles.primaryButtonText}>{wo ? 'Dellu ci dalal bi' : "Retour à l'accueil"}</Text>
 				</Pressable>
 			</View>
 		</View>

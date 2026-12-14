@@ -74,7 +74,7 @@ const QUICK_ACTIONS: {
     route: '/ressources?focus=consultation',
     icon: 'clipboard-outline',
     labelFr: 'Préparer ma consultation',
-    labelWo: 'Waajal consultation bi',
+    labelWo: 'Waajal sama consultation',
   },
   {
     route: '/journal',
@@ -86,7 +86,7 @@ const QUICK_ACTIONS: {
     route: '/calendrier',
     icon: 'calendar-outline',
     labelFr: 'Prendre un rendez-vous',
-    labelWo: 'Jël rendez-vous',
+    labelWo: 'Jël ab rendez-vous',
   },
 ];
 
@@ -562,16 +562,16 @@ const detectCrisisIntent = (text: string): CrisisKind | null => {
 const CRISIS_MESSAGES: Record<CrisisKind, { fr: string; wo: string }> = {
   suicide: {
     fr: `Merci de m'avoir confié ça — c'est courageux, et je veux que tu saches que ta vie compte. Ce que tu ressens en ce moment est très lourd, mais tu n'as pas à le porter seule, et cela peut s'apaiser avec de l'aide.\n\nSi tu penses à te faire du mal, parle à quelqu'un maintenant : une personne de confiance près de toi, ou un service d'aide.\n• SAMU (urgences médicales) : ${SENEGAL_EMERGENCY.samu}\n• Danger immédiat : ${SENEGAL_EMERGENCY.police} (police), ou va aux urgences les plus proches.\n\nJe reste là. Si tu veux, dis-moi ce qui pèse le plus en ce moment — sans jugement.`,
-    wo: `Jërëjëf ci sa wóolu ma — fit la, te bëgg naa nga xam ne sa dund am na solo. Li ngay yëg léegi dafa diis lool, waaye doo ko yenu sa bopp, te man na dal ak ndimbal.\n\nSu fekkee dangay xalaat a def sa bopp lu bon, wax ak kenn léegi : nit ku la wóolu, walla benn service ndimbal.\n• SAMU (urgences) : ${SENEGAL_EMERGENCY.samu}\n• Su am risku bu tar : ${SENEGAL_EMERGENCY.police} (alkaati), walla dem urgences yi gën a jege.\n\nMaa ngi fi ak yow. Soo bëggee, wax ma lu la gën a diisal léegi — du ma la àtte.`,
+    wo: `Jërëjëf ci li nga ma wóolu ba wax ma ko, fit la, te bëgg naa nga xam ne sa dund am na solo. Li ngay yëg léegi diis na lool, waaye warula yenu sa bopp rekk, te mën na woyofal su am ndimbal.\n\nSu fekkee dangay xalaat a gaañ sa bopp, waxal ak kenn léegi : nit ku la jege te nga wóolu, walla ab bérébu ndimbal.\n• SAMU (urgences) : ${SENEGAL_EMERGENCY.samu}\n• Su fekkee musiba la léegi : ${SENEGAL_EMERGENCY.police} (alkaati), walla dem ci urgences yi la gën a jege.\n\nMaa ngi fi. Soo bëggee, wax ma li la gën a diisal léegi, du ma la àtte.`,
   },
   violence: {
     fr: `Ce que tu vis n'est pas ta faute, et tu as le droit d'être protégée, soignée et écoutée. Merci de ta confiance — ici, c'est confidentiel.\n\nSi tu es en danger immédiat, mets-toi en lieu sûr et appelle le ${SENEGAL_EMERGENCY.police} (police) ou le ${SENEGAL_EMERGENCY.samu} (SAMU).\n\nPour être accompagnée — soins, écoute, tes droits — tu peux te tourner vers une structure de santé ou une association de soutien aux femmes. Je peux t'aider à trouver un lieu près de toi.\n\nTu n'as pas à tout décider maintenant, ni à tout raconter d'un coup. Dis-moi seulement comment je peux t'aider.`,
-    wo: `Li ngay dund du sa tooñ, te am nga yelleef ci nga aar la, faj la te déglu la. Jërëjëf ci sa wóolu — fii, sutura la.\n\nSu fekkee am nga risku bu tar léegi, dem fu wóor te woo ${SENEGAL_EMERGENCY.police} (alkaati) walla ${SENEGAL_EMERGENCY.samu} (SAMU).\n\nNgir ñu dimbali la — faj, déglu, sa yelleef — man nga jëm ci benn ker wu jamm walla benn mbootaay bu dimbali jigéen. Man naa la dimbali gis fu jege ci yow.\n\nDoo war a dogal lépp léegi, doo war a wax lépp benn yoon. Wax ma rekk naka laa la mën a dimbali.`,
+    wo: `Li ngay dund du sa tooñ, te am nga sañ-sañu ñu aar la, faj la te déglu la. Jërëjëf ci sa kóolute : fii, sutura la.\n\nSu fekkee yaa ngi ci musiba léegi, demal fu wóor te woo ${SENEGAL_EMERGENCY.police} (alkaati) walla ${SENEGAL_EMERGENCY.samu} (SAMU).\n\nNgir ñu ànd ak yaw (faju, déglu, say sañ-sañ), mën nga dem ci ab bérébu faju walla ab mbootaay buy jàppale jigéen ñi. Mën naa la dimbali nga gis bérab bu la jege.\n\nWarula dogal lépp léegi, walla wax lépp benn yoon. Wax ma rekk naka laa la man a dimbalee.`,
   },
   // Nature de la détresse inconnue : message rassurant et numéros d'urgence.
   ambiguous: {
     fr: `Je suis là. Dis-m'en un peu plus si tu peux, pour que je t'aide au mieux — il n'y a pas de mauvaise façon de le faire.\n\nSi c'est urgent maintenant : SAMU ${SENEGAL_EMERGENCY.samu}, Police ${SENEGAL_EMERGENCY.police}. Tu peux aussi te rapprocher d'une Bajenu Gox ou du centre de santé le plus proche.\n\nPrends le temps qu'il te faut, je reste avec toi.`,
-    wo: `Maa ngi fi ak yow. Wax ma lu doy ci li ngay dund, ngir man naa la dimbali ci jamu — amul yoon bu bon ngir wax ko.\n\nSu fekkee urgence la léegi : SAMU ${SENEGAL_EMERGENCY.samu}, Alkaati ${SENEGAL_EMERGENCY.police}. Man nga jëm itam ci benn Bajenu Gox walla dëkk santé bi gën a jege.\n\nJël waxtu wi la soxla, maa ngi fi ak yow.`,
+    wo: `Maa ngi fi ak yaw. Su ko manee, gën ma koy leeral, ngir ma man la dimbali bu baax : amul anam gu bon ngir wax ko.\n\nSu fekkee lu jamp la léegi : SAMU ${SENEGAL_EMERGENCY.samu}, Alkaati ${SENEGAL_EMERGENCY.police}. Mën nga itam jegesi ab Bajenu Gox walla bérébu faju bi la gën a jege.\n\nJëlal diir bi nga soxla, maa ngi fi ak yaw.`,
   },
 };
 
@@ -579,7 +579,7 @@ const CRISIS_MESSAGES: Record<CrisisKind, { fr: string; wo: string }> = {
 // interdit d'inventer des numéros, on ajoute donc ceux du parcours de crise.
 const EMERGENCY_ESCALATION_SUFFIX = {
   fr: `Si c'est une urgence maintenant : SAMU ${SENEGAL_EMERGENCY.samu}, Police ${SENEGAL_EMERGENCY.police}. Tu peux aussi te rapprocher d'une Bajenu Gox ou du centre de santé le plus proche.`,
-  wo: `Su fekkee urgence la léegi : SAMU ${SENEGAL_EMERGENCY.samu}, Alkaati ${SENEGAL_EMERGENCY.police}. Man nga jëm itam ci benn Bajenu Gox walla dëkk santé bi gën a jege.`,
+  wo: `Su fekkee lu jamp la léegi : SAMU ${SENEGAL_EMERGENCY.samu}, Alkaati ${SENEGAL_EMERGENCY.police}. Mën nga itam jegesi ab Bajenu Gox walla bérébu faju bi la gën a jege.`,
 };
 
 const KEYWORD_MAP: Record<string, number[]> = {
@@ -672,55 +672,55 @@ const KEYWORD_MAP: Record<string, number[]> = {
 const BRIEF_RESPONSES: Record<number, { fr: string; wo: string }> = {
   1: {
     fr: "La contraception, c'est un choix personnel. Pilule, implant, DIU, préservatif, méthodes naturelles : chacune a ses avantages.",
-    wo: 'Contraception moo di tannal bu dal ci sa yaram. Pilule, implant, DIU, preservatif, methodes naturelles.',
+    wo: 'Contraception, sa tànnéef la. Pilule, implant, DIU, préservatif, méthodes naturelles : bépp benn am na njariñam.',
   },
   2: {
     fr: "Un bon suivi prénatal, une alimentation équilibrée et un soutien émotionnel sont essentiels.",
-    wo: 'Suivi prenatal bu baax, lekk bu sell ak ndimbal dagnuy am solo.',
+    wo: 'Saytu bu baax laata wasin (suivi prénatal), lekk gu dëppoo ak ndimbal ci xel, am nañu solo lool.',
   },
   3: {
     fr: "L'ovulation survient généralement 14 jours avant les règles. Glaire claire, légère douleur au bas-ventre.",
-    wo: 'Ovulation dafay am ci fukk ak nent fan balaa regles yi.',
+    wo: 'Ovulation dafay faral a am 14 fan laata weer wi di ñëw. Màndarga yi : ndox mu leer mu jóge ci bérab bu nëbbu, tuuti metit ci suufu biir.',
   },
   4: {
     fr: "Le dépistage régulier est essentiel : beaucoup d'IST sont silencieuses mais traitables.",
-    wo: 'Depistage bu siiw am na solo : IST yu bari danyu siiw waaye men nanu ko faj.',
+    wo: 'Dépistage bu nga def saa su ne am na solo lool : IST yu bari duñu wone dara, waaye mën nañu leen faj.',
   },
   5: {
     fr: "L'endométriose touche environ 1 femme sur 10. Un diagnostic précoce permet une meilleure prise en charge.",
-    wo: 'Endometriose dafay am ci 1 jigeen ci 10. Diagnostic bu gaaw dafay dimbali.',
+    wo: 'Endométriose dafay laal lu tollu ci 1 jigéen ci 10. Bu ñu ko gisee teel, mën nañu ko gën a topptoo.',
   },
   6: {
     fr: "Le SMOP (nouveau nom du SOPK) peut provoquer des cycles irréguliers, de l'acné, et parfois une prise de poids. C'est traitable.",
-    wo: 'SMOP (tur wu bees wu SOPK) men na def cycles yuy yees, acne, ak epp ci tolluwaayu yaram.',
+    wo: 'SMOP (turu SOPK bu bees bi) mën na tax weer wi jubadi, ay bitig (acné) feeñ, te yenn saa yaram wi diis. Mën nañu ko faj.',
   },
   7: {
     fr: "Les changements d'humeur, la fatigue et les défis de l'allaitement sont normaux. Prends soin de toi.",
-    wo: 'Humeur buy soppi, nuul ak jafe-jafe ci allaitement dagnu normal.',
+    wo: 'Soppiku ci sa xol, sonn ak jafe-jafe ci nàmpal, normal lañu. Toppatool sa bopp.',
   },
   8: {
     fr: 'La ménopause est une transition naturelle. Des solutions existent pour chaque symptôme.',
-    wo: 'Menopause mooy waxtu bu yaram bi di soppi, du feebar. Am na solution ci lepp.',
+    wo: 'Ménopause, coppite gu yaram wi di jaar la, du feebar. Am na pexe ngir bépp màndarga.',
   },
   9: {
     fr: "L'infertilité touche femmes et hommes. La PMA offre des solutions.",
-    wo: 'Infertilite dafa am ci jigeen ak goor. PMA am na solutions.',
+    wo: 'Ñàkk doom (infertilité) mën na laal jigéen ak góor. PMA am na ay pexe.',
   },
   10: {
     fr: 'Les maladies chroniques nécessitent un suivi spécifique pendant la vie reproductive.',
-    wo: 'Feebar yu gudd soxla na suivi bu baax ci sa dund.',
+    wo: 'Feebar yu yàgg yi soxla nañu saytu bu leer ci diirub jur.',
   },
   11: {
     fr: 'Le cancer du col est presque entièrement évitable grâce au dépistage et à la vaccination HPV.',
-    wo: 'Cancer col uterus men nanu ko jiitu ci depistage ak vaccination HPV.',
+    wo: 'Cancer col de l’utérus, daanaka mën nañu koo moytu lépp ak dépistage ak ñaq bu HPV (vaccin).',
   },
   12: {
     fr: "L'autopalpation mensuelle et la mammographie régulière sauvent des vies.",
-    wo: 'Autopalpation ci weer wu nekk ak mammographie dagnuy musal dund.',
+    wo: 'Seetlu sa ween ci sa loxo weer wu nekk (autopalpation) ak mammographie saa su ne, dañuy musal ay dund.',
   },
   13: {
     fr: 'Consulte rapidement si tu remarques des saignements inhabituels ou douleurs persistantes.',
-    wo: 'Dem tabax bu gaaw bu gisee saignement wala douleur bu yagg.',
+    wo: 'Seetil doktoor bu gaaw soo gisee deret bu wuute ak bu baax walla metit bu yàgg.',
   },
 };
 
@@ -730,11 +730,11 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
   {
     id: 'fievre',
     labelFr: 'la fièvre',
-    labelWo: 'fièvre bi',
+    labelWo: 'tàngoor bi (fièvre)',
     leadFr:
       "Je comprends, la fièvre peut inquiéter. C'est souvent le signe que ton corps combat quelque chose, et dans bien des cas ça reste bénin et passager. Pour t'orienter au mieux, j'ai juste besoin d'un repère :",
     leadWo:
-      "Dégg naa la. Fièvre man na la jaaxal, waaye ci lu bari yaram wi mooy xeex feebar rekk te du lu réy. Ngir ma gëna la wër, damaa soxla benn repère rekk :",
+      "Dégg naa la. Fièvre mën na la jaaxal, waaye ci lu bari yaram wi dafay xeex ab feebar rekk, te du lu réy. Ngir ma gën a jubbal la, soxla naa benn xibaar rekk :",
     trigger: /\b(fièvre|fievre|frissons?)\b/i,
     // Question purement informative (« à partir de quelle température doit-on
     // s'inquiéter ? ») → réponse conversationnelle directe, pas le
@@ -747,9 +747,9 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
       'Depuis combien de temps as-tu cette fièvre ?',
     ],
     questionsWo: [
-      'Xam nga sa température ? Ndax dafa xóot (38°C walla ëpp) ?',
-      'Am nga itam metit ci biir walla pertes yu bees ?',
-      'Ndax yagg na fièvre bi ?',
+      'Natt nga sa tàngoor ? Ndax yéeg na (38°C walla lu ko ëpp) ?',
+      'Ndax am nga itam metit ci suufu biir walla ay ndox (pertes) yu wuute ak yu baax ?',
+      'Ay fan ñaata nga am tàngoor bi ?',
     ],
     detectors: [
       /\b(3[7-9]|4[0-2])(?:[.,]\d)?\s*°?c?\b|fièvre\s*(légère|élevée|haute|forte)/i,
@@ -758,8 +758,8 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     ],
     quickReplies: [
       [
-        { fr: 'Oui, 38°C ou plus', wo: 'Waaw, 38°C walla ëpp' },
-        { fr: 'Non, moins de 38°C', wo: 'Déedéet, dees 38°C' },
+        { fr: 'Oui, 38°C ou plus', wo: 'Waaw, 38°C walla lu ko ëpp' },
+        { fr: 'Non, moins de 38°C', wo: 'Déedéet, mu yées 38°C' },
         { fr: "Je n'ai pas mesuré", wo: 'Nattuma ko' },
       ],
       null,
@@ -774,11 +774,11 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
   {
     id: 'dyspareunie',
     labelFr: 'les douleurs pendant les rapports',
-    labelWo: 'metit ci jëkkër',
+    labelWo: 'metit ci jamono séy',
     leadFr:
       "Merci de m'en parler, ce n'est pas toujours facile à aborder. Des douleurs pendant les rapports sont fréquentes et ont souvent une cause simple qu'on peut soulager. Pour mieux cerner :",
     leadWo:
-      "Jërëjëf ci sa wax ji, du lu yomb a wax. Metit ci jëkkër dafa bari te ci lu bari am na lu ko waral lu yomb a faj. Ngir ma gëna xam :",
+      "Jërëjëf ci li nga ma ko wax, du lu yomb a wax. Metit ci jamono séy dafa bari, te li ko waral lu yomb a woyofal la ci lu bari. Ngir ma gën a xam :",
     trigger: /\b(dyspareunie|pénétration|penetration|rapports?.*douleur|douleur.*rapports?|mal.*pendant.*rapports?)\b/i,
     informationalGuard: buildInfoGuard("causes?\\s+d[eu']"),
     problemSignal: FIRST_PERSON_SYMPTOM,
@@ -788,9 +788,9 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
       'As-tu des saignements après les rapports ?',
     ],
     questionsWo: [
-      "Metit bi mu nekk ci ubbeeku (tàng) walla ci biir bu xóot ?",
-      'Am nga itam pertes yu am semm bu bees walla yiir ?',
-      'Am nga saignement ginnaaw jëkkër ?',
+      "Ndax metit bi ci bunt bi la (mu ngi lakk), walla ci biir bu xóot ?",
+      'Ndax am nga itam ay ndox (pertes) yu am xet gu wuute walla yiir ?',
+      'Ndax deret day génn ginnaaw séy ?',
     ],
     detectors: [
       /\b(entrée|superficiel(?:le)?|brûlure|profond(?:e)?)\b/i,
@@ -799,7 +799,7 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     ],
     quickReplies: [
       [
-        { fr: "À l'entrée (brûlure)", wo: 'Ci ubbeeku (tàng)' },
+        { fr: "À l'entrée (brûlure)", wo: 'Ci bunt bi (mu ngi lakk)' },
         { fr: 'Plus profonde', wo: 'Ci biir bu xóot' },
       ],
       null,
@@ -818,7 +818,7 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     leadFr:
       "Pas de panique, on va regarder ça ensemble. Selon qu'il s'agit d'un oubli ou d'effets que tu ressens, la conduite à tenir n'est pas la même. Dis-moi simplement :",
     leadWo:
-      "Bul tiit, dinanu ko xool ndaw. Su fekkee fàtte walla effets yu ngay yëg, li ngay def du benn. Wax ma rekk :",
+      "Bul tiit, dinanu ko xool ànd. Ndax fàtte nga la, walla ay effets nga yëg : li ngay def du benn. Wax ma rekk :",
     trigger: /\b(pilule|contraceptifs?|contraception)\b/i,
     // « Quelles sont les méthodes de contraception ? » est une demande
     // d'information, pas un problème à trier : sans signal de problème
@@ -831,9 +831,9 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
       "Si ce sont des effets : as-tu une douleur à la poitrine, un essoufflement, ou une douleur/gonflement d'une jambe ?",
     ],
     questionsWo: [
-      'Ndax fàtte nga sa pilule, walla am nga effets bu ko jël ?',
-      'Su fekkee fàtte : naata waxtu walla bés yagg, te am nga rapport bu amul protection ginnaaw ?',
-      'Su fekkee effets : am nga metit ci dënn, ñàkk souffle, walla metit/yokk ci tànk ?',
+      'Ndax fàtte nga sa pilule, walla am nga ay effets ci li nga koy jël ?',
+      'Su fekkee fàtte nga : ñaata waxtu walla ñaata fan nga ci yéex, te ndax séy nga te aaru ci ginnaaw gi ?',
+      'Su fekkee ay effets la : ndax am nga metit ci dënn, sa noyyi gàtt na, walla metit/newi ci benn tànk ?',
     ],
     detectors: [
       /\b(oubli|oublié|effets?)\b/i,
@@ -849,8 +849,8 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
       [
         // Le libellé « poitrine » fait exprès partie du texte : c'est lui que
         // severePattern détecte pour escalader vers la pathologie grave.
-        { fr: 'Oui (poitrine, souffle ou jambe)', wo: 'Waaw (dënn, souffle walla tànk)' },
-        { fr: 'Non, aucun de ces signes', wo: 'Déedéet, kenn ci yii' },
+        { fr: 'Oui (poitrine, souffle ou jambe)', wo: 'Waaw (dënn, noyyi walla tànk)' },
+        { fr: 'Non, aucun de ces signes', wo: 'Déedéet, benn ci màndarga yii amul' },
       ],
     ],
     severePattern: /\b(poitrine|essoufflement|jambe|gonflement)\b|non\s*protégé|sans\s*protection/i,
@@ -866,7 +866,7 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     leadFr:
       "Je comprends que ce soit gênant. Une douleur peut venir de tes règles, de l'ovulation, d'une tension ou d'une infection — souvent c'est passager et sans gravité. Pour t'aider à y voir clair :",
     leadWo:
-      "Dégg naa ne dafa la sonal. Metit man na jóge ci say règles, ci ovulation, ci tension walla ci infection — ci lu bari day wéy rekk te du lu réy. Ngir ma la dimbal :",
+      "Dégg naa ne dafa la sonal. Metit mën na jóge ci sa weer, ci ovulation, ci tension walla ci infection, te ci lu bari day jàll rekk te du lu réy. Ngir ma dimbali la nga gis leer :",
     // Pluriels inclus ; metti/metit/mettit : graphies wolof courantes de « douleur ».
     trigger: /\b(douleurs?|mal|maux|crampes?|metti|metit|mettit|yoor)\b/i,
     // Trigger très large : le guard écarte les questions générales sur les causes.
@@ -878,9 +878,9 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
       "Sur une échelle de 1 à 5, comment évaluerais-tu l'intensité ?",
     ],
     questionsWo: [
-      'Fan la douleur bi nekk ? (biir, poitrine, ginnaaw, bopp...)',
-      'Ndax yagg na la ?',
-      'Ci 1 ba 5, naka la ?',
+      'Fan nga yëg metit bi ? (suufu biir, dënn, ginnaaw, bopp...)',
+      'Ñaata fan nga am metit yi ?',
+      'Ci 1 ba 5, ban dayo nga ko jox ?',
     ],
     detectors: [
       /\b(bas-ventre|ventre|poitrine|dos|tête|ovaire|pelvis|bassin)\b/i,
@@ -896,7 +896,7 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
       ],
       [
         { fr: "Depuis aujourd'hui", wo: 'Tey la tàmbali' },
-        { fr: 'Depuis quelques jours', wo: 'Ay fan la' },
+        { fr: 'Depuis quelques jours', wo: 'Am na ay fan' },
         { fr: "Depuis plus d'une semaine", wo: 'Lu ëpp ayubés' },
         { fr: "Depuis plus d'un mois", wo: 'Lu ëpp weer' },
       ],
@@ -905,7 +905,7 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
         { fr: '2 sur 5', wo: '2 ci 5' },
         { fr: '3 sur 5', wo: '3 ci 5' },
         { fr: '4 sur 5', wo: '4 ci 5' },
-        { fr: '5 sur 5 (insupportable)', wo: '5 ci 5 (metti lool)' },
+        { fr: '5 sur 5 (insupportable)', wo: '5 ci 5 (mënuma koo muñ)' },
       ],
     ],
     // L'échelle n'escalade que sur 4/5 ou 5/5 explicites — l'ancien
@@ -919,11 +919,11 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
   {
     id: 'saignements',
     labelFr: 'les saignements',
-    labelWo: 'saignement yi',
+    labelWo: 'deret yi',
     leadFr:
       "Merci de me le signaler. Un saignement peut être tout à fait normal (règles, ovulation) ou mériter un avis selon le moment où il survient et son abondance. Pour mieux comprendre :",
     leadWo:
-      "Jërëjëf ci sa wax. Saignement man na doon normal (règles, ovulation) walla soxla xalaat, ci li mu tolloo ak kañ la ñëw. Ngir ma gëna xam :",
+      "Jërëjëf ci li nga ma ko wax. Deret mën na doon lu normal (weer, ovulation), walla soxla nga laaj doktoor, aju ci kañ la ñëw ak ni mu bare. Ngir ma gën a xam :",
     // Pas de « pertes » : seul, le mot désigne des pertes vaginales (flux
     // démangeaison/pertes). deret = « sang » en wolof.
     trigger: /\b(saignements?|saigne|saigner|sang|deret|hémorragies?|taches?|bleeding)\b/i,
@@ -935,9 +935,9 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
       'Depuis combien de temps cela dure-t-il ?',
     ],
     questionsWo: [
-      'Ndax saignement bi di nekk biir sa regles wala ci biti ?',
-      'Ban couleur la ? (xonq, socolaat, rose)',
-      'Yagg na naata bes ?',
+      'Ndax deret bi dafay génn te du jamonoy sa weer ?',
+      'Ban melo la am ? (xonq bu leer, soocolaa, rose)',
+      'Ñaata fan la am ?',
     ],
     detectors: [
       /\b(pendant|hors|en\s*dehors|entre\s*les\s*règles|avant\s*les\s*règles|après\s*les\s*règles|règles)\b/i,
@@ -946,12 +946,12 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     ],
     quickReplies: [
       [
-        { fr: 'Pendant mes règles', wo: 'Ci sama règles' },
-        { fr: 'En dehors de mes règles', wo: 'Ci biti sama règles' },
+        { fr: 'Pendant mes règles', wo: 'Ci sama jamonoy weer' },
+        { fr: 'En dehors de mes règles', wo: 'Te du sama jamonoy weer' },
       ],
       [
         { fr: 'Rouge vif', wo: 'Xonq bu leer' },
-        { fr: 'Brun', wo: 'Socolaat' },
+        { fr: 'Brun', wo: 'Soocolaa (brun)' },
         { fr: 'Rose', wo: 'Rose' },
       ],
       null,
@@ -965,11 +965,11 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
   {
     id: 'pertes',
     labelFr: 'les pertes ou démangeaisons',
-    labelWo: 'pertes walla yiir',
+    labelWo: 'ndox yi (pertes) walla yiir',
     leadFr:
       "C'est une gêne très courante, tu n'as pas à en avoir honte. Les pertes changent naturellement au fil du cycle, mais certaines (odeur, couleur inhabituelle, démangeaisons) méritent qu'on y prête attention. Précise-moi :",
     leadWo:
-      "Lii dafa bari, bul ci rus. Pertes yi dañuy soppiku ci cycle bi, waaye yenn (semm, couleur bu bees, yiir) dañu soxla teg-yëg. Wax ma :",
+      "Lii dafa bari lool, bul ci rus. Ndox yi (pertes) dañuy soppiku ci cycle bi, waaye yenn yi (xet, melo bu wuute, yiir) war nañu tax nga teey. Leeral ma :",
     // yiir/ñaxtu/naxtu : mots wolof pour « démangeaison » déjà utilisés dans
     // ce flux (labelWo) et dans le contenu éducatif de l'appli.
     trigger: /\b(démangeaisons?|brûlures?|pertes?|odeurs?|gratte|irritations?|mycoses?|yiir|ñaxtu|naxtu)\b/i,
@@ -981,9 +981,9 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
       'Depuis quand ressens-tu ces symptômes ?',
     ],
     questionsWo: [
-      'Fan la ? (zone intime, vulve, vagin)',
-      'Am nga pertes yu bees (couleur, semm) ?',
-      'Ndax yagg na la ?',
+      'Fan lay nekk ? (bérab bu nëbbu bi, vulve, vagin)',
+      'Ndax am nga ay ndox (pertes) yu wuute (melo, xet) ?',
+      'Ndax yàgg na la ?',
     ],
     detectors: [
       /\b(vulve|vagin|zone\s*intime|intime)\b/i,
@@ -999,11 +999,11 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
   {
     id: 'retard-regles',
     labelFr: 'le retard de règles',
-    labelWo: 'retard u règles',
+    labelWo: 'weer wu yéex',
     leadFr:
       "Je comprends que l'attente soit stressante. Un retard de règles peut avoir plein de causes : stress, fatigue, voyage, changement de poids ou d'alimentation, ou une grossesse. Rien n'est sûr à ce stade. Pour t'aider :",
     leadWo:
-      "Dégg naa ne xaar bi man na la jaaxal. Retard u règles man na am ay causes yu bari : stress, sonn, tukki, coppite ci poids walla lekk, walla ëmb. Dara wóorul ba leegi. Ngir ma la dimbal :",
+      "Dégg naa ne xaar bi mën na la jaaxal. Weer wu yéex mën na am ay sabab yu bari : stress, sonn, tukki, coppite ci sa diis walla sa lekk, walla ëmb. Dara wóorul ba léegi. Ngir dimbali la :",
     trigger: /\b(retards?|règles.*pas|ñàkk.*règles|pas.*règles|absences?|aménorrhée)\b/i,
     informationalGuard: buildInfoGuard("causes?\\s+d[eu']"),
     problemSignal: FIRST_PERSON_SYMPTOM,
@@ -1013,9 +1013,9 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
       "Ressens-tu d'autres symptômes ? (nausées, fatigue, seins sensibles)",
     ],
     questionsWo: [
-      'Naata weer la naakk regles ?',
-      'Am nga rapports sexuels bu naakk protection ?',
-      'Am na lu la di am ? (nausee, nuul, sein buy metti)',
+      'Ñaata fan la sa weer yéex ?',
+      'Ndax séy nga te aaru ci jamono yii ?',
+      'Ndax am nga yeneen màndarga ? (xel mi di gaxx, sonn, ween yu metti)',
     ],
     detectors: [
       /\b(\d+\s*(jour|jours|semaine|semaines|mois)|depuis)\b/i,
@@ -1031,7 +1031,7 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
   {
     id: 'conception',
     labelFr: 'le projet de grossesse',
-    labelWo: 'xalaat u ëmb',
+    labelWo: 'yéeney ëmb',
     // Désir d'enfant (« j'essaie de tomber enceinte », « avoir un doom »…).
     // Pas de \b devant « essa… » pour accepter « jessaie ».
     trigger: /\b(?:infertilit[ée]|infertile)\b|essa(?:ie|ye)\w*.*(?:enceinte|b[ée]b[ée]|enfant|doom)|arrive\s+pas.*enceinte|tomber\s+enceinte/i,
@@ -1047,9 +1047,9 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
       'As-tu déjà eu des IST ou des douleurs pelviennes par le passé ?',
     ],
     questionsWo: [
-      'Naata weer ngeen di jéem am doom ?',
-      'Ndax say cycles yi dañuy regular ?',
-      'Am nga mas am IST walla metit pelvienne ba tay ?',
+      'Ñaata weer ngeen di wut doom ?',
+      'Ndax sa weer day jub (cycle régulier) ?',
+      'Ndax mas nga am IST walla metit ci suufu biir (pelvis) ?',
     ],
     detectors: [
       /\b(\d+\s*(mois|an|ans))\b/i,
@@ -1059,8 +1059,8 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     quickReplies: [
       null,
       [
-        { fr: 'Cycles réguliers', wo: 'Cycles yu regular' },
-        { fr: 'Cycles irréguliers', wo: 'Cycles yu dul regular' },
+        { fr: 'Cycles réguliers', wo: 'Weer wu jub (cycles réguliers)' },
+        { fr: 'Cycles irréguliers', wo: 'Weer wu jubadi (cycles irréguliers)' },
       ],
       null,
     ],
@@ -1075,11 +1075,11 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
   {
     id: 'nausees',
     labelFr: 'les nausées',
-    labelWo: 'nausées yi',
+    labelWo: 'xel mu gaxx (nausées)',
     leadFr:
       "Les nausées sont épuisantes, je comprends. Elles sont fréquentes en début de grossesse, mais aussi liées à la digestion, au stress ou à la fatigue. Pour t'orienter au mieux :",
     leadWo:
-      "Nausées yi dañuy sonal, dégg naa la. Dañu bari ci njàlbéenu ëmb waaye it man nañu jóge ci digestion, stress walla sonn. Ngir ma gëna la wër :",
+      "Xel mu gaxx dafay sonal lool, dégg naa la. Dafa bari ci tàmbalig ëmb, waaye mën na itam jóge ci lekk gi, stress walla sonn. Ngir ma gën a jubbal la :",
     // tuuru : mot wolof pour « vomir », déjà utilisé dans les quickReplies et
     // severePattern de ce flux mais absent de son trigger jusqu'ici.
     trigger: /\b(nausées?|vomissements?|vomis|vomir|tuuru)\b/i,
@@ -1091,9 +1091,9 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
       'As-tu perdu du poids récemment ou urines-tu très peu ?',
     ],
     questionsWo: [
-      'Ndax dangay xalaat ne dangaa ëmb, walla xam nga ko ?',
-      'Mën nga naan ndox te dëkk ko, walla dangay tuuru lépp ?',
-      'Wàññiku nga diggante bii walla ñàkk nga pisu ?',
+      'Ndax yaa ngi xalaat ne yaa ngi ëmb, walla xam nga ne yaa ngi ëmb ?',
+      'Ndax mën nga naan ndox te mu des, walla lépp ngay waccu ?',
+      'Ndax wàññiku nga diis ci jamono yii walla dangay saw lu néew lool ?',
     ],
     detectors: [
       /\b(enceinte|grossesse|test\s*positif)\b/i,
@@ -1103,8 +1103,8 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     quickReplies: [
       null,
       [
-        { fr: "J'arrive à garder l'eau", wo: 'Mën naa dëkk ndox mi' },
-        { fr: 'Je vomis tout', wo: 'Dama tuuru lépp' },
+        { fr: "J'arrive à garder l'eau", wo: 'Man naa naan ndox te mu des' },
+        { fr: 'Je vomis tout', wo: 'Lépp laay waccu' },
       ],
       null,
     ],
@@ -1118,11 +1118,11 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
   {
     id: 'menopause',
     labelFr: 'la ménopause',
-    labelWo: 'ménopause bi',
+    labelWo: 'ménopause',
     leadFr:
       "Ces changements font partie d'une transition naturelle, tu n'as rien fait de mal. Et il existe des solutions concrètes pour chaque inconfort. Pour te conseiller au mieux :",
     leadWo:
-      "Coppite yii ci yoonu jamono bu yaram bi la bokk, defoo dara bu bon. Te am na solutions yu wóor ci jafe-jafe bu nekk. Ngir ma la digal bu baax :",
+      "Coppite yii, ci yoonu yaram wi lañu bokk, defoo dara lu bon. Te am na ay pexe yu leer ngir bépp jafe-jafe. Ngir ma man la digal bu baax :",
     trigger: /\b(bouffées?|chaleurs?|sueurs?|insomnies?|sécheresses?|ménopause|50|45)\b/i,
     // Questions informatives (« quels traitements ? », « comment soulager ? ») :
     // réponse conversationnelle, pas de questionnaire.
@@ -1136,9 +1136,9 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
       "Comment cela affecte-t-il ton quotidien ? (sommeil, humeur, énergie)",
     ],
     questionsWo: [
-      'Naata at ngaa am ? Ndax symptomes yi bees nanu ?',
-      'Naata bouffees de chaleur ngay am ci bes bi ?',
-      'Naka mu di soppee sa dund ? (nelaw, humeur, doole)',
+      'Ñaata at nga am ? Ndax màndarga yi bees nañu ?',
+      'Ñaata yoon ngay yëg tàngoor bu jóge ci biir (bouffées de chaleur) ci bés ?',
+      'Naka la koy laale sa dund ? (nelaw, sa xol, sa doole)',
     ],
     detectors: [
       /\b(\d{2})\s*(ans|an)\b/i,
@@ -1173,58 +1173,58 @@ const FOLLOW_UPS: Record<
 > = {
   contraception: {
     questionFr: 'Pour mieux te guider, peux-tu me préciser ta situation ?',
-    questionWo: 'Ngir ma gena la dimbali, waxal ma sa waxtu :',
+    questionWo: 'Ngir ma gën a jubbal la, mën nga ma leeral sa mbir ?',
     options: [
-      { fr: 'Je découvre la contraception', wo: 'Mangi foog xam contraception', refineKeywords: ['contraception', 'pilule'] },
-      { fr: 'Je veux changer de méthode', wo: 'Begg naa soppi methode', refineKeywords: ['implant', 'stérilet'] },
-      { fr: 'Contraception après accouchement', wo: 'Contraception gannaaw doom', refineKeywords: ['post-partum', 'contraception'] },
-      { fr: 'Planning familial / couple', wo: 'Planning familial / jekeur', refineKeywords: ['planning familial'] },
+      { fr: 'Je découvre la contraception', wo: 'Maa ngi tàmbali xam contraception', refineKeywords: ['contraception', 'pilule'] },
+      { fr: 'Je veux changer de méthode', wo: 'Bëgg naa soppi méthode', refineKeywords: ['implant', 'stérilet'] },
+      { fr: 'Contraception après accouchement', wo: 'Contraception ginnaaw wasin', refineKeywords: ['post-partum', 'contraception'] },
+      { fr: 'Planning familial / couple', wo: 'Planning familial / jëkkër ak jabar', refineKeywords: ['planning familial'] },
     ],
   },
   grossesse: {
     questionFr: 'À quel stade es-tu ?',
-    questionWo: 'Fan ngay nekk ci gatt gi ?',
+    questionWo: 'Fan nga tollu ?',
     options: [
-      { fr: 'Je veux tomber enceinte', wo: 'Begg naa am doom', refineKeywords: ['fertilité', 'ovulation'] },
-      { fr: 'Je suis enceinte', wo: 'Am naa gatt', refineKeywords: ['grossesse', 'prénatal'] },
-      { fr: "Après l'accouchement", wo: 'Gannaaw doom bi', refineKeywords: ['post-partum', 'allaitement'] },
+      { fr: 'Je veux tomber enceinte', wo: 'Bëgg naa ëmb', refineKeywords: ['fertilité', 'ovulation'] },
+      { fr: 'Je suis enceinte', wo: 'Maa ngi ëmb', refineKeywords: ['grossesse', 'prénatal'] },
+      { fr: "Après l'accouchement", wo: 'Ginnaaw wasin', refineKeywords: ['post-partum', 'allaitement'] },
     ],
   },
   cancer: {
     questionFr: 'De quel cancer souhaites-tu en savoir plus ?',
-    questionWo: 'Ban cancer ngay begg xam ?',
+    questionWo: 'Ban cancer nga bëgg a gën a xam ?',
     options: [
-      { fr: 'Cancer du sein', wo: 'Cancer sein', refineKeywords: ['cancer sein', 'mammographie'] },
-      { fr: 'Cancer du col utérin / HPV', wo: 'Cancer col uterus / HPV', refineKeywords: ['cancer col', 'hpv'] },
-      { fr: 'Dépistage en général', wo: 'Depistage bu epp', refineKeywords: ['dépistage'] },
+      { fr: 'Cancer du sein', wo: 'Cancer du sein', refineKeywords: ['cancer sein', 'mammographie'] },
+      { fr: 'Cancer du col utérin / HPV', wo: 'Cancer du col de l’utérus / HPV', refineKeywords: ['cancer col', 'hpv'] },
+      { fr: 'Dépistage en général', wo: 'Dépistage ci lépp', refineKeywords: ['dépistage'] },
     ],
   },
   ist: {
     questionFr: 'Que souhaites-tu savoir exactement ?',
-    questionWo: 'Lu la begg xam ci IST ?',
+    questionWo: 'Lan nga bëgg a xam ci dëgg ?',
     options: [
-      { fr: 'Se protéger des IST', wo: 'Naakkati IST', refineKeywords: ['préservatif', 'ist'] },
-      { fr: 'Je veux me faire dépister', wo: 'Begg naa depistage', refineKeywords: ['dépistage', 'ist'] },
-      { fr: 'Symptômes et traitements', wo: 'Signes ak faj', refineKeywords: ['infection', 'ist'] },
+      { fr: 'Se protéger des IST', wo: 'Aaru ci IST', refineKeywords: ['préservatif', 'ist'] },
+      { fr: 'Je veux me faire dépister', wo: 'Bëgg naa def dépistage', refineKeywords: ['dépistage', 'ist'] },
+      { fr: 'Symptômes et traitements', wo: 'Màndarga yi ak faju yi', refineKeywords: ['infection', 'ist'] },
     ],
   },
   cycle: {
     questionFr: "Qu'est-ce qui te préoccupe ?",
-    questionWo: 'Lu la di xalaat ?',
+    questionWo: 'Lan moo la jaaxal ?',
     options: [
-      { fr: 'Règles douloureuses', wo: 'Regles yuy metti', refineKeywords: ['endométriose', 'douleur'] },
-      { fr: 'Cycles irréguliers', wo: 'Cycle buy yees', refineKeywords: ['smop', 'sopk', 'cycle irrégulier'] },
+      { fr: 'Règles douloureuses', wo: 'Weer wu metti', refineKeywords: ['endométriose', 'douleur'] },
+      { fr: 'Cycles irréguliers', wo: 'Weer wu jubadi', refineKeywords: ['smop', 'sopk', 'cycle irrégulier'] },
       { fr: 'Comprendre mon ovulation', wo: 'Xam sama ovulation', refineKeywords: ['ovulation', 'fertilité'] },
     ],
   },
   menopause: {
     questionFr: "Qu'est-ce qui te préoccupe le plus ?",
-    questionWo: 'Lu la gena di xalaat ?',
+    questionWo: 'Lan moo la gën a jaaxal ?',
     options: [
-      { fr: 'Bouffées de chaleur', wo: 'Bouffees de chaleur', refineKeywords: ['ménopause', 'bouffées'] },
-      { fr: "Changements d'humeur et sommeil", wo: 'Humeur ak nelaw', refineKeywords: ['ménopause', 'bien-être'] },
-      { fr: 'Sécheresse et inconfort', wo: 'Secheresse ak jafe-jafe', refineKeywords: ['ménopause'] },
-      { fr: 'Traitements et solutions', wo: 'Faj ak solution', refineKeywords: ['ménopause', 'hormones'] },
+      { fr: 'Bouffées de chaleur', wo: 'Tàngoor bu jóge ci biir (bouffées de chaleur)', refineKeywords: ['ménopause', 'bouffées'] },
+      { fr: "Changements d'humeur et sommeil", wo: 'Sa xol ak sa nelaw', refineKeywords: ['ménopause', 'bien-être'] },
+      { fr: 'Sécheresse et inconfort', wo: 'Wow ak jafe-jafe', refineKeywords: ['ménopause'] },
+      { fr: 'Traitements et solutions', wo: 'Faju yi ak pexe yi', refineKeywords: ['ménopause', 'hormones'] },
     ],
   },
 };
@@ -1233,58 +1233,58 @@ const DEFINITIONS: Definition[] = [
   {
     keywords: ['libido', 'désir sexuel', 'désir'],
     fr: "La libido, c'est le désir sexuel. Elle varie selon les hormones, le stress, l'âge, la fatigue ou les émotions. C'est normal qu'elle fluctue.",
-    wo: 'Libido mooy begg ci jef bu nit. Dafa soppi selon hormones, stress, at, nuul wala xalaat. Normal la bu am soppi.',
+    wo: 'Libido mooy bëgg-bëggu séy. Day soppiku aju ci hormone yi, stress, at, sonn walla li ngay yëg ci sa xol. Normal la mu yokku walla wàññiku.',
   },
   {
     keywords: ['utérus', 'uterus'],
     fr: "L'utérus est un organe situé dans le bas-ventre. C'est là que le bébé grandit pendant la grossesse.",
-    wo: 'Uterus mooy organe bu nekk ci biir. Foofu la doom bi di mag ci gatt gi.',
+    wo: 'Utérus ab cér la bu nekk ci suufu biir. Foofu la doom ji di màgge ci jamonoy ëmb.',
   },
   {
     keywords: ['ovulation'],
     fr: "L'ovulation, c'est le moment où un ovule est libéré par l'ovaire. C'est la période la plus fertile.",
-    wo: 'Ovulation mooy waxtu bu ovule bi di genn ci ovaire bi. Mooy waxtu bu gena am fertilite.',
+    wo: 'Ovulation mooy jamono ji ovaire bi di génne ab ovule. Moo di jamono ji nga gën a man a ëmb.',
   },
   {
     keywords: ['clitoris'],
     fr: 'Le clitoris est un organe situé au sommet de la vulve, dont la fonction principale est le plaisir.',
-    wo: 'Clitoris mooy organe bu nekk ci kaw vulve bi, bu am fonction neex.',
+    wo: 'Clitoris ab cér la bu nekk ci kaw vulve bi, te liggéeyam bu mag mooy neexal.',
   },
   {
     keywords: ['vagin', 'vulve'],
     fr: "Le vagin est le canal intérieur. La vulve, c'est la partie extérieure visible.",
-    wo: 'Vagin mooy yoonu biir bi. Vulve mooy partie bu ci biti.',
+    wo: 'Vagin mooy yoon wi ci biir. Vulve mooy wàll bi ci biti, bi ñuy gis.',
   },
   {
     keywords: ['ménopause', 'menopause', 'préménopause'],
     fr: "La ménopause marque l'arrêt définitif des règles, généralement entre 45 et 55 ans.",
-    wo: 'Menopause mooy jeex ci regles yi, ci 45 ba 55 at.',
+    wo: 'Ménopause mooy weer wi taxaw ba fàww, li ëpp ci diggante 45 ak 55 at.',
   },
 ];
 
 const CHIP_CATEGORIES: ChipCategory[] = [
   {
     labelFr: 'Symptômes',
-    labelWo: 'Signes',
+    labelWo: 'Màndarga yi',
     icon: 'stethoscope',
     iconSet: 'mci',
     chips: [
-      { fr: "J'ai des douleurs au bas-ventre", wo: 'Am naa douleur ci biir' },
-      { fr: 'Mes règles sont très douloureuses', wo: 'Sama regles yi danyuy metti' },
-      { fr: "J'ai des pertes inhabituelles", wo: 'Am naa pertes yu bees' },
-      { fr: "J'ai un retard de règles", wo: 'Sama regles yi yaggul' },
+      { fr: "J'ai des douleurs au bas-ventre", wo: 'Am naa metit ci suufu biir' },
+      { fr: 'Mes règles sont très douloureuses', wo: 'Sama weer day metti lool' },
+      { fr: "J'ai des pertes inhabituelles", wo: 'Am naa ay ndox (pertes) yu wuute' },
+      { fr: "J'ai un retard de règles", wo: 'Sama weer dafa yéex' },
     ],
   },
   {
     labelFr: 'Corps et cycles',
-    labelWo: 'Yaram ak cycles',
+    labelWo: 'Yaram wi ak weer wi',
     icon: 'moon-outline',
     iconSet: 'ion',
     chips: [
-      { fr: 'Mon cycle est irrégulier', wo: 'Sama cycle buy yees' },
-      { fr: "Signes d'ovulation", wo: 'Signes ci ovulation' },
-      { fr: 'Bouffées de chaleur', wo: 'Bouffees de chaleur' },
-      { fr: "Fatigue et changements d'humeur", wo: 'Nuul ak humeur buy soppi' },
+      { fr: 'Mon cycle est irrégulier', wo: 'Sama weer jubul (cycle irrégulier)' },
+      { fr: "Signes d'ovulation", wo: 'Màndargay ovulation' },
+      { fr: 'Bouffées de chaleur', wo: 'Tàngoor bu jóge ci biir (bouffées de chaleur)' },
+      { fr: "Fatigue et changements d'humeur", wo: 'Sonn ak sa xol di soppiku' },
     ],
   },
   {
@@ -1293,42 +1293,42 @@ const CHIP_CATEGORIES: ChipCategory[] = [
     icon: 'shield-outline',
     iconSet: 'ion',
     chips: [
-      { fr: 'Quelle contraception choisir ?', wo: 'Ban contraception maa tann ?' },
-      { fr: 'Effets secondaires de la pilule', wo: 'Pilule bi ak effets secondaires' },
-      { fr: 'Implant ou DIU ?', wo: 'Implant wala DIU ?' },
+      { fr: 'Quelle contraception choisir ?', wo: 'Ban contraception laa wara tànn ?' },
+      { fr: 'Effets secondaires de la pilule', wo: 'Effets secondaires yu pilule' },
+      { fr: 'Implant ou DIU ?', wo: 'Implant walla DIU ?' },
     ],
   },
   {
     labelFr: 'Grossesse',
-    labelWo: 'Gatt',
+    labelWo: 'Ëmb',
     icon: 'baby-face-outline',
     iconSet: 'mci',
     chips: [
-      { fr: 'Suivi de grossesse', wo: 'Suivi gatt' },
-      { fr: 'Nutrition prénatale', wo: 'Lekk ci gatt' },
-      { fr: 'Post-partum', wo: 'Apres doom' },
+      { fr: 'Suivi de grossesse', wo: 'Saytu ëmb (suivi de grossesse)' },
+      { fr: 'Nutrition prénatale', wo: 'Lekk ci jamonoy ëmb' },
+      { fr: 'Post-partum', wo: 'Ginnaaw wasin (post-partum)' },
     ],
   },
   {
     labelFr: 'Dépistage',
-    labelWo: 'Depistage',
+    labelWo: 'Dépistage',
     icon: 'ribbon',
     iconSet: 'mci',
     chips: [
-      { fr: 'Quand faire une mammographie ?', wo: 'Kan la def mammographie ?' },
-      { fr: 'Dépistage HPV', wo: 'Depistage HPV' },
-      { fr: 'Je veux me faire dépister IST', wo: 'Begg naa depistage IST' },
+      { fr: 'Quand faire une mammographie ?', wo: 'Kañ laa wara def mammographie ?' },
+      { fr: 'Dépistage HPV', wo: 'Dépistage HPV' },
+      { fr: 'Je veux me faire dépister IST', wo: 'Bëgg naa def dépistage IST' },
     ],
   },
   {
     labelFr: 'Ménopause',
-    labelWo: 'Menopause',
+    labelWo: 'Ménopause',
     icon: 'leaf',
     iconSet: 'mci',
     chips: [
-      { fr: "Qu'est-ce que la ménopause ?", wo: 'Lan la menopause ?' },
-      { fr: 'Solutions naturelles', wo: 'Solutions bu aada' },
-      { fr: 'Sécheresse vaginale', wo: 'Secheresse vaginale' },
+      { fr: "Qu'est-ce que la ménopause ?", wo: 'Lan mooy ménopause ?' },
+      { fr: 'Solutions naturelles', wo: 'Pexe yu aada' },
+      { fr: 'Sécheresse vaginale', wo: 'Wow ci vagin (sécheresse vaginale)' },
     ],
   },
   {
@@ -1337,10 +1337,10 @@ const CHIP_CATEGORIES: ChipCategory[] = [
     icon: 'book-open-outline',
     iconSet: 'ion',
     chips: [
-      { fr: "Qu'est-ce que la libido ?", wo: 'Lan la libido ?' },
-      { fr: "Explique-moi l'ovulation", wo: 'Lan la ovulation ?' },
-      { fr: "C'est quoi le clitoris ?", wo: 'Lan la clitoris ?' },
-      { fr: "Qu'est-ce que l'utérus ?", wo: 'Lan la uterus ?' },
+      { fr: "Qu'est-ce que la libido ?", wo: 'Lan mooy libido ?' },
+      { fr: "Explique-moi l'ovulation", wo: 'Leeral ma ovulation' },
+      { fr: "C'est quoi le clitoris ?", wo: 'Lan mooy clitoris ?' },
+      { fr: "Qu'est-ce que l'utérus ?", wo: 'Lan mooy utérus ?' },
     ],
   },
 ];
@@ -1474,7 +1474,7 @@ function detectBroadTopic(text: string): string | null {
 
 // Registres de l'assistante (supabase/functions/_shared/conversationRegister).
 const REGISTER_OPTIONS = [
-  { id: 'direct', fr: 'Médicaux', wo: 'Doktoor' },
+  { id: 'direct', fr: 'Médicaux', wo: 'Ci wàllu paj' },
   { id: 'doux', fr: 'Doux', wo: 'Woyof' },
   { id: 'pudique', fr: 'Pudiques', wo: 'Ak kersa' },
 ] as const;
@@ -1508,8 +1508,8 @@ function adaptEducationLevel(text: string, personalization: PersonalizationConte
   if (personalization.educationLevel === 'basic') {
     const replacements = wo
       ? [
-          ['professionnel de sante', 'sage-femme walla docteur'],
-          ['diagnostic', 'xam bu leer ci sa mbirum wér-gu-yaram'],
+          ['professionnel de sante', 'sage-femme walla doktoor'],
+          ['consultation', 'xalaatu ab liggéeykatu wér-gu-yaram'],
         ]
       : [
           ['professionnel de sante', 'sage-femme ou médecin'],
@@ -1524,7 +1524,7 @@ function adaptEducationLevel(text: string, personalization: PersonalizationConte
 
   if (personalization.educationLevel === 'advanced') {
     const detail = wo
-      ? '\n\nSu fekkee dangay soxla lu gën a leer, man naa joxe itam leeral bu gëna tekinik ci anatomi, hormones walla facteurs de risque.'
+      ? '\n\nSoo ko bëggee, mën naa la gën a leeral ni yaram wi di doxe, li man a yokk risque bi ak baat yi doktoor yi di jëfandikoo.'
       : '\n\nSi tu le souhaites, je peux aussi détailler les mécanismes biologiques, les facteurs de risque et le vocabulaire médical précis.';
     adapted += detail;
   }
@@ -1557,7 +1557,7 @@ function buildAdaptiveText(
   if ((severity === 'urgence' || severity === 'prioritaire') && topic !== 'definition') {
     lines.push(
       wo
-        ? 'Li ngay yëgël am na solo, te doo ci nekk doomu-ream rekk.'
+        ? 'Li ngay wax am na solo, te warula ko yenu sa bopp rekk.'
         : "Ce que tu decris merite de l'attention, et tu n'as pas a porter cela seule."
     );
   }
@@ -1602,83 +1602,83 @@ function getAdaptiveFollowUpOptions(
 
   if (topic === 'welcome') {
     if (stage === 'pregnancy') {
-      pushUnique({ fr: 'Question sur ma grossesse', wo: 'Laaj ci sama gatt' });
-      pushUnique({ fr: 'Signes qui doivent faire consulter', wo: 'Signes yu war a tax ma dem tabax' });
+      pushUnique({ fr: 'Question sur ma grossesse', wo: 'Laaj ci sama ëmb' });
+      pushUnique({ fr: 'Signes qui doivent faire consulter', wo: 'Màndarga yu war a tax ma seeti doktoor' });
     } else if (stage === 'postpartum') {
-      pushUnique({ fr: 'Fatigue après accouchement', wo: 'Fatigue gannaaw doom' });
-      pushUnique({ fr: "Question sur l'allaitement", wo: "Laaj ci allaitement" });
+      pushUnique({ fr: 'Fatigue après accouchement', wo: 'Sonn ginnaaw wasin' });
+      pushUnique({ fr: "Question sur l'allaitement", wo: "Laaj ci nàmpal" });
     } else if (stage === 'menopause') {
-      pushUnique({ fr: 'Bouffées de chaleur', wo: 'Bouffees de chaleur' });
-      pushUnique({ fr: 'Sommeil et humeur', wo: 'Nelaw ak humeur' });
+      pushUnique({ fr: 'Bouffées de chaleur', wo: 'Tàngoor bu jóge ci biir (bouffées de chaleur)' });
+      pushUnique({ fr: 'Sommeil et humeur', wo: 'Nelaw ak sa xol' });
     } else if (stage === 'contraception') {
-      pushUnique({ fr: 'Choisir une contraception', wo: 'Tannal contraception' });
+      pushUnique({ fr: 'Choisir une contraception', wo: 'Tànn ab contraception' });
       pushUnique({ fr: 'Effets secondaires', wo: 'Effets secondaires' });
     } else {
-      pushUnique({ fr: "J'ai des symptômes à décrire", wo: 'Am naa signes begg naa wax' });
-      pushUnique({ fr: 'J’ai une question de santé', wo: 'Am naa laaj ci wer' });
+      pushUnique({ fr: "J'ai des symptômes à décrire", wo: 'Am naa ay màndarga yu ma bëgg a wax' });
+      pushUnique({ fr: 'J’ai une question de santé', wo: 'Am naa laaj ci wér-gu-yaram' });
     }
-    pushUnique({ fr: 'Trouver un centre de santé', wo: 'Seet ker wu jamm' });
+    pushUnique({ fr: 'Trouver un centre de santé', wo: 'Wut ab bérébu faju' });
   }
 
   if (topic === 'symptom') {
-    pushUnique({ fr: 'Trouver un professionnel près de moi', wo: 'Seet tabax bu jege ci man' });
+    pushUnique({ fr: 'Trouver un professionnel près de moi', wo: 'Wut ab liggéeykatu wér-gu-yaram bu ma jege' });
     if (personalization.needsSupport) {
-      pushUnique({ fr: "J'ai besoin d'être rassurée", wo: 'Soxla naa ndimbal ak rassurance' });
+      pushUnique({ fr: "J'ai besoin d'être rassurée", wo: 'Soxla naa ñu dalal sama xel' });
     }
     if (personalization.privacyLevel === 'high' || personalization.privacyLevel === 'very-high') {
-      pushUnique({ fr: 'Je préfère rester discrète', wo: 'Begg naa des ci sutura' });
+      pushUnique({ fr: 'Je préfère rester discrète', wo: 'Bëgg naa des ci sutura' });
     }
     pushUnique({ fr: "J'ai d'autres questions", wo: 'Am naa yeneen laaj' });
   }
 
   if (topic === 'definition') {
-    pushUnique({ fr: "Explique-moi plus simplement", wo: 'Leeral ma ko bu gëna yomb' });
+    pushUnique({ fr: "Explique-moi plus simplement", wo: 'Leeral ma ko bu gën a yomb' });
     if (personalization.educationLevel === 'advanced') {
-      pushUnique({ fr: 'Donne-moi plus de détails médicaux', wo: 'Jox ma detalles medicaux' });
+      pushUnique({ fr: 'Donne-moi plus de détails médicaux', wo: 'Leeral ma ko bu gën a xóot ci wàllu paj' });
     }
-    pushUnique({ fr: 'Trouver un professionnel', wo: 'Seet tabax' });
+    pushUnique({ fr: 'Trouver un professionnel', wo: 'Wut ab liggéeykatu wér-gu-yaram' });
   }
 
   if (topic === 'orientation') {
     if (stage === 'contraception') {
-      pushUnique({ fr: 'Comparer les méthodes', wo: 'Melooy méthodes yi' });
+      pushUnique({ fr: 'Comparer les méthodes', wo: 'Méngale méthode yi' });
     }
     if (stage === 'pregnancy') {
-      pushUnique({ fr: 'Suivi de grossesse', wo: 'Suivi gatt' });
+      pushUnique({ fr: 'Suivi de grossesse', wo: 'Saytu ëmb (suivi de grossesse)' });
     }
     if (stage === 'menopause') {
-      pushUnique({ fr: 'Solutions pour la ménopause', wo: 'Solutions ci menopause' });
+      pushUnique({ fr: 'Solutions pour la ménopause', wo: 'Pexe ngir ménopause' });
     }
     if (personalization.privacyLevel === 'high' || personalization.privacyLevel === 'very-high') {
-      pushUnique({ fr: 'Conseils discrets', wo: 'Conseils yu sutura' });
+      pushUnique({ fr: 'Conseils discrets', wo: 'Ay digal ci sutura' });
     }
     pushUnique({ fr: "J'ai une autre question", wo: 'Am naa beneen laaj' });
   }
 
   if (topic === 'image') {
-    pushUnique({ fr: "J'ai des douleurs", wo: 'Am naa douleur' });
-    pushUnique({ fr: "J'ai des démangeaisons", wo: 'Am naa demangeaison' });
+    pushUnique({ fr: "J'ai des douleurs", wo: 'Am naa metit' });
+    pushUnique({ fr: "J'ai des démangeaisons", wo: 'Am naa yiir' });
     if (personalization.privacyLevel !== 'low') {
-      pushUnique({ fr: "Je préfère l'écrire discrètement", wo: 'Begg naa ko bind ci sutura' });
+      pushUnique({ fr: "Je préfère l'écrire discrètement", wo: 'Bëgg naa ko bind ci sutura' });
     }
-    pushUnique({ fr: 'Consulter un professionnel', wo: 'Dem tabax' });
+    pushUnique({ fr: 'Consulter un professionnel', wo: 'Seeti ab liggéeykatu wér-gu-yaram' });
   }
 
   if (topic === 'fallback') {
     if (stage === 'adolescent') {
-      pushUnique({ fr: 'Question sur mon cycle', wo: 'Laaj ci sama cycle' });
+      pushUnique({ fr: 'Question sur mon cycle', wo: 'Laaj ci sama weer (cycle)' });
       pushUnique({ fr: 'Mon corps change', wo: 'Sama yaram day soppi' });
     } else if (stage === 'pregnancy') {
-      pushUnique({ fr: 'Question sur ma grossesse', wo: 'Laaj ci sama gatt' });
-      pushUnique({ fr: 'Je ne me sens pas bien', wo: 'Dama sonn' });
+      pushUnique({ fr: 'Question sur ma grossesse', wo: 'Laaj ci sama ëmb' });
+      pushUnique({ fr: 'Je ne me sens pas bien', wo: 'Yaram wi neexul' });
     } else if (stage === 'menopause') {
-      pushUnique({ fr: 'Question sur la ménopause', wo: 'Laaj ci menopause' });
-      pushUnique({ fr: 'Bouffées de chaleur', wo: 'Bouffees de chaleur' });
+      pushUnique({ fr: 'Question sur la ménopause', wo: 'Laaj ci ménopause' });
+      pushUnique({ fr: 'Bouffées de chaleur', wo: 'Tàngoor bu jóge ci biir (bouffées de chaleur)' });
     } else {
-      pushUnique({ fr: "J'ai des symptômes", wo: 'Am naa signes' });
-      pushUnique({ fr: 'Question sur mon cycle', wo: 'Laaj ci sama cycle' });
+      pushUnique({ fr: "J'ai des symptômes", wo: 'Am naa ay màndarga' });
+      pushUnique({ fr: 'Question sur mon cycle', wo: 'Laaj ci sama weer (cycle)' });
     }
-    pushUnique({ fr: 'Trouver un centre de santé', wo: 'Seet ker wu jamm' });
+    pushUnique({ fr: 'Trouver un centre de santé', wo: 'Wut ab bérébu faju' });
   }
 
   return [...priorityOptions, ...options].slice(0, 4);
@@ -1896,7 +1896,7 @@ function VoiceMessagePlayer({
         accessibilityRole="button"
         accessibilityLabel={
           wo
-            ? (playing ? 'Taxaw message vocal bi' : 'Déglu message vocal bi')
+            ? (playing ? 'Taxawal kàddu gi' : 'Déglu kàddu gi')
             : (playing ? 'Mettre en pause le message vocal' : 'Écouter le message vocal')
         }
         accessibilityState={{ selected: playing }}
@@ -2026,10 +2026,10 @@ export default function ChatScreen() {
     const privacyHint =
       discreteMode || personalization.privacyLevel === 'high' || personalization.privacyLevel === 'very-high'
         ? wo
-          ? 'Soo bëggee, men nga wax ak baat yu gatt ngir nga des ci sutura.'
+          ? 'Soo bëggee, mën nga wax ci sutura, ak lu néew ci leeral.'
           : 'Si tu veux, tu peux parler de façon très discrète et avec peu de détails.'
         : wo
-          ? 'Lu nekk siiw la fii.'
+          ? 'Lépp ci sutura la fii.'
           : 'Tout est confidentiel ici.';
     const stageHint = (() => {
       if (wo) {
@@ -2163,10 +2163,10 @@ export default function ChatScreen() {
     const ok = await confirmAction({
       title: wo ? 'Far waxtaan wi' : 'Effacer la conversation',
       message: wo
-        ? 'Waxtaan wi dana far ci telefon bi, du ñëwaat. Ndax danga ko bëgg ?'
+        ? 'Waxtaan wi yépp dinañu ko far ba fàww ci telefon bii. Ndax nu wéy ?'
         : 'Toute la conversation sera définitivement supprimée de cet appareil. Continuer ?',
       confirmLabel: wo ? 'Far' : 'Effacer',
-      cancelLabel: wo ? 'Bàyyi' : 'Annuler',
+      cancelLabel: wo ? 'Neenal' : 'Annuler',
       destructive: true,
     });
     if (!ok) {
@@ -2270,7 +2270,7 @@ export default function ChatScreen() {
           lifeSituation === 'pregnant' ||
           (userProfile.pregnancyStatus ?? '').toLowerCase().includes('enceinte');
         if (pregnant) {
-          base[0] = wo ? 'Ëmb naa (ci sama profil)' : "Je suis enceinte (d'après mon profil)";
+          base[0] = wo ? 'Maa ngi ëmb (ci sama profil)' : "Je suis enceinte (d'après mon profil)";
         }
       }
       return base;
@@ -2283,7 +2283,7 @@ export default function ChatScreen() {
     (pathology: ReturnType<typeof getMatchedPathology>, tier: UrgencyLevel, isWo: boolean) => {
       if (!pathology) {
         return isWo
-          ? 'Ci li ngay wax, bu baax nga wax ak professionnel de sante.'
+          ? 'Ci li nga wax, bu baax nga waxtaan ak ab liggéeykatu wér-gu-yaram.'
           : "D'après ce que tu me décris, il serait utile d'en parler à une professionnelle de santé.";
       }
 
@@ -2291,10 +2291,10 @@ export default function ChatScreen() {
 
       const closing = isWo
         ? urgent
-          ? 'Bu mel nii, baax na nga dem tabax bu gaaw.'
+          ? 'Su màndarga yi wéyee walla ñu gën a metti, bul xaar, seetil ab liggéeykatu wér-gu-yaram.'
           : tier === 'consultation'
-            ? 'Baax na nga wax ak professionnel de sante ngir am xalaat bu leer ci sa waxtu.'
-            : 'Su symptomes yi di yees walla di gën a metti, waxal tabax.'
+            ? 'Bu baax nga waxtaan ak ab liggéeykatu wér-gu-yaram ngir am leeral ci sa mbir.'
+            : 'Su màndarga yi wéyee walla ñu gën a metti, seetil ab liggéeykatu wér-gu-yaram.'
         : urgent
           ? 'Vu ce que tu décris, mieux vaut consulter rapidement une professionnelle de santé.'
           : tier === 'consultation'
@@ -2302,7 +2302,7 @@ export default function ChatScreen() {
             : "Si les symptômes persistent ou s'aggravent, n'hésite pas à consulter une professionnelle.";
 
       return isWo
-        ? `Ci li ngay wax, mel na ni ${pathology.nameWo}.\n\nSymptômes yu bare : ${pathology.mainSymptomsWo}.\n\n${closing}\n\nSeetlu bu baax : ${pathology.alertSignalsWo}.\n\nXam-xam rekk lii, du diagnostic.`
+        ? `Li nga wax, mel na ni ${pathology.nameWo}.\n\nMàndarga yi ñu gën a gis : ${pathology.mainSymptomsWo}.\n\n${closing}\n\nLi war a tax nga teey : ${pathology.alertSignalsWo}.\n\nXibaar ngir xamle la, du wuutu diagnostic bu doktoor.`
         : `Ce que tu décris ressemble à ${pathology.name.toLowerCase()}.\n\nSymptômes fréquents : ${pathology.mainSymptoms}.\n\n${closing}\n\nCe qu'il faut surveiller : ${pathology.alertSignals}.\n\nInformation éducative, ne remplace pas un diagnostic médical.`;
     },
     []
@@ -2390,9 +2390,9 @@ export default function ChatScreen() {
           ),
           followUpOptions: [
             // Escalade humaine vers le réseau bajenu gox.
-            { fr: 'Être mise en lien avec une bajenu gox', wo: 'Jokkoo ak benn bajenu gox', route: '/bajenu-gox' },
-            { fr: 'Trouver un lieu où je peux être aidée', wo: 'Seet fu ma mën a jotal ndimbal' },
-            { fr: 'Rester et en parler', wo: 'Toog fi te waxtaan' },
+            { fr: 'Être mise en lien avec une bajenu gox', wo: 'Bëgg naa jokkoo ak ab Bajenu Gox', route: '/bajenu-gox' },
+            { fr: 'Trouver un lieu où je peux être aidée', wo: 'Wut fu ñu ma man a dimbalee' },
+            { fr: 'Rester et en parler', wo: 'Des fi te waxtaan' },
           ],
         };
       }
@@ -2406,7 +2406,7 @@ export default function ChatScreen() {
           role: 'bot',
           text: adaptText(
             wo
-              ? 'Li ngay wax dafay wone ne dafa wara jëfandikoo jàppale bu gaaw. Manuma def diagnostic, waaye li gëna am solo mooy nga seet professionnel de sante wala service d’urgence bu gaaw.'
+              ? 'Li nga wax mën na soxla ndimbal ci wàllu paj bu gaaw. Mënuma def diagnostic, waaye li gën a am solo mooy nga gaaw a seeti ab liggéeykatu wér-gu-yaram walla urgences.'
               : "Ce que tu décris peut demander une aide médicale rapide. Je ne peux pas poser de diagnostic, mais le plus important est de consulter rapidement un professionnel de santé ou un service d'urgence.",
             { topic: 'orientation', severity: 'urgence' }
           ),
@@ -2437,7 +2437,7 @@ export default function ChatScreen() {
         } else {
           parts.push(
             wo
-              ? `Sa fiche am na ${totalSymptoms} symptôme ak ${totalQuestions} laaj/doute.`
+              ? `Sa fiche am na ${totalSymptoms} màndarga ak ${totalQuestions} laaj/sik.`
               : `Ta fiche contient ${totalSymptoms} symptôme(s) et ${totalQuestions} question(s)/doute(s).`
           );
           if (symptomLabels.length > 0) {
@@ -2446,7 +2446,7 @@ export default function ChatScreen() {
         }
         parts.push(
           wo
-            ? 'Man nga yokk beneen symptôme walla laaj, walla télécharger sa fiche léegi.'
+            ? 'Mën nga ci yokk beneen màndarga walla laaj, walla nga yebbi (télécharger) sa fiche léegi.'
             : 'Tu peux encore ajouter un symptôme ou une question, ou télécharger ta fiche maintenant.'
         );
         return parts.join(' ');
@@ -2462,7 +2462,7 @@ export default function ChatScreen() {
             role: 'bot',
             text: adaptText(
               wo
-                ? 'Waaw, dinaa la dimbali defar sa fiche. Wax ma sa laaj ak doute yu ngay bëgg wax doktoor bi, walla sa symptômes (dinaa la laaj ay detail ci kenn ki, kenn ci kenn). Bu nga paree, wax "terminé".'
+                ? 'Waaw, dinaa la dimbali nga waajal sa fiche. Wax ma laaj yi ak sik yi nga bëgg a laaj doktoor bi, walla nga wax say màndarga benn-benn : dinaa la laaj ay laaj ngir leeral bépp benn. Boo noppee, wax « terminé ».'
                 : "Bien sûr, je peux t'aider à préparer ta fiche. Dis-moi tes questions ou doutes à poser au médecin, ou décris tes symptômes un par un — je te poserai quelques questions pour préciser chacun. Quand tu as terminé, dis « terminé »."
             ),
           };
@@ -2473,7 +2473,7 @@ export default function ChatScreen() {
           text: adaptText(buildFicheRecapText()),
           consultationFiche: { symptomsCount: totalSymptoms, questionsCount: totalQuestions },
           followUpOptions: [
-            { fr: 'Ajouter un symptôme ou une question', wo: 'Yokk beneen symptôme walla laaj' },
+            { fr: 'Ajouter un symptôme ou une question', wo: 'Yokk ab màndarga walla ab laaj' },
           ],
         };
       }
@@ -2504,11 +2504,11 @@ export default function ChatScreen() {
             role: 'bot',
             text: adaptText(
               wo
-                ? 'Noté ci sa fiche. Am nga beneen laaj walla doute ? Wax ma ko, walla wax "terminé" ngir ma defar sa fiche.'
+                ? 'Bind naa ko ci sa fiche. Ndax am nga beneen laaj walla sik bu nga bëgg a yokk ? Wax ma ko, walla wax « terminé » boo noppee.'
                 : 'Noté pour ta fiche. As-tu une autre question ou un doute à ajouter ? Dis-le-moi, ou dis « terminé » quand tu as fini.',
               { topic: 'symptom' }
             ),
-            followUpOptions: [{ fr: 'Terminé, prépare ma fiche', wo: 'Set na, defar sama fiche' }],
+            followUpOptions: [{ fr: 'Terminé, prépare ma fiche', wo: 'Noppi naa, waajal sama fiche' }],
           };
         }
       }
@@ -2521,7 +2521,7 @@ export default function ChatScreen() {
             role: 'bot',
             text: adaptText(
               wo
-                ? 'Baax na. Men nga wax ko ak ay kadu yu yomb te yu dal. Ci misaal: "damaa am metit ci suuf", "am naa xel mu dalul", walla "am naa benn doute". Dinaa la topp te du ma la àtte.'
+                ? 'Baax na. Mën nga jëfandikoo ay baat yu yomb te leer. Misaal : « am naa jafe-jafe », « dama am metit ci suuf », « yaram wi neexul », walla « am naa sik ». Dinaa la topp, du ma la àtte.'
                 : "Très bien. Tu peux utiliser des mots simples et neutres. Par exemple : \"j'ai une gêne\", \"j'ai mal en bas\", \"je ne me sens pas bien\", ou \"j'ai un doute\". Je te suivrai sans jugement.",
               { topic: 'symptom' }
             ),
@@ -2540,7 +2540,7 @@ export default function ChatScreen() {
             role: 'bot',
             text: adaptText(
               wo
-                ? 'Men nga tambalee ak lii: "Salaam, soxla naa conseil ci benn mbir bu sutura. Am naa [symptome] depuis [duree]." Soo bëggee, man naa la dimbali nga ko soppi ci sa waxin.'
+                ? 'Mën nga tàmbalee ci baat yu gàtt yii : « Salaamaalekum, soxla naa ab digal ci ab mbir bu nëbbu. Am naa [màndarga] lu ko dale ci [diir]. » Soo bëggee, mën naa la dimbali nga soppi ko ci say baat.'
                 : "Tu peux partir de cette phrase courte : \"Bonjour, j'ai besoin d'un conseil pour un souci intime. J'ai [symptôme] depuis [durée].\" Si tu veux, je peux t'aider à la reformuler avec tes mots.",
               { topic: 'orientation' }
             ),
@@ -2559,7 +2559,7 @@ export default function ChatScreen() {
             role: 'bot',
             text: adaptText(
               wo
-                ? 'Man nanu xool ndank ndank li nga mën a dogal sa bopp, li nga mën a laaj ci professionnel de sante, ak naka nga mën a ubbi waxtaan bi ci sutura.'
+                ? 'Man nañoo leeral ànd li nga man a dogal sa bopp, li nga man a laaj ab liggéeykatu wér-gu-yaram, ak naka nga man a tàmbalee waxtaan bi te bañ a wax lépp benn yoon.'
                 : "On peut clarifier ensemble ce qui dépend de toi, ce que tu peux demander à un soignant, et comment ouvrir la discussion sans tout dire d'un coup.",
               { topic: 'orientation' }
             ),
@@ -2578,7 +2578,7 @@ export default function ChatScreen() {
             role: 'bot',
             text: adaptText(
               wo
-                ? 'Baax na. Dem nanu ndank ndank: 1. Ban mbir moo gëna la sonal leegi ? 2. Kañ la tambali ? 3. Ndax dafa metti lool walla man nga ko muñ ?'
+                ? 'Baax na. Nu def ko ndànk-ndànk : 1. Lan moo la gën a sonal léegi ? 2. Kañ la tàmbali ? 3. Ndax mën nga koo muñ walla dafa metti lool ?'
                 : "D'accord. On va faire simple, pas à pas : 1. Qu'est-ce qui te gêne le plus en ce moment ? 2. Depuis quand ? 3. Est-ce supportable ou très intense ?",
               { topic: 'symptom' }
             ),
@@ -2601,14 +2601,14 @@ export default function ChatScreen() {
         const locationIntentText =
           sensitiveIntent === 'accessible-location'
             ? wo
-              ? 'Maa ngi jox la ay options yu gëna yomb ak premier recours:'
+              ? 'Maa ngi lay njëkk a won ay pexe yu gën a yomb a jot, yu ñuy njëkk a seeti :'
               : 'Je te montre d abord des options souvent plus accessibles ou de premier recours :'
             : sensitiveIntent === 'nearby-location'
               ? wo
-                ? 'Maa ngi jox la ay berab yu gëna jege ngir yombal deplacement bi:'
+                ? 'Maa ngi lay njëkk a won bérab yu gën a jege, ngir wàññi yoon wi :'
                 : 'Je te montre d abord des lieux plus proches pour limiter le deplacement :'
               : wo
-                ? 'Maa ngi jox la ay berab yu gëna sutura te jëm ci conseils:'
+                ? 'Maa ngi lay njëkk a won bérab yu gën a nëbbu te jëm ci digal :'
                 : 'Je te montre d abord des lieux plus discrets et orientes conseil :';
 
         return {
@@ -2646,7 +2646,7 @@ export default function ChatScreen() {
               id: `bot-${Date.now()}`,
               role: 'bot',
               text: adaptText(
-                `${reply.text}\n\n${wo ? 'Men naa la wone ker wu jamm wu jege ci yow :' : 'Je peux te localiser un centre de santé près de toi :'}`,
+                `${reply.text}\n\n${wo ? 'Mën naa la won ab bérébu faju bu la jege :' : 'Je peux te localiser un centre de santé près de toi :'}`,
                 { topic: 'orientation' }
               ),
               showLocation: true,
@@ -2679,7 +2679,7 @@ export default function ChatScreen() {
             role: 'bot',
             text: adaptText(
               `${explanation}\n\n${
-                wo ? 'Men naa la wone ker wu jamm wu jege ci yow :' : 'Je peux te localiser un centre de santé près de toi :'
+                wo ? 'Mën naa la won ab bérébu faju bu la jege :' : 'Je peux te localiser un centre de santé près de toi :'
               }`,
               { topic: 'orientation', severity: urgencyLevel === 'consultation' ? undefined : urgencyLevel }
             ),
@@ -2715,7 +2715,7 @@ export default function ChatScreen() {
         ficheFlowResumeRef.current = false;
         ficheFlowRef.current = true;
         const invite = wo
-          ? 'Am nga beneen symptôme walla laaj/doute ngir sa fiche ? Wax ma ko, walla wax "terminé" ngir ma defar sa fiche.'
+          ? 'Ndax am nga beneen màndarga walla laaj/sik ngir sa fiche ? Wax ma ko, walla wax « terminé » ngir ma waajal sa fiche.'
           : 'As-tu un autre symptôme ou une autre question/doute pour ta fiche ? Dis-le-moi, ou dis « terminé » pour que je prépare ta fiche.';
         return { ...message, text: `${message.text}\n\n${invite}` };
       };
@@ -2774,7 +2774,7 @@ export default function ChatScreen() {
             role: 'bot',
             text: adaptText(
               wo
-                ? 'Baax na, dinaa bàyyi laaj yi. Wax ma lu la soxal, ci sa baat.'
+                ? 'Baax na, dinaa bàyyi laaj yooyu. Wax ma li la jaaxal, ci say baat.'
                 : "D'accord, j'arrête ces questions. Dis-moi ce qui te préoccupe, avec tes mots.",
               { topic: 'symptom' }
             ),
@@ -2791,13 +2791,13 @@ export default function ChatScreen() {
             role: 'bot',
             text: adaptText(
               wo
-                ? `Foog naa ne dangay wax itam ci ${switchFlow.labelWo}. Lan nga bëgg ?`
+                ? `Mel na ni yaa ngi wax itam ci ${switchFlow.labelWo}. Ndax bëgg nga nu wax ci léegi, walla nu jeexal ${flow.labelWo} ?`
                 : `On dirait que tu évoques aussi ${switchFlow.labelFr}. Tu préfères qu'on en parle maintenant, ou qu'on termine sur ${flow.labelFr} ?`,
               { topic: 'symptom' }
             ),
             followUpOptions: [
-              { fr: `Parler de ${switchFlow.labelFr} maintenant`, wo: `Wax ci ${switchFlow.labelWo} tey` },
-              { fr: `Continuer sur ${flow.labelFr}`, wo: `Sax ci ${flow.labelWo}` },
+              { fr: `Parler de ${switchFlow.labelFr} maintenant`, wo: `Wax ci ${switchFlow.labelWo} léegi` },
+              { fr: `Continuer sur ${flow.labelFr}`, wo: `Wéy ci ${flow.labelWo}` },
             ],
           };
         }
@@ -2827,7 +2827,7 @@ export default function ChatScreen() {
           role: 'bot',
           text: adaptText(
             wo
-              ? 'Mangi la wone ker wu jamm yi jege ci yow ci Senegaal :'
+              ? 'Lii mooy bérébi faju yi la gën a jege ci Senegaal :'
               : 'Voici les centres de santé les plus proches de toi au Sénégal :',
             { topic: 'orientation' }
           ),
@@ -2859,7 +2859,7 @@ export default function ChatScreen() {
                 role: 'bot',
                 text: adaptText(
                   wo
-                    ? `Mangi la jox xam-xam :\n\n${briefText}\n\nXoolal bii jangale ngir xam lu gena bari:`
+                    ? `Lii la la man a wax :\n\n${briefText}\n\nLii mooy article bi la gën a jariñ :`
                     : `Voici ce que je peux te dire :\n\n${briefText}\n\nVoici l'article le plus pertinent pour toi :`,
                   { topic: 'orientation' }
                 ),
@@ -2896,7 +2896,7 @@ export default function ChatScreen() {
         }
 
         const questions = wo ? matchedFlow.questionsWo : matchedFlow.questionsFr;
-        const refineLead = wo ? 'Ngir ma gëna la wër :' : 'Pour préciser, dis-moi :';
+        const refineLead = wo ? 'Ngir leeral, wax ma :' : 'Pour préciser, dis-moi :';
 
         // Réponse immédiate (amorce) puis une seule précision facultative.
         symptomFlowRef.current = { flow: matchedFlow, answers: initialAnswers, refineOnce: true };
@@ -2941,7 +2941,7 @@ export default function ChatScreen() {
           role: 'bot',
           text: adaptText(
             wo
-              ? "Jerejef ci nataal bi. Mangi ko xool.\n\nManuma def diagnostic ci nataal rekk. Waaye men naa la orienter.\n\nMen nga wax ma lu ngay yoor ngir ma gena la dimbali ?"
+              ? "Jërëjëf ci nataal bi. Gis naa ko.\n\nMënuma def diagnostic ci ab nataal. Waaye mën naa la jubbal.\n\nMën nga ma wax li ngay yëg ngir ma gën a jubbal la ?"
               : "Merci pour la photo. Je la prends en compte.\n\nJe ne suis pas en mesure de poser un diagnostic a partir d'une image. Mais je peux t'orienter.\n\nPeux-tu me decrire ce que tu ressens pour que je te guide mieux ?",
             { topic: 'orientation' }
           ),
@@ -3009,7 +3009,7 @@ export default function ChatScreen() {
           role: 'bot',
           text: adaptText(
             wo
-              ? `Mangi la jox xam-xam bu nyekk:\n\n${briefText}\n\nXoolal ${articles.length > 1 ? 'yii' : 'bii'} jangale:`
+              ? `Lii la la man a wax :\n\n${briefText}\n\nXoolal ${articles.length > 1 ? 'article yii' : 'article bii'}, mën na la dimbali :`
               : `Voici ce que je peux te dire :\n\n${briefText}\n\nVoici ${articles.length > 1 ? 'des articles qui pourraient' : 'un article qui pourrait'} t'aider :`,
             { topic: 'orientation' }
           ),
@@ -3033,7 +3033,7 @@ export default function ChatScreen() {
           role: 'bot',
           text: adaptText(
             wo
-              ? 'Men nga wut ker wu jamm wu jege ci yow :'
+              ? 'Dinaa la digal nga seeti ab liggéeykatu wér-gu-yaram. Mën nga gis ab bérébu faju bu la jege :'
               : 'Je te recommande de consulter un professionnel. Tu peux trouver un centre pres de toi :',
             { topic: 'orientation' }
           ),
@@ -3053,7 +3053,7 @@ export default function ChatScreen() {
         role: 'bot',
         text: adaptText(
           wo
-            ? "Ngir ma gena la dimbali, men nga :\n\n- Wax ma sa symptomes\n- Laaj ma ci contraception, grossesse, menopause\n- Yonni ma nataal"
+            ? "Ngir ma gën a dimbali la, mën nga :\n\n- Wax ma say màndarga\n- Laaj ma ci contraception, ëmb walla ménopause\n- Yónne ma ab nataal"
             : "Pour mieux t'aider, tu peux :\n\n- Me décrire tes symptômes\n- Me poser une question sur la contraception, la grossesse ou la ménopause\n- M'envoyer une photo",
           { topic: 'fallback' }
         ),
@@ -3093,7 +3093,7 @@ export default function ChatScreen() {
           if (message.audioUri) {
             return {
               role,
-              text: message.text || (wo ? '[Wax bu jël]' : '[Message vocal]'),
+              text: message.text || (wo ? '[Bataaxalu kàddu]' : '[Message vocal]'),
             };
           }
 
@@ -3114,7 +3114,7 @@ export default function ChatScreen() {
       recentMessages.push({
         role: 'user',
         text: imageUri
-          ? `${currentUserText || (wo ? 'Nataal yonnee' : 'Photo envoyee')}\n${wo ? '[Nataal]' : '[Photo]'}`
+          ? `${currentUserText || (wo ? 'Nataal bi dem na' : 'Photo envoyee')}\n${wo ? '[Nataal]' : '[Photo]'}`
           : currentUserText,
       });
 
@@ -3365,13 +3365,13 @@ export default function ChatScreen() {
         const questions = wo ? activeFlow.flow.questionsWo : activeFlow.flow.questionsFr;
         const synthesisMessage = [
           wo
-            ? 'Tontu naa laaj yi ci sama symptômes :'
+            ? 'Lii mooy say tontu ci laaj yi jëm ci sama màndarga :'
             : 'Voici mes réponses aux questions sur mes symptômes :',
           ...questions.map(
             (question, index) => `- ${question} ${updatedAnswers[index] ?? ''}`
           ),
           wo
-            ? 'Mën nga ma leeral lu mën a doon ak lu ma war a def ?'
+            ? 'Mën nga ma leeral lu mu man a doon ak lu ma wara def ?'
             : "Peux-tu m'expliquer ce que ça peut être et ce que je devrais faire ?",
         ].join('\n');
 
@@ -3405,7 +3405,7 @@ export default function ChatScreen() {
           ficheFlowResumeRef.current = false;
           ficheFlowRef.current = true;
           const invite = wo
-            ? 'Am nga beneen symptôme walla laaj/doute ngir sa fiche ? Wax ma ko, walla wax "terminé" ngir ma defar sa fiche.'
+            ? 'Ndax am nga beneen màndarga walla laaj/sik ngir sa fiche ? Wax ma ko, walla wax « terminé » ngir ma waajal sa fiche.'
             : 'As-tu un autre symptôme ou une autre question/doute pour ta fiche ? Dis-le-moi, ou dis « terminé » pour que je prépare ta fiche.';
           return { ...message, text: `${message.text}\n\n${invite}` };
         }
@@ -3454,7 +3454,7 @@ export default function ChatScreen() {
       const userMessage: Message = {
         id: `user-${Date.now()}`,
         role: 'user',
-        text: text || (wo ? 'Nataal yonnee' : 'Photo envoyee'),
+        text: text || (wo ? 'Nataal bi dem na' : 'Photo envoyee'),
         imageUri,
       };
       // Langue du message, ou celle de l'application si le signal est trop faible.
@@ -3537,8 +3537,8 @@ export default function ChatScreen() {
         await downloadConsultationFiche(declaredSymptoms, savedQuestions, ficheWo);
       } catch {
         notify(
-          wo ? 'Njumte' : 'Erreur',
-          wo ? 'Mënula defar fiche bi.' : 'Impossible de générer la fiche pour le moment.'
+          wo ? 'Njuumte' : 'Erreur',
+          wo ? 'Mënunu sos fiche bi léegi.' : 'Impossible de générer la fiche pour le moment.'
         );
       } finally {
         setIsFicheDownloading(false);
@@ -3550,7 +3550,7 @@ export default function ChatScreen() {
   const handlePickImage = useCallback(async () => {
     const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!permission.granted) {
-      notify('Permission', wo ? 'Ñu ko bañ ci nataal.' : 'Autorisation photo refusée.');
+      notify('Permission', wo ? 'Bañ nañu ndigal ngir nataal yi.' : 'Autorisation photo refusée.');
       return;
     }
 
@@ -3568,7 +3568,7 @@ export default function ChatScreen() {
   const handleTakePhoto = useCallback(async () => {
     const permission = await ImagePicker.requestCameraPermissionsAsync();
     if (!permission.granted) {
-      notify('Permission', wo ? 'Ñu ko bañ ci kamera.' : 'Autorisation caméra refusée.');
+      notify('Permission', wo ? 'Bañ nañu ndigal ngir kamera bi.' : 'Autorisation caméra refusée.');
       return;
     }
 
@@ -3587,7 +3587,7 @@ export default function ChatScreen() {
     try {
       const permission = await Audio.requestPermissionsAsync();
       if (!permission.granted) {
-        notify('Permission', wo ? 'Ñu ko bañ ci micro.' : 'Autorisation micro refusee.');
+        notify('Permission', wo ? 'Bañ nañu ndigal ngir micro bi.' : 'Autorisation micro refusee.');
         return;
       }
 
@@ -3611,7 +3611,7 @@ export default function ChatScreen() {
         setRecordDuration((prev) => prev + 1);
       }, 1000);
     } catch {
-      notify('Audio', wo ? "Mënuma denc ko." : "Impossible d'enregistrer.");
+      notify('Audio', wo ? "Mënuma ko dencal." : "Impossible d'enregistrer.");
     }
   }, [wo]);
 
@@ -3654,7 +3654,7 @@ export default function ChatScreen() {
         const userVoiceMessage: Message = {
           id: voiceMessageId,
           role: 'user',
-          text: wo ? 'Wax bu jël' : 'Message vocal',
+          text: wo ? 'Bataaxalu kàddu' : 'Message vocal',
           audioUri: uri,
           audioDuration: duration,
         };
@@ -3705,7 +3705,7 @@ export default function ChatScreen() {
             text: buildAdaptiveText(
               {
                 text: wo
-                  ? 'Degg naa sa baat waaye mënuma ko jël leegi (réseau). Mën nga bind sa laaj wala jéemaat.'
+                  ? 'Jot naa sa bataaxalu kàddu, waaye mënuma ko bind (réseau bi). Mën nga bind sa laaj walla jéemaat.'
                   : "J'ai bien reçu ton message vocal mais je n'ai pas pu le transcrire (réseau). Tu peux écrire ta question ou réessayer.",
                 topic: 'fallback',
               },
@@ -3727,7 +3727,7 @@ export default function ChatScreen() {
         })();
       }
     } catch {
-      notify('Audio', wo ? 'Probleme avec lenregistrement.' : "Problème avec l'enregistrement.");
+      notify('Audio', wo ? 'Am na jafe-jafe ci dencal kàddu gi.' : "Problème avec l'enregistrement.");
     }
   }, [
     generateResponse,
@@ -3816,20 +3816,20 @@ export default function ChatScreen() {
               <MaterialCommunityIcons name="shield-lock-outline" size={22} color={C.deepGreen} />
             </View>
             <Text style={styles.consentTitle}>
-              {wo ? 'Balaa nga tàmbali' : 'Avant de commencer'}
+              {wo ? 'Laata ngay tàmbali' : 'Avant de commencer'}
             </Text>
             <Text style={styles.consentBody}>
               {wo
-                ? "Ngir tontu la, sunu serveur dafay yónnee Gemini, IA bu Google : sa laaj, waxtaan yi mujj (ak say tontu ci laaj yi assistant bi la laaj ci say metit) ak fan nga tollu ci sa dund (misaal biir, contraception, ménopause), ngir jubluji tontu bi. Sa journal, sa topp weer, sa profil bu mat ak laaj yu nëbbu yi duñu leen yónnee. Bataaxal yu baat yi, Whisper bu OpenAI moo leen di bind. Prestataire yooyu nekkuñu ci Senegaal. Bul bind sa tur, sa adres walla sa nimero. Assistant bi dafay jox xibaar rekk, du diagnostic, te du wuutu benn doktoor."
+                ? "Ngir tontu la, sunuy serveur dañuy yónne Gemini, IA bu Google : sa laaj, waxtaan yi mujj (ak say tontu ci laaj yi assistant bi la laaj ci say màndarga) ak fan nga tollu ci sa dund (misaal ëmb, contraception, ménopause), ngir tontu bi dëppoo ak yaw. Sa journal, sa topp weer, sa profil bu mat ak laaj yu nëbbu yi, duñu leen yónne. Bataaxalu kàddu yi, Whisper (OpenAI) moo leen di bind. Prestataire yooyu, ci biti Senegaal lañu nekk. Bul bind sa tur, sa adres walla sa nimero. Assistant bi day jox xibaar rekk, du def diagnostic mukk, te du wuutu ab liggéeykatu wér-gu-yaram."
                 : "Pour te répondre, nos serveurs envoient à Gemini, l'intelligence artificielle de Google : ta question, les derniers échanges (y compris tes réponses aux questions de l'assistant sur tes symptômes) et ton étape de vie (par exemple grossesse, contraception, ménopause), pour adapter la réponse. Ton journal, ton suivi de cycle, ton profil détaillé et le questionnaire d'orientation sensible ne sont pas envoyés. Les messages vocaux sont transcrits par Whisper (OpenAI). Ces prestataires sont situés hors du Sénégal. N'écris pas ton nom, ton adresse ou ton numéro. L'assistant donne des informations, jamais un diagnostic, et ne remplace pas une professionnelle de santé."}
             </Text>
             <Pressable style={styles.consentAccept} onPress={acceptAiConsent} accessibilityRole="button">
               <Text style={styles.consentAcceptText}>
-                {wo ? 'Nangu naa, ma tàmbali' : "J'accepte, continuer"}
+                {wo ? 'Nangu naa, nu wéy' : "J'accepte, continuer"}
               </Text>
             </Pressable>
             <Pressable style={styles.consentDecline} onPress={() => router.back()} accessibilityRole="button">
-              <Text style={styles.consentDeclineText}>{wo ? 'Nanguwuma, dellu ginnaaw' : 'Je refuse, retour'}</Text>
+              <Text style={styles.consentDeclineText}>{wo ? 'Nanguwuma, dellu' : 'Je refuse, retour'}</Text>
             </Pressable>
           </View>
         </View>
@@ -3844,7 +3844,7 @@ export default function ChatScreen() {
           <View style={styles.callHeader}>
             <Text style={styles.callHeaderTitle}>Assistant SaxalWér</Text>
             <Text style={styles.callHeaderSubtitle}>
-              {wo ? 'Wax ci telefon' : 'Conversation vocale'}
+              {wo ? 'Waxtaan ci kàddu' : 'Conversation vocale'}
             </Text>
           </View>
 
@@ -3875,11 +3875,11 @@ export default function ChatScreen() {
 
             <Text style={styles.callStatusText}>
               {callPhase === 'listening'
-                ? (wo ? 'Maa ngi la degg...' : "Je t'écoute...")
+                ? (wo ? 'Maa ngi lay déglu...' : "Je t'écoute...")
                 : callPhase === 'processing'
                 ? (wo ? 'Maa ngi xalaat...' : 'Je réfléchis...')
                 : callPhase === 'speaking'
-                ? (wo ? 'Assistant bi mangi wax...' : "L'assistante parle...")
+                ? (wo ? 'Assistant bi mu ngi wax...' : "L'assistante parle...")
                 : (wo ? 'Bësal ngir wax' : 'Appuie pour parler')}
             </Text>
           </View>
@@ -3896,10 +3896,10 @@ export default function ChatScreen() {
               accessibilityRole="button"
               accessibilityLabel={
                 callPhase === 'listening'
-                  ? (wo ? 'Yónnee te taxaw wax' : 'Arrêter et envoyer')
+                  ? (wo ? 'Taxawal te yónne' : 'Arrêter et envoyer')
                   : callPhase === 'speaking'
-                  ? (wo ? 'Taxaw wax bi te wax' : 'Interrompre et parler')
-                  : (wo ? 'Tàmbali wax' : 'Parler')
+                  ? (wo ? 'Dagg ko te wax' : 'Interrompre et parler')
+                  : (wo ? 'Wax' : 'Parler')
               }
             >
               <Ionicons name={callPhase === 'listening' ? 'stop' : 'mic'} size={26} color={C.beige} />
@@ -3909,7 +3909,7 @@ export default function ChatScreen() {
               onPress={handleEndCall}
               style={styles.callEndButton}
               accessibilityRole="button"
-              accessibilityLabel={wo ? 'Jeexal wax bi' : "Terminer l'appel"}
+              accessibilityLabel={wo ? 'Jeexal woote bi' : "Terminer l'appel"}
             >
               <Ionicons
                 name="call"
@@ -3944,7 +3944,7 @@ export default function ChatScreen() {
               onPress={() => setCallModeActive(true)}
               style={styles.headerCallButton}
               accessibilityRole="button"
-              accessibilityLabel={wo ? 'Tàmbali wax ci telefon' : "Parler à l'assistant comme au téléphone"}
+              accessibilityLabel={wo ? 'Waxtaan ak assistant bi ni ci telefon' : "Parler à l'assistant comme au téléphone"}
             >
               <Ionicons name="call-outline" size={18} color={C.cocoa} />
             </Pressable>
@@ -3956,7 +3956,7 @@ export default function ChatScreen() {
               accessibilityState={{ selected: oralMode }}
               accessibilityLabel={
                 wo
-                  ? (oralMode ? 'Fongi mode oral' : 'Ubbil mode oral')
+                  ? (oralMode ? 'Ubbi jàngal tontu yi ci kàddu' : 'Ubbi jàngal tontu yi ci kàddu')
                   : (oralMode ? 'Désactiver la lecture vocale des réponses' : 'Activer la lecture vocale des réponses')
               }
             >
@@ -3972,7 +3972,7 @@ export default function ChatScreen() {
                 onPress={stopTTS}
                 style={styles.headerStopSpeechButton}
                 accessibilityRole="button"
-                accessibilityLabel={wo ? 'Taxaw wax bi' : 'Arrêter la lecture audio'}
+                accessibilityLabel={wo ? 'Taxawal kàddu gi' : 'Arrêter la lecture audio'}
               >
                 <Ionicons name="square" size={12} color={C.beige} />
               </Pressable>
@@ -4058,8 +4058,8 @@ export default function ChatScreen() {
                         accessibilityRole="button"
                         accessibilityLabel={
                           playingMsgId === message.id
-                            ? (wo ? 'Taxaw baat bi' : 'Arrêter la lecture')
-                            : (wo ? 'Dégglu baat bi' : 'Écouter le message')
+                            ? (wo ? 'Taxawal jàng bi' : 'Arrêter la lecture')
+                            : (wo ? 'Déglu bataaxal bi' : 'Écouter le message')
                         }
                       >
                         <Ionicons
@@ -4078,7 +4078,7 @@ export default function ChatScreen() {
                   {message.referToProfessional ? (
                     <View style={styles.referralCard}>
                       <MaterialCommunityIcons name="stethoscope" size={14} color={C.terracotta} />
-                      <Text style={styles.referralText}>{wo ? 'Dem seetlu doktoor moo gëna baax' : 'Consultation médicale recommandée'}</Text>
+                      <Text style={styles.referralText}>{wo ? 'Seetil ab liggéeykatu wér-gu-yaram' : 'Consultation médicale recommandée'}</Text>
                     </View>
                   ) : null}
 
@@ -4088,7 +4088,7 @@ export default function ChatScreen() {
                       onPress={() => handleDownloadConsultationFiche(message)}
                       disabled={isFicheDownloading}
                       accessibilityRole="button"
-                      accessibilityLabel={wo ? 'Télécharger sama fiche' : 'Télécharger ma fiche'}
+                      accessibilityLabel={wo ? 'Yebbi sama fiche' : 'Télécharger ma fiche'}
                     >
                       <MaterialCommunityIcons
                         name={isFicheDownloading ? 'loading' : 'file-download-outline'}
@@ -4097,9 +4097,9 @@ export default function ChatScreen() {
                       />
                       <Text style={styles.ficheDownloadButtonText}>
                         {isFicheDownloading
-                          ? (wo ? 'Ap defar...' : 'Génération...')
+                          ? (wo ? 'Mu ngi koy sos...' : 'Génération...')
                           : (wo
-                              ? `Télécharger sama fiche (${message.consultationFiche.symptomsCount + message.consultationFiche.questionsCount})`
+                              ? `Yebbi sama fiche (${message.consultationFiche.symptomsCount + message.consultationFiche.questionsCount})`
                               : `Télécharger ma fiche (${message.consultationFiche.symptomsCount + message.consultationFiche.questionsCount})`)}
                       </Text>
                     </Pressable>
@@ -4161,7 +4161,7 @@ export default function ChatScreen() {
                       >
                         <Ionicons name="location-outline" size={16} color={C.deepGreen} />
                         <Text style={styles.locationAskText}>
-                          {wo ? 'Ndax nga bëgg gis centre yu jege ?' : 'Voir des centres proches ?'}
+                          {wo ? 'Bëgg nga gis bérébi faju yi la jege ?' : 'Voir des centres proches ?'}
                         </Text>
                       </Pressable>
                     )
@@ -4205,7 +4205,7 @@ export default function ChatScreen() {
             <View pointerEvents="none" style={styles.discreteOverlay}>
               <Ionicons name="shield-outline" size={18} color={C.deepGreen} />
               <Text style={styles.discreteOverlayText}>
-                {wo ? 'Mode nëbbu dafa dox' : 'Mode discret active'}
+                {wo ? 'Mode nëbbu ubbi na' : 'Mode discret active'}
               </Text>
             </View>
           ) : null}
@@ -4243,7 +4243,7 @@ export default function ChatScreen() {
               accessibilityState={{ expanded: false }}
             >
               <Ionicons name="bulb-outline" size={18} color={C.deepGreen} />
-              <Text style={styles.chipsToggleText}>{wo ? 'Ay xalaat ci laaj' : 'Idées de questions'}</Text>
+              <Text style={styles.chipsToggleText}>{wo ? 'Ay misaali laaj' : 'Idées de questions'}</Text>
               <Ionicons name="chevron-up" size={16} color={C.deepGreen} />
             </Pressable>
           </View>
@@ -4258,7 +4258,7 @@ export default function ChatScreen() {
               accessibilityState={{ expanded: true }}
             >
               <Ionicons name="bulb-outline" size={18} color={C.deepGreen} />
-              <Text style={styles.chipsToggleText}>{wo ? 'Ay xalaat ci laaj' : 'Idées de questions'}</Text>
+              <Text style={styles.chipsToggleText}>{wo ? 'Ay misaali laaj' : 'Idées de questions'}</Text>
               <Ionicons name="chevron-down" size={16} color={C.deepGreen} />
             </Pressable>
             <ScrollView
@@ -4329,7 +4329,7 @@ export default function ChatScreen() {
                 </View>
               </View>
               <View>
-                <Text style={styles.recordingTitle}>{wo ? 'Mangi enregistrer...' : 'Enregistrement...'}</Text>
+                <Text style={styles.recordingTitle}>{wo ? 'Mu ngi dencal...' : 'Enregistrement...'}</Text>
                 <Text style={styles.recordingTimer}>{formatDuration(recordDuration)}</Text>
               </View>
             </View>
@@ -4341,7 +4341,7 @@ export default function ChatScreen() {
                 onPress={() => void cancelRecording()}
                 style={styles.recordingActionMuted}
                 accessibilityRole="button"
-                accessibilityLabel={wo ? 'Bàyyi enregistrement bi' : "Annuler l'enregistrement"}
+                accessibilityLabel={wo ? 'Neenal dencal bi' : "Annuler l'enregistrement"}
               >
                 <Ionicons name="mic-off" size={14} color={C.beige} />
               </Pressable>
@@ -4349,7 +4349,7 @@ export default function ChatScreen() {
                 onPress={() => void stopRecording()}
                 style={styles.recordingActionSend}
                 accessibilityRole="button"
-                accessibilityLabel={wo ? 'Yónnee enregistrement bi' : "Envoyer l'enregistrement"}
+                accessibilityLabel={wo ? 'Yónne kàddu gi' : "Envoyer l'enregistrement"}
               >
                 <Ionicons name="send" size={13} color={C.beige} />
               </Pressable>
@@ -4361,7 +4361,7 @@ export default function ChatScreen() {
           <View style={styles.pendingImageCard}>
             <Image source={{ uri: pendingImage }} style={styles.pendingImage} />
             <Text style={styles.pendingImageText}>
-              {wo ? 'Nataal bi settaati' : 'Photo prête à envoyer'}
+              {wo ? 'Nataal bi pare na' : 'Photo prête à envoyer'}
             </Text>
             <Pressable
               onPress={() => setPendingImage(null)}
@@ -4383,7 +4383,7 @@ export default function ChatScreen() {
               onPress={() => void handleTakePhoto()}
               style={styles.inputIconButton}
               accessibilityRole="button"
-              accessibilityLabel={wo ? 'Bind nataal' : 'Prendre une photo'}
+              accessibilityLabel={wo ? 'Jël ab nataal' : 'Prendre une photo'}
             >
               <Ionicons name="camera-outline" size={20} color="rgba(74,47,39,0.55)" />
             </Pressable>
@@ -4392,7 +4392,7 @@ export default function ChatScreen() {
               onPress={() => void handlePickImage()}
               style={styles.inputIconButton}
               accessibilityRole="button"
-              accessibilityLabel={wo ? 'Yokk nataal' : 'Ajouter une photo'}
+              accessibilityLabel={wo ? 'Yokk ab nataal' : 'Ajouter une photo'}
             >
               <Ionicons name="images-outline" size={20} color="rgba(74,47,39,0.55)" />
             </Pressable>
@@ -4429,7 +4429,7 @@ export default function ChatScreen() {
                 onPress={() => void startRecording()}
                 style={styles.inputIconButton}
                 accessibilityRole="button"
-                accessibilityLabel={wo ? 'Enregistrer benn baat' : 'Enregistrer un message vocal'}
+                accessibilityLabel={wo ? 'Dencal ab bataaxalu kàddu' : 'Enregistrer un message vocal'}
               >
                 <Ionicons name="mic-outline" size={20} color="rgba(74,47,39,0.65)" />
               </Pressable>

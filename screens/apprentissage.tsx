@@ -30,10 +30,10 @@ export default function ApprentissageScreen() {
   ).slice(0, 3);
 
   const stats = [
-    { icon: 'book-open-variant', value: readArticles.length, fr: 'articles lus', wo: 'article yu nga jàng' },
-    { icon: 'cards-outline', value: fichesRead.length, fr: `fiches sur ${FICHE_HIGHLIGHTS.length}`, wo: `fiches ci ${FICHE_HIGHLIGHTS.length}` },
-    { icon: 'help-circle-outline', value: mythsAnswered.length + scenariosAnswered.length + symptomReflexAnswered.length, fr: 'quiz réussis', wo: 'quiz yu nga tontu' },
-    { icon: 'alphabetical-variant', value: glossaryGameAnswered.length + countRewarded(rewarded, 'glossary_term'), fr: 'mots appris', wo: 'baat yu nga jàng' },
+    { icon: 'book-open-variant', value: readArticles.length, fr: 'articles lus', wo: 'article yi nga jàng' },
+    { icon: 'cards-outline', value: fichesRead.length, fr: `fiches sur ${FICHE_HIGHLIGHTS.length}`, wo: `fiche ci ${FICHE_HIGHLIGHTS.length}` },
+    { icon: 'help-circle-outline', value: mythsAnswered.length + scenariosAnswered.length + symptomReflexAnswered.length, fr: 'quiz réussis', wo: 'quiz yi nga am' },
+    { icon: 'alphabetical-variant', value: glossaryGameAnswered.length + countRewarded(rewarded, 'glossary_term'), fr: 'mots appris', wo: 'baat yi nga jàng' },
   ];
 
   return (
@@ -42,7 +42,7 @@ export default function ApprentissageScreen() {
         <ScreenHeader title={wo ? 'Sama njàng' : 'Mon apprentissage'} />
         <Text style={styles.subtitle}>
           {wo
-            ? 'Li nga jàng, li nga xam : dafay des fii, ci sa téléphone, ngir nga mën a dellu ci saa su la neexee.'
+            ? 'Li nga jàng ak li nga xam, fii lay des, ci sa telefon, ngir nga man a dellu ci saa su la neexee.'
             : 'Ce que tu as lu et appris reste ici, sur ton téléphone, pour y revenir quand tu veux.'}
         </Text>
 
@@ -58,14 +58,14 @@ export default function ApprentissageScreen() {
 
         {categories.length > 0 && !discreteMode ? (
           <Text style={styles.hint}>
-            {wo ? 'Yi nga gën a jàng : ' : 'Les thèmes que tu as explorés : '}
+            {wo ? 'Mbir yi nga seet : ' : 'Les thèmes que tu as explorés : '}
             {categories.slice(0, 5).join(', ')}.
           </Text>
         ) : null}
 
         {unreadInCategories.length > 0 ? (
           <>
-            <Text style={styles.sectionTitle}>{wo ? 'Ngir jàng ba yàgg' : 'Pour continuer'}</Text>
+            <Text style={styles.sectionTitle}>{wo ? 'Ngir wéy' : 'Pour continuer'}</Text>
             {unreadInCategories.map((a) => (
               <Pressable key={a.id} style={styles.row} onPress={() => router.push(`/bibliotheque/${a.id}` as never)} accessibilityRole="button">
                 <Text style={styles.rowTitle}>{wo ? a.titleWo : a.title}</Text>
@@ -75,7 +75,7 @@ export default function ApprentissageScreen() {
           </>
         ) : null}
 
-        <Text style={styles.sectionTitle}>{wo ? 'Li nga jàng' : 'Déjà lus'}</Text>
+        <Text style={styles.sectionTitle}>{wo ? 'Yi nga jàng ba noppi' : 'Déjà lus'}</Text>
         {readArticles.length === 0 ? (
           <Text style={styles.hint}>
             {wo ? 'Jàngal ab article ba mu jeex : dina feeñ fii.' : 'Lis un article jusqu’au bout : il apparaîtra ici.'}
@@ -94,8 +94,8 @@ export default function ApprentissageScreen() {
 
         <View style={styles.links}>
           {[
-            { route: '/mes-fiches', icon: 'file-document-outline', fr: 'Mes fiches synthétiques', wo: 'Sama fiches yu woyof' },
-            { route: '/jeux', icon: 'gamepad-variant-outline', fr: 'Jeux et quiz', wo: 'Fo ak quiz' },
+            { route: '/mes-fiches', icon: 'file-document-outline', fr: 'Mes fiches synthétiques', wo: 'Samay fiche synthétique' },
+            { route: '/jeux', icon: 'gamepad-variant-outline', fr: 'Jeux et quiz', wo: 'Fowukaay ak quiz' },
             { route: '/glossaire', icon: 'alphabetical-variant', fr: 'Glossaire', wo: 'Glossaire' },
           ].map((l) => (
             <Pressable key={l.route} style={styles.linkCard} onPress={() => router.push(l.route as never)} accessibilityRole="button">

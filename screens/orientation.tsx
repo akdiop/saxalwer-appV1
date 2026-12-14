@@ -33,37 +33,37 @@ const QUESTIONS: Question[] = [
     id: 'age-band',
     section: 'profil',
     fr: 'Dans quelle tranche d\'âge te situes-tu ?',
-    wo: 'Ci ban tranche d\'âge nga nekk ?',
+    wo: 'Ci ban at nga bokk ?',
     options: [
       // Mêmes tranches que l'onboarding (référence).
       { id: '15-17', fr: '15 à 17 ans', wo: '15 ba 17 at' },
       { id: '18-24', fr: '18 à 24 ans', wo: '18 ba 24 at' },
       { id: '25-34', fr: '25 à 34 ans', wo: '25 ba 34 at' },
       { id: '35-49', fr: '35 à 49 ans', wo: '35 ba 49 at' },
-      { id: '50+', fr: '50 ans et plus', wo: '50 at ak lu ëpp' },
+      { id: '50+', fr: '50 ans et plus', wo: '50 at ak lu ko ëpp' },
     ],
   },
   {
     id: 'primary-concern',
     section: 'sante',
     fr: 'Quel est ton besoin principal du moment ?',
-    wo: 'Lan mooy sa soxla bu njëkk léegi ?',
+    wo: 'Lan mooy sa soxla bu mag léegi ?',
     options: [
       { id: 'cycle', fr: 'Cycle', wo: 'Cycle' },
       { id: 'fertility', fr: 'Fertilité', wo: 'Fertilité' },
-      { id: 'pregnancy', fr: 'Grossesse', wo: 'Gàtt' },
-      { id: 'prevention', fr: 'Prévention', wo: 'Jiitu' },
-      { id: 'menopause', fr: 'Pré ou post-ménopause', wo: 'Pré walla post-ménopause' },
+      { id: 'pregnancy', fr: 'Grossesse', wo: 'Ëmb' },
+      { id: 'prevention', fr: 'Prévention', wo: 'Moytu' },
+      { id: 'menopause', fr: 'Pré ou post-ménopause', wo: 'Balaa walla ginnaaw ménopause' },
     ],
   },
   {
     id: 'content-format',
     section: 'habitudes',
     fr: 'Quel format préfères-tu ?',
-    wo: 'Ban format nga gëna bëgg ?',
+    wo: 'Ban anam nga gën a bëgg ?',
     options: [
       { id: 'short', fr: 'Court', wo: 'Gàtt' },
-      { id: 'detailed', fr: 'Détaillé', wo: 'Yàgg' },
+      { id: 'detailed', fr: 'Détaillé', wo: 'Lu yaatu' },
       { id: 'audio', fr: 'Audio', wo: 'Audio' },
       { id: 'mixed', fr: 'Mixte', wo: 'Mixte' },
     ],
@@ -72,34 +72,34 @@ const QUESTIONS: Question[] = [
     id: 'support-style',
     section: 'relationnel',
     fr: 'Comment veux-tu être accompagnée ?',
-    wo: 'Naka nga bëgg ñu la topp ?',
+    wo: 'Naka nga bëgg ñu ànde ak yaw ?',
     options: [
-      { id: 'private', fr: 'Très discret', wo: 'Suufe lool' },
+      { id: 'private', fr: 'Très discret', wo: 'Nëbbu lool' },
       { id: 'normal', fr: 'Standard', wo: 'Standard' },
-      { id: 'community', fr: 'Communauté', wo: 'Kominite' },
-      { id: 'expert', fr: 'Orientation experte', wo: 'Ndigël xam-xam' },
+      { id: 'community', fr: 'Communauté', wo: 'Mbootaay' },
+      { id: 'expert', fr: 'Orientation experte', wo: 'Gindi gu boroom xam-xam' },
     ],
   },
   {
     id: 'goal',
     section: 'priorites',
     fr: 'Objectif à 30 jours ?',
-    wo: 'Jubluwaay 30 fan ?',
+    wo: 'Jubluwaay ci 30 fan ?',
     options: [
       { id: 'learn', fr: 'M\'informer', wo: 'Jàng' },
-      { id: 'track', fr: 'Suivre mon cycle', wo: 'Xool cycle' },
-      { id: 'consult', fr: 'Trouver un centre', wo: 'Gis centre' },
-      { id: 'prevent', fr: 'Mieux prévenir', wo: 'Jiitu baax' },
+      { id: 'track', fr: 'Suivre mon cycle', wo: 'Toppatoo sama weer' },
+      { id: 'consult', fr: 'Trouver un centre', wo: 'Wut ab bérébu faju' },
+      { id: 'prevent', fr: 'Mieux prévenir', wo: 'Gën a moytu' },
     ],
   },
 ];
 
 const SECTION_LABELS: Record<SectionId, { fr: string; wo: string }> = {
   profil: { fr: 'Profil', wo: 'Profil' },
-  sante: { fr: 'Santé', wo: 'Wér' },
-  habitudes: { fr: 'Habitudes', wo: 'Jëf yi' },
+  sante: { fr: 'Santé', wo: 'Wér-gu-yaram' },
+  habitudes: { fr: 'Habitudes', wo: 'Aada yi' },
   relationnel: { fr: 'Relationnel', wo: 'Jokkoo' },
-  priorites: { fr: 'Priorités', wo: 'Jubluwaay' },
+  priorites: { fr: 'Priorités', wo: 'Li jiitu' },
 };
 
 // L'onboarding sert de pré-réglage : les réponses déjà connues (âge,
@@ -237,11 +237,11 @@ export default function OrientationPage() {
               <Feather name="check-circle" size={22} color={COLORS.deepGreen} />
             </View>
             <Text style={styles.resultTitle}>
-              {wo ? 'Jërejef, xam nanu bu baax sa profil' : 'Merci, on a bien compris ton profil'}
+              {wo ? 'Jërëjëf, dégg nañu bu baax sa profil' : 'Merci, on a bien compris ton profil'}
             </Text>
             <Text style={styles.resultLead}>
               {wo
-                ? 'Lii lanu jël ngir jubluji sa waxtu :'
+                ? 'Lii lañu denc ngir méngale say digal :'
                 : "Voici ce qu'on retient pour adapter tes suggestions :"}
             </Text>
             <View style={styles.resultList}>
@@ -262,7 +262,7 @@ export default function OrientationPage() {
           </View>
 
           <Pressable style={styles.nextBtn} onPress={() => router.replace('/' as never)}>
-            <Text style={styles.nextText}>{wo ? 'Xool sama espace' : 'Découvrir mon espace'}</Text>
+            <Text style={styles.nextText}>{wo ? 'Xool sama bérab' : 'Découvrir mon espace'}</Text>
             <Feather name="arrow-right" size={16} color="white" />
           </Pressable>
         </ScrollView>
@@ -276,7 +276,7 @@ export default function OrientationPage() {
         <ScreenHeader
           onBack={back}
           title={wo ? 'Jubluwaay' : 'Orientation'}
-          subtitle={wo ? `${completion}% jeex` : `${completion}% complété`}
+          subtitle={wo ? `${completion}% def nañu ko` : `${completion}% complété`}
         />
 
         <View style={styles.progressWrap}>
@@ -288,7 +288,7 @@ export default function OrientationPage() {
             <Feather name="check-circle" size={15} color={COLORS.deepGreen} />
             <Text style={styles.prefillText}>
               {wo
-                ? 'Sunu onboarding bi taxawal na ay tontu — soppil leen su soxlaa.'
+                ? 'Yenn tontu yi feesal nañu leen ak sa profil — soppi leen bu soxlaa.'
                 : 'Certaines réponses sont pré-remplies depuis ton profil — modifie-les si besoin.'}
             </Text>
           </View>

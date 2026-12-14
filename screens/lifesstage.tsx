@@ -49,152 +49,152 @@ const STAGE_DATA: Record<
 > = {
   young: {
     label: 'Découverte',
-    labelWo: 'Sëttali',
+    labelWo: 'Feeñal',
     sub: 'Corps, émotions et premières explorations',
-    subWo: 'Yëgël sa xam-xam ci yow',
+    subWo: 'Yaram, yëg-yëg ak xool yu jëkk',
     color: '#C17F3B',
     activities: [
-      { icon: 'heart', iconSet: 'feather', title: 'Écoute de soi', titleWo: 'Dégante sa boppam', desc: 'Apprends à reconnaître les émotions et les signaux de ton corps.', descWo: 'Xam sa yëgëm ak xamnaa sa yaram.', route: '/bibliotheque/135' },
-      { icon: 'book-open', iconSet: 'feather', title: 'Éducation sexuelle', titleWo: 'Jàngale ci yëgëm', desc: 'Comprendre la physiologie, le consentement et les relations saines.', descWo: 'Xam réewum yaram, dëggël ak waxataane bu baax.', route: '/bibliotheque/103' },
-      { icon: 'shield', iconSet: 'feather', title: 'Prévention IST', titleWo: 'Jiitu IST', desc: 'Méthodes de protection et dépistage régulier.', descWo: 'Yëgël jiitu ak gis-gis ci bi yëgg.', route: '/bibliotheque/4' },
+      { icon: 'heart', iconSet: 'feather', title: 'Écoute de soi', titleWo: 'Déglu sa bopp', desc: 'Apprends à reconnaître les émotions et les signaux de ton corps.', descWo: 'Jàngal ni ngay xàmmee say yëg-yëg ak màndargay sa yaram.', route: '/bibliotheque/135' },
+      { icon: 'book-open', iconSet: 'feather', title: 'Éducation sexuelle', titleWo: 'Jàngu ci mbiri séy', desc: 'Comprendre la physiologie, le consentement et les relations saines.', descWo: 'Xam ni yaram di doxe, nangu (consentement) ak jokkoo yu wér.', route: '/bibliotheque/103' },
+      { icon: 'shield', iconSet: 'feather', title: 'Prévention IST', titleWo: 'Moytu IST', desc: 'Méthodes de protection et dépistage régulier.', descWo: 'Doxalini aaru ak seetu (dépistage) bu sax.', route: '/bibliotheque/4' },
     ],
     sports: [
-      { name: 'Yoga', nameWo: 'Yoga', icon: 'activity', iconSet: 'feather', note: 'Flexibilité et conscience corporelle', noteWo: 'Xam sa yaram ci kanam' },
-      { name: 'Danse', nameWo: 'Tànk', icon: 'music', iconSet: 'feather', note: 'Expression et connexion', noteWo: 'Bàyyi sa xol jàppanti' },
-      { name: 'Course à pied', nameWo: 'Daw', icon: 'activity', iconSet: 'feather', note: 'Endurance et libération d\'endorphines', noteWo: 'Teggin ak yaram bu dëgg' },
+      { name: 'Yoga', nameWo: 'Yoga', icon: 'activity', iconSet: 'feather', note: 'Flexibilité et conscience corporelle', noteWo: 'Lewet ak xam sa yaram' },
+      { name: 'Danse', nameWo: 'Fecc', icon: 'music', iconSet: 'feather', note: 'Expression et connexion', noteWo: 'Feeñal sa xol te jokkoo' },
+      { name: 'Course à pied', nameWo: 'Daw', icon: 'activity', iconSet: 'feather', note: 'Endurance et libération d\'endorphines', noteWo: 'Muñ ak yaram bu yolom' },
     ],
     myths: [
-      { myth: 'Le premier rapport est toujours douloureux.', mythWo: 'Sax bu njëkk dafa metti.', truth: 'Avec le bon partenaire et de la préparation, ce n\'est pas nécessairement le cas.', truthWo: 'Ak partenaire bi baax ak dëggël, dafa mën fàttal.' },
-      { myth: 'L\'hymen prouve la virginité.', mythWo: 'Hymen dafa wone jëfandikoo.', truth: 'L\'hymen peut varier naturellement et n\'est pas un indicateur fiable.', truthWo: 'Hymen dafa soppi ak yaram te du xewël dëgg.' },
+      { myth: 'Le premier rapport est toujours douloureux.', mythWo: 'Séy bu jëkk dafay metti saa su nekk.', truth: 'Avec le bon partenaire et de la préparation, ce n\'est pas nécessairement le cas.', truthWo: 'Ak àndandoo bu baax ak waajal, du lu war.' },
+      { myth: 'L\'hymen prouve la virginité.', mythWo: 'Hymen dafay wone ne jigéen ji kenn laalagu ko.', truth: 'L\'hymen peut varier naturellement et n\'est pas un indicateur fiable.', truthWo: 'Hymen mën na wuute ci jigéen ñi ci lu ñaaw ñaawul, te du màndarga lu wóor.' },
     ],
     tips: [
-      { icon: 'moon', iconSet: 'feather', title: 'Suivi du cycle', titleWo: 'Xool sa cycle', desc: 'Apprenez à connaître les phases de votre cycle menstruel.', descWo: 'Jàng ci xewël sa yaram ci kàddu.' },
-      { icon: 'heart', iconSet: 'feather', title: 'Consentement', titleWo: 'Dëggël', desc: 'Comprendre et communiquer ses limites et désirs.', descWo: 'Xam te wax sa dëgg ak sa dëkk.' },
+      { icon: 'moon', iconSet: 'feather', title: 'Suivi du cycle', titleWo: 'Toppatoo weer wi', desc: 'Apprenez à connaître les phases de votre cycle menstruel.', descWo: 'Jàngal ni ngay xame xaaj yi ci sa weer (cycle menstruel).' },
+      { icon: 'heart', iconSet: 'feather', title: 'Consentement', titleWo: 'Nangu (consentement)', desc: 'Comprendre et communiquer ses limites et désirs.', descWo: 'Xam te wax li nga nangu, li nga nanguwul ak li nga bëgg.' },
     ],
   },
   autonomie: {
     label: 'Autonomie',
-    labelWo: 'Sag bopp',
+    labelWo: 'Yor sa bopp',
     sub: 'Choix éclairés, équilibre et vie active',
-    subWo: 'Tànn yu leer, jàmm ak dund gu am doole',
+    subWo: 'Tànn yu leer, dëgërlaay ak dund gu am doole',
     color: '#B5622A',
     activities: [
-      { icon: 'shield', iconSet: 'feather', title: 'Choisir sa contraception', titleWo: 'Tànn sa contraception', desc: 'Comparer les méthodes et trouver celle qui convient à ta vie.', descWo: 'Comparer méthodes yi ak gis bi la gëna nekk.', route: '/bibliotheque/1' },
-      { icon: 'activity', iconSet: 'feather', title: 'Suivi du cycle et symptômes', titleWo: 'Topp sa cycle', desc: 'Repérer les irrégularités et mieux dialoguer avec un professionnel.', descWo: 'Xam soppeeku yi te wax ko ak dokteur bi.', route: '/bibliotheque/25' },
-      { icon: 'users', iconSet: 'feather', title: 'Santé sexuelle et couple', titleWo: 'Wér ci séy', desc: 'Communication, plaisir et prévention dans une vie intime épanouie.', descWo: 'Waxtaan, neex ak jiitu ci sa dund intime.', route: '/bibliotheque/136' },
+      { icon: 'shield', iconSet: 'feather', title: 'Choisir sa contraception', titleWo: 'Tànn sa doxalinu fagaru ëmb', desc: 'Comparer les méthodes et trouver celle qui convient à ta vie.', descWo: 'Méngale doxalin yi te gis bi dëppoo ak sa dund.', route: '/bibliotheque/1' },
+      { icon: 'activity', iconSet: 'feather', title: 'Suivi du cycle et symptômes', titleWo: 'Toppatoo weer wi ak màndarga yi', desc: 'Repérer les irrégularités et mieux dialoguer avec un professionnel.', descWo: 'Xàmmee weer wu dul jaar ni mu ware te gën a waxtaan ak fajkat.', route: '/bibliotheque/25' },
+      { icon: 'users', iconSet: 'feather', title: 'Santé sexuelle et couple', titleWo: 'Wér-gu-yaramu séy ak jëkkër', desc: 'Communication, plaisir et prévention dans une vie intime épanouie.', descWo: 'Waxtaan, bànneex ak moytu ngir séy gu wér.', route: '/bibliotheque/136' },
     ],
     sports: [
-      { name: 'Renforcement musculaire', nameWo: 'Dëgg matt', icon: 'activity', iconSet: 'feather', note: 'Énergie et posture au quotidien', noteWo: 'Doole ak position bu baax' },
-      { name: 'Marche rapide', nameWo: 'Dem-dem bu gaaw', icon: 'compass', iconSet: 'feather', note: 'Accessible et bon pour le cœur', noteWo: 'Baax na ci xol bi' },
-      { name: 'Yoga ou pilates', nameWo: 'Yoga', icon: 'wind', iconSet: 'feather', note: 'Gestion du stress et souplesse', noteWo: 'Xool stress ak sa yaram' },
+      { name: 'Renforcement musculaire', nameWo: 'Dëgëral siddit yi', icon: 'activity', iconSet: 'feather', note: 'Énergie et posture au quotidien', noteWo: 'Doole ak taxawaay bu baax bés bu nekk' },
+      { name: 'Marche rapide', nameWo: 'Dox bu gaaw', icon: 'compass', iconSet: 'feather', note: 'Accessible et bon pour le cœur', noteWo: 'Yomb na te baax na ci xol' },
+      { name: 'Yoga ou pilates', nameWo: 'Yoga walla pilates', icon: 'wind', iconSet: 'feather', note: 'Gestion du stress et souplesse', noteWo: 'Wàññi stress te lewetal yaram' },
     ],
     myths: [
-      { myth: 'La contraception hormonale rend infertile à long terme.', mythWo: 'Contraception dafa mën xàddi doom ba fàww.', truth: 'La fertilité revient après l\'arrêt, quelle que soit la durée d\'utilisation.', truthWo: 'Man a am doom dellu na su ko bàyyee, li mu yagg.' },
-      { myth: 'Sans symptôme, pas besoin de suivi gynécologique.', mythWo: 'Su amul symptôme, waruloo suivi gynécologique.', truth: 'Un dépistage régulier reste utile même sans symptôme apparent.', truthWo: 'Dépistage bu dëgëër am na solo, symptôme walla amul.' },
+      { myth: 'La contraception hormonale rend infertile à long terme.', mythWo: 'Fagaru ëmb bu hormones dafay tere jur ba fàww.', truth: 'La fertilité revient après l\'arrêt, quelle que soit la durée d\'utilisation.', truthWo: 'Mën a am doom dafay dellusi su ñu ko noppee, lu mu yàgg-yàgg.' },
+      { myth: 'Sans symptôme, pas besoin de suivi gynécologique.', mythWo: 'Su amul màndarga, soxlaa ngoo seetu jigéen (gynécologique).', truth: 'Un dépistage régulier reste utile même sans symptôme apparent.', truthWo: 'Seetu (dépistage) bu sax am na njariñ, doonte amul màndarga.' },
     ],
     tips: [
-      { icon: 'calendar', iconSet: 'feather', title: 'Bilan annuel', titleWo: 'Bilan bu at', desc: 'Une consultation gynécologique par an, même sans symptôme.', descWo: 'Benn consultation gynécologique ci at bi, symptôme walla amul.' },
-      { icon: 'shield', iconSet: 'feather', title: 'Dépistage IST', titleWo: 'Dépistage IST', desc: 'À renouveler à chaque nouveau partenaire.', descWo: 'Def ko ci bépp partenaire bu bees.' },
+      { icon: 'calendar', iconSet: 'feather', title: 'Bilan annuel', titleWo: 'Bilaŋ at mu nekk', desc: 'Une consultation gynécologique par an, même sans symptôme.', descWo: 'Benn seetu jigéen (gynécologique) at mu nekk, doonte amul màndarga.' },
+      { icon: 'shield', iconSet: 'feather', title: 'Dépistage IST', titleWo: 'Dépistage IST', desc: 'À renouveler à chaque nouveau partenaire.', descWo: 'Defaat ko saa yu am àndandoo bu bees.' },
     ],
   },
   fertilite: {
     label: 'Projet bébé',
-    labelWo: 'Xalaat u doom',
+    labelWo: 'Bëgg a am doom',
     sub: 'Comprendre sa fertilité et avancer à son rythme',
-    subWo: 'Xam sa fertilité te dox ci sa yoon',
+    subWo: 'Xam sa mën a am doom te dox ci sa ndànk',
     color: '#4E7C6B',
     activities: [
-      { icon: 'sun', iconSet: 'feather', title: 'Comprendre ma fertilité', titleWo: 'Xam sama fertilité', desc: 'Fenêtre fertile, ovulation et facteurs qui comptent vraiment.', descWo: 'Waxtu fertile, ovulation ak li am solo.', route: '/bibliotheque/3' },
-      { icon: 'help-circle', iconSet: 'feather', title: 'Quand consulter pour la fertilité', titleWo: 'Kañ nga war a woolu', desc: 'Après combien de temps, quels examens, et ce qui peut aider — sans culpabiliser.', descWo: 'Ginnaaw ñaata waxtu, ban seetu, ak li mën a dimbali — bu ñu ci àtte.', route: '/bibliotheque/9' },
-      { icon: 'activity', iconSet: 'feather', title: 'PMA & options médicales', titleWo: 'PMA ak yoon yu médical', desc: 'Insémination, FIV et cadre légal au Sénégal.', descWo: 'Insémination, FIV ak yoon ci Senegaal.', route: '/bibliotheque/130' },
+      { icon: 'sun', iconSet: 'feather', title: 'Comprendre ma fertilité', titleWo: 'Xam sama mën a am doom (fertilité)', desc: 'Fenêtre fertile, ovulation et facteurs qui comptent vraiment.', descWo: 'Jamonoy jur (fenêtre fertile), ovulation ak li am solo dëgg-dëgg.', route: '/bibliotheque/3' },
+      { icon: 'help-circle', iconSet: 'feather', title: 'Quand consulter pour la fertilité', titleWo: 'Kañ lay seetal doktoor ngir am doom', desc: 'Après combien de temps, quels examens, et ce qui peut aider — sans culpabiliser.', descWo: 'Ginnaaw ñaata jamono, ban seetu, ak li mën a dimbali — te bañ a yedd sa bopp.', route: '/bibliotheque/9' },
+      { icon: 'activity', iconSet: 'feather', title: 'PMA & options médicales', titleWo: 'PMA ak pexe yu fajkat yi', desc: 'Insémination, FIV et cadre légal au Sénégal.', descWo: 'Insémination, FIV ak yoon wi ci Senegaal.', route: '/bibliotheque/130' },
     ],
     sports: [
-      { name: 'Marche régulière', nameWo: 'Dox bu dëgëër', icon: 'compass', iconSet: 'feather', note: 'Doux pour le corps et le moral', noteWo: 'Baax na ci yaram ak xol' },
-      { name: 'Yoga & respiration', nameWo: 'Yoga ak noyyi', icon: 'wind', iconSet: 'feather', note: 'Aide à gérer le stress lié à l\'attente', noteWo: 'Dimbali ci xarañ stress bi' },
-      { name: 'Natation', nameWo: 'Daaw', icon: 'droplets', iconSet: 'feather', note: 'Endurance douce, faible impact', noteWo: 'Yaram bu woyof, du metti' },
+      { name: 'Marche régulière', nameWo: 'Dox bu sax', icon: 'compass', iconSet: 'feather', note: 'Doux pour le corps et le moral', noteWo: 'Lewet na ci yaram ak ci xel' },
+      { name: 'Yoga & respiration', nameWo: 'Yoga ak noyyi', icon: 'wind', iconSet: 'feather', note: 'Aide à gérer le stress lié à l\'attente', noteWo: 'Dafay dimbali ci stress bu xaar bi' },
+      { name: 'Natation', nameWo: 'Féey', icon: 'droplets', iconSet: 'feather', note: 'Endurance douce, faible impact', noteWo: 'Muñ bu lewet, du sonnal yaram' },
     ],
     myths: [
-      { myth: 'Si ça ne marche pas au bout de quelques mois, c\'est qu\'il y a un problème.', mythWo: 'Su baaxul ci ay weer, am na problème.', truth: 'Jusqu\'à 12 mois d\'essais réguliers (6 mois après 35 ans) est considéré comme normal avant un bilan.', truthWo: 'Ba 12 weer di jéem (6 weer su weesu 35 at) lu normal la balaa bilan.' },
-      { myth: 'L\'infertilité est toujours un problème féminin.', mythWo: 'Infertilité jigéen rekk moo ko yor.', truth: 'Dans environ la moitié des cas, un facteur masculin est en cause : le bilan concerne les deux partenaires.', truthWo: 'Ci genn-wàll ci yaakaar, góor moo ci am wàll : bilan bi ñaar ñoo ko war.' },
+      { myth: 'Si ça ne marche pas au bout de quelques mois, c\'est qu\'il y a un problème.', mythWo: 'Bu amul dara ginnaaw ay weer, am na lu baaxul.', truth: 'Jusqu\'à 12 mois d\'essais réguliers (6 mois après 35 ans) est considéré comme normal avant un bilan.', truthWo: 'Ba 12 weer di jéem bu sax (6 weer su weesoo 35 at) lu ni mu ware la balaa bilaŋ.' },
+      { myth: 'L\'infertilité est toujours un problème féminin.', mythWo: 'Ëmb bu yeex (infertilité) jigéen rekk la mbir.', truth: 'Dans environ la moitié des cas, un facteur masculin est en cause : le bilan concerne les deux partenaires.', truthWo: 'Lu tollu ci genn-wàll, góor gi moo ciy am wàll : bilaŋ bi ñoom ñaar la jëm.' },
     ],
     tips: [
-      { icon: 'moon', iconSet: 'feather', title: 'Suivre mon ovulation', titleWo: 'Topp sama ovulation', desc: 'Repérer ta fenêtre fertile aide à cibler les bons moments.', descWo: 'Xam sa waxtu fertile dana la dimbali.', route: '/suivi' },
-      { icon: 'heart', iconSet: 'feather', title: 'Prendre soin de son moral', titleWo: 'Topp sa xol', desc: 'Demander du soutien n\'est pas un échec : le vécu émotionnel compte autant que le médical.', descWo: 'Laaj ndimbal du ñàkk : sa xol am na solo ni sa yaram.', route: '/soutien' },
+      { icon: 'moon', iconSet: 'feather', title: 'Suivre mon ovulation', titleWo: 'Toppatoo sama ovulation', desc: 'Repérer ta fenêtre fertile aide à cibler les bons moments.', descWo: 'Xam sa jamonoy jur dafay dimbali ngir tànn jamono yu baax.', route: '/suivi' },
+      { icon: 'heart', iconSet: 'feather', title: 'Prendre soin de son moral', titleWo: 'Toppatoo sa xel', desc: 'Demander du soutien n\'est pas un échec : le vécu émotionnel compte autant que le médical.', descWo: 'Laaj ndimbal du yàqu : li ngay yëg ci xol am na solo ni li doktoor di xool.', route: '/soutien' },
     ],
   },
   pregnant: {
     label: 'Maternité',
-    labelWo: 'Yaay',
+    labelWo: 'Doon yaay',
     sub: 'Grossesse, naissance et post-partum',
-    subWo: 'Gàtt, wuute ak ginnaaw doom',
+    subWo: 'Ëmb, juddu ak ginnaaw wasin',
     color: '#8B6E6E',
     activities: [
-      { icon: 'heart', iconSet: 'feather', title: 'Suivi prénatal', titleWo: 'Gis-gis ci kanam', desc: 'Consultations régulières et surveillance de la santé maternelle.', descWo: 'Gis-gis yu dëgëër ak control ci wér yaay.', route: '/bibliotheque/127' },
-      { icon: 'activity', iconSet: 'feather', title: 'Préparation à la naissance', titleWo: 'Dëggël wuute', desc: 'Techniques de respiration, massage et préparation mentale.', descWo: 'Yëgël émul, pétrissage ak dëggël xol.', route: '/bibliotheque/132' },
-      { icon: 'shield', iconSet: 'feather', title: 'Nutrition prénatale', titleWo: 'Lekk bu baax', desc: 'Alimentation équilibrée et suppléments recommandés.', descWo: 'Lekk yu dëgëër ak compléments yu jëm.', route: '/bibliotheque/2' },
+      { icon: 'heart', iconSet: 'feather', title: 'Suivi prénatal', titleWo: 'Toppatoo ëmb (CPN)', desc: 'Consultations régulières et surveillance de la santé maternelle.', descWo: 'Seetu yu sax ak toppatoo wér-gu-yaramu yaay ji.', route: '/bibliotheque/127' },
+      { icon: 'activity', iconSet: 'feather', title: 'Préparation à la naissance', titleWo: 'Waajal wasin wi', desc: 'Techniques de respiration, massage et préparation mentale.', descWo: 'Noyyi, laxas (massage) ak waajal xel.', route: '/bibliotheque/132' },
+      { icon: 'shield', iconSet: 'feather', title: 'Nutrition prénatale', titleWo: 'Lekk ci jamonoy ëmb', desc: 'Alimentation équilibrée et suppléments recommandés.', descWo: 'Lekk bu matale ak ndimbal yu ñu digal (compléments).', route: '/bibliotheque/2' },
     ],
     sports: [
-      { name: 'Yoga prénatal', nameWo: 'Yoga ci gàtt', icon: 'activity', iconSet: 'feather', note: 'Adapté aux trimestres', noteWo: 'Dëggël ci kàddu yi' },
-      { name: 'Natation', nameWo: 'Daaw', icon: 'droplets', iconSet: 'feather', note: 'Faible impact, très bénéfique', noteWo: 'Dafa baax lool ak yaram' },
-      { name: 'Marche douce', nameWo: 'Dem-dem bu xollu', icon: 'compass', iconSet: 'feather', note: 'Circulation et bien-être', noteWo: 'Dëllu demm ak teggin' },
+      { name: 'Yoga prénatal', nameWo: 'Yoga ci jamonoy ëmb', icon: 'activity', iconSet: 'feather', note: 'Adapté aux trimestres', noteWo: 'Dëppoo ak ñetti weer yu nekk' },
+      { name: 'Natation', nameWo: 'Féey', icon: 'droplets', iconSet: 'feather', note: 'Faible impact, très bénéfique', noteWo: 'Du sonnal yaram, am na njariñ lool' },
+      { name: 'Marche douce', nameWo: 'Dox bu lewet', icon: 'compass', iconSet: 'feather', note: 'Circulation et bien-être', noteWo: 'Deret di wër bu baax ak yaram bu dal' },
     ],
     myths: [
-      { myth: 'Il faut manger pour deux.', mythWo: 'Faar nañu lekk ngir ñaar.', truth: 'La qualité prime sur la quantité — 300 kcal supplémentaires suffisent.', truthWo: 'Baax bi ko gëna ko mbër — 300 kcal ci kanam ak.' },
-      { myth: 'Le sport est dangereux pendant la grossesse.', mythWo: 'Spor dafa xam-xam ci gàtt.', truth: 'L\'activité physique modérée est généralement bénéfique.', truthWo: 'Jëf bu dëgëër dafa baax lool.' },
+      { myth: 'Il faut manger pour deux.', mythWo: 'War nga lekk ngir ñaar.', truth: 'La qualité prime sur la quantité — 300 kcal supplémentaires suffisent.', truthWo: 'Lu baax moo gën lu bare — 300 kcal yu yokku doy na.' },
+      { myth: 'Le sport est dangereux pendant la grossesse.', mythWo: 'Def sport ci jamonoy ëmb dafay tooñ.', truth: 'L\'activité physique modérée est généralement bénéfique.', truthWo: 'Yëngu-yëngu yaram bu yamoo lu ëpp baax na.' },
     ],
     tips: [
-      { icon: 'book-open', iconSet: 'feather', title: 'Plan de naissance', titleWo: 'Plan wuute', desc: 'Préparez vos souhaits pour l\'accouchement avec votre équipe médicale.', descWo: 'Dëggël sa bëgg ci wuute ak dokteur yi.', route: '/bibliotheque/132' },
-      { icon: 'heart', iconSet: 'feather', title: 'Soutien post-partum', titleWo: 'Ndimbal ginnaaw doom', desc: 'Ressources pour le baby-blues et la dépression post-partum.', descWo: 'Ndimbal ci baby-blues ak dépression ginnaaw doom.', route: '/bibliotheque/133' },
+      { icon: 'book-open', iconSet: 'feather', title: 'Plan de naissance', titleWo: 'Pexem wasin', desc: 'Préparez vos souhaits pour l\'accouchement avec votre équipe médicale.', descWo: 'Waajal li nga bëgg ci wasin wi ak say fajkat.', route: '/bibliotheque/132' },
+      { icon: 'heart', iconSet: 'feather', title: 'Soutien post-partum', titleWo: 'Ndimbal ginnaaw wasin', desc: 'Ressources pour le baby-blues et la dépression post-partum.', descWo: 'Gindikaay ngir baby-blues ak tiis bu xóot ginnaaw wasin (dépression post-partum).', route: '/bibliotheque/133' },
     ],
   },
   postpartum: {
     label: 'Post-partum',
-    labelWo: 'Ginnaaw wàsin',
+    labelWo: 'Ginnaaw wasin',
     sub: 'Récupérer, s\'apprivoiser et prendre soin de soi',
-    subWo: 'Noppalu, jàppoo sa bopp te topp sa yaram',
+    subWo: 'Wér, xamaat sa bopp te toppatoo sa bopp',
     color: '#9C6B5B',
     activities: [
-      { icon: 'heart', iconSet: 'feather', title: 'Prendre soin de soi après l\'accouchement', titleWo: 'Topp sa bopp ginnaaw wàsin', desc: 'Récupération du corps, saignements, fatigue et signes à surveiller.', descWo: 'Noppalu yaram, deret, tàyyeel ak firnde yi.', route: '/bibliotheque/7' },
-      { icon: 'droplet', iconSet: 'feather', title: 'Allaitement', titleWo: 'Nàmpal', desc: 'Bien démarrer, gérer les douleurs et les difficultés fréquentes.', descWo: 'Tàmbali bu baax, xarañ metit ak jafe-jafe yi.', route: '/bibliotheque/23' },
-      { icon: 'sun', iconSet: 'feather', title: 'Baby blues & humeur', titleWo: 'Baby blues ak xol', desc: 'Ce qui est normal, ce qui doit alerter, et où trouver du soutien.', descWo: 'Li normal, li war a jaaxal, ak fu nga jële ndimbal.', route: '/bibliotheque/133' },
+      { icon: 'heart', iconSet: 'feather', title: 'Prendre soin de soi après l\'accouchement', titleWo: 'Toppatoo sa bopp ginnaaw wasin', desc: 'Récupération du corps, saignements, fatigue et signes à surveiller.', descWo: 'Yaram biy wér, deret, sonn ak màndarga yi ngay xool.', route: '/bibliotheque/7' },
+      { icon: 'droplet', iconSet: 'feather', title: 'Allaitement', titleWo: 'Nàmpal', desc: 'Bien démarrer, gérer les douleurs et les difficultés fréquentes.', descWo: 'Tàmbali bu baax, wàññi metit yi ak jafe-jafe yi ñuy faral di am.', route: '/bibliotheque/23' },
+      { icon: 'sun', iconSet: 'feather', title: 'Baby blues & humeur', titleWo: 'Baby blues ak nekkin', desc: 'Ce qui est normal, ce qui doit alerter, et où trouver du soutien.', descWo: 'Li ni mu ware, li war a tax nga gaaw, ak fu ngay gis ndimbal.', route: '/bibliotheque/133' },
     ],
     sports: [
-      { name: 'Marche douce', nameWo: 'Dox bu woyof', icon: 'compass', iconSet: 'feather', note: 'Reprise progressive, à ton rythme', noteWo: 'Tàmbali ndànk-ndànk, ci sa yoon' },
-      { name: 'Rééducation du périnée', nameWo: 'Rééducation périnée', icon: 'activity', iconSet: 'feather', note: 'Essentielle avant tout sport intense', noteWo: 'Am solo balaa spor bu tar' },
-      { name: 'Étirements doux', nameWo: 'Étirements yu woyof', icon: 'wind', iconSet: 'feather', note: 'Soulage le dos et les tensions', noteWo: 'Dindi metitu giñ ak tension' },
+      { name: 'Marche douce', nameWo: 'Dox bu lewet', icon: 'compass', iconSet: 'feather', note: 'Reprise progressive, à ton rythme', noteWo: 'Delloo ndànk-ndànk, ci sa ndànk' },
+      { name: 'Rééducation du périnée', nameWo: 'Tàggatu périnée (rééducation)', icon: 'activity', iconSet: 'feather', note: 'Essentielle avant tout sport intense', noteWo: 'Am na solo lool balaa sport bu metti' },
+      { name: 'Étirements doux', nameWo: 'Yaatal siddit yi ndànk', icon: 'wind', iconSet: 'feather', note: 'Soulage le dos et les tensions', noteWo: 'Dafay wàññi metitu ginnaaw ak siddit yu tàng' },
     ],
     myths: [
-      { myth: 'Le baby blues, c\'est juste être fragile.', mythWo: 'Baby blues, néew-doole rekk la.', truth: 'C\'est très fréquent et lié aux changements hormonaux ; s\'il dure ou s\'aggrave, ce n\'est pas de la faiblesse et il faut en parler.', truthWo: 'Dafa bare te bawoo ci hormones ; su yàggee walla gën a metti, du néew-doole, waxal ko.' },
-      { myth: 'On peut reprendre le sport intense tout de suite.', mythWo: 'Mën nga tàmbaliwaat spor bu tar léegi.', truth: 'Le corps a besoin de récupérer ; on commence en douceur, après avis médical et rééducation du périnée.', truthWo: 'Yaram bi soxla na noppalu ; tàmbali ndànk, ginnaaw avis médical.' },
+      { myth: 'Le baby blues, c\'est juste être fragile.', mythWo: 'Baby blues, néew doole rekk la.', truth: 'C\'est très fréquent et lié aux changements hormonaux ; s\'il dure ou s\'aggrave, ce n\'est pas de la faiblesse et il faut en parler.', truthWo: 'Bare na lool te hormones yu soppeeku ñoo ko waral ; bu yàggee walla gën a metti, du néew doole, war nga ci wax.' },
+      { myth: 'On peut reprendre le sport intense tout de suite.', mythWo: 'Mën nga delloo sport bu metti ci saa si.', truth: 'Le corps a besoin de récupérer ; on commence en douceur, après avis médical et rééducation du périnée.', truthWo: 'Yaram bi soxla na wér ; tàmbali ndànk, ginnaaw digalu doktoor ak tàggatu périnée.' },
     ],
     tips: [
-      { icon: 'shield', iconSet: 'feather', title: 'Contraception post-partum', titleWo: 'Contraception ginnaaw wàsin', desc: 'Le retour de couches peut surprendre : parle contraception dès la visite post-natale.', descWo: 'Règles yi mën dellusi bu gaaw : waxal contraception ci visite post-natale.', route: '/bibliotheque/1' },
-      { icon: 'phone', iconSet: 'feather', title: 'Où trouver du soutien', titleWo: 'Fu nga jëlee ndimbal', desc: 'Sage-femme, bajenu gox ou proche de confiance : tu n\'as pas à tout porter seule.', descWo: 'Sage-femme, bajenu gox walla ku nga wóolu : doo ko yenu sa bopp.', route: '/soutien' },
+      { icon: 'shield', iconSet: 'feather', title: 'Contraception post-partum', titleWo: 'Fagaru ëmb ginnaaw wasin', desc: 'Le retour de couches peut surprendre : parle contraception dès la visite post-natale.', descWo: 'Weer wi mën na dellusi bu gaaw : waxtaanal ci fagaru ëmb ci seetu ginnaaw wasin.', route: '/bibliotheque/1' },
+      { icon: 'phone', iconSet: 'feather', title: 'Où trouver du soutien', titleWo: 'Fu ngay gis ndimbal', desc: 'Sage-femme, bajenu gox ou proche de confiance : tu n\'as pas à tout porter seule.', descWo: 'Fajkat bu jigéen (sage-femme), bajenu gox walla nit ku nga wóolu : war ngoo yenu lépp sa bopp.', route: '/soutien' },
     ],
   },
   mature: {
     label: 'Plénitude',
-    labelWo: 'Sellal',
+    labelWo: 'Mat',
     sub: 'Ménopause, sagesse et épanouissement',
-    subWo: 'Ménopause, xam-xam ak bàyyeef',
+    subWo: 'Ménopause, xam-xam ak bég',
     color: '#5C7C6B',
     activities: [
-      { icon: 'activity', iconSet: 'feather', title: 'Gestion des symptômes', titleWo: 'Xaar xewël yi', desc: 'Bouffées de chaleur, troubles du sommeil et solutions naturelles.', descWo: 'Tangal, wacc nataal ak dëggër yi ci kanam.', route: '/bibliotheque/21' },
-      { icon: 'heart', iconSet: 'feather', title: 'Santé osseuse', titleWo: 'Wér si buur yi', desc: 'Prévention de l\'ostéoporose par l\'alimentation et l\'exercice.', descWo: 'Jiitu ostéoporose ak lekk ak jëf.', route: '/bibliotheque/137' },
-      { icon: 'shield', iconSet: 'feather', title: 'Santé cardiovasculaire', titleWo: 'Wér jant bi', desc: 'Suivi tensionnel, cholestérol et mode de vie sain.', descWo: 'Gis-gis tension, cholestérol ak wer bu baax.', route: '/bibliotheque/138' },
+      { icon: 'activity', iconSet: 'feather', title: 'Gestion des symptômes', titleWo: 'Toppatoo màndarga yi', desc: 'Bouffées de chaleur, troubles du sommeil et solutions naturelles.', descWo: 'Tàngaay yu gaaw, jafe-jafe ci nelaw ak pexe yu cosaan.', route: '/bibliotheque/21' },
+      { icon: 'heart', iconSet: 'feather', title: 'Santé osseuse', titleWo: 'Wér-gu-yaramu yax yi', desc: 'Prévention de l\'ostéoporose par l\'alimentation et l\'exercice.', descWo: 'Moytu ostéoporose (yax yuy néew) ak lekk bu baax ak yëngu-yëngu yaram.', route: '/bibliotheque/137' },
+      { icon: 'shield', iconSet: 'feather', title: 'Santé cardiovasculaire', titleWo: 'Wér-gu-yaramu xol ak siddit yi', desc: 'Suivi tensionnel, cholestérol et mode de vie sain.', descWo: 'Toppatoo tansiyoŋ, cholestérol ak dundin bu wér.', route: '/bibliotheque/138' },
     ],
     sports: [
-      { name: 'Pilates', nameWo: 'Pilates', icon: 'activity', iconSet: 'feather', note: 'Force, posture et équilibre', noteWo: 'Dëgg, position ak equilibre' },
-      { name: 'Qi Gong', nameWo: 'Qi Gong', icon: 'wind', iconSet: 'feather', note: 'Énergie et sérénité', noteWo: 'Teggin ak jàmm' },
-      { name: 'Randonnée', nameWo: 'Dem wàll', icon: 'compass', iconSet: 'feather', note: 'Impact modéré, santé globale', noteWo: 'Dëgëër ak wer bu kanam' },
+      { name: 'Pilates', nameWo: 'Pilates', icon: 'activity', iconSet: 'feather', note: 'Force, posture et équilibre', noteWo: 'Doole, taxawaay ak dëgërlaay' },
+      { name: 'Qi Gong', nameWo: 'Qi Gong', icon: 'wind', iconSet: 'feather', note: 'Énergie et sérénité', noteWo: 'Doole ak jàmm' },
+      { name: 'Randonnée', nameWo: 'Doxantu ci àll', icon: 'compass', iconSet: 'feather', note: 'Impact modéré, santé globale', noteWo: 'Du sonnal yaram lool, baax na ci wér-gu-yaram yépp' },
     ],
     myths: [
-      { myth: 'La ménopause marque la fin de la sexualité.', mythWo: 'Ménopause doxu fenn ci yëgëm.', truth: 'La vie sexuelle peut rester épanouissante après la ménopause.', truthWo: 'Yëgëm mën dem bu baax ginnaaw ménopause.' },
-      { myth: 'Les hormones sont dangereuses.', mythWo: 'Hormon yi dañu xam-xam.', truth: 'Les traitements hormonaux modernes sont sûrs pour la plupart des femmes.', truthWo: 'Traitement hormon yu dëgg yi dañu baax ngir arti dëkk.' },
+      { myth: 'La ménopause marque la fin de la sexualité.', mythWo: 'Ménopause dafay jeexal séy.', truth: 'La vie sexuelle peut rester épanouissante après la ménopause.', truthWo: 'Séy mën na wéy di neex ginnaaw ménopause.' },
+      { myth: 'Les hormones sont dangereuses.', mythWo: 'Hormones yi dañuy tooñ.', truth: 'Les traitements hormonaux modernes sont sûrs pour la plupart des femmes.', truthWo: 'Fajug hormones yu jamono jii amul lor ci lu ëpp ci jigéen ñi.' },
     ],
     tips: [
-      { icon: 'sun', iconSet: 'feather', title: 'Vitamine D & Calcium', titleWo: 'Vitamine D & Calcium', desc: 'Essentiels pour les os et l\'humeur à cette étape.', descWo: 'Dafa waral ngir buur yi ak xol ci kàddu bi.' },
-      { icon: 'moon', iconSet: 'feather', title: 'Hygiène du sommeil', titleWo: 'Wer ci nataal', desc: 'Routine apaisante pour mieux dormir malgré les bouffées de chaleur.', descWo: 'Routine douce ngir nataal ak tangal yi.' },
+      { icon: 'sun', iconSet: 'feather', title: 'Vitamine D & Calcium', titleWo: 'Vitamine D & Calcium', desc: 'Essentiels pour les os et l\'humeur à cette étape.', descWo: 'Am nañu solo lool ngir yax yi ak nekkin ci jamono jii.' },
+      { icon: 'moon', iconSet: 'feather', title: 'Hygiène du sommeil', titleWo: 'Nelaw bu wér', desc: 'Routine apaisante pour mieux dormir malgré les bouffées de chaleur.', descWo: 'Aada yu dalal ngir gën a nelaw doonte tàngaay yu gaaw yi.' },
     ],
   },
 };
@@ -268,7 +268,7 @@ export default function LifeStageDetailScreen() {
               onPress={() => speak(stageSummary)}
               style={styles.oralBtn}
               accessibilityRole="button"
-              accessibilityLabel={wo ? 'Jàng xayma etapp bii' : 'Lire le resume de cette etape'}
+              accessibilityLabel={wo ? 'Jàng gàttal bu tappaat bii' : 'Lire le resume de cette etape'}
             >
               <Feather name="volume-2" size={16} color="white" />
             </Pressable>
@@ -280,7 +280,7 @@ export default function LifeStageDetailScreen() {
 
           {/* ── Activities ── */}
           <Section
-            title={wo ? 'Jëfandikoo bi' : 'Activités recommandées'}
+            title={wo ? 'Jëf yi ñu digal' : 'Activités recommandées'}
             icon="activity"
             iconSet="feather"
             color={data.color}
@@ -316,7 +316,7 @@ export default function LifeStageDetailScreen() {
 
           {/* ── Sport & Mouvement ── */}
           <Section
-            title={wo ? 'Spor yu jëm' : 'Sport & Mouvement'}
+            title={wo ? 'Sport ak yëngu-yëngu' : 'Sport & Mouvement'}
             icon="dumbbell"
             iconSet="mci"
             color={data.color}
@@ -342,7 +342,7 @@ export default function LifeStageDetailScreen() {
 
           {/* ── Idées reçues vs réalité ── */}
           <Section
-            title={wo ? 'Xeet yu yees' : 'Idées reçues vs réalité'}
+            title={wo ? 'Waxi nit ak dëgg' : 'Idées reçues vs réalité'}
             icon="alert-triangle"
             iconSet="feather"
             color={BASE.terracotta}
@@ -362,7 +362,7 @@ export default function LifeStageDetailScreen() {
               <View key={i} style={styles.mythCard}>
                 <View style={styles.mythHeader}>
                   <View style={[styles.pill, styles.pillMyth]}>
-                    <Text style={styles.pillMythText}>{wo ? 'NJAAXUM' : 'MYTHE'}</Text>
+                    <Text style={styles.pillMythText}>{wo ? 'WAXI NIT' : 'MYTHE'}</Text>
                   </View>
                   <Text style={styles.mythText}>{wo ? m.mythWo : m.myth}</Text>
                 </View>
@@ -378,7 +378,7 @@ export default function LifeStageDetailScreen() {
 
           {/* ── Le savais-tu ? ── */}
           <Section
-            title={wo ? 'Liggéey yu baax' : 'Le savais-tu ?'}
+            title={wo ? 'Ndax xam nga ?' : 'Le savais-tu ?'}
             icon="lightbulb-outline"
             iconSet="mci"
             color={BASE.gold}
@@ -415,7 +415,7 @@ export default function LifeStageDetailScreen() {
           {/* ── Articles pour toi ── */}
           {stageArticles.length > 0 && (
             <Section
-              title={wo ? 'Jàngale yu am' : 'Articles pour toi'}
+              title={wo ? 'Bind yu jëm ci yaw' : 'Articles pour toi'}
               icon="book-open"
               iconSet="feather"
               color={BASE.deepGreen}

@@ -62,10 +62,10 @@ export default function ProfilNumeriqueScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <ScreenHeader title={wo ? 'Bopp-sa-bopp & xew-xew' : 'Autonomie & contexte'} subtitle={wo ? 'Sama profil' : 'Mon profil'} />
+        <ScreenHeader title={wo ? 'Yor sa bopp ak sa nekkin' : 'Autonomie & contexte'} subtitle={wo ? 'Sama profil' : 'Mon profil'} />
         <Text style={styles.subtitle}>
           {wo
-            ? 'Xibaar yii dañuy jëfandikoo rekk ngir yeggale sa jëfandikukat. Ñu koy limtee ci sa telefon rekk, ñu duñu ko yónnee fenn.'
+            ? 'Màndarga yii dañu leen di jëfandikoo rekk ngir méngale appli bi ak yaw. Ci sa telefon lañu leen di xayma te duñu leen yónnee mukk.'
             : 'Ces repères servent uniquement à adapter ton expérience. Ils sont calculés sur ton appareil et ne sont jamais transmis.'}
         </Text>
 
@@ -73,17 +73,17 @@ export default function ProfilNumeriqueScreen() {
         <View style={styles.card}>
           <View style={styles.cardHead}>
             <Feather name="smartphone" size={16} color={COLORS.deepGreen} />
-            <Text style={styles.cardTitle}>{wo ? 'Bopp-sa-bopp numerig' : 'Autonomie numérique'}</Text>
+            <Text style={styles.cardTitle}>{wo ? 'Yor sa bopp ci wàllu nimerik' : 'Autonomie numérique'}</Text>
             <Text style={styles.scoreNum}>{autonomy.score}/100</Text>
           </View>
           <ScoreBar value={autonomy.score} color={COLORS.deepGreen} />
           <Text style={styles.levelText}>
-            {wo ? 'Xët :' : 'Niveau :'}{' '}
+            {wo ? 'Tolluwaay :' : 'Niveau :'}{' '}
             {autonomy.level === 'autonome'
-              ? (wo ? 'Bopp-sa-bopp' : 'Autonome')
+              ? (wo ? 'Mën naa sama bopp' : 'Autonome')
               : autonomy.level === 'intermediaire'
                 ? (wo ? 'Diggante' : 'Intermédiaire')
-                : (wo ? 'Ñu Àndal' : 'Accompagnée')}
+                : (wo ? 'Soxla naa ku ma ànd' : 'Accompagnée')}
           </Text>
           <Text style={styles.explanation}>{autonomy.explanation}</Text>
 
@@ -95,7 +95,7 @@ export default function ProfilNumeriqueScreen() {
               <Feather name="check-circle" size={14} color={COLORS.white} />
               <Text style={styles.applyText}>
                 {wo
-                  ? `Melal mode ${autonomy.recommendedMode === 'guide' ? 'bu woyofal' : 'bu mat'} bi ñu artu`
+                  ? `Doxal anam ${autonomy.recommendedMode === 'guide' ? 'bu yomb' : 'bu mat'} bi ñu digal`
                   : `Activer le mode ${autonomy.recommendedMode === 'guide' ? 'simplifié' : 'complet'} conseillé`}
               </Text>
             </Pressable>
@@ -104,7 +104,7 @@ export default function ProfilNumeriqueScreen() {
               <Feather name="check" size={13} color={COLORS.deepGreen} />
               <Text style={styles.okText}>
                 {wo
-                  ? `Mode ${experienceMode === 'guide' ? 'bu woyofal' : 'bu mat'} ànd na (baax na)`
+                  ? `Anam ${experienceMode === 'guide' ? 'bu yomb' : 'bu mat'} mi ngi dox (dëppoo na)`
                   : `Mode ${experienceMode === 'guide' ? 'simplifié' : 'complet'} actif (cohérent)`}
               </Text>
             </View>
@@ -116,7 +116,7 @@ export default function ProfilNumeriqueScreen() {
           <View style={styles.cardHead}>
             <Feather name="users" size={16} color={COLORS.terracotta} />
             <Text style={styles.cardTitle}>
-              {wo ? 'Xelaay ci addina ak jamono' : 'Sensibilité socio-culturelle'}
+              {wo ? 'Mbiri aada ak askan yu ñuy nëbb' : 'Sensibilité socio-culturelle'}
             </Text>
             <Text style={[styles.scoreNum, { color: COLORS.terracotta }]}>
               {socio.sensitivityScore}/100
@@ -129,13 +129,13 @@ export default function ProfilNumeriqueScreen() {
             {socio.recommendDiscreet ? (
               <View style={styles.chip}>
                 <Feather name="eye-off" size={11} color={COLORS.cocoa} />
-                <Text style={styles.chipText}>{wo ? 'Mode Nëbbu ñu artu' : 'Mode discret conseillé'}</Text>
+                <Text style={styles.chipText}>{wo ? 'Anam sutura lañu digal' : 'Mode discret conseillé'}</Text>
               </View>
             ) : null}
             {socio.recommendNeutralTitles ? (
               <View style={styles.chip}>
                 <Feather name="type" size={11} color={COLORS.cocoa} />
-                <Text style={styles.chipText}>{wo ? 'Tur yu wóor' : 'Titres neutres'}</Text>
+                <Text style={styles.chipText}>{wo ? 'Tur yu dal' : 'Titres neutres'}</Text>
               </View>
             ) : null}
           </View>
@@ -143,7 +143,7 @@ export default function ProfilNumeriqueScreen() {
 
         <Text style={styles.footerNote}>
           {wo
-            ? "SaxalWér du def diagnostic. Tànneef yii mën nga leen soppi ci say paramet yi."
+            ? "SaxalWér du xamal jàngoro (diagnostic). Mën nga soppi tëralin yii ci li nga gën a bëgg."
             : "SaxalWér n'établit aucun diagnostic. Ces réglages restent modifiables dans les préférences."}
         </Text>
       </ScrollView>

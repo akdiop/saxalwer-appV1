@@ -50,7 +50,7 @@ export default function AppLockSheet({ open, onClose, wo }: Props) {
     }
     if (step === 'confirm') {
       if (value !== firstCode) {
-        setLockError(wo ? 'Ñaari code yi bokkuñu. Tàmbaliwaat.' : 'Les deux codes ne correspondent pas. Recommence.');
+        setLockError(wo ? 'Ñaari code yi dëppoowuñu. Tàmbaliwaat.' : 'Les deux codes ne correspondent pas. Recommence.');
         setCode('');
         setFirstCode('');
         setStep('new');
@@ -60,15 +60,15 @@ export default function AppLockSheet({ open, onClose, wo }: Props) {
       const success = await setAppLockCode(value);
       setLockBusy(false);
       if (!success) {
-        setLockError(wo ? 'Mënuma activé code bi léegi.' : "Impossible d'activer le code pour le moment.");
+        setLockError(wo ? 'Mënunu ubbi code bi léegi.' : "Impossible d'activer le code pour le moment.");
         setCode('');
         return;
       }
       onClose();
       notify(
-        wo ? 'Code bi defar na' : 'Code enregistré',
+        wo ? 'Code bi denc nañu ko' : 'Code enregistré',
         wo
-          ? 'Sa code bi dafa dox. Dinañu ko laaj saa yu nga ubbi SaxalWér.'
+          ? 'Sa code ubbi na. Dinañu la ko laaj saa su nga ubbee SaxalWér.'
           : 'Ton code est actif. Il te sera demandé à chaque ouverture de SaxalWér.'
       );
       return;
@@ -77,12 +77,12 @@ export default function AppLockSheet({ open, onClose, wo }: Props) {
     const success = await disableAppLock(value);
     setLockBusy(false);
     if (!success) {
-      setLockError(wo ? 'Code bi léegi baaxul.' : 'Le code actuel est incorrect.');
+      setLockError(wo ? 'Code bi nga am léegi jubul.' : 'Le code actuel est incorrect.');
       setCode('');
       return;
     }
     onClose();
-    notify(wo ? 'Code bi fey na' : 'Code désactivé', wo ? 'SaxalWér dina ubbiku te du laaj code.' : 'SaxalWér s’ouvrira sans code.');
+    notify(wo ? 'Code bi tëj nañu ko' : 'Code désactivé', wo ? 'SaxalWér dina ubbiku te du laaj code.' : 'SaxalWér s’ouvrira sans code.');
   };
 
   const handleLockNow = () => {
@@ -92,17 +92,17 @@ export default function AppLockSheet({ open, onClose, wo }: Props) {
 
   const title =
     step === 'current'
-      ? (wo ? "Sarru app bi" : "Verrouillage de l'app")
+      ? (wo ? "Tëj app bi" : "Verrouillage de l'app")
       : step === 'confirm'
-        ? (wo ? 'Wóoral code bi' : 'Confirme ton code')
-        : (wo ? 'Yokk benn code bu nëbbu' : 'Ajouter un code secret');
+        ? (wo ? 'Wóoral sa code' : 'Confirme ton code')
+        : (wo ? 'Yokk ab code bu nëbbu' : 'Ajouter un code secret');
   const subtitle =
     step === 'current'
-      ? (wo ? 'Bindal sa code bu léegi ngir dindi sarr bi.' : 'Entre ton code actuel pour retirer le verrou.')
+      ? (wo ? 'Bindal sa code bu léegi ngir dindi caabi bi.' : 'Entre ton code actuel pour retirer le verrou.')
       : step === 'confirm'
-        ? (wo ? 'Bindaatal ñeenti chiffre yi.' : 'Tape les mêmes 4 chiffres une seconde fois.')
+        ? (wo ? 'Bindaatal 4 siifar yooyu.' : 'Tape les mêmes 4 chiffres une seconde fois.')
         : (wo
-            ? 'Tànnal 4 chiffre ngir aar ubbite app bi ci sa telefon.'
+            ? 'Tànnal 4 siifar ngir aar ubbiku app bi ci telefon bii.'
             : "Choisis 4 chiffres pour protéger l'ouverture de l'app sur cet appareil.");
 
   return (
@@ -134,7 +134,7 @@ export default function AppLockSheet({ open, onClose, wo }: Props) {
                 style={({ pressed }) => [styles.lockSecondaryButton, pressed && styles.lockSecondaryButtonPressed]}
                 accessibilityRole="button"
               >
-                <Text style={styles.lockSecondaryButtonText}>{wo ? 'Bàyyi' : 'Annuler'}</Text>
+                <Text style={styles.lockSecondaryButtonText}>{wo ? 'Neenal' : 'Annuler'}</Text>
               </Pressable>
               {appLockEnabled ? (
                 <Pressable
@@ -143,13 +143,13 @@ export default function AppLockSheet({ open, onClose, wo }: Props) {
                   accessibilityRole="button"
                 >
                   <Ionicons name="lock-closed" size={14} color={colors.deepGreen} />
-                  <Text style={styles.lockNowButtonText}>{wo ? 'Sarru léegi' : 'Verrouiller maintenant'}</Text>
+                  <Text style={styles.lockNowButtonText}>{wo ? 'Tëj ko léegi' : 'Verrouiller maintenant'}</Text>
                 </Pressable>
               ) : null}
             </View>
 
             <Text style={styles.lockHintText}>
-              {wo ? 'Code bi dafa nëbbu ci sa telefon rekk.' : 'Le code reste stocké sur cet appareil.'}
+              {wo ? 'Code bi ci telefon bii rekk lay des.' : 'Le code reste stocké sur cet appareil.'}
             </Text>
           </View>
         </View>

@@ -18,7 +18,7 @@ export type SensitiveNotificationKind =
 
 export const NEUTRAL_NOTIFICATION_BODY = {
   fr: 'Tu as un rappel dans SaxalWér.',
-  wo: 'Am nga benn fattali ci SaxalWér.',
+  wo: 'Am nga ab fàttali ci SaxalWér.',
 } as const;
 
 /** Le détail n'est montré que sur activation explicite, et jamais en mode discret. */
@@ -28,23 +28,23 @@ export const shouldShowNotificationDetails = (showDetails: boolean | undefined, 
 const DETAILED: Record<Exclude<SensitiveNotificationKind, 'cycleHint'>, { fr: string; wo: string }> = {
   periodSoon: {
     fr: 'Tes règles sont prévues dans 2 jours. Pense à préparer de quoi te protéger.',
-    wo: 'Sa règles yi war nañu ñëw ci ñaari fan. Waajal sa serviette/tampon.',
+    wo: 'Sa weer dafay ñëw ci ñaari fan. Bul fàtte waajal li ngay jëfandikoo.',
   },
   ovulation: {
     fr: "Aujourd'hui est ton jour de fécondité la plus élevée d'après ton suivi de cycle.",
-    wo: 'Tey mooy sa bésu fécondité bu gëna réy, ci sa suivi de cycle.',
+    wo: 'Tey mooy bés bi nga gën a mën a jur, ci ni sa toppatoo weer di wone.',
   },
   pillReminder: {
     fr: 'Heure de prendre ta pilule.',
-    wo: 'Waxtu wi ngir jël sa pilule.',
+    wo: 'Waxtu jël sa pilule jot na.',
   },
   symptomLog: {
     fr: "Prends un instant pour noter tes symptômes aujourd'hui.",
-    wo: 'Bind say symptômes bés bii.',
+    wo: 'Jël ab diir ngir bind say màndarga tey.',
   },
   pregnancyWeekly: {
     fr: 'Ton suivi de grossesse de la semaine est à jour — jette un œil.',
-    wo: 'Xool sa suivi de grossesse bu bees bii ayu-bis.',
+    wo: 'Sa toppatoo ëmb bu ayubés bii yees na — xoolal ko.',
   },
 };
 

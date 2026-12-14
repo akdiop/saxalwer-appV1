@@ -42,7 +42,7 @@ export const telUrl = (contact: TrustedContact) => `tel:${contact.phone}`;
 /** Message neutre : ne dit rien de la raison de l'appel. */
 export const smsUrl = (contact: TrustedContact, wo: boolean, ios: boolean) => {
   const body = encodeURIComponent(
-    wo ? 'Salaam, mën nga ma woo bu la neexee ?' : 'Coucou, tu peux me rappeler quand tu as un moment ?'
+    wo ? 'Salaam, ndax mën nga ma woo bu nga amee jot ?' : 'Coucou, tu peux me rappeler quand tu as un moment ?'
   );
   return `sms:${contact.phone}${ios ? '&' : '?'}body=${body}`;
 };

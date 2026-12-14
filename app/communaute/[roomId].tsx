@@ -77,47 +77,47 @@ const TEXT = {
     ],
   },
   wo: {
-    roomNotFound: 'Room bi amul',
+    roomNotFound: 'Salon bi amul',
     anonymous: 'Anonyme',
     visible: 'Visible',
-    messagesCount: 'messages yi',
-    firstMessage: 'Yow mooy nekk ci wax fii.',
-    inputPlaceholder: 'Bind sa baat...',
-    send: 'Yonnee',
-    reportTitle: 'Signale baat bii ?',
-    reportDesc: 'Baat bii dina nu signale. Jerejef ci jappale bereb bu jafe.',
-    cancel: 'Bayyi',
-    report: 'Signale',
-    reportDone: 'Message yi signale nanu',
-    blockTitle: 'Bloquer nit kii ?',
+    messagesCount: 'bataaxal',
+    firstMessage: 'Yaa ngi njëkk a bind ci bérab bii.',
+    inputPlaceholder: 'Bindal sa bataaxal...',
+    send: 'Yónne',
+    reportTitle: 'Yégal bataaxal bii ?',
+    reportDesc: 'Dinañu yónne bataaxal bii ñiy saytu. Jërëjëf ci li ngay dimbali ngir bérab bi des ci kaaraange.',
+    cancel: 'Neenal',
+    report: 'Yégal',
+    reportDone: 'Yégal nañu bataaxal bi',
+    blockTitle: 'Tëj nit kii ?',
     blockDesc:
-      "Doo gis messages moom yi ci benn salon. Xamu ko. Mën nga ko débloquer bés bu nekk.",
+      "Doo gis ay bataaxalam ci benn salon. Du ko xam. Mën nga ko ubbiwaat saa su la neexee.",
     block: 'Bloquer',
-    blockDone: 'Nit bloqué na',
-    blockedListTitle: 'Ñi bloqué',
-    blockedEmpty: 'Amoo kenn nga bloqué léegi.',
+    blockDone: 'Tëj nañu nit ki',
+    blockedListTitle: 'Ñi nga tëj',
+    blockedEmpty: 'Tëjuloo kenn ba léegi.',
     unblock: 'Débloquer',
-    unknownUser: 'Nit',
-    sendDone: 'Message yeesal na',
-    roomGuideTitle: 'Yoonu salon bi',
-    roomGuideDesc: 'Yërmandé, anonymat su la neexee ak waxtaan yu jariñ ci diggante jigéen yu concernées.',
-    moderationTitle: 'Modération buy dox',
-    moderationDesc: 'Messages yi ñu signale dañuy leen xool ngir aar bereb bu am respect te amul pression.',
-    offlineTitle: 'Hors ligne: messages yi dañu leen di denc fii',
+    unknownUser: 'Jëfandikukat',
+    sendDone: 'Bataaxal bi dem na',
+    roomGuideTitle: 'Sàrti salon bi',
+    roomGuideDesc: 'Yërmande, nga man a nëbb sa tur su la neexee, ak waxtaan yu am njariñ ci diggante jigéen ñi ko soxla.',
+    moderationTitle: 'Am na ñuy saytu',
+    moderationDesc: 'Bataaxal yi ñu yégal, dañu leen di xool ngir bérab bi des ci teggin te kenn du ci sëkk keneen.',
+    offlineTitle: 'Internet amul : bataaxal yi ci telefon bi lañuy des',
     offlineDesc:
-      'Man nga jàng salon bi te bind ba tey. Messages yees yi dinañu sync bu connexion dellusee.',
-    localOnlyTitle: 'Mode local ci appareil bii',
+      'Mën nga jàng salon bi te wéy di bind. Bataaxal yu bees yi dinañu dem bu internet bi dellusee.',
+    localOnlyTitle: 'Ci telefon bii rekk',
     localOnlyDesc:
-      'Ci version bii, waxtaan yi dañu leen di denc fii rekk ci appareil bii.',
-    pendingQueueTitle: 'Sync bi war naa dellu',
-    syncing: 'Sync mi mungi dox...',
-    pendingLabel: 'Mi ngi ci xaar sync',
-    localLabel: 'Local rekk',
-    starterTitle: 'Sujets ngir tàmbali',
+      'Ci sumb bii, waxtaan yi ci telefon bii rekk lañuy des.',
+    pendingQueueTitle: 'Yónne yi war nañu dellu',
+    syncing: 'Mu ngi yónne...',
+    pendingLabel: 'Mu ngi xaar ngir yónne',
+    localLabel: 'Ci telefon bi rekk',
+    starterTitle: 'Ay mbir ngir tàmbali',
     safetyRules: [
-      'Waxal li nga dund te bul xaste dundu keneen',
-      'Bul sédd xetu yu la mën a xame bu bëggee des ci sutura',
-      'Su amee urgence médicale, demal tabax bu gaaw',
+      'Waxal li nga jaar, te bul àtte li keneen jaar',
+      'Bul séddoo xibaar yu man a xamle ki nga doon, soo bëggee des ci sutura',
+      'Su amee lu jamp ci sa wér-gu-yaram, seetil ab liggéeykatu wér-gu-yaram bu gaaw',
     ],
   },
 } as const;
@@ -136,9 +136,9 @@ const ROOM_STARTERS: Record<
       'Qu’est-ce qui vous aide au quotidien ?',
     ],
     wo: [
-      'Naka ngeen di doxale bésu mettit bu tar ?',
-      'Ban signes moo leen tax ngeen dem consultation ?',
-      'Lan moo leen di dimbali ci dund gu bés bu nekk ?',
+      'Naka ngeen di def bés yi metit bi tar ?',
+      'Ban màndarga moo leen tax ngeen seeti doktoor ?',
+      'Lan moo leen di dimbali bés bu nekk ?',
     ],
   },
   contraception: {
@@ -148,8 +148,8 @@ const ROOM_STARTERS: Record<
       'Quels effets secondaires avez-vous observés ?',
     ],
     wo: [
-      'Ban critères moo leen gën a am solo ci tànnal méthode ?',
-      'Naka ngeen di wax contraception ak professionnel ?',
+      'Lan moo leen gën a am solo ngir tànn ab méthode ?',
+      'Naka ngeen di waxtaane contraception ak ab liggéeykatu wér-gu-yaram ?',
       'Ban effets secondaires ngeen gis ?',
     ],
   },
@@ -160,9 +160,9 @@ const ROOM_STARTERS: Record<
       'Comment vous préparez-vous à la maternité ?',
     ],
     wo: [
-      'Naka ngeen di dunde seen projet gàtt ?',
-      'Ban conseils moo leen rassurer ci njàlbéen ?',
-      'Naka ngeen di waajal seen bopp ngir yaay ?',
+      'Naka ngeen di dunde seen yéeney ëmb ?',
+      'Ban digal moo leen dalal xel ci tàmbali gi ?',
+      'Naka ngeen di waajale nekk yaay ?',
     ],
   },
   menopause: {
@@ -172,9 +172,9 @@ const ROOM_STARTERS: Record<
       'Comment en parlez-vous autour de vous ?',
     ],
     wo: [
-      'Ban soppi ngeen di gën a yëg ?',
-      'Lan moo di gën a yokk sa nelaw walla sa confort ?',
-      'Naka ngay ko di wax ak nit ñi la wër ?',
+      'Ban coppite ngeen gën a yëg ?',
+      'Lan moo leen di gën a nelawal walla gën a jàmmal seen yaram ?',
+      'Naka ngeen di ko waxtaane ak ñi leen wër ?',
     ],
   },
   intimite: {
@@ -184,9 +184,9 @@ const ROOM_STARTERS: Record<
       'Quels sujets restent les plus sensibles pour vous ?',
     ],
     wo: [
-      'Naka ngay wax santé intime te amul rus ?',
-      'Ban laaj nga bëgg laaj ci consultation ?',
-      'Ban sujets la gën a yëngu ci yaw ?',
+      'Naka lañuy waxe ci wér-gu-yaramu bérab yu nëbbu te bañ a rus ?',
+      'Ban laaj ngeen bëgg a laaj ci consultation ?',
+      'Ban mbir moo leen gën a jafe a wax ?',
     ],
   },
   soutien: {
@@ -197,8 +197,8 @@ const ROOM_STARTERS: Record<
     ],
     wo: [
       'Lan nga soxla ci jamono jii ?',
-      'Lan moo la mën a def baax tey ?',
-      'Naka communauté bi mën laa jappale ?',
+      'Lan moo la man a neexal tey ?',
+      'Naka la mbootaay mi man a jàppalee ?',
     ],
   },
 };
@@ -456,7 +456,7 @@ export default function CommunityRoomScreen() {
         speak(copy.sendDone);
       }
     } catch {
-      notify('SaxalWér', language === 'wo' ? 'Mënuma yónnee bataaxal bi léegi.' : 'Impossible d’envoyer le message pour le moment.');
+      notify('SaxalWér', language === 'wo' ? 'Mënunu yónne bataaxal bi léegi.' : 'Impossible d’envoyer le message pour le moment.');
     } finally {
       setLoading(false);
     }
@@ -474,7 +474,7 @@ export default function CommunityRoomScreen() {
         speak(copy.reportDone);
       }
     } catch {
-      notify('SaxalWér', language === 'wo' ? 'Mënuma xamle bataaxal bii léegi.' : 'Impossible de signaler ce message maintenant.');
+      notify('SaxalWér', language === 'wo' ? 'Mënunu yégal bataaxal bii léegi.' : 'Impossible de signaler ce message maintenant.');
     }
   };
 
@@ -650,7 +650,7 @@ export default function CommunityRoomScreen() {
                               onPress={() => handleBlock(message.userId)}
                               style={styles.reportButton}
                               accessibilityRole="button"
-                              accessibilityLabel={language === 'wo' ? 'Bloquer nit kii' : 'Bloquer cette personne'}
+                              accessibilityLabel={language === 'wo' ? 'Tëj nit kii' : 'Bloquer cette personne'}
                             >
                               <Ionicons name="person-remove-outline" size={12} color={COMMUNITY_COLORS.cacao} />
                             </Pressable>
@@ -658,7 +658,7 @@ export default function CommunityRoomScreen() {
                               onPress={() => setReportingMessageId(message.id)}
                               style={styles.reportButton}
                               accessibilityRole="button"
-                              accessibilityLabel={language === 'wo' ? 'Yégal bataaxal bi' : 'Signaler ce message'}
+                              accessibilityLabel={language === 'wo' ? 'Yégal bataaxal bii' : 'Signaler ce message'}
                             >
                               <Ionicons name="flag-outline" size={12} color={COMMUNITY_COLORS.cacao} />
                             </Pressable>
@@ -724,7 +724,7 @@ export default function CommunityRoomScreen() {
               { backgroundColor: room.color },
             ]}
             accessibilityRole="button"
-            accessibilityLabel={language === 'wo' ? 'Yónnee bataaxal bi' : 'Envoyer le message'}
+            accessibilityLabel={language === 'wo' ? 'Yónne bataaxal bi' : 'Envoyer le message'}
           >
             <Ionicons name="send" size={18} color={COMMUNITY_COLORS.warmWhite} />
           </Pressable>

@@ -66,9 +66,9 @@ export default function AgeScreen() {
 
         <ScrollView contentContainerStyle={styles.contentContainer} showsVerticalScrollIndicator={false}>
           <View style={styles.contentBlock}>
-            <Text style={styles.title}>{wo ? "Tànnal sa mboor-mag" : "Choisis ta tranche d'age"}</Text>
+            <Text style={styles.title}>{wo ? "Tànnal sa at" : "Choisis ta tranche d'age"}</Text>
             <Text style={styles.subtitle}>
-              {wo ? 'Ngir benn ndimbal bu jubluji sa yoon.' : 'Pour un accompagnement adapte a ton parcours.'}
+              {wo ? 'Ngir ndimbal gu dëppoo ak sa yoon.' : 'Pour un accompagnement adapte a ton parcours.'}
             </Text>
 
             <View style={styles.grid}>

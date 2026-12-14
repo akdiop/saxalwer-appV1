@@ -41,7 +41,7 @@ export default function SoutienScreen() {
     if (!supported) {
       notify(
         'SaxalWér',
-        wo ? 'Manul ubbi woote bi ci appareil bii.' : "Impossible de lancer l'appel sur cet appareil."
+        wo ? 'Mënunu woo ci telefon bii.' : "Impossible de lancer l'appel sur cet appareil."
       );
       return;
     }
@@ -52,10 +52,10 @@ export default function SoutienScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <ScreenHeader title={wo ? 'Doo ci sa bopp' : "Tu n'es pas seule"} subtitle={wo ? 'Ndimbal & déglu' : 'Soutien & écoute'} />
+        <ScreenHeader title={wo ? 'Doo kenn' : "Tu n'es pas seule"} subtitle={wo ? 'Ndimbal & déglu' : 'Soutien & écoute'} />
         <Text style={styles.subtitle}>
           {wo
-            ? 'Xibaar, déglu ak jubluwaay, ci sutura bu wóor. SaxalWér du la àtte te wuutewul benn doktoor.'
+            ? 'Xibaar, déglu ak gindi, ci sutura gu mat. SaxalWér du àtte te du wuutu liggéeykatu wér-gu-yaram.'
             : 'Information, écoute et orientation, en toute confidentialité. SaxalWér ne juge pas et ne remplace pas une professionnelle de santé.'}
         </Text>
 
@@ -63,7 +63,7 @@ export default function SoutienScreen() {
         <View style={styles.emergencyCard}>
           <View style={styles.emergencyHead}>
             <Feather name="alert-triangle" size={18} color={COLORS.red} />
-            <Text style={styles.emergencyTitle}>{wo ? 'Su am jamp léegi léegi' : 'En cas de danger immédiat'}</Text>
+            <Text style={styles.emergencyTitle}>{wo ? 'Bu musiba amee ci saa si' : 'En cas de danger immédiat'}</Text>
           </View>
           <Text style={styles.emergencyIntro}>{(wo && VBG_EMERGENCY.introWo) || VBG_EMERGENCY.intro}</Text>
           <View style={styles.callRow}>
@@ -75,7 +75,7 @@ export default function SoutienScreen() {
                   onPress={() => void call(n.tel)}
                   style={({ pressed }) => [styles.callBtn, pressed && styles.pressed]}
                   accessibilityRole="button"
-                  accessibilityLabel={wo ? `Wooal ${label} ${n.tel}` : `Appeler ${label} ${n.tel}`}
+                  accessibilityLabel={wo ? `Woo ${label} ${n.tel}` : `Appeler ${label} ${n.tel}`}
                 >
                   <Feather name="phone" size={14} color={COLORS.white} />
                   <Text style={styles.callLabel}>{label}</Text>
@@ -100,7 +100,7 @@ export default function SoutienScreen() {
                   {a.audioPlanned ? (
                     <View style={styles.audioTag}>
                       <Feather name="headphones" size={11} color={COLORS.copper} />
-                      <Text style={styles.audioTagText}>{wo ? 'Audio ci kanam' : 'Audio à venir'}</Text>
+                      <Text style={styles.audioTagText}>{wo ? 'Kàddu bi dina ñëw' : 'Audio à venir'}</Text>
                     </View>
                   ) : null}
                 </View>
@@ -110,7 +110,7 @@ export default function SoutienScreen() {
 
                 <SensitiveContent
                   masked={masked}
-                  label={wo ? 'Jataay bu nëbbu — bësal ngir wone' : 'Contenu sensible — appuie pour afficher'}
+                  label={wo ? 'Mbir mu ñuy nëbb — bësal ngir wone' : 'Contenu sensible — appuie pour afficher'}
                 >
                   <Text style={styles.articleBody}>{(wo && a.contentWo) || a.content}</Text>
                 </SensitiveContent>
@@ -129,17 +129,17 @@ export default function SoutienScreen() {
           <View style={styles.bajenuHead}>
             <Feather name="users" size={18} color={COLORS.deepGreen} />
             <Text style={styles.bajenuTitle}>
-              {wo ? 'Waxtaan ak benn Bajenu Gox' : 'Parler à une Bajenu Gox'}
+              {wo ? 'Waxtaan ak ab Bajenu Gox' : 'Parler à une Bajenu Gox'}
             </Text>
           </View>
           <Text style={styles.bajenuBody}>
             {wo
-              ? 'Bajenu Gox yi, jigéen ñu am xam-xam lañu, ministère de la Santé taxawal leen ci gox yi ngir jàppale jigéen ñi ci wér, gàtt ak njaboot. Mën nañu la déglu, digal la te gunge la ci structure de santé, ci sutura.'
+              ? 'Bajenu Gox yi (« ndeyi-dëkk ») ay jigéen lañu yu ñu tàggat, yu ministeeru Wér-gu-yaram taxawal ci gox yi ak dëkk yi. Dañuy déglu, digal te ànd ak jigéen ñi ci wér-gu-yaram, ëmb ak njaboot — te duñu ko fey, ci sutura.'
               : "Les Bajenu Gox (« marraines de quartier ») sont des femmes relais formées, mises en place par le ministère de la Santé dans les quartiers et villages. Elles écoutent, conseillent et accompagnent les femmes sur la santé, la grossesse et la famille — gratuitement et avec discrétion."}
           </Text>
           <Text style={styles.bajenuHint}>
             {wo
-              ? 'Ngir gis Bajenu Gox bu sa gox : laajal ci poste de santé walla centre de santé bi gën a jege — ñoo xam ku fa nekk.'
+              ? 'Ngir jokkoo ak Bajenu Gox bu sa gox, laajal ci poste walla bérébu faju bi gën a jege : ñoo yor lëkkalekaay bi ci gox bi.'
               : 'Pour être mise en contact avec la Bajenu Gox de ton quartier, demande au poste ou centre de santé le plus proche : ce sont eux qui coordonnent le réseau local.'}
           </Text>
           <Pressable
@@ -149,7 +149,7 @@ export default function SoutienScreen() {
           >
             <Feather name="arrow-right" size={15} color={COLORS.white} />
             <Text style={styles.bajenuButtonText}>
-              {wo ? 'Xool xët Bajenu Gox bi' : 'Découvrir la page Bajenu Gox'}
+              {wo ? 'Xool xëtu Bajenu Gox yi' : 'Découvrir la page Bajenu Gox'}
             </Text>
           </Pressable>
         </View>
@@ -160,7 +160,7 @@ export default function SoutienScreen() {
         >
           <Feather name="list" size={18} color={COLORS.deepGreen} />
           <Text style={styles.linkText}>
-            {wo ? 'Xool limu — sikoloog ak ndimbal VBG' : 'Voir le répertoire — volets Psychologue et Soutien VBG'}
+            {wo ? 'Xool lim bi — xaaj Psychologue ak Ndimbal VBG' : 'Voir le répertoire — volets Psychologue et Soutien VBG'}
           </Text>
           <Feather name="chevron-right" size={18} color={COLORS.copper} />
         </Pressable>

@@ -20,75 +20,75 @@ export interface SituationTheme {
 const SITUATION_THEMES: Partial<Record<LifeSituation, SituationTheme>> = {
   pregnant: {
     accent: BASE_ACCENTS.copper,
-    greeting: { fr: 'Bienvenue,', wo: 'Dalal-jàmm,' },
+    greeting: { fr: 'Bienvenue,', wo: 'Dalal ak jàmm,' },
     subgreeting: {
       fr: 'Ton corps vit quelque chose de précieux. On est là.',
-      wo: 'Sa yaram am na dëkk bu solo. Nunga fa.',
+      wo: 'Sa yaram mi ngi dund lu am njariñ lool. Nu ngi fi.',
     },
-    heroBadge: { fr: 'Grossesse', wo: 'Dëkk' },
+    heroBadge: { fr: 'Grossesse', wo: 'Ëmb' },
   },
   trying: {
     accent: BASE_ACCENTS.terracotta,
-    greeting: { fr: 'Bonjour,', wo: 'Nanga def,' },
+    greeting: { fr: 'Bonjour,', wo: 'Asalaa maalekum,' },
     subgreeting: {
       fr: 'Chaque cycle est une nouvelle chance. Prenons soin de toi.',
-      wo: 'Bépp weer mooy yenn diir. Nunga fan ci sa wér.',
+      wo: 'Weer wu nekk ab jot bu bees la. Nan toppatoo sa bopp.',
     },
-    heroBadge: { fr: 'Projet bébé', wo: 'Xalaat ci doom' },
+    heroBadge: { fr: 'Projet bébé', wo: 'Bëgg a am doom' },
   },
   postpartum: {
     accent: BASE_ACCENTS.gold,
-    greeting: { fr: 'Bonjour,', wo: 'Nanga def,' },
+    greeting: { fr: 'Bonjour,', wo: 'Asalaa maalekum,' },
     subgreeting: {
       fr: 'Le post-partum est une renaissance. Douceur avant tout.',
-      wo: 'Gannaaw wànte bu yomb la. Jàmm ak yomb.',
+      wo: 'Ginnaaw wasin, mel na ni juddu bu bees. Lewet moo jiitu.',
     },
-    heroBadge: { fr: 'Post-partum', wo: 'Gannaaw wànte' },
+    heroBadge: { fr: 'Post-partum', wo: 'Ginnaaw wasin' },
   },
   menopause: {
     accent: BASE_ACCENTS.cocoa,
-    greeting: { fr: 'Bonjour,', wo: 'Nanga def,' },
+    greeting: { fr: 'Bonjour,', wo: 'Asalaa maalekum,' },
     subgreeting: {
       fr: 'Cette transition est une sagesse. Honorons-la ensemble.',
-      wo: 'Jàll bi xam-xam la. Nunga ko jébbal ci tariñ.',
+      wo: 'Jàll bii xam-xam la. Nan ko teral ànd.',
     },
-    heroBadge: { fr: 'Plénitude', wo: 'Kaarange' },
+    heroBadge: { fr: 'Plénitude', wo: 'Mat' },
   },
   cycles: {
     accent: BASE_ACCENTS.deepGreen,
-    greeting: { fr: 'Bonjour,', wo: 'Nanga def,' },
+    greeting: { fr: 'Bonjour,', wo: 'Asalaa maalekum,' },
     subgreeting: {
       fr: 'Écoute ton corps. Chaque cycle te parle.',
-      wo: 'Déglu sa yaram. Bépp weer wax na ci yaw.',
+      wo: 'Déglul sa yaram. Weer wu nekk am na lu mu lay wax.',
     },
     heroBadge: { fr: 'Mon cycle', wo: 'Sama cycle' },
   },
   contraception: {
     accent: BASE_ACCENTS.green2,
-    greeting: { fr: 'Bonjour,', wo: 'Nanga def,' },
+    greeting: { fr: 'Bonjour,', wo: 'Asalaa maalekum,' },
     subgreeting: {
       fr: 'Ton corps, tes choix. On t\'accompagne à chaque étape.',
-      wo: 'Sa yaram, sa tànn. Nunga fa ci bépp étape.',
+      wo: 'Sa yaram, sa tànn. Nu ngi ànd ak yaw ci tappaat bu nekk.',
     },
     heroBadge: { fr: 'Contraception', wo: 'Contraception' },
   },
   curious: {
     accent: BASE_ACCENTS.terracotta,
-    greeting: { fr: 'Bienvenue,', wo: 'Dalal-jàmm,' },
+    greeting: { fr: 'Bienvenue,', wo: 'Dalal ak jàmm,' },
     subgreeting: {
       fr: 'Explore librement. Toutes les questions sont bienvenues.',
-      wo: 'Seet ci sa bopp. Bépp laaj yeneen na.',
+      wo: 'Xoolal ci sa coobare. Laaj bu nekk dalal nañu ko.',
     },
-    heroBadge: { fr: 'Découverte', wo: 'Gis-gis' },
+    heroBadge: { fr: 'Découverte', wo: 'Feeñal' },
   },
   general: {
     accent: BASE_ACCENTS.deepGreen,
-    greeting: { fr: 'Bonjour,', wo: 'Nanga def,' },
+    greeting: { fr: 'Bonjour,', wo: 'Asalaa maalekum,' },
     subgreeting: {
       fr: 'Cet espace est tien. Explore à ton rythme.',
-      wo: 'Bii bërëb sa la. Seet ci sa yoonu.',
+      wo: 'Bérab bii sa bos la. Xoolal ci sa ndànk.',
     },
-    heroBadge: { fr: 'Bien-être', wo: 'Jàmm' },
+    heroBadge: { fr: 'Bien-être', wo: 'Dund gu dal' },
   },
 };
 

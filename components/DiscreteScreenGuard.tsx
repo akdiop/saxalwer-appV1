@@ -37,7 +37,7 @@ export default function DiscreteScreenGuard() {
           </View>
           <Text style={styles.title}>{wo ? 'Mode nëbbu dafa dox' : 'Mode discret actif'}</Text>
           <Text style={styles.text}>
-            {wo ? 'Li ci xët wii nëbbu nanu ko.' : 'Le contenu de cet écran est masqué.'}
+            {wo ? 'Li ci xët wii, nëbb nañu ko.' : 'Le contenu de cet écran est masqué.'}
           </Text>
           <Pressable
             onPress={() => setRevealedPath(pathname)}

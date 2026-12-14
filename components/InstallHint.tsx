@@ -58,10 +58,10 @@ export default function InstallHint({ wo }: { wo: boolean }) {
   const steps =
     os === 'ios'
       ? wo
-        ? 'Ci Safari, bësal « Partager » (kàrre ak fett), te tànn « Sur l’écran d’accueil ».'
+        ? 'Ci Safari, bësal « Partager » (kaare bi ak fett bi), door nga bësal « Sur l’écran d’accueil ».'
         : 'Dans Safari, touche « Partager » (le carré avec la flèche), puis « Sur l’écran d’accueil ».'
       : wo
-        ? 'Ci Chrome, bësal ⋮ ci kaw, te tànn « Ajouter à l’écran d’accueil ».'
+        ? 'Ci Chrome, bësal ⋮ ci kaw, door nga bësal « Ajouter à l’écran d’accueil ».'
         : 'Dans Chrome, touche ⋮ en haut, puis « Ajouter à l’écran d’accueil ».';
 
   return (
@@ -71,12 +71,12 @@ export default function InstallHint({ wo }: { wo: boolean }) {
       </View>
       <View style={styles.body}>
         <Text style={styles.title}>
-          {wo ? 'Yokk SaxalWér ci sa ekraan' : 'Installe SaxalWér sur ton téléphone'}
+          {wo ? 'Dugal SaxalWér ci sa telefon' : 'Installe SaxalWér sur ton téléphone'}
         </Text>
         <Text style={styles.text}>
           {steps}{' '}
           {wo
-            ? 'Dina ubbiku ni app, ci ekraan bépp.'
+            ? 'Dina ubbiku ni ab app, ci ekraan bi yépp.'
             : 'Elle s’ouvrira comme une application, en plein écran.'}
         </Text>
       </View>

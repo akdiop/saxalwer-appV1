@@ -87,8 +87,8 @@ export default function AppLockGate({ children }: { children: React.ReactNode })
   const attemptBiometric = React.useCallback(async () => {
     try {
       const result = await LocalAuthentication.authenticateAsync({
-        promptMessage: wo ? 'Wone sa bopp ngir ubbi SaxalWér' : "Confirme ton identité pour ouvrir SaxalWér",
-        cancelLabel: wo ? 'Bàyyi' : 'Annuler',
+        promptMessage: wo ? 'Wóoral ki nga doon ngir ubbi SaxalWér' : "Confirme ton identité pour ouvrir SaxalWér",
+        cancelLabel: wo ? 'Neenal' : 'Annuler',
         disableDeviceFallback: false,
       });
       if (result.success) {
@@ -132,7 +132,7 @@ export default function AppLockGate({ children }: { children: React.ReactNode })
       setError('');
     } else {
       setCode('');
-      setError(wo ? 'Code bi baaxul.' : 'Code incorrect.');
+      setError(wo ? 'Code bi jubul.' : 'Code incorrect.');
     }
   };
 
@@ -142,9 +142,9 @@ export default function AppLockGate({ children }: { children: React.ReactNode })
         <View style={styles.iconWrap}>
           <Feather name="lock" size={26} color={COLORS.deepGreen} />
         </View>
-        <Text style={styles.title}>{wo ? 'SaxalWér nëbbu na' : 'SaxalWér est verrouillé'}</Text>
+        <Text style={styles.title}>{wo ? 'SaxalWér dañu ko tëj' : 'SaxalWér est verrouillé'}</Text>
         <Text style={styles.subtitle}>
-          {wo ? 'Dugal sa code bu 4 chiffres ngir ubbi.' : 'Entre ton code à 4 chiffres pour continuer.'}
+          {wo ? 'Bindal sa code bu 4 siifar ngir wéy.' : 'Entre ton code à 4 chiffres pour continuer.'}
         </Text>
 
         <PinPad
@@ -159,7 +159,7 @@ export default function AppLockGate({ children }: { children: React.ReactNode })
             biometricAvailable
               ? {
                   icon: Platform.OS === 'ios' ? 'smile' : 'unlock',
-                  label: wo ? 'Jëfandikoo Face ID / empreinte' : 'Utiliser Face ID / empreinte',
+                  label: wo ? 'Jëfandikoo Face ID / sa baaraam' : 'Utiliser Face ID / empreinte',
                   onPress: () => void attemptBiometric(),
                 }
               : undefined

@@ -33,37 +33,37 @@ const FEEDBACK_TYPES = [
   {
     id: 'suggestion',
     icon: 'edit-3' as const,
-    label: { fr: 'Suggestion', wo: 'Proposition' },
+    label: { fr: 'Suggestion', wo: 'Xalaat' },
     color: BASE.gold,
-    description: { fr: "Une idée pour améliorer l'app", wo: 'Xalaat bu mat ngir yaggal app bi' },
+    description: { fr: "Une idée pour améliorer l'app", wo: 'Ab xalaat ngir gën a baaxal app bi' },
   },
   {
     id: 'bug',
     icon: 'alert-triangle' as const,
-    label: { fr: 'Problème technique', wo: 'Bug / Probleme' },
+    label: { fr: 'Problème technique', wo: 'Jafe-jafe ci wàllu teknik' },
     color: BASE.terracotta,
-    description: { fr: 'Signaler un bug ou dysfonctionnement', wo: 'Signaler bug walla probleme' },
+    description: { fr: 'Signaler un bug ou dysfonctionnement', wo: 'Yégal ab njuumte walla lu doxul' },
   },
   {
     id: 'appreciation',
     icon: 'heart' as const,
-    label: { fr: 'Appréciation', wo: 'Begg na lool' },
+    label: { fr: 'Appréciation', wo: 'Li ma neex' },
     color: BASE.deepGreen,
-    description: { fr: 'Ce qui vous plaît dans SaxalWér', wo: 'Lu la neex ci SaxalWér' },
+    description: { fr: 'Ce qui vous plaît dans SaxalWér', wo: 'Li la neex ci SaxalWér' },
   },
   {
     id: 'request',
     icon: 'star' as const,
-    label: { fr: 'Demande de fonctionnalité', wo: 'Demande fonctionnalite' },
+    label: { fr: 'Demande de fonctionnalité', wo: 'Laaj ab jumtukaay' },
     color: BASE.copper,
-    description: { fr: 'Une nouvelle fonctionnalité souhaitée', wo: 'Fonctionnalite bu bees bu la begg' },
+    description: { fr: 'Une nouvelle fonctionnalité souhaitée', wo: 'Ab jumtukaay bu bees bu nga bëgg' },
   },
   {
     id: 'temoignage',
     icon: 'message-circle' as const,
     label: { fr: 'Témoignage', wo: 'Seede' },
     color: '#7A8C5A',
-    description: { fr: 'Partage ton expérience pour inspirer d\'autres femmes', wo: 'Séddoo sa expérience ngir dimbali yeneen jigéen' },
+    description: { fr: 'Partage ton expérience pour inspirer d\'autres femmes', wo: 'Séddoo li nga jaar ngir dooleel yeneen jigéen' },
   },
 ];
 
@@ -86,7 +86,7 @@ export default function FeedbackScreen() {
 
   async function pickPhoto() {
     if (photos.length >= 3) {
-      notify(wo ? 'Dul ëpp' : 'Limite atteinte', wo ? 'Menn nga yokk 3 nataal rekk' : 'Maximum 3 photos autorisées');
+      notify(wo ? 'Dayo bi mat na' : 'Limite atteinte', wo ? '3 nataal rekk lañu nangu' : 'Maximum 3 photos autorisées');
       return;
     }
 
@@ -94,7 +94,7 @@ export default function FeedbackScreen() {
     if (!permission.granted) {
       notify(
         'Permission refusée',
-        wo ? "Nuy soxla permission photo ngir yokk nataal." : 'Nous avons besoin de la permission photo.',
+        wo ? "Soxla nanu sa ndigal ngir nataal yi." : 'Nous avons besoin de la permission photo.',
       );
       return;
     }
@@ -167,22 +167,22 @@ export default function FeedbackScreen() {
       <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
         <ScreenHeader
           title={wo ? 'Sa xalaat' : 'Ton avis'}
-          subtitle={wo ? 'Co-conception ak yeneen' : 'Co-concevons ensemble'}
+          subtitle={wo ? 'Nan ko defar ànd' : 'Co-concevons ensemble'}
         />
 
         <View style={styles.introCard}>
           <View style={styles.introIcon}>
             <Feather name="message-square" size={24} color="white" />
           </View>
-          <Text style={styles.introTitle}>{wo ? 'Sa xalaat bi important na' : 'Votre voix est précieuse'}</Text>
+          <Text style={styles.introTitle}>{wo ? 'Sa baat am na solo lool' : 'Votre voix est précieuse'}</Text>
           <Text style={styles.introDesc}>
             {wo
-              ? 'SaxalWér defar na ak yeen, te ngir yeen. Waxal nu lu la neex, lu begg soppi walla probleme bi nga gis.'
+              ? 'SaxalWér, ak yaw lañu koy defar, ngir yaw. Wax nu li la neex, li nga bëgg ñu gën a baaxal, walla jafe-jafe yi nga gis.'
               : 'SaxalWér est conçu avec vous, pour vous. Dites-nous ce qui vous plaît, ce que vous voulez améliorer, ou les problèmes rencontrés.'}
           </Text>
         </View>
 
-        <Text style={styles.label}>{wo ? 'Xeetu retour bi' : 'Type de retour'}</Text>
+        <Text style={styles.label}>{wo ? 'Xeetu xalaat' : 'Type de retour'}</Text>
         <View style={styles.typeGrid}>
           {FEEDBACK_TYPES.map((type) => {
             const active = selectedType === type.id;
@@ -210,7 +210,7 @@ export default function FeedbackScreen() {
           })}
         </View>
 
-        <Text style={styles.label}>{wo ? 'Note bu mat (bu soxla)' : 'Note globale (optionnel)'}</Text>
+        <Text style={styles.label}>{wo ? 'Sa note (su la neexee)' : 'Note globale (optionnel)'}</Text>
         <View style={styles.ratingCard}>
           {[1, 2, 3, 4, 5].map((star) => (
             <Pressable
@@ -226,14 +226,14 @@ export default function FeedbackScreen() {
           ))}
         </View>
 
-        <Text style={styles.label}>{wo ? 'Sa message *' : 'Votre message *'}</Text>
+        <Text style={styles.label}>{wo ? 'Sa bataaxal *' : 'Votre message *'}</Text>
         <TextInput
           multiline
           value={message}
           onChangeText={setMessage}
           placeholder={
             wo
-              ? 'Waxal nu lu la ci boppam... (propositions, critiques constructives, bugs...)'
+              ? 'Wax nu li nga xalaat... (xalaat, ndigal yu tabax, njuumte...)'
               : 'Partagez vos pensees avec nous... (suggestions, critiques constructives, bugs...)'
           }
           placeholderTextColor="rgba(74,47,39,0.45)"
@@ -241,17 +241,17 @@ export default function FeedbackScreen() {
           textAlignVertical="top"
         />
 
-        <Text style={styles.label}>{wo ? 'Nataal (optionnel)' : 'Photos (optionnel)'}</Text>
+        <Text style={styles.label}>{wo ? 'Nataal (su la neexee)' : 'Photos (optionnel)'}</Text>
         <Text style={styles.photoHint}>
           {wo
-            ? 'Yokk nataal ngir woneel symptome walla situation physique (max 3).'
+            ? 'Yokk ay nataal ngir wone ab màndarga walla li nga gis ci sa yaram (3 rekk).'
             : 'Ajoutez des photos pour illustrer un symptôme ou une situation physique (max 3).'}
         </Text>
 
         <View style={styles.photoRow}>
           <Pressable onPress={pickPhoto} style={styles.photoAddBtn}>
             <Feather name="camera" size={18} color={BASE.copper} />
-            <Text style={styles.photoAddText}>{wo ? 'Ajouter nataal' : 'Ajouter photo'}</Text>
+            <Text style={styles.photoAddText}>{wo ? 'Yokk ab nataal' : 'Ajouter photo'}</Text>
           </Pressable>
 
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.photoList}>
@@ -275,7 +275,7 @@ export default function FeedbackScreen() {
           <Feather name="lock" size={13} color={BASE.cocoa} style={{ marginTop: 2 }} />
           <Text style={styles.privacyText}>
             {wo
-              ? 'Sa feedback bi denc na ci sa telefon te yónnee ci sutura ci kilifa yi, ci lu leer (amul tur si dul nga bëgg).'
+              ? 'Li nga wax, dinañu ko denc ci sa telefon te yónne ko sunu ekib ci kaaraange te sa tur du feeñ (amul benn tur, su dul nga bind ko).'
               : "Votre retour est conservé sur votre téléphone et envoyé de façon sécurisée et anonyme à notre équipe (aucun nom, sauf si vous en indiquez un)."}
           </Text>
         </View>
@@ -286,12 +286,12 @@ export default function FeedbackScreen() {
           style={[styles.submitBtn, disabled && styles.submitBtnDisabled]}
         >
           <Feather name="send" size={19} color="white" />
-          <Text style={styles.submitText}>{wo ? 'Yonne sa xalaat' : 'Envoyer mon retour'}</Text>
+          <Text style={styles.submitText}>{wo ? 'Yónne sama xalaat' : 'Envoyer mon retour'}</Text>
         </Pressable>
 
         <Text style={styles.footerNote}>
           {wo
-            ? 'Lep feedback bi dafa important, bu touti walla bu mag. Jerejef ci sa implication.'
+            ? 'Bépp xalaat am na solo, mu tuuti mu mag. Jërëjëf ci li nga bokk ci defar SaxalWér.'
             : "Chaque retour compte, petit ou grand. Merci d'être actrice de SaxalWér."}
         </Text>
       </ScrollView>
@@ -302,10 +302,10 @@ export default function FeedbackScreen() {
             <View style={styles.overlayIcon}>
               <Feather name="check" size={38} color={BASE.deepGreen} />
             </View>
-            <Text style={styles.overlayTitle}>{wo ? 'Jerejef bu bari !' : 'Merci infiniment !'}</Text>
+            <Text style={styles.overlayTitle}>{wo ? 'Jërëjëf bu baax !' : 'Merci infiniment !'}</Text>
             <Text style={styles.overlayDesc}>
               {wo
-                ? 'Sa xalaat bi important na lool. Danu koy jappandi ngir yaggal SaxalWér.'
+                ? 'Sa baat am na solo. Nu ngi jàppe bépp xalaat ni lu am solo ngir gën a baaxal SaxalWér.'
                 : 'Votre voix compte. Nous prenons chaque retour au sérieux pour améliorer SaxalWér.'}
             </Text>
           </View>

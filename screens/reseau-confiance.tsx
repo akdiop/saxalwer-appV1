@@ -34,7 +34,7 @@ export default function ReseauConfianceScreen() {
   const handleAdd = () => {
     const contact = buildContact({ name, phone, relation });
     if (!contact) {
-      setError(wo ? 'Bindal tur ak nimero bu baax.' : 'Indique un prénom et un numéro valide.');
+      setError(wo ? 'Bindal ab tur ak ab nimero bu baax.' : 'Indique un prénom et un numéro valide.');
       return;
     }
     update((list) => addContact(list, contact));
@@ -47,15 +47,15 @@ export default function ReseauConfianceScreen() {
   const open = async (url: string) => {
     const ok = await Linking.canOpenURL(url).catch(() => false);
     if (ok) await Linking.openURL(url);
-    else notify('SaxalWér', wo ? 'Téléphone bii mënul ubbi lii.' : "Cet appareil ne peut pas ouvrir ce lien.");
+    else notify('SaxalWér', wo ? 'Telefon bii mënul ubbi lëkkalekaay bii.' : "Cet appareil ne peut pas ouvrir ce lien.");
   };
 
   const handleRemove = async (contact: TrustedContact) => {
     const confirmed = await confirmAction({
-      title: wo ? `Far ${contact.name} ?` : `Retirer ${contact.name} ?`,
-      message: wo ? 'Dina far ci sa téléphone rekk.' : 'Ce contact est seulement retiré de ton téléphone.',
+      title: wo ? `Ndax dindi ${contact.name} ?` : `Retirer ${contact.name} ?`,
+      message: wo ? 'Ci sa telefon rekk lañu koy dindi.' : 'Ce contact est seulement retiré de ton téléphone.',
       confirmLabel: wo ? 'Far' : 'Retirer',
-      cancelLabel: wo ? 'Bàyyi' : 'Annuler',
+      cancelLabel: wo ? 'Neenal' : 'Annuler',
     });
     if (confirmed) update((list) => list.filter((c) => c.id !== contact.id));
   };
@@ -63,10 +63,10 @@ export default function ReseauConfianceScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-        <ScreenHeader title={wo ? 'Sama mbooloo mu ma wóolu' : 'Mon réseau de confiance'} />
+        <ScreenHeader title={wo ? 'Ñi ma wóolu' : 'Mon réseau de confiance'} />
         <Text style={styles.subtitle}>
           {wo
-            ? `Ba ${MAX_TRUSTED_CONTACTS} nit yu la wóolu, ngir woo leen walla yónnee leen bataaxal ci benn yoon. Dañuy des ci sa téléphone rekk.`
+            ? `Ba ${MAX_TRUSTED_CONTACTS} mbokk yu nga tànn, ngir woo leen walla xamal leen ci benn bës. Ci sa telefon rekk lañuy des.`
             : `Jusqu'à ${MAX_TRUSTED_CONTACTS} proches choisis, à appeler ou à prévenir en un geste. Ils restent uniquement sur ton téléphone.`}
         </Text>
 
@@ -91,7 +91,7 @@ export default function ReseauConfianceScreen() {
               </Pressable>
               <Pressable style={[styles.action, styles.actionAlt]} onPress={() => open(smsUrl(c, wo, Platform.OS === 'ios'))} accessibilityRole="button">
                 <Feather name="message-circle" size={15} color={colors.deepGreen} />
-                <Text style={[styles.actionText, styles.actionTextAlt]}>{wo ? '« Woo ma »' : '« Rappelle-moi »'}</Text>
+                <Text style={[styles.actionText, styles.actionTextAlt]}>{wo ? '« Wooal ma »' : '« Rappelle-moi »'}</Text>
               </Pressable>
             </View>
           </View>
@@ -99,7 +99,7 @@ export default function ReseauConfianceScreen() {
 
         {!full ? (
           <View style={styles.card}>
-            <Text style={styles.sectionTitle}>{wo ? 'Yokk benn nit' : 'Ajouter une personne'}</Text>
+            <Text style={styles.sectionTitle}>{wo ? 'Yokk ab nit' : 'Ajouter une personne'}</Text>
             <TextInput value={name} onChangeText={setName} placeholder={wo ? 'Tur' : 'Prénom'} placeholderTextColor={colors.mutedText} style={styles.input} />
             <TextInput
               value={phone}
@@ -112,7 +112,7 @@ export default function ReseauConfianceScreen() {
             <TextInput
               value={relation}
               onChangeText={setRelation}
-              placeholder={wo ? 'Ki mooy kan ? (bu la neexee)' : 'Qui est-ce ? (facultatif : sœur, amie…)'}
+              placeholder={wo ? 'Kan la ? (du lu war : jigéen-ju-ndaw, xarit…)' : 'Qui est-ce ? (facultatif : sœur, amie…)'}
               placeholderTextColor={colors.mutedText}
               style={styles.input}
             />
@@ -125,7 +125,7 @@ export default function ReseauConfianceScreen() {
 
         <Text style={styles.note}>
           {wo
-            ? 'Bataaxal « Woo ma » bi waxul lu tax : sa mbokk dina gis rekk ne bëgg nga mu woo la.'
+            ? 'Bataaxal « Wooal ma » bi du wax lu tax : sa mbokk dina gis rekk ne bëgg nga mu woo la.'
             : 'Le message « Rappelle-moi » ne dit rien de la raison : ta proche voit seulement que tu aimerais qu’elle t’appelle.'}
         </Text>
 
@@ -134,7 +134,7 @@ export default function ReseauConfianceScreen() {
           <View style={{ flex: 1, gap: 6 }}>
             <Text style={styles.helpText}>
               {wo
-                ? 'Amul ku la wóolu ci sa wet ? Benn Bajenu Gox mën na la déglu te àndal la.'
+                ? 'Amoo nit ku nga wóolu ci sa wet ? Ab Bajenu Gox mën na la déglu te ànd ak yaw.'
                 : "Personne de confiance autour de toi ? Une Bajenu Gox peut t'écouter et t'accompagner."}
             </Text>
             <Pressable onPress={() => router.push('/bajenu-gox' as never)} style={styles.link} accessibilityRole="button">

@@ -53,28 +53,28 @@ function getVerificationLabel(verified: boolean | undefined, wo: boolean): strin
   if (verified) {
     return wo ? 'Wóor na' : 'Vérifié';
   }
-  return wo ? 'Ñu ngi ko seetlu' : 'Vérification en cours';
+  return wo ? 'Ñu ngi koy seet' : 'Vérification en cours';
 }
 
 const CATEGORIES = [
   { fr: 'Tout', wo: 'Yépp', value: 'Tout' },
   { fr: 'Pour toi', wo: 'Ngir yaw', value: 'PourToi' },
   { fr: 'Contraception', wo: 'Contraception', value: 'Contraception' },
-  { fr: 'Grossesse', wo: 'Gàtt', value: 'Grossesse' },
+  { fr: 'Grossesse', wo: 'Ëmb', value: 'Grossesse' },
   { fr: 'Fertilité', wo: 'Fertilité', value: 'Fertilité' },
-  { fr: 'IST & Prévention', wo: 'IST & Jiitu', value: 'IST & Prévention' },
-  { fr: 'Maladies chroniques', wo: 'Feebar bu yàgg', value: 'Maladies chroniques' },
-  { fr: 'Post-partum', wo: 'Ginnaaw doom', value: 'Post-partum' },
+  { fr: 'IST & Prévention', wo: 'IST ak moytu', value: 'IST & Prévention' },
+  { fr: 'Maladies chroniques', wo: 'Jàngoro yu yàgg (chroniques)', value: 'Maladies chroniques' },
+  { fr: 'Post-partum', wo: 'Ginnaaw wasin', value: 'Post-partum' },
   { fr: 'Ménopause', wo: 'Ménopause', value: 'Ménopause' },
-  { fr: 'Infertilité', wo: 'Ñàkk doom', value: 'Infertilité' },
-  { fr: 'Douleurs gynécologiques', wo: 'Metit yu jigéen', value: 'Douleurs gynécologiques' },
-  { fr: 'Pertes vaginales', wo: 'Setu jigéen', value: 'Pertes vaginales' },
-  { fr: 'Sexualité & rapports', wo: 'Séy ak jëkkër', value: 'Sexualité & rapports' },
-  { fr: 'Col & dépistage', wo: 'Bopp matrice ak saytu', value: 'Col & dépistage' },
-  { fr: 'Vulve & santé intime', wo: 'Vulve ak setal yaram', value: 'Vulve & santé intime' },
-  { fr: 'Urgences gynécologiques', wo: 'Aajo yu jigéen', value: 'Urgences gynécologiques' },
-  { fr: 'Prévention & dépistage', wo: 'Fagaru ak saytu', value: 'Prévention & dépistage' },
-  { fr: 'Bien-être & corps', wo: 'Jàmm ak yaram', value: 'Bien-être & corps' },
+  { fr: 'Infertilité', wo: 'Ëmb bu yeex (infertilité)', value: 'Infertilité' },
+  { fr: 'Douleurs gynécologiques', wo: 'Metiti jigéen (gynécologiques)', value: 'Douleurs gynécologiques' },
+  { fr: 'Pertes vaginales', wo: 'Ndox yuy génn (pertes vaginales)', value: 'Pertes vaginales' },
+  { fr: 'Sexualité & rapports', wo: 'Séy ak jokkoo', value: 'Sexualité & rapports' },
+  { fr: 'Col & dépistage', wo: 'Col bi ak seetu (dépistage)', value: 'Col & dépistage' },
+  { fr: 'Vulve & santé intime', wo: 'Vulve ak wér-gu-yaramu bérab yu nëbbu', value: 'Vulve & santé intime' },
+  { fr: 'Urgences gynécologiques', wo: 'Jamp yu jigéen (urgences gynécologiques)', value: 'Urgences gynécologiques' },
+  { fr: 'Prévention & dépistage', wo: 'Moytu ak seetu (dépistage)', value: 'Prévention & dépistage' },
+  { fr: 'Bien-être & corps', wo: 'Dund gu dal ak yaram', value: 'Bien-être & corps' },
   { fr: 'Savoirs traditionnels', wo: 'Xam-xamu cosaan', value: 'Savoirs traditionnels' },
 ];
 
@@ -110,7 +110,7 @@ function ArticleRow({
           onPress={onToggleFavorite}
           style={styles.savePill}
           accessibilityRole="button"
-          accessibilityLabel={isFavorite ? (wo ? 'Dindi ci sama denc' : 'Retirer des favoris') : wo ? 'Denc article bi' : 'Sauvegarder l’article'}
+          accessibilityLabel={isFavorite ? (wo ? 'Dindi ko ci li ma denc' : 'Retirer des favoris') : wo ? 'Denc article bi' : 'Sauvegarder l’article'}
         >
           <Ionicons
             name={isFavorite ? 'heart' : 'heart-outline'}
@@ -131,7 +131,7 @@ function ArticleRow({
           <>
             <Text style={styles.articleFooterDivider}>•</Text>
             <Text style={styles.articleFooterText}>
-              {realReaders.toLocaleString()} {wo ? 'jàngalekat' : 'lectrices'}
+              {realReaders.toLocaleString()} {wo ? 'jàngkat' : 'lectrices'}
             </Text>
           </>
         ) : null}
@@ -297,7 +297,7 @@ export default function LibraryScreen() {
   const listArticles = filteredArticles.filter((a) => !(showFeatured && a.id === featuredArticle?.id));
 
   const introCopy = wo
-    ? 'Jàngale yu dal, yu leer, te mën a topp sa dund ak sa sutura.'
+    ? 'Ay bind yu dal, yu leer te dëppoo ak sa nekkin, ak ay firi bu baat soxlaa leeral.'
     : "Des lectures calmes, claires et adaptées à ton contexte, avec des définitions quand un terme demande plus d'explication.";
 
   return (
@@ -307,16 +307,16 @@ export default function LibraryScreen() {
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"
       >
-        <ScreenHeader title={wo ? 'Jàngale yi' : 'Bibliothèque'} subtitle={wo ? 'Jàng ci sa yoon' : 'Lire à ton rythme'} />
+        <ScreenHeader title={wo ? 'Téere-dencukaay' : 'Bibliothèque'} subtitle={wo ? 'Jàng ci sa ndànk' : 'Lire à ton rythme'} />
         <Text style={styles.headerSub}>{introCopy}</Text>
 
         <View style={styles.disclaimerCard}>
           <Text style={styles.disclaimerTitle}>
-            {wo ? 'Leeral bu am solo' : 'Statut : vérification en cours'}
+            {wo ? 'Nekkin : ñu ngi koy seet' : 'Statut : vérification en cours'}
           </Text>
           <Text style={styles.disclaimerText}>
             {wo
-              ? 'Jàngale yii ñu ngi leen di yokk te seetaat. Dinañu leen jox validation ak médecins ak professionnels de santé ci kanam.'
+              ? 'Li nekk ci téere-dencukaay bii ñu ngi koy seet. Fajkat yi dinañu ko jàngaat te dëggal ndànk-ndànk.'
               : 'Les contenus de cette bibliothèque sont encore en cours de vérification. Ils seront progressivement relus et validés par des professionnels de santé.'}
           </Text>
         </View>
@@ -324,7 +324,7 @@ export default function LibraryScreen() {
         {!!tagFilter && (
           <View style={styles.tagBanner}>
             <Text style={styles.tagBannerText}>
-              {wo ? 'Filtré ci' : 'Filtré par'} : &quot;{tagFilter}&quot;
+              {wo ? 'Ñu tànn ci' : 'Filtré par'} : &quot;{tagFilter}&quot;
             </Text>
             <Pressable
               onPress={() => {
@@ -341,7 +341,7 @@ export default function LibraryScreen() {
         <View style={[styles.searchBox, searchFocused && styles.searchBoxFocused]}>
           <Ionicons name="search" size={16} color="rgba(74,47,39,0.5)" />
           <TextInput
-            placeholder={wo ? 'Seetlu ci sujet...' : 'Rechercher un sujet...'}
+            placeholder={wo ? 'Seet ab mbir...' : 'Rechercher un sujet...'}
             value={searchQuery}
             onChangeText={(text) => {
               setSearchQuery(text);
@@ -377,7 +377,7 @@ export default function LibraryScreen() {
             style={styles.featuredCard}
           >
             <View style={styles.categoryRow}>
-              <Text style={styles.featuredEyebrow}>{wo ? 'Ngir jàng tey' : 'À lire en ce moment'}</Text>
+              <Text style={styles.featuredEyebrow}>{wo ? 'Lu ñuy jàng léegi' : 'À lire en ce moment'}</Text>
               {isNewContent(featuredArticle.addedAt) ? <NewBadge wo={wo} /> : null}
             </View>
             <Text style={styles.featuredTitle}>
@@ -397,7 +397,7 @@ export default function LibraryScreen() {
           </Pressable>
         )}
 
-        <Text style={styles.filterLabel}>{wo ? 'Etapp ci dund' : 'Étape de vie'}</Text>
+        <Text style={styles.filterLabel}>{wo ? 'Tappaatu dund' : 'Étape de vie'}</Text>
         <Pressable style={styles.categoryPicker} onPress={() => setSituationPickerOpen(true)}>
           <Text style={styles.categoryPickerText}>
             {getDiscreetTitle(wo ? (LIFE_SITUATIONS.find((s) => s.value === activeSituation)?.wo ?? activeSituation) : (LIFE_SITUATIONS.find((s) => s.value === activeSituation)?.fr ?? activeSituation), discreteMode)}
@@ -413,7 +413,7 @@ export default function LibraryScreen() {
         >
           <Pressable style={styles.categoryModalOverlay} onPress={() => setSituationPickerOpen(false)}>
             <View style={styles.categoryModalCard}>
-              <Text style={styles.categoryModalTitle}>{wo ? 'Tànn etapp ci dund' : 'Choisir une étape de vie'}</Text>
+              <Text style={styles.categoryModalTitle}>{wo ? 'Tànnal ab tappaatu dund' : 'Choisir une étape de vie'}</Text>
               <ScrollView style={styles.categoryModalList}>
                 {LIFE_SITUATIONS.map((sit) => {
                   const selected = activeSituation === sit.value;
@@ -457,7 +457,7 @@ export default function LibraryScreen() {
         {/* Le compte inclut la lecture du jour ; « sur 133 » quand un filtre
             (étape de vie, catégorie, recherche) réduit la liste. */}
         <SwSectionTitle style={styles.listTitle}>
-          {filteredArticles.length} {wo ? 'jàngale' : filteredArticles.length > 1 ? 'lectures' : 'lecture'}
+          {filteredArticles.length} {wo ? 'bind' : filteredArticles.length > 1 ? 'lectures' : 'lecture'}
           {filteredArticles.length < ARTICLES.length ? (
             <Text style={styles.listTotal}>
               {wo ? ` ci ${ARTICLES.length}` : ` sur ${ARTICLES.length}`}
@@ -469,10 +469,10 @@ export default function LibraryScreen() {
           {listArticles.length === 0 ? (
             <View style={styles.emptyState}>
               <Text style={styles.emptyTitle}>
-                {wo ? 'Amul jàngale fii' : 'Aucun article trouvé'}
+                {wo ? 'Gisuñu benn bind' : 'Aucun article trouvé'}
               </Text>
               <Text style={styles.emptyHint}>
-                {wo ? 'Jéemal beneen baat walla soppi filtre yi.' : 'Essaie un autre mot-clé ou un filtre plus large.'}
+                {wo ? 'Jéemal beneen baat walla seetukaay bu gën a yaatu.' : 'Essaie un autre mot-clé ou un filtre plus large.'}
               </Text>
             </View>
           ) : (

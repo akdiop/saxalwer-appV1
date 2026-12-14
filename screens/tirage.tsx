@@ -56,10 +56,10 @@ export default function TirageScreen() {
 	return (
 		<SafeAreaView style={styles.safeArea}>
 			<ScrollView contentContainerStyle={styles.content}>
-				<ScreenHeader title={wo ? 'Bant bu ñuy defe' : 'Tirage au sort'} />
+				<ScreenHeader title={wo ? 'Tegu (tirage au sort)' : 'Tirage au sort'} />
 				<Text style={styles.subtitle}>
 					{wo
-						? 'Sa point xam-xam yi dañuy jox la chance. Amunu sa téléphone walla email : su nga bindóo, dinga gis ko fi.'
+						? 'Say poñu xam-xam dañu lay jox ay jot. Duñu laaj mukk sa telefon walla sa email : bu nga dobee, fii lay feeñ.'
 						: "Tes points de connaissance te donnent des chances. On ne demande jamais ton téléphone ou ton email : si tu gagnes, tu le verras ici."}
 				</Text>
 
@@ -68,7 +68,7 @@ export default function TirageScreen() {
 				) : !supabaseConfig.isConfigured ? (
 					<View style={styles.card}>
 						<Text style={styles.emptyText}>
-							{wo ? 'Jumtukaay bii du dox ci léegi.' : "Cette fonctionnalité n'est pas disponible pour le moment."}
+							{wo ? 'Liggéey bii jotul léegi.' : "Cette fonctionnalité n'est pas disponible pour le moment."}
 						</Text>
 					</View>
 				) : (
@@ -76,11 +76,11 @@ export default function TirageScreen() {
 						{unredeemedWin ? (
 							<View style={styles.winCard}>
 								<Feather name="award" size={24} color={colors.gold} />
-								<Text style={styles.winTitle}>{wo ? 'Yaw nga gaañ !' : 'Tu as gagné !'}</Text>
+								<Text style={styles.winTitle}>{wo ? 'Dob nga !' : 'Tu as gagné !'}</Text>
 								<Text style={styles.winCode}>{unredeemedWin.redemptionCode}</Text>
 								<Text style={styles.winDesc}>
 									{wo
-										? 'Wonel kod bii ci bérab bi ñu wax ngir jël sa yeneen. Sutura bu mat : kenn du la laaj kenn xibaar.'
+										? 'Wone code bii ci bérab bi ñu wax ngir jël sa ndam. Sutura gu wóor : kenn du la laaj benn xibaar.'
 										: 'Présente ce code au lieu indiqué pour récupérer ton lot. Confidentialité garantie : personne ne te demandera aucune information.'}
 								</Text>
 							</View>
@@ -91,23 +91,23 @@ export default function TirageScreen() {
 								<Text style={styles.drawLabel}>{wo ? draw.labelWo ?? draw.labelFr : draw.labelFr}</Text>
 								<Text style={styles.drawPrize}>{wo ? draw.prizeWo ?? draw.prizeFr : draw.prizeFr}</Text>
 								<Text style={styles.drawMeta}>
-									{wo ? 'Mujj na' : 'Se termine le'} {formatDate(draw.closesAt, wo)}
+									{wo ? 'Dina jeex ci' : 'Se termine le'} {formatDate(draw.closesAt, wo)}
 								</Text>
 								{draw.redemptionLocationFr ? (
 									<Text style={styles.drawMeta}>
-										{wo ? 'Jël ci' : 'Retrait à'} {wo ? draw.redemptionLocationWo ?? draw.redemptionLocationFr : draw.redemptionLocationFr}
+										{wo ? 'Jël ko ci' : 'Retrait à'} {wo ? draw.redemptionLocationWo ?? draw.redemptionLocationFr : draw.redemptionLocationFr}
 									</Text>
 								) : null}
 
 								<View style={styles.entriesRow}>
 									<Text style={styles.entriesText}>
 										{wo
-											? `Sa chance yi ñu bind : ${myEntries ?? 0}`
+											? `Say jot yu ñu bind : ${myEntries ?? 0}`
 											: `Tes chances enregistrées : ${myEntries ?? 0}`}
 									</Text>
 									<Text style={styles.entriesHint}>
 										{wo
-											? `Sa ticket : ${tickets} (weccee jiwu ci « Sama jiwu »)`
+											? `Say tike : ${tickets} (weccil say doomi jiwu ci « Sama doomi jiwu »)`
 											: `Tes tickets : ${tickets} (échange tes graines dans « Mes graines »)`}
 									</Text>
 								</View>
@@ -119,7 +119,7 @@ export default function TirageScreen() {
 										<>
 											<Feather name="refresh-cw" size={16} color="#fff" />
 											<Text style={styles.syncBtnText}>
-												{wo ? 'Yeesalaat sa chance yi' : 'Actualiser mes chances'}
+												{wo ? 'Yeesal sama jot' : 'Actualiser mes chances'}
 											</Text>
 										</>
 									)}
@@ -129,7 +129,7 @@ export default function TirageScreen() {
 							<View style={styles.card}>
 								<Text style={styles.emptyText}>
 									{wo
-										? 'Amul bant bu ñuy defe leegi. Dellusi ginnaaw.'
+										? 'Amul benn tegu léegi. Dellusil ci kanam.'
 										: "Aucun tirage en cours pour le moment. Reviens plus tard."}
 								</Text>
 							</View>

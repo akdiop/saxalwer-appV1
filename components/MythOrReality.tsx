@@ -22,13 +22,13 @@ export default function MythOrReality({ card, index, total, onNext, onAnswer, la
 	const revealed = guess !== null;
 	const isRealite = card.verdict === 'realite';
 	const verdictColor = isRealite ? colors.deepGreen : colors.terracotta;
-	const mytheLabel = wo ? 'Njaaxum' : 'Mythe';
+	const mytheLabel = wo ? 'Gëm-gëm bu dëggul (mythe)' : 'Mythe';
 	const realiteLabel = wo ? 'Dëgg' : 'Réalité';
 
 	return (
 		<View style={styles.card}>
 			<View style={styles.headRow}>
-				<Text style={styles.kicker}>{wo ? 'Njaaxum walla dëgg' : 'Mythe ou réalité'}</Text>
+				<Text style={styles.kicker}>{wo ? 'Gëm-gëm walla dëgg' : 'Mythe ou réalité'}</Text>
 				<Text style={styles.progress}>
 					{index + 1} / {total}
 				</Text>
@@ -77,12 +77,12 @@ export default function MythOrReality({ card, index, total, onNext, onAnswer, la
 					{guess !== card.verdict ? (
 						<Text style={styles.guessFeedback}>
 							{wo
-								? `Nga tontu woon « ${guess === 'mythe' ? mytheLabel : realiteLabel} ».`
+								? `Yaa tontuwoon « ${guess === 'mythe' ? mytheLabel : realiteLabel} ».`
 								: `Tu avais répondu « ${guess === 'mythe' ? 'Mythe' : 'Réalité'} ».`}
 						</Text>
 					) : (
 						<Text style={[styles.guessFeedback, { color: colors.deepGreen }]}>
-							{wo ? 'Tontu bu baax !' : 'Bonne réponse !'}
+							{wo ? 'Tontu bu jub !' : 'Bonne réponse !'}
 						</Text>
 					)}
 
@@ -98,7 +98,7 @@ export default function MythOrReality({ card, index, total, onNext, onAnswer, la
 						accessibilityRole="button"
 					>
 						<Text style={styles.nextButtonText}>
-							{index + 1 >= total ? (wo ? 'Tàmbali' : 'Recommencer') : (wo ? 'Ci kanam' : 'Suivant')}
+							{index + 1 >= total ? (wo ? 'Tàmbaliwaat' : 'Recommencer') : (wo ? 'Ci kanam' : 'Suivant')}
 						</Text>
 						<Feather name="arrow-right" size={18} color={colors.white} />
 					</Pressable>
@@ -106,7 +106,7 @@ export default function MythOrReality({ card, index, total, onNext, onAnswer, la
 			)}
 
 			<Text style={styles.source}>
-				{wo ? 'Xibaar ngir jàng · wuutewul benn digal doktoor.' : 'Information éducative · ne remplace pas un avis médical.'}
+				{wo ? 'Xibaar ngir xamle · du wuutu xalaatu doktoor.' : 'Information éducative · ne remplace pas un avis médical.'}
 			</Text>
 		</View>
 	);

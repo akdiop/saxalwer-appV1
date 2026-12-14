@@ -64,7 +64,7 @@ export const AUDIO_CONTENTS: AudioContent[] = [
     durationTarget: 180,
     description:
       "Les grandes phases du cycle expliquées calmement, sans jargon, pour mieux se repérer.",
-    descriptionWo: "Xët yu mag yi ci weer wi, ñu leen leeral ndànk, te amul baat yu jafe, ngir nga gëna xam fu nga tollu.",
+    descriptionWo: "Xët yu mag yi ci weer wi, ñu leen leeral ndànk, te amul baat yu jafe, ngir nga gën a xam fu nga tollu.",
     trigger: "À écouter au début du parcours « Cycle & règles ».",
     status: 'bientot',
     source: null,
@@ -157,7 +157,7 @@ export const AUDIO_CONTENTS: AudioContent[] = [
     durationTarget: 210,
     description:
       "Un tour d'horizon calme des méthodes disponibles, pour en parler plus sereinement en consultation.",
-    descriptionWo: "Benn xool bu dal ci pexe yi am, ngir gëna dal bu ngay ci waxtaan ci xayma bi.",
+    descriptionWo: "Benn xool bu dal ci pexe yi am, ngir gën a dal bu ngay ci waxtaan ci xayma bi.",
     trigger: "Suggéré dans la rubrique « Contraception ».",
     status: 'bientot',
     source: null,
@@ -167,7 +167,7 @@ export const AUDIO_CONTENTS: AudioContent[] = [
   {
     id: 'audio-grossesse-fr',
     title: 'Les premiers pas de la grossesse',
-    titleWo: 'Tàmbalig gàtt gi',
+    titleWo: 'Tàmbalig ëmb bi',
     type: 'educatif',
     language: 'fr',
     durationTarget: 195,

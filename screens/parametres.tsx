@@ -138,11 +138,11 @@ export default function ParametresScreen() {
 
   const handleEraseData = async () => {
     const confirmed = await confirmAction({
-      title: wo ? 'Fassal lépp xibaar yi ?' : 'Effacer toutes les données ?',
+      title: wo ? 'Ndax far say xibaar yépp ?' : 'Effacer toutes les données ?',
       message: wo
-        ? 'Lii dina far sa xibaar yépp ci telefon bi (profil, topp, journal, rendez-vous, waxtaan) ak sa identifiant ak sa xibaar ci sunu serveur.'
+        ? 'Loolu dina far say xibaar yépp ci telefon bii (profil, toppatoo, téere-bés, ndajeem, waxtaan) ak sa tur-xàmmikaay ak say xibaar ci sunu serwëër yi.'
         : 'Cela supprimera toutes tes données sur cet appareil (profil, suivis, journal, rendez-vous, conversations) ainsi que ton identifiant et tes données sur nos serveurs.',
-      confirmLabel: wo ? 'Fassal te génn' : 'Effacer et quitter',
+      confirmLabel: wo ? 'Far te génn' : 'Effacer et quitter',
       destructive: true,
     });
     if (!confirmed) return;
@@ -160,31 +160,31 @@ export default function ParametresScreen() {
         <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
           <ScreenHeader
             title={wo ? 'Paramètres yi' : 'Paramètres'}
-            subtitle={wo ? 'Sa app, ci sa yoon' : 'Ton app, à ta façon'}
+            subtitle={wo ? 'Sa appli, ci sa anam' : 'Ton app, à ta façon'}
           />
 
-          <Section title={wo ? 'Sutura ak kaarange' : 'Confidentialité et sécurité'}>
+          <Section title={wo ? 'Sutura ak kaaraange' : 'Confidentialité et sécurité'}>
             <Row
               icon="lock-closed-outline"
-              title={wo ? 'Code bu ubbi app bi' : 'Code d’ouverture'}
-              subtitle={wo ? 'Kenn du ko mana ubbi ci sa telefon' : 'Personne d’autre n’ouvre l’app'}
+              title={wo ? 'Codeu ubbi' : 'Code d’ouverture'}
+              subtitle={wo ? 'Kenn du ubbi appli bi' : 'Personne d’autre n’ouvre l’app'}
               onPress={() => setLockOpen(true)}
               right={
                 <Text style={[styles.status, appLockEnabled && styles.statusOn]}>
-                  {appLockEnabled ? (wo ? 'Ànd na' : 'Actif') : wo ? 'Taal ko' : 'Activer'}
+                  {appLockEnabled ? (wo ? 'Dox na' : 'Actif') : wo ? 'Doxal' : 'Activer'}
                 </Text>
               }
             />
             <Row
               icon="eye-off-outline"
               title={wo ? 'Mode nëbbu' : 'Mode discret'}
-              subtitle={wo ? 'Xibaar ak jataay yu wàññiku' : 'Notifications et contenus adoucis'}
+              subtitle={wo ? 'Xibaar ak mbir yu ñu wàññi' : 'Notifications et contenus adoucis'}
               right={<Toggle value={discreteMode} onChange={toggleDiscreteMode} label={wo ? 'Mode nëbbu' : 'Mode discret'} />}
             />
             <Row
               icon="shield-checkmark-outline"
-              title={wo ? 'Sama tànnéef ci sutura' : 'Mes choix de confidentialité'}
-              subtitle={wo ? 'Assistante, statistiques, gëstu' : 'Assistante IA, statistiques, recherche'}
+              title={wo ? 'Sama tànn ci sutura' : 'Mes choix de confidentialité'}
+              subtitle={wo ? 'Ndimbalkat IA, lim yi, seet' : 'Assistante IA, statistiques, recherche'}
               onPress={() => go('/mes-choix')}
               last
             />
@@ -214,28 +214,28 @@ export default function ParametresScreen() {
             />
             <Row
               icon="book-outline"
-              title={wo ? 'Mode woyof' : 'Mode simplifié'}
-              subtitle={wo ? 'Xët yu gëna néew, bouton yu mag' : 'Moins d’écrans, gros boutons'}
+              title={wo ? 'Anam bu yomb' : 'Mode simplifié'}
+              subtitle={wo ? 'Ekraan yu néew, butoŋ yu mag' : 'Moins d’écrans, gros boutons'}
               right={
                 <Toggle
                   value={experienceMode === 'guide'}
                   onChange={() => setExperienceMode(experienceMode === 'guide' ? 'complet' : 'guide')}
-                  label={wo ? 'Mode woyof' : 'Mode simplifié'}
+                  label={wo ? 'Anam bu yomb' : 'Mode simplifié'}
                 />
               }
             />
             <Row
               icon="headset-outline"
-              title={wo ? 'Mode déglu' : 'Mode écoute'}
-              subtitle={wo ? 'Jataay yi ñu leen jàng ci baat' : 'Les textes lus à voix haute'}
-              right={<Toggle value={oralMode} onChange={toggleOralMode} label={wo ? 'Mode déglu' : 'Mode écoute'} />}
+              title={wo ? 'Anam déglu' : 'Mode écoute'}
+              subtitle={wo ? 'Bind yi ñuy jàng ci kaw' : 'Les textes lus à voix haute'}
+              right={<Toggle value={oralMode} onChange={toggleOralMode} label={wo ? 'Anam déglu' : 'Mode écoute'} />}
               last={Platform.OS === 'web'}
             />
             {Platform.OS !== 'web' ? (
               <Row
                 icon="text-outline"
-                title={wo ? 'Taille bindukaay bi' : 'Taille du texte'}
-                subtitle={wo ? 'Ci réglages telefon bi' : 'Se règle dans les réglages du téléphone'}
+                title={wo ? 'Taxawaayu mbind mi' : 'Taille du texte'}
+                subtitle={wo ? 'Dañu koy tëral ci tëralinu telefon bi' : 'Se règle dans les réglages du téléphone'}
                 onPress={() => void Linking.openSettings()}
                 last
               />
@@ -244,11 +244,11 @@ export default function ParametresScreen() {
 
           {/* En mode simplifié, l'accueil a des tuiles fixes : pas de raccourcis à choisir. */}
           {experienceMode !== 'guide' ? (
-          <Section title={wo ? 'Sama xët wu njëkk' : 'Mon accueil'}>
+          <Section title={wo ? 'Sama xëtu njëlbéen' : 'Mon accueil'}>
             <Row
               icon="grid-outline"
-              title={wo ? 'Sama jotu gaaw' : 'Mes raccourcis'}
-              subtitle={wo ? 'Tànn ak toftal leen' : 'Les choisir et les ordonner'}
+              title={wo ? 'Sama jot yu gaaw' : 'Mes raccourcis'}
+              subtitle={wo ? 'Tànn leen te toftal leen' : 'Les choisir et les ordonner'}
               onPress={() => go('/?raccourcis=1')}
               last
             />
@@ -256,12 +256,12 @@ export default function ParametresScreen() {
           ) : null}
 
           <View style={styles.section}>
-            <Text style={styles.sectionTitle}>{wo ? 'Xibaar yi' : 'Notifications'}</Text>
+            <Text style={styles.sectionTitle}>{wo ? 'Yégle yi (notifications)' : 'Notifications'}</Text>
             <View style={{ gap: 10 }}>
               {Platform.OS === 'web' ? <WebPushCard /> : null}
               <NotificationCategoryCard
-                title={wo ? 'Weer gi' : 'Cycle'}
-                description={wo ? 'Xalaatal ci wottu ak fan yu am solo' : 'Rappels de suivi et fenêtres importantes'}
+                title={wo ? 'Weer wi' : 'Cycle'}
+                description={wo ? 'Fàttali toppatoo ak jamono yu am solo' : 'Rappels de suivi et fenêtres importantes'}
                 enabled={notificationPreferences.cycles}
                 frequency={FREQ_TO_UI[notificationPreferences.frequencies.cycles]}
                 onToggle={() => toggleNotif('cycles')}
@@ -269,24 +269,24 @@ export default function ParametresScreen() {
               />
               <NotificationCategoryCard
                 title={wo ? 'Garab' : 'Médication'}
-                description={wo ? 'Xalaatal ngir naan garab bu wóor' : 'Rappels de prise et suivi régulier'}
+                description={wo ? 'Fàttali jël garab ak toppatoo bu sax' : 'Rappels de prise et suivi régulier'}
                 enabled={notificationPreferences.contraception}
                 frequency={FREQ_TO_UI[notificationPreferences.frequencies.contraception]}
                 onToggle={() => toggleNotif('contraception')}
                 onChangeFrequency={(value) => setNotifFreq('contraception', value)}
               />
               <NotificationCategoryCard
-                title={wo ? 'Wér-gu-yaram' : 'Bien-être'}
-                description={wo ? 'Naan ndox, noppalu ak yaram wu sedd' : 'Hydratation, respiration et repos'}
+                title={wo ? 'Jàmm ci yaram' : 'Bien-être'}
+                description={wo ? 'Naan ndox, noyyi ak noflaay' : 'Hydratation, respiration et repos'}
                 enabled={notificationPreferences.dailyTip}
                 frequency={FREQ_TO_UI[notificationPreferences.frequencies.dailyTip]}
                 onToggle={() => toggleNotif('dailyTip')}
                 onChangeFrequency={(value) => setNotifFreq('dailyTip', value)}
               />
               <NotificationCategoryCard
-                title={wo ? 'Jubluwaay yu jëkk' : 'Prédictions'}
+                title={wo ? 'Xayma yi' : 'Prédictions'}
                 description={
-                  wo ? 'Xalaatal yu jubluji sa weer ak say symptôme' : 'Alertes anticipées basées sur ton cycle et tes symptômes'
+                  wo ? 'Artu yu jiitu, ci sa weer ak say màndarga' : 'Alertes anticipées basées sur ton cycle et tes symptômes'
                 }
                 enabled={notificationPreferences.predictive}
                 frequency={FREQ_TO_UI[notificationPreferences.frequencies.predictive]}
@@ -296,22 +296,22 @@ export default function ParametresScreen() {
             </View>
           </View>
 
-          <Section title={wo ? 'Sama xibaar yi' : 'Mes données'}>
+          <Section title={wo ? 'Sama xibaar' : 'Mes données'}>
             <Row
               icon="cloud-upload-outline"
-              title={wo ? 'Export sama xibaar yi' : 'Sauvegarder mes données'}
-              subtitle={wo ? 'Benn fichier, ci sa loxo' : 'Un fichier, gardé chez toi'}
+              title={wo ? 'Denc sama xibaar' : 'Sauvegarder mes données'}
+              subtitle={wo ? 'Ab fiise, ci sa loxo lay des' : 'Un fichier, gardé chez toi'}
               onPress={() => void handleExportData()}
             />
             <Row
               icon="cloud-download-outline"
-              title={wo ? 'Restorer benn sauvegarde' : 'Restaurer une sauvegarde'}
+              title={wo ? 'Delloo xibaar yu ñu dencoon' : 'Restaurer une sauvegarde'}
               onPress={() => void handleImportData()}
             />
             <Row
               icon="trash-outline"
-              title={wo ? 'Fassal sama xibaar yépp' : 'Effacer toutes mes données'}
-              subtitle={wo ? 'Dinañu la laaj ndax wóor na' : 'Une confirmation est demandée'}
+              title={wo ? 'Far sama xibaar yépp' : 'Effacer toutes mes données'}
+              subtitle={wo ? 'Dinañu la laaj ngir wóoral' : 'Une confirmation est demandée'}
               onPress={() => void handleEraseData()}
               danger
               last
@@ -319,16 +319,16 @@ export default function ParametresScreen() {
           </Section>
 
           <Section title={wo ? 'Ndimbal' : 'Aide'}>
-            <Row icon="school-outline" title={wo ? 'Njàngale bi' : 'Tutoriel'} onPress={() => go('/tutoriel')} />
-            <Row icon="help-circle-outline" title={wo ? 'Laaj yu bare' : 'Questions fréquentes'} onPress={() => go('/faq')} />
+            <Row icon="school-outline" title={wo ? 'Njàngale' : 'Tutoriel'} onPress={() => go('/tutoriel')} />
+            <Row icon="help-circle-outline" title={wo ? 'Laaj yi ñuy faral di laaj' : 'Questions fréquentes'} onPress={() => go('/faq')} />
             <Row icon="chatbubble-ellipses-outline" title={wo ? 'Jox sa xalaat' : 'Donner un avis'} onPress={() => go('/feedback')} />
-            <Row icon="information-circle-outline" title={wo ? 'Ci mbirum SaxalWér' : 'À propos de SaxalWér'} onPress={() => go('/about')} last />
+            <Row icon="information-circle-outline" title={wo ? 'Ci mbiru SaxalWér' : 'À propos de SaxalWér'} onPress={() => go('/about')} last />
           </Section>
 
           <Section title={wo ? 'Yoon' : 'Légal'}>
-            <Row icon="document-text-outline" title={wo ? 'Àndandoo yu jëfandikoo' : "Conditions d'utilisation"} onPress={() => go('/cgu')} />
-            <Row icon="shield-outline" title={wo ? 'Suf-sellal' : 'Politique de confidentialité'} onPress={() => go('/confidentialite')} />
-            <Row icon="business-outline" title={wo ? 'Xibaar ci sàrt yi' : 'Mentions légales'} onPress={() => go('/mentions-legales')} />
+            <Row icon="document-text-outline" title={wo ? 'Sàrti jëfandikoo' : "Conditions d'utilisation"} onPress={() => go('/cgu')} />
+            <Row icon="shield-outline" title={wo ? 'Pólitiku sutura' : 'Politique de confidentialité'} onPress={() => go('/confidentialite')} />
+            <Row icon="business-outline" title={wo ? 'Xibaari yoon' : 'Mentions légales'} onPress={() => go('/mentions-legales')} />
             <Row
               icon="mail-outline"
               title={wo ? 'Bindal nu' : 'Nous écrire'}
@@ -337,25 +337,25 @@ export default function ParametresScreen() {
             />
             <Row
               icon="finger-print-outline"
-              title={wo ? 'Sama identifiant technique' : 'Mon identifiant technique'}
+              title={wo ? 'Sama tur-xàmmikaay bu teknik' : 'Mon identifiant technique'}
               subtitle={
                 anonUserId
-                  ? `${shortUserId(anonUserId)} — ${wo ? 'ngir say laaj ci xibaar yi' : 'pour tes demandes sur tes données'}`
+                  ? `${shortUserId(anonUserId)} — ${wo ? 'ngir say laaj ci say xibaar' : 'pour tes demandes sur tes données'}`
                   : wo
-                    ? 'Amul fii'
+                    ? 'Amul benn tur-xàmmikaay ci telefon bii'
                     : 'Aucun identifiant sur cet appareil'
               }
               onPress={() =>
                 notify(
-                  wo ? 'Sama identifiant' : 'Mon identifiant',
+                  wo ? 'Sama tur-xàmmikaay' : 'Mon identifiant',
                   anonUserId
                     ? `${shortUserId(anonUserId)}\n\n${
                         wo
-                          ? 'Yónnee ko contact@saxalwer.com ngir laaj gis walla far sa xibaar yi nekk ci sunu serveur.'
+                          ? 'Yónnee ko contact@saxalwer.com ngir laaj gis walla far say xibaar ci sunu serwëër yi.'
                           : "Indique-le à contact@saxalwer.com pour demander l'accès ou la suppression de tes données sur nos serveurs."
                       }`
                     : wo
-                      ? 'App bi amul benn identifiant ci serveur bi ci telefon bii.'
+                      ? 'Appli bi amul benn tur-xàmmikaay bu serwëër ci telefon bii.'
                       : "L'application n'a aucun identifiant serveur sur cet appareil."
                 )
               }

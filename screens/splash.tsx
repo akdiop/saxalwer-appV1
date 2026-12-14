@@ -163,7 +163,7 @@ export default function SplashScreen({ onFinish, durationMs = 2100 }: SplashScre
             </Animated.View>
 
             <Text style={styles.title}>SAXALWÉR</Text>
-            <Text style={styles.tagline}>{wo ? 'Benn bérab bu sutura ngir dégg sa yaram.' : 'Un espace discret pour comprendre ton corps.'}</Text>
+            <Text style={styles.tagline}>{wo ? 'Ab bérab bu nëbbu ngir xam sa yaram.' : 'Un espace discret pour comprendre ton corps.'}</Text>
           </Animated.View>
 
           <View style={styles.barTrack}>

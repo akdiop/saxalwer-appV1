@@ -26,7 +26,7 @@ import {
 type Tab = 'pas-prete' | 'pas-allee' | 'apres';
 
 const TABS: { id: Tab; fr: string; wo: string }[] = [
-  { id: 'pas-prete', fr: 'Pas prête', wo: 'Pare-guma' },
+  { id: 'pas-prete', fr: 'Pas prête', wo: 'Pareegul' },
   { id: 'pas-allee', fr: 'Pas allée', wo: 'Demuma' },
   { id: 'apres', fr: 'Après', wo: 'Ginnaaw' },
 ];
@@ -58,7 +58,7 @@ export default function MaConsultationScreen() {
         <ScreenHeader title={wo ? 'Sama consultation' : 'Ma consultation'} />
         <Text style={styles.subtitle}>
           {wo
-            ? 'Bala ngay dem, su nga demul, walla ginnaaw consultation bi : ci sa yoon. Lépp dafay des ci sa téléphone, nëbbu.'
+            ? 'Balaa ngay dem, bu ngay xaar-xaarlu, walla ginnaaw : ci sa ndànk. Lépp ci sa telefon lay des, te ñu kàngal ko.'
             : 'Avant, quand on hésite, ou après : à ton rythme. Tout reste chiffré sur ton téléphone.'}
         </Text>
 
@@ -99,7 +99,7 @@ function NotReadyTab({ wo, router, journalApi }: TabProps) {
     <View style={styles.body}>
       <Text style={styles.lead}>
         {wo
-          ? 'Warlu la nga dem consultation bala nga pare. Ay jëmm yu ndaw a ngi nii, te dara warlu la.'
+          ? 'War ngoo seetal doktoor balaa ngay pare. Ay tànk yu ndaw a ngi nii, te dara du la ci sas.'
           : "Tu n'as pas à consulter avant d'être prête. Voici de petits pas, sans aucun engagement."}
       </Text>
       <View style={styles.list}>
@@ -125,7 +125,7 @@ function DidNotGoTab({ wo, router, journalApi }: TabProps) {
     <View style={styles.body}>
       <Text style={styles.lead}>
         {wo
-          ? 'Mën na am nga bàyyi consultation. Du ndàq : wax lu tax mooy ndimbal ngir gis pexe.'
+          ? 'Am na bés ñu bàyyi seetu doktoor. Du yàqu : wax lu ko waral dafay dimbali ngir gis pexe, te kenn du la àtte.'
           : "Il arrive de renoncer à une consultation. Ce n'est pas un échec : dire pourquoi aide à trouver une solution, sans jugement."}
       </Text>
       <BarrierReflection kind="did_not_go" wo={wo} router={router} journalApi={journalApi} />
@@ -159,10 +159,10 @@ function BarrierReflection({ kind, wo, router, journalApi }: TabProps & { kind: 
       <Text style={styles.sectionTitle}>
         {kind === 'not_ready'
           ? wo
-            ? 'Lan moo la téye ?'
+            ? 'Lan moo lay téye ?'
             : "Qu'est-ce qui te retient ?"
           : wo
-            ? 'Lu tax nga demul ?'
+            ? 'Lan moo la ko tere ?'
             : "Qu'est-ce qui t'en a empêchée ?"}
       </Text>
       <Text style={styles.hint}>{wo ? 'Mën nga tànn lu ëpp benn.' : 'Tu peux en choisir plusieurs.'}</Text>
@@ -206,7 +206,7 @@ function BarrierReflection({ kind, wo, router, journalApi }: TabProps & { kind: 
           setSaved(false);
           setNote(v);
         }}
-        placeholder={wo ? 'Bind ak say baat (bu la neexee)' : 'Avec tes mots, si tu veux'}
+        placeholder={wo ? 'Ak say baat, bu la neexee' : 'Avec tes mots, si tu veux'}
         placeholderTextColor={colors.mutedText}
         multiline
         style={[styles.input, styles.inputMultiline]}
@@ -219,16 +219,16 @@ function BarrierReflection({ kind, wo, router, journalApi }: TabProps & { kind: 
         style={[styles.primaryButton, selected.length === 0 && !note.trim() && styles.buttonDisabled]}
         accessibilityRole="button"
       >
-        <Text style={styles.primaryButtonText}>{wo ? 'Denc ko ci sama téléphone' : 'Garder pour moi'}</Text>
+        <Text style={styles.primaryButtonText}>{wo ? 'Denc ko ci sama bopp' : 'Garder pour moi'}</Text>
       </Pressable>
       {saved ? (
         <Text style={styles.success}>
-          {wo ? 'Denc nañu ko. Tudd ko, loolu jëmm la ju am solo.' : "C'est noté. Le nommer est déjà un vrai pas."}
+          {wo ? 'Denc nañu ko. Tudd ko, tànk bu am solo la ba noppi.' : "C'est noté. Le nommer est déjà un vrai pas."}
         </Text>
       ) : null}
       {recurring.length > 0 ? (
         <Text style={styles.hint}>
-          {wo ? 'Li gën a dellusi : ' : 'Ce qui revient le plus souvent : '}
+          {wo ? 'Li gën a faral di dellusi : ' : 'Ce qui revient le plus souvent : '}
           {recurring.map((id) => (wo ? getBarrier(id).wo : getBarrier(id).fr).toLowerCase()).join(', ')}.
         </Text>
       ) : null}
@@ -243,11 +243,11 @@ function UrgentSignsCard({ wo, router }: Pick<TabProps, 'wo' | 'router'>) {
       <View style={{ flex: 1, gap: 6 }}>
         <Text style={styles.urgentText}>
           {wo
-            ? 'Am na ay màndarga yu dul xaar. Su nga ci amee, bul xaar.'
+            ? 'Am na ay màndarga yu dul xaar. Bu nga ci amee benn, bul xaar ba pare.'
             : "Certains signes n'attendent pas. Si tu en as un, n'attends pas d'être prête."}
         </Text>
         <Pressable onPress={() => router.push('/urgence' as never)} style={styles.link} accessibilityRole="button">
-          <Text style={styles.linkText}>{wo ? 'Xool màndarga yu gaaw yi' : "Voir les signes d'urgence"}</Text>
+          <Text style={styles.linkText}>{wo ? 'Xool màndargay jamp yi' : "Voir les signes d'urgence"}</Text>
           <Feather name="arrow-right" size={14} color={colors.copper} />
         </Pressable>
       </View>
@@ -293,10 +293,10 @@ function AfterTab({ wo, router, journalApi }: TabProps) {
 
   const handleDelete = async (id: string) => {
     const ok = await confirmAction({
-      title: wo ? 'Far bii ?' : 'Supprimer cette note ?',
-      message: wo ? 'Dina far ba fàww ci sa téléphone.' : 'Elle sera effacée définitivement de ton téléphone.',
+      title: wo ? 'Ndax dindi bind bii ?' : 'Supprimer cette note ?',
+      message: wo ? 'Dinañu ko far ba fàww ci sa telefon.' : 'Elle sera effacée définitivement de ton téléphone.',
       confirmLabel: wo ? 'Far' : 'Supprimer',
-      cancelLabel: wo ? 'Bàyyi' : 'Annuler',
+      cancelLabel: wo ? 'Neenal' : 'Annuler',
     });
     if (!ok) return;
     journalApi.journal.notes.find((n) => n.id === id)?.voiceNotes?.forEach(deleteVoiceNote);
@@ -307,7 +307,7 @@ function AfterTab({ wo, router, journalApi }: TabProps) {
     <View style={styles.body}>
       <Text style={styles.lead}>
         {wo
-          ? 'Bind li ñu la wax ngir bul fatte dara : faj gi, examen yi, ak bés bu topp.'
+          ? 'Bind li ñu wax ngir bañ a fàtte dara : leeral yi, faj gi, ndajeem bi ci topp.'
           : "Note ce qui a été dit pour ne rien oublier : les explications, le traitement, le prochain rendez-vous."}
       </Text>
 
@@ -339,29 +339,29 @@ function AfterTab({ wo, router, journalApi }: TabProps) {
             placeholder={wo ? 'AAAA-WW-BB (misaal : 2026-10-01)' : 'AAAA-MM-JJ (ex. : 2026-10-01)'}
             placeholderTextColor={colors.mutedText}
             style={styles.input}
-            accessibilityLabel={wo ? 'Bés bi' : 'Date de la consultation'}
+            accessibilityLabel={wo ? 'Bésub seetu bi' : 'Date de la consultation'}
           />
         ) : null}
 
-        <Text style={styles.label}>{wo ? 'Fan walla ak kan ? (bu la neexee)' : 'Où, ou avec qui ? (facultatif)'}</Text>
+        <Text style={styles.label}>{wo ? 'Fan, walla ak kan ? (du lu war)' : 'Où, ou avec qui ? (facultatif)'}</Text>
         <TextInput
           value={place}
           onChangeText={setPlace}
-          placeholder={wo ? 'Misaal : poste de santé bu jege' : 'Ex. : poste de santé du quartier'}
+          placeholder={wo ? 'Misaal : poste de santé bu gox bi' : 'Ex. : poste de santé du quartier'}
           placeholderTextColor={colors.mutedText}
           style={styles.input}
         />
 
-        <Text style={styles.label}>{wo ? 'Lan lañu la wax ?' : "Qu'est-ce qui a été dit ?"}</Text>
+        <Text style={styles.label}>{wo ? 'Lan lañu wax ?' : "Qu'est-ce qui a été dit ?"}</Text>
         <TextInput
           value={whatWasSaid}
           onChangeText={setWhatWasSaid}
-          placeholder={wo ? 'Li nga denc ci li ñu la leeral' : "Ce que tu retiens des explications"}
+          placeholder={wo ? 'Li nga denc ci leeral yi' : "Ce que tu retiens des explications"}
           placeholderTextColor={colors.mutedText}
           multiline
           style={[styles.input, styles.inputMultiline]}
         />
-        <Text style={styles.hint}>{wo ? 'Walla wax ko, te mu des ci sa téléphone :' : 'Ou dis-le à voix haute, ça reste sur ton téléphone :'}</Text>
+        <Text style={styles.hint}>{wo ? 'Walla wax ko ci kaw, ci sa telefon lay des :' : 'Ou dis-le à voix haute, ça reste sur ton téléphone :'}</Text>
         <VoiceNotes
           wo={wo}
           names={voiceNotes}
@@ -370,32 +370,32 @@ function AfterTab({ wo, router, journalApi }: TabProps) {
           onTranscribed={(text) => setWhatWasSaid((prev) => (prev.trim() ? `${prev.trim()}\n${text}` : text))}
         />
 
-        <Text style={styles.label}>{wo ? 'Faj walla examen yu ñu la bind (bu am)' : 'Traitement ou examens prescrits (s’il y en a)'}</Text>
+        <Text style={styles.label}>{wo ? 'Faj walla seetu yi ñu bind (bu amee)' : 'Traitement ou examens prescrits (s’il y en a)'}</Text>
         <TextInput
           value={treatment}
           onChangeText={setTreatment}
-          placeholder={wo ? 'Tur garab gi, naka lañu koy jël, ñaata fan' : 'Nom du médicament, comment le prendre, combien de jours'}
+          placeholder={wo ? 'Turu garab gi, ni ñu koy jële, ñaata fan' : 'Nom du médicament, comment le prendre, combien de jours'}
           placeholderTextColor={colors.mutedText}
           multiline
           style={[styles.input, styles.inputMultiline]}
         />
 
-        <Text style={styles.label}>{wo ? 'Bés bu topp (bu am)' : 'Prochain rendez-vous (s’il y en a)'}</Text>
+        <Text style={styles.label}>{wo ? 'Ndajeem bi ci topp (bu amee)' : 'Prochain rendez-vous (s’il y en a)'}</Text>
         <TextInput
           value={nextAppointment}
           onChangeText={setNextAppointment}
-          placeholder={wo ? 'Misaal : ci ñaari ayu-bés' : 'Ex. : dans deux semaines'}
+          placeholder={wo ? 'Misaal : ci ñaari ayubés' : 'Ex. : dans deux semaines'}
           placeholderTextColor={colors.mutedText}
           style={styles.input}
         />
         <Pressable onPress={() => router.push('/calendrier' as never)} style={styles.link} accessibilityRole="button">
-          <Text style={styles.linkText}>{wo ? 'Yokk ko ci sama kalandar' : 'L’ajouter à mon calendrier'}</Text>
+          <Text style={styles.linkText}>{wo ? 'Yokk ko ci sama arminaat' : 'L’ajouter à mon calendrier'}</Text>
           <Feather name="arrow-right" size={14} color={colors.copper} />
         </Pressable>
 
         {savedQuestions.length > 0 ? (
           <>
-            <Text style={styles.label}>{wo ? 'Say laaj yu nga waajal : yan nga laaj ?' : 'Tes questions préparées : lesquelles as-tu posées ?'}</Text>
+            <Text style={styles.label}>{wo ? 'Laaj yi nga waajaloon : yan nga laaj ?' : 'Tes questions préparées : lesquelles as-tu posées ?'}</Text>
             <View style={styles.list}>
               {savedQuestions.slice(0, 12).map((q) => {
                 const on = asked.includes(q.question);
@@ -448,22 +448,22 @@ function AfterTab({ wo, router, journalApi }: TabProps) {
           style={[styles.primaryButton, (empty || !dateValid) && styles.buttonDisabled]}
           accessibilityRole="button"
         >
-          <Text style={styles.primaryButtonText}>{wo ? 'Denc bind bi' : 'Enregistrer ma note'}</Text>
+          <Text style={styles.primaryButtonText}>{wo ? 'Denc sama bind' : 'Enregistrer ma note'}</Text>
         </Pressable>
         {lastFeeling ? (
           <Text style={styles.success}>
             {lastFeeling === 'worried' || lastFeeling === 'confused'
               ? wo
-                ? 'Denc nañu ko. Su dara leerul, mën nga woo centre bi ngir laajaat, walla nga wax ko ak assistante bi.'
+                ? 'Denc nañu ko. Bu dara desee lu leerul, mën nga woowaat bérébu faju bi ngir laajaat, walla nga waxtaan ci ak ndimbalkat bi.'
                 : "C'est noté. Si quelque chose reste flou, tu peux rappeler le centre pour redemander, ou en parler à l'assistante."
               : wo
-                ? 'Denc nañu ko ci sa téléphone.'
+                ? 'Denc nañu ko ci sa telefon.'
                 : "C'est noté sur ton téléphone."}
           </Text>
         ) : null}
         {lastFeeling === 'worried' || lastFeeling === 'confused' ? (
           <Pressable onPress={() => router.push('/chat' as never)} style={styles.link} accessibilityRole="button">
-            <Text style={styles.linkText}>{wo ? 'Waxtaan ak assistante bi' : "Parler à l'assistante"}</Text>
+            <Text style={styles.linkText}>{wo ? 'Waxtaan ak ndimbalkat bi' : "Parler à l'assistante"}</Text>
             <Feather name="arrow-right" size={14} color={colors.copper} />
           </Pressable>
         ) : null}
@@ -484,7 +484,7 @@ function AfterTab({ wo, router, journalApi }: TabProps) {
                 </View>
                 {hidden ? (
                   <Pressable onPress={() => setRevealed((prev) => [...prev, n.id])} accessibilityRole="button">
-                    <Text style={styles.hint}>{wo ? 'Mode nëbbu : bësal ngir wone' : 'Mode discret : appuie pour afficher'}</Text>
+                    <Text style={styles.hint}>{wo ? 'Anam sutura : bësal ngir wone' : 'Mode discret : appuie pour afficher'}</Text>
                   </Pressable>
                 ) : (
                   <>
@@ -498,7 +498,7 @@ function AfterTab({ wo, router, journalApi }: TabProps) {
                     ) : null}
                     {n.nextAppointment ? (
                       <Text style={styles.noteText}>
-                        <Text style={styles.noteLabel}>{wo ? 'Bés bu topp : ' : 'Prochain rendez-vous : '}</Text>
+                        <Text style={styles.noteLabel}>{wo ? 'Ndajeem bi ci topp : ' : 'Prochain rendez-vous : '}</Text>
                         {n.nextAppointment}
                       </Text>
                     ) : null}

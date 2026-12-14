@@ -80,7 +80,7 @@ export function ContractionTimer({ wo, recent, onAdd, onClose }: ContractionTime
   return (
     <View style={styles.wrap}>
       <View style={styles.header}>
-        <Text style={styles.title}>{wo ? 'Minuteur contractions' : 'Minuteur de contractions'}</Text>
+        <Text style={styles.title}>{wo ? 'Natt contraction yi' : 'Minuteur de contractions'}</Text>
         <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel={wo ? 'Tëj' : 'Fermer'}>
           <Feather name="x" size={20} color={C.cacao} />
         </Pressable>
@@ -88,7 +88,7 @@ export function ContractionTimer({ wo, recent, onAdd, onClose }: ContractionTime
 
       <Text style={styles.hint}>
         {wo
-          ? 'Bëtal bu contraction bi tàmbalee, bëtal ci mu jeexee. Dinaa xàyma diirub ak diggante yi.'
+          ? 'Bësal bu contraction bi tàmbalee, te bësal bu mu jeexee. Diir bi ak diggante bi ci seen diggante, ci seen bopp lañuy xayma.'
           : "Démarre au début de chaque contraction, arrête à la fin. L'écart et la durée entre chaque se calculent tout seuls."}
       </Text>
 
@@ -103,7 +103,7 @@ export function ContractionTimer({ wo, recent, onAdd, onClose }: ContractionTime
       >
         <Feather name={running ? 'square' : 'play'} size={16} color="#fff" />
         <Text style={styles.primaryBtnText}>
-          {running ? (wo ? 'Contraction jeex na' : 'Contraction terminée') : wo ? 'Contraction tàmbali' : 'Contraction en cours'}
+          {running ? (wo ? 'Contraction bi jeex na' : 'Contraction terminée') : wo ? 'Contraction mu ngi dox' : 'Contraction en cours'}
         </Text>
       </Pressable>
 
@@ -112,7 +112,7 @@ export function ContractionTimer({ wo, recent, onAdd, onClose }: ContractionTime
           <Feather name="alert-triangle" size={16} color={C.copper} />
           <Text style={styles.warningText}>
             {wo
-              ? 'Contractions yi dañuy dellusi ci diggante bu jege te yagg. Waxtu ngir jëm tabax maternité.'
+              ? 'Say contraction dañuy gën a jege te am na ci diir. Ci lu bari, loolu dafay tekki ne jot na nga jëm maternité bi.'
               : "Tes contractions se rapprochent et durent depuis un moment. C'est souvent le signe qu'il est temps de te rapprocher de la maternité."}
           </Text>
         </View>
@@ -120,7 +120,7 @@ export function ContractionTimer({ wo, recent, onAdd, onClose }: ContractionTime
 
       {sorted.length > 0 ? (
         <View style={styles.historyWrap}>
-          <Text style={styles.historyTitle}>{wo ? 'Yi weesu' : 'Historique récent'}</Text>
+          <Text style={styles.historyTitle}>{wo ? 'Yi mujj' : 'Historique récent'}</Text>
           <ScrollView style={{ maxHeight: 200 }}>
             {sorted.map((entry, idx) => {
               const next = sorted[idx + 1];

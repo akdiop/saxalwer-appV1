@@ -21,14 +21,14 @@ type Mission = { action: SeedAction; icon: keyof typeof MaterialCommunityIcons.g
 
 const MISSIONS: Mission[] = [
   { action: 'article_read', icon: 'book-open-variant', fr: "Lire un article jusqu'au bout", wo: 'Jàng ab article ba mu jeex', limitFr: 'Une fois par article', limitWo: 'Benn yoon ci article' },
-  { action: 'audio_completed', icon: 'headphones', fr: 'Écouter un article ou une piste audio', wo: 'Déglu article walla audio', limitFr: 'Une fois par contenu', limitWo: 'Benn yoon ci lu nekk' },
+  { action: 'audio_completed', icon: 'headphones', fr: 'Écouter un article ou une piste audio', wo: 'Déglu ab article walla ab kàddu', limitFr: 'Une fois par contenu', limitWo: 'Benn yoon ci bépp xibaar' },
   { action: 'quiz_answer', icon: 'help-circle-outline', fr: 'Répondre à une nouvelle question de quiz', wo: 'Tontu ab laaj bu bees ci quiz', limitFr: 'Une fois par question', limitWo: 'Benn yoon ci laaj' },
-  { action: 'glossary_term', icon: 'alphabetical-variant', fr: 'Découvrir un mot du glossaire', wo: 'Gis ab baat ci glossaire', limitFr: 'Une fois par mot', limitWo: 'Benn yoon ci baat' },
-  { action: 'rubric_discovered', icon: 'compass-outline', fr: 'Explorer une rubrique (carte, jeux, glossaire…)', wo: 'Seet ab rubrique (carte, jeux, glossaire…)', limitFr: 'Une fois par rubrique', limitWo: 'Benn yoon ci rubrique' },
-  { action: 'streak_week', icon: 'calendar-check', fr: 'Revenir 7 jours d’affilée', wo: 'Dellusi 7 fan yu toppante', limitFr: 'Une fois par semaine', limitWo: 'Benn yoon ci ayu-bés' },
+  { action: 'glossary_term', icon: 'alphabetical-variant', fr: 'Découvrir un mot du glossaire', wo: 'Gis ab baat ci glossaire bi', limitFr: 'Une fois par mot', limitWo: 'Benn yoon ci baat' },
+  { action: 'rubric_discovered', icon: 'compass-outline', fr: 'Explorer une rubrique (carte, jeux, glossaire…)', wo: 'Seet ab wàll (kaart, fowukaay, glossaire…)', limitFr: 'Une fois par rubrique', limitWo: 'Benn yoon ci bépp wàll' },
+  { action: 'streak_week', icon: 'calendar-check', fr: 'Revenir 7 jours d’affilée', wo: 'Dellusi 7 fan yu toppante', limitFr: 'Une fois par semaine', limitWo: 'Benn yoon ci ayubés' },
   { action: 'profile_complete', icon: 'account-check-outline', fr: 'Compléter mon profil (prénom, date de naissance)', wo: 'Mottali sama profil (tur, bésu juddu)', limitFr: 'Une fois', limitWo: 'Benn yoon' },
-  { action: 'onboarding', icon: 'flag-checkered', fr: "Terminer l'accueil de l'application", wo: 'Jeexal ndoorte app bi', limitFr: 'Une fois', limitWo: 'Benn yoon' },
-  { action: 'feedback', icon: 'message-reply-text-outline', fr: "Donner mon avis sur l'application", wo: 'Joxe sama xalaat ci app bi', limitFr: 'Une fois par mois', limitWo: 'Benn yoon ci weer' },
+  { action: 'onboarding', icon: 'flag-checkered', fr: "Terminer l'accueil de l'application", wo: 'Jeexal dalal bi ci app bi', limitFr: 'Une fois', limitWo: 'Benn yoon' },
+  { action: 'feedback', icon: 'message-reply-text-outline', fr: "Donner mon avis sur l'application", wo: 'Wax sama xalaat ci app bi', limitFr: 'Une fois par mois', limitWo: 'Benn yoon ci weer' },
 ];
 
 export default function GrainesScreen() {
@@ -37,7 +37,7 @@ export default function GrainesScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content}>
-        <ScreenHeader title={wo ? 'Sama jiwu' : 'Mes graines'} />
+        <ScreenHeader title={wo ? 'Samay doomi jiwu (graines)' : 'Mes graines'} />
         <GrainesBody />
       </ScrollView>
     </SafeAreaView>
@@ -83,10 +83,10 @@ export function GrainesBody() {
       setMessage(
         synced
           ? wo
-            ? `Ticket am na ! Am nga ${count} ticket ci bant bii.`
+            ? `Am nga ab ticket ! Am nga ${count} ticket ngir tegu bii.`
             : `Ticket obtenu ! Tu as ${count} ticket${count > 1 ? 's' : ''} pour ce tirage.`
           : wo
-            ? 'Ticket bi denc nañu ko ci sa téléphone ; dinañu ko yónnee ci boppam bu internet dellusee.'
+            ? 'Ticket bi denc nañu ko ci sa telefon ; dinañu ko yónne bu internet bi dellusee.'
             : 'Ticket enregistré sur ton téléphone ; il sera transmis automatiquement dès le retour de la connexion.'
       );
     }
@@ -97,18 +97,18 @@ export function GrainesBody() {
     <View style={styles.body}>
       <Text style={styles.subtitle}>
         {wo
-          ? 'Jàng, seet te bokk : saa yoo ko defee, say jiwu dañuy sax. Dañu leen di denc ci sa téléphone rekk.'
+          ? 'Jàng, seet, bokk : bépp jëf day saxal say doomi jiwu. Ci sa telefon lañuy des.'
           : 'Apprends, explore, participe : chaque action fait pousser tes graines. Elles restent sur ton téléphone.'}
       </Text>
 
       <View style={styles.balanceCard}>
-        <Text style={styles.balanceLabel}>{wo ? 'Sa jiwu' : 'Ton solde'}</Text>
+        <Text style={styles.balanceLabel}>{wo ? 'Li nga am' : 'Ton solde'}</Text>
         <Text style={styles.balanceValue}>{seeds.ready ? seeds.balance : '…'}</Text>
         <View style={styles.levelRow}>
           <Text style={styles.levelText}>{wo ? current.wo : `Niveau ${current.fr}`}</Text>
           {next ? (
             <Text style={styles.levelText}>
-              {wo ? `${toNext} ba ${next.wo}` : `${toNext} avant ${next.fr}`}
+              {wo ? `${toNext} laata ${next.wo}` : `${toNext} avant ${next.fr}`}
             </Text>
           ) : null}
         </View>
@@ -118,7 +118,7 @@ export function GrainesBody() {
         {seeds.expiresOn ? (
           <Text style={styles.expiry}>
             {wo
-              ? `Say jiwu dañuy dee ${formatDay(seeds.expiresOn, wo)} su nga amul jiwu bu bees. Jiwu bu nekk dafay yokk 3 weer.`
+              ? `Dinañu dox ba ${formatDay(seeds.expiresOn, wo)}. Bépp doomi jiwu bu nga am day yokk 3 weer.`
               : `Valables jusqu'au ${formatDay(seeds.expiresOn, wo)}. Chaque graine gagnée prolonge la validité de 3 mois.`}
           </Text>
         ) : null}
@@ -131,21 +131,21 @@ export function GrainesBody() {
         </View>
       </View>
 
-      <Text style={styles.sectionTitle}>{wo ? 'Jëfandikoo say jiwu' : 'Utiliser mes graines'}</Text>
+      <Text style={styles.sectionTitle}>{wo ? 'Jëfandikoo samay doomi jiwu' : 'Utiliser mes graines'}</Text>
       <View style={styles.rewardCard}>
         <View style={styles.rewardHead}>
           <MaterialCommunityIcons name="ticket-outline" size={22} color={colors.terracotta} />
           <View style={{ flex: 1 }}>
             <Text style={styles.rewardTitle}>
-              {wo ? '1 ticket ngir bant bu weer wi' : '1 ticket pour le tirage du mois'}
+              {wo ? '1 ticket ngir tegu bu weer wi' : '1 ticket pour le tirage du mois'}
             </Text>
             <Text style={styles.rewardSub}>
               {loadingDraw
-                ? wo ? 'Yegsi…' : 'Chargement…'
+                ? wo ? 'Mu ngi yeb…' : 'Chargement…'
                 : draw
                   ? `${wo ? draw.prizeWo ?? draw.prizeFr : draw.prizeFr} · ${tickets}/${MAX_TICKETS_PER_DRAW} ticket${tickets > 1 ? 's' : ''}`
                   : wo
-                    ? 'Amul bant bu ubbeeku leegi. Ñëwal ci kanam !'
+                    ? 'Amul tegu bu ubbi léegi. Dellusil ci lu yàggul !'
                     : 'Pas de tirage ouvert pour le moment. Reviens bientôt !'}
             </Text>
           </View>
@@ -161,7 +161,7 @@ export function GrainesBody() {
             <ActivityIndicator color={colors.white} />
           ) : (
             <Text style={styles.buyButtonText}>
-              {wo ? `Weccee ${TICKET_COST} jiwu` : `Échanger ${TICKET_COST} graines`}
+              {wo ? `Weccee ${TICKET_COST} doomi jiwu` : `Échanger ${TICKET_COST} graines`}
             </Text>
           )}
         </Pressable>
@@ -170,22 +170,22 @@ export function GrainesBody() {
           <Text style={styles.message}>
             {tickets >= MAX_TICKETS_PER_DRAW
               ? wo
-                ? 'Am nga lepp ticket yi mën a am ci bant bii.'
+                ? 'Am nga ba noppi lim bi gën a bari ci ticket ngir tegu bii.'
                 : 'Tu as déjà le maximum de tickets pour ce tirage.'
               : wo
-                ? `Soxla nga ${TICKET_COST - seeds.balance} jiwu ngir weccee.`
+                ? `Des na la ${TICKET_COST - seeds.balance} doomi jiwu ngir weccee.`
                 : `Il te faut encore ${TICKET_COST - seeds.balance} graines pour échanger.`}
           </Text>
         ) : null}
         {message ? <Text style={styles.message}>{message}</Text> : null}
         <Text style={styles.prizes}>
           {wo
-            ? 'Ay lot : kits hygiène, crédit téléphone, consultation bu ñu la may ci benn partenaire.'
+            ? 'Li nga man a am : kits d’hygiène, crédit telefon, consultations yu ab àndandoo may.'
             : 'Lots possibles : kits d’hygiène, crédit téléphonique, consultations offertes chez un partenaire.'}
         </Text>
         {draw ? (
           <Pressable onPress={() => router.push('/tirage' as never)} style={styles.link}>
-            <Text style={styles.linkText}>{wo ? 'Xool bant bi' : 'Voir le tirage'}</Text>
+            <Text style={styles.linkText}>{wo ? 'Xool tegu bi' : 'Voir le tirage'}</Text>
             <Feather name="arrow-right" size={14} color={colors.copper} />
           </Pressable>
         ) : null}
@@ -193,7 +193,7 @@ export function GrainesBody() {
 
       <AchievementsSection />
 
-      <Text style={styles.sectionTitle}>{wo ? 'Naka ngay am jiwu' : 'Comment gagner des graines'}</Text>
+      <Text style={styles.sectionTitle}>{wo ? 'Naka ngay ame doomi jiwu' : 'Comment gagner des graines'}</Text>
       <View style={styles.missions}>
         {MISSIONS.map((m) => {
           const rule = SEED_RULES[m.action];
@@ -225,7 +225,7 @@ export function GrainesBody() {
           </View>
           <View style={{ flex: 1 }}>
             <Text style={styles.missionTitle}>
-              {wo ? 'Bokk ci ab xew : podcasts, Santé intime talks, campagnes' : 'Participer à un événement : podcasts, Santé intime talks, campagnes de sensibilisation'}
+              {wo ? 'Bokk ci ab xew : podcasts, « Santé intime talks », ndaje yuy xamle' : 'Participer à un événement : podcasts, Santé intime talks, campagnes de sensibilisation'}
             </Text>
             <Text style={styles.missionSub}>{wo ? 'Dina ñëw' : 'À venir'}</Text>
           </View>
@@ -235,7 +235,7 @@ export function GrainesBody() {
 
       <Text style={styles.note}>
         {wo
-          ? 'Amul benn jiwu ngir nangu statistiques, walla ngir bind sa cycle, say symptômes walla sa journal : loolu sa bopp la.'
+          ? 'Amul benn doomi jiwu ngir nangu statistik yi, walla ngir bind sa weer, say màndarga walla sa journal : sa tànnéef la, te amul dara lu ñu ci jox.'
           : "Aucune graine pour accepter les statistiques, ni pour noter ton cycle, tes symptômes ou ton journal : cela reste ton choix, sans contrepartie."}
       </Text>
     </View>

@@ -19,12 +19,12 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 	// === ANATOMIE & CORPS ===
 	"col de l'utérus": {
 		fr: "Partie basse de l'utérus qui s'ouvre sur le vagin. Le frottis permet de vérifier qu'il est en bonne santé.",
-		wo: 'Breel bu suuf ci utérus bi bu ubbi ci vagin bi. Frottis bi dafa xool ndax wéer na.',
+		wo: 'Breel bu suuf ci utérus bi bu ubbi ci vagin bi. Frottis bi dafa xool ndax wér na.',
 		category: 'anatomie',
 	},
 	utérus: {
 		fr: "Organe musculaire creux dans le bas-ventre où le bébé se développe pendant la grossesse. Sa taille est normalement celle d'une poire.",
-		wo: 'Organe bu am ci biir bu suuf ci jigéen, mooy fii xale bi dox ci yàgg gàtt bi. Am na taille bu mel ni poire.',
+		wo: 'Organe bu am ci biir bu suuf ci jigéen, mooy fii xale bi dox ci yàgg ëmb bi. Am na taille bu mel ni poire.',
 		category: 'anatomie',
 	},
 	vagin: {
@@ -54,7 +54,7 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 	},
 	'glaire cervicale': {
 		fr: "Sécrétion naturelle produite par le col de l'utérus. Son aspect change au cours du cycle et peut aider à repérer la période fertile.",
-		wo: 'Sécrétion naturelle bu col utérus bi jox. Dafa soppi ci weer gi te man na dimbali ci xam waxtu fertile bi.',
+		wo: 'Sécrétion naturelle bu col utérus bi jox. Dafa soppi ci weer gi te mën na dimbali ci xam waxtu fertile bi.',
 		category: 'anatomie',
 	},
 	ovaires: {
@@ -74,7 +74,7 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 	},
 	placenta: {
 		fr: "Organe temporaire qui se forme pendant la grossesse. Il nourrit le bébé, fournit l'oxygène et filtre les déchets via le cordon ombilical.",
-		wo: 'Organe bu nekk ci yàgg gàtt bi. Mooy lekkal xale bi, jox ko oxygène te filtre déchets yi ci cordon ombilical bi.',
+		wo: 'Organe bu nekk ci yàgg ëmb bi. Mooy lekkal xale bi, jox ko oxygène te filtre déchets yi ci cordon ombilical bi.',
 		category: 'anatomie',
 	},
 
@@ -101,7 +101,7 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 	},
 	aménorrhée: {
 		fr: "Absence de règles en dehors d'une grossesse. Peut être causée par le stress, un trouble hormonal, une perte de poids importante ou certains contraceptifs.",
-		wo: 'Weer gi du ñëw te ëmb gàtt. Man na am ndax stress, trouble hormonal, wàññi bu bëri walla yenn contraceptifs.',
+		wo: 'Weer gi du ñëw te ëmb gàtt. Mën na am ndax stress, trouble hormonal, wàññi bu bëri walla yenn contraceptifs.',
 		category: 'menstruation',
 	},
 	dysménorrhée: {
@@ -116,17 +116,17 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 	},
 	'cycle irrégulier': {
 		fr: "Cycle menstruel dont la durée change souvent d'un mois à l'autre. Cela peut être lié à l'âge, au stress, à une contraception ou à un trouble hormonal.",
-		wo: 'Weer bu durée bi di soppi ci bépp weer. Man na jóge ci at, stress, contraception walla trouble hormonal.',
+		wo: 'Weer bu durée bi di soppi ci bépp weer. Mën na jóge ci at, stress, contraception walla trouble hormonal.',
 		category: 'menstruation',
 	},
 	spotting: {
 		fr: 'Petit saignement léger entre les règles. Il peut survenir avec certaines contraceptions, autour de l’ovulation ou dans certaines situations médicales.',
-		wo: 'Deret bu ndaw te dul bari ci diggante ay weer. Man na am ak yenn contraceptions, ci ovulation walla ci yenn jafe-jafe wér-gu-yaram.',
+		wo: 'Deret bu ndaw te dul bari ci diggante ay weer. Mën na am ak yenn contraceptions, ci ovulation walla ci yenn jafe-jafe wér-gu-yaram.',
 		category: 'menstruation',
 	},
 	'retard de règles': {
 		fr: "Absence ou retard des règles par rapport à la date attendue. Cela peut avoir plusieurs causes, dont une grossesse, le stress ou un dérèglement hormonal.",
-		wo: 'Weer bu yagg walla bu ñakk ci bés bu ñu yaakaar. Lu ko mana tax mooy gàtt, stress walla dérèglement hormonal.',
+		wo: 'Weer bu yàgg walla bu ñakk ci bés bu ñu yaakaar. Lu ko mana tax mooy gàtt, stress walla dérèglement hormonal.',
 		category: 'menstruation',
 	},
 	métrorragie: {
@@ -168,7 +168,7 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 	},
 	'pilule du lendemain': {
 		fr: "Pilule de contraception d'urgence prise après un rapport non protégé pour réduire le risque de grossesse. Elle est plus efficace si elle est prise rapidement.",
-		wo: "Pilule contraception d'urgence bu jël ginnaaw rapport bu dul protéger ngir wàññi risku gàtt. Gëna baax su ñu ko jël gaaw.",
+		wo: "Pilule contraception d'urgence bu jël ginnaaw rapport bu dul protéger ngir wàññi risku ëmb. Gën a baax su ñu ko jël gaaw.",
 		category: 'contraception',
 	},
 	préservatif: {
@@ -178,12 +178,12 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 	},
 	'préservatif féminin': {
 		fr: "Préservatif placé à l'intérieur du vagin avant le rapport. Il protège contre la grossesse et contre de nombreuses IST.",
-		wo: 'Préservatif bu ñuy def ci biir vagin bi bala rapport bi. Dafa aar ci gàtt ak ci yenn IST yu bari.',
+		wo: 'Préservatif bu ñuy def ci biir vagin bi bala rapport bi. Dafa aar ci ëmb ak ci yenn IST yu bari.',
 		category: 'contraception',
 	},
 	'abstinence périodique': {
 		fr: "Méthode consistant à éviter les rapports sexuels pendant la période fertile. Elle demande une bonne connaissance du cycle et reste moins fiable que d'autres méthodes.",
-		wo: 'Méthode bu ñuy moytu rapports intimes ci waxtu fertile bi. Dafa soxla xam-xam bu baax ci weer gi te gëna am risque lu dul yeneen méthodes.',
+		wo: 'Méthode bu ñuy moytu rapports intimes ci waxtu fertile bi. Dafa soxla xam-xam bu baax ci weer gi te gën a am risque lu dul yeneen méthodes.',
 		category: 'contraception',
 	},
 	'planning familial': {
@@ -198,14 +198,14 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 	},
 	progestérone: {
 		fr: 'Hormone naturelle produite par les ovaires. Elle joue un rôle clé dans le cycle menstruel, la grossesse et certaines méthodes contraceptives.',
-		wo: 'Hormone bu naturel bu ovaires yi jox. Am na solo ci weer gi, gàtt bi ak yenn méthodes contraception.',
+		wo: 'Hormone bu naturel bu ovaires yi jox. Am na solo ci weer gi, ëmb bi ak yenn méthodes contraception.',
 		category: 'contraception',
 	},
 
 	// === GROSSESSE & ACCOUCHEMENT ===
 	prénatal: {
 		fr: 'Qui concerne la période avant la naissance. Le suivi prénatal inclut les consultations et examens pendant la grossesse.',
-		wo: 'Lu nekk ci diggante bi kanam fànnaan bi. Suivi prénatal mooy consultations ak examens ci yàgg gàtt bi.',
+		wo: 'Lu nekk ci diggante bi kanam fànnaan bi. Suivi prénatal mooy consultations ak examens ci yàgg ëmb bi.',
 		category: 'grossesse',
 	},
 	'post-partum': {
@@ -220,7 +220,7 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 	},
 	échographie: {
 		fr: "Examen indolore utilisant des ultrasons pour voir le bébé dans l'utérus pendant la grossesse.",
-		wo: 'Examen bu du metti bu jëfandikoo ultrasons ngir gis xale bi ci utérus bi ci yàgg gàtt bi.',
+		wo: 'Examen bu du metti bu jëfandikoo ultrasons ngir gis xale bi ci utérus bi ci yàgg ëmb bi.',
 		category: 'grossesse',
 	},
 	embryon: {
@@ -255,7 +255,7 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 	},
 	contractions: {
 		fr: "Resserrements réguliers de l'utérus. Elles peuvent annoncer le travail d'accouchement ou survenir à d'autres moments de la grossesse.",
-		wo: 'Yaram bu utérus bi di gën a tëj. Man nañu wax ne waxtu fànnaan bi jot na walla am ci beneen waxtu ci gàtt bi.',
+		wo: 'Yaram bu utérus bi di gën a tëj. Mën nañu wax ne waxtu fànnaan bi jot na walla am ci beneen waxtu ci ëmb bi.',
 		category: 'grossesse',
 	},
 	dilatation: {
@@ -275,7 +275,7 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 	},
 	'sage-femme': {
 		fr: "Professionnelle de santé spécialisée dans la grossesse, l'accouchement et la santé des femmes. Interlocutrice de confiance en Afrique de l'Ouest.",
-		wo: "Professionnelle santé bu spécialisé ci gàtt, fànnaan ak wéeru jigéen. Ki nga man a deglu ci Afrique de l'Ouest.",
+		wo: "Professionnelle santé bu spécialisé ci ëmb, fànnaan ak wéeru jigéen. Ki nga man a deglu ci Afrique de l'Ouest.",
 		category: 'grossesse',
 	},
 	'grossesse extra-utérine': {
@@ -285,12 +285,12 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 	},
 	'accouchement prématuré': {
 		fr: "Naissance du bébé avant 37 semaines de grossesse. Le bébé peut nécessiter des soins spéciaux. Des signes d'alerte existent.",
-		wo: "Xale bi jur kanam 37 ayu-bis gàtt. Xale bi man na soxla soins spéciaux. Am na signes d'alerte.",
+		wo: "Xale bi jur kanam 37 ayu-bis gàtt. Xale bi mën na soxla soins spéciaux. Am na signes d'alerte.",
 		category: 'grossesse',
 	},
 	'diabète gestationnel': {
 		fr: "Diabète qui apparaît pendant la grossesse. Il nécessite un suivi particulier et disparaît généralement après l'accouchement.",
-		wo: 'Diabète bu ñëw ci yàgg gàtt bi. War na suivi particulier te bëri mu dem ginnaaw fànnaan.',
+		wo: 'Diabète bu ñëw ci yàgg ëmb bi. War na suivi particulier te bëri mu dem ginnaaw fànnaan.',
 		category: 'grossesse',
 	},
 	'cordon ombilical': {
@@ -312,7 +312,7 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 	},
 	ovule: {
 		fr: "Cellule reproductrice féminine libérée par l'ovaire pendant l'ovulation. Elle peut être fécondée par un spermatozoïde.",
-		wo: 'Cellule reproduction bu jigéen bu ovaire bi di génne ci ovulation. Man na féconder ak spermatozoïde.',
+		wo: 'Cellule reproduction bu jigéen bu ovaire bi di génne ci ovulation. Mën na féconder ak spermatozoïde.',
 		category: 'fertilite',
 	},
 	spermatozoïde: {
@@ -327,7 +327,7 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 	},
 	infertilité: {
 		fr: "Difficulté à concevoir un enfant après 12 mois d'essais réguliers. Elle peut toucher aussi bien les femmes que les hommes.",
-		wo: 'Jafe-jafe ngir am doom ginnaaw 12 weer ci jëm-jëm. Man na aar jigéen ak góor.',
+		wo: 'Jafe-jafe ngir am doom ginnaaw 12 weer ci jëm-jëm. Mën na aar jigéen ak góor.',
 		category: 'fertilite',
 	},
 	fécondation: {
@@ -354,7 +354,7 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 	},
 	VIH: {
 		fr: "Virus de l'Immunodéficience Humaine. Virus qui affaiblit les défenses du corps. Sans traitement, il peut évoluer en SIDA.",
-		wo: 'Virus bu yàq kàttan yaram bi ngir aar ci feebar. Su dul safaraat, man na nekk SIDA.',
+		wo: 'Virus bu yàq kàttan yaram bi ngir aar ci feebar. Su dul safaraat, mën na nekk SIDA.',
 		category: 'ist',
 	},
 	SIDA: {
@@ -364,12 +364,12 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 	},
 	HPV: {
 		fr: "Papillomavirus humain. Virus très courant transmis par contact sexuel. Certains types peuvent causer le cancer du col de l'utérus. Un vaccin existe.",
-		wo: 'Papillomavirus humain. Virus bu bëri bu jële ci rapport sexuel. Yenn man nañu def cancer col utérus. Am na vaccin.',
+		wo: 'Papillomavirus humain. Virus bu bëri bu jële ci rapport sexuel. Yenn mën nañu def cancer col utérus. Am na vaccin.',
 		category: 'ist',
 	},
 	'herpès génital': {
 		fr: "IST virale provoquant des boutons ou des douleurs au niveau des organes génitaux. Les poussées peuvent revenir par périodes.",
-		wo: 'IST bu virus bu mana def boutons walla metti ci organes génitaux yi. Poussées yi man nañu dellusi ci ay waxtu.',
+		wo: 'IST bu virus bu mana def boutons walla metti ci organes génitaux yi. Poussées yi mën nañu dellusi ci ay waxtu.',
 		category: 'ist',
 	},
 	trichomonase: {
@@ -379,12 +379,12 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 	},
 	'hépatite B': {
 		fr: "Infection virale qui touche le foie et peut aussi se transmettre par voie sexuelle ou par le sang. Un vaccin existe.",
-		wo: 'Infection bu virus bu jàpp foie bi te man na itam jële ci rapports intimes walla ci deret. Am na vaccin.',
+		wo: 'Infection bu virus bu jàpp foie bi te mën na itam jële ci rapports intimes walla ci deret. Am na vaccin.',
 		category: 'ist',
 	},
 	chlamydia: {
 		fr: "IST bactérienne très fréquente, souvent sans symptômes. Non traitée, elle peut causer l'infertilité. Se soigne facilement avec des antibiotiques.",
-		wo: 'IST bactérienne bu bëri, bëri du am symptômes. Su dul safaraat, man na yàq fertilité. Soigner ko ak antibiotiques.',
+		wo: 'IST bactérienne bu bëri, bëri du am symptômes. Su dul safaraat, mën na yàq fertilité. Soigner ko ak antibiotiques.',
 		category: 'ist',
 	},
 	gonorrhée: {
@@ -394,7 +394,7 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 	},
 	syphilis: {
 		fr: 'IST bactérienne qui évolue en plusieurs stades. Peut être grave si non traitée. Un simple test sanguin permet le dépistage.',
-		wo: 'IST bactérienne bu dox ci yenn stades. Man na nekk lu metti su dul safaraat. Test deret bu ndaw mooy dépistage.',
+		wo: 'IST bactérienne bu dox ci yenn stades. Mën na nekk lu metti su dul safaraat. Test deret bu ndaw mooy dépistage.',
 		category: 'ist',
 	},
 	'mycose vaginale': {
@@ -411,7 +411,7 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 	},
 	diagnostic: {
 		fr: "Conclusion provisoire ou confirmée d'un professionnel de santé sur la cause probable d'un problème ou de plusieurs symptômes.",
-		wo: 'Li professionnel de santé di wax ci lu mën a nekk sabab bu jafe-jafe walla symptômes yi, bu mën a nekk provisoire walla confirmé.',
+		wo: 'Li professionnel de santé di wax ci lu mën a nekk sabab bu jafe-jafe walla màndarga yi, bu mën a nekk provisoire walla confirmé.',
 		category: 'depistage',
 	},
 	ordonnance: {
@@ -451,19 +451,19 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 	},
 	colposcopie: {
 		fr: "Examen du col de l'utérus à l'aide d'un appareil grossissant. Réalisé après un frottis anormal pour voir de plus près.",
-		wo: 'Examen col utérus bi ak aparèy bu grandissant. Defal ko ginnaaw frottis bu anormal ngir gis lu gëna jege.',
+		wo: 'Examen col utérus bi ak aparèy bu grandissant. Defal ko ginnaaw frottis bu anormal ngir gis lu gën a jege.',
 		category: 'depistage',
 	},
 
 	// === PATHOLOGIES ===
 	endométriose: {
 		fr: "Maladie où le tissu de l'utérus se développe en dehors, causant des douleurs intenses pendant les règles. Peut affecter la fertilité.",
-		wo: 'Feebar bu tissu utérus bi dox ci biti, bu def metti bu bëri ci weer gi. Man na yàq fertilité.',
+		wo: 'Feebar bu tissu utérus bi dox ci biti, bu def metti bu bëri ci weer gi. Mën na yàq fertilité.',
 		category: 'pathologie',
 	},
 	'triple négatif': {
 		fr: "Forme de cancer du sein dont les cellules n'ont aucune des trois cibles des traitements hormonaux et ciblés. Plus agressive, elle touche plus souvent des femmes jeunes et les femmes noires.",
-		wo: "Xeetu cancer sein bu cellules yi amul benn ci ñetti cibles yi garab hormonaux ak ciblés di jëfe. Dafa gëna tar, te dafay gëna laal jigéen yu ndaw ak jigéen ñu ñuul.",
+		wo: "Xeetu cancer sein bu cellules yi amul benn ci ñetti cibles yi garab hormonaux ak ciblés di jëfe. Dafa gën a tar, te dafay gën a laal jigéen ñu ndaw ak jigéen ñu ñuul.",
 		category: 'pathologie',
 		addedAt: '2026-10-08',
 	},
@@ -480,17 +480,17 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 	},
 	adénomyose: {
 		fr: "Maladie où un tissu proche de l'endomètre se développe dans la paroi de l'utérus. Elle peut provoquer douleurs et règles abondantes.",
-		wo: 'Feebar bu tissu bu jege endomètre bi di mag ci miir utérus bi. Man na def metti ak weer gu bari.',
+		wo: 'Feebar bu tissu bu jege endomètre bi di mag ci miir utérus bi. Mën na def metti ak weer gu bari.',
 		category: 'pathologie',
 	},
 	fibromes: {
 		fr: "Tumeurs bénignes (non cancéreuses) qui se développent dans l'utérus. Très fréquents chez les femmes d'Afrique. Peuvent causer des règles abondantes.",
-		wo: 'Tumeurs bu baax (du cancer) bu dox ci utérus bi. Bëri ci jigéen yi Afrique. Man nañu def weer gu am bëri.',
+		wo: 'Tumeurs bu baax (du cancer) bu dox ci utérus bi. Bëri ci jigéen ñi Afrique. Mën nañu def weer gu am bëri.',
 		category: 'pathologie',
 	},
 	'cancer du col de l’utérus': {
 		fr: "Cancer touchant le col de l'utérus, souvent lié à une infection persistante par certains HPV. Le dépistage et la vaccination permettent souvent de le prévenir.",
-		wo: 'Cancer bu jàpp col utérus bi, lu bari yoreek infection HPV buy yàgg. Dépistage ak vaccination man nañu ko gën a jiitu.',
+		wo: 'Cancer bu jàpp col utérus bi, lu bari yoreek infection HPV buy yàgg. Dépistage ak vaccination mën nañu ko gën a jiitu.',
 		category: 'pathologie',
 	},
 	'cancer du sein': {
@@ -500,7 +500,7 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 	},
 	'cancer de l’ovaire': {
 		fr: "Cancer touchant l'ovaire. Ses signes peuvent être discrets au début, d'où l'importance d'un avis médical en cas de symptômes persistants.",
-		wo: 'Cancer bu jàpp ovaire bi. Signes yi man nañu sutura ci njëkk, moo tax avis médical di am solo su symptômes yi yàgg.',
+		wo: 'Cancer bu jàpp ovaire bi. Signes yi mën nañu sutura ci njëkk, moo tax avis médical di am solo su màndarga yi yàgg.',
 		category: 'pathologie',
 	},
 	'kyste ovarien': {
@@ -520,7 +520,7 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 	},
 	prolapsus: {
 		fr: "Descente d'un organe pelvien (utérus, vessie) vers le vagin. Peut survenir après des accouchements multiples. Des traitements existent.",
-		wo: 'Organe pelvien (utérus, vessie) bu suuf jëm ci vagin bi. Man na am ginnaaw fànnaan bu bëri. Am na traitement.',
+		wo: 'Organe pelvien (utérus, vessie) bu suuf jëm ci vagin bi. Mën na am ginnaaw fànnaan bu bëri. Am na traitement.',
 		category: 'pathologie',
 	},
 	'vaginose bactérienne': {
@@ -535,7 +535,7 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 	},
 	myomectomie: {
 		fr: "Opération qui retire uniquement les fibromes, en conservant l'utérus et la fertilité. Souvent préférée à l'hystérectomie chez les femmes qui veulent encore des enfants.",
-		wo: 'Opération bu dindi fibromes yi rekk, te des ak utérus bi ak fertilité. Souvent ñu koy digal ci lu wuute ak hystérectomie ngir jigéen yu bëgg am doom.',
+		wo: 'Opération bu dindi fibromes yi rekk, te des ak utérus bi ak fertilité. Souvent ñu koy digal ci lu wuute ak hystérectomie ngir jigéen ñu bëgg am doom.',
 		category: 'pathologie',
 	},
 	mastite: {
@@ -550,12 +550,12 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 	},
 	'streptocoque B': {
 		fr: "Bactérie fréquente, sans danger pour la femme, dépistée en fin de grossesse car elle peut se transmettre au bébé pendant l'accouchement.",
-		wo: 'Bactérie bu bari, amul danger ngir jigéen ji, ñu koy dépister ci mujjug gàtt ndax mën na jëloo waxambaane bi ci accouchement.',
+		wo: 'Bactérie bu bari, amul danger ngir jigéen ji, ñu koy dépister ci mujjug ëmb ndax mën na jëloo waxambaane bi ci accouchement.',
 		category: 'grossesse',
 	},
 	péridurale: {
 		fr: "Anesthésie posée dans le bas du dos pour soulager la douleur pendant l'accouchement. Un choix personnel, jamais une obligation.",
-		wo: 'Anesthésie buñ teg ci suuf ginnaaw bi ngir soulage mettit accouchement. Tànn bu sa bopp la, du mukk obligation.',
+		wo: 'Anesthésie buñ teg ci suuf ginnaaw bi ngir soulage metit accouchement. Tànn bu sa bopp la, du mukk obligation.',
 		category: 'grossesse',
 	},
 	'involution utérine': {
@@ -590,7 +590,7 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 	},
 	'analogues de la GnRH': {
 		fr: "Médicaments qui mettent temporairement en pause les hormones féminines, utilisés pour réduire des fibromes ou une adénomyose avant une opération.",
-		wo: 'Garab yuy taxaw diirub tuuti hormones jigéen yi, ñuy jëfandikoo ngir wàññi fibromes walla adénomyose balaa opération.',
+		wo: 'Garab yuy taxaw diirub tuuti hormones jigéen ñi, ñuy jëfandikoo ngir wàññi fibromes walla adénomyose balaa opération.',
 		category: 'pathologie',
 	},
 	'salpingo-ovariectomie': {
@@ -600,17 +600,17 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 	},
 	cytomégalovirus: {
 		fr: "Virus fréquent et généralement sans danger chez l'adulte, mais à surveiller pendant la grossesse car il peut affecter le fœtus dans de rares cas.",
-		wo: 'Virus bu bari te souvent baax ci nit ku mag, waaye war na topptoo ci diirub gàtt ndax mën na laal fœtus bi ci cas yu néew.',
+		wo: 'Virus bu bari te souvent baax ci nit ku mag, waaye war na topptoo ci jamonoy ëmb ndax mën na laal fœtus bi ci cas yu néew.',
 		category: 'grossesse',
 	},
 	diastasis: {
 		fr: "Étirement des muscles abdominaux, le plus souvent après une grossesse. Se résout souvent avec des exercices de rééducation adaptés.",
-		wo: 'Étirement muscles abdominaux yi, souvent ginnaaw gàtt. Souvent dafay des ak exercices rééducation yu dëppóo.',
+		wo: 'Étirement muscles abdominaux yi, souvent ginnaaw ëmb. Souvent dafay des ak exercices rééducation yu dëppóo.',
 		category: 'pathologie',
 	},
 	'utérus rétroversé': {
 		fr: "Utérus basculé vers l'arrière plutôt que vers l'avant. Une variante anatomique normale, présente chez 20 à 30% des femmes, sans conséquence sur la fertilité.",
-		wo: 'Utérus bu tëf ci ginnaaw ci lu wuute ak ci kanam. Variante anatomique bu normal la, am ci 20 ba 30% jigéen yi, amul effet ci fertilité.',
+		wo: 'Utérus bu tëf ci ginnaaw ci lu wuute ak ci kanam. Variante anatomique bu normal la, am ci 20 ba 30% jigéen ñi, amul effet ci fertilité.',
 		category: 'anatomie',
 	},
 	hystéroscopie: {
@@ -630,7 +630,7 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 	},
 	amniocentèse: {
 		fr: "Prélèvement d'un peu de liquide amniotique à travers le ventre, proposé en cas de grossesse à risque pour vérifier la santé du fœtus.",
-		wo: 'Prélèvement liquide amniotique jaar ci biir bi, ñu koy digal ci gàtt bu risque ngir seetal wér fœtus bi.',
+		wo: 'Prélèvement liquide amniotique jaar ci biir bi, ñu koy digal ci ëmb bu risque ngir seetal wér fœtus bi.',
 		category: 'grossesse',
 	},
 	conisation: {
@@ -647,12 +647,12 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 	},
 	consultation: {
 		fr: "Moment d'échange avec un professionnel de santé pour expliquer ses symptômes, poser des questions, recevoir un avis, un examen ou un traitement.",
-		wo: 'Waxtu waxtaan ak professionnel de santé ngir wax sa symptômes, laaj, jot avis, examen walla traitement.',
+		wo: 'Waxtu waxtaan ak professionnel de santé ngir wax sa màndarga, laaj, jot avis, examen walla traitement.',
 		category: 'general',
 	},
 	symptômes: {
 		fr: "Signes ou sensations qui montrent qu'un changement se passe dans le corps : douleur, saignement, fatigue, pertes, démangeaisons ou autre gêne.",
-		wo: 'Signes walla yëg-yëg yi wone ne soppi am na ci yaram bi : mettit, deret, fatigue, pertes, démangeaisons walla beneen jafe-jafe.',
+		wo: 'Signes walla yëg-yëg yi wone ne soppi am na ci yaram bi : metit, deret, fatigue, pertes, démangeaisons walla beneen jafe-jafe.',
 		category: 'general',
 	},
 	antécédents: {
@@ -672,7 +672,7 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 	},
 	libido: {
 		fr: "Désir sexuel. Il peut varier selon l'âge, les hormones, le stress, la fatigue, la santé ou la qualité des relations.",
-		wo: 'Bëggu jëf ju íntime. Man na soppi selon at, hormones, stress, fatigue, wergu-yaram walla ni relation bi doxee.',
+		wo: 'Bëggu jëf ju íntime. Mën na soppi selon at, hormones, stress, fatigue, wergu-yaram walla ni relation bi doxee.',
 		category: 'general',
 	},
 	consentement: {
@@ -722,12 +722,12 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 	},
 	papillomavirus: {
 		fr: "Nom complet du HPV : virus très courant qui, dans de rares cas persistants, peut favoriser un cancer du col. La vaccination et le dépistage réduisent fortement ce risque.",
-		wo: 'Turu HPV bu mat : doomu-jàngoro bu bare bu, ci ay jataay yu sax yu néew, mën a indi cancer bu baŋ. Ñaq ak seetu dañuy wàññi bayyi bu bare.',
+		wo: 'Turu HPV bu mat : doomu-jàngoro bu bare bu, ci ay jataay yu sax yu néew, mën a indi cancer bu baŋ. Ñaq ak seetu dañuy wàññi bàyyi bu bare.',
 		category: 'ist',
 	},
 	lochies: {
 		fr: "Saignements normaux qui suivent l'accouchement et diminuent progressivement sur plusieurs semaines.",
-		wo: 'Deret bu jub bu jóge ci gannaaw wàll bu di wàññiku ndànk ci ay ayubés.',
+		wo: 'Deret bu jub bu jóge ci ginnaaw wàll bu di wàññiku ndànk ci ay ayubés.',
 		category: 'grossesse',
 	},
 	cystite: {
@@ -737,7 +737,7 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 	},
 	'infection urinaire': {
 		fr: "Infection des voies urinaires (souvent une cystite) : brûlure en urinant, envies fréquentes. En cas de fièvre ou de douleur au dos, il faut consulter vite.",
-		wo: 'Feebaru yoonu saw (ci ëpp cystite) : lakk ci saw, bëgg saw bu bare. Bu am tàngoor walla metit ci gannaaw, war ngaa seetu gaaw.',
+		wo: 'Feebaru yoonu saw (ci ëpp cystite) : lakk ci saw, bëgg saw bu bare. Bu am tàngoor walla metit ci ginnaaw, war ngaa seetu gaaw.',
 		category: 'pathologie',
 	},
 	thyroïde: {
@@ -752,12 +752,12 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 	},
 	'baby blues': {
 		fr: "Baisse de moral passagère, très fréquente dans les premiers jours après l'accouchement. Différente de la dépression post-partum, qui est plus profonde et durable.",
-		wo: 'Wàññiku xel bu jàll, bu bare ci bés yu njëkk yi ci gannaaw wàll. Wuute na ak dépression post-partum, bu gën a xóot te yàgg.',
+		wo: 'Wàññiku xel bu jàll, bu bare ci bés yu njëkk yi ci ginnaaw wàll. Wuute na ak dépression post-partum, bu gën a xóot te yàgg.',
 		category: 'grossesse',
 	},
 	'dépression post-partum': {
 		fr: "Tristesse profonde et durable après l'accouchement, qui gêne le quotidien et les soins au bébé. Ce n'est pas une faiblesse et cela se soigne : en parler est essentiel.",
-		wo: 'Naqar bu xóot te bu yàgg ci gannaaw wàll, bu di sonal dund ak topptoo xale bi. Du néew-doole te mën nañu ko faj : wax ko am na solo.',
+		wo: 'Naqar bu xóot te bu yàgg ci ginnaaw wàll, bu di sonal dund ak topptoo xale bi. Du néew-doole te mën nañu ko faj : wax ko am na solo.',
 		category: 'grossesse',
 	},
 	lubrifiant: {
@@ -814,13 +814,13 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 	// === Ajouts du 2026-10-12 : termes employés dans les articles récents (audit du glossaire) ===
 	"gynécologue": {
 		fr: "Médecin spécialiste de l'appareil génital féminin : contraception, grossesse, dépistage des cancers, ménopause. Pour le suivi courant, une sage-femme peut aussi te recevoir.",
-		wo: "Dokkeer bu xamle ci wér-gi-yaramu jigéen : contraception, grossesse, dépistage cancers, ménopause. Ngir topptoo bu bés bu nekk, sage-femme mën na la itam gis.",
+		wo: "Doktoor bu xamle ci wér-gu-yaramu jigéen : contraception, grossesse, dépistage cancers, ménopause. Ngir topptoo bu bés bu nekk, sage-femme mën na la itam gis.",
 		category: 'general',
 		addedAt: '2026-10-12',
 	},
 	"anesthésie": {
 		fr: "Technique médicale qui supprime la douleur pendant un soin ou une opération. Elle peut être locale (une petite zone), locorégionale (comme la péridurale) ou générale (on dort pendant l'intervention).",
-		wo: "Pexe ci médecine buy far metit bi bu ñuy faj walla operé. Mën na nekk locale (benn bérab bu ndaw), locorégionale (ni péridurale) walla générale (dangay nelaw ci operation bi).",
+		wo: "Pexe ci médecine buy far metit bi bu ñuy faj walla operé. Mën na nekk locale (benn bérab bu ndaw), locorégionale (ni péridurale) walla générale (dangay nelaw ci opération bi).",
 		category: 'general',
 		addedAt: '2026-10-12',
 	},
@@ -844,7 +844,7 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 	},
 	"œstrogènes": {
 		fr: "Principales hormones féminines, produites surtout par les ovaires. Elles règlent le cycle, préparent l'endomètre et protègent les os ; leur baisse à la ménopause explique notamment les bouffées de chaleur.",
-		wo: "Hormones yu mag yu jigéen, ovaires yi ñoo leen di gëna def. Ñoo yor cycle bi, di waajal endomètre bi te di aar yax yi ; seen wàññiku ci ménopause moo indi bouffées de chaleur.",
+		wo: "Hormones yu mag yu jigéen, ovaires yi ñoo leen di gën a def. Ñoo yor cycle bi, di waajal endomètre bi te di aar yax yi ; seen wàññiku ci ménopause moo indi bouffées de chaleur.",
 		category: 'general',
 		addedAt: '2026-10-12',
 	},
@@ -892,7 +892,7 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 	},
 	"ligature des trompes": {
 		fr: "Intervention chirurgicale qui ferme ou coupe les trompes de Fallope pour empêcher une grossesse de façon définitive. Elle est considérée comme irréversible : la décision se prend librement, sans pression, après une information complète.",
-		wo: "Operation buy tëj walla dagg trompes de Fallope yi ngir tere grossesse ba fàww. Ñu ngi koy jàppe ni lu mënul dellu ginnaaw : decision bi dañu koy jël ci sa coobare, kenn du la ci bësal, ginnaaw ba nga xam lépp.",
+		wo: "Opération buy tëj walla dagg trompes de Fallope yi ngir tere grossesse ba fàww. Ñu ngi koy jàppe ni lu mënul dellu ginnaaw : decision bi dañu koy jël ci sa coobare, kenn du la ci bësal, ginnaaw ba nga xam lépp.",
 		category: 'contraception',
 		addedAt: '2026-10-12',
 	},
@@ -904,7 +904,7 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 	},
 	"consultation prénatale": {
 		fr: "Rendez-vous de suivi pendant la grossesse (CPN) avec une sage-femme ou un médecin : examen, tension, analyses, échographies, conseils. L'OMS recommande au moins 8 contacts pendant la grossesse.",
-		wo: "Rendez-vous ngir topp grossesse bi (CPN) ak sage-femme walla dokkeer : seetukaay, tension, analyses, échographies, ndigal. OMS dafa digal lu mu néew néew 8 yoon ci grossesse bi.",
+		wo: "Rendez-vous ngir topp grossesse bi (CPN) ak sage-femme walla doktoor : seetukaay, tension, analyses, échographies, ndigal. OMS dafa digal lu mu néew néew 8 yoon ci grossesse bi.",
 		category: 'grossesse',
 		addedAt: '2026-10-12',
 	},
@@ -922,7 +922,7 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 	},
 	"ménorragie": {
 		fr: "Règles anormalement abondantes ou longues (plus de 7 jours, ou protection à changer toutes les heures). Elles peuvent provoquer une anémie et méritent une consultation.",
-		wo: "Weer gu bari lool walla buy yàgg (lu ëpp 7 fan, walla soppi protection waxtu wu nekk). Mën na indi anémie, te war na nga seeti dokkeer.",
+		wo: "Weer gu bari lool walla buy yàgg (lu ëpp 7 fan, walla soppi protection waxtu wu nekk). Mën na indi anémie, te war na nga seeti doktoor.",
 		category: 'menstruation',
 		addedAt: '2026-10-12',
 	},
@@ -952,7 +952,7 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
 	},
 	"ménopause chirurgicale": {
 		fr: "Ménopause provoquée par l'ablation des deux ovaires lors d'une opération. Les symptômes peuvent apparaître plus brutalement ; un suivi médical aide à les soulager.",
-		wo: "Ménopause buy ñëw ndax ñu dindi ñaari ovaires yi ci operation. Symptômes yi mën nañu ñëw ci saa si ; topptoo médical dafay dimbali ngir woyofal leen.",
+		wo: "Ménopause buy ñëw ndax ñu dindi ñaari ovaires yi ci opération. Màndarga yi mën nañu ñëw ci saa si ; topptoo médical dafay dimbali ngir woyofal leen.",
 		category: 'pathologie',
 		addedAt: '2026-10-12',
 	},

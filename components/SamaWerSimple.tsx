@@ -32,11 +32,11 @@ export default function SamaWerSimple() {
 
   const tiles: Tile[] = [
     { key: 'journal', icon: 'pencil-outline', fr: 'Écrire mon journal', wo: 'Bind sama journal', onPress: () => router.push('/journal' as never), highlight: true },
-    { key: 'calm', icon: 'headphones', fr: 'Me calmer', wo: 'Dal sama xel', onPress: () => router.push('/audio' as never) },
-    { key: 'favorites', icon: 'heart-outline', fr: 'Mes favoris', wo: 'Li ma bëgg', onPress: () => setShowFavorites((v) => !v) },
-    { key: 'consultation', icon: 'clipboard-text-outline', fr: 'Ma consultation', wo: 'Sama xayma', onPress: () => router.push('/ma-consultation' as never) },
-    { key: 'graines', icon: 'sprout-outline', fr: 'Mes graines', wo: 'Sama jiwu', onPress: () => router.push('/graines' as never) },
-    { key: 'pas-seule', icon: 'account-group-outline', fr: 'Je ne suis pas seule', wo: 'Man kese du', onPress: () => router.push('/pas-seule' as never) },
+    { key: 'calm', icon: 'headphones', fr: 'Me calmer', wo: 'Dalal sama xel', onPress: () => router.push('/audio' as never) },
+    { key: 'favorites', icon: 'heart-outline', fr: 'Mes favoris', wo: 'Li ma denc', onPress: () => setShowFavorites((v) => !v) },
+    { key: 'consultation', icon: 'clipboard-text-outline', fr: 'Ma consultation', wo: 'Sama consultation', onPress: () => router.push('/ma-consultation' as never) },
+    { key: 'graines', icon: 'sprout-outline', fr: 'Mes graines', wo: 'Samay doomi jiwu (graines)', onPress: () => router.push('/graines' as never) },
+    { key: 'pas-seule', icon: 'account-group-outline', fr: 'Je ne suis pas seule', wo: 'Man kese nekkuma ci', onPress: () => router.push('/pas-seule' as never) },
   ];
 
   return (
@@ -46,7 +46,7 @@ export default function SamaWerSimple() {
       </Text>
 
       <View style={styles.discreteRow}>
-        <Text style={styles.discreteText}>{wo ? 'Nëbb li ma bind' : 'Cacher mon contenu'}</Text>
+        <Text style={styles.discreteText}>{wo ? 'Nëbb li ci biir' : 'Cacher mon contenu'}</Text>
         <Switch
           value={discreteMode}
           onValueChange={toggleDiscreteMode}
@@ -81,7 +81,7 @@ export default function SamaWerSimple() {
           {favoriteArticles.length === 0 ? (
             <Text style={styles.favoritesEmpty}>
               {wo
-                ? 'Amul dara fii. Bësal xol bi ci benn xibaar ngir denc ko.'
+                ? 'Dara amul fii léegi. Bësal xol bi ci ab article ngir denc ko fii.'
                 : 'Rien pour l’instant. Touche le cœur d’un article pour le garder ici.'}
             </Text>
           ) : (
@@ -93,7 +93,7 @@ export default function SamaWerSimple() {
                 accessibilityRole="button"
               >
                 <Text style={styles.favoriteText} numberOfLines={2}>
-                  {discreteMode ? (wo ? 'Xibaar bu denc' : 'Article gardé') : article.title}
+                  {discreteMode ? (wo ? 'Article bi denc nañu ko' : 'Article gardé') : article.title}
                 </Text>
                 <MaterialCommunityIcons name="chevron-right" size={24} color={colors.deepGreen} />
               </Pressable>
