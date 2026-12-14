@@ -36,7 +36,7 @@ Le déploiement et les déclencheurs sont décrits dans
 
 ## Airtable → Brevo (fonction `airtable-sync`, toutes les 15 min)
 
-- **Formulaire « Devenir testeuse »** : chaque candidature reçoit un identifiant `SW-P-0001`, `SW-P-0002`… dans le champ Airtable « Participant ID ».
+- **Formulaire « Devenir testeuse »** : chaque candidature reçoit un identifiant aléatoire, par exemple `SW-P-7K3Q`, dans le champ Airtable « Participant ID ». Quatre caractères sans ambiguïté (ni 0/O, 1/I/L, U/V), uniques dans la table : l'identifiant ne révèle pas l'ordre d'inscription. Un ancien identifiant séquentiel (`SW-P-0001`…) est remplacé au passage suivant, y compris dans l'attribut Brevo `PARTICIPANT_ID`. Ne pas saisir d'identifiant à la main : une valeur hors format est remplacée.
   - 18 ans et plus, avec la case « Utilisation de tes informations » cochée → liste Brevo « Futures testeuses » (attributs `PRENOM`, `PARTICIPANT_ID`) → email de bienvenue (modèle 4), qui affiche l'identifiant.
   - 13–17 ans → liste « Futures testeuses 13-17 ans », **sans automatisation** : contact manuel après la procédure d'assentiment.
   - Contact par téléphone seulement : ajoutée avec l'attribut `SMS` ; pas d'email possible.
