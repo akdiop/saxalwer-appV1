@@ -5,6 +5,8 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { speak as speakFluent, stopSpeech } from '../utils/speech';
 import { detectSmallTalk, smallTalkReply } from '../utils/smallTalk';
 import { resolveTurnWo } from '../supabase/functions/_shared/messageLanguage';
+import { accentSafe } from '../utils/accentRegex';
+import { hasUrgentSignal } from '../utils/urgentSignal';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
     Animated,
@@ -181,6 +183,23 @@ type SymptomFlow = {
   severePathologyId: number;
 };
 
+/** Frontières de mot compatibles avec les accents pour tous les motifs d'un flux. */
+function withAccentSafeBoundaries(flows: SymptomFlow[]): SymptomFlow[] {
+  return flows.map((flow) => ({
+    ...flow,
+    trigger: accentSafe(flow.trigger),
+    detectors: flow.detectors.map(accentSafe),
+    severePattern: accentSafe(flow.severePattern),
+    informationalGuard: flow.informationalGuard ? accentSafe(flow.informationalGuard) : undefined,
+    problemSignal: flow.problemSignal ? accentSafe(flow.problemSignal) : undefined,
+  }));
+}
+
+/** Demande explicite de centre ou de soignant (« centre de santé », « seet tabax »). */
+const DIRECT_LOCATION_REQUEST = accentSafe(
+  /\b(trouver.*professionnel|centre.*santé|tabax|médecin|gynéco|hôpital|seet.*kër|seet.*tabax)\b/i
+);
+
 /** Index de la première question sans réponse connue, ou -1 si tout est déjà couvert. */
 function nextPendingQuestionIndex(answers: (string | null)[]): number {
   return answers.findIndex((answer) => answer === null);
@@ -273,8 +292,9 @@ const FICHE_QUESTION_TOPIC = 'Fiche de consultation';
  * Vécu à la première personne (« j'ai des bouffées de chaleur ») par opposition
  * à une question qui mentionne seulement le symptôme. Sert de problemSignal.
  */
-const FIRST_PERSON_SYMPTOM =
-  /\b(j'ai|j'en\s+ai|je\s+ressens|je\s+souffre|je\s+n'?arrive\s+pas|ça\s+me|ca\s+me|depuis\s+que\s+j'ai|dama|am\s+naa|damay)\b/i;
+const FIRST_PERSON_SYMPTOM = accentSafe(
+  /\b(j'ai|j'en\s+ai|je\s+ressens|je\s+souffre|je\s+n'?arrive\s+pas|ça\s+me|ca\s+me|depuis\s+que\s+j'ai|dama|am\s+naa|damay)\b/i
+);
 
 /** Tournures informatives communes à tous les flux (voir buildInfoGuard). */
 const GENERIC_INFO_PATTERNS =
@@ -394,34 +414,6 @@ type AdaptiveResponseOptions = {
 };
 
 type FollowUpOption = { fr: string; wo: string };
-
-const URGENT_KEYWORDS = [
-  'urgence',
-  'urgent',
-  'hémorragie',
-  'hemorragie',
-  'saignement abondant',
-  'beaucoup de sang',
-  'douleur intense',
-  'douleur insupportable',
-  // Formes verbales et racines : « je me suis évanouie », « je saigne
-  // énormément »... doivent déclencher autant que les formes nominales.
-  'évanoui',
-  'evanoui',
-  'malaise',
-  // « fièvre » seule passe par son flux de triage (SYMPTOM_FLOWS), pas par l'urgence.
-  'je saigne beaucoup',
-  'saigne énormément',
-  'saigne enormement',
-  'saigne trop',
-  'perds beaucoup de sang',
-  'perds connaissance',
-  'perdu connaissance',
-  // Les violences basées sur le genre passent par detectCrisisIntent.
-  'impossible de respirer',
-  'mal à respirer',
-  'mal a respirer',
-];
 
 // ⚠️ RESSOURCES À VALIDER AVANT PRODUCTION ⚠️
 // Numéros d'urgence nationaux du Sénégal, vérifiés et stables : SAMU 1515,
@@ -714,7 +706,7 @@ const BRIEF_RESPONSES: Record<number, { fr: string; wo: string }> = {
   },
 };
 
-const SYMPTOM_FLOWS: SymptomFlow[] = [
+const SYMPTOM_FLOWS: SymptomFlow[] = withAccentSafeBoundaries([
   // Ordre significatif : find() retient le premier flux qui matche, les flux
   // spécifiques (ex. dyspareunie) passent avant le flux générique « douleur ».
   {
@@ -1141,7 +1133,7 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     pathologyId: 34,
     severePathologyId: 35,
   },
-];
+]);
 
 const LOCATION_KEYWORDS: { keywords: string[]; tags: string[] }[] = [
   { keywords: ['cancer', 'tumeur', 'mammographie', 'frottis', 'hpv'], tags: ['Oncologie', 'Depistage cancer'] },
@@ -1345,10 +1337,6 @@ function detectLocationTags(text: string): string[] | null {
   return null;
 }
 
-function hasUrgentSignal(text: string) {
-  const lower = text.toLowerCase();
-  return URGENT_KEYWORDS.some((keyword) => lower.includes(keyword));
-}
 
 // Le triage local reste le plancher de sévérité : la synthèse rédigée par
 // l'assistant peut relever le palier, jamais l'abaisser.
@@ -2811,7 +2799,7 @@ export default function ChatScreen() {
         return finalizeSymptomFlowWithFicheResume(flow, updatedAnswers);
       }
 
-      if (/\b(trouver.*professionnel|centre.*santé|tabax|médecin|gynéco|hôpital|seet.*kër|seet.*tabax)\b/i.test(userText)) {
+      if (DIRECT_LOCATION_REQUEST.test(userText)) {
         return {
           id: `bot-${Date.now()}`,
           role: 'bot',
@@ -3307,9 +3295,7 @@ export default function ChatScreen() {
       const matchedFlow = matchSymptomFlow(userText);
       const definition = findDefinition(userText);
       const isDirectLocationRequest =
-        /\b(trouver.*professionnel|centre.*santé|tabax|médecin|gynéco|hôpital|seet.*kër|seet.*tabax)\b/i.test(
-          userText
-        );
+        DIRECT_LOCATION_REQUEST.test(userText);
 
       if (
         imageUri ||
@@ -3657,7 +3643,10 @@ export default function ChatScreen() {
 
         // Le vocal transcrit suit le pipeline normal ; une fiche écrite est proposée.
         void (async () => {
-          const transcription = await transcribeAudio(uri, wo ? 'wo' : 'fr');
+          // Langue de la conversation d'abord : forcer le français sur un
+          // vocal en wolof (app réglée en français) déforme la transcription.
+          const voiceWo = conversationLanguage(messagesRef.current) ?? wo;
+          const transcription = await transcribeAudio(uri, voiceWo ? 'wo' : 'fr');
 
           if (transcription) {
             setMessages((prev) =>
@@ -3991,6 +3980,10 @@ export default function ChatScreen() {
           >
             {messages.map((message) => {
               const isUser = message.role === 'user';
+              // Langue de ce message (cf. relabelMessageForLanguage) pour les
+              // libellés fixes. Les puces et articles sont déjà permutés : ils
+              // restent résolus avec `wo`.
+              const msgWo = message.lang ? message.lang === 'wo' : wo;
               return (
                 <View
                   key={message.id}
@@ -4063,13 +4056,18 @@ export default function ChatScreen() {
                   </View>
 
                   {message.urgencyLevel ? (
-                    <UrgencyBadge urgencyLevel={message.urgencyLevel} size="small" style={{ marginBottom: 6 }} />
+                    <UrgencyBadge
+                      urgencyLevel={message.urgencyLevel}
+                      size="small"
+                      style={{ marginBottom: 6 }}
+                      language={msgWo ? 'wo' : 'fr'}
+                    />
                   ) : null}
 
                   {message.referToProfessional ? (
                     <View style={styles.referralCard}>
                       <MaterialCommunityIcons name="stethoscope" size={14} color={C.terracotta} />
-                      <Text style={styles.referralText}>{wo ? 'Seetil ab liggéeykatu wér-gu-yaram' : 'Consultation médicale recommandée'}</Text>
+                      <Text style={styles.referralText}>{msgWo ? 'Seetil ab liggéeykatu wér-gu-yaram' : 'Consultation médicale recommandée'}</Text>
                     </View>
                   ) : null}
 
@@ -4121,7 +4119,7 @@ export default function ChatScreen() {
 
                   {message.sources?.length ? (
                     <View style={styles.sourcesWrap}>
-                      <Text style={styles.sourcesLabel}>{wo ? 'Fu ko jële' : 'Sources'}</Text>
+                      <Text style={styles.sourcesLabel}>{msgWo ? 'Fu ko jële' : 'Sources'}</Text>
                       {message.sources.map((source, index) => (
                         <Pressable
                           key={`${message.id}-src-${index}`}
@@ -4142,7 +4140,7 @@ export default function ChatScreen() {
                   {message.showLocation && message.locationTags ? (
                     message.urgencyLevel === 'urgence' || message.locationRequested || revealedLocations.includes(message.id) ? (
                       <View style={styles.locationWrap}>
-                        <LocationFinder language={language} filterTags={message.locationTags} compact />
+                        <LocationFinder language={msgWo ? 'wo' : 'fr'} filterTags={message.locationTags} compact />
                       </View>
                     ) : (
                       <Pressable
@@ -4152,7 +4150,7 @@ export default function ChatScreen() {
                       >
                         <Ionicons name="location-outline" size={16} color={C.deepGreen} />
                         <Text style={styles.locationAskText}>
-                          {wo ? 'Bëgg nga gis bérébi faju yi la jege ?' : 'Voir des centres proches ?'}
+                          {msgWo ? 'Bëgg nga gis bérébi faju yi la jege ?' : 'Voir des centres proches ?'}
                         </Text>
                       </Pressable>
                     )
