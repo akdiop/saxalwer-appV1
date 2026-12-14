@@ -116,8 +116,8 @@ const BASE_ARTICLES: Article[] = [
 			},
 			{
 				type: 'text',
-				fr: "Placé dans l'utérus par un·e professionnel·le, le stérilet existe en version hormonale (dure 3-5 ans) ou au cuivre, sans hormones (dure 5-10 ans). Très fiable (plus de 99 %), il convient aussi bien aux femmes qui ont déjà eu des enfants qu'à celles qui n'en ont pas encore, contrairement à une idée reçue répandue. Le stérilet au cuivre peut augmenter légèrement le flux des règles ; le stérilet hormonal a tendance à les réduire, voire à les faire disparaître.",
-				wo: "Ñu koy dugal ci utérus bi ak benn professionnel, stérilet am na version hormonal (dëkk 3-5 at) walla cuivre, bu amul hormones (dëkk 5-10 at). Dafa fiable lool (ëpp 99%), dafay dëppóo ak jigéen ñu am doom yi ak yu amuñu ko, ci lu wuute ak njuumte bu siiw. Stérilet cuivre mën na yokku tuuti deret règles, stérilet hormonal dafay wàññi ko, mën ba ñàkk.",
+				fr: "Placé dans l'utérus par un·e professionnel·le, le stérilet existe en version hormonale (dure 3 à 8 ans selon le modèle) ou au cuivre, sans hormones (jusqu'à 10-12 ans). Très fiable (plus de 99 %), il convient aussi bien aux femmes qui ont déjà eu des enfants qu'à celles qui n'en ont pas encore, contrairement à une idée reçue répandue. Le stérilet au cuivre peut augmenter légèrement le flux des règles ; le stérilet hormonal a tendance à les réduire, voire à les faire disparaître.",
+				wo: "Ñu koy dugal ci utérus bi ak benn professionnel, stérilet am na version hormonal (dëkk 3 ba 8 at ci modèle bi) walla cuivre, bu amul hormones (ba 10-12 at). Dafa fiable lool (ëpp 99%), dafay dëppóo ak jigéen ñu am doom yi ak yu amuñu ko, ci lu wuute ak njuumte bu siiw. Stérilet cuivre mën na yokku tuuti deret règles, stérilet hormonal dafay wàññi ko, mën ba ñàkk.",
 			},
 			{
 				type: 'heading',
@@ -320,19 +320,19 @@ const BASE_ARTICLES: Article[] = [
 				type: 'list',
 				itemsFr: [
 					'1ère consultation avant 12 semaines (confirme la grossesse, date le terme, bilan sanguin)',
-					'Consultations mensuelles jusqu\'à 7 mois',
-					'Consultations toutes les 2 semaines après 7 mois, puis chaque semaine en fin de grossesse',
+					'Au moins 8 consultations au total (recommandation de l’OMS) : avant 12 semaines, puis vers 20, 26, 30 et 34 semaines',
+					'Puis toutes les 2 semaines en fin de grossesse : vers 36, 38 et 40 semaines',
 					'Tests de laboratoire : groupe sanguin, HIV, hépatite B, glycémie',
 					'Vaccinations : tétanos (selon le calendrier vaccinal)',
-					'Échographies (au moins 3 : datation, morphologique vers 22 semaines, croissance en fin de grossesse)',
+					'Échographies : l’OMS en recommande au moins une avant 24 semaines ; on en propose souvent 3 (datation, morphologique vers 22 semaines, croissance en fin de grossesse)',
 				],
 				itemsWo: [
 					'Consultation bu njëkk ci anvan 12 semaines (wóorale ëmb bi, dat bés bu muñ, bilan sanguin)',
-					'Consultations bu bésnéew ba 7 mois',
-					'Consultations tous les 2 semaines ginnaaw 7 mois, ba mujj bés bu nekk ci mujjug ëmb bi',
+					'Lu néew néew 8 consultations (ndigalu OMS) : balaa 12 semaine, ginnaaw ci 20, 26, 30 ak 34 semaine',
+					'Ginnaaw loolu, ñaari semaine yu nekk ci mujjug ëmb bi : ci 36, 38 ak 40 semaine',
 					'Tests laboratoire : groupe sanguin, HIV, hépatite B, glycémie',
 					'Vaccins : tétanos (ci calendrier vaccinal bi)',
-					'Échographies (au moins 3 : dat bi, morphologique ci 22 semaine, croissance ci mujj ëmb bi)',
+					'Échographies : OMS dafay digal lu néew néew benn balaa 24 semaine ; faral nañu def 3 (dat bi, morphologique ci 22 semaine, croissance ci mujj ëmb bi)',
 				],
 			},
 			{
@@ -567,13 +567,13 @@ const BASE_ARTICLES: Article[] = [
 					'Virus qui affaiblit le système immunitaire',
 					'Se transmet par : sexe non protégé, sang, mère-enfant',
 					'Traitement : ARV (antirétroviraux) gratuits dans centres de santé',
-					'Prévention : préservatif + dépistage régulier',
+					'Prévention : préservatif et dépistage régulier (aussi possible avec un autotest VIH) ; pour les personnes très exposées, la PrEP, un traitement préventif pris avant les rapports (comprimé chaque jour ou injection) : demande au centre de santé si elle est disponible près de chez toi',
 				],
 				itemsWo: [
 					'Virus bu gën a dëgg système immunitaire',
 					'Dañu ko transmission par : sexe bu amul protection, deret, yaay-doom',
 					'Traitement : ARV (antirétroviraux) gratuits ci centres de santé',
-					'Prévention : préservatif + dépistage régulier',
+					'Prévention : préservatif ak dépistage bu sax (mën na nekk itam ak autotest VIH) ; ngir ñi gën a am risque, PrEP, garab bu aar buñ jël balaa séy (comprimé bés bu nekk walla piqûre) : laajal ci centre de santé ndax am na fu jege sa kër',
 				],
 			},
 			{
@@ -587,13 +587,13 @@ const BASE_ARTICLES: Article[] = [
 					'Très courantes mais souvent sans symptômes',
 					'Peuvent causer l\'infertilité si non traitées',
 					'Symptômes : pertes anormales, brûlures en urinant, douleurs pelviennes',
-					'Traitement : antibiotiques (curative à 100%)',
+					'Traitement : antibiotiques prescrits par un soignant ; la gonorrhée résiste de plus en plus à certains antibiotiques, d’où l’importance d’un traitement adapté et d’un contrôle si les signes persistent',
 				],
 				itemsWo: [
 					'Gën a am waaye souvent amul symptômes',
 					'Mën nañu jaar infertilité su ñu wërul',
 					'Symptômes : pertes anormales, brûlures ci uriner, douleurs pelviennes',
-					'Traitement : antibiotiques (curative 100%)',
+					'Traitement : antibiotiques yu soignant bi bind ; gonorrhée dafay gën a xeex yenn antibiotiques, moo tax traitement bu méngoo ak contrôle su màndarga yi desee am na solo',
 				],
 			},
 			{
@@ -668,14 +668,14 @@ const BASE_ARTICLES: Article[] = [
 					'Utilise-le à chaque rapport, du début à la fin, y compris pour les rapports oraux avec un nouveau partenaire',
 					'Fais un dépistage complet avec ton/ta partenaire avant d\'abandonner le préservatif dans une relation stable',
 					'Vaccins disponibles : hépatite B (dès la naissance) et HPV (idéalement entre 9 et 14 ans, possible après)',
-					'En cas de rapport à risque, un traitement post-exposition contre le VIH existe : consulte dans les 48-72 heures maximum',
+					'En cas de rapport à risque, un traitement post-exposition contre le VIH existe : consulte le plus vite possible, idéalement dans les 24 heures et au plus tard dans les 72 heures ; le traitement dure 28 jours',
 				],
 				itemsWo: [
 					'Préservatif (bu góor walla bu jigéen) mooy wàll bi kenn buy aar ci IST ak gàtt bu ñu bëggul',
 					'Jëfandikoo ko ci séy bu nekk, ci njëkk ba jeex, boole ci séy oral ak àndandoo bu bees',
 					'Def dépistage bu mat ak sa àndandoo balaa ngeen bàyyi préservatif ci relation bu sax',
 					'Vaccins yi am : hépatite B (li dale juddu) ak HPV (li gën a baax diggante 9 ak 14 at, mën na am ginnaaw)',
-					'Su amee séy bu am risque, traitement post-exposition ci VIH am na : woolu ci 48-72 waxtu lu ëpp',
+					'Su amee séy bu am risque, traitement post-exposition ci VIH am na : dem ci centre de santé bu gën a gaaw, bu baax ci 24 waxtu te au plus tard ci 72 waxtu ; traitement bi dafay def 28 fan',
 				],
 			},
 			{
@@ -1252,8 +1252,8 @@ const BASE_ARTICLES: Article[] = [
 			},
 			{
 				type: 'text',
-				fr: "La sage-femme reste ton interlocutrice privilégiée pendant les premières semaines : elle assure la visite postnatale (idéalement dans les 6 à 8 semaines après l'accouchement), vérifie la cicatrisation, discute contraception et répond à toutes tes questions sur l'allaitement. En cas de signe d'infection, de saignement anormal ou de douleur intense, rends-toi rapidement dans un centre de santé ou une maternité. Pour un soutien psychologique face au baby blues persistant ou à des pensées noires, n'hésite pas à en parler à ta sage-femme, ton médecin généraliste, ou à consulter un professionnel de santé mentale — c'est disponible et ça se soigne bien. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver rapidement une sage-femme ou un centre proche de chez toi, sans attendre que la situation s'aggrave.",
-				wo: "Sage-femme mooy sa moroom bu gën a am solo ci ayubés yu njëkk yi : moo di def visite postnatale bi (baax na ci 6 ba 8 weer ginnaaw fànnaan), xool wersal bi, wax ci contraception te tontu sa laaj yépp ci nàmp. Su am màndarga infection, saignement bu bon walla metit bu réy, jëm gaaw ci centre de santé walla maternité. Ngir ndimbal xel ci kanam baby blues buy dëkk walla xalaat yu ñuul, bul werante ci wax ko sa sage-femme, sa doktoor généraliste, walla woolu doktoor bu xam-xam wér-gu-yaram xel — am na te dana faj bu baax. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis gaaw sage-femme walla centre bu jege sa kër, bu ñàkk yaakaar mu soxor.",
+				fr: "La sage-femme reste ton interlocutrice privilégiée pendant les premières semaines : elle assure les visites postnatales (l'OMS en recommande au moins quatre : dans les 24 heures, entre 48 et 72 heures, entre 7 et 14 jours, puis pendant la 6e semaine), vérifie la cicatrisation, discute contraception et répond à toutes tes questions sur l'allaitement. En cas de signe d'infection, de saignement anormal ou de douleur intense, rends-toi rapidement dans un centre de santé ou une maternité. Pour un soutien psychologique face au baby blues persistant ou à des pensées noires, n'hésite pas à en parler à ta sage-femme, ton médecin généraliste, ou à consulter un professionnel de santé mentale — c'est disponible et ça se soigne bien. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver rapidement une sage-femme ou un centre proche de chez toi, sans attendre que la situation s'aggrave.",
+				wo: "Sage-femme mooy sa moroom bu gën a am solo ci ayubés yu njëkk yi : moo di def visites postnatales yi (OMS dafay digal lu néew néew ñeent : ci 24 waxtu, diggante 48 ak 72 waxtu, diggante 7 ak 14 fan, ak ci 6eelu ayubés), xool wersal bi, wax ci contraception te tontu sa laaj yépp ci nàmp. Su am màndarga infection, saignement bu bon walla metit bu réy, jëm gaaw ci centre de santé walla maternité. Ngir ndimbal xel ci kanam baby blues buy dëkk walla xalaat yu ñuul, bul werante ci wax ko sa sage-femme, sa doktoor généraliste, walla woolu doktoor bu xam-xam wér-gu-yaram xel — am na te dana faj bu baax. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis gaaw sage-femme walla centre bu jege sa kër, bu ñàkk yaakaar mu soxor.",
 			},
 			{
 				type: 'warning',
@@ -1726,8 +1726,8 @@ const BASE_ARTICLES: Article[] = [
 			},
 			{
 				type: 'text',
-				fr: 'Le cancer du col de l\'utérus est le cancer le plus fréquent chez les femmes en Afrique subsaharienne. Chaque année, plus de 100 000 nouveaux cas sont diagnostiqués sur le continent. Pourtant, c\'est l\'un des rares cancers qui peut être presque entièrement évité grâce à la vaccination et au dépistage.',
-				wo: 'Cancer col utérus bi mooy cancer bu gën a am ci jigéen ñi ci Afrique subsaharienne. Bénn at, gën ci 100 000 cas yu bees dañu ko diagnostiquer ci continent bi. Waaye, mooy benn ci cancer yi mën presque yépp jiitu ndax vaccination ak dépistage.',
+				fr: 'Le cancer du col de l\'utérus est l\'un des cancers les plus fréquents chez les femmes en Afrique subsaharienne, et le premier au Sénégal. Chaque année, plus de 100 000 nouveaux cas sont diagnostiqués sur le continent. Pourtant, c\'est l\'un des rares cancers qui peut être presque entièrement évité grâce à la vaccination et au dépistage.',
+				wo: 'Cancer col utérus bi benn la ci cancer yi gën a am ci jigéen ñi ci Afrique subsaharienne, te mooy bu njëkk ci Senegaal. Bénn at, gën ci 100 000 cas yu bees dañu ko diagnostiquer ci continent bi. Waaye, mooy benn ci cancer yi mën presque yépp jiitu ndax vaccination ak dépistage.',
 			},
 			{
 				type: 'heading',
@@ -1763,13 +1763,13 @@ const BASE_ARTICLES: Article[] = [
 				type: 'list',
 				itemsFr: [
 					'Idéalement : filles de 9-14 ans (avant le premier rapport sexuel)',
-					'Possible jusqu\'à 26 ans (bénéfice même si déjà active sexuellement)',
-					'2 doses suffisent chez les 9-14 ans',
+					'Rattrapage possible plus tard (l’OMS admet une ou deux doses jusqu’à 20 ans) : le bénéfice existe même après les premiers rapports',
+					'Au Sénégal : 2 doses à 6 mois d’intervalle ; l’OMS admet aussi une dose unique jusqu’à 20 ans',
 				],
 				itemsWo: [
 					'Idéalement : doom jigéen 9-14 at (ci anvan premier rapport sexuel)',
-					'Possible ba 26 at (bénéfice waaye su active sexuellement)',
-					'2 doses suffisent ci 9-14 at',
+					'Rattrapage mën na am ginnaaw (OMS nangu na benn walla ñaari doses ba 20 at) : bénéfice am na doonte ginnaaw séy yu njëkk yi',
+					'Ci Senegaal : 2 doses ci diggante 6 weer ; OMS nangu na itam benn dose rekk ba 20 at',
 				],
 			},
 			{
@@ -1803,14 +1803,14 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'list',
 				itemsFr: [
-					'Frottis cervico-vaginal (test Pap) : prélèvement de cellules du col, examinées au microscope. Recommandé tous les 3 ans dès 25 ans.',
-					'Test HPV : recherche directe du virus. Plus sensible que le frottis. Tous les 5 ans.',
+					'Frottis cervico-vaginal (test Pap) : prélèvement de cellules du col, examinées au microscope. Tous les 3 ans, là où le test HPV n’est pas encore disponible.',
+					'Test HPV : recherche directe du virus, plus sensible que le frottis. C’est le test recommandé par l’OMS : dès 30 ans, tous les 5 à 10 ans (dès 25 ans et tous les 3 à 5 ans pour les femmes vivant avec le VIH).',
 					'IVA (Inspection Visuelle à l\'Acide acétique) : méthode simple utilisée en Afrique de l\'Ouest. Le professionnel applique du vinaigre sur le col et observe les réactions. Résultat immédiat. Disponible dans les centres de santé de base.',
 					'Colposcopie : examen approfondi si le dépistage est positif.',
 				],
 				itemsWo: [
-					'Frottis cervico-vaginal (test Pap) : jël cellules col bi, gis ci microscope. Recommandé tous les 3 at dès 25 at.',
-					'Test HPV : wut virus bi directement. Gën a sensible ci frottis. Tous les 5 at.',
+					'Frottis cervico-vaginal (test Pap) : jël cellules col bi, gis ci microscope. Tous les 3 at, fu test HPV amagul.',
+					'Test HPV : wut virus bi directement, gën a sensible ci frottis. Mooy test bi OMS di digal : li dale 30 at, 5 ba 10 at yu nekk (li dale 25 at, 3 ba 5 at yu nekk ngir jigéen ñi dund ak VIH).',
 					'IVA (Inspection Visuelle Acide acétique) : méthode bu simple bu jëfandiku ci Afrique de l\'Ouest. Professionnel bi dafa jox vinaigre ci col bi te gis réactions yi. Résultat léegi léegi. Am na ci centres de santé.',
 					'Colposcopie : examen bu jege su dépistage bi positif.',
 				],
@@ -2064,13 +2064,13 @@ const BASE_ARTICLES: Article[] = [
 				type: 'list',
 				itemsFr: [
 					'Examen clinique des seins : par un professionnel de santé, au moins 1 fois par an à partir de 30 ans.',
-					'Mammographie : radiographie des seins. Recommandée tous les 2 ans à partir de 40-50 ans. Disponible dans les hôpitaux régionaux et cliniques spécialisées.',
+					'Mammographie : radiographie des seins. L’OMS la recommande tous les 2 ans entre 50 et 69 ans, là où elle est accessible ; plus tôt en cas d’antécédents familiaux, sur avis médical. Disponible dans les hôpitaux régionaux et cliniques spécialisées.',
 					'Échographie mammaire : complément utile chez les femmes jeunes (seins plus denses). Souvent plus accessible que la mammographie en Afrique de l\'Ouest.',
 					'Test génétique BRCA : recommandé si fort historique familial. Disponible dans certains centres spécialisés.',
 				],
 				itemsWo: [
 					'Examen clinique seins : professionnel de santé, au moins 1 fois ci at dès 30 at.',
-					'Mammographie : radiographie seins yi. Recommandée tous les 2 at dès 40-50 at. Am na ci hôpitaux régionaux ak cliniques spécialisées.',
+					'Mammographie : radiographie seins yi. OMS dafay digal ko 2 at yu nekk diggante 50 ak 69 at, fu mu am ; balaa loolu su am antécédents familiaux, ci ndigalu doktoor. Am na ci hôpitaux régionaux ak cliniques spécialisées.',
 					'Échographie mammaire : complément utile ci jigéen ñi ndaw (seins bu gën a dense). Souvent gën accessible ci mammographie ci Afrique de l\'Ouest.',
 					'Test génétique BRCA : recommandé su am historique familial bu rafet. Am na ci certains centres spécialisés.',
 				],
@@ -2307,7 +2307,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'list',
 				itemsFr: [
-					'Mutations BRCA1/BRCA2 (risque 40-60% vs 1.3% normal)',
+					'Mutations BRCA1/BRCA2 (risque d’environ 44 % avec BRCA1 et 17 % avec BRCA2 jusqu’à 80 ans, contre environ 1,3 % en moyenne)',
 					'Antécédents familiaux (mère, sœur, fille atteinte)',
 					'N\'avoir jamais été enceinte',
 					'Règles précoces (<12 ans) ou ménopause tardive (>55 ans)',
@@ -2315,7 +2315,7 @@ const BASE_ARTICLES: Article[] = [
 					'Traitement hormonal substitutif prolongé (>5 ans)',
 				],
 				itemsWo: [
-					'Mutations BRCA1/BRCA2 (risque 40-60% vs 1.3% normal)',
+					'Mutations BRCA1/BRCA2 (risque bi lu tollu 44 % ak BRCA1 ak 17 % ak BRCA2 ba 80 at, ci biir 1,3 % ci yeneen jigéen)',
 					'Antécédents famille (yaay, mag jigéen, doom jigéen bu am)',
 					'Mënul gàtt',
 					'Règles précoces (<12 at) walla ménopause tardive (>55 at)',
@@ -2332,12 +2332,12 @@ const BASE_ARTICLES: Article[] = [
 				type: 'list',
 				itemsFr: [
 					'Grossesses et allaitement (réduisent l\'ovulation cumulative)',
-					'Contraception orale (5 ans → réduit le risque de 50%)',
+					'Contraception orale (environ 20 à 30 % de risque en moins par tranche de 5 ans d’utilisation ; à peu près moitié moins après 10 à 15 ans)',
 					'Ligature des trompes (si indiquée médicalement)',
 				],
 				itemsWo: [
 					'Gàtt ak allaitement (diminuer ovulation cumulative)',
-					'Contraception orale (5 at → diminuer risque 50%)',
+					'Contraception orale (risque bi dafay wàññeeku lu tollu 20 ba 30 % ci 5 at yu nekk ; lu jege genn-wàll ginnaaw 10 ba 15 at)',
 					'Ligature trompes (su indiquée médicalement)',
 				],
 			},
@@ -2425,8 +2425,8 @@ const BASE_ARTICLES: Article[] = [
 			},
 			{
 				type: 'warning',
-				fr: 'Tout saignement après la ménopause doit faire consulter immédiatement. Ce n\'est JAMAIS normal. Dans 10-20% des cas, c\'est un cancer de l\'endomètre.',
-				wo: 'Bépp saignement après ménopause war na consultez léegi léegi. Dëkk na MËNUL normal. Ci 10-20% cas yi, dafa cancer endomètre.',
+				fr: 'Tout saignement après la ménopause doit faire consulter immédiatement. Ce n\'est JAMAIS normal. Dans environ 1 cas sur 10, c\'est un cancer de l\'endomètre : il faut donc toujours vérifier.',
+				wo: 'Bépp saignement après ménopause war na consultez léegi léegi. Dëkk na MËNUL normal. Ci lu tollu benn cas ci 10, dafa cancer endomètre : moo tax war nañu ko seet saa su ne.',
 			},
 			{
 				type: 'heading',
@@ -4249,12 +4249,16 @@ const BASE_ARTICLES: Article[] = [
 					"Le christianisme enseigne que la souffrance n'est pas une punition individuelle, et appelle à l'accueil et au soin des malades, jamais au rejet",
 					"Le secret médical protège la confidentialité du statut sérologique — personne n'est tenu de le révéler à sa communauté",
 					"Prendre son traitement quotidiennement est un acte de responsabilité envers soi-même, compatible avec toute pratique religieuse",
+					"Une femme qui vit avec le VIH doit commencer le dépistage du cancer du col dès 25 ans, puis le refaire tous les 3 à 5 ans : son risque est plus élevé, et le dépistage le réduit fortement",
+					"Si ton conjoint vit avec le VIH et que sa charge virale n'est pas encore indétectable, la PrEP (traitement préventif) peut te protéger : parles-en au centre de prise en charge",
 				],
 				itemsWo: [
 					"Ci lislaam, feebar du mukk mbugal automatique — Yonent bi dafa digal ci leer ñu wut garab ngir feebar bu nekk",
 					"Christianisme dafay jàngale ne metit du mbugal kenn, te dafay woo ñu nangu ak faju feebar yi, du fóore leen",
 					"Sekk médical dafay aar confidentialité statut sérologique bi — kenn du war a ko wax ci communautéam",
 					"Jël sa faju bés bu nekk, jëf bu responsabilité la jëm ci sa bopp, dëggu na ak jëf diine bu nekk",
+					"Jigéen ju dund ak VIH war na tàmbali dépistage cancer col li dale 25 at, te defaat ko 3 ba 5 at yu nekk : risque bi dafa gën a mag, te dépistage bi dafay wàññi lool",
+					"Su sa jëkkër dund ak VIH te charge virale bi indétectable agul, PrEP (garab bu aar) mën na la aar : waxal ko ci centre bi lay topptoo",
 				],
 			},
 			{
@@ -4343,13 +4347,13 @@ const BASE_ARTICLES: Article[] = [
 					"Le vaccin HPV protège contre les principales souches du virus responsables du cancer du col de l'utérus, l'un des cancers les plus fréquents chez les femmes au Sénégal",
 					"Il est recommandé aux filles (et de plus en plus aux garçons) avant le début de la vie sexuelle, généralement entre 9 et 14 ans, pour une protection optimale",
 					"Aucune étude sérieuse n'a démontré de lien entre ce vaccin et l'infertilité — c'est une rumeur largement démentie par les autorités sanitaires internationales",
-					"La vaccination complète le dépistage régulier (frottis), elle ne le remplace pas",
+					"La vaccination complète le dépistage régulier (test HPV, IVA ou frottis), elle ne le remplace pas",
 				],
 				itemsWo: [
 					"Vaccin HPV dafay aar ci souches yu njëkk yu virus biy waraale cancer col utérus, benn ci cancer yu gën a am ci jigéen ci Senegaal",
 					"Ñu ngi ko digal janq yi (ak ba tey góor yi) balaa njëkku dundu sexuel, li ëpp diggante 9 ak 14 at, ngir aar bu mat",
 					"Benn étude bu wóor firndeelul jokkoo diggante vaccin bii ak infertilité — rumeur bu ñu démenti bu baax ci autorités sanitaires internationales",
-					"Vaccination dafay dalaale dépistage bu sax (frottis), du ko wuutu",
+					"Vaccination dafay dalaale dépistage bu sax (test HPV, IVA walla frottis), du ko wuutu",
 				],
 			},
 			{
@@ -5453,14 +5457,14 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'list',
 				itemsFr: [
-					'Pilule au lévonorgestrel : efficace jusqu\'à 72 heures (3 jours) après le rapport, disponible sans ordonnance en pharmacie, la plus répandue et souvent la moins chère',
-					'Pilule à l\'ulipristal acétate : efficace jusqu\'à 120 heures (5 jours), légèrement plus efficace que le lévonorgestrel notamment vers la fin du délai',
+					'Pilule au lévonorgestrel : surtout efficace dans les 72 heures (3 jours) après le rapport, encore utilisable jusqu’à 5 jours mais avec une efficacité plus faible, disponible sans ordonnance en pharmacie, la plus répandue et souvent la moins chère',
+					'Pilule à l\'ulipristal acétate : efficace jusqu\'à 120 heures (5 jours), plus efficace que le lévonorgestrel entre 3 et 5 jours après le rapport',
 					'DIU au cuivre posé en urgence : jusqu\'à 5 jours après le rapport, c\'est l\'option la plus efficace de toutes (plus de 99%) et elle offre en plus une contraception continue pour les années suivantes',
 					'Plus la prise ou la pose intervient tôt, plus l\'efficacité est élevée — ne jamais attendre « pour voir »',
 				],
 				itemsWo: [
-					'Pilule lévonorgestrel : efficace ba 72 waxtu (3 fan) ginnaaw rapport bi, am na ci pharmacie bu ñàkk ordonnance, moo gën a siiw te faral gën a néew njëg',
-					'Pilule ulipristal acétate : efficace ba 120 waxtu (5 fan), tuuti gën a efficace ci lévonorgestrel rawatina ci njeexit waxtu bi',
+					'Pilule lévonorgestrel : gën a efficace ci 72 waxtu (3 fan) ginnaaw rapport bi, mën nañu ko jël ba 5 fan waaye efficacité bi dafay wàññeeku, am na ci pharmacie bu ñàkk ordonnance, moo gën a siiw te faral gën a néew njëg',
+					'Pilule ulipristal acétate : efficace ba 120 waxtu (5 fan), gën a efficace ci lévonorgestrel diggante 3 ak 5 fan ginnaaw rapport bi',
 					'DIU cuivre teg ci urgence : ba 5 fan ginnaaw rapport bi, mooy wàll bi gën a efficace ci lépp (ëpp 99%) te dana la may itam contraception bu sax ay at yu ci topp',
 					'Bu ñu ko jëlee walla teg ko bu gaaw, moo gën a am efficacité — bul xaar mukk « ngir xool »',
 				],
@@ -5534,8 +5538,8 @@ const BASE_ARTICLES: Article[] = [
 			},
 			{
 				type: 'warning',
-				fr: "En cas de douleur abdominale intense, de saignement très abondant, ou si tes règles n'arrivent pas après un retard de plus de 3 semaines suivant la prise, consulte rapidement pour écarter une grossesse ou une autre cause.",
-				wo: "Su amee metit abdominal bu réy, deret bu bari lool, walla say weer yiy ñëwul ginnaaw retard bu ëpp 3 ayubés ginnaaw prise bi, consultez bu gaaw ngir seetal gàtt walla beneen màndarga.",
+				fr: "En cas de douleur abdominale intense, de saignement très abondant, ou si tes règles ont plus de 7 jours de retard après la prise, consulte rapidement pour écarter une grossesse ou une autre cause.",
+				wo: "Su amee metit abdominal bu réy, deret bu bari lool, walla say weer yi weesoo 7 fan retard ginnaaw prise bi, consultez bu gaaw ngir seetal gàtt walla beneen màndarga.",
 			},
 		],
 	},
@@ -5815,8 +5819,8 @@ const BASE_ARTICLES: Article[] = [
 			},
 			{
 				type: 'text',
-				fr: "Un test urinaire de grossesse (vendu en pharmacie, peu coûteux) devient fiable environ 1 à 2 semaines après un rapport à risque, ou dès le premier jour de retard de règles. Fais-le de préférence avec les premières urines du matin, plus concentrées en hormone de grossesse (hCG). Un test positif est presque toujours fiable ; un test négatif alors que le retard persiste mérite d'être refait quelques jours plus tard ou confirmé par une prise de sang, plus précise. Une ligne pâle, même très légère, signale en général la présence d'hormone de grossesse, souvent parce que le test a été fait tôt : lis le résultat dans le délai indiqué sur la notice, puis refais un test 2 à 3 jours plus tard avec les urines du matin. Si la grossesse évolue, la ligne devient plus nette ; en cas de doute, une prise de sang permet de trancher. Une ligne pâle accompagnée de saignements ou de douleurs mérite une consultation.",
-				wo: "Test urinaire gàtt (ñu koy jaay ci pharmacie, du jafe fay) dafay fiable ci 1 ba 2 semaine ginnaaw jëfu sexuel bu risque, walla li dale ci njëkk bés bu retard règles bi. Defal ko ak njëkk suuxat bu suba, buy gën a am hormone gàtt (hCG). Test bu positif dafa fiable ci lu ëpp; test bu négatif te retard bi di sax war na ñu ko def ginnaaw ay fan walla ñu wóorale ko ak prise de sang, bu gën a précis. Rëdd bu leeral, doonte tuuti la, dafay faral di wone ne hormone gàtt am na, ndax test bi dafa gaaw : jàng njeexital bi ci waxtu wi ñu bind ci notice bi, te defaat test ginnaaw 2 ba 3 fan ak suuxat bu suba. Su ëmb bi di dox, rëdd bi dafay gën a leer ; su sik amee, prise de sang mën na ko leeral. Rëdd bu leeral bu ànd ak deret walla metit, war nga dem ci consultation.",
+				fr: "Un test urinaire de grossesse (vendu en pharmacie, peu coûteux) devient fiable dès le premier jour de retard des règles, ou au moins 21 jours (3 semaines) après le rapport à risque si tu ne connais pas la date de tes règles. Fais-le de préférence avec les premières urines du matin, plus concentrées en hormone de grossesse (hCG). Un test positif est presque toujours fiable ; un test négatif alors que le retard persiste mérite d'être refait quelques jours plus tard ou confirmé par une prise de sang, plus précise. Une ligne pâle, même très légère, signale en général la présence d'hormone de grossesse, souvent parce que le test a été fait tôt : lis le résultat dans le délai indiqué sur la notice, puis refais un test 2 à 3 jours plus tard avec les urines du matin. Si la grossesse évolue, la ligne devient plus nette ; en cas de doute, une prise de sang permet de trancher. Une ligne pâle accompagnée de saignements ou de douleurs mérite une consultation.",
+				wo: "Test urinaire gàtt (ñu koy jaay ci pharmacie, du jafe fay) dafay fiable li dale ci njëkk bés bu retard weer yi, walla au moins 21 fan (3 ayubés) ginnaaw jëfu sexuel bu risque su nga xamul bésu say weer. Defal ko ak njëkk suuxat bu suba, buy gën a am hormone gàtt (hCG). Test bu positif dafa fiable ci lu ëpp; test bu négatif te retard bi di sax war na ñu ko def ginnaaw ay fan walla ñu wóorale ko ak prise de sang, bu gën a précis. Rëdd bu leeral, doonte tuuti la, dafay faral di wone ne hormone gàtt am na, ndax test bi dafa gaaw : jàng njeexital bi ci waxtu wi ñu bind ci notice bi, te defaat test ginnaaw 2 ba 3 fan ak suuxat bu suba. Su ëmb bi di dox, rëdd bi dafay gën a leer ; su sik amee, prise de sang mën na ko leeral. Rëdd bu leeral bu ànd ak deret walla metit, war nga dem ci consultation.",
 			},
 			{
 				type: 'heading',
@@ -7387,16 +7391,16 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'list',
 				itemsFr: [
-					'Dès 25 ans (ou dès le début de la vie sexuelle selon les recommandations locales) : premier frottis ou test HPV',
-					'Frottis cervico-vaginal : recommandé tous les 3 ans en l\'absence d\'anomalie',
-					'Test HPV : recherche directe du virus, plus sensible, recommandé tous les 5 ans à partir de 30 ans dans de nombreux protocoles',
+					'Dès 30 ans (dès 25 ans pour les femmes vivant avec le VIH) : premier dépistage, de préférence par test HPV',
+					'Frottis ou IVA : tous les 3 ans, là où le test HPV n’est pas encore disponible',
+					'Test HPV : recherche directe du virus, plus sensible, recommandé par l’OMS tous les 5 à 10 ans (tous les 3 à 5 ans pour les femmes vivant avec le VIH)',
 					'IVA (Inspection Visuelle à l\'Acide acétique) : alternative simple et largement disponible en Afrique de l\'Ouest, avec résultat immédiat',
 					'Le dépistage continue même après la ménopause et même en l\'absence de rapports récents, selon l\'âge et les antécédents',
 				],
 				itemsWo: [
-					'Li dale 25 at (walla li dale njëkk séy bu dale ci recommandations locales) : frottis bu njëkk walla test HPV',
-					'Frottis cervico-vaginal : dañu ko digal tous les 3 at su amul anomalie',
-					'Test HPV : wut virus bi directement, gën a sensible, dañu ko digal tous les 5 at li dale 30 at ci protocoles yu bari',
+					'Li dale 30 at (li dale 25 at ngir jigéen ñi dund ak VIH) : dépistage bu njëkk, test HPV moo gën',
+					'Frottis walla IVA : tous les 3 at, fu test HPV amagul',
+					'Test HPV : wut virus bi directement, gën a sensible, OMS dafay digal ko 5 ba 10 at yu nekk (3 ba 5 at ngir jigéen ñi dund ak VIH)',
 					'IVA (Inspection Visuelle Acide acétique) : alternative bu yomb te bu am ci Afrik sowu jant, ak résultat ci saa si',
 					'Saytu bi dafay wéy doonte ginnaaw ménopause te doonte amoo séy bu bees, ci at ak antécédents',
 				],
@@ -7413,20 +7417,20 @@ const BASE_ARTICLES: Article[] = [
 					'Profite des campagnes de dépistage gratuit (Octobre Rose, journées de la femme) organisées régulièrement',
 					'Si l\'examen te met mal à l\'aise, sache qu\'il dure quelques minutes seulement et qu\'il peut être fait par une femme si tu le demandes',
 					'Vaccine tes filles contre le HPV dès que possible (9-14 ans idéalement) : c\'est le geste préventif le plus efficace',
-					'Le vaccin reste utile jusqu\'à 26 ans même en cas de vie sexuelle déjà active',
+					'Un rattrapage reste utile après 14 ans, même en cas de vie sexuelle déjà active : demande conseil à une soignante',
 				],
 				itemsWo: [
 					'Bindal bésu sa frottis bu mujj ci application bi te defal rappel ngir bu ci topp',
 					'Jëfandikoo campagnes saytu gratuit (Octobre Rose, bésu jigéen) yu ñu organiser bu sax',
 					'Su seetukaay bi soraale la, xam ne ay minutes rekk la te mën na ko def jigéen su nga ko laaj',
 					'Vaccine say doom jigéen ci HPV bu mënee (9-14 at li gën a baax) : mooy jëf préventif bi gën a am solo',
-					'Vaccin bi jariñu na ba 26 at doonte am nga séy bu bees',
+					'Rattrapage bi jariñu na ginnaaw 14 at, doonte am nga séy bu bees : laajal ndigal ci soignant',
 				],
 			},
 			{
 				type: 'text',
-				fr: "❌ Mythe : « Sans symptôme, pas besoin de dépistage. »\n✅ Réalité : Le HPV et les lésions précancéreuses sont silencieux pendant des années. Le dépistage régulier est le seul moyen de les détecter avant qu'ils n'évoluent.\n\n❌ Mythe : « Après la ménopause ou sans activité sexuelle récente, le dépistage n'est plus utile. »\n✅ Réalité : Le dépistage reste recommandé selon l'âge et les antécédents, indépendamment de l'activité sexuelle récente.\n\n❌ Mythe : « Le vaccin HPV n'est utile qu'avant le premier rapport. »\n✅ Réalité : Il reste bénéfique jusqu'à 26 ans, même en cas de vie sexuelle active, car il protège contre des types de HPV qu'on n'a pas forcément déjà rencontrés.",
-				wo: "❌ Fen : « Bu amul symptôme, soxlawoo dépistage. »\n✅ Dëgg : HPV ak lésions précancéreuses dañuy nëbb ay at. Dépistage bu sax mooy genn yoon wu leen mën a gis balaa ñu soppiku.\n\n❌ Fen : « Ginnaaw ménopause walla bu amoo séy bu bees, dépistage amatul solo. »\n✅ Dëgg : Dépistage dafay des lu ñu digal ci at ak antécédents, du aju ci séy bu bees.\n\n❌ Fen : « Vaccin HPV jariñu na rekk balaa séy bu njëkk. »\n✅ Dëgg : Jariñu na ba 26 at, doonte am nga séy bu bees, ndax dafay aar ci types HPV yu ñu masuloo am.",
+				fr: "❌ Mythe : « Sans symptôme, pas besoin de dépistage. »\n✅ Réalité : Le HPV et les lésions précancéreuses sont silencieux pendant des années. Le dépistage régulier est le seul moyen de les détecter avant qu'ils n'évoluent.\n\n❌ Mythe : « Après la ménopause ou sans activité sexuelle récente, le dépistage n'est plus utile. »\n✅ Réalité : Le dépistage reste recommandé selon l'âge et les antécédents, indépendamment de l'activité sexuelle récente.\n\n❌ Mythe : « Le vaccin HPV n'est utile qu'avant le premier rapport. »\n✅ Réalité : Un rattrapage reste bénéfique après les premiers rapports (l'OMS l'admet jusqu'à 20 ans, plus tard sur avis médical), car il protège contre des types de HPV qu'on n'a pas forcément déjà rencontrés.",
+				wo: "❌ Fen : « Bu amul symptôme, soxlawoo dépistage. »\n✅ Dëgg : HPV ak lésions précancéreuses dañuy nëbb ay at. Dépistage bu sax mooy genn yoon wu leen mën a gis balaa ñu soppiku.\n\n❌ Fen : « Ginnaaw ménopause walla bu amoo séy bu bees, dépistage amatul solo. »\n✅ Dëgg : Dépistage dafay des lu ñu digal ci at ak antécédents, du aju ci séy bu bees.\n\n❌ Fen : « Vaccin HPV jariñu na rekk balaa séy bu njëkk. »\n✅ Dëgg : Rattrapage bi jariñu na ginnaaw séy yu njëkk yi (OMS nangu na ko ba 20 at, ginnaaw loolu ci ndigalu doktoor), ndax dafay aar ci types HPV yu ñu masuloo am.",
 			},
 			{
 				type: 'heading',
@@ -7665,14 +7669,14 @@ const BASE_ARTICLES: Article[] = [
 				type: 'list',
 				itemsFr: [
 					'Adolescence-25 ans : vaccin HPV (idéalement 9-14 ans), vaccin hépatite B, éducation au cycle et à la contraception',
-					'25-40 ans : frottis ou test HPV tous les 3-5 ans, dépistage IST selon l\'activité sexuelle, examen des seins annuel',
+					'25-40 ans : dépistage du col dès 30 ans, ou dès 25 ans si tu vis avec le VIH (test HPV tous les 5 à 10 ans, ou IVA/frottis tous les 3 ans), dépistage IST selon l\'activité sexuelle, examen des seins annuel',
 					'40-50 ans : poursuite du dépistage du col, début de la surveillance mammaire renforcée, bilan général (tension, glycémie)',
 					'50 ans et plus : mammographie régulière, poursuite du dépistage du col jusqu\'à l\'âge recommandé, suivi osseux (ostéoporose) et cardiovasculaire',
 					'À tout âge : consultation dès qu\'un symptôme inhabituel apparaît, sans attendre le rendez-vous annuel',
 				],
 				itemsWo: [
 					'Njàng-25 at : vaccin HPV (li gën a baax 9-14 at), vaccin hépatite B, njàngale ci cycle ak contraception',
-					'25-40 at : frottis walla test HPV tous les 3-5 at, dépistage IST ci activité sexuelle, seetu wéñ ci at',
+					'25-40 at : dépistage col li dale 30 at, walla li dale 25 at su nga dund ak VIH (test HPV 5 ba 10 at yu nekk, walla IVA/frottis 3 at yu nekk), dépistage IST ci activité sexuelle, seetu wéñ ci at',
 					'40-50 at : wéy dépistage col bi, tàmbali topptoo wéñ bu gën a doole, bilan général (tension, glycémie)',
 					'50 at ak lu ko ëpp : mammographie bu sax, wéy dépistage col ba at buñ digal, topptoo yax (ostéoporose) ak cardiovasculaire',
 					'Ci at mu ne : consultation su màndarga bu bees feeñee, du xaar rendez-vous bu at',
@@ -7891,14 +7895,14 @@ const BASE_ARTICLES: Article[] = [
           'Dors dès que le bébé dort, même en journée',
           'Parle de ce que tu ressens à une personne de confiance plutôt que de tout garder pour toi',
           'Ne te compare pas à d\'autres mamans : chaque post-partum et chaque bébé sont différents',
-          'Prévois la visite post-natale (6 à 8 semaines après) et profites-en pour parler de contraception',
+          'Prévois les visites post-natales (dans les 24 heures, vers le 3e jour, entre 7 et 14 jours et vers 6 semaines) et profites-en pour parler de contraception',
         ],
         itemsWo: [
           'Nangul ndimbal njaboot ngir togg, setal kër ak topptoo doom yi ci kanam',
           'Nelaw su doom bi nelaw, doonte ci bëccëg',
           'Wax li nga dégg ak ku la wóolu, du mucc lépp ci sa biir',
           'Bul comparé sa bopp ak yeneen yaay : gàtt gu nekk ak doom gu nekk am na xellam',
-          'Waajal seetu gu ci ginnaaw wàll (6 ba 8 ayubés) te jëfandikoo ko ngir wax ci faju-biir',
+          'Waajal seetu yi ci ginnaaw wàll (ci 24 waxtu, ci 3eelu fan, diggante 7 ak 14 fan ak ci 6 ayubés) te jëfandikoo ko ngir wax ci faju-biir',
         ],
       },
       {
@@ -8146,8 +8150,8 @@ const BASE_ARTICLES: Article[] = [
       },
       {
         type: 'text',
-        fr: "❌ Mythe : « Ce cancer frappe sans prévenir, on ne peut rien faire. »\n✅ Réalité : C'est l'un des cancers qui se prévient et se dépiste le mieux — le dépistage régulier détecte les lésions des années avant qu'elles ne deviennent un cancer.\n\n❌ Mythe : « Si le dernier frottis était normal, plus besoin de refaire. »\n✅ Réalité : Le dépistage se répète à intervalles réguliers (tous les 3 à 5 ans selon la méthode) car de nouvelles lésions peuvent apparaître avec le temps.",
-        wo: "❌ Fen : « Cancer bii dafay ñëw bu ñu ko xamul, amul dara lu ñu mën a def. »\n✅ Dëgg : Mooy benn ci cancer yi gën a mën a fagaru te saytu — saytu bu sax dafay gis gaañu-gaañu ay at balaa ñu doon cancer.\n\n❌ Fen : « Su frottis bu mujj baaxee, soxlawoo defaat. »\n✅ Dëgg : Dépistage dañu koy defaat ci waxtu yu sax (3 ba 5 at ci méthode bi) ndax gaañu-gaañu yu bees mën nañu feeñ ak jamono.",
+        fr: "❌ Mythe : « Ce cancer frappe sans prévenir, on ne peut rien faire. »\n✅ Réalité : C'est l'un des cancers qui se prévient et se dépiste le mieux — le dépistage régulier détecte les lésions des années avant qu'elles ne deviennent un cancer.\n\n❌ Mythe : « Si le dernier frottis était normal, plus besoin de refaire. »\n✅ Réalité : Le dépistage se répète à intervalles réguliers (tous les 3 à 10 ans selon la méthode) car de nouvelles lésions peuvent apparaître avec le temps.",
+        wo: "❌ Fen : « Cancer bii dafay ñëw bu ñu ko xamul, amul dara lu ñu mën a def. »\n✅ Dëgg : Mooy benn ci cancer yi gën a mën a fagaru te saytu — saytu bu sax dafay gis gaañu-gaañu ay at balaa ñu doon cancer.\n\n❌ Fen : « Su frottis bu mujj baaxee, soxlawoo defaat. »\n✅ Dëgg : Dépistage dañu koy defaat ci waxtu yu sax (3 ba 10 at ci méthode bi) ndax gaañu-gaañu yu bees mën nañu feeñ ak jamono.",
       },
       {
         type: 'tip',
@@ -9461,8 +9465,8 @@ const BASE_ARTICLES: Article[] = [
       { type: 'heading', fr: 'Troisième trimestre (28-40 semaines) : la préparation', wo: 'Trimestre bu ñetteel (28-40 semaine) : waajal gi' },
       {
         type: 'text',
-        fr: "Bébé grossit vite et prend du poids chaque semaine, ce qui peut ramener fatigue, mal de dos, jambes lourdes et essoufflement (l'utérus comprime les poumons). Les consultations deviennent plus fréquentes (toutes les 2 semaines après 7 mois, puis chaque semaine en fin de grossesse) pour surveiller la position de bébé, sa croissance et préparer l'accouchement. C'est le moment de finaliser ton plan de naissance, ta valise de maternité (vers le 8e mois) et de te renseigner sur les signes annonçant le travail (contractions régulières, perte des eaux, perte du bouchon muqueux).",
-        wo: "Doom bi dafay màgge gaaw te yokku diir ci semaine bu nekk, loolu mën na indi tàyyeel, metitu ginnaaw, tànk yu diis ak yaxantu (utérus bi dafay wuti poumons yi). Consultations yi ñuy yokku (bu ne 2 semaine ginnaaw 7 weer, ba mujj bés bu nekk ci mujjug ëmb bi) ngir seetaan position doom bi, croissance-am te waajal wuute bi. Loolu mooy waxtu ngir jeexal sa plan de naissance, sa valise maternité (ci 8e mois) te xam signes yi wone travail bi (contractions yu sax, perte des eaux, perte du bouchon muqueux).",
+        fr: "Bébé grossit vite et prend du poids chaque semaine, ce qui peut ramener fatigue, mal de dos, jambes lourdes et essoufflement (l'utérus comprime les poumons). Les consultations deviennent plus fréquentes (vers 30, 34, 36, 38 et 40 semaines selon le modèle de l'OMS) pour surveiller la position de bébé, sa croissance et préparer l'accouchement. C'est le moment de finaliser ton plan de naissance, ta valise de maternité (vers le 8e mois) et de te renseigner sur les signes annonçant le travail (contractions régulières, perte des eaux, perte du bouchon muqueux).",
+        wo: "Doom bi dafay màgge gaaw te yokku diir ci semaine bu nekk, loolu mën na indi tàyyeel, metitu ginnaaw, tànk yu diis ak yaxantu (utérus bi dafay wuti poumons yi). Consultations yi ñuy yokku (ci 30, 34, 36, 38 ak 40 semaine ci modèle OMS) ngir seetaan position doom bi, croissance-am te waajal wuute bi. Loolu mooy waxtu ngir jeexal sa plan de naissance, sa valise maternité (ci 8e mois) te xam signes yi wone travail bi (contractions yu sax, perte des eaux, perte du bouchon muqueux).",
       },
       {
         type: 'heading',
@@ -9844,8 +9848,8 @@ const BASE_ARTICLES: Article[] = [
       },
       {
         type: 'text',
-        fr: "Certaines restrictions alimentaires traditionnelles pendant cette période (éviter certains légumes, certains poissons) n'ont pas de fondement médical et peuvent, si elles sont trop strictes, priver la mère qui allaite de nutriments dont elle a besoin. De même, un isolement très strict peut peser lourd si la mère ressent le besoin d'air, de mouvement léger ou de contact avec l'extérieur — ce n'est pas un manque de respect pour la tradition que d'adapter ces 40 jours à ce que le corps et le moral demandent vraiment. Enfin, « repos » ne veut pas dire « pas de suivi médical » : la consultation post-natale (vers 6 semaines, parfois avant) reste nécessaire même si tout semble bien se passer.",
-        wo: "Yenn interdits alimentaires cosaan ci waxtu bii (moytu yenn xob, yenn jën) amuñu fondement médical te su tar lool mën nañu wàddi yaay biy nàmpal nutriments yu mu soxla. Noonu itam, isolement bu tar lool mën na diisoo su yaay bi soxlaa ndox-asamaan, yëngu-yëngu bu woyof walla laalante ak biti — du ñàkk teraal cosaan gi soppi 40 fan yii ci li yaram ak xol dafa dëgg-dëgg soxla. Mujj, « noflaay » du tekki « amul suivi médical » : consultation post-natale (ci 6 ayubés, yenn saa yi jiitu) dafa des am solo doonte lépp mel na ni dafa dox bu baax.",
+        fr: "Certaines restrictions alimentaires traditionnelles pendant cette période (éviter certains légumes, certains poissons) n'ont pas de fondement médical et peuvent, si elles sont trop strictes, priver la mère qui allaite de nutriments dont elle a besoin. De même, un isolement très strict peut peser lourd si la mère ressent le besoin d'air, de mouvement léger ou de contact avec l'extérieur — ce n'est pas un manque de respect pour la tradition que d'adapter ces 40 jours à ce que le corps et le moral demandent vraiment. Enfin, « repos » ne veut pas dire « pas de suivi médical » : les consultations post-natales (dès les premiers jours, puis vers 6 semaines) restent nécessaires même si tout semble bien se passer.",
+        wo: "Yenn interdits alimentaires cosaan ci waxtu bii (moytu yenn xob, yenn jën) amuñu fondement médical te su tar lool mën nañu wàddi yaay biy nàmpal nutriments yu mu soxla. Noonu itam, isolement bu tar lool mën na diisoo su yaay bi soxlaa ndox-asamaan, yëngu-yëngu bu woyof walla laalante ak biti — du ñàkk teraal cosaan gi soppi 40 fan yii ci li yaram ak xol dafa dëgg-dëgg soxla. Mujj, « noflaay » du tekki « amul suivi médical » : consultations post-natales yi (ci fan yu njëkk yi, ba ci 6 ayubés) dañuy des am solo doonte lépp mel na ni dafa dox bu baax.",
       },
       {
         type: 'warning',
@@ -10649,7 +10653,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'list',
         itemsFr: [
-          'La visite post-natale : prévue dans les 6 semaines après l\'accouchement au centre de santé — parles-y aussi de ton moral, pas seulement du bébé',
+          'Les visites post-natales : au moins quatre dans les 6 semaines après l’accouchement (24 heures, 3e jour, 7-14 jours, 6e semaine) — parles-y aussi de ton moral, pas seulement du bébé',
           'La bajenu gox de ton quartier : écoute, conseils et accompagnement vers les soins, gratuitement (demande au poste de santé)',
           'Les femmes de ta famille et le voisinage : accepter l\'aide pour les repas, le linge et le bébé n\'est pas une faiblesse',
           'Ton mari ou partenaire : l\'impliquer dans les nuits et les soins du bébé protège ta santé',
@@ -10657,7 +10661,7 @@ const BASE_ARTICLES: Article[] = [
           "L'espace Soutien & écoute de SaxalWér : lignes d'écoute et annuaire de psychologues",
         ],
         itemsWo: [
-          'Visite post-natale : ci 6 ayubés ginnaaw fànnaan ci centre de santé — waxal fa it sa xol, du doom ji rekk',
+          'Visites post-natales : lu néew néew ñeent ci 6 ayubés ginnaaw fànnaan (24 waxtu, 3eelu fan, 7-14 fan, 6eelu ayubés) — waxal fa it sa xol, du doom ji rekk',
           'Bajenu gox bu sa gox : déglu, digalante ak gunge ci topptoo, ci dara (laajal ci poste de santé)',
           'Jigéeni sa njaboot ak dëkkandoo yi : nangu ndimbal ci lekk, fóot ak doom ji du ñàkk doole',
           'Sa jëkkër walla sa àndandoo : boole ko ci guddi yi ak topptoo doom ji dafay aar sa wér',
@@ -11251,13 +11255,13 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'list',
         itemsFr: [
-          'Vaccination contre le HPV : recommandée dès 11-14 ans (filles et garçons), possible jusqu’à 26 ans et parfois jusqu’à 45 ans selon avis médical',
+          'Vaccination contre le HPV : recommandée en priorité aux filles de 9 à 14 ans (au Sénégal, à 9 ans dans le programme national, avec rattrapage jusqu’à 14 ans) ; plus tard, sur avis médical',
           'Utilisation correcte et régulière du préservatif : réduit le risque de transmission mais ne protège pas à 100 %',
           'Limiter le nombre de partenaires sexuels',
           'Renforcer le système immunitaire : arrêt du tabac, alimentation équilibrée, activité physique, gestion du stress',
         ],
         itemsWo: [
-          'Vaccination ci HPV : dañu koy digal li dale ci 11-14 at (jigéen ak góor), mën na am ba 26 at te yenn saay ba 45 at ci ndigalu doktoor',
+          'Vaccination ci HPV : dañu koy digal ci kanam ci janq yu am 9 ba 14 at (ci Senegaal, 9 at ci programme national bi, ak rattrapage ba 14 at) ; ginnaaw loolu, ci ndigalu doktoor',
           'Jëfandikoo préservatif bu jub te bu sax : dafay wàññi risque jëloo waaye du aar bu mat 100 %',
           'Wàññi limu séy yi',
           'Dëgëral système immunitaire : bàyyi tabañ, lekk bu wér, jëf yaram, xool stress',
@@ -11293,8 +11297,8 @@ const BASE_ARTICLES: Article[] = [
     lifeStageWo: 'Jafe',
     lifeSituations: ['contraception', 'general', 'curious'],
     ageRange: 'all',
-    title: 'La charge contraceptive : un poids porté à 90 % par les femmes',
-    titleWo: 'Jafe contraception bi : 90 % ci jigéen ñi lay yor',
+    title: 'La charge contraceptive : un poids porté surtout par les femmes',
+    titleWo: 'Jafe contraception bi : jigéen ñi ñoo ko gën a yor',
     description:
       'Pourquoi la contraception repose presque toujours sur les femmes, ce que ce déséquilibre coûte vraiment au corps et à la tête, et les options — actuelles et à venir — pour la partager en couple.',
     descriptionWo:
@@ -11315,8 +11319,8 @@ const BASE_ARTICLES: Article[] = [
     content: [
       {
         type: 'heading',
-        fr: 'Une charge portée à 90 % par les femmes',
-        wo: 'Jafe bu 90 % ci jigéen ñi lay yor',
+        fr: 'Une charge portée surtout par les femmes',
+        wo: 'Jafe bu jigéen ñi gën a yor',
       },
       {
         type: 'text',
@@ -12076,8 +12080,8 @@ const BASE_ARTICLES: Article[] = [
       },
       {
         type: 'text',
-        fr: "Le stérilet, ou dispositif intra-utérin (DIU), est un petit dispositif placé dans l'utérus par un médecin ou une sage-femme. Il reste en place plusieurs années (3 à 5 ans, parfois plus selon le modèle) sans que tu aies quoi que ce soit à faire au quotidien. Il existe deux types, qui fonctionnent différemment.",
-        wo: "Stérilet bi, walla dispositif intra-utérin (DIU), mooy jumtukaay bu ndaw buñ teg ci utérus bi, ak ndimbalu médecin walla sage-femme. Dafay des fa ay at (3 ba 5 at, léegi ëpp ci lu dëppóo ak modèle bi) te amoo dara lu ngay def bés bu nekk. Ñaari xeet am nañu, yuy doxe ci lu wuute.",
+        fr: "Le stérilet, ou dispositif intra-utérin (DIU), est un petit dispositif placé dans l'utérus par un médecin ou une sage-femme. Il reste en place plusieurs années (de 3 à 12 ans selon le modèle : jusqu'à 10-12 ans pour le cuivre, 3 à 8 ans pour l'hormonal) sans que tu aies quoi que ce soit à faire au quotidien. Il existe deux types, qui fonctionnent différemment.",
+        wo: "Stérilet bi, walla dispositif intra-utérin (DIU), mooy jumtukaay bu ndaw buñ teg ci utérus bi, ak ndimbalu médecin walla sage-femme. Dafay des fa ay at (3 ba 12 at ci lu dëppóo ak modèle bi : ba 10-12 at ngir cuivre, 3 ba 8 at ngir hormonal) te amoo dara lu ngay def bés bu nekk. Ñaari xeet am nañu, yuy doxe ci lu wuute.",
       },
       {
         type: 'heading',
@@ -12155,12 +12159,12 @@ const BASE_ARTICLES: Article[] = [
     lifeStageWo: 'Jafe',
     lifeSituations: ['contraception', 'general', 'curious'],
     ageRange: 'all',
-    title: "L'implant contraceptif : discret et efficace pendant 3 ans",
-    titleWo: 'Implant contraceptif bi : sutura te efficace diirub 3 at',
+    title: "L'implant contraceptif : discret et efficace pendant 3 à 5 ans",
+    titleWo: 'Implant contraceptif bi : sutura te efficace diirub 3 ba 5 at',
     description:
-      "Un petit bâtonnet sous la peau du bras, invisible et efficace 3 ans : comment il fonctionne, sa pose, son retrait, et ce qu'il faut savoir.",
+      "Un petit bâtonnet sous la peau du bras, invisible et efficace 3 à 5 ans : comment il fonctionne, sa pose, son retrait, et ce qu'il faut savoir.",
     descriptionWo:
-      "Bant bu ndaw ci suuf deru loxo bi, sutura te efficace 3 at : ni mu doxe, pose ak retrait bi, ak lu nga war a xam.",
+      "Bant bu ndaw ci suuf deru loxo bi, sutura te efficace 3 ba 5 at : ni mu doxe, pose ak retrait bi, ak lu nga war a xam.",
     stage: 'young',
     audio: true,
     readTime: '10 min',
@@ -12182,8 +12186,8 @@ const BASE_ARTICLES: Article[] = [
       },
       {
         type: 'text',
-        fr: "L'implant est un petit bâtonnet flexible, inséré sous la peau du bras par un(e) professionnel(le) de santé. Il diffuse en continu une hormone progestative (étonogestrel) pendant 3 ans, empêchant l'ovulation. C'est une bonne alternative à la pilule ou au stérilet, notamment pour les femmes qui craignent les oublis, ou qui ne peuvent pas prendre d'œstrogènes.",
-        wo: "Implant bi mooy bant bu ndaw te flexible, buñ dugal ci suuf deru loxo bi ak ndimbalu professionnel santé. Dafay génne bu sax hormone progestative (étonogestrel) diirub 3 at, di tere ovulation bi. Alternative bu baax la ci pilule bi walla stérilet bi, rawatina ngir jigéen ñi ragal fàtte, walla yi mënul jël œstrogènes.",
+        fr: "L'implant est un petit bâtonnet flexible, inséré sous la peau du bras par un(e) professionnel(le) de santé. Il diffuse en continu une hormone progestative qui empêche l'ovulation, pendant 3 à 5 ans selon le modèle : l'implant à un bâtonnet (étonogestrel, Implanon NXT) est prévu pour 3 ans, celui à deux bâtonnets (lévonorgestrel, Jadelle) pour 5 ans. C'est une bonne alternative à la pilule ou au stérilet, notamment pour les femmes qui craignent les oublis, ou qui ne peuvent pas prendre d'œstrogènes.",
+        wo: "Implant bi mooy bant bu ndaw te flexible, buñ dugal ci suuf deru loxo bi ak ndimbalu professionnel santé. Dafay génne bu sax hormone progestative buy tere ovulation bi, diirub 3 ba 5 at ci modèle bi : implant bu benn bant (étonogestrel, Implanon NXT) 3 at, bu ñaari bant (lévonorgestrel, Jadelle) 5 at. Alternative bu baax la ci pilule bi walla stérilet bi, rawatina ngir jigéen ñi ragal fàtte, walla yi mënul jël œstrogènes.",
       },
       {
         type: 'heading',
@@ -12313,8 +12317,8 @@ const BASE_ARTICLES: Article[] = [
       },
       {
         type: 'text',
-        fr: "Si le préservatif se déchire ou glisse, consulte rapidement pour évaluer si un traitement post-exposition au VIH est nécessaire (idéalement dans les 4h, au plus tard dans les 48h), et envisage la pilule du lendemain si une grossesse n'est pas souhaitée.",
-        wo: "Su préservatif bi feccee walla glissé, woolu bu gaaw ngir seetal ndax traitement post-exposition VIH war na (bu baax ci 4h, au plus tard ci 48h), te xalaat pilule du lendemain su ëmb doonul li nga bëgg.",
+        fr: "Si le préservatif se déchire ou glisse, consulte rapidement pour évaluer si un traitement post-exposition au VIH est nécessaire (le plus vite possible : idéalement dans les 24 heures, au plus tard dans les 72 heures), et envisage la pilule du lendemain si une grossesse n'est pas souhaitée.",
+        wo: "Su préservatif bi feccee walla glissé, woolu bu gaaw ngir seetal ndax traitement post-exposition VIH war na (bu gën a gaaw : bu baax ci 24 waxtu, au plus tard ci 72 waxtu), te xalaat pilule du lendemain su ëmb doonul li nga bëgg.",
       },
       {
         type: 'text',
@@ -12378,8 +12382,8 @@ const BASE_ARTICLES: Article[] = [
       },
       {
         type: 'text',
-        fr: "Il existe deux options : le lévonorgestrel, à prendre dans les 72 heures après le rapport, et l'ulipristal, efficace jusqu'à 120 heures. Dans les deux cas, le principe est le même : plus elle est prise tôt, plus elle est efficace. N'attends pas.",
-        wo: "Ñaari options am nañu : lévonorgestrel, buñ jël ci 72 waxtu ginnaaw séy bi, ak ulipristal, efficace ba 120 waxtu. Ci ñaar yi, njëlbeen bi bokk na : su ko gën a jël gaaw, la gën a efficace. Bul xaar.",
+        fr: "Il existe deux options : le lévonorgestrel, surtout efficace dans les 72 heures après le rapport (il peut encore être pris jusqu'à 5 jours, mais il marche moins bien), et l'ulipristal, efficace jusqu'à 120 heures (5 jours) et plus efficace que le lévonorgestrel entre 3 et 5 jours. Dans les deux cas, le principe est le même : plus elle est prise tôt, plus elle est efficace. N'attends pas.",
+        wo: "Ñaari options am nañu : lévonorgestrel, bu gën a efficace ci 72 waxtu ginnaaw séy bi (mën nañu ko jël ba 5 fan, waaye dafay gën a néew doole), ak ulipristal, efficace ba 120 waxtu (5 fan) te gën a efficace ci lévonorgestrel diggante 3 ak 5 fan. Ci ñaar yi, njëlbeen bi bokk na : su ko gën a jël gaaw, la gën a efficace. Bul xaar.",
       },
       {
         type: 'heading',
@@ -12388,8 +12392,8 @@ const BASE_ARTICLES: Article[] = [
       },
       {
         type: 'text',
-        fr: "L'efficacité varie de 58 à 95% selon le délai entre le rapport et la prise. Ce n'est donc pas garanti à 100% : si tes règles n'arrivent pas dans les jours qui suivent, fais un test de grossesse pour en avoir le cœur net. Une alternative encore plus efficace, si tu peux y accéder rapidement, est la pose d'un stérilet au cuivre dans les jours suivant le rapport.",
-        wo: "Efficacité bi dafay wuute li dale 58 ba 95% ci lu dëppóo ak délai diggante séy bi ak jël bi. Du garanti 100% : su say règles ñëwul ci fan yiy topp, def test de grossesse ngir xam bu wóor. Beneen alternative bu gën a efficace, su nga ko mën a ame gaaw, mooy teg stérilet cuivre ci fan yiy topp séy bi.",
+        fr: "Prise à temps, elle évite la grande majorité des grossesses : selon l'OMS, environ 1 à 2 femmes sur 100 tombent quand même enceintes, et le risque augmente quand on attend. Ce n'est donc pas garanti à 100% : si tes règles n'arrivent pas dans les jours qui suivent, fais un test de grossesse pour en avoir le cœur net. Une alternative encore plus efficace, si tu peux y accéder rapidement, est la pose d'un stérilet au cuivre dans les jours suivant le rapport.",
+        wo: "Su ñu ko jëlee ci waxtu, dafay tere li ëpp ci ëmb yi : ci OMS, lu tollu ci 1 ba 2 jigéen ci 100 dañuy ëmb rekk, te risque bi dafay yokku su ñu xaaree. Du garanti 100% : su say règles ñëwul ci fan yiy topp, def test de grossesse ngir xam bu wóor. Beneen alternative bu gën a efficace, su nga ko mën a ame gaaw, mooy teg stérilet cuivre ci fan yiy topp séy bi.",
       },
       {
         type: 'heading',
@@ -13821,9 +13825,9 @@ const BASE_ARTICLES: Article[] = [
     title: 'Le frottis : le dépistage qui protège du cancer du col',
     titleWo: 'Frottis bi : dépistage buy aar cancer col bi',
     description:
-      "Un examen rapide, recommandé dès 25 ans, qui détecte tôt ce qui pourrait évoluer vers un cancer du col de l'utérus : quand le faire et comment se préparer.",
+      "Un examen rapide, recommandé dès 30 ans (25 ans en cas de VIH), qui détecte tôt ce qui pourrait évoluer vers un cancer du col de l'utérus : quand le faire et comment se préparer.",
     descriptionWo:
-      "Examen bu gaaw, buñ digal li dale 25 at, buy gis bu gaaw lu mën a doon cancer col utérus bi : kañ ngay ko def ak ni ngay waajal.",
+      "Examen bu gaaw, buñ digal li dale 30 at (25 at su am VIH), buy gis bu gaaw lu mën a doon cancer col utérus bi : kañ ngay ko def ak ni ngay waajal.",
     stage: 'young',
     audio: true,
     readTime: '9 min',
@@ -13855,8 +13859,8 @@ const BASE_ARTICLES: Article[] = [
       },
       {
         type: 'text',
-        fr: "Il est recommandé à partir de 25 ans, tous les 3 ans dans un premier temps, puis remplacé par un test HPV (sur le même prélèvement) tous les 5 ans jusqu'à 65 ans. Même vaccinée contre le HPV, le suivi régulier par frottis reste important — le vaccin ne protège pas contre tous les types du virus.",
-        wo: "Ñu koy digal li dale ci 25 at, ci 3 at bu nekk ci njëkk, gën na ñu koy wuutu ak test HPV (ci benn prélèvement bi) ci 5 at bu nekk ba 65 at. Doonte nga vaccinéwoon ci HPV, suivi bu sax ak frottis am na solo — vaccin bi aarul ci xeet virus yépp.",
+        fr: "L'OMS recommande de commencer à 30 ans (25 ans pour les femmes vivant avec le VIH). Le test de référence est désormais le test HPV, tous les 5 à 10 ans (3 à 5 ans en cas de VIH) ; là où il n'est pas encore disponible, le frottis ou l'IVA se font tous les 3 ans. Après 50 ans, le dépistage peut s'arrêter après deux résultats normaux consécutifs. Même vaccinée contre le HPV, le suivi régulier par frottis reste important — le vaccin ne protège pas contre tous les types du virus.",
+        wo: "OMS dafay digal ñu tàmbali ci 30 at (25 at ngir jigéen ñi dund ak VIH). Test bu gën mooy test HPV, 5 ba 10 at yu nekk (3 ba 5 at su am VIH) ; fu mu amagul, frottis walla IVA 3 at yu nekk. Ginnaaw 50 at, mën nañu ko taxawal ginnaaw ñaari résultat yu baax yu toppante. Doonte nga vaccinéwoon ci HPV, suivi bu sax ak frottis am na solo — vaccin bi aarul ci xeet virus yépp.",
       },
       {
         type: 'heading',
@@ -15353,12 +15357,12 @@ function buildArticleExtras(article: Article): ArticleSection[] {
 				list(
 					[
 						'18-24 ans : vaccination HPV si non déjà faite, dépistage IST selon activité sexuelle, suivi gynécologique de base.',
-						'25-39 ans : frottis ou test HPV régulier, suivi contraceptif ou de fertilité selon le projet de vie.',
+						'25-39 ans : dépistage du col dès 30 ans (dès 25 ans si tu vis avec le VIH), suivi contraceptif ou de fertilité selon le projet de vie.',
 						'40 ans et plus : suivi renforcé (tension, poids, examen des seins), attention aux premiers signes de la périménopause.',
 					],
 					[
 						'18-24 at : vaccination HPV su amagul, saytu IST selon activité sexuelle, suivi gynécologique bu njëkk.',
-						'25-39 at : frottis walla test HPV bu sax, suivi contraceptif walla fertilité selon projet de dund.',
+						'25-39 at : dépistage col li dale 30 at (li dale 25 at su nga dund ak VIH), suivi contraceptif walla fertilité selon projet de dund.',
 						'40 at ak lu ëpp : suivi bu doole (tension, tolluwaay, seetu wën), gëstu firnde yu njëkk yu périménopause.',
 					]
 				),

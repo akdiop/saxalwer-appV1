@@ -299,7 +299,7 @@ export const FICHE_HIGHLIGHTS: FicheHighlight[] = [
 		points: [
 			{ icon: 'hand-left-outline', text: "Autopalpation une fois par mois, quelques jours après les règles.", textWo: "Seetu sa bopp benn yoon ci weer, ay fan ginnaaw weer yi." },
 			{ icon: 'alert-circle-outline', text: 'Grosseur, changement de forme, rétraction du mamelon : à surveiller.', textWo: 'Yokkute, coppite ci forme, mamelon buy dugg ci biir : xool ko.' },
-			{ icon: 'calendar-outline', text: 'Mammographie de dépistage recommandée à partir de 40-50 ans selon les facteurs de risque.', textWo: 'Mammographie war na dale ci 40-50 at, ci li ko waral.' },
+			{ icon: 'calendar-outline', text: 'Mammographie de dépistage : tous les 2 ans entre 50 et 69 ans (OMS), plus tôt en cas d’antécédents familiaux.', textWo: 'Mammographie : 2 at yu nekk diggante 50 ak 69 at (OMS), balaa loolu su am antécédents ci njaboot.' },
 		],
 		retain: 'Un dépistage régulier, à tout âge, est le geste le plus protecteur qui existe.',
 		retainWo: 'Dépistage bu dëgëër, ci at bu nekk, mooy jëf bi gën a aar.',
