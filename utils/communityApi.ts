@@ -522,22 +522,30 @@ export const syncQueuedRoomMessages = async () => {
   await saveQueuedMessages(remaining);
 };
 
+/**
+ * Signale un message. Renvoie true si le serveur l'a masqué (3 signalements
+ * distincts : retour en attente de modération).
+ */
 export const reportMessage = async (
   messageId: string,
   userId: string,
   options: CommunityApiOptions = {}
-) => {
+): Promise<boolean> => {
   if (communityHasRemoteApi && !options.offline) {
     const token = await getAccessToken();
 
     if (token) {
       try {
-        await fetch(buildApiUrl(`/messages/${messageId}/report`), {
+        const response = await fetch(buildApiUrl(`/messages/${messageId}/report`), {
           method: 'POST',
           headers: buildAuthHeaders(token),
           body: JSON.stringify({ reason: 'inappropriate' }),
         });
-        return;
+        if (response.ok) {
+          const data = (await response.json()) as { hidden?: boolean };
+          return data.hidden === true;
+        }
+        return false;
       } catch {
         // Keep local fallback path below.
       }
@@ -546,6 +554,81 @@ export const reportMessage = async (
 
   const key = `saxalwer_reported_${messageId}`;
   await secureStorage.setItem(key, JSON.stringify({ reportedAt: Date.now(), userId }));
+  return false;
+};
+
+/** Session communautaire : audience et rôle de modératrice (serveur). */
+export const getCommunitySession = async (): Promise<{
+  audience: CommunityAudience | null;
+  isModerator: boolean;
+} | null> => {
+  if (!communityHasRemoteApi) {
+    return null;
+  }
+  const token = await getAccessToken();
+  if (!token) {
+    return null;
+  }
+  try {
+    const response = await fetch(buildApiUrl('/session'), { headers: buildAuthHeaders(token) });
+    if (!response.ok) {
+      return null;
+    }
+    const data = (await response.json()) as { audience?: string; isModerator?: boolean };
+    return {
+      audience: data.audience === 'adult' || data.audience === 'teen' ? data.audience : null,
+      isModerator: data.isModerator === true,
+    };
+  } catch {
+    return null;
+  }
+};
+
+/** Message en attente, tel que vu par une modératrice : jamais d'autrice. */
+export type ModerationItem = {
+  id: string;
+  roomId: string;
+  audience: string;
+  text: string;
+  isAnonymous: boolean;
+  timestamp: number;
+  reason: string | null;
+  reportCount: number;
+};
+
+export type ModerationAction = 'approve' | 'reject' | 'ban';
+
+/** File de modération (refusée par le serveur hors modératrices : 403). */
+export const loadModerationQueue = async (): Promise<ModerationItem[]> => {
+  const token = await getAccessToken();
+  if (!communityHasRemoteApi || !token) {
+    throw new CommunityApiError(401);
+  }
+  const response = await fetch(buildApiUrl('/moderation/queue'), { headers: buildAuthHeaders(token) });
+  if (!response.ok) {
+    throw new CommunityApiError(response.status);
+  }
+  const data = (await response.json()) as { messages?: ModerationItem[] };
+  return data.messages ?? [];
+};
+
+export const moderateMessage = async (
+  messageId: string,
+  action: ModerationAction,
+  reason = ''
+): Promise<void> => {
+  const token = await getAccessToken();
+  if (!communityHasRemoteApi || !token) {
+    throw new CommunityApiError(401);
+  }
+  const response = await fetch(buildApiUrl(`/moderation/messages/${messageId}/${action}`), {
+    method: 'POST',
+    headers: buildAuthHeaders(token),
+    body: JSON.stringify({ reason: reason.trim().slice(0, 160) }),
+  });
+  if (!response.ok) {
+    throw new CommunityApiError(response.status);
+  }
 };
 
 export const roomById = (roomId: string) => THEMATIC_ROOMS.find((room) => room.id === roomId);

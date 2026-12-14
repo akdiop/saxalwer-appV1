@@ -27,6 +27,7 @@ import {
   communityHasRemoteApi,
   ensureCommunityProfile,
   generateCommunityPseudonym,
+  getCommunitySession,
   loadRoomMessages,
   saveCommunityProfile,
 } from '../../utils/communityApi';
@@ -82,6 +83,8 @@ const TEXT = {
     localOnlyDesc:
       'Cette version conserve les échanges de communauté sur cet appareil.',
     suggestedForYou: 'Suggestions pour toi',
+    moderationLinkTitle: 'Modération des salons',
+    moderationLinkDesc: 'Messages en attente de validation.',
     openRoom: 'Ouvrir',
     similarProfiles: 'Profils similaires',
     ageLabel: 'Âge',
@@ -136,6 +139,9 @@ const TEXT = {
     localOnlyDesc:
       'Ci sumb bii, waxtaani mbootaay mi ci telefon bii lañuy des.',
     suggestedForYou: 'Li ñu la digal',
+    // Wolof à valider.
+    moderationLinkTitle: 'Saytu salon yi',
+    moderationLinkDesc: 'Bataaxal yu ngi xaar ñu leen nangu.',
     openRoom: 'Ubbi',
     similarProfiles: 'Profil yu mel ni yaw',
     ageLabel: 'At',
@@ -175,6 +181,25 @@ export default function CommunityRoomsScreen() {
   // inconnu -> salons ados uniquement ; adultes -> salons adultes uniquement.
   const audience = useCommunityAudience();
   const visibleRooms = useMemo(() => roomsForAudience(audience), [audience]);
+  // Accès à l'écran de modération : seulement si le serveur l'indique (les
+  // RPC de modération revérifient le rôle de toute façon).
+  const [isModerator, setIsModerator] = useState(false);
+  useEffect(() => {
+    let active = true;
+    if (isOffline) {
+      return undefined;
+    }
+    getCommunitySession()
+      .then((session) => {
+        if (active) {
+          setIsModerator(session?.isModerator === true);
+        }
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, [isOffline]);
   const visibleFollowedRooms = useMemo(
     () => followedRooms.filter((roomId) => isRoomAllowed(roomId, audience)),
     [audience, followedRooms]
@@ -402,6 +427,22 @@ export default function CommunityRoomsScreen() {
               style={styles.syncNotice}
               liveRegion={isOffline}
             />
+          ) : null}
+
+          {isModerator ? (
+            <Pressable
+              onPress={() => router.push('/communaute/moderation' as never)}
+              accessibilityRole="button"
+              accessibilityLabel={copy.moderationLinkTitle}
+            >
+              <NoticeCard
+                title={copy.moderationLinkTitle}
+                description={copy.moderationLinkDesc}
+                iconName="shield-checkmark-outline"
+                accentColor={COMMUNITY_COLORS.deepGreen}
+                style={styles.syncNotice}
+              />
+            </Pressable>
           ) : null}
 
           <Text style={styles.thematicTitle}>{copy.thematic}</Text>

@@ -22,6 +22,11 @@ export type CommunityMessage = {
   isAnonymous: boolean;
   /** Renseigné par le serveur : message de l'utilisatrice courante. */
   isOwn?: boolean;
+  /**
+   * Modération côté serveur : 'pending' = en attente de validation, visible
+   * de l'autrice seule (salon ados, contact détecté ou message signalé).
+   */
+  moderation?: 'pending' | 'approved';
   syncStatus?: 'synced' | 'pending' | 'local-only';
 };
 

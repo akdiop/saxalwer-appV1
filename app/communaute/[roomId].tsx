@@ -70,6 +70,7 @@ const TEXT = {
     pendingQueueTitle: 'Synchronisation à reprendre',
     syncing: 'Synchronisation en cours...',
     pendingLabel: 'En attente de sync',
+    moderationPendingLabel: 'En attente de validation',
     localLabel: 'Local seulement',
     starterTitle: 'Sujets pour commencer',
     safetyRules: [
@@ -116,6 +117,8 @@ const TEXT = {
     pendingQueueTitle: 'Yónne yi war nañu dellu',
     syncing: 'Mu ngi yónne...',
     pendingLabel: 'Mu ngi xaar ngir yónne',
+    // Wolof à valider.
+    moderationPendingLabel: 'Mu ngi xaar ñu ko nangu',
     localLabel: 'Ci telefon bi rekk',
     starterTitle: 'Ay mbir ngir tàmbali',
     safetyRules: [
@@ -493,7 +496,11 @@ export default function CommunityRoomScreen() {
     }
 
     try {
-      await reportMessage(messageId, userId, { offline: isOffline });
+      const hidden = await reportMessage(messageId, userId, { offline: isOffline });
+      if (hidden) {
+        // 3 signalements : retiré par le serveur, en attente de modération.
+        setMessages((prev) => prev.filter((message) => message.id !== messageId));
+      }
       setReportingMessageId(null);
       if (oralMode) {
         speak(copy.reportDone);
@@ -655,6 +662,8 @@ export default function CommunityRoomScreen() {
                 const isOwn = message.isOwn ?? message.userId === userId;
                 const isPending = message.syncStatus === 'pending';
                 const isLocalOnly = message.syncStatus === 'local-only';
+                // En attente de modération : seule l'autrice le reçoit du serveur.
+                const isAwaitingModeration = message.moderation === 'pending';
 
                 return (
                   <View key={message.id} style={[styles.messageWrap, isOwn && styles.messageWrapOwn]}>
@@ -707,6 +716,14 @@ export default function CommunityRoomScreen() {
                           <View style={[styles.messageStatusPill, isOwn && styles.messageStatusPillOwn]}>
                             <Text style={[styles.messageStatusText, isOwn && styles.messageStatusTextOwn]}>
                               {copy.pendingLabel}
+                            </Text>
+                          </View>
+                        ) : null}
+
+                        {isAwaitingModeration ? (
+                          <View style={[styles.messageStatusPill, isOwn && styles.messageStatusPillOwn]}>
+                            <Text style={[styles.messageStatusText, isOwn && styles.messageStatusTextOwn]}>
+                              {copy.moderationPendingLabel}
                             </Text>
                           </View>
                         ) : null}
