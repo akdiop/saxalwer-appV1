@@ -8,11 +8,18 @@
 // et ne renvoient jamais participant_key ni user_id : l'identifiant d'autrice
 // est dérivé par salon (ou par message s'il est anonyme).
 //
+// Modération : les messages des salons ados, et ceux qui proposent un
+// contact hors application (filtre _shared/contactFilter.ts, refait par la
+// base), attendent une validation ; seule l'autrice les voit, avec le statut
+// 'pending'. Routes /moderation/* : réservées aux modératrices inscrites
+// (vérifié par les RPC), sans jamais renvoyer l'identité d'une autrice.
+//
 // verify_jwt : ACTIVÉ (une session Supabase, même anonyme, est requise).
 
 import { corsHeaders } from '../_shared/cors.ts';
 import { getCallerUserId } from '../_shared/auth.ts';
 import { checkRateLimit, hashedIpKey } from '../_shared/rateLimit.ts';
+import { detectContact } from '../_shared/contactFilter.ts';
 
 declare const Deno: {
   env: {
@@ -126,6 +133,18 @@ type MessageRow = {
   anonymous: boolean;
   sent_at: string;
   is_own: boolean;
+  status: string;
+};
+
+type QueueRow = {
+  message_id: string;
+  room_id: string;
+  room_audience: string;
+  body: string;
+  anonymous: boolean;
+  sent_at: string;
+  hold_reason: string | null;
+  report_count: number;
 };
 
 // Réponse au client : userId = identifiant d'autrice propre au salon (sert
@@ -139,6 +158,8 @@ const toClientMessage = (row: MessageRow, roomId: string) => ({
   timestamp: new Date(String(row.sent_at)).getTime(),
   isAnonymous: Boolean(row.anonymous),
   isOwn: Boolean(row.is_own),
+  // 'pending' : visible de l'autrice seule, en attente de validation.
+  moderation: row.status === 'pending' ? 'pending' : 'approved',
   syncStatus: 'synced',
 });
 
@@ -146,9 +167,14 @@ const getSession = async (userId: string) => {
   const rows = (await rpc('community_session', { p_user_id: userId })) as {
     audience: string;
     rooms: string[];
+    is_moderator: boolean;
   }[];
-  const session = rows[0] ?? { audience: 'teen', rooms: [] };
-  return json({ audience: session.audience, rooms: session.rooms ?? [] });
+  const session = rows[0] ?? { audience: 'teen', rooms: [], is_moderator: false };
+  return json({
+    audience: session.audience,
+    rooms: session.rooms ?? [],
+    isModerator: Boolean(session.is_moderator),
+  });
 };
 
 const setAgeRange = async (request: Request, userId: string) => {
@@ -192,6 +218,9 @@ const createMessage = async (request: Request, userId: string, roomId: string) =
     p_room_id: roomId,
     p_text: text,
     p_is_anonymous: isAnonymous,
+    // Indice seulement : la base refait la détection et ne peut que
+    // durcir (mise en attente), jamais publier.
+    p_contact_hint: detectContact(text) !== null,
   })) as MessageRow[];
 
   return json({ message: rows[0] ? toClientMessage(rows[0], roomId) : null }, 201);
@@ -217,12 +246,52 @@ const reportMessage = async (request: Request, userId: string, messageId: string
   const body = await readJsonBody(request);
   const reason =
     typeof body.reason === 'string' ? body.reason.trim().slice(0, MAX_REASON_LENGTH) : 'inappropriate';
-  await rpc('community_report_message', {
+  const status = await rpc('community_report_message', {
     p_user_id: userId,
     p_message_id: messageId,
     p_reason: reason || 'inappropriate',
   });
-  return json({ ok: true });
+  // hidden : 3 signalements distincts, message retiré en attente de revue.
+  return json({ ok: true, hidden: status === 'pending' });
+};
+
+// --- Modération (RPC : modératrice vérifiée côté base) ----------------------
+
+const getModerationQueue = async (moderatorId: string) => {
+  const rows = (await rpc('community_moderation_queue', { p_moderator_id: moderatorId, p_limit: 50 })) as QueueRow[];
+  return json({
+    messages: rows.map((row) => ({
+      id: String(row.message_id),
+      roomId: String(row.room_id),
+      audience: String(row.room_audience),
+      text: String(row.body),
+      isAnonymous: Boolean(row.anonymous),
+      timestamp: new Date(String(row.sent_at)).getTime(),
+      reason: row.hold_reason ?? null,
+      reportCount: Number(row.report_count ?? 0),
+    })),
+  });
+};
+
+const moderate = async (request: Request, moderatorId: string, messageId: string, action: string) => {
+  if (!UUID_PATTERN.test(messageId)) {
+    return json({ error: 'invalid_message' }, 400);
+  }
+  if (action === 'approve') {
+    await rpc('community_approve_message', { p_moderator_id: moderatorId, p_message_id: messageId });
+    return json({ ok: true });
+  }
+  const body = await readJsonBody(request);
+  const reason = typeof body.reason === 'string' ? body.reason.trim().slice(0, MAX_REASON_LENGTH) : '';
+  if (action === 'reject') {
+    await rpc('community_reject_message', { p_moderator_id: moderatorId, p_message_id: messageId, p_reason: reason });
+    return json({ ok: true });
+  }
+  if (action === 'ban') {
+    await rpc('community_ban_author', { p_moderator_id: moderatorId, p_message_id: messageId, p_reason: reason });
+    return json({ ok: true });
+  }
+  return json({ error: 'not_found' }, 404);
 };
 
 Deno.serve(async (request) => {
@@ -270,6 +339,15 @@ Deno.serve(async (request) => {
 
     if (request.method === 'POST' && route[0] === 'messages' && route[2] === 'report' && route.length === 3) {
       return await reportMessage(request, callerUserId, route[1] ?? '');
+    }
+
+    if (request.method === 'GET' && route[0] === 'moderation' && route[1] === 'queue' && route.length === 2) {
+      return await getModerationQueue(callerUserId);
+    }
+
+    // POST /moderation/messages/:id/(approve|reject|ban)
+    if (request.method === 'POST' && route[0] === 'moderation' && route[1] === 'messages' && route.length === 4) {
+      return await moderate(request, callerUserId, route[2] ?? '', route[3] ?? '');
     }
 
     return json({ error: 'not_found' }, 404);
