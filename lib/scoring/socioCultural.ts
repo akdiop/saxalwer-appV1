@@ -131,18 +131,18 @@ export function computeSocioCultural(
   const explanation =
     tier === 'tres-prudent'
       ? wo
-        ? "Xew-xew bu am solo lool : mode nëbbu ak tur yu wóor ñu leen artu, ak baat bu néewaal ak suf-sellal bu bare."
+        ? "Dund gu nëbbu lool : digal nañu mode nëbbu bi ak tur yu dul feeñal dara, ak anam gu teey ak sutura gu bari."
         : "Contexte très sensible : le mode discret et les titres neutres sont conseillés, avec un ton mesuré et beaucoup de confidentialité."
       : tier === 'prudent'
         ? wo
-          ? "Xew-xew bu am solo : dañuy jubluji ci nëbbu ak baat bu baax, te du ñu la dugal dara ci kaw."
+          ? "Dund gu nëbbu : nu ngi jiital sutura ak anam gu yërmande, te duñu la sëkk dara."
           : "Contexte sensible : on privilégie la discrétion et un ton bienveillant, sans rien imposer."
         : tier === 'modere'
           ? wo
-            ? "Xew-xew wu diggante : ndimbal bu leer te baax, nëbbu ci ndigël boo ko soxlaa."
+            ? "Dund gu diggante : ndimbal gu leer te yërmande, ak sutura su ko soxlaa."
             : "Contexte intermédiaire : accompagnement clair et bienveillant, discrétion disponible si besoin."
           : wo
-            ? "Xew-xew wu ubbeeku : mën nga jot jataay yépp ci mbóoloo, ak baat bu ñu jege te tàng."
+            ? "Dund gu ubbeeku : mën nga dugg ci xibaar yépp, ak anam gu jege te tàng."
             : "Contexte ouvert : tu peux accéder librement aux contenus, avec un ton proche et chaleureux.";
 
   return {

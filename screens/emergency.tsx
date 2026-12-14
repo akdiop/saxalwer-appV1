@@ -29,49 +29,49 @@ type Contact = { name: string; nameWo: string; number: string; tel: string; desc
 const CONTACTS: Contact[] = [
   {
     name: 'SAMU National',
-    nameWo: 'SAMU',
+    nameWo: 'SAMU National',
     number: '1515',
     tel: 'tel:1515',
     descFr: 'Urgences médicales, transport médicalisé.',
-    descWo: 'Jamp ci wér-gu-yaram, yóbbu ci loppitaan.',
+    descWo: 'Lu jamp ci wàllu wér-gu-yaram, yóbbu ci opitaal ak oto bu am jumtukaayi paj.',
   },
   {
     name: 'Sapeurs-pompiers',
-    nameWo: 'Sapëur-pompier',
+    nameWo: 'Sapeurs-pompiers',
     number: '18',
     tel: 'tel:18',
     descFr: 'Incendies, accidents, inondations, secours aux victimes.',
-    descWo: 'Safara, aksida, ndox mu bari, dimbali ñi gaañu.',
+    descWo: 'Safara, aksidan, mbënn, dimbali ñi gaañu.',
   },
   {
     name: 'Police secours',
-    nameWo: 'Police',
+    nameWo: 'Police secours (alkaati)',
     number: '17',
     tel: 'tel:17',
     descFr: 'Agressions, vols, danger immédiat.',
-    descWo: 'Song, sàcc, njàqare ci saa si.',
+    descWo: 'Song, sàcc, musiba ci saa si.',
   },
   {
     name: 'Gendarmerie nationale',
-    nameWo: 'Gendarmerie',
+    nameWo: 'Gendarmerie nationale',
     number: '123',
     tel: 'tel:123',
     descFr: 'Appel gratuit. Aussi : 800 00 20 20. Zones rurales et périurbaines.',
-    descWo: 'Woote bu amul fay. Itam : 800 00 20 20. Ci àll yi ak ci wetu dëkk yu mag yi.',
+    descWo: 'Woote bu dul fay. Itam : 800 00 20 20. Ci àll bi ak ci wetu dëkk yu mag yi.',
   },
   {
     name: 'Allô 116 — violences',
-    nameWo: 'Allô 116 — fitna',
+    nameWo: 'Allô 116 : fitna (violences)',
     number: '116',
     tel: 'tel:116',
     descFr: 'Écoute et orientation des femmes et des jeunes victimes de violences. Aussi pour un enfant en danger. Gratuit.',
-    descWo: 'Déglu ak jubbanti jigéen ñi ak ndaw ñi ñu def fitna. Itam ngir xale bu nekk ci njàqare. Amul fay.',
+    descWo: 'Déglu ak jubbal jigéen ñi ak ndaw ñi ñu def fitna. Itam ngir xale bu nekk ci musiba. Du fey dara.',
   },
 ];
 
 const CALL_TIPS = {
   fr: ['Ton nom', 'Ta localisation exacte', 'Ce qui se passe', 'L’état des personnes concernées', 'Un numéro pour te rappeler'],
-  wo: ['Sa tur', 'Fu nga nekk, bu leer', 'Li xew', 'Ni ñi ci nekk tollu', 'Benn limu telefon ngir ñu woo la'],
+  wo: ['Sa tur', 'Fi nga nekk, bu leer', 'Li xew', 'Ni ñi ci laalu tollu', 'Ab nimero ngir ñu man laa woowaat'],
 };
 
 function ContactCard({ contact, wo, onCall }: { contact: Contact; wo: boolean; onCall: (tel: string) => Promise<void> }) {
@@ -107,7 +107,7 @@ export default function EmergencyScreen() {
     if (!supported) {
       notify(
         'SaxalWér',
-        wo ? 'Manul ubbi woote bi ci appareil bii.' : "Impossible de lancer l'appel sur cet appareil."
+        wo ? 'Mënunu woo ci telefon bii.' : "Impossible de lancer l'appel sur cet appareil."
       );
       return;
     }
@@ -119,12 +119,12 @@ export default function EmergencyScreen() {
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <ScreenHeader
-          title={wo ? 'Ndimbal bu gaaw' : 'Consulter sans attendre'}
-          subtitle={wo ? 'Jamp ci Senegaal' : 'Urgence Sénégal'}
+          title={wo ? 'Seeti doktoor te bañ a xaar' : 'Consulter sans attendre'}
+          subtitle={wo ? 'Lu jamp ci Senegaal' : 'Urgence Sénégal'}
         />
         <Text style={styles.subtitle}>
           {wo
-            ? 'Su la yaram jaaxalee walla mbir mu metti amee, demal ci structure de santé bu gëna jege walla wooteel numéro urgence.'
+            ? 'Su fekkee musiba la ci saa si walla ab màndarga bu la jaaxal, demal ci bérébu faju bi la gën a jege walla woo ab nimero bu jamp.'
             : 'En cas de danger immédiat ou de symptôme inquiétant, rends-toi dans la structure de santé la plus proche ou appelle un numéro d’urgence.'}
         </Text>
 
@@ -132,7 +132,7 @@ export default function EmergencyScreen() {
           <Feather name="alert-triangle" size={20} color={COLORS.red} />
           <Text style={styles.noticeText}>
             {wo
-              ? 'SaxalWér dafay jox xibaar ak jubluwaay. App bi du wuutu benn xayma ak doktoor.'
+              ? 'SaxalWér day xamle te jubbal. App bi du wuutu consultation.'
               : 'SaxalWér fournit une information éducative et une orientation. L’application ne remplace pas une consultation médicale.'}
           </Text>
         </View>
@@ -142,22 +142,22 @@ export default function EmergencyScreen() {
         ))}
 
         <View style={styles.infoCard}>
-          <Text style={styles.infoTitle}>{wo ? 'Bu ngay woo, wax' : 'Quand tu appelles, dis'}</Text>
+          <Text style={styles.infoTitle}>{wo ? 'Bu ngay woo, waxal' : 'Quand tu appelles, dis'}</Text>
           {(wo ? CALL_TIPS.wo : CALL_TIPS.fr).map((tip) => (
             <Text key={tip} style={styles.infoText}>• {tip}</Text>
           ))}
         </View>
 
         <View style={styles.infoCard}>
-          <Text style={styles.infoTitle}>{wo ? 'Foo mën a dem' : 'Où consulter'}</Text>
+          <Text style={styles.infoTitle}>{wo ? 'Fu ngay seeti doktoor' : 'Où consulter'}</Text>
           <Text style={styles.infoText}>
             {wo
-              ? 'Hôpital yi, centre de santé yi, poste de santé yi, maternité yi ak bérab gynécologie yi ci Senegaal.'
+              ? 'Opitaal yi, centre de santé yi, poste de santé yi, maternité yi ak service gynécologie yi ci Senegaal.'
               : 'Hôpitaux, centres de santé, postes de santé, maternités et services gynécologiques au Sénégal.'}
           </Text>
           <Pressable style={styles.secondaryButton} onPress={() => router.push('/carte' as never)}>
             <Feather name="map-pin" size={16} color={COLORS.deepGreen} />
-            <Text style={styles.secondaryButtonText}>{wo ? 'Xool centres yi' : 'Voir les centres de santé'}</Text>
+            <Text style={styles.secondaryButtonText}>{wo ? 'Xool bérébi faju yi' : 'Voir les centres de santé'}</Text>
           </Pressable>
         </View>
       </ScrollView>

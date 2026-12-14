@@ -40,12 +40,12 @@ export default function TutorialScreen() {
 
   const nextLabel = useMemo(() => {
     if (currentStep === totalSteps - 1) {
-      return language === 'wo' ? 'Jeex' : 'Terminer';
+      return language === 'wo' ? 'Jeexal' : 'Terminer';
     }
-    return language === 'wo' ? 'Bi ci topp' : 'Suivant';
+    return language === 'wo' ? 'Ci topp' : 'Suivant';
   }, [currentStep, language, totalSteps]);
 
-  const skipLabel = language === 'wo' ? 'Génn' : 'Passer';
+  const skipLabel = language === 'wo' ? 'Tëb' : 'Passer';
 
   useEffect(() => {
     speakTutorialStep(oralMode, title, description);
@@ -135,24 +135,24 @@ export default function TutorialScreen() {
           </View>
 
           <Text style={styles.completionTitle}>
-            {language === 'wo' ? 'Pare nga!' : 'Tu es prête !'}
+            {language === 'wo' ? 'Pare nga !' : 'Tu es prête !'}
           </Text>
           <Text style={styles.completionText}>
             {language === 'wo'
-              ? 'Léegi xam nga naka ngay jëfandikoo SaxalWér. Seet ci sa bopp, laajal sa laaj yi, te bul ragal — ñu nekk fi ngir la.'
+              ? 'Léegi xam nga ni ngay jëfandikoo SaxalWér. Xoolal ci sa ndànk, laajal say laaj, te bul xaar-xaarlu mukk — nu ngi fi ngir yaw.'
               : "Maintenant tu sais comment utiliser SaxalWér. Explore à ton rythme, pose tes questions, et n'hésite jamais — nous sommes là pour toi."}
           </Text>
 
           <Pressable style={styles.primaryCompletionButton} onPress={finishTutorial}>
             <Ionicons name="sparkles-outline" size={16} color={colors.beige} />
             <Text style={styles.primaryCompletionText}>
-              {language === 'wo' ? 'Tambali sama yoon' : 'Commencer mon parcours'}
+              {language === 'wo' ? 'Tàmbali sama yoon' : 'Commencer mon parcours'}
             </Text>
           </Pressable>
 
           <Pressable onPress={resetTutorial} style={styles.secondaryCompletionButton}>
             <Text style={styles.secondaryCompletionText}>
-              {language === 'wo' ? 'Déllu ci tutoriel bi' : 'Revoir le tutoriel'}
+              {language === 'wo' ? 'Xoolaat njàngale bi' : 'Revoir le tutoriel'}
             </Text>
           </Pressable>
 

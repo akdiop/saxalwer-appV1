@@ -88,7 +88,7 @@ export const NOT_ALONE_TOPICS: NotAloneTopic[] = [
     messageFr:
       'La douleur pendant les rapports n’est pas un devoir à supporter. C’est une raison de consulter, et beaucoup de femmes vivent la même chose sans oser le dire.',
     messageWo:
-      'Metit ci séy du lu ñu war a muñ. Sabab la ngir dem consulter, te jigéen yu bare am nañu loolu te ñemewuñu ko wax.',
+      'Metit ci séy du lu ñu war a muñ. Sabab la ngir dem consulter, te jigéen ñu bare am nañu loolu te ñemewuñu ko wax.',
     tag: 'Sexualité',
   },
 ];

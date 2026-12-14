@@ -201,45 +201,45 @@ export function getSensitiveChatFollowUpOptions(
   if (signals.needsNeutralWords || signals.prefersDiscretion) {
     options.push({
       fr: 'Je préfère des mots neutres',
-      wo: 'Begg naa wax yu dal',
+      wo: 'Dama gën a bëgg baat yu dal',
     });
   }
 
   if (signals.needsConsultationPrep) {
     options.push({
       fr: 'Préparer ce que je peux dire',
-      wo: 'Waajal li ma men a wax',
+      wo: 'Waajal li ma mën a wax',
     });
   }
 
   if (signals.needsRightsInfo) {
     options.push({
       fr: 'Comprendre mes marges de décision',
-      wo: 'Xam sama marges de decision',
+      wo: 'Xam li ma mën a dogal',
     });
   }
 
   if (signals.needsAffordableCare) {
     options.push({
       fr: 'Chercher un lieu plus accessible',
-      wo: 'Seet berab bu gëna yomb',
+      wo: 'Wut ab bérab bu gën a yomb a dem',
     });
   } else if (signals.needsNearbyCare) {
     options.push({
       fr: 'Chercher un lieu plus proche',
-      wo: 'Seet berab bu gëna jege',
+      wo: 'Wut ab bérab bu gën a jege',
     });
   } else if (signals.prefersDiscretion) {
     options.push({
       fr: 'Chercher un lieu discret',
-      wo: 'Seet berab bu sutura',
+      wo: 'Wut ab bérab bu nëbbu',
     });
   }
 
   if (signals.needsReassurance) {
     options.push({
       fr: 'Avancer pas à pas',
-      wo: 'Dem ndank ndank',
+      wo: 'Dem ndànk-ndànk',
     });
   }
 
@@ -352,9 +352,9 @@ export function getSensitiveMapPresets(
     presets.push({
       id: 'discreet',
       labelFr: 'Plus discret',
-      labelWo: 'Gëna sutura',
+      labelWo: 'Gën a nëbbu',
       hintFr: 'Conseils et planning familial avec moins d exposition.',
-      hintWo: 'Conseils ak planning familial yu gëna sutura.',
+      hintWo: 'Digal ak yamale juddu (planning familial) te nit ñi duñu la gis lool.',
       type: 'ong',
       tags: ['Conseils', 'Planning familial'],
     });
@@ -364,9 +364,9 @@ export function getSensitiveMapPresets(
     presets.push({
       id: 'accessible',
       labelFr: 'Plus accessible',
-      labelWo: 'Gëna yomb',
+      labelWo: 'Gën a yomb',
       hintFr: 'Centres publics ou de premier recours a privilegier.',
-      hintWo: 'Centres publics walla premier recours yu nga man a jox solo.',
+      hintWo: 'Bérébi faju yu nguur walla yu njëkk yi ngay jiital.',
       type: 'public',
       tags: ['Planning familial'],
     });
@@ -376,9 +376,9 @@ export function getSensitiveMapPresets(
     presets.push({
       id: 'nearby',
       labelFr: 'Plus proche',
-      labelWo: 'Gëna jege',
+      labelWo: 'Gën a jege',
       hintFr: 'Lieux de proximite pour limiter le deplacement.',
-      hintWo: 'Berab yu jege ngir yombal deplacement bi.',
+      hintWo: 'Bérab yu jege ngir wàññi dem bi.',
       type: 'poste',
       tags: ['Consultations'],
     });
@@ -388,9 +388,9 @@ export function getSensitiveMapPresets(
     presets.push({
       id: 'prepare',
       labelFr: 'Premier echange',
-      labelWo: 'Wax ju njëkk',
+      labelWo: 'Waxtaan bu jëkk',
       hintFr: 'Consultations simples pour preparer une suite.',
-      hintWo: 'Consultations yu yomb ngir waajal laata beneen yoon.',
+      hintWo: 'Seetu yu yomb ngir waajal li ci topp.',
       type: null,
       tags: ['Consultations', 'Planning familial'],
     });

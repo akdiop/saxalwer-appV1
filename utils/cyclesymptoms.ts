@@ -20,17 +20,17 @@ export type SymptomDefinition = {
 };
 
 export const SYMPTOM_DEFINITIONS: SymptomDefinition[] = [
-	{ id: 'cramps', icon: 'stomach', labelFr: 'Crampes', labelWo: 'Metit bu jex', category: 'physical' },
-	{ id: 'back-pain', icon: 'human', labelFr: 'Mal de dos', labelWo: 'Metit gu gannaaw', category: 'physical' },
-	{ id: 'bloating', icon: 'balloon', labelFr: 'Ballonnements', labelWo: 'Biir buy fees', category: 'physical' },
-	{ id: 'breast-pain', icon: 'heart-outline', labelFr: 'Douleur aux seins', labelWo: 'Metit ci dënn', category: 'physical' },
-	{ id: 'headache', icon: 'head-outline', labelFr: 'Mal de tete', labelWo: 'Metit bu bopp', category: 'physical' },
-	{ id: 'fatigue', icon: 'sleep', labelFr: 'Fatigue', labelWo: 'Sonno', category: 'physical' },
-	{ id: 'nausea', icon: 'waves', labelFr: 'Nausees', labelWo: 'Mer', category: 'physical' },
-	{ id: 'acne', icon: 'face-woman-outline', labelFr: 'Acne', labelWo: 'Buttons', category: 'hormonal' },
-	{ id: 'cravings', icon: 'food-apple-outline', labelFr: 'Envies alimentaires', labelWo: 'Begg lekk', category: 'hormonal' },
-	{ id: 'insomnia', icon: 'weather-night', labelFr: 'Insomnie', labelWo: 'Nelawul', category: 'hormonal' },
-	{ id: 'mood-swings', icon: 'swap-horizontal-circle-outline', labelFr: 'Sautes d’humeur', labelWo: 'Xel buy soppeeku', category: 'emotional' },
+	{ id: 'cramps', icon: 'stomach', labelFr: 'Crampes', labelWo: 'Metitu biir', category: 'physical' },
+	{ id: 'back-pain', icon: 'human', labelFr: 'Mal de dos', labelWo: 'Metitu ginnaaw', category: 'physical' },
+	{ id: 'bloating', icon: 'balloon', labelFr: 'Ballonnements', labelWo: 'Biir buy fuuf', category: 'physical' },
+	{ id: 'breast-pain', icon: 'heart-outline', labelFr: 'Douleur aux seins', labelWo: 'Metitu ween', category: 'physical' },
+	{ id: 'headache', icon: 'head-outline', labelFr: 'Mal de tete', labelWo: 'Metitu bopp', category: 'physical' },
+	{ id: 'fatigue', icon: 'sleep', labelFr: 'Fatigue', labelWo: 'Sonn', category: 'physical' },
+	{ id: 'nausea', icon: 'waves', labelFr: 'Nausees', labelWo: 'Xel mu gaxx', category: 'physical' },
+	{ id: 'acne', icon: 'face-woman-outline', labelFr: 'Acne', labelWo: 'Bunt (acné)', category: 'hormonal' },
+	{ id: 'cravings', icon: 'food-apple-outline', labelFr: 'Envies alimentaires', labelWo: 'Bëgg-bëggu lekk', category: 'hormonal' },
+	{ id: 'insomnia', icon: 'weather-night', labelFr: 'Insomnie', labelWo: 'Mënul a nelaw', category: 'hormonal' },
+	{ id: 'mood-swings', icon: 'swap-horizontal-circle-outline', labelFr: 'Sautes d’humeur', labelWo: 'Nekkin buy soppeeku', category: 'emotional' },
 	{ id: 'irritability', icon: 'lightning-bolt-outline', labelFr: 'Irritabilite', labelWo: 'Mer bu gaaw', category: 'emotional' },
 ];
 
@@ -82,16 +82,16 @@ export function getPredictiveNotificationsForDay(cycleDay: number): PredictiveNo
 		return [
 			{
 				messageFr: 'Ton énergie peut être plus basse aujourd\'hui. Repose-toi si possible.',
-				messageWo: 'Sa doole man naa wacc tey. Noppalu bu fekkee ne man nga ko def.',
+				messageWo: 'Sa doole mën na gën a wàññeeku tey. Noppalul bu mënee.',
 				metaphorFr: 'Comme la terre après la pluie, ton corps se régénère.',
-				metaphorWo: 'Mel ni suuf su tawee, sa yaram dafa dellusi doole.',
+				metaphorWo: 'Ni suuf su taw ba noppi, sa yaram mi ngi yeesal boppam.',
 				symptomIds: ['cramps', 'fatigue', 'back-pain'],
 			},
 			{
 				messageFr: 'Hydrate-toi bien, cela peut soulager certaines sensations.',
-				messageWo: 'Naan ndox bu baax, loolu man naa yombal ay metit.',
+				messageWo: 'Naanal ndox bu doy, loolu mën na wàññi yenn metit.',
 				metaphorFr: 'L\'eau douce calme la chaleur du jour.',
-				metaphorWo: 'Ndox mu lewet day dolli dal ci bakan.',
+				metaphorWo: 'Ndox mu sedd dafay dalal tàngaayu bëccëg.',
 				symptomIds: ['headache', 'bloating'],
 			},
 		];
@@ -101,9 +101,9 @@ export function getPredictiveNotificationsForDay(cycleDay: number): PredictiveNo
 		return [
 			{
 				messageFr: 'Ta vitalité peut monter. Profite-en pour tes activités importantes.',
-				messageWo: 'Sa kàttan man naa yokku. Jariñ ko ngir sa liggeey yu am solo.',
+				messageWo: 'Sa doole mën na yokku. Jariñool ko ngir say mbir yu am solo.',
 				metaphorFr: 'Le soleil est au zénith, ton élan aussi.',
-				metaphorWo: 'Janta bi dafa ci kaw, sa doole itam dafa yokku.',
+				metaphorWo: 'Jant bi mi ngi ci digg asamaan, sa doole itam.',
 				symptomIds: ['acne', 'cravings', 'mood-swings'],
 			},
 		];
@@ -113,16 +113,16 @@ export function getPredictiveNotificationsForDay(cycleDay: number): PredictiveNo
 		return [
 			{
 				messageFr: 'Ton corps annonce peut-être un changement de phase. Sois douce avec toi.',
-				messageWo: 'Sa yaram man naa doon waajal beneen jamono. Defal sa bopp lu lewet.',
+				messageWo: 'Sa yaram mën na di xamle ne beneen jamono mi ngi ñëw. Lewetal sa bopp.',
 				metaphorFr: 'Le vent tourne avant la prochaine saison.',
-				metaphorWo: 'Ngelaw li day soppi bala jamono ji topp.',
+				metaphorWo: 'Ngelaw li dafay soppeeku balaa jamono ji ci topp.',
 				symptomIds: ['mood-swings', 'bloating', 'breast-pain', 'irritability'],
 			},
 			{
 				messageFr: 'Un peu de sommeil en plus peut faire une vraie différence aujourd\'hui.',
-				messageWo: 'Noppalu lu gën man naa la jariñ lool tey.',
+				messageWo: 'Ab nelaw bu yokku tuuti mën na soppi lu bare tey.',
 				metaphorFr: 'La nuit soigne ce que le jour fatigue.',
-				metaphorWo: 'Guddi day faj lu bëccëg sonal.',
+				metaphorWo: 'Guddi dafay faj li bëccëg sonal.',
 				symptomIds: ['fatigue', 'insomnia', 'headache'],
 			},
 		];
@@ -131,9 +131,9 @@ export function getPredictiveNotificationsForDay(cycleDay: number): PredictiveNo
 	return [
 		{
 			messageFr: 'Continue ton rythme, ton corps avance pas à pas.',
-			messageWo: 'Dëppoo ak sa doxalin, sa yaram dafay jëfandikoo ndank ndank.',
+			messageWo: 'Wéyal sa ndoxalin, sa yaram mi ngi dem ndànk-ndànk.',
 			metaphorFr: 'Le baobab grandit en silence, jour après jour.',
-			metaphorWo: 'Guy gi day mag ci jamm, bés bu nekk.',
+			metaphorWo: 'Guy gi dafay mag ci noflaay, bés ak bés.',
 			symptomIds: ['fatigue', 'headache'],
 		},
 	];

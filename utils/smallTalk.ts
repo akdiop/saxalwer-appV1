@@ -46,15 +46,15 @@ export const smallTalkReply = (kind: SmallTalk, wo: boolean, firstName?: string)
   switch (kind) {
     case 'greeting':
       return wo
-        ? `Salaam${name} ! Jàmm nga am ? Lan laa la mën a dimbali tey ? Mën nga ma wax sa laaj walla li nga yég, ci sutura.`
+        ? `Salaam${name} ! Naka nga def ? Wax ma li la indi tey : ab laaj, lu ngay yëg, walla ab mbir mu nga bëgg a xam. Lépp ci sutura lay des.`
         : `Bonjour${name} ! Comment vas-tu ? Dis-moi ce qui t'amène aujourd'hui : une question, quelque chose que tu ressens, ou un sujet que tu veux comprendre. Tout reste confidentiel.`;
     case 'thanks':
       return wo
-        ? 'Amul solo ! Su am beneen laaj, maa ngi fi.'
+        ? 'Ak bég ! Bu amee beneen laaj, maa ngi fi.'
         : "Avec plaisir ! Si tu as une autre question, je suis là.";
     case 'bye':
       return wo
-        ? 'Ba beneen yoon ! Topp sa bopp, te dellusil bés bu la neexee.'
+        ? 'Ba beneen yoon ! Toppatool sa bopp, te dellusil saa su la neexee.'
         : "À bientôt ! Prends soin de toi, et reviens quand tu veux.";
   }
 };

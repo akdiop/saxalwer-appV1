@@ -145,34 +145,34 @@ function ProfilContent() {
                   onPress={() => router.push('/parametres' as never)}
                   style={({ pressed }) => [styles.settingsButton, pressed && styles.pressedScale]}
                   accessibilityRole="button"
-                  accessibilityLabel={wo ? 'Ubbi paramet yi' : 'Ouvrir les paramètres'}
+                  accessibilityLabel={wo ? 'Ubbi Paramètres yi' : 'Ouvrir les paramètres'}
                 >
                   <Ionicons name="settings-outline" size={18} color={colors.white} />
                 </Pressable>
                 <View style={styles.securePill}>
                   <Ionicons name="shield-checkmark" size={12} color={colors.white} />
-                  <Text style={styles.securePillText}>{wo ? 'Waxtaan wu Aar' : 'Session Sécurisée'}</Text>
+                  <Text style={styles.securePillText}>{wo ? 'Jokkoo bu kaaraange am' : 'Session Sécurisée'}</Text>
                 </View>
               </View>
             </View>
 
             <Text style={styles.headerTitle}>{profileTitle}</Text>
-            <Text style={styles.headerSubtitle}>{wo ? 'Sa Bérab bu Sell' : 'Ton Sanctuaire Personnel'}</Text>
+            <Text style={styles.headerSubtitle}>{wo ? 'Sa bérab bu nëbbu' : 'Ton Sanctuaire Personnel'}</Text>
           </View>
 
           <View style={styles.section}>
             <View style={styles.grid2}>
               <ProfileStatCard
                 icon="leaf-outline"
-                title={wo ? 'Étape gu ngay dund' : 'Étape de vie'}
-                value={selectedAge || (wo ? 'Binduwul' : 'Non renseigné')}
+                title={wo ? 'Fi nga tollu ci sa dund' : 'Étape de vie'}
+                value={selectedAge || (wo ? 'Bindu ko' : 'Non renseigné')}
                 subtitle={wo ? 'Soppi' : 'Modifier'}
                 onPress={() => router.push('/onboarding/age' as never)}
               />
               <ProfileStatCard
                 icon="heart-outline"
-                title={wo ? 'Bànneex' : 'Favoris'}
-                value={wo ? `${favorites.length} xibaar` : `${favorites.length} articles`}
+                title={wo ? 'Li nga denc (favoris)' : 'Favoris'}
+                value={wo ? `${favorites.length} article` : `${favorites.length} articles`}
                 subtitle={wo ? 'Xool' : 'Voir'}
                 onPress={() => toggleWithAnimation(setFavoritesOpen, favoritesOpen)}
               />
@@ -183,15 +183,15 @@ function ProfilContent() {
             <View style={styles.grid2}>
               <ProfileStatCard
                 icon="fitness-outline"
-                title={wo ? 'Sa wer-gi-yaram' : 'Profil santé'}
+                title={wo ? 'Profil wér-gu-yaram' : 'Profil santé'}
                 value={userProfile.healthConditions[0] || (wo ? 'Amul' : 'Vide')}
                 subtitle={wo ? 'Soppi' : 'Modifier'}
                 onPress={() => router.push('/edit-profile' as never)}
               />
               <ProfileStatCard
                 icon="layers-outline"
-                title={wo ? 'Sa xew-xew' : 'Mon contexte'}
-                value={selectedNeeds[0] || (wo ? 'Feesalu ko' : 'Non rempli')}
+                title={wo ? 'Sama dund' : 'Mon contexte'}
+                value={selectedNeeds[0] || (wo ? 'Bindu ko' : 'Non rempli')}
                 subtitle={wo ? 'Xool' : 'Voir'}
                 onPress={() => router.push('/mon-contexte' as never)}
               />
@@ -204,7 +204,7 @@ function ProfilContent() {
               <View style={styles.singleCardWrap}>
                 <ProfileStatCard
                   icon="medical-outline"
-                  title={wo ? 'Wottu gatt gi' : 'Suivi grossesse'}
+                  title={wo ? 'Saytu ëmb' : 'Suivi grossesse'}
                   value={
                     userProfile.pregnancyStatus === 'pregnant'
                       ? wo
@@ -212,11 +212,11 @@ function ProfilContent() {
                         : `${userProfile.pregnancyWeeks || '?'} semaines`
                       : userProfile.pregnancyStatus === 'trying'
                         ? wo
-                          ? 'Dama seet doom'
+                          ? 'Yéeney ëmb'
                           : 'Projet de grossesse'
                         : userProfile.pregnancyStatus === 'difficulty'
                           ? wo
-                            ? 'Jafe-jafe ci am doom'
+                            ? 'Yoonu man a am doom (fertilité)'
                             : 'Parcours fertilité'
                           : userProfile.pregnancyStatus === 'postpartum'
                             ? wo
@@ -229,10 +229,10 @@ function ProfilContent() {
                   subtitle={
                     userProfile.pregnancyStatus === 'pregnant'
                       ? wo
-                        ? 'Xool sa wottu gatt gi, semaine ci semaine'
+                        ? 'Topp sa ëmb, ayubés ci ayubés'
                         : 'Suis ta grossesse, semaine après semaine'
                       : wo
-                        ? 'Bindal sa statut ak sa bés ci profil bi'
+                        ? 'Bindal sa mbir ak sa diirub ëmb ci profil bi'
                         : 'Ajoute ton statut et ton terme dans le profil'
                   }
                   onPress={() =>
@@ -247,21 +247,21 @@ function ProfilContent() {
             <View style={styles.grid2}>
               <ProfileStatCard
                 icon="stats-chart-outline"
-                title={wo ? 'Statistig yi' : 'Statistiques'}
+                title={wo ? 'Statistik yi' : 'Statistiques'}
                 value={`${trackingConsistency}%`}
                 subtitle={wo ? 'Wottu ci 30 fan' : 'Suivi sur 30 jours'}
                 onPress={() => router.push('/suivi' as never)}
               />
               <ProfileStatCard
                 icon="calendar-outline"
-                title={wo ? 'Kalandar' : 'Calendrier'}
+                title={wo ? 'Calendrier' : 'Calendrier'}
                 value={
                   upcomingReminderCount > 0
                     ? wo
-                      ? `${upcomingReminderCount} xalaatal`
+                      ? `${upcomingReminderCount} fàttali`
                       : `${upcomingReminderCount} rappel${upcomingReminderCount > 1 ? 's' : ''}`
                     : wo
-                      ? 'Amul xalaatal'
+                      ? 'Amul benn fàttali'
                       : 'Aucun rappel'
                 }
                 subtitle={wo ? 'Xool' : 'Voir'}
@@ -275,14 +275,14 @@ function ProfilContent() {
               <ProfileStatCard
                 icon="school-outline"
                 title={wo ? 'Xam-xam' : 'Connaissance'}
-                value={wo ? `${knowledgeScore} point` : `${knowledgeScore} points`}
-                subtitle={wo ? 'Njaaxum ak fiches' : 'Mythes & fiches'}
+                value={wo ? `${knowledgeScore} poñ` : `${knowledgeScore} points`}
+                subtitle={wo ? 'Mythes & fiches' : 'Mythes & fiches'}
                 onPress={() => router.push('/mythe-ou-realite' as never)}
               />
               <ProfileStatCard
                 icon="gift-outline"
-                title={wo ? 'Njariñ yi' : 'Récompenses'}
-                value={wo ? 'Bant bu ñuy defe' : 'Tirage au sort'}
+                title={wo ? 'Ay neexal (récompenses)' : 'Récompenses'}
+                value={wo ? 'Tegu (tirage au sort)' : 'Tirage au sort'}
                 subtitle={wo ? 'Kits, consultations, invitations' : "Kits, consultations, invitations"}
                 onPress={() => router.push('/fiches-educatives' as never)}
               />
@@ -294,7 +294,7 @@ function ProfilContent() {
               onPress={() => toggleWithAnimation(setFavoritesOpen, favoritesOpen)}
               style={styles.expandHeaderCard}
             >
-              <Text style={styles.expandTitle}>{wo ? 'Sama Bànneex' : 'Mes Favoris'}</Text>
+              <Text style={styles.expandTitle}>{wo ? 'Li ma denc (favoris)' : 'Mes Favoris'}</Text>
               <Animated.View style={{ transform: [{ rotate: rotateFromAnim(favChevron) }] }}>
                 <Ionicons name="chevron-down" size={18} color={colors.deepGreen} />
               </Animated.View>
@@ -306,7 +306,7 @@ function ProfilContent() {
                   <View style={styles.emptyWrap}>
                     <Ionicons name="bookmark-outline" size={20} color={colors.mutedSage} />
                     <Text style={styles.emptyText}>
-                      {wo ? 'Amul benn bànneex léegi.' : 'Aucun favori pour le moment.'}
+                      {wo ? 'Dencagulo dara.' : 'Aucun favori pour le moment.'}
                     </Text>
                   </View>
                 )}
@@ -326,7 +326,7 @@ function ProfilContent() {
                       onPress={() => toggleFavorite(article.id)}
                       style={styles.removeBtn}
                       accessibilityRole="button"
-                      accessibilityLabel={wo ? 'Dindi ci bànneex' : 'Retirer des favoris'}
+                      accessibilityLabel={wo ? 'Dindi ko ci li ma denc' : 'Retirer des favoris'}
                     >
                       <Ionicons name="close" size={16} color={colors.terracotta} />
                     </Pressable>
@@ -343,10 +343,10 @@ function ProfilContent() {
             >
               <View>
                 <Text style={styles.orientationTitle}>
-                  {wo ? 'Jubluwaay bu nëbbu' : 'Orientation sensible'}
+                  {wo ? 'Orientation sensible' : 'Orientation sensible'}
                 </Text>
                 <Text style={styles.orientationMeta}>
-                  {wo ? 'Xët:' : 'Niveau:'} {sensitiveOrientation.level ?? (wo ? 'Amul' : 'Non défini')}{' '}
+                  {wo ? 'Dayo :' : 'Niveau:'} {sensitiveOrientation.level ?? (wo ? 'Amul' : 'Non défini')}{' '}
                   · {Object.keys(sensitiveOrientation.answers).length}{' '}
                   {wo ? 'tontu' : 'réponses'}
                 </Text>
@@ -357,18 +357,18 @@ function ProfilContent() {
 
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>
-              {wo ? "Taariix jubluwaay yi" : "Historique d'orientation"}
+              {wo ? "Jubbal yi weesu" : "Historique d'orientation"}
             </Text>
             <OrientationHistory maxItems={5} />
           </View>
 
           <View style={styles.section}>
-            <Text style={styles.sectionTitle}>{wo ? 'Sama jiwu' : 'Mes graines'}</Text>
+            <Text style={styles.sectionTitle}>{wo ? 'Samay doomi jiwu (graines)' : 'Mes graines'}</Text>
             <View style={styles.groupCard}>
               <ProfileRowItem
                 icon="leaf-outline"
-                title={wo ? `${seeds.balance} jiwu · ${seeds.level.current.wo}` : `${seeds.balance} graines · niveau ${seeds.level.current.fr}`}
-                subtitle={wo ? 'Gis naka ngay am jiwu ak li ngay ci def' : 'Voir comment en gagner et les échanger'}
+                title={wo ? `${seeds.balance} doomi jiwu · ${seeds.level.current.wo}` : `${seeds.balance} graines · niveau ${seeds.level.current.fr}`}
+                subtitle={wo ? 'Gis naka ngay leen ame ak li nga leen man a weccee' : 'Voir comment en gagner et les échanger'}
                 onPress={() => router.push('/graines' as never)}
               />
             </View>
@@ -385,14 +385,14 @@ function ProfilContent() {
               <View style={styles.rowDivider} />
               <ProfileRowItem
                 icon="at-outline"
-                title={wo ? 'Turu-mbind ci mbokk yi' : 'Pseudonyme communauté'}
-                subtitle={wo ? 'Tànnal walla soppi sa tur' : 'Choisir ou modifier mon pseudo'}
+                title={wo ? 'Tur bu nëbbu ci mbootaay mi' : 'Pseudonyme communauté'}
+                subtitle={wo ? 'Tànn walla soppi sama tur bu nëbbu' : 'Choisir ou modifier mon pseudo'}
                 onPress={() => router.push('/login' as never)}
               />
               <View style={styles.rowDivider} />
               <ProfileRowItem
                 icon="refresh-circle-outline"
-                title={wo ? 'Def onboarding bi de-nak' : "Refaire l'accueil (onboarding)"}
+                title={wo ? 'Defaraat dalal bi (onboarding)' : "Refaire l'accueil (onboarding)"}
                 onPress={() => {
                   resetOnboarding();
                   router.push('/onboarding/age' as never);
@@ -406,7 +406,7 @@ function ProfilContent() {
               <ProfileRowItem
                 icon="settings-outline"
                 title={wo ? 'Paramètres yi' : 'Paramètres'}
-                subtitle={wo ? 'Code, làkk, mode yi, xibaar, sama xibaar' : 'Code, langue, modes, notifications, données'}
+                subtitle={wo ? 'Code, làkk, mode yi, yégle yi, xibaar yi' : 'Code, langue, modes, notifications, données'}
                 onPress={() => router.push('/parametres' as never)}
               />
             </View>

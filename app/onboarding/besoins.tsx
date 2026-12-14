@@ -48,17 +48,17 @@ const COLORS = {
 const NEED_OPTIONS: NeedOption[] = [
   {
     label: 'Cycle & Règles',
-    labelWo: 'Weer & Fajar',
+    labelWo: 'Weer wi (cycle & règles)',
     subtitle: 'Suivi, irrégularités, douleurs',
-    subtitleWo: 'Wottu, wóoraatul, metit',
+    subtitleWo: 'Topp, weer wu jubadi, metit',
     icon: 'clock',
     tint: 'sage' as const,
   },
   {
     label: 'Douleurs & Symptômes',
-    labelWo: 'Metit & Xàmmiukaay',
+    labelWo: 'Metit & màndarga',
     subtitle: 'Corps, inconfort, signaux',
-    subtitleWo: 'Yaram, jur att, xàmmiukaay',
+    subtitleWo: 'Yaram, jafe-jafe, màndarga',
     icon: 'activity',
     tint: 'sand' as const,
   },
@@ -66,7 +66,7 @@ const NEED_OPTIONS: NeedOption[] = [
     label: 'Contraception',
     labelWo: 'Contraception',
     subtitle: 'Méthodes, conseils, choix',
-    subtitleWo: 'Fexe, digal, tànneef',
+    subtitleWo: 'Méthode, digal, tànnéef',
     icon: 'shield',
     tint: 'sage' as const,
   },
@@ -74,23 +74,23 @@ const NEED_OPTIONS: NeedOption[] = [
     label: 'Prévention IST',
     labelWo: 'Aar ci IST',
     subtitle: 'Protection, dépistage',
-    subtitleWo: 'Aar, seetlu',
+    subtitleWo: 'Aaru, dépistage',
     icon: 'eye',
     tint: 'sand' as const,
   },
   {
     label: 'Fertilité',
-    labelWo: 'Am doom',
+    labelWo: 'Man a am doom (fertilité)',
     subtitle: "Désir d'enfant, ovulation",
-    subtitleWo: 'Bëgg am doom, ovulation',
+    subtitleWo: 'Bëgg doom, ovulation',
     icon: 'sun',
     tint: 'sand' as const,
   },
   {
     label: 'Suivi de grossesse',
-    labelWo: 'Wottu gatt',
+    labelWo: 'Saytu ëmb',
     subtitle: 'Rendez-vous, préparation, symptômes',
-    subtitleWo: 'Rendez-vous, waajal, xàmmiukaay',
+    subtitleWo: 'Rendez-vous, waajal, màndarga',
     icon: 'heart',
     tint: 'sage' as const,
   },
@@ -98,18 +98,18 @@ const NEED_OPTIONS: NeedOption[] = [
     label: 'Ménopause',
     labelWo: 'Ménopause',
     subtitle: 'Bouffées de chaleur, sommeil, changements du corps',
-    subtitleWo: 'Tàngoor, nelaw, coppite yaram',
+    subtitleWo: 'Tàngoor bu jóge ci biir, nelaw, coppitey yaram',
     icon: 'sunrise',
     tint: 'sand' as const,
     minAge: '50+',
     age50Label: 'Infos ménopause 50+',
     age50LabelWo: 'Xibaar ménopause 50+',
     age50Subtitle: 'Pré, péri ou post-ménopause, symptômes et repères utiles',
-    age50SubtitleWo: 'Jëkk, ci diggante walla ginnaaw ménopause, xàmmiukaay ak njariñ',
+    age50SubtitleWo: 'Laata, ci diggante walla ginnaaw ménopause : màndarga ak xibaar yu am njariñ',
   },
   {
     label: 'Protection & Urgence',
-    labelWo: 'Aar & Jamp',
+    labelWo: 'Aar & lu jamp',
     subtitle: 'Aide, ressources, sécurité',
     subtitleWo: 'Ndimbal, xibaar, kaaraange',
     icon: 'map-pin',
@@ -189,7 +189,7 @@ export default function BesoinsScreen() {
 
   const isDisabled = needs.length === 0;
   const buttonLabel = isDisabled
-    ? (wo ? 'Tànnal ci suuf benn soxla' : 'Choisis au moins un besoin')
+    ? (wo ? 'Tànnal lu mu néew-néew benn aajo' : 'Choisis au moins un besoin')
     : wo
       ? 'Xool sama bérab'
       : 'Découvrir mon espace';
@@ -201,7 +201,7 @@ export default function BesoinsScreen() {
           <BackButton onPress={handleBack} />
           <View style={styles.progressWrap}>
             <StepIndicator activeStep={2} totalSteps={2} />
-            <Text style={styles.progressLabel}>{wo ? 'ETAP 2 / 2' : 'ÉTAPE 2 / 2'}</Text>
+            <Text style={styles.progressLabel}>{wo ? 'TAPPU 2 / 2' : 'ÉTAPE 2 / 2'}</Text>
           </View>
           <View style={styles.sideSpace} />
         </View>
@@ -215,11 +215,11 @@ export default function BesoinsScreen() {
 
           <View style={styles.contentBlock}>
             <Text style={styles.title}>
-              {wo ? `Loo soxla léegi ${'\n'}tey ?` : `Quel est ton besoin${'\n'}aujourd'hui ?`}
+              {wo ? `Lan nga soxla${'\n'}tey ?` : `Quel est ton besoin${'\n'}aujourd'hui ?`}
             </Text>
             <Text style={styles.subtitle}>
               {wo
-                ? 'Tànnal soxla yépp yu la jëm. Bu jëkk bi mooy sa jubluwaay bu njëkk.'
+                ? 'Tànnal aajo yépp yu jëm ci yaw. Bu njëkk bi mooy doon sa jubluwaay bu mag.'
                 : 'Sélectionne tous les besoins qui te concernent. Le premier deviendra ton objectif principal.'}
             </Text>
 

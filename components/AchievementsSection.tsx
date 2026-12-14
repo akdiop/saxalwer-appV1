@@ -37,9 +37,9 @@ export default function AchievementsSection() {
 
   return (
     <View style={styles.wrap}>
-      <Text style={styles.sectionTitle}>{wo ? 'Say ndam' : 'Mes réussites'}</Text>
+      <Text style={styles.sectionTitle}>{wo ? 'Samay ndam' : 'Mes réussites'}</Text>
       <Text style={styles.sub}>
-        {wo ? `${unlocked} ci ${achievements.length} — jëmm bu nekk am na solo.` : `${unlocked} sur ${achievements.length} — chaque pas compte.`}
+        {wo ? `${unlocked} ci ${achievements.length} : bépp jéego am na solo.` : `${unlocked} sur ${achievements.length} — chaque pas compte.`}
       </Text>
       <View style={styles.grid}>
         {achievements.map((a) => (

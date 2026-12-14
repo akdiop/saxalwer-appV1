@@ -71,7 +71,7 @@ export const FIRST_PERIOD_SECTIONS: FirstPeriodSection[] = [
       "Culotte menstruelle ou coupe : réutilisables. Lis bien la notice pour savoir combien de temps les garder.",
     ],
     pointsWo: [
-      'Serviette bu ñuy sànni : moo gëna yomb ngir tàmbali. Soppil ko 4 ba 6 waxtu, walla laata bu fees.',
+      'Serviette bu ñuy sànni : moo gën a yomb ngir tàmbali. Soppil ko 4 ba 6 waxtu, walla laata bu fees.',
       'Serviette bu ñuy fóot : fóotal ko ak ndox mu sedd, ba noppi ak saabu, te wow ko ci jant bi.',
       'Tampon : soppil ko 4 ba 8 waxtu, mukk bu weesu 8 waxtu, ngir moytu benn feebar bu jafe te barewul (syndrome du choc toxique).',
       'Culotte menstruelle walla coupe : ñu ngi leen di jëfandikoo ay yoon. Jàngal notice bi ngir xam ñaata waxtu.',

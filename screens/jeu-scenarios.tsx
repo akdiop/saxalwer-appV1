@@ -61,10 +61,10 @@ export default function JeuScenariosScreen() {
 	return (
 		<SafeAreaView style={styles.safeArea}>
 			<ScrollView contentContainerStyle={styles.content}>
-				<ScreenHeader title={wo ? 'Lu ngay def ?' : 'Que ferais-tu ?'} />
+				<ScreenHeader title={wo ? 'Lan ngay def ?' : 'Que ferais-tu ?'} />
 				<Text style={styles.subtitle}>
 					{wo
-						? 'Amul tontu bu jub rekk : xool bu nekk ay conséquence ngir gën a waajal sa bopp.'
+						? 'Amul benn tontu rekk bu jub : gisal li tànn bu nekk di indi ngir gën a waajal sa bopp.'
 						: "Il n'y a pas une seule bonne réponse : découvre les conséquences de chaque choix pour mieux te préparer."}
 				</Text>
 
@@ -91,7 +91,7 @@ export default function JeuScenariosScreen() {
 				<View style={styles.scoreBanner}>
 					<Text style={styles.scoreBannerText}>
 						{wo
-							? `${answeredInPool} / ${pool.length} scénario yu seetlu · ${knowledgeScore} point xam-xam`
+							? `${answeredInPool} / ${pool.length} mbir yu nga xool · ${knowledgeScore} poñu xam-xam`
 							: `${answeredInPool} / ${pool.length} scénarios explorés · ${knowledgeScore} points de connaissance`}
 					</Text>
 				</View>

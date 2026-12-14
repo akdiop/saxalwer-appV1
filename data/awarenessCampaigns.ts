@@ -22,7 +22,7 @@ export const AWARENESS_CAMPAIGNS: readonly AwarenessCampaign[] = [
     title: { fr: 'Octobre rose', wo: 'Octobre rose' },
     text: {
       fr: "Un mois pour parler du cancer du sein. Détecté tôt, il se soigne beaucoup mieux : apprends l'autopalpation et parles-en autour de toi.",
-      wo: 'Weer ngir wax ci cancer sein. Bu ñu ko gisee ci teel, dañu koy gëna faj : jàngal autopalpation te wax ci ak say mbokk.',
+      wo: 'Weer ngir wax ci cancer sein. Bu ñu ko gisee ci teel, dañu koy gën a faj : jàngal autopalpation te wax ci ak say mbokk.',
     },
     cta: { fr: "Apprendre l'autopalpation", wo: 'Jàng autopalpation', route: '/bibliotheque/245' },
     secondary: { fr: 'Femmes noires : un risque différent', wo: 'Jigéen ñu ñuul : risque bu wuute', route: '/bibliotheque/240' },

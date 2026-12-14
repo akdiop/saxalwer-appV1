@@ -39,25 +39,25 @@ const ACTIONS: {
     label: 'Continuer à apprendre',
     labelWo: 'Wéyal jàng',
     description: 'Explorer d\'autres ressources',
-    descriptionWo: 'Xool yeneen jumtukaay',
+    descriptionWo: 'Seet yeneen xibaar',
     icon: 'book-open-outline',
     color: colors.cocoa,
   },
   {
     id: 'schedule_appointment',
     label: 'Planifier une consultation',
-    labelWo: 'Jël benn rendez-vous',
+    labelWo: 'Waajal ab consultation',
     description: 'Avec une professionnelle',
-    descriptionWo: 'Ak benn liggéeykat ci wér-gu-yaram',
+    descriptionWo: 'Ak ab liggéeykatu wér-gu-yaram',
     icon: 'calendar-outline',
     color: colors.terracotta,
   },
   {
     id: 'prepare_consultation',
     label: 'Préparer ma consultation',
-    labelWo: 'Waajal sama xayma',
+    labelWo: 'Waajal sama consultation',
     description: 'Générer un résumé à montrer',
-    descriptionWo: 'Defar benn résumé ngir won ko',
+    descriptionWo: 'Sos ab tënk ngir won ko',
     icon: 'file-document-outline',
     color: colors.copper,
   },
@@ -75,7 +75,7 @@ const ACTIONS: {
     label: 'Préparer mes questions',
     labelWo: 'Waajal sama laaj yi',
     description: 'Pour une future consultation',
-    descriptionWo: 'Ngir benn xayma bu ñëw',
+    descriptionWo: 'Ngir ab consultation ci kanam',
     icon: 'help-circle-outline',
     color: colors.espresso,
   },
@@ -134,14 +134,14 @@ export default function ActionPicker({
           size={20}
           color={colors.white}
         />
-        <Text style={styles.buttonText}>{wo ? 'Tànn sama pas bu ci topp' : 'Choisir ma prochaine étape'}</Text>
+        <Text style={styles.buttonText}>{wo ? 'Tànn sama jéego bu ci topp' : 'Choisir ma prochaine étape'}</Text>
       </TouchableOpacity>
 
       {toastLabel ? (
         <View style={styles.toast} pointerEvents="none">
           <MaterialCommunityIcons name="check-circle" size={18} color={colors.white} />
           <Text style={styles.toastText}>
-            {toastLabel} — {wo ? 'dinga ko gis ci sa xët wu njëkk' : 'retrouve ta prochaine étape sur l’accueil'}
+            {toastLabel} — {wo ? 'dinga ko gis ci xëtu dalal bi' : 'retrouve ta prochaine étape sur l’accueil'}
           </Text>
         </View>
       ) : null}
@@ -156,10 +156,10 @@ export default function ActionPicker({
           <View style={styles.content}>
             <View style={styles.header}>
               <View style={{ flex: 1 }}>
-                <Text style={styles.title}>{wo ? 'Tànnal sa pas bu ci topp' : 'Choisis ta prochaine étape'}</Text>
+                <Text style={styles.title}>{wo ? 'Tànnal sa jéego bu ci topp' : 'Choisis ta prochaine étape'}</Text>
                 <Text style={styles.subtitleText}>
                   {wo
-                    ? 'Dina la xaar ci sa xët wu njëkk, ci carte « Sa pas bu ci topp ».'
+                    ? 'Dina la xaar ci xëtu dalal bi, ci kàrt « Sa jéego bu ci topp ».'
                     : 'Elle t’attendra sur l’accueil, dans la carte « Ton prochain pas ».'}
                 </Text>
               </View>

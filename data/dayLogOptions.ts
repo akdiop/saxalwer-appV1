@@ -67,19 +67,19 @@ export const DAY_LOG_SECTIONS: DayLogSection[] = [
     options: [
       { id: 'flow:light', labelFr: 'Léger', labelWo: 'Tuuti', icon: 'water-outline', flowValue: 1 },
       { id: 'flow:medium', labelFr: 'Moyen', labelWo: 'Diggante', icon: 'water', flowValue: 2 },
-      { id: 'flow:heavy', labelFr: 'Abondant', labelWo: 'Bari', icon: 'water-plus', flowValue: 3 },
+      { id: 'flow:heavy', labelFr: 'Abondant', labelWo: 'Bare', icon: 'water-plus', flowValue: 3 },
     ],
   },
   {
     id: 'mood',
     titleFr: 'Humeur',
-    titleWo: 'Nekkin',
+    titleWo: 'Sa nekkin',
     color: '#B8862B',
     options: [
       { id: 'mood:calm', labelFr: 'Calme', labelWo: 'Dal', icon: 'emoticon-neutral-outline' },
       { id: 'mood:happy', labelFr: 'Heureuse', labelWo: 'Bég', icon: 'emoticon-happy-outline' },
       { id: 'mood:energetic', labelFr: 'Énergique', labelWo: 'Am doole', icon: 'lightning-bolt-outline' },
-      { id: 'mood:swings', labelFr: 'Sautes d’humeur', labelWo: 'Xel buy soppeeku', icon: 'swap-horizontal', symptomId: 'mood-swings' },
+      { id: 'mood:swings', labelFr: 'Sautes d’humeur', labelWo: 'Nekkin buy soppeeku', icon: 'swap-horizontal', symptomId: 'mood-swings' },
       { id: 'mood:irritable', labelFr: 'Irritable', labelWo: 'Mer bu gaaw', icon: 'emoticon-angry-outline', symptomId: 'irritability' },
       { id: 'mood:sad', labelFr: 'Triste', labelWo: 'Naqarlu', icon: 'emoticon-sad-outline' },
       { id: 'mood:anxious', labelFr: 'Angoissée', labelWo: 'Am njàqare', icon: 'emoticon-confused-outline' },
@@ -96,14 +96,14 @@ export const DAY_LOG_SECTIONS: DayLogSection[] = [
     color: '#0F3D2E',
     options: [
       { id: 'symptom:fine', labelFr: 'Tout va bien', labelWo: 'Lépp baax na', icon: 'thumb-up-outline' },
-      { id: 'symptom:cramps', labelFr: 'Crampes', labelWo: 'Metit bu jex', icon: 'stomach', symptomId: 'cramps' },
+      { id: 'symptom:cramps', labelFr: 'Crampes', labelWo: 'Metitu biir', icon: 'stomach', symptomId: 'cramps' },
       { id: 'symptom:breasts', labelFr: 'Seins sensibles', labelWo: 'Ween yu metti', icon: 'heart-outline', symptomId: 'breast-pain' },
       { id: 'symptom:headache', labelFr: 'Mal de tête', labelWo: 'Metit bu bopp', icon: 'head-outline', symptomId: 'headache' },
       { id: 'symptom:acne', labelFr: 'Acné', labelWo: 'Buttons', icon: 'face-woman-outline', symptomId: 'acne' },
-      { id: 'symptom:back', labelFr: 'Mal de dos', labelWo: 'Metit gu gannaaw', icon: 'human', symptomId: 'back-pain' },
+      { id: 'symptom:back', labelFr: 'Mal de dos', labelWo: 'Metitu ginnaaw', icon: 'human', symptomId: 'back-pain' },
       { id: 'symptom:fatigue', labelFr: 'Fatigue', labelWo: 'Sonn', icon: 'sleep', symptomId: 'fatigue' },
       { id: 'symptom:cravings', labelFr: 'Fringales', labelWo: 'Bëgg lekk', icon: 'food-apple-outline', symptomId: 'cravings' },
-      { id: 'symptom:insomnia', labelFr: 'Insomnie', labelWo: 'Nelawul', icon: 'weather-night', symptomId: 'insomnia' },
+      { id: 'symptom:insomnia', labelFr: 'Insomnie', labelWo: 'Mënul a nelaw', icon: 'weather-night', symptomId: 'insomnia' },
       { id: 'symptom:abdominal', labelFr: 'Douleur abdominale', labelWo: 'Metit ci biir', icon: 'circle-slice-8' },
       { id: 'symptom:itching', labelFr: 'Démangeaisons intimes', labelWo: 'Xaw ci sutura', icon: 'flower-outline', hint: { ...INFECTION_HINT, articleId: 122 } },
     ],
@@ -132,7 +132,7 @@ export const DAY_LOG_SECTIONS: DayLogSection[] = [
     color: '#5C7C6B',
     options: [
       { id: 'digestion:nausea', labelFr: 'Nausées', labelWo: 'Xel buy wëndéelu', icon: 'waves', symptomId: 'nausea' },
-      { id: 'digestion:bloating', labelFr: 'Ballonnements', labelWo: 'Biir buy fees', icon: 'balloon', symptomId: 'bloating' },
+      { id: 'digestion:bloating', labelFr: 'Ballonnements', labelWo: 'Biir buy fuuf', icon: 'balloon', symptomId: 'bloating' },
       { id: 'digestion:constipation', labelFr: 'Constipation', labelWo: 'Biir bu dëgër', icon: 'lock-outline' },
       { id: 'digestion:diarrhea', labelFr: 'Diarrhée', labelWo: 'Biir buy daw', icon: 'water-sync' },
     ],
@@ -198,7 +198,7 @@ export const FLOW_CLOTS_OPTION: DayLogOption = {
   icon: 'blur',
   hint: {
     fr: 'De petits caillots sont fréquents. Des caillots plus gros qu’une pièce, souvent, avec un flux très abondant : parles-en à un professionnel.',
-    wo: 'Deret bu dëgër bu ndaw dafay faral di am. Su ñu gëna mag ab xaalis, te sang bi bari lool : waxal ko ak doktoor.',
+    wo: 'Deret bu dëgër bu ndaw dafay faral di am. Su ñu gën a mag ab xaalis, te sang bi bari lool : waxal ko ak doktoor.',
     articleId: 25,
   },
 };

@@ -99,14 +99,14 @@ export function computeDigitalAutonomy(
   const explanation =
     level === 'autonome'
       ? wo
-        ? "Danga dox bu baax : mode bu mat bi jox na la yoon bépp rubrik, filtre ak detay."
+        ? "Xam nga app bi bu baax : mode bu mat bi day may nga dugg ci wàll yépp, tànnukaay yépp ak leeral yépp."
         : "Tu navigues à l'aise : le mode complet te donne accès à toutes les rubriques, filtres et détails."
       : level === 'intermediaire'
         ? wo
-          ? "Benn yoon bu ñu koy àndal, ak etap yu leer ak baat bu ñu mën a dégg, mën na gën a woyof."
+          ? "Ab yoon bu ñuy jubbal, ak tappi yu leer ak kàddu, mën na la gën a yombal."
           : "Un parcours guidé, avec des étapes claires et l'audio disponible, peut rendre l'expérience plus confortable."
         : wo
-          ? "Mode bu woyofal bi day wone boppi-bëj yu réy, tëdd bataaxal, ak baat, ngir dox ndànk ndànk."
+          ? "Mode woyof bi day wone butoŋ yu mag, mbind mu néew ak kàddu, ngir nga dox ndànk-ndànk te kenn du la gaawal."
           : "Le mode simplifié met en avant de gros boutons, peu de texte et l'audio, pour avancer pas à pas et sans pression.";
 
   return { score, level, recommendedMode, suggestAudio, explanation };

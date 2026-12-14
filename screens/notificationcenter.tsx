@@ -55,17 +55,17 @@ const CATEGORIES: {
   // (~1.9:1 et ~2.1:1). #8A6D1E passe confortablement (~4.9:1) des deux côtés.
   { id: 'cycles', icon: 'moon', iconSet: 'feather', color: '#8A6D1E', labelFr: 'Cycles', labelWo: 'Weer' },
   { id: 'contraception', icon: 'shield', iconSet: 'feather', color: C.deepGreen, labelFr: 'Contraception', labelWo: 'Contraception' },
-  { id: 'articleOfDay', icon: 'book-open', iconSet: 'feather', color: C.copper, labelFr: 'Articles', labelWo: 'Jangale' },
-  { id: 'dailyTip', icon: 'lightbulb-outline', iconSet: 'mci', color: C.terracotta, labelFr: 'Conseils', labelWo: 'Digalante' },
-  { id: 'symptomLog', icon: 'clipboard', iconSet: 'feather', color: C.sage, labelFr: 'Symptômes', labelWo: 'Metit' },
+  { id: 'articleOfDay', icon: 'book-open', iconSet: 'feather', color: C.copper, labelFr: 'Articles', labelWo: 'Bind yi' },
+  { id: 'dailyTip', icon: 'lightbulb-outline', iconSet: 'mci', color: C.terracotta, labelFr: 'Conseils', labelWo: 'Digal yi' },
+  { id: 'symptomLog', icon: 'clipboard', iconSet: 'feather', color: C.sage, labelFr: 'Symptômes', labelWo: 'Màndarga yi' },
   { id: 'orientation', icon: 'compass', iconSet: 'feather', color: C.cocoa, labelFr: 'Orientation', labelWo: 'Orientation' },
-  { id: 'predictive', icon: 'zap', iconSet: 'feather', color: C.terracotta, labelFr: 'Prédictions', labelWo: 'Jubluwaay yu jëkk' },
+  { id: 'predictive', icon: 'zap', iconSet: 'feather', color: C.terracotta, labelFr: 'Prédictions', labelWo: 'Xayma yi' },
 ];
 
 const FREQ_LABELS: Record<NotifFrequency, { fr: string; wo: string; icon: React.ComponentProps<typeof Feather>['name'] }> = {
-  daily: { fr: 'Quotidien', wo: 'Epp bes', icon: 'clock' },
-  weekly: { fr: 'Hebdomadaire', wo: 'Epp ayu-bes', icon: 'calendar' },
-  monthly: { fr: 'Mensuel', wo: 'Epp weer', icon: 'calendar' },
+  daily: { fr: 'Quotidien', wo: 'Bés bu nekk', icon: 'clock' },
+  weekly: { fr: 'Hebdomadaire', wo: 'Ayubés bu nekk', icon: 'calendar' },
+  monthly: { fr: 'Mensuel', wo: 'Weer wu nekk', icon: 'calendar' },
 };
 
 function getSmartSuggestions(
@@ -77,33 +77,33 @@ function getSmartSuggestions(
 
   const SITUATION_MAP: Partial<Record<LifeSituation, SmartSuggestion[]>> = {
     pregnant: [
-      { category: 'cycles', frequency: 'daily', reasonFr: 'Suivi quotidien important pendant la grossesse', reasonWo: 'Samm bu epp bes ci tur gi' },
-      { category: 'symptomLog', frequency: 'daily', reasonFr: 'Documenter tes symptômes aide ton suivi prénatal', reasonWo: 'Bind sa metit yi mooy dimbali sa samm' },
-      { category: 'dailyTip', frequency: 'daily', reasonFr: 'Un conseil bien-être chaque jour pour toi et bébé', reasonWo: 'Digalante bu weer epp bes' },
+      { category: 'cycles', frequency: 'daily', reasonFr: 'Suivi quotidien important pendant la grossesse', reasonWo: 'Toppatoo bés bu nekk am na solo ci jamonoy ëmb' },
+      { category: 'symptomLog', frequency: 'daily', reasonFr: 'Documenter tes symptômes aide ton suivi prénatal', reasonWo: 'Bind say màndarga dafay dimbali sa toppatoo ëmb' },
+      { category: 'dailyTip', frequency: 'daily', reasonFr: 'Un conseil bien-être chaque jour pour toi et bébé', reasonWo: 'Ab digal bés bu nekk ngir yaw ak sa doom' },
     ],
     trying: [
-      { category: 'cycles', frequency: 'daily', reasonFr: 'Suivre ton cycle de près aide à la conception', reasonWo: 'Samm sa weer gi mooy dimbali' },
-      { category: 'symptomLog', frequency: 'daily', reasonFr: 'Note tes signes de fertilité chaque jour', reasonWo: 'Bind sa mandarga epp bes' },
+      { category: 'cycles', frequency: 'daily', reasonFr: 'Suivre ton cycle de près aide à la conception', reasonWo: 'Toppatoo sa weer bu jege dafay dimbali ngir am ëmb' },
+      { category: 'symptomLog', frequency: 'daily', reasonFr: 'Note tes signes de fertilité chaque jour', reasonWo: 'Bind say màndargay jur bés bu nekk' },
     ],
     contraception: [
-      { category: 'contraception', frequency: 'daily', reasonFr: 'Rappel quotidien pour ne rien oublier', reasonWo: 'Fattali epp bes ngir bul fatte' },
-      { category: 'cycles', frequency: 'weekly', reasonFr: 'Garder un œil sur ton cycle', reasonWo: 'Samm sa weer gi' },
+      { category: 'contraception', frequency: 'daily', reasonFr: 'Rappel quotidien pour ne rien oublier', reasonWo: 'Fàttali bés bu nekk ngir bañ a fàtte dara' },
+      { category: 'cycles', frequency: 'weekly', reasonFr: 'Garder un œil sur ton cycle', reasonWo: 'Xool sa weer' },
     ],
     postpartum: [
-      { category: 'symptomLog', frequency: 'daily', reasonFr: 'Ta récupération mérite une attention quotidienne', reasonWo: 'Sa weerum boppam dafa am solo' },
-      { category: 'dailyTip', frequency: 'daily', reasonFr: 'Des conseils adaptés au post-partum', reasonWo: 'Digalante yu baax' },
+      { category: 'symptomLog', frequency: 'daily', reasonFr: 'Ta récupération mérite une attention quotidienne', reasonWo: 'Sa wér ginnaaw wasin yeyoo na toppatoo bés bu nekk' },
+      { category: 'dailyTip', frequency: 'daily', reasonFr: 'Des conseils adaptés au post-partum', reasonWo: 'Digal yu dëppoo ak jamonoy ginnaaw wasin' },
     ],
     menopause: [
-      { category: 'symptomLog', frequency: 'weekly', reasonFr: "Suivre l'évolution de tes symptômes", reasonWo: 'Samm sa metit yi' },
-      { category: 'orientation', frequency: 'monthly', reasonFr: 'Réévaluer ton bien-être régulièrement', reasonWo: 'Xool sa weer ci jamano' },
+      { category: 'symptomLog', frequency: 'weekly', reasonFr: "Suivre l'évolution de tes symptômes", reasonWo: 'Toppatoo ni say màndarga di soppeekoo' },
+      { category: 'orientation', frequency: 'monthly', reasonFr: 'Réévaluer ton bien-être régulièrement', reasonWo: 'Xoolaat ni nga def ci ay jamono yu sax' },
     ],
     cycles: [
       { category: 'cycles', frequency: 'weekly', reasonFr: 'Rester connectée à ton cycle', reasonWo: 'Samm sa weer gi' },
-      { category: 'symptomLog', frequency: 'weekly', reasonFr: 'Un rappel pour noter tes symptômes', reasonWo: 'Fattali ngir bind' },
+      { category: 'symptomLog', frequency: 'weekly', reasonFr: 'Un rappel pour noter tes symptômes', reasonWo: 'Fàttali ngir bind say màndarga' },
     ],
     curious: [
-      { category: 'articleOfDay', frequency: 'daily', reasonFr: 'Apprendre quelque chose de nouveau chaque jour', reasonWo: 'Jang lenn epp bes' },
-      { category: 'dailyTip', frequency: 'daily', reasonFr: 'Des conseils pour enrichir tes connaissances', reasonWo: 'Digalante yu am solo' },
+      { category: 'articleOfDay', frequency: 'daily', reasonFr: 'Apprendre quelque chose de nouveau chaque jour', reasonWo: 'Jàng lu bees bés bu nekk' },
+      { category: 'dailyTip', frequency: 'daily', reasonFr: 'Des conseils pour enrichir tes connaissances', reasonWo: 'Digal ngir yokk sa xam-xam' },
     ],
   };
 
@@ -119,7 +119,7 @@ function getSmartSuggestions(
         category: 'orientation',
         frequency: 'monthly',
         reasonFr: 'Des dimensions à risque ont été identifiées, un suivi régulier est recommandé',
-        reasonWo: 'Ay xarit yu am solo lanu gis, samm bu yagg dafa am njarin',
+        reasonWo: 'Gis nañu ay wàll yu am loraange, toppatoo bu sax lañu digal',
       });
     }
     if (!currentPrefs.symptomLog) {
@@ -127,7 +127,7 @@ function getSmartSuggestions(
         category: 'symptomLog',
         frequency: 'weekly',
         reasonFr: 'Documenter tes symptômes aide à surveiller les dimensions à risque',
-        reasonWo: 'Bind sa metit yi mooy dimbali ci samm',
+        reasonWo: 'Bind say màndarga dafay dimbali ngir toppatoo wàll yu am loraange yi',
       });
     }
   }
@@ -139,7 +139,7 @@ function getSmartSuggestions(
         category: 'articleOfDay',
         frequency: 'daily',
         reasonFr: 'Commence par un article par jour pour rester informee',
-        reasonWo: 'Tambali ak jangale epp bes',
+        reasonWo: 'Tàmbaleel ak benn bind bés bu nekk ngir yàgg di xam',
       });
     }
     if (!currentPrefs.dailyTip) {
@@ -147,7 +147,7 @@ function getSmartSuggestions(
         category: 'dailyTip',
         frequency: 'daily',
         reasonFr: 'Un petit conseil quotidien pour prendre soin de toi',
-        reasonWo: 'Digalante epp bes ngir samm sa boppam',
+        reasonWo: 'Ab digal bu ndaw bés bu nekk ngir toppatoo sa bopp',
       });
     }
   }
@@ -168,10 +168,10 @@ function formatTimeAgo(timestamp: number, wo: boolean): string {
   const hours = Math.floor(diff / 3600000);
   const days = Math.floor(diff / 86400000);
 
-  if (mins < 1) return wo ? 'leegi' : "A l'instant";
-  if (mins < 60) return wo ? `${mins} simili ci ginaaw` : `Il y a ${mins}min`;
-  if (hours < 24) return wo ? `${hours} waxtu ci ginaaw` : `Il y a ${hours}h`;
-  if (days < 7) return wo ? `${days} fan ci ginaaw` : `Il y a ${days}j`;
+  if (mins < 1) return wo ? 'Léegi' : "A l'instant";
+  if (mins < 60) return wo ? `Am na ${mins} simili` : `Il y a ${mins}min`;
+  if (hours < 24) return wo ? `Am na ${hours} waxtu` : `Il y a ${hours}h`;
+  if (days < 7) return wo ? `Am na ${days} fan` : `Il y a ${days}j`;
   return new Date(timestamp).toLocaleDateString(wo ? 'wo' : 'fr-FR', { day: 'numeric', month: 'short' });
 }
 
@@ -266,14 +266,14 @@ export default function NotificationCenterPage() {
             {unreadCount > 0 && (
               <Pressable onPress={markAllRead} style={styles.readAllBtn}>
                 <Feather name="check" size={12} color="white" />
-                <Text style={styles.readAllText}>{wo ? 'Jang lepp' : 'Tout lire'}</Text>
+                <Text style={styles.readAllText}>{wo ? 'Jàng lépp' : 'Tout lire'}</Text>
               </Pressable>
             )}
             <Pressable
               onPress={() => setShowPrefs((v) => !v)}
               style={styles.iconBtn}
               accessibilityRole="button"
-              accessibilityLabel={wo ? 'Paramètres bu notifications' : 'Réglages des notifications'}
+              accessibilityLabel={wo ? 'Tëralinu xibaar yi' : 'Réglages des notifications'}
             >
               <Feather name="settings" size={17} color="white" />
             </Pressable>
@@ -282,18 +282,18 @@ export default function NotificationCenterPage() {
 
         <View style={styles.headerTitleRow}>
           <Feather name="bell" size={22} color="white" />
-          <Text style={styles.headerTitle}>{wo ? 'Sama Fattali yi' : 'Centre de notifications'}</Text>
+          <Text style={styles.headerTitle}>{wo ? 'Bérébu xibaar yi' : 'Centre de notifications'}</Text>
         </View>
         <Text style={styles.headerSub}>
           {unreadCount > 0
             ? wo
-              ? `${unreadCount} bu jangul`
+              ? `${unreadCount} yu ñu jàngagul`
               : `${unreadCount} non lue${unreadCount > 1 ? 's' : ''}`
             : wo
-              ? 'Lepp jang nga'
+              ? 'Lépp yees na'
               : 'Tout est à jour'}
           {' · '}
-          {cycleNotifications.length} {wo ? 'fattali' : 'notification'}{cycleNotifications.length > 1 ? 's' : ''}
+          {cycleNotifications.length} {wo ? 'xibaar' : 'notification'}{cycleNotifications.length > 1 ? 's' : ''}
         </Text>
       </View>
 
@@ -305,7 +305,7 @@ export default function NotificationCenterPage() {
           <View style={{ marginBottom: 16 }}>
             <View style={styles.sectionHead}>
               <Feather name="zap" size={13} color={C.gold} />
-              <Text style={styles.sectionHeadText}>{wo ? 'Yu nu la tannal' : 'Suggestions pour toi'}</Text>
+              <Text style={styles.sectionHeadText}>{wo ? 'Digal yu jëm ci yaw' : 'Suggestions pour toi'}</Text>
             </View>
             <View style={{ gap: 8 }}>
               {suggestions.map((s, i) => {
@@ -330,7 +330,7 @@ export default function NotificationCenterPage() {
                     </View>
                     <Pressable style={[styles.activateBtn, { borderColor: `${catMeta.color}35` }]} onPress={() => applySuggestion(s)}>
                       <Feather name="check" size={12} color={catMeta.color} />
-                      <Text style={[styles.activateText, { color: catMeta.color }]}>{wo ? 'Activer' : 'Activer cette notification'}</Text>
+                      <Text style={[styles.activateText, { color: catMeta.color }]}>{wo ? 'Doxal xibaar bii' : 'Activer cette notification'}</Text>
                     </Pressable>
                   </View>
                 );
@@ -343,7 +343,7 @@ export default function NotificationCenterPage() {
           <View style={styles.prefsPanel}>
             <View style={styles.sectionHead}>
               <Feather name="clock" size={13} color={C.deepGreen} />
-              <Text style={styles.sectionHeadText}>{wo ? 'Yaatuwaay bu xeetu bu nekk' : 'Fréquence par catégorie'}</Text>
+              <Text style={styles.sectionHeadText}>{wo ? 'Ñaata yoon ci xeet wu nekk' : 'Fréquence par catégorie'}</Text>
             </View>
 
             {CATEGORIES.map((cat, i) => {
@@ -360,7 +360,7 @@ export default function NotificationCenterPage() {
                       accessibilityRole="button"
                       accessibilityLabel={
                         wo
-                          ? `Yaatuwaay bu ${cat.labelWo}`
+                          ? `Ñaata yoon ci ${cat.labelWo}`
                           : `Fréquence de ${cat.labelFr}`
                       }
                     >
@@ -375,13 +375,13 @@ export default function NotificationCenterPage() {
                           onPress={() => setExpandedFreq(isExpanded ? null : cat.id)}
                           style={styles.prefFreqBtn}
                           accessibilityRole="button"
-                          accessibilityLabel={wo ? 'Ubbil tannéef yu yaatuwaay' : 'Voir les choix de fréquence'}
+                          accessibilityLabel={wo ? 'Xool ñaata yoon yi mën a tànn' : 'Voir les choix de fréquence'}
                         >
                           <Text style={[styles.prefFreq, { color: cat.color }]}>{wo ? FREQ_LABELS[currentFreq].wo : FREQ_LABELS[currentFreq].fr}</Text>
                           <Feather name={isExpanded ? 'chevron-down' : 'chevron-right'} size={14} color="rgba(74,47,39,0.45)" />
                         </Pressable>
                       ) : (
-                        <Text style={styles.prefDisabled}>{wo ? 'Tedd' : 'Désactivé'}</Text>
+                        <Text style={styles.prefDisabled}>{wo ? 'Taxaw na' : 'Désactivé'}</Text>
                       )}
                       <Switch
                         value={enabled}
@@ -395,7 +395,7 @@ export default function NotificationCenterPage() {
                         thumbColor={enabled ? cat.color : '#FFFFFF'}
                         accessibilityLabel={
                           wo
-                            ? (enabled ? `Fongi fattali ${cat.labelWo}` : `Ubbil fattali ${cat.labelWo}`)
+                            ? (enabled ? `Doxal xibaari ${cat.labelWo}` : `Doxal xibaari ${cat.labelWo}`)
                             : (enabled ? `Désactiver les notifications ${cat.labelFr}` : `Activer les notifications ${cat.labelFr}`)
                         }
                       />
@@ -432,15 +432,15 @@ export default function NotificationCenterPage() {
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={styles.prefTitle}>
-                    {wo ? 'Wone xibaar yi ci fattali yi' : 'Afficher le détail dans les notifications'}
+                    {wo ? 'Wone lépp ci xibaar yi' : 'Afficher le détail dans les notifications'}
                   </Text>
                   <Text style={styles.detailsHint}>
                     {discreteMode
                       ? wo
-                        ? 'Mode discret dafa ubbeeku : fattali yi dañuy des ci lu ñu xamul.'
+                        ? 'Anam sutura dox na : xibaar yi duñu wone dara lu nëbbu.'
                         : 'Mode discret actif : les notifications restent neutres.'
                       : wo
-                        ? 'Bu tëddee, fattali yi duñu wone règles, pilule walla grossesse ci ekraan bi.'
+                        ? 'Bu fekkee dafa taxaw, xibaar duñu wone mukk weer, pilule walla ëmb ci ekraan bu tëju bi.'
                         : "Désactivé, une notification n'indique jamais règles, pilule ou grossesse sur l'écran verrouillé."}
                   </Text>
                 </View>
@@ -451,7 +451,7 @@ export default function NotificationCenterPage() {
                 onValueChange={(value) => setNotificationPreferences({ ...notificationPreferences, showDetails: value })}
                 trackColor={{ false: 'rgba(74,47,39,0.15)', true: `${C.deepGreen}80` }}
                 thumbColor={notificationPreferences.showDetails ? C.deepGreen : '#FFFFFF'}
-                accessibilityLabel={wo ? 'Wone xibaar yi ci fattali yi' : 'Afficher le détail dans les notifications'}
+                accessibilityLabel={wo ? 'Wone lépp ci xibaar yi' : 'Afficher le détail dans les notifications'}
               />
             </View>
           </View>
@@ -463,7 +463,7 @@ export default function NotificationCenterPage() {
             style={[styles.filterChip, activeFilter === 'all' && { backgroundColor: C.deepGreen, borderColor: C.deepGreen }]}
           >
             <Feather name="filter" size={11} color={activeFilter === 'all' ? 'white' : C.deepGreen} />
-            <Text style={[styles.filterChipText, activeFilter === 'all' && { color: 'white' }]}>{wo ? 'Lepp' : 'Tout'}</Text>
+            <Text style={[styles.filterChipText, activeFilter === 'all' && { color: 'white' }]}>{wo ? 'Lépp' : 'Tout'}</Text>
             <View style={[styles.filterCount, activeFilter === 'all' && styles.filterCountActive]}>
               <Text style={[styles.filterCountText, activeFilter === 'all' && { color: 'white' }]}>{cycleNotifications.length}</Text>
             </View>
@@ -496,9 +496,9 @@ export default function NotificationCenterPage() {
             <View style={styles.emptyIconWrap}>
               <Feather name="bell" size={22} color="rgba(74,47,39,0.45)" />
             </View>
-            <Text style={styles.emptyTitle}>{wo ? 'Amul fattali' : 'Aucune notification'}</Text>
+            <Text style={styles.emptyTitle}>{wo ? 'Amul benn xibaar' : 'Aucune notification'}</Text>
             <Text style={styles.emptySub}>
-              {wo ? 'Fattali yi dinanu new ci sa tempo bi' : 'Tes rappels apparaitront ici selon tes preferences'}
+              {wo ? 'Say fàttali dinañu feeñ fii ci ni nga ko tëralee' : 'Tes rappels apparaitront ici selon tes preferences'}
             </Text>
           </View>
         ) : (
@@ -523,7 +523,7 @@ export default function NotificationCenterPage() {
                     style={styles.deleteBtn}
                     hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                     accessibilityRole="button"
-                    accessibilityLabel={wo ? 'Far xibaar bi' : 'Supprimer la notification'}
+                    accessibilityLabel={wo ? 'Dindi xibaar bi' : 'Supprimer la notification'}
                   >
                     <Feather name="trash-2" size={11} color={C.cocoa} />
                   </Pressable>
@@ -549,7 +549,7 @@ export default function NotificationCenterPage() {
         {cycleNotifications.length > 0 ? (
           <Pressable onPress={clearNotifications} style={styles.clearAllFooterBtn}>
             <Feather name="trash-2" size={13} color="rgba(74,47,39,0.55)" />
-            <Text style={styles.clearAllFooterText}>{wo ? 'Fassal lepp' : "Effacer tout l'historique"}</Text>
+            <Text style={styles.clearAllFooterText}>{wo ? 'Far lépp lu weesu' : "Effacer tout l'historique"}</Text>
           </Pressable>
         ) : null}
       </ScrollView>

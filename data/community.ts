@@ -57,9 +57,9 @@ export const THEMATIC_ROOMS: CommunityRoom[] = [
   {
     id: 'endometriose',
     titleFr: "Endométriose et douleurs chroniques",
-    titleWo: 'Endométriose ak mettit yu yàgg',
+    titleWo: 'Endométriose ak metit yu yàgg',
     descFr: 'Un salon pour partager son vécu, ses repères de consultation et ses stratégies de soulagement.',
-    descWo: 'Salon bu ñuy sédd seen dund, seen repères ngir consultation ak seen pexe ngir wàññi mettit.',
+    descWo: 'Salon bu ñuy sédd seen dund, seen repères ngir consultation ak seen pexe ngir wàññi metit.',
     iconName: 'heart',
     color: COMMUNITY_COLORS.terracotta,
   },
@@ -75,7 +75,7 @@ export const THEMATIC_ROOMS: CommunityRoom[] = [
   {
     id: 'maternite',
     titleFr: 'Maternité et projet de grossesse',
-    titleWo: 'Yaay ak projet gàtt',
+    titleWo: 'Yaay ak projet ëmb',
     descFr: 'Un espace pour parler désir d’enfant, grossesse, préparation et soutien entre femmes.',
     descWo: 'Bereb bu ñuy wax bëgg am doom, gàtt, waajal ak ndimbal ci diggante jigéen.',
     iconName: 'sparkles',
@@ -86,7 +86,7 @@ export const THEMATIC_ROOMS: CommunityRoom[] = [
     titleFr: 'Ménopause et transitions de vie',
     titleWo: 'Ménopause ak jall yu dund',
     descFr: 'Bouffées, sommeil, humeur, confort : parler de cette étape avec calme et expérience.',
-    descWo: 'Bouffées, nelaw, humeur, confort : wax ci etape bii ak dal ak expérience.',
+    descWo: 'Bouffées, nelaw, humeur, confort : wax ci étape bii ak dal ak expérience.',
     iconName: 'leaf',
     color: COMMUNITY_COLORS.green2,
   },
@@ -102,7 +102,7 @@ export const THEMATIC_ROOMS: CommunityRoom[] = [
   {
     id: 'soutien',
     titleFr: 'Écoute, soutien et entraide',
-    titleWo: 'Déglu, ndimbal ak jappale',
+    titleWo: 'Déglu, ndimbal ak jàppale',
     descFr: 'Pour les moments plus lourds, un salon bienveillant où déposer ce que l’on traverse.',
     descWo: 'Ci jamono yu gën a metti, salon bu am yërmandé ngir wone li nga di jaar.',
     iconName: 'people',

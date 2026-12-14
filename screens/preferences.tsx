@@ -41,14 +41,14 @@ export default function PreferencesScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <ScreenHeader title={wo ? 'Sama jëfandiku' : 'Mon expérience'} subtitle={wo ? 'Tànneef yi' : 'Préférences'} />
+        <ScreenHeader title={wo ? 'Ni may jëfandikoo appli bi' : 'Mon expérience'} subtitle={wo ? 'Li ma gën a bëgg' : 'Préférences'} />
         <Text style={styles.subtitle}>
           {wo
-            ? 'Mën nga soppi réglages yii saa su nekk. Duñu génn ci sa appareil.'
+            ? 'Mën nga soppi tëralin yii saa su nekk. Ci sa telefon lañuy des.'
             : 'Tu peux changer ces réglages à tout moment. Ils restent sur ton appareil.'}
         </Text>
 
-        <Text style={styles.sectionLabel}>{wo ? "Mode jëfandiku" : "Mode d'expérience"}</Text>
+        <Text style={styles.sectionLabel}>{wo ? "Anamu jëfandikoo" : "Mode d'expérience"}</Text>
         <ExperienceModeToggle />
 
         <Text style={styles.sectionLabel}>{wo ? 'Sutura' : 'Confidentialité'}</Text>
@@ -57,7 +57,7 @@ export default function PreferencesScreen() {
             <Text style={styles.rowTitle}>{wo ? 'Mode nëbbu' : 'Mode discret'}</Text>
             <Text style={styles.rowHint}>
               {wo
-                ? 'Nëbbu jataay yu am solo te far tur yu rubrik yi.'
+                ? 'Dafay nëbb mbir yu ñuy nëbb te dindi turi xaaj yi.'
                 : 'Masque les contenus sensibles et neutralise les titres des rubriques.'}
             </Text>
           </View>
@@ -71,11 +71,11 @@ export default function PreferencesScreen() {
 
         <View style={styles.row}>
           <View style={styles.rowText}>
-            <Text style={styles.rowTitle}>{wo ? 'Ubbi ak sama kod' : 'Déverrouiller avec mon code'}</Text>
+            <Text style={styles.rowTitle}>{wo ? 'Ubbi ak sama code' : 'Déverrouiller avec mon code'}</Text>
             <Text style={styles.rowHint}>
               {appLockEnabled
-                ? (wo ? 'Bouton nëbbu bi (xool bi) dina laaj sa kod bu nëbbu ngir wone jataay bi nëbbu.' : 'Le bouton discret (icône œil) demandera ton code secret pour réafficher le contenu masqué.')
-                : (wo ? "Activel jëkk benn kod bu nëbbu ci sa profil ngir jëfandikoo réglage bii." : "Active d'abord un code secret dans ton profil pour utiliser ce réglage.")}
+                ? (wo ? 'Butoŋ bu nëbbu bi (nataalu bët) dina laaj sa code bu nëbbu ngir wone li ñu nëbb.' : 'Le bouton discret (icône œil) demandera ton code secret pour réafficher le contenu masqué.')
+                : (wo ? "Doxal ab code bu nëbbu ci sa profil ba noppi ngir jëfandikoo tëralin bii." : "Active d'abord un code secret dans ton profil pour utiliser ce réglage.")}
             </Text>
           </View>
           <Switch
@@ -92,7 +92,7 @@ export default function PreferencesScreen() {
           style={({ pressed }) => [styles.linkCard, pressed && styles.pressed]}
         >
           <Feather name="bar-chart-2" size={18} color={COLORS.deepGreen} />
-          <Text style={styles.linkText}>{wo ? 'Sama profil numerig & cosaan' : 'Mon profil numérique & socio-culturel'}</Text>
+          <Text style={styles.linkText}>{wo ? 'Sama profil ci wàllu nimerik ak aada' : 'Mon profil numérique & socio-culturel'}</Text>
           <Feather name="chevron-right" size={18} color={COLORS.copper} />
         </Pressable>
 
@@ -101,7 +101,7 @@ export default function PreferencesScreen() {
           style={({ pressed }) => [styles.linkCard, pressed && styles.pressed]}
         >
           <Feather name="file-text" size={18} color={COLORS.deepGreen} />
-          <Text style={styles.linkText}>{wo ? 'Xibaar yu yoon' : 'Informations légales'}</Text>
+          <Text style={styles.linkText}>{wo ? 'Xibaari yoon' : 'Informations légales'}</Text>
           <Feather name="chevron-right" size={18} color={COLORS.copper} />
         </Pressable>
       </ScrollView>

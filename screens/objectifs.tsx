@@ -48,10 +48,10 @@ export default function ObjectifsScreen() {
 
   const archive = async (goal: HealthGoal) => {
     const confirmed = await confirmAction({
-      title: wo ? 'Jeexal jubluwaay bii ?' : 'Terminer cet objectif ?',
-      message: wo ? 'Sa njaxas dina des ci say ndam.' : 'Tes progrès restent comptés dans tes réussites.',
+      title: wo ? 'Ndax jeexal jubluwaay bii ?' : 'Terminer cet objectif ?',
+      message: wo ? 'Sa yokkute dina des ci say ndam.' : 'Tes progrès restent comptés dans tes réussites.',
       confirmLabel: wo ? 'Jeexal' : 'Terminer',
-      cancelLabel: wo ? 'Bàyyi' : 'Annuler',
+      cancelLabel: wo ? 'Neenal' : 'Annuler',
     });
     if (confirmed) update((list) => list.map((g) => (g.id === goal.id ? { ...g, archivedAt: Date.now() } : g)));
   };
@@ -64,7 +64,7 @@ export default function ObjectifsScreen() {
         <ScreenHeader title={wo ? 'Sama jubluwaay wér-gu-yaram' : 'Mes objectifs santé'} />
         <Text style={styles.subtitle}>
           {wo
-            ? 'Ay jubluwaay yu ndaw te yomb. Bësal « Def naa ko » bés bu nga ko defee.'
+            ? 'Ay jubluwaay yu yomb te mën a am. Bës ci « Def naa ko » bés yi nga ko def.'
             : 'Des buts simples et atteignables. Appuie sur « Fait » les jours où tu l’as fait.'}
         </Text>
 
@@ -113,7 +113,7 @@ export default function ObjectifsScreen() {
                 </View>
               </View>
               {progress.reached ? (
-                <Text style={styles.success}>{wo ? 'Jubluwaay bi am na ci ayu-bés bii. Bravo !' : 'Objectif atteint cette semaine. Bravo !'}</Text>
+                <Text style={styles.success}>{wo ? 'Jot nga sa jubluwaay ayubés bii. Ayca !' : 'Objectif atteint cette semaine. Bravo !'}</Text>
               ) : null}
             </View>
           );
@@ -123,7 +123,7 @@ export default function ObjectifsScreen() {
           <>
             {suggestions.length > 0 ? (
               <>
-                <Text style={styles.sectionTitle}>{wo ? 'Ay xalaat' : 'Idées pour toi'}</Text>
+                <Text style={styles.sectionTitle}>{wo ? 'Xalaat yu jëm ci yaw' : 'Idées pour toi'}</Text>
                 <View style={styles.chips}>
                   {suggestions.slice(0, 5).map((s) => (
                     <Pressable
@@ -145,7 +145,7 @@ export default function ObjectifsScreen() {
               <TextInput
                 value={title}
                 onChangeText={setTitle}
-                placeholder={wo ? 'Misaal : lekk ay doom-garab bés bu nekk' : 'Ex. : manger un fruit chaque jour'}
+                placeholder={wo ? 'Misaal : lekk benn meññeef bés bu nekk' : 'Ex. : manger un fruit chaque jour'}
                 placeholderTextColor={colors.mutedText}
                 style={styles.input}
               />
@@ -171,7 +171,7 @@ export default function ObjectifsScreen() {
                 ))}
               </View>
               <View style={styles.row}>
-                <Text style={styles.meta}>{wo ? 'Yoon ci ayu-bés :' : 'Fois par semaine :'}</Text>
+                <Text style={styles.meta}>{wo ? 'Ñaata yoon ci ayubés :' : 'Fois par semaine :'}</Text>
                 <View style={styles.stepper}>
                   <Pressable onPress={() => setTarget((t) => Math.max(1, t - 1))} style={styles.stepBtn} accessibilityRole="button" accessibilityLabel="-">
                     <Feather name="minus" size={14} color={colors.deepGreen} />
@@ -188,14 +188,14 @@ export default function ObjectifsScreen() {
                 style={[styles.primaryButton, !title.trim() && styles.buttonDisabled]}
                 accessibilityRole="button"
               >
-                <Text style={styles.primaryButtonText}>{wo ? 'Yokk jubluwaay bi' : 'Ajouter cet objectif'}</Text>
+                <Text style={styles.primaryButtonText}>{wo ? 'Yokk jubluwaay bii' : 'Ajouter cet objectif'}</Text>
               </Pressable>
             </View>
           </>
         ) : (
           <Text style={styles.note}>
             {wo
-              ? `Am nga ${MAX_ACTIVE_GOALS} jubluwaay. Jeexal benn ngir yokk beneen.`
+              ? `Am nga ${MAX_ACTIVE_GOALS} jubluwaay yu dox. Jeexal benn ngir yokk beneen.`
               : `Tu as ${MAX_ACTIVE_GOALS} objectifs en cours. Termines-en un pour en ajouter un autre.`}
           </Text>
         )}
@@ -204,7 +204,7 @@ export default function ObjectifsScreen() {
           <MaterialCommunityIcons name="bell-outline" size={18} color={colors.deepGreen} />
           <Text style={styles.helpText}>
             {wo
-              ? 'Fàttali bi dafay ñëw ci 19 waxtu, te dafay wax rekk « Benn simili ngir sa bopp tey ? ». Kenn du gis sa jubluwaay.'
+              ? 'Fàttali bi dafay ñëw ci 19 waxtu te dafay wax rekk « Ab diir bu ndaw ngir yaw tey ? ». Sa jubluwaay du feeñ mukk ci ekraan bu tëju bi.'
               : 'Le rappel arrive à 19 h et dit seulement « Un petit moment pour toi aujourd’hui ? ». Ton objectif n’apparaît jamais sur l’écran verrouillé.'}
           </Text>
         </View>

@@ -23,7 +23,7 @@ export const POSTPARTUM_SECTIONS: ParcoursSection[] = [
       'La fatigue est normale. Dors quand le bébé dort et accepte l’aide de ton entourage.',
     ],
     pointsWo: [
-      'Deret (lochies) dafay yàgg 4 ba 6 ayubés lu ëpp. Ci njëlbéen dafa xonq te bare, ginnaaw dafay gëna leer te gëna woyof.',
+      'Deret (lochies) dafay yàgg 4 ba 6 ayubés lu ëpp. Ci njëlbéen dafa xonq te bare, ginnaaw dafay gën a leer te gën a woyof.',
       'Biir bi (utérus) dafay ñaxtu ngir delloo ni mu nekkoon : metit yu mel ni crampes baax nañu, rawatina bu ngay nàmpal.',
       'Périnée bi ak gaañu-gaañu bi su amee (xottiku, épisiotomie, césarienne) soxla nañu ay ayubés ngir wér : sàmmal leen ñu set te wow.',
       'Sonn baax na. Nelawal bu doom ji nelawee te nangul ndimbalu say mbokk.',
@@ -44,7 +44,7 @@ export const POSTPARTUM_SECTIONS: ParcoursSection[] = [
       'Dañuy seet sa tension, sa deret, sa gaañu-gaañu, sa xel, nàmpal bi, te dañuy waxtaan ci contraception.',
       'Bindal say laaj laata ngir bañ a fàtte dara.',
     ],
-    links: [{ fr: 'Préparer ma consultation', wo: 'Waajal sama xayma', route: '/ma-consultation' }],
+    links: [{ fr: 'Préparer ma consultation', wo: 'Waajal sama consultation', route: '/ma-consultation' }],
   },
   {
     id: 'feeding',
@@ -122,7 +122,7 @@ export const POSTPARTUM_SECTIONS: ParcoursSection[] = [
       'Gaañu-gaañu bu xonq, bu tàng, buy wal walla buy ubbiku.',
     ],
     links: [
-      { fr: "Numéros d'urgence", wo: 'Limu jamp', route: '/urgence' },
+      { fr: "Numéros d'urgence", wo: 'Nimero yu jamp', route: '/urgence' },
       { fr: 'Trouver un lieu de santé', wo: 'Wut bérab faj', route: '/carte' },
     ],
   },
@@ -161,7 +161,7 @@ export const PROJET_BEBE_SECTIONS: ParcoursSection[] = [
       'Defal bilan : vaccin yi (rubéole, tétanos), seet yi (VIH, syphilis, hépatite B), tension, diabète.',
       'Su am nga feebar bu yàgg walla garab bu ngay jël bés bu nekk, waxal ko laata : yenn ci ñoom war nañu leen méngale.',
     ],
-    links: [{ fr: 'Préparer ma consultation', wo: 'Waajal sama xayma', route: '/ma-consultation' }],
+    links: [{ fr: 'Préparer ma consultation', wo: 'Waajal sama consultation', route: '/ma-consultation' }],
   },
   {
     id: 'fertile',
@@ -174,7 +174,7 @@ export const PROJET_BEBE_SECTIONS: ParcoursSection[] = [
       'Note tes règles dans le suivi du cycle : l’app estime ta période fertile.',
     ],
     pointsWo: [
-      'Ovulation dafay am lu tollu ci 14 fan laata règles yi topp. Fan yi gëna mën a jur mooy 5 fan yi ko jiitu ak bésu ovulation bi.',
+      'Ovulation dafay am lu tollu ci 14 fan laata règles yi topp. Fan yi gën a mën a jur mooy 5 fan yi ko jiitu ak bésu ovulation bi.',
       'Séy 2 ba 3 fan yu nekk ci weer wi doy na : soxlawul nga jublu benn bés.',
       'Bindal say règles ci wottu weer wi : app bi dafay xayma sa jamono bu mën a jur.',
     ],
@@ -267,7 +267,7 @@ export const CONTRACEPTION_SECTIONS: ParcoursSection[] = [
       'Méthodes naturelles (calcul des jours, retrait) : beaucoup moins fiables.',
     ],
     pointsWo: [
-      'Yu yàgg, te soxlawoo cee xalaat : implant (3 at), stérilet bu cuivre walla bu hormone (5 ba 10 at). Ñoo gëna wóor.',
+      'Yu yàgg, te soxlawoo cee xalaat : implant (3 at), stérilet bu cuivre walla bu hormone (5 ba 10 at). Ñoo gën a wóor.',
       'Yu gàtt : pilule (bés bu nekk), piqûre (2 walla 3 weer yu nekk), anneau walla patch.',
       'Préservatif bu góor walla bu jigéen : moom rekk moo aar itam ci IST ak VIH.',
       'Pexe yu cosaan (waññ fan yi, génne) : wóoruñu lu bare.',
@@ -324,8 +324,8 @@ export const CONTRACEPTION_SECTIONS: ParcoursSection[] = [
       "Elle se trouve en pharmacie ou en centre de santé. Ce n'est pas un avortement et elle ne rend pas stérile.",
     ],
     pointsWo: [
-      'Ginnaaw séy bu amul aar walla jafe-jafe (préservatif bu xottiku, fàtte), pilule bu jamp dañu koy jël ci lu gëna gaaw : ba 3 ba 5 fan ci ni mu deme.',
-      'Stérilet bu cuivre bu ñu def ci 5 fan yi moo gëna wóor ci pexe yu jamp yi.',
+      'Ginnaaw séy bu amul aar walla jafe-jafe (préservatif bu xottiku, fàtte), pilule bu jamp dañu koy jël ci lu gën a gaaw : ba 3 ba 5 fan ci ni mu deme.',
+      'Stérilet bu cuivre bu ñu def ci 5 fan yi moo gën a wóor ci pexe yu jamp yi.',
       'Mën nga ko am ci farmasi walla ci bérab faj. Du avortement te du tax nga ñàkk doom.',
     ],
     links: [{ fr: "Lire : Contraception d'urgence", wo: 'Jàng : Contraception bu jamp', route: '/bibliotheque/17' }],
@@ -341,7 +341,7 @@ export const CONTRACEPTION_SECTIONS: ParcoursSection[] = [
     ],
     pointsWo: [
       'Ci weer yu jëkk yi, deret yu doxul ci yoon walla règles yuy soppiku dañu bare, rawatina ak implant, piqûre walla stérilet bu hormone.',
-      'Loolu tekkiwul ne pexe bi doxul. Su la sonal, waxal ko : beneen pexe mën na la gëna jekk.',
+      'Loolu tekkiwul ne pexe bi doxul. Su la sonal, waxal ko : beneen pexe mën na la gën a jekk.',
     ],
   },
   {
@@ -398,7 +398,7 @@ export const REGLES_DOULOUREUSES_SECTIONS: ParcoursSection[] = [
     pointsWo: [
       'Benn der bu mel ni der bu biir bi (utérus) dafa nekk ci biti biir bi te dafay indi metit ak newi.',
       'Dafay laal lu tollu ci benn jigéen ci fukk ci jigéen ñi mën a am doom. Lu ëpp, dafay yàgg ay at laata ñu koy xam.',
-      'Mën na tax am doom gëna jafe, waaye jigéen ñu bare ñu am ko am nañu doom.',
+      'Mën na tax am doom gën a jafe, waaye jigéen ñu bare ñu am ko am nañu doom.',
     ],
     links: [{ fr: "Lire : L'endométriose", wo: 'Jàng : Endométriose', route: '/bibliotheque/125' }],
   },
@@ -454,7 +454,7 @@ export const REGLES_DOULOUREUSES_SECTIONS: ParcoursSection[] = [
     ],
     links: [
       { fr: 'Noter dans mon suivi du cycle', wo: 'Bind ci sama wottu weer', route: '/suivi' },
-      { fr: 'Préparer ma consultation', wo: 'Waajal sama xayma', route: '/ma-consultation' },
+      { fr: 'Préparer ma consultation', wo: 'Waajal sama consultation', route: '/ma-consultation' },
     ],
   },
   {
@@ -476,7 +476,7 @@ export const REGLES_DOULOUREUSES_SECTIONS: ParcoursSection[] = [
       'Deret bu bare ba ngay soppi sa aar waxtu bu nekk, walla ak ñaq-ñaq.',
     ],
     links: [
-      { fr: "Numéros d'urgence", wo: 'Limu jamp', route: '/urgence' },
+      { fr: "Numéros d'urgence", wo: 'Nimero yu jamp', route: '/urgence' },
       { fr: 'Lire : la grossesse extra-utérine', wo: 'Jàng : biir bu génn ci biir bi', route: '/bibliotheque/116' },
     ],
   },

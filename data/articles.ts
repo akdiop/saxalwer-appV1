@@ -82,7 +82,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "La contraception permet de choisir le moment d'avoir des enfants, de protéger sa santé et de vivre sa sexualité sereinement, sans peur constante d'une grossesse non désirée. C'est un droit fondamental pour toute femme, quel que soit son âge ou sa situation matrimoniale. Choisir sa méthode est une décision personnelle : ce qui convient à une amie ne te conviendra pas forcément, et il est normal de tester puis de changer de méthode si nécessaire.",
-				wo: "Contraception bi dafay may sa bopp tànnal temps bi nga bëgg am doom, saxal sa yaram te dund sa sexualité ci jàmm, te bañ a ragal gàtt bu ñu bëgguñu. Droit bu njëkk la ci yëpp jigéen, doonte at yaan walla sa situation matrimoniale. Tànnal sa méthode mooy décision bu sa bopp : li dëppóo ak sa xarit du forcément dëppóo ak yaw, te normal la nga seetlu te soppi méthode su ko soxlaa.",
+				wo: "Contraception bi dafay may sa bopp tànnal temps bi nga bëgg am doom, saxal sa yaram te dund sa sexualité ci jàmm, te bañ a ragal gàtt bu ñu bëgguñu. Droit bu njëkk la ci yépp jigéen, doonte at yaan walla sa situation matrimoniale. Tànnal sa méthode mooy décision bu sa bopp : li dëppóo ak sa xarit du forcément dëppóo ak yaw, te normal la nga seetlu te soppi méthode su ko soxlaa.",
 			},
 			{
 				type: 'heading',
@@ -97,7 +97,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "À prendre chaque jour à heure fixe, la pilule est efficace à plus de 99 % si elle est bien utilisée (environ 91 % en usage courant, car les oublis sont fréquents). Elle régularise souvent le cycle et peut réduire les douleurs de règles. Effets secondaires possibles : nausées légères, sensibilité des seins ou petits saignements les premiers mois — ils disparaissent généralement après 2-3 cycles d'adaptation. Elle est disponible gratuitement ou à faible coût dans les centres de santé.",
-				wo: "À jël bés bu nekk ci same heure, pilule bi efficace na 99% su ko jëfandikoo bu baax (ci 91% ci jëfandikoo bu bés bu nekk, ndax fàtte dafa bari). Dafay souvent régulariser cycle bi te wàññi mettit règles yi. Effets secondaires yu mën am : xel du dal bu woyof, sein yu yëgël walla deret bu ndaw ci njëkk weer yi — dañuy jeex ginnaaw 2-3 cycles bu adaptation. Am na ci gratuit walla coûts yu ndaw ci centres de santé.",
+				wo: "À jël bés bu nekk ci same heure, pilule bi efficace na 99% su ko jëfandikoo bu baax (ci 91% ci jëfandikoo bu bés bu nekk, ndax fàtte dafa bari). Dafay souvent régulariser cycle bi te wàññi metit règles yi. Effets secondaires yu mën am : xel du dal bu woyof, sein yu yëgël walla deret bu ndaw ci njëkk weer yi — dañuy jeex ginnaaw 2-3 cycles bu adaptation. Am na ci gratuit walla coûts yu ndaw ci centres de santé.",
 			},
 			{
 				type: 'heading',
@@ -117,7 +117,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Placé dans l'utérus par un·e professionnel·le, le stérilet existe en version hormonale (dure 3-5 ans) ou au cuivre, sans hormones (dure 5-10 ans). Très fiable (plus de 99 %), il convient aussi bien aux femmes qui ont déjà eu des enfants qu'à celles qui n'en ont pas encore, contrairement à une idée reçue répandue. Le stérilet au cuivre peut augmenter légèrement le flux des règles ; le stérilet hormonal a tendance à les réduire, voire à les faire disparaître.",
-				wo: "Ñu koy dugal ci utérus bi ak benn professionnel, stérilet am na version hormonal (dëkk 3-5 at) walla cuivre, bu amul hormones (dëkk 5-10 at). Dafa fiable lool (ëpp 99%), dafay dëppóo ak jigéen yu am doom yi ak yu amuñu ko, ci lu wuute ak njuumte bu siiw. Stérilet cuivre mën na yokku tuuti deret règles, stérilet hormonal dafay wàññi ko, mën ba ñàkk.",
+				wo: "Ñu koy dugal ci utérus bi ak benn professionnel, stérilet am na version hormonal (dëkk 3-5 at) walla cuivre, bu amul hormones (dëkk 5-10 at). Dafa fiable lool (ëpp 99%), dafay dëppóo ak jigéen ñu am doom yi ak yu amuñu ko, ci lu wuute ak njuumte bu siiw. Stérilet cuivre mën na yokku tuuti deret règles, stérilet hormonal dafay wàññi ko, mën ba ñàkk.",
 			},
 			{
 				type: 'heading',
@@ -184,7 +184,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "❌ Mythe : « La pilule ou l'implant rendent infertile sur le long terme. » ✅ Réalité : la fertilité revient normalement dès l'arrêt de la méthode (parfois avec un léger délai pour l'injection).\n\n❌ Mythe : « Le DIU ne convient qu'aux femmes qui ont déjà accouché. » ✅ Réalité : il peut être proposé à toute femme, y compris sans enfant, après avis médical.\n\n❌ Mythe : « On peut arrêter la contraception dès qu'on a des rapports rares. » ✅ Réalité : une seule fois suffit pour tomber enceinte ; seule une méthode utilisée correctement et en continu protège efficacement.\n\n❌ Mythe : « La contraception, c'est uniquement l'affaire des femmes. » ✅ Réalité : le préservatif masculin et, à terme, la vasectomie sont des options pour l'homme — la contraception se décide idéalement en couple.",
-				wo: "❌ Njuumte : « Pilule walla implant dañuy tax nga infertile ci diir bu yàgg. » ✅ Dëgg : fertilité dafay dellusi normal ndeem taxaw nga jëfandikoo méthode bi (yenn yoon ak retard bu ndaw ngir injection).\n\n❌ Njuumte : « DIU dafay dëppóo rekk ak jigéen yu am doom lañu. » ✅ Dëgg : mën nañu ko digal ci yëpp jigéen, boole ci ñu amul doom, ginnaaw avis médical.\n\n❌ Njuumte : « Mën nga taxaw contraception su fekkee jëfu sexuel du bari. » ✅ Dëgg : benn yoon rekk doy na ngir am gàtt ; méthode bu ñu jëfandikoo bu baax te sax rekk moo mën a saxal.\n\n❌ Njuumte : « Contraception mooy rekk jafe-jafe bu jigéen. » ✅ Dëgg : préservatif góor ak, ci lu yàgg, vasectomie mooy options ngir góor gi — contraception war na ñu ko digale ci ñaar.",
+				wo: "❌ Njuumte : « Pilule walla implant dañuy tax nga infertile ci diir bu yàgg. » ✅ Dëgg : fertilité dafay dellusi normal ndeem taxaw nga jëfandikoo méthode bi (yenn yoon ak retard bu ndaw ngir injection).\n\n❌ Njuumte : « DIU dafay dëppóo rekk ak jigéen ñu am doom lañu. » ✅ Dëgg : mën nañu ko digal ci yépp jigéen, boole ci ñu amul doom, ginnaaw avis médical.\n\n❌ Njuumte : « Mën nga taxaw contraception su fekkee jëfu sexuel du bari. » ✅ Dëgg : benn yoon rekk doy na ngir am ëmb ; méthode bu ñu jëfandikoo bu baax te sax rekk moo mën a saxal.\n\n❌ Njuumte : « Contraception mooy rekk jafe-jafe bu jigéen. » ✅ Dëgg : préservatif góor ak, ci lu yàgg, vasectomie mooy options ngir góor gi — contraception war na ñu ko digale ci ñaar.",
 			},
 			{
 				type: 'heading',
@@ -221,17 +221,17 @@ const BASE_ARTICLES: Article[] = [
 	{
 		id: 2,
 		category: 'Grossesse',
-		categoryWo: 'Gàtt',
+		categoryWo: 'Ëmb',
 		lifeStage: 'Maternité',
 		lifeStageWo: 'Yaayam',
 		lifeSituations: ['pregnant', 'trying'],
 		ageRange: 'all',
 		title: "Vivre une grossesse saine en Afrique de l'Ouest",
-		titleWo: "Am gàtt bu saf ci Afrique de l'Ouest",
+		titleWo: "Am ëmb bu saf ci Afrique de l'Ouest",
 		description:
 			"Alimentation, suivi médical, signes d'alerte et préparation à l'accouchement. Tout pour une grossesse sereine.",
 		descriptionWo:
-			"Lekk, suivi médical, signes d'alerte ak préparation fànnaan. Lépp ngir am gàtt bu jàmm.",
+			"Lekk, suivi médical, signes d'alerte ak préparation fànnaan. Lépp ngir am ëmb bu jàmm.",
 		stage: 'pregnant',
 		audio: true,
 		readTime: '18 min',
@@ -241,7 +241,7 @@ const BASE_ARTICLES: Article[] = [
 		readers: 2845,
 		featured: true,
 		tags: ['Grossesse', 'Maternité', 'Nutrition', 'Suivi prénatal'],
-		tagsWo: ['Gàtt', 'Yaayam', 'Lekk', 'Suivi prénatal'],
+		tagsWo: ['Ëmb', 'Yaayam', 'Lekk', 'Suivi prénatal'],
 		content: [
 			{
 				type: 'heading',
@@ -251,7 +251,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "La grossesse est une période de transformation profonde, physique et émotionnelle. Ton corps travaille chaque jour, souvent en silence, pour créer la vie. Il est normal de ressentir à la fois de la joie, de la fatigue, de l'excitation et parfois de l'inquiétude — tout cela fait partie du voyage, et tu n'as pas à le vivre parfaitement. Cet article rassemble tout ce qu'il faut savoir : alimentation, suivi médical, petits maux du quotidien, idées reçues à écarter et lieux où trouver de l'aide au Sénégal.",
-				wo: "Gàtt bi mooy waxtu bu am coppite bu xóot, ci yaram ak ci xel. Sa yaram dafay liggéey bés bu nekk, ci ndëndal, ngir sos dund. Loolu du njuumte su nga yëgee bég, tàyyeel, contentement walla jaaxle — lépp loolu bokk na ci yoon wi, te warulóo ko dund ci lu mat. Xët bii dafa dajale lu la war a xam : lekk, suivi médical, jangoro yu ndaw yu bés bu nekk, njuumte yu war a fóogu ak bérab yu mën a dimbali ci Senegaal.",
+				wo: "Ëmb bi mooy waxtu bu am coppite bu xóot, ci yaram ak ci xel. Sa yaram dafay liggéey bés bu nekk, ci ndëndal, ngir sos dund. Loolu du njuumte su nga yëgee bég, tàyyeel, contentement walla jaaxle — lépp loolu bokk na ci yoon wi, te warulóo ko dund ci lu mat. Xët bii dafa dajale lu la war a xam : lekk, suivi médical, jangoro yu ndaw yu bés bu nekk, njuumte yu war a fóogu ak bérab yu mën a dimbali ci Senegaal.",
 			},
 			{
 				type: 'heading',
@@ -271,7 +271,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Manger pour deux ne veut pas dire manger deux fois plus, mais manger un peu plus et surtout mieux. Privilégie des repas variés, riches en fer (pour éviter l'anémie, très fréquente pendant la grossesse), en calcium (pour les os de bébé) et en acide folique (pour son système nerveux). Bois beaucoup d'eau — au moins 1,5 litre par jour — et limite le café et le thé très fort, qui peuvent réduire l'absorption du fer. Aliments traditionnels bénéfiques :",
-				wo: "Lekk ngir ñaar du tekki lekk ñaar yoon ëpp, waaye lekk tuuti ëpp te gën a baax. Jël ay lekk yu wuute, yu am fer (ngir moytu anémie, bu bari ci gàtt gi), calcium (ngir yax doom bi) ak acide folique (ngir système nerveux bi). Naan ndox bu bari — la ko wóor 1,5 litre ci bés — te wàññi kafe ak ataaya bu tàng, ndax dañuy wàññi absorption bu fer bi. Lekk bi traditional bu baax :",
+				wo: "Lekk ngir ñaar du tekki lekk ñaar yoon ëpp, waaye lekk tuuti ëpp te gën a baax. Jël ay lekk yu wuute, yu am fer (ngir moytu anémie, bu bari ci ëmb bi), calcium (ngir yax doom bi) ak acide folique (ngir système nerveux bi). Naan ndox bu bari — la ko wóor 1,5 litre ci bés — te wàññi kafe ak ataaya bu tàng, ndax dañuy wàññi absorption bu fer bi. Lekk bi traditional bu baax :",
 			},
 			{
 				type: 'list',
@@ -304,7 +304,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Le repos n'est pas un luxe pendant la grossesse : c'est une nécessité. Écoute les signaux de fatigue et accorde-toi des siestes si besoin, surtout au premier et au troisième trimestre. Une activité physique douce (marche, natation, étirements) reste bénéfique la plupart du temps, sauf avis contraire de ton soignant — elle aide à mieux dormir, à réduire les douleurs de dos et à préparer le corps à l'accouchement. Sur le plan émotionnel, les sautes d'humeur sont fréquentes à cause des changements hormonaux : parler de ce que tu ressens, à une proche, une sage-femme ou une association de soutien, n'est jamais un signe de faiblesse.",
-				wo: "Noflaay du benn confort ci gàtt gi : dafa am solo lool. Dégluko sa tàyyeel te jël nelaw bu gàtt su ko soxlaa, léegi ci njëkk ak ñetteelu trimestre bi. Jëf yaram bu woyof (dox, féey ci ndox, tàggat-yaram) baax na ci lu bari, su fekkéegul sa doktoor jàppul ko lu bon — dafay dimbali nelaw bu baax, wàññi mettit gannaaw gi te waajal yaram bi ci sori. Ci wàllu xel, coppite yaram (humeur) dafa bari ndax hormones yi — wax li nga yëg, ak benn xarit, sage-femme walla association ndimbal, du benn muur.",
+				wo: "Noflaay du benn confort ci ëmb bi : dafa am solo lool. Dégluko sa tàyyeel te jël nelaw bu gàtt su ko soxlaa, léegi ci njëkk ak ñetteelu trimestre bi. Jëf yaram bu woyof (dox, féey ci ndox, tàggat-yaram) baax na ci lu bari, su fekkéegul sa doktoor jàppul ko lu bon — dafay dimbali nelaw bu baax, wàññi metit ginnaaw gi te waajal yaram bi ci sori. Ci wàllu xel, coppite yaram (humeur) dafa bari ndax hormones yi — wax li nga yëg, ak benn xarit, sage-femme walla association ndimbal, du benn muur.",
 			},
 			{
 				type: 'heading',
@@ -314,7 +314,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Un suivi médical régulier permet de détecter tôt d'éventuelles complications et de rassurer sur la bonne évolution de la grossesse. Voici le rythme recommandé :",
-				wo: "Suivi médical bu sax mooy dimbali ngir gis njiit bu jekk complications yu mën a am te dëgëral ci evolution bu baax bu gàtt gi. Nii la rythme bi ñu digal mel :",
+				wo: "Suivi médical bu sax mooy dimbali ngir gis njiit bu jekk complications yu mën a am te dëgëral ci evolution bu baax bu ëmb bi. Nii la rythme bi ñu digal mel :",
 			},
 			{
 				type: 'list',
@@ -327,12 +327,12 @@ const BASE_ARTICLES: Article[] = [
 					'Échographies (au moins 3 : datation, morphologique vers 22 semaines, croissance en fin de grossesse)',
 				],
 				itemsWo: [
-					'Consultation bu njëkk ci anvan 12 semaines (wóorale gàtt gi, dat bés bu muñ, bilan sanguin)',
+					'Consultation bu njëkk ci anvan 12 semaines (wóorale ëmb bi, dat bés bu muñ, bilan sanguin)',
 					'Consultations bu bésnéew ba 7 mois',
-					'Consultations tous les 2 semaines gannaaw 7 mois, ba mujj bés bu nekk ci mujjug gàtt gi',
+					'Consultations tous les 2 semaines ginnaaw 7 mois, ba mujj bés bu nekk ci mujjug ëmb bi',
 					'Tests laboratoire : groupe sanguin, HIV, hépatite B, glycémie',
 					'Vaccins : tétanos (ci calendrier vaccinal bi)',
-					'Échographies (au moins 3 : dat bi, morphologique ci 22 semaine, croissance ci mujj gàtt gi)',
+					'Échographies (au moins 3 : dat bi, morphologique ci 22 semaine, croissance ci mujj ëmb bi)',
 				],
 			},
 			{
@@ -359,8 +359,8 @@ const BASE_ARTICLES: Article[] = [
 					'Ngir wayé nausées : kinkeliba ci infusion walla gingembre bu bees (ci tisane walla ci ndar ci ceeb) dafay dimbali ñu bari',
 					'Lekk tuuti waaye ëpp yoon, léegi ci suba, ngir moytu biir bu neen',
 					'Ngir tank yu diis : yékkati sa tank ci guddi te moytu taxaw lu yàgg',
-					'Ngir nelaw : làng ci càmm gauche gannaaw ñaareelu trimestre bi, benn oreiller ci diggante genou yi dafay dimbali confort bi',
-					'Sol yère yu yaatu ak dàll yu neex, léegi ci mujjug gàtt gi',
+					'Ngir nelaw : làng ci càmm gauche ginnaaw ñaareelu trimestre bi, benn oreiller ci diggante genou yi dafay dimbali confort bi',
+					'Sol yère yu yaatu ak dàll yu neex, léegi ci mujjug ëmb bi',
 					'Waajal benn sac bu ndaw ak say papier yu am solo (carnet gàtt, pièce identité) li dale ci 7e mois',
 				],
 			},
@@ -372,7 +372,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "❌ Mythe : « Il faut manger deux fois plus pendant la grossesse. » ✅ Réalité : les besoins caloriques n'augmentent que légèrement (environ 300 kcal/jour de plus au 2e et 3e trimestre) — c'est surtout la qualité de l'alimentation qui compte.\n\n❌ Mythe : « Lever les bras au-dessus de la tête étrangle le bébé avec le cordon. » ✅ Réalité : ce geste n'a aucun lien scientifique avec la position du cordon ombilical, tu peux te coiffer et t'étirer sans crainte.\n\n❌ Mythe : « La forme du ventre indique le sexe du bébé. » ✅ Réalité : la forme dépend de la morphologie de la mère et de la position du bébé, pas de son sexe — seule une échographie peut le confirmer.\n\n❌ Mythe : « Les rapports sexuels sont dangereux pendant toute la grossesse. » ✅ Réalité : sauf avis médical contraire (grossesse à risque, placenta bas...), les rapports sont sans danger pour le bébé.",
-				wo: "❌ Njuumte : « Dangay lekk ñaar yoon ëpp ci gàtt gi. » ✅ Dëgg : soxla calorie yi duñu yokku lu bari (ci 300 kcal ci bés ci ñaareelu ak ñetteelu trimestre) — qualité bu lekk bi mooy am solo lool.\n\n❌ Njuumte : « Yékkati loxo ci kaw bopp dafay lëkkale cordon bi ci baat doom bi. » ✅ Dëgg : jëf bii amul lëkkalekaay ak position bu cordon ombilical bi, mën nga defar sa kawar te yékkati sa yaram te amul kersa.\n\n❌ Njuumte : « Forme bu biir bi dafay wone sexe bu doom bi. » ✅ Dëgg : forme bi dafa aju ci morphologie bu yaay ji ak position bu doom bi, du sexe bi — échographie rekk mën na ko wóorale.\n\n❌ Njuumte : « Jëfu sexuel dafa jamp ci lépp gàtt gi. » ✅ Dëgg : su doktoor bi waxul lu ko wuutu (gàtt bu risque, placenta bu suuf...), jëfu sexuel amul jamp ci doom bi.",
+				wo: "❌ Njuumte : « Dangay lekk ñaar yoon ëpp ci ëmb bi. » ✅ Dëgg : soxla calorie yi duñu yokku lu bari (ci 300 kcal ci bés ci ñaareelu ak ñetteelu trimestre) — qualité bu lekk bi mooy am solo lool.\n\n❌ Njuumte : « Yékkati loxo ci kaw bopp dafay lëkkale cordon bi ci baat doom bi. » ✅ Dëgg : jëf bii amul lëkkalekaay ak position bu cordon ombilical bi, mën nga defar sa kawar te yékkati sa yaram te amul kersa.\n\n❌ Njuumte : « Forme bu biir bi dafay wone sexe bu doom bi. » ✅ Dëgg : forme bi dafa aju ci morphologie bu yaay ji ak position bu doom bi, du sexe bi — échographie rekk mën na ko wóorale.\n\n❌ Njuumte : « Jëfu sexuel dafa jamp ci lépp ëmb bi. » ✅ Dëgg : su doktoor bi waxul lu ko wuutu (gàtt bu risque, placenta bu suuf...), jëfu sexuel amul jamp ci doom bi.",
 			},
 			{
 				type: 'heading',
@@ -382,17 +382,17 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Une sage-femme assure le suivi de la plupart des grossesses sans complication et reste la première personne à contacter pour tes questions du quotidien. Un·e gynécologue-obstétricien·ne intervient en cas de grossesse à risque (diabète gestationnel, hypertension, grossesse multiple...) ou pour l'accouchement si une césarienne est envisagée. Pour trouver un centre de santé ou une maternité proche de toi, utilise la carte des centres de santé disponible dans l'application ; pour identifier un·e professionnel·le, le répertoire médecins recense sage-femmes, gynécologues et pédiatres par zone. En cas de doute urgent, n'attends jamais ta prochaine consultation prévue.",
-				wo: "Sage-femme mooy topp li bari ci gàtt yi amul complications te mooy kenn ku nga wara laaj say laaj bu bés bu nekk. Gynécologue-obstétricien dafay dugg su gàtt gi amee risque (diabète gestationnel, tension bu kawe, gàtt bu bari doom...) walla ngir wasin bi su césarienne war a am. Ngir gis benn centre santé walla maternité bu jege, jëfandikoo carte bu centres santé yi nekk ci application bi ; ngir gis benn professionnel, répertoire médecins bi dafa lim sage-femmes, gynécologues ak pédiatres ci zone yi. Su am doute bu gaaw, bul xaar sa consultation bu ëllëg.",
+				wo: "Sage-femme mooy topp li bari ci ëmb yi amul complications te mooy kenn ku nga wara laaj say laaj bu bés bu nekk. Gynécologue-obstétricien dafay dugg su ëmb bi amee risque (diabète gestationnel, tension bu kawe, gàtt bu bari doom...) walla ngir wasin bi su césarienne war a am. Ngir gis benn centre santé walla maternité bu jege, jëfandikoo carte bu centres santé yi nekk ci application bi ; ngir gis benn professionnel, répertoire médecins bi dafa lim sage-femmes, gynécologues ak pédiatres ci zone yi. Su am doute bu gaaw, bul xaar sa consultation bu ëllëg.",
 			},
 			{
 				type: 'warning',
 				fr: "Signes d'alerte — consulte immédiatement une structure de santé :\n• Saignements vaginaux\n• Maux de tête violents et persistants\n• Vision floue ou taches devant les yeux\n• Douleurs abdominales intenses\n• Fièvre élevée\n• Perte de liquide (eau)\n• Diminution nette des mouvements du bébé\n• Gonflement soudain du visage, des mains ou des pieds",
-				wo: "Signes d'alerte — dem leegi leegi ci benn structure santé :\n• Saignements vaginaux\n• Tëj bu rafet lool te bu sax\n• Vision floue walla tache ci kanam bët\n• Douleurs abdominales bu rafet\n• Fièvre bu gëna bees\n• Perte de liquide (ndox)\n• Wàññi bu leer ci yëngu-yëngu bu doom bi\n• Yokkute bu gaaw ci kanam, loxo walla tank",
+				wo: "Signes d'alerte — dem léegi léegi ci benn structure santé :\n• Saignements vaginaux\n• Tëj bu rafet lool te bu sax\n• Vision floue walla tache ci kanam bët\n• Douleurs abdominales bu rafet\n• Fièvre bu gën a bees\n• Perte de liquide (ndox)\n• Wàññi bu leer ci yëngu-yëngu bu doom bi\n• Yokkute bu gaaw ci kanam, loxo walla tank",
 			},
 			{
 				type: 'tip',
 				fr: "Astuce locale : le kinkeliba en infusion aide à réduire les nausées matinales, tout comme le gingembre frais râpé dans une tisane. Une grossesse ne se vit pas seule — entoure-toi, accepte l'aide qu'on te propose, et souviens-toi que chaque étape franchie, même les plus difficiles, te rapproche de la rencontre avec ton bébé.",
-				wo: "Astuce local : kinkeliba ci infusion dafay dimbali wayé nausées bi, itam gingembre bu bees ci tisane. Gàtt gi duñu ko dund sa bopp rekk — bokk ak ñi la wër, nangu ndimbal googu ñuy jox la, te fàttalikoo ne etap bu nekk nga jaar, hay yu jafe itam, dafay la gëna jegeel sa doom bi.",
+				wo: "Astuce local : kinkeliba ci infusion dafay dimbali wayé nausées bi, itam gingembre bu bees ci tisane. Ëmb bi duñu ko dund sa bopp rekk — bokk ak ñi la wër, nangu ndimbal googu ñuy jox la, te fàttalikoo ne etap bu nekk nga jaar, hay yu jafe itam, dafay la gën a jegeel sa doom bi.",
 			},
 		],
 	},
@@ -460,7 +460,7 @@ const BASE_ARTICLES: Article[] = [
 					'Glaire cervicale bu leer, buy yoor te bari, ni blanc d\'œuf bu bees',
 					'Yaram bi gën a tàng tuuti ci njël (0,3 ba 0,5°C)',
 					'Libido bi yokku',
-					'Mettit bu ndaw te gàtt ci benn wetu biir bi',
+					'Metit bu ndaw te gàtt ci benn wetu biir bi',
 					'Spotting bu ndaw, lu weesu',
 					'Sein yi mën a gën a yëgël',
 				],
@@ -507,7 +507,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Un bilan de fertilité initial peut être fait par un médecin généraliste ou une sage-femme, qui orientera vers un·e gynécologue ou un centre spécialisé si besoin. Il est recommandé de consulter en couple après 12 mois d'essais réguliers sans grossesse (6 mois si tu as plus de 35 ans, ou plus tôt en cas de cycles très irréguliers, douleurs importantes ou antécédents connus). Le répertoire médecins de l'application aide à identifier les spécialistes de la fertilité disponibles près de chez toi.",
-				wo: "Bilan bu fertilité bu njëkk mën na ko def médecin généraliste walla sage-femme, ku dina la yóbbu ci gynécologue walla centre spécialisé su ko soxlaa. Ñu digal nga dem ci ñaar (yaw ak sa partenaire) ginnaaw 12 weer bu jëf sax te amul gàtt (6 weer su fekkee dangaa ëpp 35 at, walla gën bu gaaw su sa cycles yi dul sax lool, mettit yu tar walla antécédents yu ñu xam). Répertoire médecins bu application bi dafay dimbali gis specialistes fertilité yu nekk ci sa wet.",
+				wo: "Bilan bu fertilité bu njëkk mën na ko def médecin généraliste walla sage-femme, ku dina la yóbbu ci gynécologue walla centre spécialisé su ko soxlaa. Ñu digal nga dem ci ñaar (yaw ak sa partenaire) ginnaaw 12 weer bu jëf sax te amul gàtt (6 weer su fekkee dangaa ëpp 35 at, walla gën bu gaaw su sa cycles yi dul sax lool, metit yu tar walla antécédents yu ñu xam). Répertoire médecins bu application bi dafay dimbali gis specialistes fertilité yu nekk ci sa wet.",
 			},
 			{
 				type: 'warning',
@@ -549,7 +549,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Les Infections Sexuellement Transmissibles (IST) se transmettent lors de rapports sexuels non protégés — vaginaux, anaux ou oraux. Elles touchent les femmes comme les hommes, quel que soit l'âge ou le statut marital. La bonne nouvelle : la plupart sont curables avec un traitement simple, et les autres se gèrent très bien avec un suivi médical. Le vrai danger, c'est le silence : beaucoup d'IST n'ont aucun symptôme visible pendant des mois, et non traitées, elles peuvent causer infertilité, complications de grossesse ou cancers. Se dépister régulièrement n'est pas un aveu, c'est un réflexe de santé.",
-				wo: "Infections Sexuellement Transmissibles (IST) yi dañuy jaar ci jaxaan bu amul aar — vaginal, anal walla oral. Dañuy laal jigéen ni góor, du feetal at walla takk. Xibaar bu baax bi : lu bari ci ñoom mën nañu leen faj ak garab bu yomb, te yi ci des mën nañu leen yóbbu bu baax ak topptoo médical. Lu wóor di lor mooy ne dara : IST yu bari amul benn siin bu feeñ diirub ay weer, te su ñu leen fajul, mën nañu jur ñàkk doom, jafe-jafe gàtt walla cancers. Seet sa bopp bu sax du benn aveu, ab tegtal wér-gu-yaram la.",
+				wo: "Infections Sexuellement Transmissibles (IST) yi dañuy jaar ci séy bu amul aar — vaginal, anal walla oral. Dañuy laal jigéen ni góor, du feetal at walla takk. Xibaar bu baax bi : lu bari ci ñoom mën nañu leen faj ak garab bu yomb, te yi ci des mën nañu leen yóbbu bu baax ak topptoo médical. Lu wóor di lor mooy ne dara : IST yu bari amul benn màndarga bu feeñ diirub ay weer, te su ñu leen fajul, mën nañu jur ñàkk doom, jafe-jafe gàtt walla cancers. Seet sa bopp bu sax du benn aveu, ab tegtal wér-gu-yaram la.",
 			},
 			{
 				type: 'heading',
@@ -631,7 +631,7 @@ const BASE_ARTICLES: Article[] = [
 				],
 				itemsWo: [
 					'Dañu ko jaar verrues génitales ak cancer col utérus',
-					'Très courant (70-80% jigéen yi dañu ko am)',
+					'Très courant (70-80% jigéen ñi dañu ko am)',
 					'Prévention : vaccin HPV (doom jigéen 9-14 at)',
 					'Dépistage : frottis cervical',
 				],
@@ -651,7 +651,7 @@ const BASE_ARTICLES: Article[] = [
 				],
 				itemsWo: [
 					'Syphilis : dafay tàmbali ak ndaw boyoyoy bu metti-wul (chancre), dañu koy faj bu baax ak antibiotiques su ñu ko gisee gaaw',
-					'Su ñu ko fajul, syphilis mën na laal xol ak yuur ay at ci kanam, te jaar ci doom ji ci diirub gàtt',
+					'Su ñu ko fajul, syphilis mën na laal xol ak yuur ay at ci kanam, te jaar ci doom ji ci jamonoy ëmb',
 					'Trichomonase : pertes yu bari te xasan, ñaxtu — dañu koy faj ak benn prise antibiotique',
 					'Dépistage syphilis bokk na ci bilan prénatal : bul ko weesu',
 				],
@@ -672,10 +672,10 @@ const BASE_ARTICLES: Article[] = [
 				],
 				itemsWo: [
 					'Préservatif (bu góor walla bu jigéen) mooy wàll bi kenn buy aar ci IST ak gàtt bu ñu bëggul',
-					'Jëfandikoo ko ci jaxaan bu nekk, ci njëkk ba jeex, boole ci jaxaan oral ak àndandoo bu bees',
+					'Jëfandikoo ko ci séy bu nekk, ci njëkk ba jeex, boole ci séy oral ak àndandoo bu bees',
 					'Def dépistage bu mat ak sa àndandoo balaa ngeen bàyyi préservatif ci relation bu sax',
-					'Vaccins yi am : hépatite B (li dale juddu) ak HPV (li gëna baax diggante 9 ak 14 at, mën na am ginnaaw)',
-					'Su amee jaxaan bu am risque, traitement post-exposition ci VIH am na : woolu ci 48-72 waxtu lu ëpp',
+					'Vaccins yi am : hépatite B (li dale juddu) ak HPV (li gën a baax diggante 9 ak 14 at, mën na am ginnaaw)',
+					'Su amee séy bu am risque, traitement post-exposition ci VIH am na : woolu ci 48-72 waxtu lu ëpp',
 				],
 			},
 			{
@@ -686,7 +686,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "❌ Mythe : « On voit sur une personne si elle a une IST. »\n✅ Réalité : La grande majorité des IST sont invisibles, même pour la personne infectée. Une personne en parfaite santé apparente peut transmettre une IST sans le savoir.\n\n❌ Mythe : « Les IST ne touchent que les personnes qui ont beaucoup de partenaires. »\n✅ Réalité : Un seul rapport non protégé suffit. Être marié(e) ou fidèle ne protège pas si le partenaire a été exposé avant ou pendant la relation.\n\n❌ Mythe : « Se laver après le rapport protège des IST. »\n✅ Réalité : Aucune toilette, même intime, n'élimine le risque de transmission. Seul le préservatif protège pendant le rapport.\n\n❌ Mythe : « Le VIH, c'est une condamnation à mort. »\n✅ Réalité : Avec les traitements ARV actuels (gratuits au Sénégal), une personne vivant avec le VIH a une espérance de vie quasi normale, et un traitement efficace rend le virus intransmissible (indétectable = intransmissible).",
-				wo: "❌ Fen : « Dañuy gis ci nit ku am IST. »\n✅ Dëgg : Lu bari lool ci IST yi duñu feeñ, doonte ci ki ko am. Nit ku feeñ wér mën na jaar IST te xamul.\n\n❌ Fen : « IST yi dañuy laal rekk ñi am bare àndandoo. »\n✅ Dëgg : Benn jaxaan bu amul aar doy na. Takk walla sax du aar su sa àndandoo jaaroon ci risque njëkk walla ci diirub relation bi.\n\n❌ Fen : « Sang ginnaaw jaxaan dafay aar ci IST. »\n✅ Dëgg : Benn sang, doonte bu biir, du dindi risque transmission. Préservatif rekk mooy aar ci diirub jaxaan bi.\n\n❌ Fen : « VIH, dee la. »\n✅ Dëgg : Ak garab ARV yu léegi (gratuit ci Senegaal), nit ku dund ak VIH am na yaakaaru dund lu tollook ku ko amul, te traitement bu baax day tax virus bi du jaar (indétectable = intransmissible).",
+				wo: "❌ Fen : « Dañuy gis ci nit ku am IST. »\n✅ Dëgg : Lu bari lool ci IST yi duñu feeñ, doonte ci ki ko am. Nit ku feeñ wér mën na jaar IST te xamul.\n\n❌ Fen : « IST yi dañuy laal rekk ñi am bare àndandoo. »\n✅ Dëgg : Benn séy bu amul aar doy na. Takk walla sax du aar su sa àndandoo jaaroon ci risque njëkk walla ci diirub relation bi.\n\n❌ Fen : « Sang ginnaaw séy dafay aar ci IST. »\n✅ Dëgg : Benn sang, doonte bu biir, du dindi risque transmission. Préservatif rekk mooy aar ci diirub séy bi.\n\n❌ Fen : « VIH, dee la. »\n✅ Dëgg : Ak garab ARV yu léegi (gratuit ci Senegaal), nit ku dund ak VIH am na yaakaaru dund lu tollook ku ko amul, te traitement bu baax day tax virus bi du jaar (indétectable = intransmissible).",
 			},
 			{
 				type: 'heading',
@@ -706,19 +706,19 @@ const BASE_ARTICLES: Article[] = [
 					'Centres de Dépistage Volontaire et Anonyme : gratuit, sekk, bu ñàkk atte',
 					'Centres de Santé ci quartier ak postes de santé',
 					'Hôpitaux régionaux ak services maladies infectieuses',
-					'ONG yu spécialisé ci wér-gu-yaram jaxaan',
-					'Carte bu centres de santé ci application bi dana la dimbali gis structure bi gëna jege',
+					'ONG yu spécialisé ci wér-gu-yaram séy',
+					'Carte bu centres de santé ci application bi dana la dimbali gis structure bi gën a jege',
 				],
 			},
 			{
 				type: 'text',
 				fr: "Si un test revient positif, pas de panique : la plupart des IST se soignent facilement, et toutes se gèrent. L'important est de suivre le traitement jusqu'au bout, de prévenir ton ou tes partenaires récents pour qu'ils se fassent dépister aussi (le soignant peut t'aider à le faire), et de refaire un test de contrôle si le médecin le recommande. La confidentialité médicale est un droit : personne d'autre n'a à être informé.",
-				wo: "Su test bi wóoree positif, bul tiit : lu bari ci IST yi dañuy faj bu yomb, te yépp mën nañu leen yóbbu. Lu am solo mooy topp garab bi ba jeex, xibaar sa àndandoo yu mujj ngir ñu seet seen bopp itam (dokkeer bi mën na la dimbali def ko), te defaat test contrôle su dokkeer bi digal ko. Sekk médical ab droit la : kenn ku ci des warul xam.",
+				wo: "Su test bi wóoree positif, bul tiit : lu bari ci IST yi dañuy faj bu yomb, te yépp mën nañu leen yóbbu. Lu am solo mooy topp garab bi ba jeex, xibaar sa àndandoo yu mujj ngir ñu seet seen bopp itam (doktoor bi mën na la dimbali def ko), te defaat test contrôle su doktoor bi digal ko. Sekk médical ab droit la : kenn ku ci des warul xam.",
 			},
 			{
 				type: 'warning',
 				fr: 'Important : La plupart des IST n\'ont PAS de symptômes visibles. Le seul moyen de savoir, c\'est le dépistage. Fais-le au moins 1 fois par an si tu es sexuellement active, et à chaque changement de partenaire.',
-				wo: 'Important : Lu bari ci IST yi AMUL siin bu feeñ. Genn yoon wu xam mooy dépistage. Def ko lu mat benn yoon ci at su nga am jaxaan, ak saa su nga soppee àndandoo.',
+				wo: 'Important : Lu bari ci IST yi AMUL màndarga bu feeñ. Genn yoon wu xam mooy dépistage. Def ko lu mat benn yoon ci at su nga am séy, ak saa su nga soppee àndandoo.',
 			},
 			{
 				type: 'tip',
@@ -758,12 +758,12 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "L'endométriose survient quand du tissu semblable à l'endomètre (la paroi intérieure de l'utérus) se développe en dehors de l'utérus : sur les ovaires, les trompes, les intestins, la vessie. À chaque cycle, ce tissu réagit aux hormones comme l'endomètre : il gonfle et saigne, mais sans pouvoir s'évacuer, ce qui provoque inflammation, douleurs et parfois des adhérences entre les organes. Elle touche environ 1 femme sur 10 en âge de procréer, mais reste sous-diagnostiquée : en moyenne, il s'écoule 7 ans entre les premiers symptômes et le diagnostic, souvent parce que les douleurs sont banalisées — par l'entourage, et parfois par les soignants eux-mêmes.",
-				wo: "Endométriose dafay am bu tissu bu niroo ak endomètre (biir utérus bi) di sax ci biti utérus bi : ci ovaires, trompes, intestins, vessie. Ci cycle bu nekk, tissu boobu dafay jëflante ak hormones ni endomètre : dafay fees te di génne deret, waaye mënul génn, loolu mooy jur inflammation, mettit ak léegi adhérences ci diggante organes yi. Dafay laal li tollu benn jigéen ci 10 ci at yu am doom, waaye xam-xamam dafa des néew : ci li ëpp, 7 at ñooy jaar diggante siin yu njëkk yi ak diagnostic bi, lu bari ndax mettit yi dañu leen yab — ci njaboot, te léegi ci soignants yi sax.",
+				wo: "Endométriose dafay am bu tissu bu niroo ak endomètre (biir utérus bi) di sax ci biti utérus bi : ci ovaires, trompes, intestins, vessie. Ci cycle bu nekk, tissu boobu dafay jëflante ak hormones ni endomètre : dafay fees te di génne deret, waaye mënul génn, loolu mooy jur inflammation, metit ak léegi adhérences ci diggante organes yi. Dafay laal li tollu benn jigéen ci 10 ci at yu am doom, waaye xam-xamam dafa des néew : ci li ëpp, 7 at ñooy jaar diggante màndarga yu njëkk yi ak diagnostic bi, lu bari ndax metit yi dañu leen yab — ci njaboot, te léegi ci soignants yi sax.",
 			},
 			{
 				type: 'heading',
 				fr: 'Symptômes',
-				wo: 'Siin yi',
+				wo: 'Màndarga yi',
 			},
 			{
 				type: 'list',
@@ -777,19 +777,19 @@ const BASE_ARTICLES: Article[] = [
 					'Chez certaines : troubles digestifs cycliques, douleurs lombaires irradiant dans la jambe',
 				],
 				itemsWo: [
-					'Mettit règles yu tar lool (dysménorrhée), yu garab yu yomb mënul dakkal',
-					'Mettit ci diirub walla ginnaaw jaxaan (dyspareunie)',
-					'Mettit ci saw walla ci dem wanag, rawatina ci diirub règles yi',
+					'Metit règles yu tar lool (dysménorrhée), yu garab yu yomb mënul dakkal',
+					'Metit ci diirub walla ginnaaw séy (dyspareunie)',
+					'Metit ci saw walla ci dem wanag, rawatina ci diirub règles yi',
 					'Sonn bu sax',
 					'Deret ju bari walla spotting ci diggante règles yi',
 					'Jafe-jafe ci am doom (30-40% jigéen ñi ko am)',
-					'Ci yenn : jafe-jafe digestif yuy delluwaat ak cycle bi, mettit ci ginnaaw yuy wàcc ci tank',
+					'Ci yenn : jafe-jafe digestif yuy delluwaat ak cycle bi, metit ci ginnaaw yuy wàcc ci tank',
 				],
 			},
 			{
 				type: 'warning',
 				fr: 'Les règles très douloureuses NE SONT PAS normales. Si tes douleurs t\'empêchent d\'aller à l\'école, au travail ou de vivre normalement, consulte : ce n\'est ni de la faiblesse ni « dans ta tête ».',
-				wo: 'Règles yu metti lool DU normal. Su say mettit di la tere dem jàngu, liggéey walla dund bu baax, woolu : du néew-doole te du « ci sa bopp ».',
+				wo: 'Règles yu metti lool DU normal. Su say metit di la tere dem jàngu, liggéey walla dund bu baax, woolu : du néew-doole te du « ci sa bopp ».',
 			},
 			{
 				type: 'heading',
@@ -805,7 +805,7 @@ const BASE_ARTICLES: Article[] = [
 					'Cœlioscopie (chirurgie exploratoire) : parfois nécessaire pour confirmer, mais le traitement peut souvent commencer sans elle',
 				],
 				itemsWo: [
-					'Seetukaay clinique ak laaj bu leer ci mettit yi (seen delluwaat ak cycle bi ab siin bu am solo la)',
+					'Seetukaay clinique ak laaj bu leer ci metit yi (seen delluwaat ak cycle bi ab màndarga bu am solo la)',
 					'Échographie pelvienne, ci fajkat bu jàng seet endométriose',
 					'IRM pelvienne ngir gis lésions yu xóot yi',
 					'Cœlioscopie (opération seet) : léegi soxla na ngir wóoral, waaye garab bi mën na tàmbali bu ñàkk moom',
@@ -826,17 +826,17 @@ const BASE_ARTICLES: Article[] = [
 					'Approches complémentaires utiles : activité physique adaptée, kinésithérapie, gestion de la douleur',
 				],
 				itemsWo: [
-					'Anti-inflammatoires ngir jamono yu mettit yi',
+					'Anti-inflammatoires ngir jamono yu metit yi',
 					'Contraception hormonale bu sax (pilule, implant, DIU hormonal) : dafay dindi règles yi te yeexal lésions yi',
-					'Opération ngir dindi lésions yi, su mettit yi dëkkee walla ñàkk doom',
-					'Ndimbal fertilité (stimulation, FIV) su projet gàtt jafee',
-					'Wàll yu ci topp yu jariñ : jëf yaram bu méngoo, kinésithérapie, yóbbu mettit',
+					'Opération ngir dindi lésions yi, su metit yi dëkkee walla ñàkk doom',
+					'Ndimbal fertilité (stimulation, FIV) su projet ëmb jafee',
+					'Wàll yu ci topp yu jariñ : jëf yaram bu méngoo, kinésithérapie, yóbbu metit',
 				],
 			},
 			{
 				type: 'heading',
 				fr: 'Astuces pour gérer la douleur au quotidien',
-				wo: 'Ay digal ngir yóbbu mettit bi bés bu nekk',
+				wo: 'Ay digal ngir yóbbu metit bi bés bu nekk',
 			},
 			{
 				type: 'list',
@@ -849,11 +849,11 @@ const BASE_ARTICLES: Article[] = [
 					'Rejoins une communauté ou association de patientes : partager avec celles qui comprennent change beaucoup',
 				],
 				itemsWo: [
-					'Bouillotte bu tàng ci biir walla ci suufu ginnaaw ci jamono yu mettit yi',
+					'Bouillotte bu tàng ci biir walla ci suufu ginnaaw ci jamono yu metit yi',
 					'Ndox gingembre, xam nañu seen njariñ anti-inflammatoire bu woyof',
-					'Exercices yu woyof (yoga, tallal, dox) ci biti jamono yu mettit : dañuy wàññi inflammation ci lu yàgg',
-					'Noflaay bu doy ak nelaw bu sax — sonn dafay yokk yëg mettit',
-					'Yorleen journal mettit (bés, dooleem, li koy jur) : dana am solo lool ci diagnostic ak topptoo',
+					'Exercices yu woyof (yoga, tallal, dox) ci biti jamono yu metit : dañuy wàññi inflammation ci lu yàgg',
+					'Noflaay bu doy ak nelaw bu sax — sonn dafay yokk yëg metit',
+					'Yorleen journal metit (bés, dooleem, li koy jur) : dana am solo lool ci diagnostic ak topptoo',
 					'Duggal ci communauté walla association jigéen ñi ko am : séddoo ak ñi ko dégg dafay soppi lu bari',
 				],
 			},
@@ -865,7 +865,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "❌ Mythe : « Souffrir pendant ses règles, c'est le lot normal de toutes les femmes. »\n✅ Réalité : Une gêne légère est courante, mais une douleur qui empêche de vivre normalement est un signal médical. La banalisation des douleurs est la première cause du retard de diagnostic de l'endométriose.\n\n❌ Mythe : « L'endométriose rend forcément stérile. »\n✅ Réalité : La majorité des femmes atteintes peuvent avoir des enfants, spontanément ou avec une aide médicale. Un diagnostic précoce améliore les options.\n\n❌ Mythe : « La grossesse guérit l'endométriose. »\n✅ Réalité : La grossesse peut suspendre temporairement les symptômes, mais elle ne guérit pas la maladie — et elle ne doit jamais être « prescrite » comme traitement.\n\n❌ Mythe : « C'est psychologique, il suffit de se détendre. »\n✅ Réalité : L'endométriose est une maladie inflammatoire chronique documentée par l'imagerie et la chirurgie. Le stress peut moduler la douleur, mais il n'en est pas la cause.",
-				wo: "❌ Fen : « Metti ci règles, mooy dundu jigéen yépp. »\n✅ Dëgg : Jafe-jafe bu néew dafa bari, waaye mettit buy tere dund bu baax ab siin médical la. Yab mettit yi mooy siin bu njëkk bu yeex diagnostic endométriose.\n\n❌ Fen : « Endométriose dafay tere am doom bu wóor. »\n✅ Dëgg : Ëpp ci jigéen ñi ko am mën nañu am doom, ci seen bopp walla ak ndimbal médical. Diagnostic bu gaaw dafay gën a baaxal wàll yi.\n\n❌ Fen : « Gàtt dafay faj endométriose. »\n✅ Dëgg : Gàtt mën na dakkal siin yi ci jamono, waaye du faj feebar bi — te warul mukk ñu « digal » ko ni garab.\n\n❌ Fen : « Lu xel la, doy na nga noppalu. »\n✅ Dëgg : Endométriose ab feebar inflammatoire bu sax la buñ wóoral ci imagerie ak opération. Stress mën na yokk mettit bi, waaye du ko jur.",
+				wo: "❌ Fen : « Metti ci règles, mooy dundu jigéen yépp. »\n✅ Dëgg : Jafe-jafe bu néew dafa bari, waaye metit buy tere dund bu baax ab màndarga médical la. Yab metit yi mooy màndarga bu njëkk bu yeex diagnostic endométriose.\n\n❌ Fen : « Endométriose dafay tere am doom bu wóor. »\n✅ Dëgg : Ëpp ci jigéen ñi ko am mën nañu am doom, ci seen bopp walla ak ndimbal médical. Diagnostic bu gaaw dafay gën a baaxal wàll yi.\n\n❌ Fen : « Gàtt dafay faj endométriose. »\n✅ Dëgg : Gàtt mën na dakkal màndarga yi ci jamono, waaye du faj feebar bi — te warul mukk ñu « digal » ko ni garab.\n\n❌ Fen : « Lu xel la, doy na nga noppalu. »\n✅ Dëgg : Endométriose ab feebar inflammatoire bu sax la buñ wóoral ci imagerie ak opération. Stress mën na yokk metit bi, waaye du ko jur.",
 			},
 			{
 				type: 'heading',
@@ -875,7 +875,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Commence par une sage-femme ou un médecin généraliste en décrivant précisément tes douleurs (le journal de l'application peut servir de support). Si l'endométriose est suspectée, demande une orientation vers un(e) gynécologue, idéalement sensibilisé(e) à cette maladie. En cas de projet de grossesse difficile, un centre de fertilité peut prendre le relais. N'accepte jamais qu'on te renvoie avec un simple « c'est normal d'avoir mal » : tu as le droit à une exploration sérieuse. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver une consultation.",
-				wo: "Tàmbalil ak sage-femme walla médecin généraliste te wax leen bu leer say mettit (journal bu application bi mën na jariñ). Su ñu njortee endométriose, laajal ndimbal jëm ci gynécologue, li gëna baax ku xam feebar bi. Su projet gàtt jafee, centre fertilité mën na jël coppite bi. Bul nangu mukk ñu delloo la ak « normal la nga metti » rekk : am nga droit ci seet bu dëggu. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis consultation.",
+				wo: "Tàmbalil ak sage-femme walla médecin généraliste te wax leen bu leer say metit (journal bu application bi mën na jariñ). Su ñu njortee endométriose, laajal ndimbal jëm ci gynécologue, li gën a baax ku xam feebar bi. Su projet ëmb jafee, centre fertilité mën na jël coppite bi. Bul nangu mukk ñu delloo la ak « normal la nga metti » rekk : am nga droit ci seet bu dëggu. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis consultation.",
 			},
 			{
 				type: 'tip',
@@ -920,17 +920,17 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Le syndrome métabolique ovarien polyendocrinien (SMOP), longtemps appelé syndrome des ovaires polykystiques (SOPK), est un trouble hormonal fréquent, qui touche environ une femme sur huit. Il vient d'une production excessive d'hormones masculines (androgènes), ce qui perturbe l'ovulation régulière, et il touche aussi le métabolisme (sucre, poids, cœur). Contrairement à ce que laissait penser l'ancien nom, il ne s'agit pas de « kystes » : ce sont de petits follicules immatures visibles à l'échographie, pas des tumeurs. C'est une maladie chronique qui se gère très bien une fois diagnostiquée, mais qui reste souvent méconnue — beaucoup de femmes vivent des années avec des cycles irréguliers sans savoir pourquoi.",
-				wo: "Syndrome métabolique ovarien polyendocrinien (SMOP), bi ñu woowe woon lu yàgg SOPK, dafa trouble hormonal bu bari, buy laal li tollu benn jigéen ci juróom-ñett. Dafay bawoo ci production bu ëpp bu hormones góor (androgènes), loolu day jaxase ovulation bi, te dafay laal itam métabolisme bi (sukkar, peesu, xol). Lu bokkul ak li tur wu njëkk wi daan wone, du kyste : follicules yu ndaw yu ñàkk mat lañu, ñu ñu gis ci échographie, du tumeurs. Ab maladie chronique la buñ mëna yóbbu bu baax bu ñu ko diagnostiqué, waaye dafa des xam-xamam néew — jigéen yu bari dañuy dund ay at ak cycles yu jubadi bu ñàkk xam lu tax.",
+				wo: "Syndrome métabolique ovarien polyendocrinien (SMOP), bi ñu woowe woon lu yàgg SOPK, dafa trouble hormonal bu bari, buy laal li tollu benn jigéen ci juróom-ñett. Dafay bawoo ci production bu ëpp bu hormones góor (androgènes), loolu day jaxase ovulation bi, te dafay laal itam métabolisme bi (sukkar, peesu, xol). Lu bokkul ak li tur wu njëkk wi daan wone, du kyste : follicules yu ndaw yu ñàkk mat lañu, ñu ñu gis ci échographie, du tumeurs. Ab maladie chronique la buñ mën a yóbbu bu baax bu ñu ko diagnostiqué, waaye dafa des xam-xamam néew — jigéen ñu bari dañuy dund ay at ak cycles yu jubadi bu ñàkk xam lu tax.",
 			},
 {
 				type: 'didyouknow',
 				fr: "Depuis le 12 mai 2026, le SOPK porte un nouveau nom : SMOP, pour « syndrome métabolique ovarien polyendocrinien » (PMOS en anglais). Ce changement a été décidé par un consensus international publié dans la revue médicale The Lancet, après la consultation de 14 360 patientes et professionnel·les de santé de toutes les régions du monde et de 56 organisations, dont des associations et universités africaines (Nigeria, RD Congo, Afrique du Sud).\n\nPourquoi ce changement ? L'ancien nom était trompeur. « Polykystique » laissait croire à des kystes sur les ovaires, alors qu'il s'agit en réalité de petits follicules immatures — et toutes les femmes concernées n'en ont pas. Il réduisait aussi la maladie aux seuls ovaires, alors qu'elle touche tout le corps : plusieurs glandes hormonales (« polyendocrinien »), le métabolisme — sucre, poids, cholestérol, cœur (« métabolique ») — mais aussi la peau et le moral. Ce nom trop étroit contribuait à des diagnostics tardifs — jusqu'à 70 % des femmes concernées ne seraient pas diagnostiquées —, à un suivi éparpillé et à de la stigmatisation, surtout là où la fertilité compte beaucoup aux yeux de l'entourage.\n\nCe qui ne change pas : si tu as reçu un diagnostic de SOPK, il reste entièrement valable, et tes examens comme ton traitement restent les mêmes. La transition se fait progressivement : les recommandations internationales n'utiliseront plus que le nouveau nom à partir de 2028. Il est donc normal que ton médecin, tes ordonnances ou d'autres sites parlent encore de SOPK.",
-				wo: "Li dale 12 mai 2026, SOPK am na tur wu bees : SMOP, ngir « syndrome métabolique ovarien polyendocrinien » (PMOS ci angale). Ndajem boroom xam-xam yu àddina sépp moo ko dogal, te ñu génne ko ci revue médicale The Lancet, ginnaaw ñu laaj 14 360 jigéen yu ko am ak jiganaaw yu wér-gi-yaram ci àddina bépp, ak 56 mbootaay, ci seen biir ay mbootaay ak iniwérsite yu Afrig (Nigeria, RD Congo, Afrique du Sud).\n\nLu tax ñu soppi ko ? Tur wu njëkk wi dafa naxe. « Polykystique » dafay wone ne am na ay kyste ci ovaires yi, fekk follicules yu ndaw yu matul lañu — te du jigéen yépp ñoo ko am. Dafa wàññi itam feebar bi ci ovaires yi rekk, fekk mu laal yaram wépp : ay glandes hormones yu bari (« polyendocrinien »), métabolisme bi — sukkar, peesu, cholestérol, xol (« métabolique ») — ak der bi ak xel mi. Tur wu xat woowu dafa tax diagnostic yi di yéex — ba 70 % ci jigéen yi ko am mën nañu dul xam ne am nañu ko —, topptoo bi di tasaaroo, te jigéen yi di yég kersa, rawatina fu am doom am solo lool ci kanam mbokk yi.\n\nLi soppiku wul : su ñu la xamle woon ne am nga SOPK, diagnostic boobu baax na ba tey, te say seetlu ak sa garab soppiku nuñu. Coppite bi dina dem ndànk-ndànk : li dale 2028, digle yu àddina sépp dinañu jëfandikoo tur wu bees wi rekk. Moo tax normal la sa doktoor, say ordonnance walla yeneen site di wax SOPK ba tey.",
+				wo: "Li dale 12 mai 2026, SOPK am na tur wu bees : SMOP, ngir « syndrome métabolique ovarien polyendocrinien » (PMOS ci angale). Ndajem boroom xam-xam yu àddina sépp moo ko dogal, te ñu génne ko ci revue médicale The Lancet, ginnaaw ñu laaj 14 360 jigéen ñu ko am ak jiganaaw yu wér-gu-yaram ci àddina bépp, ak 56 mbootaay, ci seen biir ay mbootaay ak iniwérsite yu Afrig (Nigeria, RD Congo, Afrique du Sud).\n\nLu tax ñu soppi ko ? Tur wu njëkk wi dafa naxe. « Polykystique » dafay wone ne am na ay kyste ci ovaires yi, fekk follicules yu ndaw yu matul lañu — te du jigéen yépp ñoo ko am. Dafa wàññi itam feebar bi ci ovaires yi rekk, fekk mu laal yaram wépp : ay glandes hormones yu bari (« polyendocrinien »), métabolisme bi — sukkar, peesu, cholestérol, xol (« métabolique ») — ak der bi ak xel mi. Tur wu xat woowu dafa tax diagnostic yi di yéex — ba 70 % ci jigéen ñi ko am mën nañu dul xam ne am nañu ko —, topptoo bi di tasaaroo, te jigéen ñi di yég kersa, rawatina fu am doom am solo lool ci kanam mbokk yi.\n\nLi soppiku wul : su ñu la xamle woon ne am nga SOPK, diagnostic boobu baax na ba tey, te say seetlu ak sa garab soppiku nuñu. Coppite bi dina dem ndànk-ndànk : li dale 2028, digle yu àddina sépp dinañu jëfandikoo tur wu bees wi rekk. Moo tax normal la sa doktoor, say ordonnance walla yeneen site di wax SOPK ba tey.",
 			},
 			{
 				type: 'heading',
 				fr: 'Symptômes du SMOP',
-				wo: 'Siin yu SMOP',
+				wo: 'Màndarga yu SMOP',
 			},
 			{
 				type: 'list',
@@ -961,7 +961,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: 'Le médecin vérifie au moins 2 critères sur 3 : (1) cycles irréguliers ou absence d\'ovulation, (2) signes d\'excès d\'androgènes (pilosité, acné) confirmés par examen ou prise de sang, (3) de nombreux petits follicules sur les ovaires à l\'échographie. Une prise de sang complète (hormones, glycémie, bilan lipidique) est souvent demandée en complément, car le SMOP est lié à un risque accru de diabète de type 2 et de troubles cardiovasculaires à long terme — une bonne raison de plus de se faire suivre régulièrement.',
-				wo: 'Dokkeer bi dafay wut au moins 2 critères ci 3 : (1) cycles yu jubadi walla ñàkk ovulation, (2) siin excès androgènes (pilosité, acné) wóoral ci seetukaay walla jël deret, (3) follicules yu ndaw yu bari ci ovaires yi ci échographie. Jël deret bu mat (hormones, glycémie, bilan lipidique) dañu ko faral laaj itam, ndax SMOP dafa aju ci risque bu yokku ci sukkar type 2 ak feebar xol ci lu yàgg — ab njariñ bu ci gën ngir ñu topptoo bu sax.',
+				wo: 'Doktoor bi dafay wut au moins 2 critères ci 3 : (1) cycles yu jubadi walla ñàkk ovulation, (2) màndarga excès androgènes (pilosité, acné) wóoral ci seetukaay walla jël deret, (3) follicules yu ndaw yu bari ci ovaires yi ci échographie. Jël deret bu mat (hormones, glycémie, bilan lipidique) dañu ko faral laaj itam, ndax SMOP dafa aju ci risque bu yokku ci sukkar type 2 ak feebar xol ci lu yàgg — ab njariñ bu ci gën ngir ñu topptoo bu sax.',
 			},
 			{
 				type: 'heading',
@@ -1001,7 +1001,7 @@ const BASE_ARTICLES: Article[] = [
 				itemsWo: [
 					'Pilule contraceptive : dafay réguler cycles yi te wàññi acné ak pilosité',
 					'Metformine : ñu koy digal su résistance insuline bi am na',
-					'Clomifène walla yeneen garab fertilité : su bëgg gàtt bi amul ci anam naturel',
+					'Clomifène walla yeneen garab fertilité : su bëgg ëmb bi amul ci anam naturel',
 				],
 			},
 			{
@@ -1022,14 +1022,14 @@ const BASE_ARTICLES: Article[] = [
 					'Topptoo say cycles (ci app SaxalWér) : loolu dafay yombal waxtaan ak sa jiganaaw',
 					'Bul jàppe sa bopp bàkkaar ci sa peesu : SMOP dafay soxorlu wàññi peesu, du ñàkk volonté',
 					'Muñal sa bopp : coppite dundin dafay laaj ay weer laata ñu gis effet',
-					'Su projet gàtt jafee, waxal ko gaaw : jigéen yu bari yu am SMOP dañuy am doom, léegi ak ndimbal bu yomb',
+					'Su projet ëmb jafee, waxal ko gaaw : jigéen ñu bari yu am SMOP dañuy am doom, léegi ak ndimbal bu yomb',
 					'Wërale sa bopp ak ndimbal : wax impact SMOP ci estime de soi (acné, pilosité, peesu) dafay dimbali ko gën a dund',
 				],
 			},
 			{
 				type: 'text',
 				fr: "❌ Mythe : « Le SMOP signifie qu'on ne peut jamais avoir d'enfant. »\n✅ Réalité : C'est une cause fréquente d'infertilité mais aussi l'une des plus traitables — beaucoup de femmes avec un SMOP ont des grossesses, naturellement ou avec une aide médicale simple.\n\n❌ Mythe : « C'est juste être en surpoids, perdre du poids suffit à le guérir. »\n✅ Réalité : Toutes les femmes atteintes n'ont pas de surpoids, et le SMOP est avant tout hormonal — perdre du poids améliore les symptômes mais ne « guérit » pas la condition.\n\n❌ Mythe : « Des cycles irréguliers, ce n'est pas grave, ça ne veut pas forcément dire SMOP. »\n✅ Réalité : C'est vrai que plusieurs causes existent, mais des cycles irréguliers persistants méritent toujours une consultation pour en identifier la cause.",
-				wo: "❌ Fen : « SMOP day wone doo mëna am doom mukk. »\n✅ Dëgg : Siin bu bari ci ñàkk doom la waaye itam benn ci yi gëna mëna faj — jigéen yu bari yu am SMOP dañuy am doom, ci anam naturel walla ak ndimbal médical bu yomb.\n\n❌ Fen : « Mooy rekk am peesu bu ëpp, wàññi peesu doy na ngir faj ko. »\n✅ Dëgg : Du jigéen yépp yu am SMOP yu am peesu bu ëpp, te SMOP mooy njëkk hormonal — wàññi peesu dafay yombal siin yi waaye du « faj » condition bi.\n\n❌ Fen : « Cycles yu jubadi, amul solo, du wóor ne SMOP la. »\n✅ Dëgg : Dëgg la ne siin yu bare mën, waaye cycles yu jubadi yuy dëkk yelloo nañu benn consultation ngir xam siin bi.",
+				wo: "❌ Fen : « SMOP day wone doo mën a am doom mukk. »\n✅ Dëgg : Màndarga bu bari ci ñàkk doom la waaye itam benn ci yi gën a mën a faj — jigéen ñu bari yu am SMOP dañuy am doom, ci anam naturel walla ak ndimbal médical bu yomb.\n\n❌ Fen : « Mooy rekk am peesu bu ëpp, wàññi peesu doy na ngir faj ko. »\n✅ Dëgg : Du jigéen yépp yu am SMOP yu am peesu bu ëpp, te SMOP mooy njëkk hormonal — wàññi peesu dafay yombal màndarga yi waaye du « faj » condition bi.\n\n❌ Fen : « Cycles yu jubadi, amul solo, du wóor ne SMOP la. »\n✅ Dëgg : Dëgg la ne màndarga yu bare mën, waaye cycles yu jubadi yuy dëkk yelloo nañu benn consultation ngir xam màndarga bi.",
 			},
 			{
 				type: 'heading',
@@ -1039,7 +1039,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Une sage-femme ou un médecin généraliste peut faire un premier bilan si tu remarques des cycles irréguliers, de l'acné inhabituelle ou une pilosité qui augmente. Pour un diagnostic complet et un suivi adapté (notamment en cas de projet de grossesse ou de résistance à l'insuline), une consultation avec un(e) gynécologue ou un(e) endocrinologue est recommandée. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver une professionnelle formée au suivi du SMOP près de chez toi.",
-				wo: "Sage-femme walla médecin généraliste mën na def bilan bu njëkk su nga gisee cycles yu jubadi, acné bu bees walla pilosité buy yokku. Ngir diagnostic bu mat ak topptoo bu jub (rawatina su am projet gàtt walla résistance insuline), consultation ak gynécologue walla endocrinologue lañu digal. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis professionnel bu xam SMOP jege sa kër.",
+				wo: "Sage-femme walla médecin généraliste mën na def bilan bu njëkk su nga gisee cycles yu jubadi, acné bu bees walla pilosité buy yokku. Ngir diagnostic bu mat ak topptoo bu jub (rawatina su am projet ëmb walla résistance insuline), consultation ak gynécologue walla endocrinologue lañu digal. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis professionnel bu xam SMOP jege sa kër.",
 			},
 			{
 				type: 'tip',
@@ -1080,7 +1080,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Dans nos traditions ouest-africaines, les 40 jours après l'accouchement (souvent appelés « ngénte » ou période de quarantaine selon les régions) sont une période de repos, de protection et de récupération pour la nouvelle maman. Ce n'est pas une simple coutume : le corps a besoin de temps pour cicatriser, l'utérus pour reprendre sa taille normale, et l'esprit pour digérer un événement aussi intense que la naissance. Pendant cette période, entourage et famille prennent traditionnellement le relais pour les tâches ménagères, la cuisine et la garde des autres enfants, afin que la maman puisse se concentrer sur elle-même et sur son bébé. N'hésite pas à accepter cette aide : ce n'est pas de la faiblesse, c'est une sagesse transmise depuis des générations.",
-				wo: "Ci sunuy aada bu Afrik sowu jant, 40 fan yi topp fànnaan bi (ñu koy woowe ngénte walla jamonoy quarantaine ci ay gox) dañu ab jamono bu dalal, bu aar te bu récupération ngir jigéen ju bees jur. Du kese aada : yaram bi soxla na jamono ngir wersal, utérus bi ngir delusi ci mbaaxam, ak xel mi ngir jàppale këf gu am doole ni fànnaan bi. Ci jamono jii, njaboot ak waa kër dañuy jël coppite mbir yu kër gi, togg gi, ak topptoo doom yi ci kanam, ngir mag ji man na fàttaliku boppam ak doomam. Bul werante ci nangu ndimbal boobu : du barele, ay xam-xam yu jaar ci generation yu bari.",
+				wo: "Ci sunuy aada bu Afrik sowu jant, 40 fan yi topp fànnaan bi (ñu koy woowe ngénte walla jamonoy quarantaine ci ay gox) dañu ab jamono bu dalal, bu aar te bu récupération ngir jigéen ju bees jur. Du kese aada : yaram bi soxla na jamono ngir wersal, utérus bi ngir delusi ci mbaaxam, ak xel mi ngir jàppale këf gu am doole ni fànnaan bi. Ci jamono jii, njaboot ak waa kër dañuy jël coppite mbir yu kër gi, togg gi, ak topptoo doom yi ci kanam, ngir mag ji mën na fàttaliku boppam ak doomam. Bul werante ci nangu ndimbal boobu : du barele, ay xam-xam yu jaar ci generation yu bari.",
 			},
 			{
 				type: 'heading',
@@ -1104,13 +1104,13 @@ const BASE_ARTICLES: Article[] = [
 					'Retour de couches : les règles reviennent en général 6 à 8 semaines après (plus tard si allaitement exclusif), mais l\'ovulation peut revenir avant — une contraception est déjà utile',
 				],
 				itemsWo: [
-					'Lochies : saignements yu normal ci 4-6 semaines, ci njëkk yu khonq, gannaaw yi ñuy weesu wecc',
+					'Lochies : saignements yu normal ci 4-6 semaines, ci njëkk yu khonq, ginnaaw yi ñuy weesu wecc',
 					'Tranchées : crampes utérines yu normal, rawatina bi doom biy nàmp (utérus bi day contracter ngir delusi ci mbaaxam)',
 					'Périnée walla cicatrice césarienne : jël sa jamono ngir wersal, sàmm soins yi ñu la digël, moytul jafe-jafe yu doy',
 					'Sonn bu réy : normal na, rawatina ci ayubés yu njëkk yi ! Dalal bu doom bi nelaw, doonte ci bëccëg',
-					'Sey ak weer : yaram bi day génne ndox mi mu am ci gàtt bi, dana jóge',
+					'Séy ak weer : yaram bi day génne ndox mi mu am ci ëmb bi, dana jóge',
 					'Lekk : tànnal ñam yu tàng te yu dooleel (bouillons, thiébou, mafé, légumineuses) ngir delloosi sa doole',
-					'Delloo weer yi : weer yi dana delloosi 6 ba 8 weer ginnaaw fànnaan (yagg su nga nàmp doom bi rekk), waaye ovulation bi mën na delloosi ba mu jëkk — contraception dafa jariñu ba tey',
+					'Delloo weer yi : weer yi dana delloosi 6 ba 8 weer ginnaaw fànnaan (yàgg su nga nàmp doom bi rekk), waaye ovulation bi mën na delloosi ba mu jëkk — contraception dafa jariñu ba tey',
 				],
 			},
 			{
@@ -1151,7 +1151,7 @@ const BASE_ARTICLES: Article[] = [
 					'Demande de l\'aide à une sage-femme ou une conseillère en lactation si les douleurs ou difficultés persistent',
 				],
 				itemsWo: [
-					'Naan ndox bu bari te lekk bu baax (li mëna 500 calories ci kanam bés bu nekk)',
+					'Naan ndox bu bari te lekk bu baax (li mën a 500 calories ci kanam bés bu nekk)',
 					'Dalal lu ëpp, nàmp dafay sonn lu ëpp lu ñu foog',
 					'Crevasses ci suuf yi : xool position doom bi, def tuuti sa meew ci suuf bi ginnaaw nàmp',
 					'Engorgement (suuf yu wow te metti) : nàmpal léegi léegi, massal ndànk, def tàngal njëkk te sedd ginnaaw',
@@ -1172,7 +1172,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'heading',
 				fr: 'Baby blues (touche 50 à 80% des femmes)',
-				wo: 'Baby blues (dafa laal 50 ba 80% jigéen yi)',
+				wo: 'Baby blues (dafa laal 50 ba 80% jigéen ñi)',
 			},
 			{
 				type: 'list',
@@ -1192,7 +1192,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'heading',
 				fr: 'Dépression post-partum (touche 10 à 15% des femmes)',
-				wo: 'Dépression post-partum (dafa laal 10 ba 15% jigéen yi)',
+				wo: 'Dépression post-partum (dafa laal 10 ba 15% jigéen ñi)',
 			},
 			{
 				type: 'list',
@@ -1204,17 +1204,17 @@ const BASE_ARTICLES: Article[] = [
 					'IMPORTANT : consulte un professionnel de santé sans attendre — la dépression post-partum se soigne bien avec un accompagnement adapté',
 				],
 				itemsWo: [
-					'Tristesse bu réy, buy dëkk (ëpp 2 weer), buñ gëna baaxul',
+					'Tristesse bu réy, buy dëkk (ëpp 2 weer), buñ gën a baaxul',
 					'Perte intérêt ci doom bi, nekk ak xalaat ne du yaay ju baax',
 					'Jafe-jafe ci nelaw doonte doom bi dafa nelaw, wàññi walla yokku appétit',
-					'Xalaat yu ñuul walla yuy dugg bu bari : du benn siin ci ndàggal walla ci defay bakkanu',
-					'AM SOLO : woolu dokkeer bu xam-xam bu gaaw — dépression post-partum dana faj bu baax ak ndimbal bu jub',
+					'Xalaat yu ñuul walla yuy dugg bu bari : du benn màndarga ci ndàggal walla ci defay bakkanu',
+					'AM SOLO : woolu doktoor bu xam-xam bu gaaw — dépression post-partum dana faj bu baax ak ndimbal bu jub',
 				],
 			},
 			{
 				type: 'heading',
 				fr: 'Astuces pratiques pour bien vivre le post-partum',
-				wo: 'Ay digal pour dund bu baax gàtt bi topp fànnaan',
+				wo: 'Ay digal pour dund bu baax ëmb bi topp fànnaan',
 			},
 			{
 				type: 'list',
@@ -1230,7 +1230,7 @@ const BASE_ARTICLES: Article[] = [
 					'Nangul ndimbal yi ñu la may (njaboot, way-jiko) : togg, setal kër, topptoo doom yi ci kanam',
 					'Nelaw bu doom bi nelaw, doonte ci bëccëg, du wut « jariñu » jàmm ji ngir def yeneen',
 					'Waajal njëkk ñam yu yomb tàngal ngir ayubés yu njëkk yi',
-					'Wax li nga dégg ak xarit, sa yaay, sage-femme bu la : mucc lépp ci sa biir dafa gëna diis',
+					'Wax li nga dégg ak xarit, sa yaay, sage-femme bu la : mucc lépp ci sa biir dafa gën a diis',
 					'Génn nga naaj su nga defe waar, doonte tukki bu gàtt dana baax sa xol',
 					'Bul comparé sa fànnaan, sa nàmp walla sa yaram ak ku ci bok : gàtt gu nekk am na xellam',
 				],
@@ -1243,7 +1243,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "❌ Mythe : « Une bonne mère ne se plaint jamais et supporte tout en silence. »\n✅ Réalité : Demander de l'aide et exprimer sa fatigue ou sa tristesse n'est pas un échec, c'est un signe de bonne santé mentale. Se faire aider rend plus disponible pour son bébé.\n\n❌ Mythe : « Si tu allaites, tu ne peux pas retomber enceinte. »\n✅ Réalité : L'allaitement exclusif retarde le retour des règles mais n'est pas une contraception fiable à 100%. L'ovulation peut revenir avant que les règles ne réapparaissent.\n\n❌ Mythe : « Le baby blues ou la tristesse après l'accouchement, c'est dans la tête, ça passera tout seul si on n'en parle pas. »\n✅ Réalité : Le baby blues passe seul en général, mais la dépression post-partum, elle, nécessite un vrai accompagnement. En parler tôt à un professionnel évite qu'elle ne s'aggrave.\n\n❌ Mythe : « Il faut immédiatement reprendre une activité intense pour retrouver son corps d'avant. »\n✅ Réalité : Le corps a besoin d'au moins 6 à 8 semaines pour cicatriser avant une reprise sportive, et la rééducation périnéale est souvent nécessaire avant tout effort intense.",
-				wo: "❌ Fen : « Yaay ju baax du woy mukk te day muñ lépp ci lëndëm. »\n✅ Dëgg : Laaj ndimbal ak wax sa sonn walla sa naqar du benn defay bakkanu, dafa siin bu am wér-gu-yaram bu xel bu baax. Am ndimbal dana la gëna am jamono pour sa doom.\n\n❌ Fen : « Su nga nàmp, mën-uloo dellusi am gàtt. »\n✅ Dëgg : Nàmp bu mat dana yagg weer yi delluwaat waaye du contraception bu wóor 100%. Ovulation bi mën na delluwaat balaa weer yi delluwaat.\n\n❌ Fen : « Baby blues walla naqar bi topp fànnaan, dafa ci bopp rekk, dana jóge boppam su ñu ko waxul. »\n✅ Dëgg : Baby blues dana jóge boppam ci li ëpp, waaye dépression post-partum, moom dafa soxla ndimbal bu wóor. Wax ko gaaw ak dokkeer dana aar mu gën a soxor.\n\n❌ Fen : « Dafa war nga delluwaat gaaw ci sport bu doole ngir am sa yaram bu jëkk. »\n✅ Dëgg : Yaram bi soxla na li mëna 6 ba 8 weer ngir wersal balaa nga delluwaat ci sport, te rééducation périnéale dafa ci li ëpp am solo balaa doole yu réy.",
+				wo: "❌ Fen : « Yaay ju baax du woy mukk te day muñ lépp ci lëndëm. »\n✅ Dëgg : Laaj ndimbal ak wax sa sonn walla sa naqar du benn defay bakkanu, dafa màndarga bu am wér-gu-yaram bu xel bu baax. Am ndimbal dana la gën a am jamono pour sa doom.\n\n❌ Fen : « Su nga nàmp, mën-uloo dellusi am ëmb. »\n✅ Dëgg : Nàmp bu mat dana yàgg weer yi delluwaat waaye du contraception bu wóor 100%. Ovulation bi mën na delluwaat balaa weer yi delluwaat.\n\n❌ Fen : « Baby blues walla naqar bi topp fànnaan, dafa ci bopp rekk, dana jóge boppam su ñu ko waxul. »\n✅ Dëgg : Baby blues dana jóge boppam ci li ëpp, waaye dépression post-partum, moom dafa soxla ndimbal bu wóor. Wax ko gaaw ak doktoor dana aar mu gën a soxor.\n\n❌ Fen : « Dafa war nga delluwaat gaaw ci sport bu doole ngir am sa yaram bu jëkk. »\n✅ Dëgg : Yaram bi soxla na li mën a 6 ba 8 weer ngir wersal balaa nga delluwaat ci sport, te rééducation périnéale dafa ci li ëpp am solo balaa doole yu réy.",
 			},
 			{
 				type: 'heading',
@@ -1253,12 +1253,12 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "La sage-femme reste ton interlocutrice privilégiée pendant les premières semaines : elle assure la visite postnatale (idéalement dans les 6 à 8 semaines après l'accouchement), vérifie la cicatrisation, discute contraception et répond à toutes tes questions sur l'allaitement. En cas de signe d'infection, de saignement anormal ou de douleur intense, rends-toi rapidement dans un centre de santé ou une maternité. Pour un soutien psychologique face au baby blues persistant ou à des pensées noires, n'hésite pas à en parler à ta sage-femme, ton médecin généraliste, ou à consulter un professionnel de santé mentale — c'est disponible et ça se soigne bien. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver rapidement une sage-femme ou un centre proche de chez toi, sans attendre que la situation s'aggrave.",
-				wo: "Sage-femme mooy sa moroom bu gëna am solo ci ayubés yu njëkk yi : moo di def visite postnatale bi (baax na ci 6 ba 8 weer ginnaaw fànnaan), xool wersal bi, wax ci contraception te tontu sa laaj yépp ci nàmp. Su am siin infection, saignement bu bon walla metit bu réy, jëm gaaw ci centre de santé walla maternité. Ngir ndimbal xel ci kanam baby blues buy dëkk walla xalaat yu ñuul, bul werante ci wax ko sa sage-femme, sa dokkeer généraliste, walla woolu dokkeer bu xam-xam wér-gu-yaram xel — am na te dana faj bu baax. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis gaaw sage-femme walla centre bu jege sa kër, bu ñàkk yaakaar mu soxor.",
+				wo: "Sage-femme mooy sa moroom bu gën a am solo ci ayubés yu njëkk yi : moo di def visite postnatale bi (baax na ci 6 ba 8 weer ginnaaw fànnaan), xool wersal bi, wax ci contraception te tontu sa laaj yépp ci nàmp. Su am màndarga infection, saignement bu bon walla metit bu réy, jëm gaaw ci centre de santé walla maternité. Ngir ndimbal xel ci kanam baby blues buy dëkk walla xalaat yu ñuul, bul werante ci wax ko sa sage-femme, sa doktoor généraliste, walla woolu doktoor bu xam-xam wér-gu-yaram xel — am na te dana faj bu baax. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis gaaw sage-femme walla centre bu jege sa kër, bu ñàkk yaakaar mu soxor.",
 			},
 			{
 				type: 'warning',
 				fr: 'Urgence médicale : fièvre élevée, saignements abondants (plus d\'une serviette par heure), douleurs abdominales intenses, seins rouges et chauds, douleur ou gonflement inhabituel dans une jambe (risque de phlébite), pensées de te faire du mal ou de faire du mal à ton bébé → consulte immédiatement, n\'attends pas.',
-				wo: 'Urgence médicale : fièvre bu gëna bees, saignements bu bari (ëpp benn serviette ci waxtu), metit abdominal bu rafet, suuf yu khonq te tanq, metit walla weer bu bon ci loxo tank (risque phlébite), xalaat di lay dëgëral walla dëgëral sa doom → woolu leegi leegi, bul yaakaar.',
+				wo: 'Urgence médicale : fièvre bu gën a bees, saignements bu bari (ëpp benn serviette ci waxtu), metit abdominal bu rafet, suuf yu khonq te tanq, metit walla weer bu bon ci loxo tank (risque phlébite), xalaat di lay dëgëral walla dëgëral sa doom → woolu léegi léegi, bul yaakaar.',
 			},
 			{
 				type: 'tip',
@@ -1288,7 +1288,7 @@ const BASE_ARTICLES: Article[] = [
 		readers: 1567,
 		featured: true,
 		tags: ['Ménopause', 'Hormones', 'Bouffées de chaleur', 'Bien-être'],
-		tagsWo: ['Ménopause', 'Hormones', 'Bouffées chaleur', 'Jàmm'],
+		tagsWo: ['Ménopause', 'Hormones', 'Bouffées chaleur', 'Dund gu dal'],
 		content: [
 			{
 				type: 'heading',
@@ -1298,12 +1298,12 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "La ménopause marque la fin des cycles menstruels, généralement entre 45 et 55 ans. C'est une transition naturelle de la vie, pas une maladie : les ovaires cessent progressivement de produire œstrogènes et progestérone, et les règles s'arrêtent définitivement. On parle de ménopause confirmée après 12 mois consécutifs sans menstruations. Cette transition ne se fait pas du jour au lendemain : elle est précédée d'une période appelée périménopause, qui peut durer 2 à 8 ans, pendant laquelle les cycles deviennent irréguliers et les premiers symptômes apparaissent. Chaque femme la vit différemment — certaines la traversent presque sans s'en apercevoir, d'autres ont des symptômes qui méritent un vrai accompagnement.",
-				wo: "Ménopause mooy jeexitalu cycles menstruels yi, li ëpp diggante 45 ak 55 at. Ab transition naturel la ci dund, du feebar : ovaires yi dañuy dakkal ndànk-ndànk production œstrogènes ak progestérone, te règles yi dañuy taxaw ba fàww. Dañuy wax ménopause bu wóor ginnaaw 12 weer yu toftalu bu amul règles. Transition bii du am ci benn bés : am na jamono ju ko jiitu ñu koy woowe périménopause, mën na sax 2 ba 8 at, te ci diirub jamono jooju cycles yi dañuy jubadi te siin yu njëkk yi di feeñ. Jigéen ju nekk dafay ko dund ci anam bu wuute — yenn dañuy jaar ci lu ñu yëgul sax, yeneen am nañu siin yu yeyoo ndimbal bu wóor.",
+				wo: "Ménopause mooy jeexitalu cycles menstruels yi, li ëpp diggante 45 ak 55 at. Ab transition naturel la ci dund, du feebar : ovaires yi dañuy dakkal ndànk-ndànk production œstrogènes ak progestérone, te règles yi dañuy taxaw ba fàww. Dañuy wax ménopause bu wóor ginnaaw 12 weer yu toftalu bu amul règles. Transition bii du am ci benn bés : am na jamono ju ko jiitu ñu koy woowe périménopause, mën na sax 2 ba 8 at, te ci diirub jamono jooju cycles yi dañuy jubadi te màndarga yu njëkk yi di feeñ. Jigéen ju nekk dafay ko dund ci anam bu wuute — yenn dañuy jaar ci lu ñu yëgul sax, yeneen am nañu màndarga yu yeyoo ndimbal bu wóor.",
 			},
 			{
 				type: 'heading',
 				fr: 'Symptômes courants',
-				wo: 'Siin yi gëna bari',
+				wo: 'Màndarga yi gën a bari',
 			},
 			{
 				type: 'list',
@@ -1318,12 +1318,12 @@ const BASE_ARTICLES: Article[] = [
 					'Baisse de libido chez certaines femmes',
 				],
 				itemsWo: [
-					'Bouffées de chaleur (70-80% jigéen yi) : tàngal bu bett, lu bari ci kanam ak baat',
+					'Bouffées de chaleur (70-80% jigéen ñi) : tàngal bu bett, lu bari ci kanam ak baat',
 					'Jafe-jafe ci nelaw ak ñaq ci guddi',
-					'Wow vagin, léegi jafe-jafe ci diirub jaxaan',
+					'Wow vagin, léegi jafe-jafe ci diirub séy',
 					'Coppite xol : mer gu yomb, naqar, tiitaange',
 					'Jafe-jafe ci concentration ak fàttaliku (« brouillard xel »)',
-					'Mettit ci articulations ak sidit yi',
+					'Metit ci articulations ak sidit yi',
 					'Yokku peesu, rawatina ci biir',
 					'Wàññiku bëgg-bëgg ci yenn jigéen',
 				],
@@ -1360,7 +1360,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Le Traitement Hormonal Substitutif peut vraiment soulager les symptômes intenses (bouffées invalidantes, troubles du sommeil sévères, sécheresse importante). Il se discute au cas par cas avec ton médecin, car il existe des contre-indications (antécédents de cancer du sein, de thrombose, maladies cardiovasculaires). D'autres options existent si le THS n'est pas possible : traitements locaux pour la sécheresse vaginale (ovules, gels hydratants), certains antidépresseurs à faible dose efficaces contre les bouffées, et un suivi du squelette (densitométrie osseuse) si un risque d'ostéoporose est identifié. Ne pas traiter est aussi un choix valable quand les symptômes sont supportables — l'important est que ce soit TON choix, éclairé.",
-				wo: "Traitement Hormonal Substitutif mën na wóor soulager siin yu tar yi (bouffées yuy tere liggéey, jafe-jafe nelaw yu réy, wow bu bari). Dañu koy waxtaane benn-benn ak sa dokkeer, ndax am na contre-indications (cancer sein bu jëkk, thrombose, feebar xol). Yeneen wàll am nañu su THS mënul : garab locaux ngir wow vagin (ovules, gels), yenn antidépresseurs ci dose bu néew yu am solo ci bouffées yi, ak topptoo yax yi (densitométrie) su risque ostéoporose feeñee. Bañ a jël garab itam ab tànn bu baax la su siin yi muñeeku — lu am solo mooy SA tànn la, ak xam-xam.",
+				wo: "Traitement Hormonal Substitutif mën na wóor soulager màndarga yu tar yi (bouffées yuy tere liggéey, jafe-jafe nelaw yu réy, wow bu bari). Dañu koy waxtaane benn-benn ak sa doktoor, ndax am na contre-indications (cancer sein bu jëkk, thrombose, feebar xol). Yeneen wàll am nañu su THS mënul : garab locaux ngir wow vagin (ovules, gels), yenn antidépresseurs ci dose bu néew yu am solo ci bouffées yi, ak topptoo yax yi (densitométrie) su risque ostéoporose feeñee. Bañ a jël garab itam ab tànn bu baax la su màndarga yi muñeeku — lu am solo mooy SA tànn la, ak xam-xam.",
 			},
 			{
 				type: 'heading',
@@ -1370,7 +1370,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "❌ Mythe : « La ménopause, c'est la fin de la féminité et de la vie sexuelle. »\n✅ Réalité : Beaucoup de femmes décrivent au contraire une liberté nouvelle — plus de règles, plus de crainte de grossesse. La sécheresse vaginale se traite très bien, et la vie intime peut rester épanouie à tout âge.\n\n❌ Mythe : « Il faut juste serrer les dents, ça passera. »\n✅ Réalité : Les symptômes peuvent durer plusieurs années et des solutions efficaces existent. Souffrir en silence n'est ni une obligation ni une preuve de force.\n\n❌ Mythe : « Le traitement hormonal est dangereux pour toutes les femmes. »\n✅ Réalité : Le THS a des contre-indications réelles, mais pour beaucoup de femmes sans facteur de risque, ses bénéfices dépassent les risques quand il est bien encadré et réévalué régulièrement.\n\n❌ Mythe : « Après la ménopause, plus besoin de gynécologue. »\n✅ Réalité : Le suivi reste essentiel : dépistage des cancers du sein et du col, surveillance des os et du cœur. Tout saignement après la ménopause doit d'ailleurs être exploré rapidement.",
-				wo: "❌ Fen : « Ménopause, mooy jeexitalu jigéenu ak dundu jaxaan. »\n✅ Dëgg : Jigéen yu bari dañuy wax safaan — ab yamoo bu bees, amatul règles, amatul ragal gàtt. Wow vagin dañu koy faj bu baax, te dundu biir mën na wéy di neex ci at mu ne.\n\n❌ Fen : « War nga muñ rekk, dana jàll. »\n✅ Dëgg : Siin yi mën nañu sax ay at te wàll yu am solo am nañu. Muñ ci lëndëm du warug te du firnde doole.\n\n❌ Fen : « Traitement hormonal dafa aay ci jigéen yépp. »\n✅ Dëgg : THS am na contre-indications yu wóor, waaye ci jigéen yu bari yu amul facteur risque, njariñam dafa ëpp risques yi su ñu ko toppee bu baax te di ko saytu bu sax.\n\n❌ Fen : « Ginnaaw ménopause, soxlaatuloo gynécologue. »\n✅ Dëgg : Topptoo bi dafa des lu am solo : dépistage cancers sein ak col, topptoo yax yi ak xol bi. Te deret ju ne ginnaaw ménopause war nañu ko saytu bu gaaw.",
+				wo: "❌ Fen : « Ménopause, mooy jeexitalu jigéenu ak dundu séy. »\n✅ Dëgg : Jigéen ñu bari dañuy wax safaan — ab yamoo bu bees, amatul règles, amatul ragal gàtt. Wow vagin dañu koy faj bu baax, te dundu biir mën na wéy di neex ci at mu ne.\n\n❌ Fen : « War nga muñ rekk, dana jàll. »\n✅ Dëgg : Màndarga yi mën nañu sax ay at te wàll yu am solo am nañu. Muñ ci lëndëm du warug te du firnde doole.\n\n❌ Fen : « Traitement hormonal dafa aay ci jigéen yépp. »\n✅ Dëgg : THS am na contre-indications yu wóor, waaye ci jigéen ñu bari yu amul facteur risque, njariñam dafa ëpp risques yi su ñu ko toppee bu baax te di ko saytu bu sax.\n\n❌ Fen : « Ginnaaw ménopause, soxlaatuloo gynécologue. »\n✅ Dëgg : Topptoo bi dafa des lu am solo : dépistage cancers sein ak col, topptoo yax yi ak xol bi. Te deret ju ne ginnaaw ménopause war nañu ko saytu bu gaaw.",
 			},
 			{
 				type: 'heading',
@@ -1380,12 +1380,12 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Ton médecin généraliste ou ta gynécologue peut évaluer tes symptômes, écarter d'autres causes (thyroïde par exemple) et discuter des options de traitement avec toi. N'hésite pas à consulter dès que les symptômes affectent ton sommeil, ton travail ou ton moral — il n'y a pas de seuil de gravité à atteindre pour « mériter » une aide. Le suivi gynécologique de routine (frottis, examen des seins, mammographie selon l'âge) continue après la ménopause. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver une consultation près de chez toi.",
-				wo: "Sa dokkeer généraliste walla sa gynécologue mën na saytu say siin, seetal yeneen siin (thyroïde ci misaal) te waxtaane ak yaw wàll yu garab yi. Bul werante ci woolu su siin yi laalee sa nelaw, sa liggéey walla sa xel — amul benn dayo bu tar bu nga war a àgg ngir « yeyoo » ndimbal. Topptoo gynécologique bu sax (frottis, seetu wéñ, mammographie ci at) dafay wéy ginnaaw ménopause. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis consultation jege sa kër.",
+				wo: "Sa doktoor généraliste walla sa gynécologue mën na saytu say màndarga, seetal yeneen màndarga (thyroïde ci misaal) te waxtaane ak yaw wàll yu garab yi. Bul werante ci woolu su màndarga yi laalee sa nelaw, sa liggéey walla sa xel — amul benn dayo bu tar bu nga war a àgg ngir « yeyoo » ndimbal. Topptoo gynécologique bu sax (frottis, seetu wéñ, mammographie ci at) dafay wéy ginnaaw ménopause. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis consultation jege sa kër.",
 			},
 			{
 				type: 'warning',
 				fr: "Tout saignement vaginal survenant après la ménopause confirmée (12 mois sans règles) doit faire consulter rapidement : c'est le plus souvent bénin, mais il faut écarter une cause sérieuse.",
-				wo: "Deret ju ne ci vagin ginnaaw ménopause bu wóor (12 weer bu amul règles) war na tax nga woolu bu gaaw : li ëpp du dara, waaye war nañu seetal siin bu réy.",
+				wo: "Deret ju ne ci vagin ginnaaw ménopause bu wóor (12 weer bu amul règles) war na tax nga woolu bu gaaw : li ëpp du dara, waaye war nañu seetal màndarga bu réy.",
 			},
 			{
 				type: 'tip',
@@ -1454,7 +1454,7 @@ const BASE_ARTICLES: Article[] = [
 					'Jafe-jafe ci ovulation (SMOP, ex-SOPK, ménopause bu jëkk, coppite hormonal)',
 					'Trompes yu tëju (ci lu bari dafa aju ci infections yu ñu faju leetul walla endométriose)',
 					'Anomalies utérines (fibromes, malformations)',
-					'At : fertilité dafay wàññi ndànk-ndànk gannaaw 35 at, gën na leer gannaaw 40 at',
+					'At : fertilité dafay wàññi ndànk-ndànk ginnaaw 35 at, gën na leer ginnaaw 40 at',
 				],
 			},
 			{
@@ -1585,7 +1585,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Une maladie chronique (diabète, hypertension, drépanocytose, maladie thyroïdienne...) ne t'empêche pas d'avoir une vie reproductive saine. Avec un suivi adapté et un dialogue régulier avec ton médecin, tu peux gérer ton cycle, ta contraception, ta fertilité et même une grossesse en toute sécurité. La clé est l'anticipation : plus une maladie chronique est bien équilibrée avant une grossesse, moins les risques sont élevés pour toi et pour le bébé.",
-				wo: "Maladie chronique (diabète, hypertension, drépanocytose, feebaru thyroïde...) du la tere am vie reproductive bu saf. Ak suivi bu am solo ak waxtaan bu sax ak sa dokkeer, mën nga gérer sa cycle, sa contraception, sa fertilité te wax gàtt ci sécurité. Caabi bi mooy waajal njëkk : su maladie chronique bi ëqu bu baax balaa gàtt, risques yi gën nañu a néew ngir yaw ak doom ji.",
+				wo: "Maladie chronique (diabète, hypertension, drépanocytose, feebaru thyroïde...) du la tere am vie reproductive bu saf. Ak suivi bu am solo ak waxtaan bu sax ak sa doktoor, mën nga gérer sa cycle, sa contraception, sa fertilité te wax gàtt ci sécurité. Caabi bi mooy waajal njëkk : su maladie chronique bi ëqu bu baax balaa ëmb, risques yi gën nañu a néew ngir yaw ak doom ji.",
 			},
 			{
 				type: 'heading',
@@ -1603,7 +1603,7 @@ const BASE_ARTICLES: Article[] = [
 				itemsWo: [
 					'Cycles menstruels léegi jubadi su diabète bi ëquwul bu baax',
 					'Infections vaginales yu gën a am (candidoses), yu excès sucre di yombal',
-					'Risque bu yokku ci diirub gàtt (diabète gestationnel, doom ju am peesu bu réy)',
+					'Risque bu yokku ci jamonoy ëmb (diabète gestationnel, doom ju am peesu bu réy)',
 					'Gestion : contrôler glycémie bu sax, lekk bu équilibré, consultation pré-conceptionnelle su bëgg doom ngir jubbanti garab bi balaa ëmb',
 				],
 			},
@@ -1621,8 +1621,8 @@ const BASE_ARTICLES: Article[] = [
 				],
 				itemsWo: [
 					'Yenn pilules contraceptives (œstrogènes) contre-indiquées lañu te dañu leen war a wuutu ak alternatives yu ñàkk risque',
-					'Risque pré-éclampsie ci diirub gàtt, war nañu ko saytu bu jege',
-					'Gestion : tànnal implant, DIU walla méthodes yu ñàkk œstrogènes, suivi médical bu jege su gàtt, contrôler tension bu sax',
+					'Risque pré-éclampsie ci jamonoy ëmb, war nañu ko saytu bu jege',
+					'Gestion : tànnal implant, DIU walla méthodes yu ñàkk œstrogènes, suivi médical bu jege su ëmb, contrôler tension bu sax',
 				],
 			},
 			{
@@ -1633,7 +1633,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "La drépanocytose est particulièrement courante en Afrique de l'Ouest (le trait drépanocytaire touche 10 à 40% de la population selon les régions). Elle peut rendre les cycles plus douloureux et rendre la grossesse plus à risque (crises vaso-occlusives, anémie sévère). Le dépistage du partenaire avant une grossesse est essentiel : si les deux parents sont porteurs du trait, le risque que l'enfant soit atteint de la maladie existe et mérite un conseil génétique.",
-				wo: "Drépanocytose dafa bari lool ci Afrik sowu jant (trait drépanocytaire dafay laal 10 ba 40% population bi ci ay gox). Mën na tax cycles yi gën a metti te gàtt bi gën a am risque (crises vaso-occlusives, anémie bu tar). Dépistage àndandoo balaa gàtt am na solo lool : su ñaari waajur yi am trait bi, risque doom ji am feebar bi am na te yelloo na conseil génétique.",
+				wo: "Drépanocytose dafa bari lool ci Afrik sowu jant (trait drépanocytaire dafay laal 10 ba 40% population bi ci ay gox). Mën na tax cycles yi gën a metti te ëmb bi gën a am risque (crises vaso-occlusives, anémie bu tar). Dépistage àndandoo balaa ëmb am na solo lool : su ñaari waajur yi am trait bi, risque doom ji am feebar bi am na te yelloo na conseil génétique.",
 			},
 			{
 				type: 'list',
@@ -1646,7 +1646,7 @@ const BASE_ARTICLES: Article[] = [
 				itemsWo: [
 					'Naan ndox bu bari, rawatina ci jamono tàng',
 					'Moytul déclencheurs crises (sedd bu tar, jëf bu doole, ñàkk ndox)',
-					'Suivi spécialisé ci diirub gàtt, ak centre référent',
+					'Suivi spécialisé ci jamonoy ëmb, ak centre référent',
 					'Conseil génétique balaa conception su ñaari àndandoo am trait bi',
 				],
 			},
@@ -1668,14 +1668,14 @@ const BASE_ARTICLES: Article[] = [
 					'Denc lëkkalekaay bu sa garab yi te won ko ci soignant bu bees bu nekk',
 					'Bul dëddu benn garab sa bopp, doonte yaram bi dafa gën',
 					'Waajal sa laaj balaa rendez-vous bu nekk : dañuy fàtte gaaw ci waxtu bi',
-					'Su nga di xalaat ci gàtt, waxal ko ay weer balaa ak sa dokkeer — du ginnaaw test bi positif',
-					'Boole sa waa kër : xam xàmmee siin crise bu am solo mën na musal jamono bu jariñ',
+					'Su nga di xalaat ci ëmb, waxal ko ay weer balaa ak sa doktoor — du ginnaaw test bi positif',
+					'Boole sa waa kër : xam xàmmee màndarga crise bu am solo mën na musal jamono bu jariñ',
 				],
 			},
 			{
 				type: 'text',
 				fr: "❌ Mythe : « Une maladie chronique empêche d'avoir des enfants. »\n✅ Réalité : La grande majorité des femmes avec une maladie chronique bien suivie ont des grossesses qui se déroulent normalement. La clé est la préparation, pas le renoncement.\n\n❌ Mythe : « Il faut arrêter tous ses médicaments dès qu'on veut être enceinte. »\n✅ Réalité : Certains traitements doivent être ajustés (jamais arrêtés seule), et cela se prépare avec le médecin avant la conception, pas de manière brutale.\n\n❌ Mythe : « Le trait drépanocytaire, c'est la même chose que la maladie. »\n✅ Réalité : Être porteur du trait ne signifie pas être malade — mais il est important de le savoir avant une grossesse pour évaluer le risque pour l'enfant.",
-				wo: "❌ Fen : « Maladie chronique dafay tere am doom. »\n✅ Dëgg : Lu bari lool ci jigéen ñi am maladie chronique bu ñu toppee bu baax dañuy am gàtt buy jaar bu normal. Caabi bi mooy waajal, du bàyyi.\n\n❌ Fen : « War nga dakkal say garab yépp bu nga bëggee am gàtt. »\n✅ Dëgg : Yenn garab dañu war a jubbanti (du dakkal sa bopp mukk), te loolu dañu koy waajal ak dokkeer balaa conception, du ci coobare.\n\n❌ Fen : « Trait drépanocytaire, moom la ak feebar bi. »\n✅ Dëgg : Am trait bi du tekki nga feebar : waaye am na solo xam ko balaa gàtt ngir saytu risque doom ji.",
+				wo: "❌ Fen : « Maladie chronique dafay tere am doom. »\n✅ Dëgg : Lu bari lool ci jigéen ñi am maladie chronique bu ñu toppee bu baax dañuy am ëmb buy jaar bu normal. Caabi bi mooy waajal, du bàyyi.\n\n❌ Fen : « War nga dakkal say garab yépp bu nga bëggee am ëmb. »\n✅ Dëgg : Yenn garab dañu war a jubbanti (du dakkal sa bopp mukk), te loolu dañu koy waajal ak doktoor balaa conception, du ci coobare.\n\n❌ Fen : « Trait drépanocytaire, moom la ak feebar bi. »\n✅ Dëgg : Am trait bi du tekki nga feebar : waaye am na solo xam ko balaa ëmb ngir saytu risque doom ji.",
 			},
 			{
 				type: 'heading',
@@ -1685,7 +1685,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Ton médecin généraliste assure le suivi de routine de ta maladie chronique et peut t'orienter vers un spécialiste (diabétologue, cardiologue, hématologue) si besoin. Avant tout projet de grossesse, une consultation pré-conceptionnelle dédiée est essentielle pour ajuster les traitements et évaluer les risques. Pendant la grossesse, un suivi conjoint avec ta sage-femme ou ta gynécologue permet une prise en charge coordonnée. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver les bons interlocuteurs près de chez toi.",
-				wo: "Sa dokkeer généraliste moo di def suivi routine bu sa maladie chronique te mën na la yóbbu ci spécialiste (diabétologue, cardiologue, hématologue) su soxla. Balaa projet gàtt, consultation pré-conceptionnelle am na solo lool ngir jubbanti garab yi te saytu risques yi. Ci diirub gàtt, suivi ak sa sage-femme walla sa gynécologue dafay tax topptoo bu jub. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis moroom yu jub jege sa kër.",
+				wo: "Sa doktoor généraliste moo di def suivi routine bu sa maladie chronique te mën na la yóbbu ci spécialiste (diabétologue, cardiologue, hématologue) su soxla. Balaa projet ëmb, consultation pré-conceptionnelle am na solo lool ngir jubbanti garab yi te saytu risques yi. Ci jamonoy ëmb, suivi ak sa sage-femme walla sa gynécologue dafay tax topptoo bu jub. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis moroom yu jub jege sa kër.",
 			},
 			{
 				type: 'warning',
@@ -1717,7 +1717,7 @@ const BASE_ARTICLES: Article[] = [
 		readers: 3245,
 		featured: true,
 		tags: ['Cancer', 'Col utérus', 'HPV', 'Vaccination', 'Dépistage', 'Prévention'],
-		tagsWo: ['Cancer', 'Col utérus', 'HPV', 'Vaccination', 'Dépistage', 'Jiitu'],
+		tagsWo: ['Cancer', 'Col utérus', 'HPV', 'Vaccination', 'Dépistage', 'Moytu'],
 		content: [
 			{
 				type: 'heading',
@@ -1727,7 +1727,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: 'Le cancer du col de l\'utérus est le cancer le plus fréquent chez les femmes en Afrique subsaharienne. Chaque année, plus de 100 000 nouveaux cas sont diagnostiqués sur le continent. Pourtant, c\'est l\'un des rares cancers qui peut être presque entièrement évité grâce à la vaccination et au dépistage.',
-				wo: 'Cancer col utérus bi mooy cancer bu gën a am ci jigéen yi ci Afrique subsaharienne. Bénn at, gën ci 100 000 cas yu bees dañu ko diagnostiquer ci continent bi. Waaye, mooy benn ci cancer yi mën presque yëpp jiitu ndax vaccination ak dépistage.',
+				wo: 'Cancer col utérus bi mooy cancer bu gën a am ci jigéen ñi ci Afrique subsaharienne. Bénn at, gën ci 100 000 cas yu bees dañu ko diagnostiquer ci continent bi. Waaye, mooy benn ci cancer yi mën presque yépp jiitu ndax vaccination ak dépistage.',
 			},
 			{
 				type: 'heading',
@@ -1737,7 +1737,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: 'Le Papillomavirus Humain (HPV) est un virus très courant transmis par contact sexuel. 70 à 80% des femmes seront en contact avec le HPV au cours de leur vie. Dans la plupart des cas, le corps élimine le virus naturellement. Mais certains types de HPV (16 et 18 surtout) peuvent provoquer des lésions qui, sans traitement, évoluent en cancer en 10-20 ans.',
-				wo: 'Papillomavirus Humain (HPV) dafa virus bu gën a am bu transmission par contact sexuel. 70 ba 80% jigéen yi dañu am ci contact ak HPV ci seen vie. Ci plupart cas yi, yaram bi dafa éliminer virus bi naturellement. Waaye yenn types HPV (16 ak 18 surtout) mën nañu jaar lésions yi, su amul traitement, dañu évoluer ci cancer ci 10-20 at.',
+				wo: 'Papillomavirus Humain (HPV) dafa virus bu gën a am bu transmission par contact sexuel. 70 ba 80% jigéen ñi dañu am ci contact ak HPV ci seen vie. Ci plupart cas yi, yaram bi dafa éliminer virus bi naturellement. Waaye yenn types HPV (16 ak 18 surtout) mën nañu jaar lésions yi, su amul traitement, dañu évoluer ci cancer ci 10-20 at.',
 			},
 			{
 				type: 'warning',
@@ -1775,7 +1775,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'heading',
 				fr: 'Où se faire vacciner au Sénégal et en Afrique de l\'Ouest ?',
-				wo: 'Foofu vaccination ci Sénégal ak Afrique de l\'Ouest ?',
+				wo: 'Foofu vaccination ci Senegaal ak Afrique de l\'Ouest ?',
 			},
 			{
 				type: 'list',
@@ -1811,7 +1811,7 @@ const BASE_ARTICLES: Article[] = [
 				itemsWo: [
 					'Frottis cervico-vaginal (test Pap) : jël cellules col bi, gis ci microscope. Recommandé tous les 3 at dès 25 at.',
 					'Test HPV : wut virus bi directement. Gën a sensible ci frottis. Tous les 5 at.',
-					'IVA (Inspection Visuelle Acide acétique) : méthode bu simple bu jëfandiku ci Afrique de l\'Ouest. Professionnel bi dafa jox vinaigre ci col bi te gis réactions yi. Résultat leegi leegi. Am na ci centres de santé.',
+					'IVA (Inspection Visuelle Acide acétique) : méthode bu simple bu jëfandiku ci Afrique de l\'Ouest. Professionnel bi dafa jox vinaigre ci col bi te gis réactions yi. Résultat léegi léegi. Am na ci centres de santé.',
 					'Colposcopie : examen bu jege su dépistage bi positif.',
 				],
 			},
@@ -1908,7 +1908,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "❌ Mythe : « Avoir le HPV signifie qu'on a été infidèle ou qu'on aura forcément un cancer. »\n✅ Réalité : Le HPV est extrêmement courant (70-80% des femmes le rencontrent) et un seul partenaire suffit pour l'attraper. Dans la grande majorité des cas, le corps l'élimine seul sans aucune conséquence.\n\n❌ Mythe : « Le frottis ou l'IVA, c'est douloureux et humiliant. »\n✅ Réalité : L'examen dure quelques minutes, il est inconfortable mais pas douloureux, et il est pratiqué par des professionnelles habituées. Quelques minutes de gêne contre des années de tranquillité.\n\n❌ Mythe : « Le vaccin HPV rend stérile ou incite à la sexualité précoce. »\n✅ Réalité : Aucune étude n'a jamais montré d'effet sur la fertilité ni sur le comportement. Le vaccin protège simplement contre un virus responsable de cancers.\n\n❌ Mythe : « Si j'ai un résultat de dépistage anormal, c'est que j'ai un cancer. »\n✅ Réalité : Un résultat anormal signale le plus souvent des lésions précancéreuses, qui se traitent simplement avec près de 100% de guérison. C'est exactement le but du dépistage : agir AVANT le cancer.",
-				wo: "❌ Fen : « Am HPV day wone ne dangaa def njaaloo walla dangay am cancer bu wóor. »\n✅ Dëgg : HPV dafa bari lool (70-80% jigéen yi dañu koy gis) te benn àndandoo doy na ngir ko am. Ci li ëpp, yaram bi day génne ko boppam bu ñàkk benn njeexit.\n\n❌ Fen : « Frottis walla IVA, dafay metti te dafay ruslu. »\n✅ Dëgg : Seetukaay bi ay minutes rekk la, dafa jafe tuuti waaye du metti, te ay professionnelles yu ko miin ñoo koy def. Ay minutes yu jafe ci kanam ay at yu jàmm.\n\n❌ Fen : « Vaccin HPV dafay tere am doom walla xiir ci jaxaan bu jëkk. »\n✅ Dëgg : Benn étude musul wone effet ci fertilité walla ci jikko. Vaccin bi dafay aar rekk ci virus buy jur cancers.\n\n❌ Fen : « Su sama résultat dépistage bon, cancer laa am. »\n✅ Dëgg : Résultat bu bon dafay wone li ëpp lésions précancéreuses, yu ñuy faj bu yomb ak lu jege 100% wér. Loolu mooy bëgg-bëggu dépistage : jëf BALAA cancer bi.",
+				wo: "❌ Fen : « Am HPV day wone ne dangaa def njaaloo walla dangay am cancer bu wóor. »\n✅ Dëgg : HPV dafa bari lool (70-80% jigéen ñi dañu koy gis) te benn àndandoo doy na ngir ko am. Ci li ëpp, yaram bi day génne ko boppam bu ñàkk benn njeexit.\n\n❌ Fen : « Frottis walla IVA, dafay metti te dafay ruslu. »\n✅ Dëgg : Seetukaay bi ay minutes rekk la, dafa jafe tuuti waaye du metti, te ay professionnelles yu ko miin ñoo koy def. Ay minutes yu jafe ci kanam ay at yu jàmm.\n\n❌ Fen : « Vaccin HPV dafay tere am doom walla xiir ci séy bu jëkk. »\n✅ Dëgg : Benn étude musul wone effet ci fertilité walla ci jikko. Vaccin bi dafay aar rekk ci virus buy jur cancers.\n\n❌ Fen : « Su sama résultat dépistage bon, cancer laa am. »\n✅ Dëgg : Résultat bu bon dafay wone li ëpp lésions précancéreuses, yu ñuy faj bu yomb ak lu jege 100% wér. Loolu mooy bëgg-bëggu dépistage : jëf BALAA cancer bi.",
 			},
 			{
 				type: 'heading',
@@ -1918,7 +1918,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Pour le dépistage (frottis, IVA), rends-toi dans un centre de santé, une maternité ou chez un(e) gynécologue — l'IVA est disponible dans de nombreux centres de base et donne un résultat immédiat. Pour la vaccination des filles de 9 à 14 ans, renseigne-toi auprès du centre de santé de quartier ou du programme national de vaccination. En cas de résultat anormal ou de signe d'alerte, ne tarde pas : demande une orientation vers une structure équipée pour la colposcopie ou le traitement des lésions. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour localiser rapidement une structure proche.",
-				wo: "Ngir dépistage (frottis, IVA), jëm ci centre de santé, maternité walla gynécologue — IVA am na ci centres yu bari te dafay jox résultat ci saa si. Ngir vaccination doom yu jigéen yu 9 ba 14 at, laajal ci centre de santé bu quartier bi walla programme national vaccination. Su résultat bu bon walla siin alerte amee, bul yeex : laajal ndimbal jëm ci structure bu am colposcopie walla faj lésions yi. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis gaaw structure bu jege.",
+				wo: "Ngir dépistage (frottis, IVA), jëm ci centre de santé, maternité walla gynécologue — IVA am na ci centres yu bari te dafay jox résultat ci saa si. Ngir vaccination doom yu jigéen yu 9 ba 14 at, laajal ci centre de santé bu quartier bi walla programme national vaccination. Su résultat bu bon walla màndarga alerte amee, bul yeex : laajal ndimbal jëm ci structure bu am colposcopie walla faj lésions yi. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis gaaw structure bu jege.",
 			},
 			{
 				type: 'tip',
@@ -1955,7 +1955,7 @@ const BASE_ARTICLES: Article[] = [
 		readers: 4567,
 		featured: true,
 		tags: ['Cancer du sein', 'Autopalpation', 'Dépistage', 'Mammographie', 'Prévention'],
-		tagsWo: ['Cancer sein', 'Autopalpation', 'Dépistage', 'Mammographie', 'Jiitu'],
+		tagsWo: ['Cancer du sein', 'Autopalpation', 'Dépistage', 'Mammographie', 'Moytu'],
 		content: [
 			{
 				type: 'heading',
@@ -1965,12 +1965,12 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: 'Le cancer du sein est le cancer le plus fréquent chez les femmes dans le monde, et sa fréquence augmente rapidement en Afrique de l\'Ouest. En Afrique subsaharienne, il est souvent diagnostiqué à un stade avancé (60-70% des cas) en raison du manque de dépistage, ce qui réduit les chances de guérison. Diagnostiqué tôt, il se guérit dans plus de 90% des cas.',
-				wo: 'Cancer sein bi mooy cancer bu gën a am ci jigéen yi ci àdduna bi, te dafa yàgg gàw ci Afrique de l\'Ouest. Ci Afrique subsaharienne, gën nañu ko diagnostiquer ci stade bu jege (60-70% cas yi) ndax dépistage amul, mooy tax chances guérison yi diminuent. Su ñu ko gis gàw, dafa wér ci gën ci 90% cas yi.',
+				wo: 'Cancer sein bi mooy cancer bu gën a am ci jigéen ñi ci àdduna bi, te dafa yàgg gàw ci Afrique de l\'Ouest. Ci Afrique subsaharienne, gën nañu ko diagnostiquer ci stade bu jege (60-70% cas yi) ndax dépistage amul, mooy tax chances guérison yi diminuent. Su ñu ko gis gàw, dafa wér ci gën ci 90% cas yi.',
 			},
 			{
 				type: 'warning',
 				fr: 'Chiffre clé : En Afrique de l\'Ouest, les femmes sont diagnostiquées en moyenne 10 ans plus tôt qu\'en Europe (40-49 ans vs 50-60 ans). Le dépistage précoce est donc crucial dès 30 ans.',
-				wo: 'Chiffre clé : Ci Afrique de l\'Ouest, jigéen yi dañu diagnostiquer 10 at gëna gàw ci Europe (40-49 at vs 50-60 at). Mooy tax dépistage bu gàw am solo lool dès 30 at.',
+				wo: 'Chiffre clé : Ci Afrique de l\'Ouest, jigéen ñi dañu diagnostiquer 10 at gën a gàw ci Europe (40-49 at vs 50-60 at). Mooy tax dépistage bu gàw am solo lool dès 30 at.',
 			},
 			{
 				type: 'heading',
@@ -1980,7 +1980,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: 'L\'autopalpation mammaire est un geste simple que chaque femme peut faire chez elle, une fois par mois, 5-7 jours après la fin des règles (ou à date fixe si ménopausée). Ce n\'est pas un diagnostic, mais elle permet de détecter des changements inhabituels.',
-				wo: 'Autopalpation mammaire dafa geste bu simple bu yëpp jigéen mën def ci kër, benn ci weer, 5-7 jours après fin règles (walla ci date fixe su ménopausée). Dëkk na diagnostic, waaye dafa permettre gis changements yu am benn.',
+				wo: 'Autopalpation mammaire dafa geste bu simple bu yépp jigéen mën def ci kër, benn ci weer, 5-7 jours après fin règles (walla ci date fixe su ménopausée). Dëkk na diagnostic, waaye dafa permettre gis changements yu am benn.',
 			},
 			{
 				type: 'heading',
@@ -2071,7 +2071,7 @@ const BASE_ARTICLES: Article[] = [
 				itemsWo: [
 					'Examen clinique seins : professionnel de santé, au moins 1 fois ci at dès 30 at.',
 					'Mammographie : radiographie seins yi. Recommandée tous les 2 at dès 40-50 at. Am na ci hôpitaux régionaux ak cliniques spécialisées.',
-					'Échographie mammaire : complément utile ci jigéen yi ndaw (seins bu gën a dense). Souvent gën accessible ci mammographie ci Afrique de l\'Ouest.',
+					'Échographie mammaire : complément utile ci jigéen ñi ndaw (seins bu gën a dense). Souvent gën accessible ci mammographie ci Afrique de l\'Ouest.',
 					'Test génétique BRCA : recommandé su am historique familial bu rafet. Am na ci certains centres spécialisés.',
 				],
 			},
@@ -2192,7 +2192,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "❌ Mythe : « Trouver une boule dans le sein signifie forcément un cancer. »\n✅ Réalité : La grande majorité des boules détectées sont bénignes (kystes, fibroadénomes). Mais seul un examen médical peut le confirmer — d'où l'importance de consulter sans paniquer ni attendre.\n\n❌ Mythe : « Le cancer du sein ne touche que les femmes âgées ou celles qui ont des antécédents familiaux. »\n✅ Réalité : En Afrique de l'Ouest, il touche souvent des femmes de 40-49 ans, et la plupart des femmes diagnostiquées n'ont aucun antécédent familial.\n\n❌ Mythe : « Une mastectomie signifie la fin de la féminité. »\n✅ Réalité : La reconstruction mammaire existe, et de nombreuses femmes témoignent d'une vie pleine après le traitement. La féminité ne se résume pas à un organe.\n\n❌ Mythe : « Les traitements traditionnels peuvent guérir le cancer du sein si on y croit. »\n✅ Réalité : Aucun remède traditionnel n'a démontré d'efficacité contre le cancer. Les retards de traitement liés à ces recours sont l'une des premières causes de diagnostic tardif en Afrique de l'Ouest — chaque mois compte.",
-				wo: "❌ Fen : « Gis boyoyoy ci wéñ day tekki cancer bu wóor. »\n✅ Dëgg : Lu bari lool ci boyoyoy yi ñuy gis du dara (kystes, fibroadénomes). Waaye seetukaay médical rekk moo mëna wóoral — moo tax woolu bu ñàkk tiit te bu ñàkk yaakaar am solo.\n\n❌ Fen : « Cancer wéñ dafay laal rekk jigéen yu mag walla yu am antécédents famille. »\n✅ Dëgg : Ci Afrik sowu jant, dafay laal lu bari jigéen yu 40-49 at, te lu ëpp ci jigéen ñi ñu diagnostiqué amuñu benn antécédent famille.\n\n❌ Fen : « Mastectomie day tekki jeexitalu jigéenu. »\n✅ Dëgg : Reconstruction wéñ am na, te jigéen yu bari dañuy seede dund gu mat ginnaaw traitement bi. Jigéenu du benn cér rekk.\n\n❌ Fen : « Garab yu cosaan mën nañu faj cancer wéñ su nga ci gëmee. »\n✅ Dëgg : Benn garab cosaan musul wone njariñ ci cancer. Yeex traitement yu aju ci yoon yooyu ñoo bokk ci siin yu njëkk yu diagnostic bu yeex ci Afrik sowu jant — weer wu nekk am na solo.",
+				wo: "❌ Fen : « Gis boyoyoy ci wéñ day tekki cancer bu wóor. »\n✅ Dëgg : Lu bari lool ci boyoyoy yi ñuy gis du dara (kystes, fibroadénomes). Waaye seetukaay médical rekk moo mën a wóoral — moo tax woolu bu ñàkk tiit te bu ñàkk yaakaar am solo.\n\n❌ Fen : « Cancer wéñ dafay laal rekk jigéen ñu mag walla yu am antécédents famille. »\n✅ Dëgg : Ci Afrik sowu jant, dafay laal lu bari jigéen ñu 40-49 at, te lu ëpp ci jigéen ñi ñu diagnostiqué amuñu benn antécédent famille.\n\n❌ Fen : « Mastectomie day tekki jeexitalu jigéenu. »\n✅ Dëgg : Reconstruction wéñ am na, te jigéen ñu bari dañuy seede dund gu mat ginnaaw traitement bi. Jigéenu du benn cér rekk.\n\n❌ Fen : « Garab yu cosaan mën nañu faj cancer wéñ su nga ci gëmee. »\n✅ Dëgg : Benn garab cosaan musul wone njariñ ci cancer. Yeex traitement yu aju ci yoon yooyu ñoo bokk ci màndarga yu njëkk yu diagnostic bu yeex ci Afrik sowu jant — weer wu nekk am na solo.",
 			},
 			{
 				type: 'heading',
@@ -2249,7 +2249,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: 'Au-delà du cancer du col et du sein, d\'autres cancers affectent les organes reproductifs de la femme. Ils sont souvent diagnostiqués tardivement car leurs symptômes sont discrets ou confondus avec d\'autres problèmes. Connaître ces cancers, c\'est se donner les moyens d\'agir tôt.',
-				wo: 'Ci biir cancer col ak sein, yeneen cancers dañu dëgg organes reproductifs jigéen bi. Gën nañu ko diagnostiquer bu yàgg ndax seen symptômes yi nëbb walla confondre ak yeneen jafes. Xam cancers yii, mooy jox sa bopp ci mën jëf bu gàw.',
+				wo: 'Ci biir cancer col ak sein, yeneen cancers dañu dëgg organes reproductifs jigéen bi. Gën nañu ko diagnostiquer bu yàgg ndax seen màndarga yi nëbb walla confondre ak yeneen jafes. Xam cancers yii, mooy jox sa bopp ci mën jëf bu gàw.',
 			},
 			{
 				type: 'heading',
@@ -2394,7 +2394,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: 'Le cancer de l\'endomètre se développe dans la muqueuse qui tapisse l\'intérieur de l\'utérus. C\'est le cancer gynécologique le plus fréquent après le cancer du col en Afrique de l\'Ouest. Il touche surtout les femmes après la ménopause (âge moyen : 60 ans).',
-				wo: 'Cancer endomètre bi dafa développer ci muqueuse bu biir utérus. Mooy cancer gynécologique bu gën a am après cancer col ci Afrique de l\'Ouest. Dafa dëgg surtout jigéen yi après ménopause (yoon moyen : 60 at).',
+				wo: 'Cancer endomètre bi dafa développer ci muqueuse bu biir utérus. Mooy cancer gynécologique bu gën a am après cancer col ci Afrique de l\'Ouest. Dafa dëgg surtout jigéen ñi après ménopause (yoon moyen : 60 at).',
 			},
 			{
 				type: 'heading',
@@ -2426,7 +2426,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'warning',
 				fr: 'Tout saignement après la ménopause doit faire consulter immédiatement. Ce n\'est JAMAIS normal. Dans 10-20% des cas, c\'est un cancer de l\'endomètre.',
-				wo: 'Bépp saignement après ménopause war na consultez leegi leegi. Dëkk na MËNUL normal. Ci 10-20% cas yi, dafa cancer endomètre.',
+				wo: 'Bépp saignement après ménopause war na consultez léegi léegi. Dëkk na MËNUL normal. Ci 10-20% cas yi, dafa cancer endomètre.',
 			},
 			{
 				type: 'heading',
@@ -2512,7 +2512,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: 'Le cancer de la vulve (parties génitales externes) est rare mais en augmentation. Il représente 3-5% des cancers gynécologiques. Il touche surtout les femmes de plus de 60 ans, mais aussi les femmes jeunes en cas d\'infection HPV.',
-				wo: 'Cancer vulve bi (parties génitales externes) dafa rare waaye ci augmentation. Dafa 3-5% cancers gynécologiques. Dafa dëgg surtout jigéen yi gën ci 60 at, waaye jigéen yi ndaw itam su am infection HPV.',
+				wo: 'Cancer vulve bi (parties génitales externes) dafa rare waaye ci augmentation. Dafa 3-5% cancers gynécologiques. Dafa dëgg surtout jigéen ñi gën ci 60 at, waaye jigéen ñi ndaw itam su am infection HPV.',
 			},
 			{
 				type: 'heading',
@@ -2602,7 +2602,7 @@ const BASE_ARTICLES: Article[] = [
 					'Spiritualité : la foi et les pratiques spirituelles sont des sources de réconfort reconnues.',
 				],
 				itemsWo: [
-					'Groupes soutien : wax ak yeneen jigéen yi am même jafe dafa ëpp lool. Laaj sa hôpital.',
+					'Groupes soutien : wax ak yeneen jigéen ñi am même jafe dafa ëpp lool. Laaj sa hôpital.',
 					'Soutien psychologique : psychologue mën na la dimbalil ci jàll épreuve bi. Yenn hôpitaux jox service bi gratuit.',
 					'Impliquer famille : ci sa tànn, soutien famille mooy pilier bu am solo ci guérison ci Afrique de l\'Ouest.',
 					'Observance traitement : suivi rendez-vous médicaux waaye su am sa bopp bu baax.',
@@ -2644,7 +2644,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "❌ Mythe : « Les ballonnements et douleurs de ventre, c'est toujours digestif, pas gynécologique. »\n✅ Réalité : Des ballonnements persistants au-delà de 3 semaines peuvent être le premier signe d'un cancer de l'ovaire. Une échographie pelvienne permet de faire la différence — demande-la si les symptômes durent.\n\n❌ Mythe : « Un saignement après la ménopause, ce sont juste des règles qui reviennent. »\n✅ Réalité : Les règles ne reviennent jamais après une ménopause confirmée. Tout saignement post-ménopause doit être exploré rapidement : c'est le signe d'alerte principal du cancer de l'endomètre, très guérissable quand il est pris tôt.\n\n❌ Mythe : « Parler de démangeaisons ou de lésions de la vulve à un médecin, c'est honteux. »\n✅ Réalité : Ce sont des motifs de consultation médicale ordinaires. Le retard de diagnostic par pudeur est l'une des principales causes de gravité du cancer de la vulve — les soignants examinent ces zones tous les jours, sans jugement.",
-				wo: "❌ Fen : « Biir buy fees ak mettit biir, lu digestif la saa su nekk, du gynécologique. »\n✅ Dëgg : Biir buy fees lu weesu 3 ayubés mën na doon siin bu njëkk bu cancer ovaire. Échographie pelvienne mën na leeral — laajal ko su siin yi dëkkee.\n\n❌ Fen : « Deret ginnaaw ménopause, ay règles yuy delluwaat rekk la. »\n✅ Dëgg : Règles duñu delluwaat mukk ginnaaw ménopause bu wóor. Deret ju ne ginnaaw ménopause war nañu ko saytu bu gaaw : mooy siin alerte bu njëkk bu cancer endomètre, buy wér bu baax su ñu ko jàppee gaaw.\n\n❌ Fen : « Wax dokkeer ci ñaxtu walla lésions vulve, lu ruslu la. »\n✅ Dëgg : Ay siin consultation médicale yu siiw lañu. Yeex diagnostic ndax kersa mooy benn ci siin yi gëna réy ci cancer vulve — dokkeer yi dañuy seetu béréb yooyu bés bu nekk, bu ñàkk atte.",
+				wo: "❌ Fen : « Biir buy fees ak metit biir, lu digestif la saa su nekk, du gynécologique. »\n✅ Dëgg : Biir buy fees lu weesu 3 ayubés mën na doon màndarga bu njëkk bu cancer ovaire. Échographie pelvienne mën na leeral — laajal ko su màndarga yi dëkkee.\n\n❌ Fen : « Deret ginnaaw ménopause, ay règles yuy delluwaat rekk la. »\n✅ Dëgg : Règles duñu delluwaat mukk ginnaaw ménopause bu wóor. Deret ju ne ginnaaw ménopause war nañu ko saytu bu gaaw : mooy màndarga alerte bu njëkk bu cancer endomètre, buy wér bu baax su ñu ko jàppee gaaw.\n\n❌ Fen : « Wax doktoor ci ñaxtu walla lésions vulve, lu ruslu la. »\n✅ Dëgg : Ay màndarga consultation médicale yu siiw lañu. Yeex diagnostic ndax kersa mooy benn ci màndarga yi gën a réy ci cancer vulve — doktoor yi dañuy seetu béréb yooyu bés bu nekk, bu ñàkk atte.",
 			},
 			{
 				type: 'heading',
@@ -2654,7 +2654,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Devant l'un des signes listés plus haut, commence par ton médecin généraliste, ta sage-femme ou un centre de santé : un examen clinique et une échographie orientent le diagnostic. Si une suspicion se confirme, tu seras orientée vers un service de gynécologie ou d'oncologie (Institut Joliot-Curie et Hôpital Dalal Jamm à Dakar notamment). N'y va pas seule si tu redoutes le résultat : être accompagnée d'une personne de confiance aide à poser les bonnes questions. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver rapidement une consultation.",
-				wo: "Su nga gisee benn ci siin yi ñu lim ci kaw, tàmbalil ak sa médecin généraliste, sa sage-femme walla centre de santé : seetukaay clinique ak échographie dañuy jubbanti diagnostic bi. Su njort bi wóoree, dañu lay yóbbu ci service gynécologie walla oncologie (Institut Joliot-Curie ak Hôpital Dalal Jamm ci Ndakaaru). Bul fa dem yaw rekk su nga ragalee résultat bi : ànd ak ku la wóolu dafay dimbali laaj laaj yu baax. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis gaaw consultation.",
+				wo: "Su nga gisee benn ci màndarga yi ñu lim ci kaw, tàmbalil ak sa médecin généraliste, sa sage-femme walla centre de santé : seetukaay clinique ak échographie dañuy jubbanti diagnostic bi. Su njort bi wóoree, dañu lay yóbbu ci service gynécologie walla oncologie (Institut Joliot-Curie ak Hôpital Dalal Jàmm ci Ndakaaru). Bul fa dem yaw rekk su nga ragalee résultat bi : ànd ak ku la wóolu dafay dimbali laaj laaj yu baax. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis gaaw consultation.",
 			},
 			{
 				type: 'tip',
@@ -2699,7 +2699,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "L'islam reconnaît le droit des femmes à prendre soin de leur santé reproductive. La tradition prophétique encourage à rechercher le soin (« À chaque maladie son remède ») et la préservation de la vie et de la santé (hifz al-nafs) est l'un des grands objectifs du droit musulman. Se soigner, consulter et s'informer ne s'opposent donc pas à la foi : ils en font partie.",
-				wo: "Islam bi dafa xam droit jigéen yi ci saxal seen wér wi. Sunna si dafa digal ñu wut garab (« Feebar bu nekk ak garabam ») te aar bakkan ak wér (hifz al-nafs) benn la ci yéene yu mag yu yoonu lislaam. Faju, consulter ak jàng, duñu weddi ngëm : ci ngëm lañu bokk.",
+				wo: "Islam bi dafa xam droit jigéen ñi ci saxal seen wér wi. Sunna si dafa digal ñu wut garab (« Feebar bu nekk ak garabam ») te aar bakkan ak wér (hifz al-nafs) benn la ci yéene yu mag yu yoonu lislaam. Faju, consulter ak jàng, duñu weddi ngëm : ci ngëm lañu bokk.",
 			},
 			{
 				type: 'heading',
@@ -2709,7 +2709,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Dans de nombreuses familles musulmanes, la planification familiale est discutée sous l'angle de la responsabilité, du bien-être du couple et de la protection de la mère. L'espacement des naissances est largement admis par les savants, en s'appuyant notamment sur la recommandation coranique d'un allaitement de deux ans. Les méthodes réversibles (pilule, implant, injection, DIU) sont généralement acceptées quand le couple en décide ensemble ; la stérilisation définitive sans raison médicale fait davantage débat.",
-				wo: "Ci ëpp familles musulmanes, planification familiale dañu koy waxe ci responsabilité, jàmmu sëy bi ak aaru yaay bi. Diggante juddu yi, sëriñ yi gën nañu ko nangu, ñu sukkandiku ci digal bu Alxuraan ci nàmpal ñaari at. Méthodes yi mën a delluwaat (pilule, implant, piqûre, DIU) dañu leen gën a nangu su sëy bi àndee ci dogal bi ; waaye stérilisation bu dul dellu te amul raison médicale, lu ñuy werante la.",
+				wo: "Ci ëpp familles musulmanes, planification familiale dañu koy waxe ci responsabilité, jàmmu séy bi ak aaru yaay bi. Diggante juddu yi, sëriñ yi gën nañu ko nangu, ñu sukkandiku ci digal bu Alxuraan ci nàmpal ñaari at. Méthodes yi mën a delluwaat (pilule, implant, piqûre, DIU) dañu leen gën a nangu su séy bi àndee ci dogal bi ; waaye stérilisation bu dul dellu te amul raison médicale, lu ñuy werante la.",
 			},
 			{
 				type: 'heading',
@@ -2728,7 +2728,7 @@ const BASE_ARTICLES: Article[] = [
 					'Ci diirub règles yi, bàyyi julli ak woor, yombal la, du sobe : jigéen ji dafa des ci teraanga ak jege Yàlla',
 					'Jigéen ju ëmb walla juy nàmpal mën na yeexal wooru koor su wér gi laajee — ndigal lu leer la',
 					'Seeti doktoor bu góor, dagan na su aajo am : aajo médicale moo jiitu',
-					'Faju ci diirub gàtt, ak garab yu ñu digal, lu ñu jàppale la',
+					'Faju ci jamonoy ëmb, ak garab yu ñu digal, lu ñu jàppale la',
 				],
 			},
 			{
@@ -2739,7 +2739,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Face à l'infertilité, la recherche d'un traitement médical est encouragée. La FIV et l'insémination sont généralement admises par les autorités musulmanes quand elles utilisent les gamètes du couple marié, sans donneur extérieur. L'infertilité n'est jamais une malédiction ni la faute de la femme : c'est une condition médicale du couple, qui se diagnostique et se traite.",
-				wo: "Fi ñàkk doom, wut faju lu ñu digal la. FIV ak insémination, kilifa yu lislaam dañu leen gën a nangu su jëfandikoo gamètes yu jëkkër ak jabar yu takk, te kenn du ci dugal boppam. Ñàkk doom du musiba te du tooñu jigéen ji mukk : feebar bu sëy bi la, buy gis te di faju.",
+				wo: "Fi ñàkk doom, wut faju lu ñu digal la. FIV ak insémination, kilifa yu lislaam dañu leen gën a nangu su jëfandikoo gamètes yu jëkkër ak jabar yu takk, te kenn du ci dugal boppam. Ñàkk doom du musiba te du tooñu jigéen ji mukk : feebar bu séy bi la, buy gis te di faju.",
 			},
 			{
 				type: 'heading',
@@ -2749,7 +2749,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "❌ Idée reçue : « L'islam interdit toute contraception. »\n✅ Réalité : L'espacement des naissances est largement admis par les savants, et les méthodes réversibles sont généralement acceptées quand le couple en décide ensemble. Le retrait (al-'azl) était d'ailleurs pratiqué du temps du Prophète sans être interdit.\n\n❌ Idée reçue : « Une femme qui a ses règles est impure et doit s'isoler. »\n✅ Réalité : La dispense de prière et de jeûne est un allègement accordé à la femme, pas un jugement sur sa personne. Elle garde toute sa dignité, sa place dans la famille et sa proximité avec Dieu.\n\n❌ Idée reçue : « L'infertilité est une punition divine ou le signe d'un manque de foi. »\n✅ Réalité : L'infertilité est une condition médicale du couple, qui se diagnostique et se traite. Chercher un traitement est encouragé par la tradition (« À chaque maladie son remède »).",
-				wo: "❌ Xalaat bu bawoo fen : « Islam dafa tere contraception yépp. »\n✅ Dëgg : Diggante juddu yi, sëriñ yi gën nañu ko nangu, te méthodes yi mën a delluwaat dañu leen gën a nangu su sëy bi àndee ci dogal bi. Al-'azl dañu ko doon def ci jamonoy Yonent bi te terewu ñu ko.\n\n❌ Xalaat bu bawoo fen : « Jigéen ju am règles dafa sobe te war na beru. »\n✅ Dëgg : Bàyyi julli ak woor, yombal la ñu jox jigéen ji, du àtte ci boppam. Dafa des ak teraangam, palaasam ci njaboot gi ak jegeñaalem ak Yàlla.\n\n❌ Xalaat bu bawoo fen : « Ñàkk doom, mbugal mu Yàlla la walla siin ci ñàkk ngëm. »\n✅ Dëgg : Ñàkk doom, feebar bu sëy bi la, buy gis te di faju. Wut faju, sunna si dafa ko digal (« Feebar bu nekk ak garabam »).",
+				wo: "❌ Xalaat bu bawoo fen : « Islam dafa tere contraception yépp. »\n✅ Dëgg : Diggante juddu yi, sëriñ yi gën nañu ko nangu, te méthodes yi mën a delluwaat dañu leen gën a nangu su séy bi àndee ci dogal bi. Al-'azl dañu ko doon def ci jamonoy Yonent bi te terewu ñu ko.\n\n❌ Xalaat bu bawoo fen : « Jigéen ju am règles dafa sobe te war na beru. »\n✅ Dëgg : Bàyyi julli ak woor, yombal la ñu jox jigéen ji, du àtte ci boppam. Dafa des ak teraangam, palaasam ci njaboot gi ak jegeñaalem ak Yàlla.\n\n❌ Xalaat bu bawoo fen : « Ñàkk doom, mbugal mu Yàlla la walla màndarga ci ñàkk ngëm. »\n✅ Dëgg : Ñàkk doom, feebar bu séy bi la, buy gis te di faju. Wut faju, sunna si dafa ko digal (« Feebar bu nekk ak garabam »).",
 			},
 			{
 				type: 'heading',
@@ -2759,7 +2759,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Pour concilier repères religieux et décisions de santé, deux interlocuteurs se complètent : un guide religieux de confiance (imam, personne ressource de la communauté) pour la dimension spirituelle, et un professionnel de santé (sage-femme, médecin, centre de planning familial) pour la dimension médicale. Beaucoup de soignants au Sénégal connaissent bien ces questions et savent en discuter avec respect. La carte des centres de santé et le répertoire de médecins de l'application peuvent t'aider à trouver une consultation où tu te sentiras à l'aise.",
-				wo: "Ngir méngale diine ak dogal wér, ñaari moroom ñoo koy mottali : kilifa diine bu la wóor (imam, nit ku am xam-xam ci communauté bi) ngir wàllu diine, ak professionnel santé (sage-femme, dokkeer, centre planning familial) ngir wàllu médical. Soignants yu bari ci Senegaal xam nañu bu baax laaj yii te mën nañu leen waxtaane ak teraanga. Carte des centres de santé ak répertoire des médecins ci application bi mën nañu la dimbali gis consultation fu ngay yëg jàmm.",
+				wo: "Ngir méngale diine ak dogal wér, ñaari moroom ñoo koy mottali : kilifa diine bu la wóor (imam, nit ku am xam-xam ci communauté bi) ngir wàllu diine, ak professionnel santé (sage-femme, doktoor, centre planning familial) ngir wàllu médical. Soignants yu bari ci Senegaal xam nañu bu baax laaj yii te mën nañu leen waxtaane ak teraanga. Carte des centres de santé ak répertoire des médecins ci application bi mën nañu la dimbali gis consultation fu ngay yëg jàmm.",
 			},
 			{
 				type: 'warning',
@@ -2809,12 +2809,12 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'heading',
 				fr: 'Vie de couple et régulation des naissances',
-				wo: 'Dundu sëy ak diggante juddu yi',
+				wo: 'Dundu séy ak diggante juddu yi',
 			},
 			{
 				type: 'text',
 				fr: "Les Églises n'ont pas toutes la même position. L'Église catholique privilégie les méthodes naturelles (observation du cycle, méthode des jours fixes), tandis que la plupart des Églises protestantes et évangéliques laissent le choix de la méthode à la conscience du couple. Ce qui est partagé : la décision se prend à deux, dans le dialogue, avec le souci de la santé de la mère et du bien-être des enfants.",
-				wo: "Églises yépp amuñu benn position. Église catholique dafa gën a bëgg méthodes naturelles (seet cycle bi, méthode des jours fixes), waaye ëpp ci Églises protestantes ak évangéliques dañuy bàyyi tànn méthode bi ci xelu sëy bi. Li ñu bokk : dogal bi ci ñaar la, ci waxtaan, ak faaydaal wéru yaay ji ak jàmmu doom yi.",
+				wo: "Églises yépp amuñu benn position. Église catholique dafa gën a bëgg méthodes naturelles (seet cycle bi, méthode des jours fixes), waaye ëpp ci Églises protestantes ak évangéliques dañuy bàyyi tànn méthode bi ci xelu séy bi. Li ñu bokk : dogal bi ci ñaar la, ci waxtaan, ak faaydaal wéru yaay ji ak jàmmu doom yi.",
 			},
 			{
 				type: 'heading',
@@ -2844,7 +2844,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Face à l'infertilité, les positions varient : l'Église catholique exprime des réserves sur la FIV tout en encourageant le soin médical de l'infertilité, tandis que beaucoup d'Églises protestantes acceptent la PMA au sein du couple. Quelle que soit la sensibilité, le couple qui traverse cette épreuve mérite écoute et soutien, jamais le jugement.",
-				wo: "Fi ñàkk doom, positions yi dañuy wuute : Église catholique am na ay réserves ci FIV waaye dafay jàppale faju ñàkk doom, te ëpp ci Églises protestantes dañuy nangu PMA ci biir sëy bi. Lu mu mën a doon, sëy biy jaar ci nattu boobu yelloo na déglu ak ndimbal, du àtte mukk.",
+				wo: "Fi ñàkk doom, positions yi dañuy wuute : Église catholique am na ay réserves ci FIV waaye dafay jàppale faju ñàkk doom, te ëpp ci Églises protestantes dañuy nangu PMA ci biir séy bi. Lu mu mën a doon, séy biy jaar ci nattu boobu yelloo na déglu ak ndimbal, du àtte mukk.",
 			},
 			{
 				type: 'heading',
@@ -2854,7 +2854,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "❌ Idée reçue : « Utiliser une contraception, c'est manquer de confiance en Dieu. »\n✅ Réalité : La plupart des Églises considèrent la régulation des naissances comme un exercice de responsabilité du couple. Même l'Église catholique, qui privilégie les méthodes naturelles, reconnaît la légitimité d'espacer les naissances.\n\n❌ Idée reçue : « La maladie gynécologique ou l'infertilité est une épreuve envoyée pour punir un péché. »\n✅ Réalité : Les Églises enseignent que la maladie n'est pas une punition individuelle. Se soigner est un acte de responsabilité encouragé, et la communauté est appelée à soutenir, pas à juger.\n\n❌ Idée reçue : « Prier suffit, consulter un médecin est superflu si on a la foi. »\n✅ Réalité : La prière et le soin médical se complètent. Aucune tradition chrétienne n'enseigne de renoncer aux soins — au contraire, les Églises ont historiquement fondé hôpitaux et dispensaires.",
-				wo: "❌ Xalaat bu bawoo fen : « Jëfandikoo contraception, ñàkk kóolute ci Yàlla la. »\n✅ Dëgg : Ëpp ci Églises yi dañuy jàppe diggante juddu yi ni jëf bu responsabilité bu sëy bi. Église catholique sax, biy gën a bëgg méthodes naturelles, nangu na diggante juddu yi.\n\n❌ Xalaat bu bawoo fen : « Feebar gynécologique walla ñàkk doom, mbugal la ngir bàkkaar. »\n✅ Dëgg : Églises yi dañuy jàngale ne feebar du mbugal bu kenn. Faju, jëf bu responsabilité la lu ñu jàppale, te communauté bi war na taxawu, du àtte.\n\n❌ Xalaat bu bawoo fen : « Julli doy na, seeti dokkeer amul solo su nga am ngëm. »\n✅ Dëgg : Julli ak faju dañuy àndandoo. Benn tradition chrétienne du jàngale bàyyi faju — safaan la, Églises yi ñoo sos hôpitaux ak dispensaires yu bari.",
+				wo: "❌ Xalaat bu bawoo fen : « Jëfandikoo contraception, ñàkk kóolute ci Yàlla la. »\n✅ Dëgg : Ëpp ci Églises yi dañuy jàppe diggante juddu yi ni jëf bu responsabilité bu séy bi. Église catholique sax, biy gën a bëgg méthodes naturelles, nangu na diggante juddu yi.\n\n❌ Xalaat bu bawoo fen : « Feebar gynécologique walla ñàkk doom, mbugal la ngir bàkkaar. »\n✅ Dëgg : Églises yi dañuy jàngale ne feebar du mbugal bu kenn. Faju, jëf bu responsabilité la lu ñu jàppale, te communauté bi war na taxawu, du àtte.\n\n❌ Xalaat bu bawoo fen : « Julli doy na, seeti doktoor amul solo su nga am ngëm. »\n✅ Dëgg : Julli ak faju dañuy àndandoo. Benn tradition chrétienne du jàngale bàyyi faju — safaan la, Églises yi ñoo sos hôpitaux ak dispensaires yu bari.",
 			},
 			{
 				type: 'heading',
@@ -2864,7 +2864,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Pour avancer sereinement, appuie-toi sur deux ressources complémentaires : un accompagnateur spirituel de confiance (prêtre, pasteur, aînée de la communauté) pour la dimension de foi, et un professionnel de santé (sage-femme, médecin, centre de planning familial) pour la dimension médicale. Les communautés paroissiales sont aussi un réseau de soutien précieux dans les moments difficiles. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver une consultation près de chez toi.",
-				wo: "Ngir dox ci jàmm, wéerul ci ñaari ressources yuy àndandoo : accompagnateur spirituel bu la wóor (prêtre, pasteur, mag ju jigéen ci communauté bi) ngir wàllu ngëm, ak professionnel santé (sage-femme, dokkeer, centre planning familial) ngir wàllu médical. Communautés yu paroisse itam ay réseau ndimbal yu am solo lañu ci jamono yu jafe. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis consultation jege sa kër.",
+				wo: "Ngir dox ci jàmm, wéerul ci ñaari ressources yuy àndandoo : accompagnateur spirituel bu la wóor (prêtre, pasteur, mag ju jigéen ci communauté bi) ngir wàllu ngëm, ak professionnel santé (sage-femme, doktoor, centre planning familial) ngir wàllu médical. Communautés yu paroisse itam ay réseau ndimbal yu am solo lañu ci jamono yu jafe. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis consultation jege sa kër.",
 			},
 			{
 				type: 'warning',
@@ -2934,12 +2934,12 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'heading',
 				fr: "Douleurs de règles : se soigner n'est pas manquer de foi",
-				wo: 'Mettitu règles : faju du ñàkk ngëm',
+				wo: 'Metitu règles : faju du ñàkk ngëm',
 			},
 			{
 				type: 'text',
 				fr: "Des règles très douloureuses, très abondantes ou irrégulières ne sont pas une fatalité à endurer en silence — elles peuvent avoir une cause qu'un professionnel de santé peut identifier et traiter (endométriose, fibromes, déséquilibre hormonal...). La tradition prophétique encourage explicitement à rechercher un remède (« À chaque maladie son remède, si ce n'est la vieillesse »). Consulter une sage-femme ou un médecin pour des douleurs de règles n'a rien de contraire à la foi : c'est au contraire prendre soin d'un corps que la tradition demande de respecter.",
-				wo: "Règles yu metti lool, yu bari lool walla yu amul ndëkk, du dara lu war a muñ ci suuf sekk — am nañu ay cause bu professionnel santé mën a xam ak faju (endométriose, fibromes, hormones yu jaxasoo...). Sunna si dafa digal ñu wut garab (« Feebar bu nekk ak garabam, lu dul mag »). Seeti sage-femme walla dokkeer ngir mettitu règles, amul lenn lu safaan ngëm : boole bu tangal yaram wi sunna digal la ñu teral.",
+				wo: "Règles yu metti lool, yu bari lool walla yu amul ndëkk, du dara lu war a muñ ci suuf sekk — am nañu ay cause bu professionnel santé mën a xam ak faju (endométriose, fibromes, hormones yu jaxasoo...). Sunna si dafa digal ñu wut garab (« Feebar bu nekk ak garabam, lu dul mag »). Seeti sage-femme walla doktoor ngir metitu règles, amul lenn lu safaan ngëm : boole bu tangal yaram wi sunna digal la ñu teral.",
 			},
 			{
 				type: 'heading',
@@ -2949,7 +2949,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "❌ Idée reçue : « Une femme qui a ses règles ne doit toucher ni cuisiner ni prier pour les autres. »\n✅ Réalité : Les restrictions concernent surtout la prière personnelle et, selon certains avis, le contact direct avec le mus'haf (exemplaire du Coran). Rien n'interdit de cuisiner, de sortir ou de vivre normalement en famille.\n\n❌ Idée reçue : « Il faut cacher qu'on a ses règles, même à son mari. »\n✅ Réalité : Il n'y a aucune obligation de dissimulation en famille. En parler avec son conjoint, notamment pour les douleurs, est tout à fait normal.\n\n❌ Idée reçue : « Des règles très abondantes ou très douloureuses, c'est juste la nature de la femme, il faut les supporter. »\n✅ Réalité : Ce n'est pas systématiquement normal. Un avis médical permet de distinguer ce qui relève de la variation naturelle de ce qui nécessite un traitement.",
-				wo: "❌ Xalaat bu bawoo fen : « Jigéen ju am règles war na bañ laal, togg walla julli ngir ñeneen. »\n✅ Dëgg : Dogal yi ci julli ci boppam lañu gëna aju, ak ci lenn xalaat, laal mus'haf bi (téere Alxuraan). Amul lu tere togg, génn walla dund normal ci njaboot.\n\n❌ Xalaat bu bawoo fen : « War nga nëbb ne am nga règles, du xaru ak sa jëkkër. »\n✅ Dëgg : Amul obligation nëbb ci njaboot. Wax ko sa jëkkër, sunu ngir mettit yi, normal la.\n\n❌ Xalaat bu bawoo fen : « Règles yu bari walla yu metti, mooy dundu jigéen sekk, war na ko muñ. »\n✅ Dëgg : Du sax normal saa yépp. Xetu médical dafay leer li normal ci li war a faju.",
+				wo: "❌ Xalaat bu bawoo fen : « Jigéen ju am règles war na bañ laal, togg walla julli ngir ñeneen. »\n✅ Dëgg : Dogal yi ci julli ci boppam lañu gën a aju, ak ci lenn xalaat, laal mus'haf bi (téere Alxuraan). Amul lu tere togg, génn walla dund normal ci njaboot.\n\n❌ Xalaat bu bawoo fen : « War nga nëbb ne am nga règles, du xaru ak sa jëkkër. »\n✅ Dëgg : Amul obligation nëbb ci njaboot. Wax ko sa jëkkër, sunu ngir metit yi, normal la.\n\n❌ Xalaat bu bawoo fen : « Règles yu bari walla yu metti, mooy dundu jigéen sekk, war na ko muñ. »\n✅ Dëgg : Du sax normal saa yépp. Xetu médical dafay leer li normal ci li war a faju.",
 			},
 			{
 				type: 'heading',
@@ -2959,7 +2959,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Pour la dimension spirituelle (rattrapage du jeûne, pratique recommandée selon ton école), un imam ou une personne ressource religieuse de confiance peut répondre précisément à tes questions. Pour la dimension médicale (douleurs, cycles irréguliers, saignements abondants), une sage-femme ou un médecin peut t'aider. Le suivi de cycle disponible dans l'application peut aussi t'aider à repérer ce qui sort de l'ordinaire, pour mieux en parler avec un soignant.",
-				wo: "Ngir wàllu diine (fesal koor, jëf bu digal ci sa école), imam walla nit ku am xam-xam ci diine bu la wóor mën na tontu say laaj bu wóor. Ngir wàllu médical (mettit, cycle yu amul ndëkk, deret bu bari), sage-femme walla dokkeer mën na la dimbali. Topptoo cycle bu nekk ci application bi mën na la dimbali xam li sortu ci normal, ngir ko wax ak soignant.",
+				wo: "Ngir wàllu diine (fesal koor, jëf bu digal ci sa école), imam walla nit ku am xam-xam ci diine bu la wóor mën na tontu say laaj bu wóor. Ngir wàllu médical (metit, cycle yu amul ndëkk, deret bu bari), sage-femme walla doktoor mën na la dimbali. Topptoo cycle bu nekk ci application bi mën na la dimbali xam li sortu ci normal, ngir ko wax ak soignant.",
 			},
 			{
 				type: 'warning',
@@ -3014,12 +3014,12 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Dans certaines familles ou communautés, des habitudes de pudeur excessive ou de gêne autour des règles persistent — parfois transmises comme des traditions religieuses alors qu'elles relèvent surtout de la culture. Il est utile de distinguer ce qui vient réellement de l'enseignement de l'Église (rien, sur ce sujet précis) de ce qui vient d'habitudes sociales. Une femme n'a jamais à se sentir « sale » ou en faute à cause de son cycle.",
-				wo: "Ci yenn njaboot walla communauté, coutume yu am-bopp walla yëngu-yëngu ci wàllu règles dañuy des — yenn saa dañu leen di jottali ni coutume diine, waaye ci culture lañu gëna bokk. Am na njariñ leer li Église jàngale (dara ci sujet bii) ak li bawoo ci coutume social. Jigéen ju nekk warul mukk yëg boppam « sobe » walla ci njumte ndax cycle-am.",
+				wo: "Ci yenn njaboot walla communauté, coutume yu am-bopp walla yëngu-yëngu ci wàllu règles dañuy des — yenn saa dañu leen di jottali ni coutume diine, waaye ci culture lañu gën a bokk. Am na njariñ leer li Église jàngale (dara ci sujet bii) ak li bawoo ci coutume social. Jigéen ju nekk warul mukk yëg boppam « sobe » walla ci njuumte ndax cycle-am.",
 			},
 			{
 				type: 'heading',
 				fr: 'Douleurs de règles et suivi médical',
-				wo: 'Mettitu règles ak topptoo médical',
+				wo: 'Metitu règles ak topptoo médical',
 			},
 			{
 				type: 'list',
@@ -3031,7 +3031,7 @@ const BASE_ARTICLES: Article[] = [
 				itemsWo: [
 					'Règles yu metti ba jafey dundu bés bu nekk yelloo nañu xetu médical, du muñ rekk',
 					'Julli ngir gis dal ak seeti professionnel santé duñu safaan : julli dafay taxawu, du wuutu faju',
-					'Topptoo cycle bi mën na la dimbali xam ndam bu sortu ci normal, ngir ko wax ak sage-femme walla dokkeer',
+					'Topptoo cycle bi mën na la dimbali xam ndam bu sortu ci normal, ngir ko wax ak sage-femme walla doktoor',
 				],
 			},
 			{
@@ -3052,7 +3052,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Pour la dimension spirituelle, un accompagnateur spirituel de confiance (pasteur, prêtre, aînée de la communauté) peut t'écouter sans jugement. Pour la dimension médicale, une sage-femme, un médecin ou un centre de santé peuvent identifier la cause de douleurs importantes ou de cycles irréguliers. La carte des centres de santé de l'application peut t'aider à trouver une structure proche de chez toi.",
-				wo: "Ngir wàllu diine, accompagnateur spirituel bu la wóor (pasteur, prêtre, mag ju jigéen ci communauté) mën na la déglu te du àtte. Ngir wàllu médical, sage-femme, dokkeer walla centre de santé mën nañu xam cause bu mettit yu réy walla cycle yu amul ndëkk. Carte des centres de santé bu application bi mën na la dimbali gis structure jege sa kër.",
+				wo: "Ngir wàllu diine, accompagnateur spirituel bu la wóor (pasteur, prêtre, mag ju jigéen ci communauté) mën na la déglu te du àtte. Ngir wàllu médical, sage-femme, doktoor walla centre de santé mën nañu xam cause bu metit yu réy walla cycle yu amul ndëkk. Carte des centres de santé bu application bi mën na la dimbali gis structure jege sa kër.",
 			},
 			{
 				type: 'warning',
@@ -3097,7 +3097,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Le Coran évoque l'allaitement jusqu'à deux années complètes « pour qui veut mener l'allaitement à son terme » (sourate Al-Baqara, 2:233) — une recommandation, pas une obligation stricte, qui laisse la place au dialogue du couple et aux réalités de santé de la mère et de l'enfant. Cette durée rejoint d'ailleurs les recommandations actuelles de l'Organisation Mondiale de la Santé, qui préconise un allaitement exclusif les six premiers mois, puis une poursuite jusqu'à deux ans ou plus, associée à une alimentation diversifiée.",
-				wo: "Alxuraan bi wax na nàmpal ba ñaari at yu mat « ngir ku bëgg jeexal nàmpal bi » (sourate Al-Baqara, 2:233) — digal la, du obligation bu dëggu, buy bàyyi barab ngir waxtaan ci sëy bi ak dundu wér yaay ji ak doom ji. Diirub jii dafay dalaale ak digal OMS bu tey, buy digal nàmpal bu mat ci juróom-benni weer yu njëkk, gannaaw dafay des ba ñaari at walla lu ko weesu, ànd ak lekk bu yaru.",
+				wo: "Alxuraan bi wax na nàmpal ba ñaari at yu mat « ngir ku bëgg jeexal nàmpal bi » (sourate Al-Baqara, 2:233) — digal la, du obligation bu dëggu, buy bàyyi barab ngir waxtaan ci séy bi ak dundu wér yaay ji ak doom ji. Diirub jii dafay dalaale ak digal OMS bu tey, buy digal nàmpal bu mat ci juróom-benni weer yu njëkk, ginnaaw dafay des ba ñaari at walla lu ko weesu, ànd ak lekk bu yaru.",
 			},
 			{
 				type: 'heading',
@@ -3107,7 +3107,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Toutes les mères ne peuvent pas allaiter, ou pas aussi longtemps qu'elles le souhaiteraient — douleurs, production insuffisante, reprise du travail, raisons médicales. Le verset qui recommande l'allaitement précise lui-même « pour qui veut » : il ne s'agit pas d'un jugement sur les mères qui ne peuvent pas ou ne souhaitent pas allaiter jusqu'au terme. Nourrir son bébé avec du lait maternisé quand c'est nécessaire n'est en rien une faute religieuse.",
-				wo: "Yaay yépp mënuñu nàmpal, walla mënuñu ko def diirub bu ñu bëgg — mettit, meew bu néew, delloosi liggéey, cause médicale. Ayat bi digal nàmpal bi moom ci boppam wax na « ngir ku bëgg » : du àtte yaay yi mënuñu walla bëgguñu nàmpal ba jeex. Lekkal doom ji ak meew artificiel bu ko soxlaa, amul njumte diine.",
+				wo: "Yaay yépp mënuñu nàmpal, walla mënuñu ko def diirub bu ñu bëgg — metit, meew bu néew, delloosi liggéey, cause médicale. Ayat bi digal nàmpal bi moom ci boppam wax na « ngir ku bëgg » : du àtte yaay yi mënuñu walla bëgguñu nàmpal ba jeex. Lekkal doom ji ak meew artificiel bu ko soxlaa, amul njuumte diine.",
 			},
 			{
 				type: 'heading',
@@ -3137,7 +3137,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "❌ Idée reçue : « Une mère musulmane qui n'allaite pas jusqu'à deux ans désobéit à sa religion. »\n✅ Réalité : Le Coran précise « pour qui veut mener l'allaitement à son terme » — c'est une recommandation, pas une obligation stricte. La décision se prend selon la santé et la situation de la mère.\n\n❌ Idée reçue : « Donner du lait maternisé est une preuve de manque de foi ou d'amour maternel. »\n✅ Réalité : Quand l'allaitement n'est pas possible, nourrir son bébé autrement est un acte d'amour, pas une faute.\n\n❌ Idée reçue : « Il faut absolument reprendre le jeûne dès la fin des couches, même en allaitant. »\n✅ Réalité : La mère qui allaite peut reporter le jeûne si sa santé ou celle du bébé l'exige, et le rattraper plus tard dans l'année.",
-				wo: "❌ Xalaat bu bawoo fen : « Yaay ju musulman bu nàmpalul ba ñaari at, dafa weddi diinam. »\n✅ Dëgg : Alxuraan bi leeral na « ngir ku bëgg jeexal nàmpal bi » — digal la, du obligation bu dëggu. Dogal bi ci wér ak mbiru yaay ji lay aju.\n\n❌ Xalaat bu bawoo fen : « Jox meew artificiel, firnde la ci ñàkk ngëm walla ñàkk mbëggeel yaay. »\n✅ Dëgg : Bu nàmpal manul, lekkal doom ji ci lenn yoon, jëf bu mbëggeel la, du njumte.\n\n❌ Xalaat bu bawoo fen : « War nga delloosi koor ci saa si ginnaaw couches, doonte danga di nàmpal. »\n✅ Dëgg : Yaay juy nàmpal mën na yeexal koor su wéram walla wéru doom ji laajee, di ko fesal ci ëllëg ci at mi.",
+				wo: "❌ Xalaat bu bawoo fen : « Yaay ju musulman bu nàmpalul ba ñaari at, dafa weddi diinam. »\n✅ Dëgg : Alxuraan bi leeral na « ngir ku bëgg jeexal nàmpal bi » — digal la, du obligation bu dëggu. Dogal bi ci wér ak mbiru yaay ji lay aju.\n\n❌ Xalaat bu bawoo fen : « Jox meew artificiel, firnde la ci ñàkk ngëm walla ñàkk mbëggeel yaay. »\n✅ Dëgg : Bu nàmpal manul, lekkal doom ji ci lenn yoon, jëf bu mbëggeel la, du njuumte.\n\n❌ Xalaat bu bawoo fen : « War nga delloosi koor ci saa si ginnaaw couches, doonte danga di nàmpal. »\n✅ Dëgg : Yaay juy nàmpal mën na yeexal koor su wéram walla wéru doom ji laajee, di ko fesal ci ëllëg ci at mi.",
 			},
 			{
 				type: 'heading',
@@ -3147,7 +3147,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Pour des questions sur le jeûne pendant l'allaitement ou le rattrapage des jours, un imam de confiance peut conseiller selon ta situation. Pour les difficultés d'allaitement (douleurs, production, prise de poids du bébé), une sage-femme ou un centre de santé peuvent t'accompagner concrètement. Tu n'as pas à choisir entre bien faire pour ta foi et bien faire pour ta santé — les deux peuvent avancer ensemble.",
-				wo: "Ngir laaj ci koor ci diirub nàmpal walla fesal bés yi, imam bu la wóor mën na la digal ci sa mbir. Ngir jafe-jafe nàmpal (mettit, meew, yaatuwaayu doom ji), sage-femme walla centre de santé mën nañu la ànd bu wóor. Doo wara tànn diggante def li baax ngir sa ngëm ak def li baax ngir sa wér — ñaar yépp mën nañu dox ci ñaar.",
+				wo: "Ngir laaj ci koor ci diirub nàmpal walla fesal bés yi, imam bu la wóor mën na la digal ci sa mbir. Ngir jafe-jafe nàmpal (metit, meew, yaatuwaayu doom ji), sage-femme walla centre de santé mën nañu la ànd bu wóor. Doo wara tànn diggante def li baax ngir sa ngëm ak def li baax ngir sa wér — ñaar yépp mën nañu dox ci ñaar.",
 			},
 			{
 				type: 'warning',
@@ -3170,7 +3170,7 @@ const BASE_ARTICLES: Article[] = [
 		lifeSituations: ['general', 'curious', 'pregnant', 'postpartum'],
 		ageRange: 'all',
 		title: 'Allaitement et maternité chrétienne',
-		titleWo: 'Nàmpal ak maternité chrétienne',
+		titleWo: 'Nàmpal ak doon yaay ci diiney nasaraan',
 		description: "Ce que le christianisme enseigne (et n'enseigne pas) sur l'allaitement, et comment prendre soin de soi en post-partum.",
 		descriptionWo: 'Li christianisme jàngale (ak li jàngalewul) ci nàmpal, ak nan nga man a tangal sa bopp ci post-partum.',
 		stage: 'pregnant',
@@ -3230,7 +3230,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "❌ Idée reçue : « Une bonne mère chrétienne allaite forcément, et longtemps. »\n✅ Réalité : Aucune Église n'enseigne cela. L'amour porté à l'enfant compte plus que la méthode d'alimentation choisie.\n\n❌ Idée reçue : « Se sentir triste ou dépassée après l'accouchement, c'est un manque de foi ou de gratitude envers Dieu. »\n✅ Réalité : Le baby-blues et la dépression post-partum sont des réalités médicales fréquentes, pas des fautes spirituelles. En parler à un soignant est une preuve de sagesse, pas de faiblesse.\n\n❌ Idée reçue : « Demander de l'aide pour s'occuper du bébé montre qu'on n'est pas à la hauteur. »\n✅ Réalité : L'entraide fait partie de la vie en communauté que le christianisme encourage. Accepter de l'aide protège la santé de la mère et du bébé.",
-				wo: "❌ Xalaat bu bawoo fen : « Yaay bu baax chrétien, war na nàmpal, te diirub yàgg. »\n✅ Dëgg : Benn Église jàngalewul loolu. Mbëggeel bi ñu jox doom ji moo gëna am solo ni méthode bi ñu tànn.\n\n❌ Xalaat bu bawoo fen : « Yëg naqar walla ñàkk doole ginnaaw accouchement, firnde la ci ñàkk ngëm walla ñàkk gërëm ci Yàlla. »\n✅ Dëgg : Baby-blues ak dépression post-partum, feebar yu médical yu bari lañu, du njumte spirituel. Ko wax soignant, firnde la ci xam-xam, du néew doole.\n\n❌ Xalaat bu bawoo fen : « Laaj ndimbal ngir topptoo doom ji, dafay wone ne mënuloo. »\n✅ Dëgg : Ndimbalante bokk na ci dundu communauté bi christianisme digal. Nangu ndimbal dafay aar wéru yaay ji ak doom ji.",
+				wo: "❌ Xalaat bu bawoo fen : « Yaay bu baax chrétien, war na nàmpal, te diirub yàgg. »\n✅ Dëgg : Benn Église jàngalewul loolu. Mbëggeel bi ñu jox doom ji moo gën a am solo ni méthode bi ñu tànn.\n\n❌ Xalaat bu bawoo fen : « Yëg naqar walla ñàkk doole ginnaaw accouchement, firnde la ci ñàkk ngëm walla ñàkk gërëm ci Yàlla. »\n✅ Dëgg : Baby-blues ak dépression post-partum, feebar yu médical yu bari lañu, du njuumte spirituel. Ko wax soignant, firnde la ci xam-xam, du néew doole.\n\n❌ Xalaat bu bawoo fen : « Laaj ndimbal ngir topptoo doom ji, dafay wone ne mënuloo. »\n✅ Dëgg : Ndimbalante bokk na ci dundu communauté bi christianisme digal. Nangu ndimbal dafay aar wéru yaay ji ak doom ji.",
 			},
 			{
 				type: 'heading',
@@ -3240,7 +3240,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Pour un soutien spirituel, les communautés paroissiales et les groupes de jeunes mères peuvent être une vraie ressource. Pour les difficultés d'allaitement ou les signes de dépression post-partum (tristesse persistante, perte d'intérêt, difficulté à s'occuper du bébé), une sage-femme, un médecin ou un centre de santé sont les bons interlocuteurs — plus tôt c'est repéré, plus vite ça s'améliore.",
-				wo: "Ngir ndimbal spirituel, communautés paroisse ak groupes yaay yu bees mën nañu doon ressource bu wóor. Ngir jafe-jafe nàmpal walla siin dépression post-partum (naqar buy sax, ñàkk bëgg-bëgg, jafe topptoo doom ji), sage-femme, dokkeer walla centre de santé ñooy bon interlocuteur — su ñu ko gis gaaw, dafay gën a gaaw wér.",
+				wo: "Ngir ndimbal spirituel, communautés paroisse ak groupes yaay yu bees mën nañu doon ressource bu wóor. Ngir jafe-jafe nàmpal walla màndarga dépression post-partum (naqar buy sax, ñàkk bëgg-bëgg, jafe topptoo doom ji), sage-femme, doktoor walla centre de santé ñooy bon interlocuteur — su ñu ko gis gaaw, dafay gën a gaaw wér.",
 			},
 			{
 				type: 'warning',
@@ -3265,7 +3265,7 @@ const BASE_ARTICLES: Article[] = [
 		title: 'Vivre la ménopause en paix avec sa foi',
 		titleWo: 'Dund ménopause ci jàmm ak sa ngëm',
 		description: "Comment les traditions religieuses présentes au Sénégal accompagnent cette transition, sans jamais la remplacer par un suivi médical.",
-		descriptionWo: 'Nan traditions diine yi nekk ci Sénégal di ànd ci transition bii, te duñu ko wuutu ak topptoo médical.',
+		descriptionWo: 'Nan traditions diine yi nekk ci Senegaal di ànd ci transition bii, te duñu ko wuutu ak topptoo médical.',
 		stage: 'mature',
 		audio: true,
 		readTime: '8 min',
@@ -3285,7 +3285,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "La ménopause marque l'arrêt naturel des cycles menstruels, généralement entre 45 et 55 ans. Dans la plupart des traditions religieuses présentes au Sénégal, ce n'est ni une punition ni une diminution de la valeur d'une femme — c'est une étape naturelle de la vie, au même titre que la puberté. Les bouffées de chaleur, les changements d'humeur ou les troubles du sommeil ont des causes hormonales bien identifiées, que la foi peut accompagner sans jamais s'y substituer.",
-				wo: "Ménopause mooy jeexitalu cycles menstruels yi ci njiitu, li ëpp diggante 45 ak 55 at. Ci ëpp traditions diine yu nekk ci Sénégal, du mbugal walla wàññi njariñu jigéen — ab jubbanti la ci dund gu naturel, ni puberté. Tàng gu gaaw, soppeku xel walla jafe-jafe nelaw am nañu cause hormonal bu leer, buy ngëm mën a ànd te du ko wuutu.",
+				wo: "Ménopause mooy jeexitalu cycles menstruels yi ci njiitu, li ëpp diggante 45 ak 55 at. Ci ëpp traditions diine yu nekk ci Senegaal, du mbugal walla wàññi njariñu jigéen — ab jubbanti la ci dund gu naturel, ni puberté. Tàng gu gaaw, soppeku xel walla jafe-jafe nelaw am nañu cause hormonal bu leer, buy ngëm mën a ànd te du ko wuutu.",
 			},
 			{
 				type: 'heading',
@@ -3300,7 +3300,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'heading',
 				fr: 'Traverser cette étape avec du soutien',
-				wo: 'Jaar ci etape bii ak ndimbal',
+				wo: 'Jaar ci étape bii ak ndimbal',
 			},
 			{
 				type: 'list',
@@ -3313,7 +3313,7 @@ const BASE_ARTICLES: Article[] = [
 				itemsWo: [
 					'Tàng gu gaaw, xasawaay guddi ak jafe-jafe nelaw mën nañu yombal — wax ko professionnel santé, du dara lu war a muñ sa rekk',
 					'Sec vaginal, buy am ci ëpp ginnaaw ménopause, dafay faju bu yombo (soins local, xetu médical) te warul mukk am kersa',
-					'Groupes jigéen yu communauté diine walla gox — cercles julli, groupes bajenu gox — mën nañu doon ressource bu wóor ci ndimbal ak déglu ci etape bii',
+					'Groupes jigéen ñu communauté diine walla gox — cercles julli, groupes bajenu gox — mën nañu doon ressource bu wóor ci ndimbal ak déglu ci étape bii',
 					'Spiritualité (julli, méditation, jàng téere yu sell) ñu ngi ko nangu ni ressource bu dëggu ci dal, buy dalaale ak topptoo médical',
 				],
 			},
@@ -3325,7 +3325,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "❌ Idée reçue : « La ménopause marque la fin de la vie de femme, de son utilité ou de son attrait. »\n✅ Réalité : C'est une étape de vie parmi d'autres, souvent vécue par de nombreuses femmes comme une période de liberté et de sagesse retrouvées.\n\n❌ Idée reçue : « Après la ménopause, on n'a plus besoin de suivi gynécologique. »\n✅ Réalité : Le suivi reste important — dépistage du cancer du col et du sein notamment continuent d'être recommandés selon l'âge.\n\n❌ Idée reçue : « Les troubles de l'humeur pendant la ménopause sont juste dans la tête, il faut prier plus fort et attendre que ça passe. »\n✅ Réalité : Ces troubles ont une origine hormonale reconnue. La prière peut apporter du réconfort, mais un avis médical peut aussi soulager des symptômes qui n'ont pas à être endurés en silence.",
-				wo: "❌ Xalaat bu bawoo fen : « Ménopause, mooy jeexitalu dundu jigéen, njariñam walla neexam. »\n✅ Dëgg : Ab etape ci dund la ci yeneen, jigéen yu bari dañu koy jàppe ni jamono liberté ak xam-xam bu bees.\n\n❌ Xalaat bu bawoo fen : « Ginnaaw ménopause, soxlawuloo topptoo gynécologique. »\n✅ Dëgg : Topptoo bi dafa des am solo — dépistage cancer col ak sein war na sax ñu digal ko ci at yi.\n\n❌ Xalaat bu bawoo fen : « Soppeku xel ci diirub ménopause, ci boppu rekk la, war nga julli bu metti te xaar mu jaar. »\n✅ Dëgg : Jafe-jafe yii am nañu cause hormonal bu ñu xam. Julli mën na indi dal, waaye xetu médical itam mën na yombal siin yu warul a muñ ci suuf.",
+				wo: "❌ Xalaat bu bawoo fen : « Ménopause, mooy jeexitalu dundu jigéen, njariñam walla neexam. »\n✅ Dëgg : Ab étape ci dund la ci yeneen, jigéen ñu bari dañu koy jàppe ni jamono liberté ak xam-xam bu bees.\n\n❌ Xalaat bu bawoo fen : « Ginnaaw ménopause, soxlawuloo topptoo gynécologique. »\n✅ Dëgg : Topptoo bi dafa des am solo — dépistage cancer col ak sein war na sax ñu digal ko ci at yi.\n\n❌ Xalaat bu bawoo fen : « Soppeku xel ci diirub ménopause, ci boppu rekk la, war nga julli bu metti te xaar mu jaar. »\n✅ Dëgg : Jafe-jafe yii am nañu cause hormonal bu ñu xam. Julli mën na indi dal, waaye xetu médical itam mën na yombal màndarga yu warul a muñ ci suuf.",
 			},
 			{
 				type: 'heading',
@@ -3335,12 +3335,12 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Pour les symptômes physiques (bouffées de chaleur, sécheresse, troubles du sommeil), une sage-femme, un médecin ou un centre de santé peuvent proposer des solutions adaptées. Pour le soutien moral et spirituel, les communautés religieuses et les groupes de femmes du quartier restent des ressources précieuses à toutes les étapes de la vie. La carte des centres de santé de l'application peut t'aider à trouver une consultation près de chez toi.",
-				wo: "Ngir siin yaram (tàng gu gaaw, sec, jafe-jafe nelaw), sage-femme, dokkeer walla centre de santé mën nañu jox solutions yu jëm ci yow. Ngir ndimbal moral ak spirituel, communautés diine ak groupes jigéen gox bi ñooy ressources yu am solo ci etape yépp ci dund. Carte des centres de santé bu application bi mën na la dimbali gis consultation jege sa kër.",
+				wo: "Ngir màndarga yaram (tàng gu gaaw, sec, jafe-jafe nelaw), sage-femme, doktoor walla centre de santé mën nañu jox solutions yu jëm ci yow. Ngir ndimbal moral ak spirituel, communautés diine ak groupes jigéen gox bi ñooy ressources yu am solo ci étape yépp ci dund. Carte des centres de santé bu application bi mën na la dimbali gis consultation jege sa kër.",
 			},
 			{
 				type: 'warning',
 				fr: 'Cette page donne des repères généraux, valables pour la plupart des traditions religieuses présentes au Sénégal. Pour ta situation personnelle, un professionnel de santé reste le mieux placé pour évaluer tes symptômes.',
-				wo: 'Xët wii ay repères yu yaatu la joxe, yu jëm ci ëpp traditions diine yu nekk ci Sénégal. Ngir sa mbir ci boppam, professionnel santé mooy kenn ku gëna mën a xool say siin.',
+				wo: 'Xët wii ay repères yu yaatu la joxe, yu jëm ci ëpp traditions diine yu nekk ci Senegaal. Ngir sa mbir ci boppam, professionnel santé mooy kenn ku gën a mën a xool say màndarga.',
 			},
 			{
 				type: 'tip',
@@ -3358,7 +3358,7 @@ const BASE_ARTICLES: Article[] = [
 		lifeSituations: ['general', 'curious', 'contraception'],
 		ageRange: 'all',
 		title: 'Dépistage, pudeur et prévention',
-		titleWo: 'Dépistage, kersa ak fagaru',
+		titleWo: 'Seetu (dépistage), kersa ak moytu',
 		description: "Se faire dépister (IST, cancers) sans se sentir en contradiction avec sa pudeur ou sa foi.",
 		descriptionWo: 'Def dépistage (IST, cancers) amul yëg ne dangaa safaan sa kersa walla sa ngëm.',
 		stage: 'young',
@@ -3380,7 +3380,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Beaucoup de femmes retardent un dépistage (IST, cancer du col, cancer du sein) par gêne, par pudeur, ou par crainte du regard des autres. Pourtant, dans les traditions religieuses présentes au Sénégal, prendre soin de son corps et de sa santé est encouragé, pas condamné. La pudeur (haya en islam, dignité du corps dans le christianisme) concerne le respect et l'intimité de la relation de soin — elle ne justifie jamais de renoncer à se faire soigner.",
-				wo: "Jigéen yu bari dañuy yeexal dépistage (IST, cancer col, cancer sein) ndax yëngu-yëngu, kersa, walla ragal xool yu ñeneen. Waaye ci traditions diine yu nekk ci Sénégal, tangal sa yaram ak sa wér, ñu ngi ko digal, du ñu ko tere. Kersa (haya ci lislaam, dignité yaram ci christianisme) dafa aju ci teraanga ak sutura relation soin bi — du mukk firnde ngir bàyyi faju.",
+				wo: "Jigéen ñu bari dañuy yeexal dépistage (IST, cancer col, cancer sein) ndax yëngu-yëngu, kersa, walla ragal xool yu ñeneen. Waaye ci traditions diine yu nekk ci Senegaal, tangal sa yaram ak sa wér, ñu ngi ko digal, du ñu ko tere. Kersa (haya ci lislaam, dignité yaram ci christianisme) dafa aju ci teraanga ak sutura relation soin bi — du mukk firnde ngir bàyyi faju.",
 			},
 			{
 				type: 'heading',
@@ -3410,7 +3410,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "La peur d'être jugée — par la famille, la communauté, ou même son propre entourage religieux — est l'un des plus grands freins au dépistage. Pourtant, la plupart des soignants au Sénégal sont formés pour accueillir ces sujets avec respect et confidentialité, sans lien avec la religion ou le statut marital de la patiente. Un test de dépistage ou une consultation gynécologique n'a rien à voir avec un jugement de valeur sur ta vie ou tes choix.",
-				wo: "Ragal ñu àtte la — njaboot, communauté, walla sax sa gox diine — benn la ci frein yu gëna réy ci dépistage. Waaye ëpp soignants ci Sénégal dañu leen formé ngir nangu sujets yii ak teraanga ak sekk, amul jokkoo ak diine walla statut sa mariage. Test dépistage walla consultation gynécologique amul lenn lu jëm ci àtte sa dund walla say tànn.",
+				wo: "Ragal ñu àtte la — njaboot, communauté, walla sax sa gox diine — benn la ci frein yu gën a réy ci dépistage. Waaye ëpp soignants ci Senegaal dañu leen formé ngir nangu sujets yii ak teraanga ak sekk, amul jokkoo ak diine walla statut sa mariage. Test dépistage walla consultation gynécologique amul lenn lu jëm ci àtte sa dund walla say tànn.",
 			},
 			{
 				type: 'heading',
@@ -3420,7 +3420,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "❌ Idée reçue : « Une femme mariée et fidèle n'a pas besoin de se faire dépister pour les IST. »\n✅ Réalité : Certaines IST peuvent rester silencieuses pendant des années et être transmises sans que personne ne le sache. Le dépistage protège, il n'accuse personne.\n\n❌ Idée reçue : « Parler de sa poitrine ou de sa zone intime à un soignant est indécent, même pour un dépistage. »\n✅ Réalité : Ces consultations font partie du soin médical de routine. Les soignants sont formés pour en parler avec professionnalisme et respect.\n\n❌ Idée reçue : « Si on n'a pas de symptôme, il n'y a pas besoin de se faire dépister. »\n✅ Réalité : La plupart des cancers du col et beaucoup d'IST ne donnent aucun symptôme au début. C'est justement pour cela que le dépistage régulier est recommandé, symptôme ou pas.",
-				wo: "❌ Xalaat bu bawoo fen : « Jigéen ju séy te dëggu, soxlawul dépistage IST. »\n✅ Dëgg : Yenn IST mën nañu des ci suuf diirub at yu bari te jotti amul kenn xam ko. Dépistage dafay aar, du àtte kenn.\n\n❌ Xalaat bu bawoo fen : « Wax sa sino walla sa barab bu sutura ak soignant, indécent la, ba ci dépistage. »\n✅ Dëgg : Consultations yii bokk nañu ci topptoo médical bu sax. Soignants dañu leen formé ngir ko wax ak xam-xam ak teraanga.\n\n❌ Xalaat bu bawoo fen : « Su amuloo siin, soxlawoo dépistage. »\n✅ Dëgg : Ëpp cancer col ak IST yu bari amuñu benn siin ci njëkk. Loolu tax dépistage bu sax ñu koy digal, siin walla amul siin.",
+				wo: "❌ Xalaat bu bawoo fen : « Jigéen ju séy te dëggu, soxlawul dépistage IST. »\n✅ Dëgg : Yenn IST mën nañu des ci suuf diirub at yu bari te jotti amul kenn xam ko. Dépistage dafay aar, du àtte kenn.\n\n❌ Xalaat bu bawoo fen : « Wax sa sino walla sa barab bu sutura ak soignant, indécent la, ba ci dépistage. »\n✅ Dëgg : Consultations yii bokk nañu ci topptoo médical bu sax. Soignants dañu leen formé ngir ko wax ak xam-xam ak teraanga.\n\n❌ Xalaat bu bawoo fen : « Su amuloo màndarga, soxlawoo dépistage. »\n✅ Dëgg : Ëpp cancer col ak IST yu bari amuñu benn màndarga ci njëkk. Loolu tax dépistage bu sax ñu koy digal, màndarga walla amul màndarga.",
 			},
 			{
 				type: 'heading',
@@ -3453,9 +3453,9 @@ const BASE_ARTICLES: Article[] = [
 		lifeSituations: ['general', 'curious'],
 		ageRange: 'all',
 		title: 'Respect, consentement et vie de couple',
-		titleWo: 'Teraanga, consentement ak dundu sëy',
+		titleWo: 'Teraanga, consentement ak dundu séy',
 		description: "Ce que les traditions religieuses enseignent vraiment sur le respect dans le couple, et où trouver de l'aide en cas de pression ou de violence.",
-		descriptionWo: 'Li traditions diine jàngale dëgg-dëgg ci teraanga ci sëy bi, ak fu nga man a am ndimbal su amee pression walla violence.',
+		descriptionWo: 'Li traditions diine jàngale dëgg-dëgg ci teraanga ci séy bi, ak fu nga man a am ndimbal su amee pression walla violence.',
 		stage: 'young',
 		audio: true,
 		readTime: '9 min',
@@ -3465,7 +3465,7 @@ const BASE_ARTICLES: Article[] = [
 		readers: 1470,
 		featured: false,
 		tags: ['Foi', 'Consentement', 'Respect', 'Couple', 'Religion'],
-		tagsWo: ['Dëgg-dëgg', 'Consentement', 'Teraanga', 'Sëy', 'Dëgg-dëgg'],
+		tagsWo: ['Dëgg-dëgg', 'Consentement', 'Teraanga', 'Séy', 'Dëgg-dëgg'],
 		content: [
 			{
 				type: 'heading',
@@ -3475,22 +3475,22 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Que l'on soit musulmane, chrétienne ou d'une autre confession, les traditions religieuses présentes au Sénégal enseignent, dans leur esprit, le respect, la bienveillance et la protection au sein du couple. En islam, la relation conjugale est décrite comme fondée sur « l'affection et la miséricorde » (Coran, 30:21). Dans le christianisme, l'amour conjugal est appelé à être « patient » et « bienveillant » (1 Corinthiens 13). Aucune tradition n'enseigne que le mariage autorise la violence, l'humiliation ou la contrainte.",
-				wo: "Ku musulman, ku chrétien walla yeneen diine, traditions diine yu nekk ci Sénégal dañuy jàngale, ci seen xel, teraanga, yërmande ak aar ci biir sëy bi. Ci lislaam, relation conjugale ñu ngi ko wone ni dafa sukkandiku ci « mbëggeel ak yërmande » (Alxuraan, 30:21). Ci christianisme, mbëggeel conjugal war na doon « muñ » ak « yërmande » (1 Corinthiens 13). Benn tradition jàngalewul ne sëy bi dafay yamal violence, toroxal walla contrainte.",
+				wo: "Ku musulman, ku chrétien walla yeneen diine, traditions diine yu nekk ci Senegaal dañuy jàngale, ci seen xel, teraanga, yërmande ak aar ci biir séy bi. Ci lislaam, relation conjugale ñu ngi ko wone ni dafa sukkandiku ci « mbëggeel ak yërmande » (Alxuraan, 30:21). Ci christianisme, mbëggeel conjugal war na doon « muñ » ak « yërmande » (1 Corinthiens 13). Benn tradition jàngalewul ne séy bi dafay yamal violence, toroxal walla contrainte.",
 			},
 			{
 				type: 'heading',
 				fr: 'Le consentement compte aussi dans le mariage',
-				wo: 'Consentement am na solo itam ci sëy bi',
+				wo: 'Consentement am na solo itam ci séy bi',
 			},
 			{
 				type: 'text',
 				fr: "Une idée reçue répandue veut que le mariage rende le consentement automatique et permanent. Ce n'est vrai dans aucune tradition religieuse sérieuse : le respect du refus d'un conjoint fait partie du respect dû à sa personne. La contrainte, la peur ou la pression ne remplacent jamais un accord donné librement — dans l'intimité comme dans toute autre décision du couple.",
-				wo: "Xalaat bu bawoo fen buy sax na sëy bi dafay tax consentement bu automatique te bu jeexul. Loolu dëguwul ci benn tradition diine bu wóor : teg déet sa moroom bokk na ci teraanga bi mu yelloo. Contrainte, ragal walla pression, duñu mukk wuutu ndigal lu libre — ci sutura ni ci yeneen dogal sëy bi.",
+				wo: "Xalaat bu bawoo fen buy sax na séy bi dafay tax consentement bu automatique te bu jeexul. Loolu dëguwul ci benn tradition diine bu wóor : teg déet sa moroom bokk na ci teraanga bi mu yelloo. Contrainte, ragal walla pression, duñu mukk wuutu ndigal lu libre — ci sutura ni ci yeneen dogal séy bi.",
 			},
 			{
 				type: 'heading',
 				fr: 'Reconnaître les signes de violence ou de pression',
-				wo: 'Xàmmee siin violence walla pression',
+				wo: 'Xàmmee màndarga violence walla pression',
 			},
 			{
 				type: 'list',
@@ -3504,7 +3504,7 @@ const BASE_ARTICLES: Article[] = [
 					'Dóor, jëf yu wolla walla contrainte physique, ay violence lañu, lu mu doon relation bi diggante nit ñi',
 					'Toroxal buy sax, xas walla suufeel bu sax, ay violence itam lañu — du rekk ci yaram',
 					'Tere accès ci faju, ci xaalis, walla ci njaboot, ab forme contrôle bu amul barab ci benn tradition diine',
-					'Pression bu sax ngir am jëf bu bëggul, ba ci sëy bi, du mukk diine dëggal ko',
+					'Pression bu sax ngir am jëf bu bëggul, ba ci séy bi, du mukk diine dëggal ko',
 				],
 			},
 			{
@@ -3515,7 +3515,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "❌ Idée reçue : « Ce qui se passe dans un couple marié est une affaire privée, y compris la violence. »\n✅ Réalité : La violence conjugale est une atteinte à la santé et à la dignité de la personne. Aucune tradition religieuse n'enseigne qu'elle doive être tolérée en silence.\n\n❌ Idée reçue : « Une femme pieuse doit tout supporter pour préserver son mariage. »\n✅ Réalité : Préserver sa santé et sa sécurité fait aussi partie de la responsabilité envers soi-même que les traditions religieuses reconnaissent.\n\n❌ Idée reçue : « Demander de l'aide à l'extérieur du couple ou de la famille est une trahison ou un manque de foi. »\n✅ Réalité : Chercher du soutien — auprès d'un soignant, d'une bajenu gox, d'une association ou d'un guide religieux de confiance — est un acte de préservation de soi, pas une trahison.",
-				wo: "❌ Xalaat bu bawoo fen : « Li di xew ci sëy bu takk, mbir bu biir kër la, ba violence. »\n✅ Dëgg : Violence conjugale, ab tooñ la ci wér ak dignité nit ki. Benn tradition diine jàngalewul ne war na muñ ko ci suuf.\n\n❌ Xalaat bu bawoo fen : « Jigéen ju ragal Yàlla war na muñ lépp ngir aar sëyam. »\n✅ Dëgg : Aar sa wér ak sa sécurité bokk na itam ci responsabilité jëm ci sa bopp bu traditions diine nangu.\n\n❌ Xalaat bu bawoo fen : « Laaj ndimbal ci biti sëy bi walla njaboot, ab wor la walla ñàkk ngëm. »\n✅ Dëgg : Wut ndimbal — ci soignant, bajenu gox, association walla kilifa diine bu la wóor — jëf bu aar sa bopp la, du wor.",
+				wo: "❌ Xalaat bu bawoo fen : « Li di xew ci séy bu takk, mbir bu biir kër la, ba violence. »\n✅ Dëgg : Violence conjugale, ab tooñ la ci wér ak dignité nit ki. Benn tradition diine jàngalewul ne war na muñ ko ci suuf.\n\n❌ Xalaat bu bawoo fen : « Jigéen ju ragal Yàlla war na muñ lépp ngir aar sëyam. »\n✅ Dëgg : Aar sa wér ak sa sécurité bokk na itam ci responsabilité jëm ci sa bopp bu traditions diine nangu.\n\n❌ Xalaat bu bawoo fen : « Laaj ndimbal ci biti séy bi walla njaboot, ab wor la walla ñàkk ngëm. »\n✅ Dëgg : Wut ndimbal — ci soignant, bajenu gox, association walla kilifa diine bu la wóor — jëf bu aar sa bopp la, du wor.",
 			},
 			{
 				type: 'heading',
@@ -3525,7 +3525,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Si tu vis une situation de pression ou de violence, tu n'es pas seule et des solutions existent : un professionnel de santé (soumis à la confidentialité), une bajenu gox de ton quartier, une association de défense des droits des femmes, ou un guide religieux de confiance sensible à ces questions peuvent t'écouter et t'orienter. En cas de violence physique ou sexuelle, un certificat médical établi rapidement protège tes droits, même si tu ne souhaites pas porter plainte immédiatement. L'espace Soutien & écoute de l'application recense des lignes d'écoute et des contacts utiles, et l'orientation sensible peut t'aider à identifier les ressources adaptées à ta situation.",
-				wo: "Su nga nekkee ci pression walla violence, doo yaw rekk te wàll am nañu : professionnel santé (bu teg sekk), bajenu gox bu sa gox, association yuy aar droits jigéen, walla kilifa diine bu la wóor buy xam laaj yii, mën nañu la déglu ak jubbanti. Su amee violence ci yaram walla ci jaxaan, certificat médical bu gaaw dafay aar say droits, doonte bëgguloo teg plainte ci saa si. Béréb Soutien & écoute bu application bi dafa lim ay lignes déglu ak contacts yu jariñ, te orientation sensible mën na la dimbali xam ressources yu jëm ci sa mbir.",
+				wo: "Su nga nekkee ci pression walla violence, doo yaw rekk te wàll am nañu : professionnel santé (bu teg sekk), bajenu gox bu sa gox, association yuy aar droits jigéen, walla kilifa diine bu la wóor buy xam laaj yii, mën nañu la déglu ak jubbanti. Su amee violence ci yaram walla ci séy, certificat médical bu gaaw dafay aar say droits, doonte bëgguloo teg plainte ci saa si. Béréb Soutien & écoute bu application bi dafa lim ay lignes déglu ak contacts yu jariñ, te orientation sensible mën na la dimbali xam ressources yu jëm ci sa mbir.",
 			},
 			{
 				type: 'warning',
@@ -3548,7 +3548,7 @@ const BASE_ARTICLES: Article[] = [
 		lifeSituations: ['general', 'curious'],
 		ageRange: 'all',
 		title: 'Excision et religion : ce que disent vraiment les textes',
-		titleWo: 'Xaraf ak diine : li texte yi dëgg-dëgg wax',
+		titleWo: 'Xaraf (excision) ak diine : li bind yi wax dëgg-dëgg',
 		description: "Pourquoi l'excision n'est une obligation ni en islam ni dans le christianisme, et ce que cela change pour protéger une fille.",
 		descriptionWo: "Lu tax xaraf du obligation ci lislaam walla ci christianisme, ak lu ko soppi ngir aar ab janq.",
 		stage: 'young',
@@ -3586,10 +3586,10 @@ const BASE_ARTICLES: Article[] = [
 					"De plus en plus d'imams et de leaders religieux au Sénégal se mobilisent publiquement contre l'excision, précisément parce qu'elle n'est pas une obligation religieuse",
 				],
 				itemsWo: [
-					"Al-Azhar, benn ci kilifa yu gëna réy yu islam sunnite, wax na ne xaraf du obligation te safaan la ak yéene aar wér-gëm (hifz al-nafs) bu diine bi aar",
+					"Al-Azhar, benn ci kilifa yu gën a réy yu islam sunnite, wax na ne xaraf du obligation te safaan la ak yéene aar wér-gëm (hifz al-nafs) bu diine bi aar",
 					"Réew yu bari yu majorité musulman (Arabie Saoudite, Maroc, Tunisie, Algérie, ëpp Moyen-Orient) defuñu mukk xaraf — firnde la ne du digal lislaam ci boppam",
 					"Benn Église chrétien jàngalewul walla digalul xaraf ; fu mu am ci communauté chrétien, coutume ethnique bu njëkk conversion la",
-					"Imam ak leaders diine yu bari ci Sénégal dañuy mobiliser ci biti ci xeex xaraf, sunu ndax du obligation diine",
+					"Imam ak leaders diine yu bari ci Senegaal dañuy mobiliser ci biti ci xeex xaraf, sunu ndax du obligation diine",
 				],
 			},
 			{
@@ -3600,7 +3600,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Au-delà de la question religieuse, l'excision comporte des risques de santé réels et documentés : douleurs chroniques, complications lors de l'accouchement, infections, difficultés urinaires, et impact psychologique important. Protéger une fille de cette pratique n'est pas s'opposer à la tradition familiale ou à la foi — c'est protéger sa santé, ce que toutes les traditions religieuses présentes au Sénégal appellent à faire.",
-				wo: "Lu weesu laaj diine bi, xaraf am na risque wér yu dëgg te ñu xam bu baax : mettit bu sax, complications ci accouchement, infection, jafe-jafe urinaire, ak impact psychologique bu réy. Aar ab janq ci coutume bii, du safaan tradition njaboot walla ngëm — mooy aar wéram, li traditions diine yu nekk ci Sénégal digal ñu def.",
+				wo: "Lu weesu laaj diine bi, xaraf am na risque wér yu dëgg te ñu xam bu baax : metit bu sax, complications ci accouchement, infection, jafe-jafe urinaire, ak impact psychologique bu réy. Aar ab janq ci coutume bii, du safaan tradition njaboot walla ngëm — mooy aar wéram, li traditions diine yu nekk ci Senegaal digal ñu def.",
 			},
 			{
 				type: 'heading',
@@ -3610,7 +3610,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "❌ Idée reçue : « L'excision est une obligation religieuse en islam. »\n✅ Réalité : Le Coran ne la mentionne pas. Al-Azhar et de nombreuses autorités islamiques la déclarent non obligatoire, et la majorité des pays musulmans dans le monde ne la pratiquent pas.\n\n❌ Idée reçue : « Une fille non excisée ne pourra pas se marier ou sera rejetée par sa communauté. »\n✅ Réalité : Dans de nombreuses communautés au Sénégal et ailleurs, l'excision recule fortement, notamment sous l'impulsion de leaders religieux eux-mêmes. Les mentalités évoluent.\n\n❌ Idée reçue : « C'est un rite qui purifie la fille et est nécessaire à sa dignité. »\n✅ Réalité : La dignité d'une fille ne dépend d'aucune intervention sur son corps. Les grandes traditions religieuses affirment au contraire que le corps de chaque personne mérite respect et protection tel qu'il est.",
-				wo: "❌ Xalaat bu bawoo fen : « Xaraf, obligation diine la ci lislaam. »\n✅ Dëgg : Alxuraan wax ko. Al-Azhar ak kilifa islamique yu bari dañu ko wax ni du obligation, te ëpp réew musulman ci àdduna bi defuñu ko.\n\n❌ Xalaat bu bawoo fen : « Janq bu xarafuñu, mënu séy walla communauté bi dina ko fóore. »\n✅ Dëgg : Ci communauté yu bari ci Sénégal ak feneen, xaraf dafay wàññiku bu réy, sunu ndax kilifa diine ñoo koy jiitu. Xalaat yi dañuy soppiku.\n\n❌ Xalaat bu bawoo fen : « Rite la buy sellal janq bi te am na solo ngir dignitéam. »\n✅ Dëgg : Dignitéu janq bu nekk aju ci benn jëf ci yaramam. Traditions diine yu réy dañuy wax safaan : yaramu nit ku nekk yelloo na teraanga ak aar ni mu nekke.",
+				wo: "❌ Xalaat bu bawoo fen : « Xaraf, obligation diine la ci lislaam. »\n✅ Dëgg : Alxuraan wax ko. Al-Azhar ak kilifa islamique yu bari dañu ko wax ni du obligation, te ëpp réew musulman ci àdduna bi defuñu ko.\n\n❌ Xalaat bu bawoo fen : « Janq bu xarafuñu, mënu séy walla communauté bi dina ko fóore. »\n✅ Dëgg : Ci communauté yu bari ci Senegaal ak feneen, xaraf dafay wàññiku bu réy, sunu ndax kilifa diine ñoo koy jiitu. Xalaat yi dañuy soppiku.\n\n❌ Xalaat bu bawoo fen : « Rite la buy sellal janq bi te am na solo ngir dignitéam. »\n✅ Dëgg : Dignitéu janq bu nekk aju ci benn jëf ci yaramam. Traditions diine yu réy dañuy wax safaan : yaramu nit ku nekk yelloo na teraanga ak aar ni mu nekke.",
 			},
 			{
 				type: 'heading',
@@ -3620,12 +3620,12 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Si tu veux protéger une fille de ta famille de l'excision, ou si tu as des questions sur les conséquences de santé d'une excision déjà pratiquée, un professionnel de santé (sage-femme, médecin, centre de santé) peut t'écouter sans jugement et t'orienter. Des associations sénégalaises de lutte contre l'excision et des leaders religieux engagés peuvent aussi accompagner les familles dans ce choix, y compris en expliquant la position religieuse à l'entourage.",
-				wo: "Su nga bëggee aar ab janq ci sa njaboot ci xaraf, walla su amee laaj ci njariñ wér bu xaraf bu ñu def, professionnel santé (sage-femme, dokkeer, centre de santé) mën na la déglu amul àtte te jubbanti la. Associations sénégalais yuy xeex xaraf ak leaders diine yu ñu wóolu mën nañu itam ànd ak njaboot yi ci tànn bii, ba ci leeral position diine bi gox bi.",
+				wo: "Su nga bëggee aar ab janq ci sa njaboot ci xaraf, walla su amee laaj ci njariñ wér bu xaraf bu ñu def, professionnel santé (sage-femme, doktoor, centre de santé) mën na la déglu amul àtte te jubbanti la. Associations sénégalais yuy xeex xaraf ak leaders diine yu ñu wóolu mën nañu itam ànd ak njaboot yi ci tànn bii, ba ci leeral position diine bi gox bi.",
 			},
 			{
 				type: 'warning',
 				fr: "La loi sénégalaise interdit l'excision depuis 1999 (loi n°99-05). Cette page donne des repères généraux sur la question religieuse : pour toute question de santé liée à une excision, un professionnel de santé reste le bon interlocuteur.",
-				wo: "Sunu yoonu Sénégal tere na xaraf li dale 1999 (loi n°99-05). Xët wii ay repères yu yaatu la joxe ci laaj diine bi : ngir laaj wér bu aju ci xaraf, professionnel de santé mooy bon interlocuteur.",
+				wo: "Sunu yoonu Senegaal tere na xaraf li dale 1999 (loi n°99-05). Xët wii ay repères yu yaatu la joxe ci laaj diine bi : ngir laaj wér bu aju ci xaraf, professionnel de santé mooy bon interlocuteur.",
 			},
 			{
 				type: 'tip',
@@ -3643,7 +3643,7 @@ const BASE_ARTICLES: Article[] = [
 		lifeSituations: ['general', 'curious', 'pregnant', 'trying'],
 		ageRange: 'all',
 		title: 'Fausse couche, deuil périnatal et foi en islam',
-		titleWo: 'Wadd doom, njumte ak ngëm ci lislaam',
+		titleWo: 'Wadd doom, njuumte ak ngëm ci lislaam',
 		description: "Comment l'islam accompagne la perte d'une grossesse ou d'un bébé, sans jamais la présenter comme une punition.",
 		descriptionWo: "Nan lislaam di ànd ci wadd doom walla ñàkk bébé, du ko mukk wone ni mbugal.",
 		stage: 'pregnant',
@@ -3655,7 +3655,7 @@ const BASE_ARTICLES: Article[] = [
 		readers: 990,
 		featured: false,
 		tags: ['Islam', 'Foi', 'Deuil', 'Fausse couche', 'Religion'],
-		tagsWo: ['Islam', 'Dëgg-dëgg', 'Njumte', 'Wadd doom', 'Dëgg-dëgg'],
+		tagsWo: ['Islam', 'Dëgg-dëgg', 'Njuumte', 'Wadd doom', 'Dëgg-dëgg'],
 		content: [
 			{
 				type: 'heading',
@@ -3665,12 +3665,12 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "La fausse couche ou la perte d'un bébé touche de nombreuses femmes, souvent en silence. En islam, cette perte est reconnue avec compassion : le bébé perdu (siqt) est considéré comme faisant partie de la miséricorde de Dieu envers les parents, et sa perte n'est jamais un signe de punition ou de faute des parents.",
-				wo: "Wadd doom walla ñàkk bébé dafa laal jigéen yu bari, ci suuf sekk. Ci lislaam, ñàkk bii ñu ngi ko nangu ak yërmande : bébé bi wadd (siqt) ñu ngi ko jàppe ni bokk na ci yërmandeu Yàlla jëm ci waajur yi, te ñàkkam du mukk siin mbugal walla njumte waajur yi.",
+				wo: "Wadd doom walla ñàkk bébé dafa laal jigéen ñu bari, ci suuf sekk. Ci lislaam, ñàkk bii ñu ngi ko nangu ak yërmande : bébé bi wadd (siqt) ñu ngi ko jàppe ni bokk na ci yërmandeu Yàlla jëm ci waajur yi, te ñàkkam du mukk màndarga mbugal walla njuumte waajur yi.",
 			},
 			{
 				type: 'heading',
 				fr: 'Ce que dit la tradition sur le deuil',
-				wo: 'Li sunna wax ci njumte',
+				wo: 'Li sunna wax ci njuumte',
 			},
 			{
 				type: 'list',
@@ -3681,9 +3681,9 @@ const BASE_ARTICLES: Article[] = [
 					"La reprise du jeûne ou de la prière après un accouchement ou une fausse couche suit les règles du nifas (saignement post-partum), à clarifier avec un imam selon la situation",
 				],
 				itemsWo: [
-					"Fœtus bu am 4 weer ci gàtt (120 fan), ci ëpp xalaat, dañu koy jox tur te salat al-janazah bu yombo, sëriñ yu bari dañu ko digal",
+					"Fœtus bu am 4 weer ci ëmb (120 fan), ci ëpp xalaat, dañu koy jox tur te salat al-janazah bu yombo, sëriñ yu bari dañu ko digal",
 					"Balaa loolu, doom ji du war a am rite yooyu, waaye waajur yi mën nañu sax julli ak laaj yërmande Yàlla ngir moom",
-					"Njumte, ñu ngi ko yamal te digal ñu ko wone — jooy ñàkku doom, du ñàkk ngëm walla ñàkk muñ (sabr) ; muñ, du tekki amul naqar",
+					"Njuumte, ñu ngi ko yamal te digal ñu ko wone — jooy ñàkku doom, du ñàkk ngëm walla ñàkk muñ (sabr) ; muñ, du tekki amul naqar",
 					"Delloosi koor walla julli ginnaaw accouchement walla wadd doom, moo topp leer yu nifas (deret post-partum), ngir ko leeral ak imam ci sa mbir",
 				],
 			},
@@ -3695,7 +3695,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Il n'y a aucune honte à pleurer, à avoir besoin de temps, ou à consulter un professionnel de santé mentale après une perte périnatale. La communauté (famille, amies, imam) peut être une source de réconfort réel — accepter du soutien n'est jamais une faiblesse. Beaucoup de femmes ressentent aussi de la culpabilité après une fausse couche : dans l'immense majorité des cas, rien n'aurait pu être fait pour l'éviter, et ce n'est jamais une punition divine.",
-				wo: "Amul kersa ngir jooy, ngir soxla waxtu, walla ngir seeti professionnel santé mentale ginnaaw ñàkk périnatal. Communauté bi (njaboot, xarit, imam) mën na doon ressource bu wóor ci dal — nangu ndimbal du mukk néew doole. Jigéen yu bari dañuy yëg itam njumte ginnaaw wadd doom : ci ëpp cas yi, amul lu mën a ko moytu, te du mukk mbugal mu Yàlla.",
+				wo: "Amul kersa ngir jooy, ngir soxla waxtu, walla ngir seeti professionnel santé mentale ginnaaw ñàkk périnatal. Communauté bi (njaboot, xarit, imam) mën na doon ressource bu wóor ci dal — nangu ndimbal du mukk néew doole. Jigéen ñu bari dañuy yëg itam njuumte ginnaaw wadd doom : ci ëpp cas yi, amul lu mën a ko moytu, te du mukk mbugal mu Yàlla.",
 			},
 			{
 				type: 'heading',
@@ -3715,7 +3715,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Un imam de confiance peut expliquer les rites adaptés à ta situation (nom, prière, enterrement). Pour la dimension médicale et émotionnelle, une sage-femme, un médecin ou un centre de santé peuvent t'accompagner, y compris pour un soutien psychologique si le chagrin est difficile à porter seule.",
-				wo: "Imam bu la wóor mën na leeral rite yu jëm ci sa mbir (tur, julli, suul). Ngir wàllu médical ak émotionnel, sage-femme, dokkeer walla centre de santé mën nañu la ànd, ba ci ndimbal psychologique su naqar bi jafee muñ sa rekk.",
+				wo: "Imam bu la wóor mën na leeral rite yu jëm ci sa mbir (tur, julli, suul). Ngir wàllu médical ak émotionnel, sage-femme, doktoor walla centre de santé mën nañu la ànd, ba ci ndimbal psychologique su naqar bi jafee muñ sa rekk.",
 			},
 			{
 				type: 'warning',
@@ -3725,7 +3725,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'tip',
 				fr: "Parler de ta perte à quelqu'un de confiance — imam, sage-femme, amie — peut alléger un chagrin que beaucoup de femmes vivent seules alors qu'elles n'ont pas à le faire.",
-				wo: "Wax sa ñàkk ak kenn ku la wóor — imam, sage-femme, xarit — mën na yombal naqar bu jigéen yu bari di dund seen rekk fekk soxlawuñu ko def.",
+				wo: "Wax sa ñàkk ak kenn ku la wóor — imam, sage-femme, xarit — mën na yombal naqar bu jigéen ñu bari di dund seen rekk fekk soxlawuñu ko def.",
 			},
 		],
 	},
@@ -3738,7 +3738,7 @@ const BASE_ARTICLES: Article[] = [
 		lifeSituations: ['general', 'curious', 'pregnant', 'trying'],
 		ageRange: 'all',
 		title: 'Fausse couche, deuil périnatal et foi chrétienne',
-		titleWo: 'Wadd doom, njumte ak ngëm chrétien',
+		titleWo: 'Wadd doom, njuumte ak ngëm chrétien',
 		description: "Comment le christianisme reconnaît la douleur d'une perte de grossesse, sans jamais la présenter comme une punition.",
 		descriptionWo: "Nan christianisme di nangu metitu ñàkk gàtt, du ko mukk wone ni mbugal.",
 		stage: 'pregnant',
@@ -3750,7 +3750,7 @@ const BASE_ARTICLES: Article[] = [
 		readers: 870,
 		featured: false,
 		tags: ['Christianisme', 'Foi', 'Deuil', 'Fausse couche', 'Religion'],
-		tagsWo: ['Christianisme', 'Dëgg-dëgg', 'Njumte', 'Wadd doom', 'Dëgg-dëgg'],
+		tagsWo: ['Christianisme', 'Dëgg-dëgg', 'Njuumte', 'Wadd doom', 'Dëgg-dëgg'],
 		content: [
 			{
 				type: 'heading',
@@ -3760,12 +3760,12 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "La perte d'une grossesse ou d'un bébé est une épreuve immense, souvent vécue dans le silence. Le christianisme reconnaît la valeur de toute vie, y compris celle qui n'a pas vu le jour, et n'enseigne jamais que cette perte est une punition. Beaucoup de textes bibliques expriment la proximité de Dieu avec ceux qui souffrent (« Il guérit ceux qui ont le cœur brisé », Psaume 147:3).",
-				wo: "Ñàkku gàtt walla bébé, nattu bu réy la, ci suuf sekk. Christianisme dafa nangu njariñu dund gu nekk, ba ci bi gisul bés bi, te jàngalewul mukk ne ñàkk bii mbugal la. Texte bible yu bari dañuy firndeel jegeñaalu Yàlla ak ñi mettit (« Dafay faj ñi xol dafa fàq », Psaume 147:3).",
+				wo: "Ñàkku gàtt walla bébé, nattu bu réy la, ci suuf sekk. Christianisme dafa nangu njariñu dund gu nekk, ba ci bi gisul bés bi, te jàngalewul mukk ne ñàkk bii mbugal la. Texte bible yu bari dañuy firndeel jegeñaalu Yàlla ak ñi metit (« Dafay faj ñi xol dafa fàq », Psaume 147:3).",
 			},
 			{
 				type: 'heading',
 				fr: 'Le deuil a sa place dans la foi',
-				wo: 'Njumte am na barab ci ngëm',
+				wo: 'Njuumte am na barab ci ngëm',
 			},
 			{
 				type: 'list',
@@ -3776,21 +3776,21 @@ const BASE_ARTICLES: Article[] = [
 					"Un accompagnement psychologique en complément du soutien spirituel n'est jamais un manque de foi",
 				],
 				itemsWo: [
-					"Jooy ñàkku doom, ba ci njëkk gàtt bi, am na solo — Bible bi ci boppam am na lamentations yu bari ci kanamu mettit",
+					"Jooy ñàkku doom, ba ci njëkk ëmb bi, am na solo — Bible bi ci boppam am na lamentations yu bari ci kanamu metit",
 					"Yenn paroisse dañuy jox cérémonie walla julli yu jëm ci bébé yu wadd balaa juddu ; laaj sa accompagnateur spirituel lu am ci sa gox mën na dimbali",
-					"Amul diirub « bu wóor » ngir njumte — nit ku nekk, sëy bu nekk, dañuy dund nattu bii ci seen ndam",
+					"Amul diirub « bu wóor » ngir njuumte — nit ku nekk, séy bu nekk, dañuy dund nattu bii ci seen ndam",
 					"Ndimbal psychologique buy dalaale ndimbal spirituel, du mukk ñàkk ngëm",
 				],
 			},
 			{
 				type: 'heading',
 				fr: 'La culpabilité, un poids inutile',
-				wo: 'Njumte, yaram bu amul njariñ',
+				wo: 'Njuumte, yaram bu amul njariñ',
 			},
 			{
 				type: 'text',
 				fr: "Beaucoup de femmes se sentent coupables après une fausse couche, se demandant ce qu'elles auraient pu faire différemment. Dans l'immense majorité des cas, la cause est médicale (anomalie chromosomique, problème hormonal) et rien n'aurait pu l'empêcher. Cette culpabilité n'a pas lieu d'être, et en parler avec un soignant ou un accompagnateur spirituel peut aider à s'en libérer.",
-				wo: "Jigéen yu bari dañuy yëg njumte ginnaaw wadd doom, di laaj boppam lu mu mën a def ci lenn yoon. Ci ëpp cas yi, cause bi médical la (anomalie chromosomique, problème hormonal) te amul lu ko mën a moytu. Njumte bii amul solo, te ko wax soignant walla accompagnateur spirituel mën na dimbali nga tas ko.",
+				wo: "Jigéen ñu bari dañuy yëg njuumte ginnaaw wadd doom, di laaj boppam lu mu mën a def ci lenn yoon. Ci ëpp cas yi, cause bi médical la (anomalie chromosomique, problème hormonal) te amul lu ko mën a moytu. Njuumte bii amul solo, te ko wax soignant walla accompagnateur spirituel mën na dimbali nga tas ko.",
 			},
 			{
 				type: 'heading',
@@ -3800,7 +3800,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "❌ Idée reçue : « Une fausse couche est une épreuve envoyée pour punir un péché. »\n✅ Réalité : Les Églises enseignent que la souffrance n'est pas une punition individuelle. Les causes d'une fausse couche sont médicales dans l'immense majorité des cas.\n\n❌ Idée reçue : « Il faut avoir une foi forte pour ne pas trop souffrir d'une fausse couche. »\n✅ Réalité : Le chagrin n'est pas un manque de foi. Même les grandes figures bibliques ont exprimé une douleur intense face à la perte.\n\n❌ Idée reçue : « On ne devrait pas parler d'une grossesse perdue tôt, ce n'était pas encore un vrai bébé. »\n✅ Réalité : Beaucoup de parents ressentent un attachement réel dès le début de la grossesse. Cette souffrance mérite d'être reconnue, quel que soit le terme.",
-				wo: "❌ Xalaat bu bawoo fen : « Wadd doom, nattu la ñu yónnee ngir mbugal bàkkaar. »\n✅ Dëgg : Églises yi dañuy jàngale ne mettit du mbugal kenn. Cause wadd doom, médical la ci ëpp cas yi.\n\n❌ Xalaat bu bawoo fen : « War nga am ngëm bu dëggu ngir bañ metti lool ci wadd doom. »\n✅ Dëgg : Naqar, du ñàkk ngëm. Ba ci figures bible yu réy firndeel nañu mettit bu réy ci kanamu ñàkk.\n\n❌ Xalaat bu bawoo fen : « Warulñu wax gàtt bu wadd njëkk, du ba tey bébé bu wóor. »\n✅ Dëgg : Waajur yu bari dañuy yëg attachement bu dëgg li dale njëkku gàtt bi. Mettit bii yelloo na ñu ko nangu, lu mu doon terme bi.",
+				wo: "❌ Xalaat bu bawoo fen : « Wadd doom, nattu la ñu yónnee ngir mbugal bàkkaar. »\n✅ Dëgg : Églises yi dañuy jàngale ne metit du mbugal kenn. Cause wadd doom, médical la ci ëpp cas yi.\n\n❌ Xalaat bu bawoo fen : « War nga am ngëm bu dëggu ngir bañ metti lool ci wadd doom. »\n✅ Dëgg : Naqar, du ñàkk ngëm. Ba ci figures bible yu réy firndeel nañu metit bu réy ci kanamu ñàkk.\n\n❌ Xalaat bu bawoo fen : « Warulñu wax gàtt bu wadd njëkk, du ba tey bébé bu wóor. »\n✅ Dëgg : Waajur yu bari dañuy yëg attachement bu dëgg li dale njëkku ëmb bi. Metit bii yelloo na ñu ko nangu, lu mu doon terme bi.",
 			},
 			{
 				type: 'heading',
@@ -3810,7 +3810,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Un pasteur, prêtre ou accompagnateur spirituel de confiance peut proposer un temps de prière ou d'écoute adapté à ta situation. Pour la dimension médicale et émotionnelle, une sage-femme, un médecin ou un psychologue peuvent t'accompagner — le deuil périnatal se traverse mieux avec du soutien, pas seul.",
-				wo: "Pasteur, prêtre walla accompagnateur spirituel bu la wóor mën na jox waxtu julli walla déglu bu jëm ci sa mbir. Ngir wàllu médical ak émotionnel, sage-femme, dokkeer walla psychologue mën nañu la ànd — njumte périnatal dafay gën a jaar ak ndimbal, du sa rekk.",
+				wo: "Pasteur, prêtre walla accompagnateur spirituel bu la wóor mën na jox waxtu julli walla déglu bu jëm ci sa mbir. Ngir wàllu médical ak émotionnel, sage-femme, doktoor walla psychologue mën nañu la ànd — njuumte périnatal dafay gën a jaar ak ndimbal, du sa rekk.",
 			},
 			{
 				type: 'warning',
@@ -3820,7 +3820,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'tip',
 				fr: "Si le chagrin persiste intensément plusieurs mois après la perte, en parler à un professionnel de santé mentale peut vraiment aider — ce n'est jamais un signe de faiblesse spirituelle.",
-				wo: 'Su naqar bi sax bu réy ay weer ginnaaw ñàkk bi, ko wax professionnel santé mentale mën na dëgg-dëgg dimbali — du mukk siin néew doole spirituel.',
+				wo: 'Su naqar bi sax bu réy ay weer ginnaaw ñàkk bi, ko wax professionnel santé mentale mën na dëgg-dëgg dimbali — du mukk màndarga néew doole spirituel.',
 			},
 		],
 	},
@@ -3833,9 +3833,9 @@ const BASE_ARTICLES: Article[] = [
 		lifeSituations: ['general', 'curious'],
 		ageRange: 'all',
 		title: 'Sexualité et plaisir dans le mariage en islam',
-		titleWo: 'Jaxaan ak neex ci sëy ci lislaam',
+		titleWo: 'Séy ak neex ci séy ci lislaam',
 		description: "Ce que la tradition islamique enseigne sur le plaisir mutuel, le consentement et le dialogue dans le couple.",
-		descriptionWo: "Li tradition islamique jàngale ci neex bu ñaar, consentement ak waxtaan ci sëy bi.",
+		descriptionWo: "Li tradition islamique jàngale ci neex bu ñaar, consentement ak waxtaan ci séy bi.",
 		stage: 'young',
 		audio: true,
 		readTime: '8 min',
@@ -3845,7 +3845,7 @@ const BASE_ARTICLES: Article[] = [
 		readers: 1680,
 		featured: false,
 		tags: ['Islam', 'Foi', 'Sexualité', 'Couple', 'Religion'],
-		tagsWo: ['Islam', 'Dëgg-dëgg', 'Jaxaan', 'Sëy', 'Dëgg-dëgg'],
+		tagsWo: ['Islam', 'Dëgg-dëgg', 'Séy', 'Séy', 'Dëgg-dëgg'],
 		content: [
 			{
 				type: 'heading',
@@ -3855,7 +3855,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Contrairement à une idée répandue, l'islam reconnaît explicitement le plaisir sexuel comme un droit des deux époux, pas seulement de l'homme. La tradition prophétique encourage les préliminaires (« Que nul d'entre vous ne se jette sur sa femme comme le fait la bête, qu'il y ait d'abord un messager entre vous » — un hadith souvent interprété comme un appel aux préliminaires) et condamne l'égoïsme sexuel dans le couple.",
-				wo: "Safaan xalaat bu bari, lislaam dafa nangu ci leer ne neex sexuel, droit ñaari sëy yi lañu, du góor rekk. Sunna si dafa digal préliminaires (« Bu am ci yéen di sóobu ci jabaram ni rab, na am njëkk messager diggante yéen » — hadith bu ñu farala tekki ni woo ci préliminaires) te àtte ñàkk-boole sexuel ci sëy bi.",
+				wo: "Safaan xalaat bu bari, lislaam dafa nangu ci leer ne neex sexuel, droit ñaari séy yi lañu, du góor rekk. Sunna si dafa digal préliminaires (« Bu am ci yéen di sóobu ci jabaram ni rab, na am njëkk messager diggante yéen » — hadith bu ñu farala tekki ni woo ci préliminaires) te àtte ñàkk-boole sexuel ci séy bi.",
 			},
 			{
 				type: 'heading',
@@ -3872,9 +3872,9 @@ const BASE_ARTICLES: Article[] = [
 				],
 				itemsWo: [
 					"Neexu jabar ñu ngi ko nangu ni am solo, du lu ñaareel — récits yu bari dañuy wax ne Yonent bi dafa digal ñu bañ jàppale neexu jigéen ji",
-					"Consentement am na solo saa su ne, ba ci sëy bi — contrainte, amul texte bu wóor buy ko dëggal",
-					"Wax jaxaan ak sa moroom ci leer, ba ci jafe-jafe (mettit, sec, bëgg-bëgg bu wuute), du indécent — ñu ngi ko nangu ni bokk na ci sëy bu wér",
-					"Seeti soignant ngir mettit ci diirub jëfu sexuel walla ñàkk bëgg-bëgg bu sax, ñu ngi ko digal, amul kersa",
+					"Consentement am na solo saa su ne, ba ci séy bi — contrainte, amul texte bu wóor buy ko dëggal",
+					"Wax séy ak sa moroom ci leer, ba ci jafe-jafe (metit, sec, bëgg-bëgg bu wuute), du indécent — ñu ngi ko nangu ni bokk na ci séy bu wér",
+					"Seeti soignant ngir metit ci diirub jëfu sexuel walla ñàkk bëgg-bëgg bu sax, ñu ngi ko digal, amul kersa",
 				],
 			},
 			{
@@ -3885,7 +3885,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Douleurs pendant les rapports, sécheresse vaginale, absence de désir prolongée, ou difficultés à atteindre le plaisir peuvent avoir des causes physiques (hormonales, infections, vaginisme) ou émotionnelles (stress, anxiété, expériences passées) qui se traitent. Ce n'est ni une fatalité ni une question de foi insuffisante — une sage-femme, un médecin ou un(e) sexologue peuvent aider à identifier la cause et des solutions concrètes existent.",
-				wo: "Mettit ci diirub jëfu sexuel, sec vaginal, ñàkk bëgg-bëgg bu yàgg, walla jafe am neex, am nañu cause physique (hormonal, infection, vaginisme) walla émotionnel (stress, xel dëgër, xew yu weesu) buy faju. Du dara lu war a muñ walla laaj ci ñàkk ngëm — sage-femme, dokkeer walla sexologue mën nañu dimbali xam cause bi te solutions am nañu.",
+				wo: "Metit ci diirub jëfu sexuel, sec vaginal, ñàkk bëgg-bëgg bu yàgg, walla jafe am neex, am nañu cause physique (hormonal, infection, vaginisme) walla émotionnel (stress, xel dëgër, xew yu weesu) buy faju. Du dara lu war a muñ walla laaj ci ñàkk ngëm — sage-femme, doktoor walla sexologue mën nañu dimbali xam cause bi te solutions am nañu.",
 			},
 			{
 				type: 'heading',
@@ -3895,7 +3895,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "❌ Idée reçue : « Dans l'islam, le plaisir de la femme n'a pas d'importance, seul celui de l'homme compte. »\n✅ Réalité : Plusieurs traditions prophétiques recommandent explicitement de ne pas négliger le plaisir de l'épouse et d'y consacrer du temps.\n\n❌ Idée reçue : « Une épouse doit toujours accepter, même si elle n'en a pas envie, car le mariage rend cela automatique. »\n✅ Réalité : Le consentement compte à chaque fois. La contrainte ou la pression constante ne sont légitimées par aucun texte sérieux.\n\n❌ Idée reçue : « Parler de difficultés sexuelles avec un soignant est indécent. »\n✅ Réalité : Ces consultations font partie du soin médical normal. De nombreuses sages-femmes et gynécologues sont formées pour en parler avec respect et discrétion.",
-				wo: "❌ Xalaat bu bawoo fen : « Ci lislaam, neexu jigéen amul solo, góor gi rekk moo am solo. »\n✅ Dëgg : Sunna yu bari dañuy digal ci leer ñu bañ jàppale neexu jabar te jox ko waxtu.\n\n❌ Xalaat bu bawoo fen : « Jabar war na nangu saa su ne, doonte bëggu ko, ndax sëy bi mooy tax automatique. »\n✅ Dëgg : Consentement am na solo saa su ne. Contrainte walla pression bu sax, amul texte bu wóor buy ko dëggal.\n\n❌ Xalaat bu bawoo fen : « Wax jafe-jafe sexuel ak soignant, indécent la. »\n✅ Dëgg : Consultations yii bokk nañu ci soin médical normal. Sage-femme ak gynécologue yu bari dañu leen formé ngir ko wax ak teraanga ak sekk.",
+				wo: "❌ Xalaat bu bawoo fen : « Ci lislaam, neexu jigéen amul solo, góor gi rekk moo am solo. »\n✅ Dëgg : Sunna yu bari dañuy digal ci leer ñu bañ jàppale neexu jabar te jox ko waxtu.\n\n❌ Xalaat bu bawoo fen : « Jabar war na nangu saa su ne, doonte bëggu ko, ndax séy bi mooy tax automatique. »\n✅ Dëgg : Consentement am na solo saa su ne. Contrainte walla pression bu sax, amul texte bu wóor buy ko dëggal.\n\n❌ Xalaat bu bawoo fen : « Wax jafe-jafe sexuel ak soignant, indécent la. »\n✅ Dëgg : Consultations yii bokk nañu ci soin médical normal. Sage-femme ak gynécologue yu bari dañu leen formé ngir ko wax ak teraanga ak sekk.",
 			},
 			{
 				type: 'heading',
@@ -3905,7 +3905,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Pour des questions sur la vie intime dans le mariage du point de vue religieux, un imam de confiance ou un conseiller conjugal religieux peut orienter. Pour les douleurs, le manque de désir ou les difficultés physiques, une sage-femme, un médecin ou un centre de santé peuvent t'aider à trouver une solution concrète.",
-				wo: "Ngir laaj ci dundu sutura ci sëy bi ci wàllu diine, imam bu la wóor walla conseiller conjugal diine mën na la jubbanti. Ngir mettit, ñàkk bëgg-bëgg walla jafe-jafe physique, sage-femme, dokkeer walla centre de santé mën nañu la dimbali gis solution bu wóor.",
+				wo: "Ngir laaj ci dundu sutura ci séy bi ci wàllu diine, imam bu la wóor walla conseiller conjugal diine mën na la jubbanti. Ngir metit, ñàkk bëgg-bëgg walla jafe-jafe physique, sage-femme, doktoor walla centre de santé mën nañu la dimbali gis solution bu wóor.",
 			},
 			{
 				type: 'warning',
@@ -3915,7 +3915,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'tip',
 				fr: "Une conversation honnête avec ton conjoint sur ce qui te fait du bien — ou pas — n'est jamais indécente : c'est ce que la tradition elle-même encourage pour un mariage épanoui.",
-				wo: "Waxtaan bu dëggu ak sa moroom ci lu la neexal — walla lu la neexalul — du mukk indécent : mooy li sunna ci boppam digal ngir sëy bu wér.",
+				wo: "Waxtaan bu dëggu ak sa moroom ci lu la neexal — walla lu la neexalul — du mukk indécent : mooy li sunna ci boppam digal ngir séy bu wér.",
 			},
 		],
 	},
@@ -3928,9 +3928,9 @@ const BASE_ARTICLES: Article[] = [
 		lifeSituations: ['general', 'curious'],
 		ageRange: 'all',
 		title: 'Sexualité et plaisir dans le mariage chrétien',
-		titleWo: 'Jaxaan ak neex ci sëy chrétien',
+		titleWo: 'Séy ak neex ci séy chrétien',
 		description: "Ce que la Bible enseigne sur la réciprocité du plaisir et du désir entre époux.",
-		descriptionWo: "Li Bible bi jàngale ci réciprocité neex ak bëgg-bëgg diggante sëy yi.",
+		descriptionWo: "Li Bible bi jàngale ci réciprocité neex ak bëgg-bëgg diggante séy yi.",
 		stage: 'young',
 		audio: true,
 		readTime: '7 min',
@@ -3940,7 +3940,7 @@ const BASE_ARTICLES: Article[] = [
 		readers: 1220,
 		featured: false,
 		tags: ['Christianisme', 'Foi', 'Sexualité', 'Couple', 'Religion'],
-		tagsWo: ['Christianisme', 'Dëgg-dëgg', 'Jaxaan', 'Sëy', 'Dëgg-dëgg'],
+		tagsWo: ['Christianisme', 'Dëgg-dëgg', 'Séy', 'Séy', 'Dëgg-dëgg'],
 		content: [
 			{
 				type: 'heading',
@@ -3950,7 +3950,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Le christianisme considère la sexualité dans le mariage comme un don de Dieu, pas seulement un moyen de procréation. Le livre biblique du Cantique des Cantiques célèbre ouvertement le désir et le plaisir entre époux. L'apôtre Paul écrit même que « le mari s'acquitte envers sa femme du devoir conjugal, et pareillement la femme envers son mari » (1 Corinthiens 7:3) — une reconnaissance explicite de la réciprocité du plaisir et du désir dans le couple.",
-				wo: "Christianisme dafay jàppe jaxaan ci sëy bi ni baro bu Yàlla, du rekk yoon procréation. Téere bible Cantique des Cantiques dafa wone ci biti bëgg-bëgg ak neex diggante sëy yi. Apôtre Paul bind na sax ne « jëkkër dafay fay jabaram devoir conjugal, noonu itam jabar jëkkëram » (1 Corinthiens 7:3) — nangu bu leer ci réciprocité neex ak bëgg-bëgg ci sëy bi.",
+				wo: "Christianisme dafay jàppe séy ci séy bi ni baro bu Yàlla, du rekk yoon procréation. Téere bible Cantique des Cantiques dafa wone ci biti bëgg-bëgg ak neex diggante séy yi. Apôtre Paul bind na sax ne « jëkkër dafay fay jabaram devoir conjugal, noonu itam jabar jëkkëram » (1 Corinthiens 7:3) — nangu bu leer ci réciprocité neex ak bëgg-bëgg ci séy bi.",
 			},
 			{
 				type: 'heading',
@@ -3966,10 +3966,10 @@ const BASE_ARTICLES: Article[] = [
 					"Consulter un professionnel de santé pour des douleurs, une baisse de désir ou des difficultés sexuelles est un acte de soin, pas un aveu d'échec",
 				],
 				itemsWo: [
-					"Neex ak bëgg-bëggu jabar, ñu ngi ko nangu ni jëkkër gi — jaxaan ci sëy bi du sens bu benn rekk",
-					"Teraanga ak consentement bu ñaar dañuy des am solo ; benn jàngale chrétien bu wóor dëggalul contrainte ci sëy bi",
-					"Wax ak sa moroom ci leer soxla, jafe-jafe walla xàjjaale ci dundu sutura, bokk na ci sëy bu wér, du sujet bu war a nëbb",
-					"Seeti professionnel santé ngir mettit, wàññiku bëgg-bëgg walla jafe-jafe sexuel, jëf bu soin la, du nangu njumte",
+					"Neex ak bëgg-bëggu jabar, ñu ngi ko nangu ni jëkkër gi — séy ci séy bi du sens bu benn rekk",
+					"Teraanga ak consentement bu ñaar dañuy des am solo ; benn jàngale chrétien bu wóor dëggalul contrainte ci séy bi",
+					"Wax ak sa moroom ci leer soxla, jafe-jafe walla xàjjaale ci dundu sutura, bokk na ci séy bu wér, du sujet bu war a nëbb",
+					"Seeti professionnel santé ngir metit, wàññiku bëgg-bëgg walla jafe-jafe sexuel, jëf bu soin la, du nangu njuumte",
 				],
 			},
 			{
@@ -3980,7 +3980,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Des douleurs pendant les rapports, un manque de désir persistant ou des difficultés à atteindre le plaisir peuvent avoir des causes physiques ou émotionnelles qui se traitent. Beaucoup de couples chrétiens n'osent pas en parler par pudeur, alors que ces sujets sont normaux et méritent d'être abordés, en couple et si besoin avec un professionnel de santé ou un conseiller conjugal.",
-				wo: "Mettit ci diirub jëfu sexuel, ñàkk bëgg-bëgg bu sax walla jafe am neex, am nañu cause physique walla émotionnel buy faju. Sëy yu bari chrétien tiitewuñu ko wax ndax kersa, fekk sujets yii normal lañu te yelloo nañu ñu leen wax, ci sëy bi ak su ko soxlaa ak professionnel santé walla conseiller conjugal.",
+				wo: "Metit ci diirub jëfu sexuel, ñàkk bëgg-bëgg bu sax walla jafe am neex, am nañu cause physique walla émotionnel buy faju. Séy yu bari chrétien tiitewuñu ko wax ndax kersa, fekk sujets yii normal lañu te yelloo nañu ñu leen wax, ci séy bi ak su ko soxlaa ak professionnel santé walla conseiller conjugal.",
 			},
 			{
 				type: 'heading',
@@ -3990,7 +3990,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "❌ Idée reçue : « La sexualité dans le mariage chrétien sert uniquement à faire des enfants. »\n✅ Réalité : La Bible célèbre le plaisir partagé entre époux comme une valeur en soi, indépendamment de la procréation.\n\n❌ Idée reçue : « Une femme chrétienne doit toujours être disponible pour son mari, sans tenir compte de son propre désir. »\n✅ Réalité : 1 Corinthiens 7:3 affirme la réciprocité : le devoir conjugal va dans les deux sens, avec respect mutuel.\n\n❌ Idée reçue : « Parler de sexualité, même avec son conjoint ou un soignant, est inconvenant pour une personne pieuse. »\n✅ Réalité : En parler ouvertement, dans le respect, fait partie d'un mariage sain et d'un suivi de santé responsable.",
-				wo: "❌ Xalaat bu bawoo fen : « Jaxaan ci sëy chrétien, ngir def doom rekk la. »\n✅ Dëgg : Bible bi dafay wone neex bu ñu bokk diggante sëy yi ni njariñ ci boppam, du aju ci procréation.\n\n❌ Xalaat bu bawoo fen : « Jigéen chrétien war na nekk parew ngir jëkkëram, amul lim ci bëgg-bëggam ci boppam. »\n✅ Dëgg : 1 Corinthiens 7:3 dafa firndeel réciprocité : devoir conjugal dem na ci ñaari yoon, ak teraanga bu ñaar.\n\n❌ Xalaat bu bawoo fen : « Wax jaxaan, ba ak sa moroom walla soignant, indécent la ngir nit ku ragal Yàlla. »\n✅ Dëgg : Ko wax ci biti, ci teraanga, bokk na ci sëy bu wér ak topptoo wér bu responsable.",
+				wo: "❌ Xalaat bu bawoo fen : « Séy ci séy chrétien, ngir def doom rekk la. »\n✅ Dëgg : Bible bi dafay wone neex bu ñu bokk diggante séy yi ni njariñ ci boppam, du aju ci procréation.\n\n❌ Xalaat bu bawoo fen : « Jigéen chrétien war na nekk parew ngir jëkkëram, amul lim ci bëgg-bëggam ci boppam. »\n✅ Dëgg : 1 Corinthiens 7:3 dafa firndeel réciprocité : devoir conjugal dem na ci ñaari yoon, ak teraanga bu ñaar.\n\n❌ Xalaat bu bawoo fen : « Wax séy, ba ak sa moroom walla soignant, indécent la ngir nit ku ragal Yàlla. »\n✅ Dëgg : Ko wax ci biti, ci teraanga, bokk na ci séy bu wér ak topptoo wér bu responsable.",
 			},
 			{
 				type: 'heading',
@@ -4000,7 +4000,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Un conseiller conjugal chrétien ou un accompagnateur spirituel de confiance peut aider à aborder ces sujets en couple. Pour les difficultés physiques (douleurs, sécheresse, manque de désir), une sage-femme, un médecin ou un(e) sexologue peuvent identifier la cause et proposer des solutions concrètes.",
-				wo: "Conseiller conjugal chrétien walla accompagnateur spirituel bu la wóor mën na dimbali ngir wax sujets yii ci sëy bi. Ngir jafe-jafe physique (mettit, sec, ñàkk bëgg-bëgg), sage-femme, dokkeer walla sexologue mën nañu xam cause bi te jox solutions bu wóor.",
+				wo: "Conseiller conjugal chrétien walla accompagnateur spirituel bu la wóor mën na dimbali ngir wax sujets yii ci séy bi. Ngir jafe-jafe physique (metit, sec, ñàkk bëgg-bëgg), sage-femme, doktoor walla sexologue mën nañu xam cause bi te jox solutions bu wóor.",
 			},
 			{
 				type: 'warning',
@@ -4023,7 +4023,7 @@ const BASE_ARTICLES: Article[] = [
 		lifeSituations: ['general', 'curious'],
 		ageRange: 'all',
 		title: 'Santé mentale, dépression et foi',
-		titleWo: 'Wéru xel, dépression ak ngëm',
+		titleWo: 'Wér-gu-xel, tiis bu xóot (dépression) ak ngëm',
 		description: "Pourquoi la dépression n'est ni une punition ni un manque de foi, et où trouver de l'aide.",
 		descriptionWo: "Lu tax dépression du mbugal walla ñàkk ngëm, ak fu nga man a am ndimbal.",
 		stage: 'young',
@@ -4045,7 +4045,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Anxiété, dépression, burn-out : ces difficultés touchent aussi les personnes de foi profonde, et ce n'est ni une punition ni un signe de manque de spiritualité. Dans les traditions religieuses présentes au Sénégal, la santé mentale fait partie intégrante du bien-être que la foi appelle à préserver — au même titre que la santé physique.",
-				wo: "Xel dëgër, dépression, burn-out : jafe-jafe yii dañuy laal itam ñi am ngëm bu xóot, te du mbugal walla siin ñàkk spiritualité. Ci traditions diine yu nekk ci Sénégal, wéru xel bokk na ci jàmm bi ngëm digal ñu aar — ni wéru yaram.",
+				wo: "Xel dëgër, dépression, burn-out : jafe-jafe yii dañuy laal itam ñi am ngëm bu xóot, te du mbugal walla màndarga ñàkk spiritualité. Ci traditions diine yu nekk ci Senegaal, wéru xel bokk na ci jàmm bi ngëm digal ñu aar — ni wéru yaram.",
 			},
 			{
 				type: 'heading',
@@ -4062,7 +4062,7 @@ const BASE_ARTICLES: Article[] = [
 				],
 				itemsWo: [
 					"Ci lislaam, aar xel (hifz al-'aql) benn la ci yéene yu njëkk yu yoonu diine — tangal sa wéru xel bokk na ci",
-					"Christianisme dafa nangu mettitu xel ci texte yu bari (Psaumes yi dañuy firndeel tiitaange, xel-ñaar, ñàkk yaakaar) amul mukk àtte ni ñàkk ngëm",
+					"Christianisme dafa nangu metitu xel ci texte yu bari (Psaumes yi dañuy firndeel tiitaange, xel-ñaar, ñàkk yaakaar) amul mukk àtte ni ñàkk ngëm",
 					"Julli ak spiritualité mën nañu indi dal bu dëgg, waaye dañuy dalaale ak soin médical — duñu ko wuutu",
 					"Wut ndimbal professionnel (psychologue, psychiatre) ngir dépression, jëf bu responsabilité la jëm ci sa bopp, du mukk wor sa ngëm",
 				],
@@ -4075,7 +4075,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Une tristesse qui persiste plus de deux semaines, une perte d'intérêt pour ce qu'on aimait, des troubles du sommeil ou de l'appétit, un sentiment de vide ou des pensées noires méritent un avis professionnel — pas seulement plus de prière ou de patience. Au Sénégal, la santé mentale reste entourée de tabous, parfois renforcés par l'idée qu'une bonne pratique religieuse suffirait à en venir à bout. Ce n'est pas le cas : c'est une condition médicale qui se soigne.",
-				wo: "Naqar buy sax lu ëpp ñaari semaine, ñàkk bëgg-bëgg ci lu ñu bëgga, jafe-jafe nelaw walla lekk, yëg ne dara amul solo walla xalaat yu ñuul, yelloo nañu xetu professionnel — du julli walla muñ rekk. Ci Sénégal, wéru xel des na ak tabou, yenn saa ñuy dëggal ko ak xalaat ne jëf diine bu baax doy na ci jeexal ko. Loolu dëguwul : feebar la buy faju.",
+				wo: "Naqar buy sax lu ëpp ñaari semaine, ñàkk bëgg-bëgg ci lu ñu bëgga, jafe-jafe nelaw walla lekk, yëg ne dara amul solo walla xalaat yu ñuul, yelloo nañu xetu professionnel — du julli walla muñ rekk. Ci Senegaal, wéru xel des na ak tabou, yenn saa ñuy dëggal ko ak xalaat ne jëf diine bu baax doy na ci jeexal ko. Loolu dëguwul : feebar la buy faju.",
 			},
 			{
 				type: 'heading',
@@ -4118,7 +4118,7 @@ const BASE_ARTICLES: Article[] = [
 		lifeSituations: ['general', 'curious', 'pregnant'],
 		ageRange: 'all',
 		title: 'Grossesse hors mariage : accueillir sans juger',
-		titleWo: 'Gàtt bu suñu séy : nangu amul àtte',
+		titleWo: 'Ëmb bu dul ci séy : nangu te bañ a àtte',
 		description: "Pourquoi le suivi médical d'une grossesse hors mariage ne doit jamais être retardé par peur du jugement.",
 		descriptionWo: "Lu tax topptoo médical gàtt bu suñu séy, warul yeexal ndax ragal àtte.",
 		stage: 'pregnant',
@@ -4130,7 +4130,7 @@ const BASE_ARTICLES: Article[] = [
 		readers: 1390,
 		featured: false,
 		tags: ['Foi', 'Grossesse', 'Stigmatisation', 'Religion'],
-		tagsWo: ['Dëgg-dëgg', 'Gàtt', 'Stigmatisation', 'Dëgg-dëgg'],
+		tagsWo: ['Dëgg-dëgg', 'Ëmb', 'Stigmatisation', 'Dëgg-dëgg'],
 		content: [
 			{
 				type: 'heading',
@@ -4140,7 +4140,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Une grossesse en dehors du mariage est une réalité vécue par de nombreuses femmes au Sénégal, souvent dans la peur du jugement familial, communautaire ou religieux. Cette peur pousse parfois à retarder ou éviter complètement le suivi médical — ce qui met en danger la santé de la mère et du bébé bien plus que la situation elle-même. Aucune tradition religieuse n'enseigne qu'une femme enceinte hors mariage mérite d'être abandonnée à elle-même sur le plan de la santé.",
-				wo: "Gàtt bu suñu séy, dëgg la jigéen yu bari ci Sénégal dund, ci ragal àtte njaboot, communauté walla diine. Ragal bii dafay tax ñu yeexal walla bàyyi topptoo médical — loolu moo gëna am danger ci wéru yaay ji ak doom ji, lu ëpp mbir bi ci boppam. Benn tradition diine jàngalewul ne jigéen ju ëmb suñu séy yelloo na ñu ko bàyyi ci wàllu wér.",
+				wo: "Gàtt bu suñu séy, dëgg la jigéen ñu bari ci Senegaal dund, ci ragal àtte njaboot, communauté walla diine. Ragal bii dafay tax ñu yeexal walla bàyyi topptoo médical — loolu moo gën a am danger ci wéru yaay ji ak doom ji, lu ëpp mbir bi ci boppam. Benn tradition diine jàngalewul ne jigéen ju ëmb suñu séy yelloo na ñu ko bàyyi ci wàllu wér.",
 			},
 			{
 				type: 'heading',
@@ -4157,8 +4157,8 @@ const BASE_ARTICLES: Article[] = [
 				],
 				itemsWo: [
 					'Aar dundu ak wéru yaay ji ak doom ji, priorité diine la, lu mu doon statut matrimonial bi',
-					'Àtte walla fóore nit ku ci jafe-jafe, safaan la ak yërmande traditions diine yépp yu nekk ci Sénégal digal',
-					'Nëbb ak dendal, ñoo gëna am danger ni mbir bi ci boppam — dañuy tere accès ci soins prénataux yu am solo',
+					'Àtte walla fóore nit ku ci jafe-jafe, safaan la ak yërmande traditions diine yépp yu nekk ci Senegaal digal',
+					'Nëbb ak dendal, ñoo gën a am danger ni mbir bi ci boppam — dañuy tere accès ci soins prénataux yu am solo',
 					'Associations ak structures santé yu bari dañuy nangu mbir yii ci sekk te amul àtte',
 				],
 			},
@@ -4170,7 +4170,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Le suivi prénatal (consultations régulières, échographies, bilans) reste indispensable pour la santé de la mère et du bébé, indépendamment du statut matrimonial. De nombreux centres de santé et sages-femmes au Sénégal sont formés à accueillir toutes les situations avec confidentialité. Renoncer au suivi par peur du regard des autres est le vrai risque à éviter.",
-				wo: "Topptoo prénatal (consultations bu sax, échographies, bilans) dafa des am solo ngir wéru yaay ji ak doom ji, du aju ci statut matrimonial bi. Centre de santé ak sage-femme yu bari ci Sénégal dañu leen formé ngir nangu mbir yépp ci sekk. Bàyyi topptoo ndax ragal xool yu ñeneen, mooy dëgg-dëgg danger bi war a moytu.",
+				wo: "Topptoo prénatal (consultations bu sax, échographies, bilans) dafa des am solo ngir wéru yaay ji ak doom ji, du aju ci statut matrimonial bi. Centre de santé ak sage-femme yu bari ci Senegaal dañu leen formé ngir nangu mbir yépp ci sekk. Bàyyi topptoo ndax ragal xool yu ñeneen, mooy dëgg-dëgg danger bi war a moytu.",
 			},
 			{
 				type: 'heading',
@@ -4180,7 +4180,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "❌ Idée reçue : « Une femme enceinte hors mariage ne peut pas être suivie médicalement sans être jugée. »\n✅ Réalité : Les centres de santé et sages-femmes ont l'obligation de te suivre avec professionnalisme et confidentialité, quelle que soit ta situation.\n\n❌ Idée reçue : « Cacher sa grossesse le plus longtemps possible protège de la honte. »\n✅ Réalité : Cacher une grossesse retarde le suivi médical essentiel et peut mettre en danger la santé de la mère et du bébé.\n\n❌ Idée reçue : « Une grossesse hors mariage ferme définitivement toutes les portes, y compris religieuses. »\n✅ Réalité : Toutes les traditions religieuses enseignent le pardon et la miséricorde. Un guide religieux bienveillant peut accompagner sans juger.",
-				wo: "❌ Xalaat bu bawoo fen : « Jigéen ju ëmb suñu séy, mënu ñu ko topptoo médicalement amul àtte. »\n✅ Dëgg : Centre de santé ak sage-femme yi war nañu la topptoo ak xam-xam ak sekk, lu mu doon sa mbir.\n\n❌ Xalaat bu bawoo fen : « Nëbb sa gàtt ba fu mu gëna man, mooy aar la ci kersa. »\n✅ Dëgg : Nëbb gàtt dafay yeexal topptoo médical bu am solo te mën na am danger ci wéru yaay ji ak doom ji.\n\n❌ Xalaat bu bawoo fen : « Gàtt bu suñu séy, dafay tëj bunt yépp, ba ci diine. »\n✅ Dëgg : Traditions diine yépp dañuy jàngale baal ak yërmande. Kilifa diine bu yërëmoo mën na ànd amul àtte.",
+				wo: "❌ Xalaat bu bawoo fen : « Jigéen ju ëmb suñu séy, mënu ñu ko topptoo médicalement amul àtte. »\n✅ Dëgg : Centre de santé ak sage-femme yi war nañu la topptoo ak xam-xam ak sekk, lu mu doon sa mbir.\n\n❌ Xalaat bu bawoo fen : « Nëbb sa ëmb ba fu mu gën a man, mooy aar la ci kersa. »\n✅ Dëgg : Nëbb gàtt dafay yeexal topptoo médical bu am solo te mën na am danger ci wéru yaay ji ak doom ji.\n\n❌ Xalaat bu bawoo fen : « Gàtt bu suñu séy, dafay tëj bunt yépp, ba ci diine. »\n✅ Dëgg : Traditions diine yépp dañuy jàngale baal ak yërmande. Kilifa diine bu yërëmoo mën na ànd amul àtte.",
 			},
 			{
 				type: 'heading',
@@ -4190,7 +4190,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Un centre de santé, une sage-femme ou un médecin peuvent assurer un suivi confidentiel de la grossesse. Certaines associations sénégalaises accompagnent spécifiquement les femmes enceintes en situation difficile (hébergement, soutien matériel, écoute). Si le rejet familial ou communautaire devient une source de danger, l'espace Soutien & écoute de l'application recense des contacts utiles.",
-				wo: "Centre de santé, sage-femme walla dokkeer mën nañu la topptoo sa gàtt ci sekk. Yenn associations sénégalais dañuy ànd ak jigéen ñu ëmb ñu nekk ci jafe-jafe (dëkkuwaay, ndimbal, déglu). Su fóore njaboot walla communauté bi doonee danger, béréb Soutien & écoute bu application bi dafa lim ay contacts yu jariñ.",
+				wo: "Centre de santé, sage-femme walla doktoor mën nañu la topptoo sa ëmb ci sekk. Yenn associations sénégalais dañuy ànd ak jigéen ñu ëmb ñu nekk ci jafe-jafe (dëkkuwaay, ndimbal, déglu). Su fóore njaboot walla communauté bi doonee danger, béréb Soutien & écoute bu application bi dafa lim ay contacts yu jariñ.",
 			},
 			{
 				type: 'warning',
@@ -4200,7 +4200,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'tip',
 				fr: "Le suivi médical de ta grossesse est un droit, pas un privilège réservé aux femmes mariées — n'hésite pas à consulter, quelle que soit ta situation.",
-				wo: "Topptoo médical sa gàtt, droit la, du privilège jigéen ñu séy rekk — bul tiit seeti, lu mu doon sa mbir.",
+				wo: "Topptoo médical sa ëmb, droit la, du privilège jigéen ñu séy rekk — bul tiit seeti, lu mu doon sa mbir.",
 			},
 		],
 	},
@@ -4235,7 +4235,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Vivre avec le VIH reste entouré de stigmatisation au Sénégal, parfois renforcée par l'idée que la séropositivité serait une punition divine. Aucune tradition religieuse n'enseigne cela. Aujourd'hui, avec un traitement antirétroviral bien suivi, une personne séropositive peut vivre une vie longue et en bonne santé, et une charge virale indétectable élimine le risque de transmission sexuelle (I=I, indétectable = intransmissible).",
-				wo: "Dundu ak VIH, des na ak stigma ci Sénégal, yenn saa ñuy dëggal ko ak xalaat ne séropositivité mbugal mu Yàlla la. Benn tradition diine jàngalewul loolu. Tey ak traitement antirétroviral bu sax, nit ku séropositif mën na dund lu yàgg te wér, te charge virale bu indétectable dafay bàyyi risque de transmission sexuelle (I=I, indétectable = intransmissible).",
+				wo: "Dundu ak VIH, des na ak stigma ci Senegaal, yenn saa ñuy dëggal ko ak xalaat ne séropositivité mbugal mu Yàlla la. Benn tradition diine jàngalewul loolu. Tey ak traitement antirétroviral bu sax, nit ku séropositif mën na dund lu yàgg te wér, te charge virale bu indétectable dafay bàyyi risque de transmission sexuelle (I=I, indétectable = intransmissible).",
 			},
 			{
 				type: 'heading',
@@ -4252,7 +4252,7 @@ const BASE_ARTICLES: Article[] = [
 				],
 				itemsWo: [
 					"Ci lislaam, feebar du mukk mbugal automatique — Yonent bi dafa digal ci leer ñu wut garab ngir feebar bu nekk",
-					"Christianisme dafay jàngale ne mettit du mbugal kenn, te dafay woo ñu nangu ak faju feebar yi, du fóore leen",
+					"Christianisme dafay jàngale ne metit du mbugal kenn, te dafay woo ñu nangu ak faju feebar yi, du fóore leen",
 					"Sekk médical dafay aar confidentialité statut sérologique bi — kenn du war a ko wax ci communautéam",
 					"Jël sa faju bés bu nekk, jëf bu responsabilité la jëm ci sa bopp, dëggu na ak jëf diine bu nekk",
 				],
@@ -4285,12 +4285,12 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Les centres de dépistage volontaire et les structures de prise en charge du VIH au Sénégal garantissent la confidentialité. Un guide religieux formé sur ces questions peut offrir un soutien spirituel sans jugement — certains sont d'ailleurs des alliés actifs dans la lutte contre la stigmatisation. La carte des centres de santé de l'application peut t'aider à trouver une structure de dépistage près de chez toi.",
-				wo: "Centres dépistage volontaire ak structures prise en charge VIH ci Sénégal dañuy garanti sekk. Kilifa diine bu formé ci laaj yii mën na jox ndimbal spirituel amul àtte — yenn dañuy allié actif ci xeex stigmatisation. Carte des centres de santé bu application bi mën na la dimbali gis structure dépistage jege sa kër.",
+				wo: "Centres dépistage volontaire ak structures prise en charge VIH ci Senegaal dañuy garanti sekk. Kilifa diine bu formé ci laaj yii mën na jox ndimbal spirituel amul àtte — yenn dañuy allié actif ci xeex stigmatisation. Carte des centres de santé bu application bi mën na la dimbali gis structure dépistage jege sa kër.",
 			},
 			{
 				type: 'warning',
 				fr: "Cette page donne des repères généraux. Pour un accompagnement médical personnalisé (dépistage, traitement, suivi de grossesse), un centre de santé spécialisé reste le bon interlocuteur.",
-				wo: "Xët wii ay repères yu yaatu la joxe. Ngir ndimbal médical jëm ci yow (dépistage, faju, topptoo gàtt), centre de santé spécialisé mooy bon interlocuteur.",
+				wo: "Xët wii ay repères yu yaatu la joxe. Ngir ndimbal médical jëm ci yow (dépistage, faju, topptoo ëmb), centre de santé spécialisé mooy bon interlocuteur.",
 			},
 			{
 				type: 'tip',
@@ -4346,7 +4346,7 @@ const BASE_ARTICLES: Article[] = [
 					"La vaccination complète le dépistage régulier (frottis), elle ne le remplace pas",
 				],
 				itemsWo: [
-					"Vaccin HPV dafay aar ci souches yu njëkk yu virus biy waraale cancer col utérus, benn ci cancer yu gëna am ci jigéen ci Sénégal",
+					"Vaccin HPV dafay aar ci souches yu njëkk yu virus biy waraale cancer col utérus, benn ci cancer yu gën a am ci jigéen ci Senegaal",
 					"Ñu ngi ko digal janq yi (ak ba tey góor yi) balaa njëkku dundu sexuel, li ëpp diggante 9 ak 14 at, ngir aar bu mat",
 					"Benn étude bu wóor firndeelul jokkoo diggante vaccin bii ak infertilité — rumeur bu ñu démenti bu baax ci autorités sanitaires internationales",
 					"Vaccination dafay dalaale dépistage bu sax (frottis), du ko wuutu",
@@ -4370,7 +4370,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "❌ Idée reçue : « Le vaccin HPV rend stérile. »\n✅ Réalité : Aucune étude scientifique sérieuse ne confirme cela. C'est une rumeur largement démentie par l'OMS et les autorités sanitaires du monde entier.\n\n❌ Idée reçue : « La vaccination est interdite en islam ou dans le christianisme. »\n✅ Réalité : De nombreuses autorités religieuses des deux traditions ont explicitement soutenu la vaccination comme un acte de préservation de la vie.\n\n❌ Idée reçue : « Si ma fille n'a pas encore de rapports sexuels, elle n'a pas besoin du vaccin HPV. »\n✅ Réalité : C'est justement avant le début de la vie sexuelle que le vaccin est le plus efficace — c'est pour cela qu'il est recommandé tôt, entre 9 et 14 ans.",
-				wo: "❌ Xalaat bu bawoo fen : « Vaccin HPV dafay tax stérile. »\n✅ Dëgg : Benn étude scientifique bu wóor firndeelul loolu. Rumeur bu OMS ak autorités sanitaires àdduna bi démenti bu baax.\n\n❌ Xalaat bu bawoo fen : « Vaccination tere na ci lislaam walla ci christianisme. »\n✅ Dëgg : Autorités diine yu bari yu ñaari traditions yi wóolu nañu vaccination ni jëf ngir aar dund.\n\n❌ Xalaat bu bawoo fen : « Su sama janq amagul jëfu sexuel, soxlawu ko vaccin HPV. »\n✅ Dëgg : Balaa njëkku dundu sexuel, moo gëna am efficacité vaccin bi — loolu tax ñu koy digal gaaw, diggante 9 ak 14 at.",
+				wo: "❌ Xalaat bu bawoo fen : « Vaccin HPV dafay tax stérile. »\n✅ Dëgg : Benn étude scientifique bu wóor firndeelul loolu. Rumeur bu OMS ak autorités sanitaires àdduna bi démenti bu baax.\n\n❌ Xalaat bu bawoo fen : « Vaccination tere na ci lislaam walla ci christianisme. »\n✅ Dëgg : Autorités diine yu bari yu ñaari traditions yi wóolu nañu vaccination ni jëf ngir aar dund.\n\n❌ Xalaat bu bawoo fen : « Su sama janq amagul jëfu sexuel, soxlawu ko vaccin HPV. »\n✅ Dëgg : Balaa njëkku dundu sexuel, moo gën a am efficacité vaccin bi — loolu tax ñu koy digal gaaw, diggante 9 ak 14 at.",
 			},
 			{
 				type: 'heading',
@@ -4380,7 +4380,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Les centres de santé et postes de santé du Sénégal proposent la vaccination HPV dans le cadre du programme national. Un professionnel de santé peut répondre à toutes tes questions sur la sécurité et l'efficacité du vaccin. Si un doute religieux persiste, un imam ou un pasteur formé sur les questions de santé publique peut confirmer qu'aucun texte ne s'y oppose.",
-				wo: "Centre de santé ak poste de santé bu Sénégal dañuy jox vaccination HPV ci programme national bi. Professionnel santé mën na tontu say laaj yépp ci sécurité ak efficacité vaccin bi. Su doute diine bi sax, imam walla pasteur bu formé ci laaj santé publique mën na firndeel ne benn texte safaanul ko.",
+				wo: "Centre de santé ak poste de santé bu Senegaal dañuy jox vaccination HPV ci programme national bi. Professionnel santé mën na tontu say laaj yépp ci sécurité ak efficacité vaccin bi. Su doute diine bi sax, imam walla pasteur bu formé ci laaj santé publique mën na firndeel ne benn texte safaanul ko.",
 			},
 			{
 				type: 'warning',
@@ -4415,7 +4415,7 @@ const BASE_ARTICLES: Article[] = [
 		readers: 1040,
 		featured: false,
 		tags: ['Islam', 'Foi', 'Infertilité', 'PMA', 'Adoption'],
-		tagsWo: ['Islam', 'Dëgg-dëgg', 'Ñàkk doom', 'PMA', 'Adoption'],
+		tagsWo: ['Islam', 'Dëgg-dëgg', 'Ëmb bu yeex (infertilité)', 'PMA', 'Adoption'],
 		content: [
 			{
 				type: 'heading',
@@ -4425,7 +4425,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "L'infertilité touche environ un couple sur six, hommes et femmes confondus, et l'islam encourage explicitement la recherche de solutions médicales (« À chaque maladie son remède »). Ce n'est jamais une punition ni la faute d'une seule personne du couple — les causes se répartissent presque également entre hommes et femmes.",
-				wo: "Ñàkk doom dafay laal ci benn sëy ci juróom-benn, góor ak jigéen ñoo bokk, te lislaam dafa digal ci leer ñu wut solutions médicales (« Feebar bu nekk ak garabam »). Du mukk mbugal walla njumte benn ci sëy bi rekk — cause yi dañuy tasaaroo diggante góor ak jigéen.",
+				wo: "Ñàkk doom dafay laal ci benn séy ci juróom-benn, góor ak jigéen ñoo bokk, te lislaam dafa digal ci leer ñu wut solutions médicales (« Feebar bu nekk ak garabam »). Du mukk mbugal walla njuumte benn ci séy bi rekk — cause yi dañuy tasaaroo diggante góor ak jigéen.",
 			},
 			{
 				type: 'heading',
@@ -4441,8 +4441,8 @@ const BASE_ARTICLES: Article[] = [
 					"L'adoption (kafala) est encouragée comme acte de bienfaisance, mais avec une particularité : l'enfant adopté garde son nom de famille d'origine et n'hérite pas automatiquement, une distinction propre au droit musulman",
 				],
 				itemsWo: [
-					"FIV ak insémination artificielle, autorités musulman dañu leen gën a nangu su jëfandikoo gamètes (ovule ak spermatozoïde) sëy yu takk yi rekk",
-					"Jëfandikoo donneur bu biti sëy bi (don sperme, ovocytes), yenn ëpp écoles dañu ci safaan, ndax dafay dugal filiation bu biti mariage",
+					"FIV ak insémination artificielle, autorités musulman dañu leen gën a nangu su jëfandikoo gamètes (ovule ak spermatozoïde) séy yu takk yi rekk",
+					"Jëfandikoo donneur bu biti séy bi (don sperme, ovocytes), yenn ëpp écoles dañu ci safaan, ndax dafay dugal filiation bu biti mariage",
 					"Gestation pour autrui (mère porteuse) sax werante la te ëpp sëriñ yi dañu ko deconseiller",
 					"Adoption (kafala) ñu ngi ko digal ni jëf bu baax, waaye am na particularité : doom bu ñu adopter dafay des ak turam bu njëkk te heriter automatiquement du ko, distinction bu droit musulman bokk",
 				],
@@ -4465,7 +4465,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "❌ Idée reçue : « L'infertilité est toujours la faute de la femme. »\n✅ Réalité : Les causes se répartissent presque également entre les deux partenaires (35-40% chacun) et 20-30% sont mixtes ou inexpliquées.\n\n❌ Idée reçue : « La PMA est totalement interdite en islam. »\n✅ Réalité : La FIV et l'insémination sont généralement admises quand elles utilisent les gamètes du couple marié, sans donneur extérieur.\n\n❌ Idée reçue : « Adopter un enfant en islam revient exactement au même que d'avoir un enfant biologique sur le plan légal. »\n✅ Réalité : L'adoption (kafala) est encouragée, mais l'enfant garde son nom d'origine et les règles d'héritage diffèrent — un imam peut expliquer ces spécificités en détail.",
-				wo: "❌ Xalaat bu bawoo fen : « Ñàkk doom, njumte jigéen la saa yépp. »\n✅ Dëgg : Cause yi dañuy tasaaroo ci ñaari moroom yi (35-40% ku nekk) te 20-30% mixte walla ñu xamul.\n\n❌ Xalaat bu bawoo fen : « PMA tere na bu wóor ci lislaam. »\n✅ Dëgg : FIV ak insémination, ñu ngi leen gën a nangu su jëfandikoo gamètes sëy yu takk yi, amul donneur biti.\n\n❌ Xalaat bu bawoo fen : « Adopter doom ci lislaam, mel na ni am doom biologique ci wàllu yoon. »\n✅ Dëgg : Adoption (kafala) ñu ngi ko digal, waaye doom bi dafay des ak turam bu njëkk te dogal héritage yi dañuy wuute — imam mën na leeral particularités yii bu wóor.",
+				wo: "❌ Xalaat bu bawoo fen : « Ñàkk doom, njuumte jigéen la saa yépp. »\n✅ Dëgg : Cause yi dañuy tasaaroo ci ñaari moroom yi (35-40% ku nekk) te 20-30% mixte walla ñu xamul.\n\n❌ Xalaat bu bawoo fen : « PMA tere na bu wóor ci lislaam. »\n✅ Dëgg : FIV ak insémination, ñu ngi leen gën a nangu su jëfandikoo gamètes séy yu takk yi, amul donneur biti.\n\n❌ Xalaat bu bawoo fen : « Adopter doom ci lislaam, mel na ni am doom biologique ci wàllu yoon. »\n✅ Dëgg : Adoption (kafala) ñu ngi ko digal, waaye doom bi dafay des ak turam bu njëkk te dogal héritage yi dañuy wuute — imam mën na leeral particularités yii bu wóor.",
 			},
 			{
 				type: 'heading',
@@ -4510,7 +4510,7 @@ const BASE_ARTICLES: Article[] = [
 		readers: 910,
 		featured: false,
 		tags: ['Christianisme', 'Foi', 'Infertilité', 'PMA', 'Adoption'],
-		tagsWo: ['Christianisme', 'Dëgg-dëgg', 'Ñàkk doom', 'PMA', 'Adoption'],
+		tagsWo: ['Christianisme', 'Dëgg-dëgg', 'Ëmb bu yeex (infertilité)', 'PMA', 'Adoption'],
 		content: [
 			{
 				type: 'heading',
@@ -4520,7 +4520,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "L'infertilité touche environ un couple sur six, et le christianisme reconnaît cette épreuve avec compassion — sans jamais l'assimiler à une punition divine. Les positions sur les traitements de fertilité varient toutefois selon les Églises : il est utile de connaître ces nuances pour avancer en accord avec ta conscience.",
-				wo: "Ñàkk doom dafay laal ci benn sëy ci juróom-benn, te christianisme dafa nangu nattu bii ak yërmande — amul mukk mbugal mu Yàlla. Positions ci faju fertilité dañuy wuute ci Églises yi : am na njariñ nga xam nuance yii ngir dox ci sa conscience.",
+				wo: "Ñàkk doom dafay laal ci benn séy ci juróom-benn, te christianisme dafa nangu nattu bii ak yërmande — amul mukk mbugal mu Yàlla. Positions ci faju fertilité dañuy wuute ci Églises yi : am na njariñ nga xam nuance yii ngir dox ci sa conscience.",
 			},
 			{
 				type: 'heading',
@@ -4537,8 +4537,8 @@ const BASE_ARTICLES: Article[] = [
 				],
 				itemsWo: [
 					"Église catholique am na réserves ci FIV, sunu ngir bu ëmb destruction embryons, waaye dafay jàppale bu réy faju médical ñàkk doom ci yeneen yoon",
-					"Ëpp Églises protestantes ak évangéliques dañuy nangu PMA ci biir sëy bi takk, ak gamètes ñaari moroom yi",
-					"Jëfandikoo don gamètes bu biti sëy bi, werante la ci ëpp traditions chrétien — accompagnateur spirituel mën na dimbali ci ko xalaat",
+					"Ëpp Églises protestantes ak évangéliques dañuy nangu PMA ci biir séy bi takk, ak gamètes ñaari moroom yi",
+					"Jëfandikoo don gamètes bu biti séy bi, werante la ci ëpp traditions chrétien — accompagnateur spirituel mën na dimbali ci ko xalaat",
 					"Adoption ñu ngi ko digal bu yaatu ci Églises yépp ni yoon bu mat ngir doon waajur, amul hiérarchie ak filiation biologique",
 				],
 			},
@@ -4550,7 +4550,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "L'infertilité s'accompagne souvent d'un deuil silencieux, aggravé par la pression sociale à avoir des enfants. Aucune Église n'enseigne que la valeur d'une femme ou d'un couple dépend de sa fécondité. Les communautés paroissiales peuvent offrir un vrai espace d'écoute, et un accompagnement psychologique en complément reste précieux.",
-				wo: "Ñàkk doom dafay ànd ak njumte bu suuf sekk, pression social buy am doom di ko yokku. Benn Église jàngalewul ne njariñu jigéen walla sëy aju ci fertilité. Communautés paroisse mën nañu jox barab bu wóor ngir déglu, te ndimbal psychologique buy dalaale, am na solo.",
+				wo: "Ñàkk doom dafay ànd ak njuumte bu suuf sekk, pression social buy am doom di ko yokku. Benn Église jàngalewul ne njariñu jigéen walla séy aju ci fertilité. Communautés paroisse mën nañu jox barab bu wóor ngir déglu, te ndimbal psychologique buy dalaale, am na solo.",
 			},
 			{
 				type: 'heading',
@@ -4560,7 +4560,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "❌ Idée reçue : « L'infertilité est une punition divine pour un péché. »\n✅ Réalité : Les Églises enseignent que la maladie ou l'infertilité n'est jamais une punition individuelle. C'est une condition médicale du couple.\n\n❌ Idée reçue : « Toutes les Églises interdisent la PMA. »\n✅ Réalité : Les positions varient — la plupart des Églises protestantes l'acceptent au sein du couple, tandis que l'Église catholique privilégie d'autres approches médicales tout en encourageant le soin.\n\n❌ Idée reçue : « L'adoption est une solution de second choix, moins légitime qu'un enfant biologique. »\n✅ Réalité : Toutes les traditions chrétiennes considèrent l'adoption comme un chemin de parentalité à part entière et un acte d'amour profond.",
-				wo: "❌ Xalaat bu bawoo fen : « Ñàkk doom, mbugal mu Yàlla la ngir bàkkaar. »\n✅ Dëgg : Églises yi dañuy jàngale ne feebar walla ñàkk doom, du mukk mbugal kenn. Condition médical sëy bi la.\n\n❌ Xalaat bu bawoo fen : « Églises yépp dañuy tere PMA. »\n✅ Dëgg : Positions yi dañuy wuute — ëpp Églises protestantes dañu ko nangu ci sëy bi, Église catholique moom dafay gën a bëgg yeneen approches médicales waaye dafay jàppale faju.\n\n❌ Xalaat bu bawoo fen : « Adoption, solution bu ñaareel la, gëna néew légitimité ni doom biologique. »\n✅ Dëgg : Traditions chrétien yépp dañuy jàppe adoption ni yoon bu mat ngir doon waajur ak jëf mbëggeel bu xóot.",
+				wo: "❌ Xalaat bu bawoo fen : « Ñàkk doom, mbugal mu Yàlla la ngir bàkkaar. »\n✅ Dëgg : Églises yi dañuy jàngale ne feebar walla ñàkk doom, du mukk mbugal kenn. Condition médical séy bi la.\n\n❌ Xalaat bu bawoo fen : « Églises yépp dañuy tere PMA. »\n✅ Dëgg : Positions yi dañuy wuute — ëpp Églises protestantes dañu ko nangu ci séy bi, Église catholique moom dafay gën a bëgg yeneen approches médicales waaye dafay jàppale faju.\n\n❌ Xalaat bu bawoo fen : « Adoption, solution bu ñaareel la, gën a néew légitimité ni doom biologique. »\n✅ Dëgg : Traditions chrétien yépp dañuy jàppe adoption ni yoon bu mat ngir doon waajur ak jëf mbëggeel bu xóot.",
 			},
 			{
 				type: 'heading',
@@ -4580,7 +4580,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'tip',
 				fr: "Un bilan de fertilité se fait à deux — près de la moitié des causes d'infertilité concernent l'homme, ne néglige pas cet examen dans le couple.",
-				wo: "Bilan fertilité, ci ñaar lañu ko def — ci simili genn ci cause ñàkk doom, góor gi lay laal, bul jàppale examen bii ci sëy bi.",
+				wo: "Bilan fertilité, ci ñaar lañu ko def — ci simili genn ci cause ñàkk doom, góor gi lay laal, bul jàppale examen bii ci séy bi.",
 			},
 		],
 	},
@@ -4593,7 +4593,7 @@ const BASE_ARTICLES: Article[] = [
 		lifeSituations: ['general', 'curious'],
 		ageRange: 'all',
 		title: 'Circoncision masculine : religion et santé',
-		titleWo: 'Xaraf góor : diine ak wér',
+		titleWo: 'Xaraf góor : diine ak wér-gu-yaram',
 		description: "Pourquoi la circoncision masculine, contrairement à l'excision, a un fondement religieux et des bénéfices de santé documentés.",
 		descriptionWo: "Lu tax xaraf góor, safaan xaraf jigéen, am fondement diine ak njariñ wér ñu xam.",
 		stage: 'young',
@@ -4605,7 +4605,7 @@ const BASE_ARTICLES: Article[] = [
 		readers: 1080,
 		featured: false,
 		tags: ['Foi', 'Circoncision', 'Santé', 'Religion'],
-		tagsWo: ['Dëgg-dëgg', 'Xaraf góor', 'Wér', 'Dëgg-dëgg'],
+		tagsWo: ['Dëgg-dëgg', 'Xaraf góor', 'Wér-gu-yaram', 'Dëgg-dëgg'],
 		content: [
 			{
 				type: 'heading',
@@ -4645,7 +4645,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Les complications de la circoncision surviennent presque toujours lorsqu'elle est pratiquée dans de mauvaises conditions d'hygiène, par une personne non formée. Il est important qu'elle soit réalisée par un professionnel de santé, avec du matériel stérile et une gestion adaptée de la douleur, notamment pour les nourrissons et jeunes enfants.",
-				wo: "Complications xaraf góor, dañuy am ci ëpp saa bu ñu ko def ci hygiène bu bon, ak nit ku formewul. Am na njariñ ñu ko def ak professionnel santé, ak matériel stérile ak gestion mettit bu jëm, sunu ngir xale bu ndaw yi.",
+				wo: "Complications xaraf góor, dañuy am ci ëpp saa bu ñu ko def ci hygiène bu bon, ak nit ku formewul. Am na njariñ ñu ko def ak professionnel santé, ak matériel stérile ak gestion metit bu jëm, sunu ngir xale bu ndaw yi.",
 			},
 			{
 				type: 'heading',
@@ -4655,7 +4655,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "❌ Idée reçue : « La circoncision, comme l'excision, est une mutilation sans fondement. »\n✅ Réalité : Contrairement à l'excision, la circoncision masculine a un fondement religieux reconnu et des bénéfices de santé documentés scientifiquement (réduction du risque VIH et de certaines infections).\n\n❌ Idée reçue : « La circoncision réduit le plaisir sexuel de l'homme. »\n✅ Réalité : Aucune étude scientifique sérieuse n'a démontré d'impact négatif significatif sur la fonction sexuelle.\n\n❌ Idée reçue : « Peu importe où et comment elle est pratiquée, l'essentiel est de la faire. »\n✅ Réalité : Les conditions d'hygiène et la compétence de la personne qui la pratique sont essentielles pour éviter les complications — un centre de santé est toujours préférable à une pratique traditionnelle non médicalisée.",
-				wo: "❌ Xalaat bu bawoo fen : « Xaraf góor, ni xaraf jigéen, mutilation bu amul fondement la. »\n✅ Dëgg : Safaan xaraf jigéen, xaraf góor am na fondement diine ñu xam ak njariñ wér ñu firndeel ci science (wàññi risque VIH ak yenn infections).\n\n❌ Xalaat bu bawoo fen : « Xaraf góor dafay wàññi neexu góor gi. »\n✅ Dëgg : Benn étude scientifique bu wóor firndeelul impact négatif bu am solo ci fonction sexuel.\n\n❌ Xalaat bu bawoo fen : « Fu ñu ko def ak nan ñu ko def, li am solo mooy def ko. »\n✅ Dëgg : Conditions hygiène ak compétence nit ku ko def, am nañu solo ngir moytu complications — centre de santé moo gëna baax lu ëpp coutume traditionnelle bu médicaliséwul.",
+				wo: "❌ Xalaat bu bawoo fen : « Xaraf góor, ni xaraf jigéen, mutilation bu amul fondement la. »\n✅ Dëgg : Safaan xaraf jigéen, xaraf góor am na fondement diine ñu xam ak njariñ wér ñu firndeel ci science (wàññi risque VIH ak yenn infections).\n\n❌ Xalaat bu bawoo fen : « Xaraf góor dafay wàññi neexu góor gi. »\n✅ Dëgg : Benn étude scientifique bu wóor firndeelul impact négatif bu am solo ci fonction sexuel.\n\n❌ Xalaat bu bawoo fen : « Fu ñu ko def ak nan ñu ko def, li am solo mooy def ko. »\n✅ Dëgg : Conditions hygiène ak compétence nit ku ko def, am nañu solo ngir moytu complications — centre de santé moo gën a baax lu ëpp coutume traditionnelle bu médicaliséwul.",
 			},
 			{
 				type: 'heading',
@@ -4665,12 +4665,12 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Les centres de santé et hôpitaux proposent la circoncision dans de bonnes conditions médicales, souvent à un coût accessible ou gratuit lors de campagnes de santé publique. Un professionnel de santé peut répondre à toutes tes questions sur le moment le plus adapté et les précautions à prendre.",
-				wo: "Centre de santé ak hôpital dañuy jox xaraf góor ci conditions médical yu baax, li ëpp ci coût bu yombo walla amul fay ci campagnes santé publique. Professionnel santé mën na tontu say laaj yépp ci waxtu bu gëna jëm ak précautions yu war a jël.",
+				wo: "Centre de santé ak hôpital dañuy jox xaraf góor ci conditions médical yu baax, li ëpp ci coût bu yombo walla amul fay ci campagnes santé publique. Professionnel santé mën na tontu say laaj yépp ci waxtu bu gën a jëm ak précautions yu war a jël.",
 			},
 			{
 				type: 'warning',
 				fr: 'Cette page donne des repères généraux. Pour toute décision concernant un enfant, un professionnel de santé peut conseiller sur le moment et les conditions les plus sûrs.',
-				wo: 'Xët wii ay repères yu yaatu la joxe. Ngir dogal bu aju ci xale, professionnel de santé mën na la digal ci waxtu ak conditions yu gëna wér.',
+				wo: 'Xët wii ay repères yu yaatu la joxe. Ngir dogal bu aju ci xale, professionnel de santé mën na la digal ci waxtu ak conditions yu gën a wér.',
 			},
 			{
 				type: 'tip',
@@ -4710,7 +4710,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "La polygamie est autorisée en islam sous conditions (jusqu'à quatre épouses, avec l'obligation d'équité entre elles) et reste une réalité fréquente dans de nombreuses familles au Sénégal. Au-delà du débat théologique, certains aspects de santé — physique et mentale — méritent une attention particulière dans ce contexte familial spécifique.",
-				wo: "Polygamie, lislaam yamal na ko ak conditions (ba ñeenti jabar, ak obligation équité diggante ñoom) te dëgg buy am la ci njaboot yu bari ci Sénégal. Lu weesu werante théologique, yenn aspects wér — physique ak mentale — yelloo nañu attention bu jëm ci contexte njaboot bii.",
+				wo: "Polygamie, lislaam yamal na ko ak conditions (ba ñeenti jabar, ak obligation équité diggante ñoom) te dëgg buy am la ci njaboot yu bari ci Senegaal. Lu weesu werante théologique, yenn aspects wér — physique ak mentale — yelloo nañu attention bu jëm ci contexte njaboot bii.",
 			},
 			{
 				type: 'heading',
@@ -4728,7 +4728,7 @@ const BASE_ARTICLES: Article[] = [
 				itemsWo: [
 					"Dépistage bu sax IST, ñu ngi ko digal jabar yépp yu benn njaboot, ci moytu, amul accusation jëm ci kenn",
 					"Yaram mental ak émotionnel (kiñaan, yëg ne amul égalité, gestion waxtu ak alal) dëgg buy am la yelloo nañu ñu ko nangu, du wàññi ko",
-					"Équité Coran digal, dafa aju ci waxtu, dëkkuwaay ak alal — wàññiwul jafe-jafe émotionnel jigéen yu bari yu coépouses di dund",
+					"Équité Coran digal, dafa aju ci waxtu, dëkkuwaay ak alal — wàññiwul jafe-jafe émotionnel jigéen ñu bari yu coépouses di dund",
 					"Jabar bu nekk am na droit topptoo gynécologique ak contraception jëm ci moom rekk, du aju ci tànn yeneen jabar yu njaboot bi",
 				],
 			},
@@ -4750,7 +4750,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "❌ Idée reçue : « Dans un foyer polygame, la santé sexuelle de chaque épouse ne concerne qu'elle-même. »\n✅ Réalité : Le dépistage des IST concerne l'ensemble du foyer par précaution sanitaire, sans jugement — c'est une question de santé collective, pas de confiance individuelle.\n\n❌ Idée reçue : « Une femme pieuse ne devrait jamais ressentir de jalousie ou de mal-être dans un mariage polygame. »\n✅ Réalité : Ces sentiments sont humains et fréquents. Les reconnaître et en parler n'est pas un manque de foi.\n\n❌ Idée reçue : « L'équité entre épouses ne concerne que l'argent et le logement. »\n✅ Réalité : Le Coran insiste sur l'équité matérielle, mais le bien-être émotionnel de chaque épouse mérite aussi attention, dans le dialogue du couple.",
-				wo: "❌ Xalaat bu bawoo fen : « Ci njaboot polygame, wér sexuel jabar bu nekk, moom rekk la aju. »\n✅ Dëgg : Dépistage IST, njaboot bi yépp la aju ci moytu sanitaire, amul àtte — laaj wér collectif la, du kóolute individuel.\n\n❌ Xalaat bu bawoo fen : « Jigéen ju ragal Yàlla, warul mukk yëg kiñaan walla ñàkk dal ci mariage polygame. »\n✅ Dëgg : Xalaat yii, yaram nit lañu te dañuy am. Ñu leen nangu te wax leen, du ñàkk ngëm.\n\n❌ Xalaat bu bawoo fen : « Équité diggante jabar yi, xaalis ak dëkkuwaay rekk la aju. »\n✅ Dëgg : Coran bi dafay firndeel équité matérielle, waaye jàmmu émotionnel jabar bu nekk yelloo na itam attention, ci waxtaan sëy bi.",
+				wo: "❌ Xalaat bu bawoo fen : « Ci njaboot polygame, wér sexuel jabar bu nekk, moom rekk la aju. »\n✅ Dëgg : Dépistage IST, njaboot bi yépp la aju ci moytu sanitaire, amul àtte — laaj wér collectif la, du kóolute individuel.\n\n❌ Xalaat bu bawoo fen : « Jigéen ju ragal Yàlla, warul mukk yëg kiñaan walla ñàkk dal ci mariage polygame. »\n✅ Dëgg : Xalaat yii, yaram nit lañu te dañuy am. Ñu leen nangu te wax leen, du ñàkk ngëm.\n\n❌ Xalaat bu bawoo fen : « Équité diggante jabar yi, xaalis ak dëkkuwaay rekk la aju. »\n✅ Dëgg : Coran bi dafay firndeel équité matérielle, waaye jàmmu émotionnel jabar bu nekk yelloo na itam attention, ci waxtaan séy bi.",
 			},
 			{
 				type: 'heading',
@@ -4760,7 +4760,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Un centre de santé ou une sage-femme peuvent assurer un suivi gynécologique confidentiel pour chaque épouse. Pour la dimension émotionnelle, une bajenu gox, un professionnel de santé mentale, ou un imam formé aux questions de couple peuvent offrir une écoute utile.",
-				wo: "Centre de santé walla sage-femme mën nañu topptoo gynécologique bu sekk ngir jabar bu nekk. Ngir wàllu émotionnel, bajenu gox, professionnel santé mentale, walla imam bu formé ci laaj sëy mën nañu jox déglu bu jariñ.",
+				wo: "Centre de santé walla sage-femme mën nañu topptoo gynécologique bu sekk ngir jabar bu nekk. Ngir wàllu émotionnel, bajenu gox, professionnel santé mentale, walla imam bu formé ci laaj séy mën nañu jox déglu bu jariñ.",
 			},
 			{
 				type: 'warning',
@@ -4821,10 +4821,10 @@ const BASE_ARTICLES: Article[] = [
 					"Une fille qui comprend son corps à l'avance sera mieux armée pour repérer un problème de santé (douleurs anormales, cycles très irréguliers) et en parler",
 				],
 				itemsWo: [
-					"Règles yi, siin wér bu baax lañu, du feebar walla kersa — ko leeral balaa mu am, dafay moytu naqar bu bari",
+					"Règles yi, màndarga wér bu baax lañu, du feebar walla kersa — ko leeral balaa mu am, dafay moytu naqar bu bari",
 					"Yombalug julli ak koor ci diirub règles, yombalug bu yërëmoo la, du mbugal walla exclusion",
 					"Yaram wuy soppiku (sino, silhouette), yelloo na ñu ko leeral ak baat yu yombo te yu dal, amul dramatisation",
-					"Janq bu xam sa yaram balaa mu am, dafay gën a xam wone problème wér (mettit yu bon, cycle yu amul ndëkk) te ko wax",
+					"Janq bu xam sa yaram balaa mu am, dafay gën a xam wone problème wér (metit yu bon, cycle yu amul ndëkk) te ko wax",
 				],
 			},
 			{
@@ -4835,7 +4835,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Beaucoup de mères ou de tantes n'ont elles-mêmes reçu aucune explication avant leurs premières règles, ce qui peut rendre la transmission difficile. Il n'y a pas besoin d'être experte : dire simplement la vérité, avec bienveillance, et orienter vers une sage-femme ou un centre de santé pour les questions plus techniques, est amplement suffisant. Une bajenu gox ou une tante de confiance peut aussi relayer ces informations si le dialogue est difficile en famille directe.",
-				wo: "Yaay walla bajjan yu bari amuñu leen ci seen boppam benn leeral balaa seen njëkku règles, loolu mën na tax jottali jafee. Soxlawuloo doon experte : wax dëgg ci yombo, ak yërmande, te jubbanti ci sage-femme walla centre de santé ngir laaj yu gëna technique, doy na. Bajenu gox walla bajjan bu la wóor mën na itam jottali xibaar yii su waxtaan jafee ci njaboot direct.",
+				wo: "Yaay walla bajjan yu bari amuñu leen ci seen boppam benn leeral balaa seen njëkku règles, loolu mën na tax jottali jafee. Soxlawuloo doon experte : wax dëgg ci yombo, ak yërmande, te jubbanti ci sage-femme walla centre de santé ngir laaj yu gën a technique, doy na. Bajenu gox walla bajjan bu la wóor mën na itam jottali xibaar yii su waxtaan jafee ci njaboot direct.",
 			},
 			{
 				type: 'heading',
@@ -4845,7 +4845,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "❌ Idée reçue : « Il vaut mieux ne rien dire à l'avance, la fille comprendra bien assez tôt. »\n✅ Réalité : Une fille informée à l'avance vit ses premières règles avec beaucoup moins de peur et de confusion.\n\n❌ Idée reçue : « Parler de puberté avec sa fille est indécent en islam. »\n✅ Réalité : Transmettre des connaissances utiles à la santé de sa fille est une responsabilité parentale reconnue, pas un manque de pudeur.\n\n❌ Idée reçue : « Une fille qui a ses premières règles doit immédiatement se couvrir totalement et cesser toute activité normale. »\n✅ Réalité : Seules la prière et le jeûne sont concernés par les dispenses liées aux règles — la vie quotidienne, l'école, les activités continuent normalement.",
-				wo: "❌ Xalaat bu bawoo fen : « Moo gëna baax bu wax dara balaa mu am, janq bi dina xam ba mu war. »\n✅ Dëgg : Janq bu ñu leeral balaa mu am, dafay dund njëkku règles ak néew ragal ak confusion.\n\n❌ Xalaat bu bawoo fen : « Wax puberté ak sa janq, indécent la ci lislaam. »\n✅ Dëgg : Jottali xam-xam yu jariñ wéru sa janq, responsabilité waajur la ñu nangu, du ñàkk kersa.\n\n❌ Xalaat bu bawoo fen : « Janq bu am njëkku règles war na ci saa si sol lépp te taxaw yëngu-yëngu normal yépp. »\n✅ Dëgg : Julli ak koor rekk lañu aju ci yombalug règles yi — dund bu bés bu nekk, école bi, yëngu-yëngu yi dañuy sax normal.",
+				wo: "❌ Xalaat bu bawoo fen : « Moo gën a baax bu wax dara balaa mu am, janq bi dina xam ba mu war. »\n✅ Dëgg : Janq bu ñu leeral balaa mu am, dafay dund njëkku règles ak néew ragal ak confusion.\n\n❌ Xalaat bu bawoo fen : « Wax puberté ak sa janq, indécent la ci lislaam. »\n✅ Dëgg : Jottali xam-xam yu jariñ wéru sa janq, responsabilité waajur la ñu nangu, du ñàkk kersa.\n\n❌ Xalaat bu bawoo fen : « Janq bu am njëkku règles war na ci saa si sol lépp te taxaw yëngu-yëngu normal yépp. »\n✅ Dëgg : Julli ak koor rekk lañu aju ci yombalug règles yi — dund bu bés bu nekk, école bi, yëngu-yëngu yi dañuy sax normal.",
 			},
 			{
 				type: 'heading',
@@ -4865,7 +4865,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'tip',
 				fr: "Utiliser des mots simples et vrais, sans détour honteux, est le meilleur cadeau à faire à une fille qui approche de la puberté — la confusion fait plus peur que l'information.",
-				wo: "Jëfandikoo baat yu yombo te yu dëgg, amul détour bu kersa, mooy njariñ bu gëna rafet nga mën a jox janq buy jege puberté — confusion moo gëna raglu lu ëpp xibaar.",
+				wo: "Jëfandikoo baat yu yombo te yu dëgg, amul détour bu kersa, mooy njariñ bu gën a rafet nga mën a jox janq buy jege puberté — confusion moo gën a raglu lu ëpp xibaar.",
 			},
 		],
 	},
@@ -4916,7 +4916,7 @@ const BASE_ARTICLES: Article[] = [
 					"Une fille bien informée saura mieux repérer un cycle qui sort de l'ordinaire et en parler sans honte",
 				],
 				itemsWo: [
-					'Règles yi, siin wér bu baax ak développement normal lañu, war nañu ko wone positif lu ëpp yaram bu diis',
+					'Règles yi, màndarga wér bu baax ak développement normal lañu, war nañu ko wone positif lu ëpp yaram bu diis',
 					'Yaram wuy soppiku, yelloo na leeral bu yombo te bu dëggu, jëm ci at janq bi',
 					'Benn restriction diine àndalul règles yi ci christianisme — bokk ci dundu Église bi, yëngu-yëngu ak école bi dañuy sax normal',
 					'Janq bu ñu leeral bu baax, dafay gën a xam wone cycle bu sortu ci normal te ko wax amul kersa',
@@ -4930,7 +4930,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Beaucoup de mères n'ont elles-mêmes reçu que peu d'explications, ce qui peut rendre la transmission maladroite ou gênée. Il n'est pas nécessaire d'être experte : expliquer simplement, avec des mots vrais, et orienter vers une sage-femme pour les questions plus techniques, suffit largement. Les groupes de jeunes filles de certaines paroisses peuvent aussi être un espace complémentaire pour aborder ces sujets.",
-				wo: "Yaay yu bari amuñu leen bokk ci seen boppam leeral bu bari, loolu mën na tax jottali jafee walla am kersa. Soxlawuloo doon experte : leeral ci yombo, ak baat yu dëggu, te jubbanti ci sage-femme ngir laaj yu gëna technique, doy na bu baax. Groupes janq yu yenn paroisse mën nañu itam doon barab buy dalaale ngir wax sujets yii.",
+				wo: "Yaay yu bari amuñu leen bokk ci seen boppam leeral bu bari, loolu mën na tax jottali jafee walla am kersa. Soxlawuloo doon experte : leeral ci yombo, ak baat yu dëggu, te jubbanti ci sage-femme ngir laaj yu gën a technique, doy na bu baax. Groupes janq yu yenn paroisse mën nañu itam doon barab buy dalaale ngir wax sujets yii.",
 			},
 			{
 				type: 'heading',
@@ -4940,7 +4940,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "❌ Idée reçue : « Mieux vaut laisser sa fille découvrir seule, cela évite un moment gênant. »\n✅ Réalité : Une préparation à l'avance réduit considérablement la peur et la confusion au moment des premières règles.\n\n❌ Idée reçue : « Parler de puberté est un sujet trop intime pour une famille chrétienne pratiquante. »\n✅ Réalité : Transmettre des connaissances utiles à la santé de sa fille est une responsabilité parentale, pleinement compatible avec une vie de foi.\n\n❌ Idée reçue : « Les règles limitent ce qu'une fille peut faire à l'église ou dans sa communauté. »\n✅ Réalité : Aucune restriction religieuse chrétienne n'accompagne les règles — la vie normale continue sans interruption.",
-				wo: "❌ Xalaat bu bawoo fen : « Moo gëna baax bu bàyyi sa janq mu xam moom rekk, dafay moytu waxtu bu am kersa. »\n✅ Dëgg : Waajal balaa mu am, dafay wàññi bu réy ragal ak confusion ci waxtu njëkku règles.\n\n❌ Xalaat bu bawoo fen : « Wax puberté, sujet bu sutura lool la ngir njaboot chrétien bu jëfe. »\n✅ Dëgg : Jottali xam-xam yu jariñ wéru sa janq, responsabilité waajur la, dëggu na bu mat ak dundu ngëm.\n\n❌ Xalaat bu bawoo fen : « Règles yi dañuy lim li janq bi mën a def ci église walla ci communautéam. »\n✅ Dëgg : Benn restriction diine chrétien àndalul règles yi — dund normal dafay sax amul jàkkaarloo.",
+				wo: "❌ Xalaat bu bawoo fen : « Moo gën a baax bu bàyyi sa janq mu xam moom rekk, dafay moytu waxtu bu am kersa. »\n✅ Dëgg : Waajal balaa mu am, dafay wàññi bu réy ragal ak confusion ci waxtu njëkku règles.\n\n❌ Xalaat bu bawoo fen : « Wax puberté, sujet bu sutura lool la ngir njaboot chrétien bu jëfe. »\n✅ Dëgg : Jottali xam-xam yu jariñ wéru sa janq, responsabilité waajur la, dëggu na bu mat ak dundu ngëm.\n\n❌ Xalaat bu bawoo fen : « Règles yi dañuy lim li janq bi mën a def ci église walla ci communautéam. »\n✅ Dëgg : Benn restriction diine chrétien àndalul règles yi — dund normal dafay sax amul jàkkaarloo.",
 			},
 			{
 				type: 'heading',
@@ -4973,7 +4973,7 @@ const BASE_ARTICLES: Article[] = [
 		lifeSituations: ['general', 'curious'],
 		ageRange: '40+',
 		title: 'Maladie grave, cancer et espérance spirituelle',
-		titleWo: 'Feebar bu réy, cancer ak yaakaar spirituel',
+		titleWo: 'Jàngoro ju metti, kaanser ak yaakaaru diine',
 		description: "Comment traverser un diagnostic difficile en s'appuyant sur la foi, sans jamais retarder le soin médical.",
 		descriptionWo: "Nan nga man a jaar ci diagnostic bu jafe ci wéeru ngëm, du yeexal faju médical.",
 		stage: 'mature',
@@ -4995,7 +4995,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Recevoir un diagnostic de cancer ou d'une autre maladie grave est un choc, quelle que soit la force de sa foi. Les traditions religieuses présentes au Sénégal n'enseignent pas que la maladie grave est une punition — elles offrent au contraire des ressources de réconfort, tout en appelant clairement à rechercher le meilleur soin médical possible.",
-				wo: "Am diagnostic cancer walla feebar bu réy, dafay tiitaale, lu mu doon doolem sa ngëm. Traditions diine yu nekk ci Sénégal jàngalewuñu ne feebar bu réy mbugal la — dañu ngi jox safaan ressources dal, ak woo bu leer ñu wut faju médical bu gëna baax.",
+				wo: "Am diagnostic cancer walla feebar bu réy, dafay tiitaale, lu mu doon doolem sa ngëm. Traditions diine yu nekk ci Senegaal jàngalewuñu ne feebar bu réy mbugal la — dañu ngi jox safaan ressources dal, ak woo bu leer ñu wut faju médical bu gën a baax.",
 			},
 			{
 				type: 'heading',
@@ -5012,7 +5012,7 @@ const BASE_ARTICLES: Article[] = [
 				],
 				itemsWo: [
 					"Ci lislaam, feebar mën na doon nattu buy sellal te jegeñal Yàlla, waaye wut faju bu activ dafa des obligation, du option ñaareel ci julli",
-					"Christianisme dafa nangu mettit ci texte bible yu bari, amul mukk àtte ni mbugal, te dafay digal ñu ànd ak feebar yi ni devoir communautaire",
+					"Christianisme dafa nangu metit ci texte bible yu bari, amul mukk àtte ni mbugal, te dafay digal ñu ànd ak feebar yi ni devoir communautaire",
 					"Julli, ndimbal communautaire ak jëf spirituel, ñu ngi leen nangu ni ressources bu dëgg ci dal psychologique ci diirub faju",
 					"Yeexal faju médical ngir julli rekk, benn tradition diine bu wóor digalu ko — ngëm ak médecine dañuy dalaale",
 				],
@@ -5025,7 +5025,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "De nombreux cancers, notamment le cancer du sein et du col de l'utérus très fréquents chez les femmes au Sénégal, se soignent bien mieux lorsqu'ils sont détectés tôt. La peur, la pudeur ou la croyance que « si Dieu le veut, ça passera » peuvent retarder un dépistage qui sauve des vies. Se faire dépister régulièrement est un acte de responsabilité, pas un manque de confiance en Dieu.",
-				wo: "Cancer yu bari, sunu ngir cancer sein ak col utérus buy am ci jigéen ci Sénégal, dañuy gën a faju su ñu leen gis gaaw. Ragal, kersa walla xalaat « su Yàlla bëggee, dina jaar » mën nañu yeexal dépistage buy musal bakkan. Def dépistage bu sax, jëf bu responsabilité la, du ñàkk kóolute ci Yàlla.",
+				wo: "Cancer yu bari, sunu ngir cancer sein ak col utérus buy am ci jigéen ci Senegaal, dañuy gën a faju su ñu leen gis gaaw. Ragal, kersa walla xalaat « su Yàlla bëggee, dina jaar » mën nañu yeexal dépistage buy musal bakkan. Def dépistage bu sax, jëf bu responsabilité la, du ñàkk kóolute ci Yàlla.",
 			},
 			{
 				type: 'heading',
@@ -5045,12 +5045,12 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Un centre de santé, un oncologue ou l'Institut du Cancer peuvent orienter vers un dépistage et un traitement adaptés. Un guide religieux de confiance (imam, pasteur, prêtre) peut offrir un accompagnement spirituel complémentaire, souvent précieux pendant un traitement long. Beaucoup d'hôpitaux et de communautés religieuses au Sénégal ont des aumôniers ou des visiteurs de malades formés à cet accompagnement.",
-				wo: "Centre de santé, oncologue walla Institut du Cancer mën nañu jubbanti ci dépistage ak faju bu jëm. Kilifa diine bu la wóor (imam, pasteur, prêtre) mën na jox ndimbal spirituel buy dalaale, am na solo lool ci diirub faju bu yàgg. Hôpitaux ak communautés diine yu bari ci Sénégal am nañu aumôniers walla visiteurs malades yu formé ci ndimbal bii.",
+				wo: "Centre de santé, oncologue walla Institut du Cancer mën nañu jubbanti ci dépistage ak faju bu jëm. Kilifa diine bu la wóor (imam, pasteur, prêtre) mën na jox ndimbal spirituel buy dalaale, am na solo lool ci diirub faju bu yàgg. Hôpitaux ak communautés diine yu bari ci Senegaal am nañu aumôniers walla visiteurs malades yu formé ci ndimbal bii.",
 			},
 			{
 				type: 'warning',
 				fr: 'Cette page donne des repères généraux. Pour toute question sur un diagnostic ou un traitement, un professionnel de santé spécialisé reste le bon interlocuteur — n\'attends pas pour consulter en cas de symptôme inhabituel et persistant.',
-				wo: 'Xët wii ay repères yu yaatu la joxe. Ngir laaj ci diagnostic walla faju, professionnel de santé spécialisé mooy bon interlocuteur — bul xaar seeti su amee siin bu bees te sax.',
+				wo: 'Xët wii ay repères yu yaatu la joxe. Ngir laaj ci diagnostic walla faju, professionnel de santé spécialisé mooy bon interlocuteur — bul xaar seeti su amee màndarga bu bees te sax.',
 			},
 			{
 				type: 'tip',
@@ -5062,7 +5062,7 @@ const BASE_ARTICLES: Article[] = [
 	{
 		id: 200,
 		category: 'Col & dépistage',
-		categoryWo: 'Bopp matrice ak saytu',
+		categoryWo: 'Col bi ak seetu (dépistage)',
 		lifeStage: 'Prévention',
 		lifeStageWo: 'Aar',
 		lifeSituations: ['general', 'curious'],
@@ -5092,7 +5092,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "La colposcopie est un examen qui permet d'observer le col de l'utérus, le vagin et la vulve de très près, à l'aide d'un appareil grossissant appelé colposcope. Cet appareil reste à l'extérieur du corps — il ne s'agit pas d'une opération — et fonctionne un peu comme des jumelles montées sur pied, dirigées vers la zone à examiner. Il permet à la professionnelle de repérer des zones qui ne sont pas visibles à l'œil nu lors d'un frottis classique.",
-				wo: "Colposcopie mooy saytu buy may xool bopp matrice, vagin ak vulve bu jege lool, ak jumu wu grossir tudd colposcope. Jumu wii dafa des ci biti yaram — du opération — te dafa mel ni jumelles yu ñu teg ci support, jubluwaale ci wàll wi ñuy saytu. Dafay may jiganaaw gis wàll yi bët buñ bariwul mëna gis ci frottis bu ñëpp.",
+				wo: "Colposcopie mooy saytu buy may xool bopp matrice, vagin ak vulve bu jege lool, ak jumu wu grossir tudd colposcope. Jumu wii dafa des ci biti yaram — du opération — te dafa mel ni jumelles yu ñu teg ci support, jubluwaale ci wàll wi ñuy saytu. Dafay may jiganaaw gis wàll yi bët buñ bariwul mën a gis ci frottis bu ñëpp.",
 			},
 			{
 				type: 'heading',
@@ -5113,7 +5113,7 @@ const BASE_ARTICLES: Article[] = [
 					'Test HPV bu positif, ngir seetaat bu jege state bopp matrice bi',
 					'Lésion walla wàll bu suspect bu benn jiganaaw gis ci saytu',
 					'Contrôle ginnaaw faju lésion bopp matrice, ngir wóoral ne lépp dellu ci yoon',
-					'Saignements yu ñu xamul lu ko waral ginnaaw jaxaan, ci yenn ay xew-xew',
+					'Saignements yu ñu xamul lu ko waral ginnaaw séy, ci yenn ay xew-xew',
 				],
 			},
 			{
@@ -5148,7 +5148,7 @@ const BASE_ARTICLES: Article[] = [
 				itemsWo: [
 					'Mën nga dellusi ci sa jëf yu bees si-saa-si, war liggéey itam',
 					'Saignements yu woyof walla pertes yu naaj mën nañu am ay fan, rawatina ginnaaw biopsie',
-					'Su def biopsie, war nga moytu tampons, jaxaan ak ndox naan ay fan, ba bopp matrice cicatriser',
+					'Su def biopsie, war nga moytu tampons, séy ak ndox naan ay fan, ba bopp matrice cicatriser',
 					'Résultats biopsie, su amee, dañuy egg diggante 1 ba 3 ayu-bés',
 					'Su saignements yi barewuñu, ànd ak tàngoor walla metit bu metti, seetu bu gaaw',
 				],
@@ -5156,7 +5156,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "❌ Idée reçue : « Une colposcopie veut dire qu'on a un cancer. »\n✅ Réalité : La grande majorité des colposcopies concernent des anomalies mineures, souvent liées au HPV, qui guérissent seules ou se traitent simplement. L'examen sert justement à vérifier et à éviter que quelque chose de plus grave ne se développe.\n\n❌ Idée reçue : « L'examen est aussi lourd qu'une opération. »\n✅ Réalité : C'est un examen externe, sans incision ni anesthésie générale, qui se fait en quelques minutes en consultation.\n\n❌ Idée reçue : « Si le frottis était anormal, la colposcopie confirmera forcément un problème grave. »\n✅ Réalité : Une colposcopie peut aussi être normale ou révéler une anomalie mineure qui ne nécessite qu'une surveillance.",
-				wo: "❌ Xalaat bu bawoo fen : « Colposcopie dafa tekki am nga cancer. »\n✅ Dëgg : Yenn colposcopies bu bare dañu jëm ci anomalies yu tuuti, yu bari aju ci HPV, yuy faju ci seen bopp walla ñu faju leen bu yomb. Saytu bi dafay may wóoral te moytu lu gëna réy bañ a am.\n\n❌ Xalaat bu bawoo fen : « Saytu bi dafa metti ni opération. »\n✅ Dëgg : Saytu bu biti la, amul incision walla anesthésie générale, dañu ko def ci ay minutes ci consultation.\n\n❌ Xalaat bu bawoo fen : « Su frottis bi bonee, colposcopie dina wóoral jafe-jafe bu réy. »\n✅ Dëgg : Colposcopie mën na doon normal walla won anomalie bu tuuti buy laaj rekk surveillance.",
+				wo: "❌ Xalaat bu bawoo fen : « Colposcopie dafa tekki am nga cancer. »\n✅ Dëgg : Yenn colposcopies bu bare dañu jëm ci anomalies yu tuuti, yu bari aju ci HPV, yuy faju ci seen bopp walla ñu faju leen bu yomb. Saytu bi dafay may wóoral te moytu lu gën a réy bañ a am.\n\n❌ Xalaat bu bawoo fen : « Saytu bi dafa metti ni opération. »\n✅ Dëgg : Saytu bu biti la, amul incision walla anesthésie générale, dañu ko def ci ay minutes ci consultation.\n\n❌ Xalaat bu bawoo fen : « Su frottis bi bonee, colposcopie dina wóoral jafe-jafe bu réy. »\n✅ Dëgg : Colposcopie mën na doon normal walla won anomalie bu tuuti buy laaj rekk surveillance.",
 			},
 			{
 				type: 'heading',
@@ -5203,7 +5203,7 @@ const BASE_ARTICLES: Article[] = [
 		readers: 0,
 		featured: true,
 		tags: ['Cœlioscopie', 'Chirurgie', 'Endométriose', 'Infertilité'],
-		tagsWo: ['Cœlioscopie', 'Opération', 'Endométriose', 'Ñàkk doom'],
+		tagsWo: ['Cœlioscopie', 'Opération', 'Endométriose', 'Ëmb bu yeex (infertilité)'],
 		content: [
 			{
 				type: 'heading',
@@ -5284,7 +5284,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Une cœlioscopie est décidée et réalisée par un(e) gynécologue, en clinique ou à l'hôpital équipé pour ce type de chirurgie. Si des douleurs pelviennes persistent malgré des examens de base normaux, ou si un parcours d'infertilité n'avance pas, il est légitime de demander si une cœlioscopie pourrait aider à comprendre. Utilise le répertoire de médecins de l'application pour trouver une ou un gynécologue près de chez toi.",
-				wo: "Cœlioscopie, gynécologue moo koy dogal te def ko, ci clinique walla hôpital bu am jumu ngir chirurgie bii. Su metitu biir sax doonte saytu yu njëkk normal lañu, walla su parcours ñàkk doom di jubadi, am nga sañ-sañ laaj su cœlioscopie mëna dimbali xam. Jëfandikoo répertoire des médecins ci application bi ngir gis gynécologue bu jege sa kër.",
+				wo: "Cœlioscopie, gynécologue moo koy dogal te def ko, ci clinique walla hôpital bu am jumu ngir chirurgie bii. Su metitu biir sax doonte saytu yu njëkk normal lañu, walla su parcours ñàkk doom di jubadi, am nga sañ-sañ laaj su cœlioscopie mën a dimbali xam. Jëfandikoo répertoire des médecins ci application bi ngir gis gynécologue bu jege sa kër.",
 			},
 			{
 				type: 'warning',
@@ -5329,7 +5329,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "La Santé Sexuelle et Reproductive (SSR) concerne tous les aspects de ta santé liés à ton corps, ton cycle, ta sexualité et ta capacité à avoir — ou ne pas avoir — des enfants. Selon l'OMS, c'est « un état de bien-être physique, mental et social », pas seulement l'absence de maladie. Concrètement, la SSR englobe la connaissance de ton corps, l'accès à la contraception, la prévention des IST, le suivi de grossesse, l'accouchement sécurisé, mais aussi le respect de tes choix et de ton consentement. C'est un domaine de santé à part entière, qui te concerne à chaque étape de ta vie, de l'adolescence à la ménopause et au-delà.",
-				wo: "Wér Sexuelle ak Reproductive (SSR) dafa ëmb lépp lu aju ci sa yaram, sa cycle, sa jaxaan ak sa kàttan am — walla bañ am — doom. Ci OMS, « ab nekkin bu jàmm ci yaram, ci xel ak ci mboolem-nit » la, du rekk ñàkk feebar. Ci dëgg-dëgg, SSR dafa ëmb xam sa yaram, am contraception, fagaru IST, topptoo gàtt, fànnaan bu aar, waaye itam weg say tànn ak sa consentement. Ab wàllu wér-gu-yaram bu mat la, buy laal la ci jamono ju nekk ci sa dund, li dale njabootu ba ménopause ak lu ko weesu.",
+				wo: "Wér Sexuelle ak Reproductive (SSR) dafa ëmb lépp lu aju ci sa yaram, sa cycle, sa séy ak sa kàttan am — walla bañ am — doom. Ci OMS, « ab nekkin bu jàmm ci yaram, ci xel ak ci mboolem-nit » la, du rekk ñàkk feebar. Ci dëgg-dëgg, SSR dafa ëmb xam sa yaram, am contraception, fagaru IST, topptoo ëmb, fànnaan bu aar, waaye itam weg say tànn ak sa consentement. Ab wàllu wér-gu-yaram bu mat la, buy laal la ci jamono ju nekk ci sa dund, li dale njabootu ba ménopause ak lu ko weesu.",
 			},
 			{
 				type: 'heading',
@@ -5350,9 +5350,9 @@ const BASE_ARTICLES: Article[] = [
 					'Xam sa yaram ak sa cycle, ngir gis lu normal ak lu normal-ul',
 					'Tànn ci sa coobare contraception bu la yeggi te jiit gàtt gu ñu bëggul',
 					'Aar sa bopp ci IST te am dépistage',
-					'Am topptoo gàtt, fànnaan bu aar ak soins ginnaaw doom',
+					'Am topptoo ëmb, fànnaan bu aar ak soins ginnaaw doom',
 					'Am xibaar ci fertilité, ñàkk doom ak wàll yi am',
-					'Saxal say droits, sa sutura ak sa consentement, ci sëy bi ak ci consultation',
+					'Saxal say droits, sa sutura ak sa consentement, ci séy bi ak ci consultation',
 				],
 			},
 			{
@@ -5380,7 +5380,7 @@ const BASE_ARTICLES: Article[] = [
 					'Parle de SSR avec tes proches et tes filles : l\'information transmise tôt protège toute une génération',
 				],
 				itemsWo: [
-					'Bindal say cycles, siin ak laaj ci application bi : ñëw ci consultation ak waajal dafay soppi lépp',
+					'Bindal say cycles, màndarga ak laaj ci application bi : ñëw ci consultation ak waajal dafay soppi lépp',
 					'Bul xaar am problème ngir woolu : benn visite routine ci at ab tegtal bu baax la',
 					'Ñeme laaj lépp ci soignant bi — benn laaj du caaxaan te du ruslu',
 					'Jàngal ci sources yu wóor (professionnels, structures santé) du ci coow',
@@ -5395,7 +5395,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "❌ Mythe : « La SSR, ce sont des sujets réservés aux femmes mariées. »\n✅ Réalité : La SSR concerne toutes les femmes et les filles, à tout âge : comprendre son cycle à 13 ans, choisir une contraception à 25, suivre une grossesse à 32, vivre la ménopause à 50.\n\n❌ Mythe : « Parler de santé sexuelle aux jeunes les pousse à la sexualité précoce. »\n✅ Réalité : Toutes les études montrent l'inverse : les jeunes bien informés commencent leur vie sexuelle plus tard et se protègent mieux.\n\n❌ Mythe : « En consultation, le soignant peut tout répéter au mari ou à la famille. »\n✅ Réalité : Le secret médical est une obligation professionnelle. Ce que tu confies en consultation est confidentiel, même vis-à-vis de ton conjoint.",
-				wo: "❌ Fen : « SSR, ay sujets yu jigéen yu takk rekk la. »\n✅ Dëgg : SSR dafay laal jigéen yépp ak janq yépp, ci at mu ne : xam sa cycle ci 13 at, tànn contraception ci 25, topp gàtt ci 32, dund ménopause ci 50.\n\n❌ Fen : « Wax ndaw yi ci wér sexuelle dafay xiir leen ci jaxaan bu jëkk. »\n✅ Dëgg : Études yépp dañuy wone safaan : ndaw yu am xibaar bu baax dañuy tàmbali seen dundu jaxaan gën a yeex te gën a aar seen bopp.\n\n❌ Fen : « Ci consultation, soignant bi mën na waxaat lépp jëkkër bi walla njaboot gi. »\n✅ Dëgg : Sekk médical ab warug professionnel la. Li nga wax ci consultation dafa sekk, ba ci sa jëkkër sax.",
+				wo: "❌ Fen : « SSR, ay sujets yu jigéen yu takk rekk la. »\n✅ Dëgg : SSR dafay laal jigéen yépp ak janq yépp, ci at mu ne : xam sa cycle ci 13 at, tànn contraception ci 25, topp gàtt ci 32, dund ménopause ci 50.\n\n❌ Fen : « Wax ndaw yi ci wér sexuelle dafay xiir leen ci séy bu jëkk. »\n✅ Dëgg : Études yépp dañuy wone safaan : ndaw yu am xibaar bu baax dañuy tàmbali seen dundu séy gën a yeex te gën a aar seen bopp.\n\n❌ Fen : « Ci consultation, soignant bi mën na waxaat lépp jëkkër bi walla njaboot gi. »\n✅ Dëgg : Sekk médical ab warug professionnel la. Li nga wax ci consultation dafa sekk, ba ci sa jëkkër sax.",
 			},
 			{
 				type: 'heading',
@@ -5405,7 +5405,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Selon tes besoins : la sage-femme et le centre de santé pour le suivi courant (cycle, contraception, grossesse), le centre de planning familial pour la contraception et le conseil, les centres de dépistage pour les IST, le/la gynécologue pour les situations plus complexes. La bajenu gox de ton quartier peut aussi t'orienter gratuitement. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver la structure adaptée près de chez toi.",
-				wo: "Ci say soxla : sage-femme ak centre de santé ngir topptoo bu sax (cycle, contraception, gàtt), centre planning familial ngir contraception ak digalante, centres dépistage ngir IST, gynécologue ngir mbir yu gëna réy. Bajenu gox bu sa gox itam mën na la jubbanti ci dara. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis structure bu jub jege sa kër.",
+				wo: "Ci say soxla : sage-femme ak centre de santé ngir topptoo bu sax (cycle, contraception, gàtt), centre planning familial ngir contraception ak digalante, centres dépistage ngir IST, gynécologue ngir mbir yu gën a réy. Bajenu gox bu sa gox itam mën na la jubbanti ci dara. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis structure bu jub jege sa kër.",
 			},
 			{
 				type: 'tip',
@@ -5443,7 +5443,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "La contraception d'urgence est une solution de rattrapage qui réduit fortement le risque de grossesse après un rapport non protégé, un oubli de pilule, une rupture de préservatif, ou toute situation où la méthode habituelle a pu faillir — y compris en cas de rapport forcé. Elle doit être utilisée le plus rapidement possible après le rapport à risque, idéalement dans les heures qui suivent, car son efficacité diminue avec le temps. Elle ne doit jamais devenir une méthode de contraception régulière : elle est moins efficace et moins bien tolérée qu'une contraception habituelle utilisée en continu.",
-				wo: "Contraception d'urgence mooy ab wàll bu njëkk buy wàññi lool risque gàtt ginnaaw rapport bu amul aar, oubli pilule, rupture préservatif, walla mbir bu ne mu ko méthode bi ñàkk a jëmm — boole ci rapport forcé. War naa ñu ko jëfandikoo bu gaaw ginnaaw rapport bi, li gëna baax ci ay waxtu yu njëkk yi, ndax efficacité bi dafay wàññiku ak jamono. Warul mukk doon méthode bu sax : dafa gën néew efficacité te gën a jafe yaram wu ci topp ak contraception bu sax buñuy jëfandikoo ci lu sax.",
+				wo: "Contraception d'urgence mooy ab wàll bu njëkk buy wàññi lool risque gàtt ginnaaw rapport bu amul aar, oubli pilule, rupture préservatif, walla mbir bu ne mu ko méthode bi ñàkk a jëmm — boole ci rapport forcé. War naa ñu ko jëfandikoo bu gaaw ginnaaw rapport bi, li gën a baax ci ay waxtu yu njëkk yi, ndax efficacité bi dafay wàññiku ak jamono. Warul mukk doon méthode bu sax : dafa gën néew efficacité te gën a jafe yaram wu ci topp ak contraception bu sax buñuy jëfandikoo ci lu sax.",
 			},
 			{
 				type: 'heading',
@@ -5479,8 +5479,8 @@ const BASE_ARTICLES: Article[] = [
 					"En cas de vomissement dans les 2 à 3 heures suivant la prise, demande conseil sans tarder : une nouvelle prise peut être nécessaire",
 				],
 				itemsWo: [
-					"Du wuutu méthode bu sax (pilule, implant, DIU) : delluwaat sa méthode bu jëkk bu ñu mëna",
-					"Du aar ci feebar yu jaar ci jaxaan (IST)",
+					"Du wuutu méthode bu sax (pilule, implant, DIU) : delluwaat sa méthode bu jëkk bu ñu mën a",
+					"Du aar ci feebar yu jaar ci séy (IST)",
 					"Du interrompre gàtt bu nekkoon te wóor : dafay yeexal walla tere ovulation bi, du dara su ovulation bi amoon na",
 					"Su vomissement amee ci 2 ba 3 waxtu ginnaaw prise bi, laajal digalante bu gaaw : mën na laaj nga jël beneen yoon",
 				],
@@ -5493,7 +5493,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "La pilule d'urgence au lévonorgestrel est disponible sans ordonnance dans la plupart des pharmacies, à toute heure d'ouverture. N'hésite pas à la demander directement au pharmacien, sans gêne : c'est une démarche de santé courante et confidentielle. Pour un DIU au cuivre en urgence, il faut se rendre rapidement dans un centre de santé ou une clinique disposant d'une sage-femme ou d'un médecin formé à la pose.",
-				wo: "Pilule d'urgence lévonorgestrel am na ci pharmacie yu bare, bu ñàkk ordonnance, waxtu wu ne ubbeeku. Bul werante ci laaj ko ci pharmacien bi, bu ñàkk kersa : dafa démarche santé bu siiw te bu sekk. Ngir DIU cuivre ci urgence, war nga jëm gaaw ci centre de santé walla clinique bu am sage-femme walla dokkeer bu xam ni ñuy ko teg.",
+				wo: "Pilule d'urgence lévonorgestrel am na ci pharmacie yu bare, bu ñàkk ordonnance, waxtu wu ne ubbeeku. Bul werante ci laaj ko ci pharmacien bi, bu ñàkk kersa : dafa démarche santé bu siiw te bu sekk. Ngir DIU cuivre ci urgence, war nga jëm gaaw ci centre de santé walla clinique bu am sage-femme walla doktoor bu xam ni ñuy ko teg.",
 			},
 			{
 				type: 'heading',
@@ -5512,7 +5512,7 @@ const BASE_ARTICLES: Article[] = [
 				itemsWo: [
 					'Denc ci sa xel (walla ci sa téléphone) tur pharmacie bu ubbeeku 24h/24 jege sa kër',
 					'Ginnaaw prise bi, bind bés bi ngir topptoo ñëwu say weer yiy ñëw',
-					'Su say weer yi weesoo 7 fan retard ginnaaw prise bi, def test gàtt ngir am kóolute',
+					'Su say weer yi weesoo 7 fan retard ginnaaw prise bi, def test ëmb ngir am kóolute',
 					'Jëfandikoo waxtu wi ngir waxtaane ak sage-femme ci méthode bu sax bu la yeggi, ngir moytu delluwaat ci urgence',
 					'Denc saa su nekk boîte préservatifs, dafay aar itam ci IST',
 				],
@@ -5520,7 +5520,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "❌ Mythe : « La pilule du lendemain est une forme d'avortement. »\n✅ Réalité : Elle agit en retardant ou en empêchant l'ovulation, avant toute fécondation. Elle n'a aucun effet sur une grossesse déjà installée et n'est en aucun cas un avortement.\n\n❌ Mythe : « On ne peut la prendre qu'une seule fois dans sa vie. »\n✅ Réalité : Elle peut être prise plusieurs fois si nécessaire, mais elle n'est pas conçue pour un usage répété — au-delà d'un usage occasionnel, une méthode régulière est plus efficace et mieux tolérée.\n\n❌ Mythe : « Elle rend infertile ou dérègle durablement le cycle. »\n✅ Réalité : Elle peut décaler les règles suivantes de quelques jours, mais elle n'a aucun effet sur la fertilité à long terme.\n\n❌ Mythe : « Il faut être majeure ou avoir une ordonnance pour l'acheter. »\n✅ Réalité : Elle est accessible sans ordonnance et sans condition d'âge dans la plupart des pharmacies.",
-				wo: "❌ Fen : « Pilule du lendemain mooy ab wàll ci avortement. »\n✅ Dëgg : Dafay yeexal walla tere ovulation bi, laata fécondation bu ne am. Amul effet ci gàtt bu nekkoon te wóor te du mukk avortement.\n\n❌ Fen : « Benn yoon rekk la ñuy ko jël ci dund gu ne. »\n✅ Dëgg : Mën na ñu ko jël ay yoon su soxla, waaye du ngir jëfandikoo ko bu sax — su ëppee jëfandikoo bu bare, méthode bu sax moo gën a efficace te gën a yomb yaram.\n\n❌ Fen : « Dafay ndàggal fertilité walla jaxase weer yi bu yàgg. »\n✅ Dëgg : Mën na weesu weer yiy ñëw ay fan, waaye amul effet ci fertilité bu yàgg.\n\n❌ Fen : « War nga am at ju mat walla ordonnance ngir ko jënd. »\n✅ Dëgg : Am na ci pharmacie yu bare bu ñàkk ordonnance te bu ñàkk condition at.",
+				wo: "❌ Fen : « Pilule du lendemain mooy ab wàll ci avortement. »\n✅ Dëgg : Dafay yeexal walla tere ovulation bi, laata fécondation bu ne am. Amul effet ci ëmb bu nekkoon te wóor te du mukk avortement.\n\n❌ Fen : « Benn yoon rekk la ñuy ko jël ci dund gu ne. »\n✅ Dëgg : Mën na ñu ko jël ay yoon su soxla, waaye du ngir jëfandikoo ko bu sax — su ëppee jëfandikoo bu bare, méthode bu sax moo gën a efficace te gën a yomb yaram.\n\n❌ Fen : « Dafay ndàggal fertilité walla jaxase weer yi bu yàgg. »\n✅ Dëgg : Mën na weesu weer yiy ñëw ay fan, waaye amul effet ci fertilité bu yàgg.\n\n❌ Fen : « War nga am at ju mat walla ordonnance ngir ko jënd. »\n✅ Dëgg : Am na ci pharmacie yu bare bu ñàkk ordonnance te bu ñàkk condition at.",
 			},
 			{
 				type: 'heading',
@@ -5535,7 +5535,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'warning',
 				fr: "En cas de douleur abdominale intense, de saignement très abondant, ou si tes règles n'arrivent pas après un retard de plus de 3 semaines suivant la prise, consulte rapidement pour écarter une grossesse ou une autre cause.",
-				wo: "Su amee metit abdominal bu réy, deret bu bari lool, walla say weer yiy ñëwul ginnaaw retard bu ëpp 3 ayubés ginnaaw prise bi, consultez bu gaaw ngir seetal gàtt walla beneen siin.",
+				wo: "Su amee metit abdominal bu réy, deret bu bari lool, walla say weer yiy ñëwul ginnaaw retard bu ëpp 3 ayubés ginnaaw prise bi, consultez bu gaaw ngir seetal gàtt walla beneen màndarga.",
 			},
 		],
 	},
@@ -5586,7 +5586,7 @@ const BASE_ARTICLES: Article[] = [
 					"La micropilule ou pilule progestative (progestérone seule) : recommandée pendant l'allaitement ou en cas de contre-indication aux œstrogènes (tabac après 35 ans, antécédents de thrombose...). Elle se prend en continu, sans pause, à heure fixe à 3 heures près maximum — la marge de tolérance est plus stricte que pour la pilule combinée.",
 				],
 				itemsWo: [
-					"Pilule combinée (œstrogène + progestérone) : bi gëna am, dafay souvent régulariser cycle bi te wàññi mettit règles yi. Dañu koy jël 21 fan ak 7 fan bu noflaay (walla comprimés placebo ci lu dëppóo ak plaquette bi), ci diirub loolu dana am règles.",
+					"Pilule combinée (œstrogène + progestérone) : bi gën a am, dafay souvent régulariser cycle bi te wàññi metit règles yi. Dañu koy jël 21 fan ak 7 fan bu noflaay (walla comprimés placebo ci lu dëppóo ak plaquette bi), ci diirub loolu dana am règles.",
 					"Micropilule walla pilule progestative (progestérone rekk) : dañu ko digal ci diirub allaitement walla su amee contre-indication ci œstrogènes (tabac ginnaaw 35 at, antécédents thrombose...). Dañu koy jël ci lu sax, amul noflaay, ci same heure ba 3 heures rekk — marge tolérance bi dafa gën a strict ci pilule combinée bi.",
 				],
 			},
@@ -5654,11 +5654,11 @@ const BASE_ARTICLES: Article[] = [
 		lifeSituations: ['contraception', 'general', 'curious'],
 		ageRange: 'all',
 		title: 'Contraception et couple : quand le dialogue est difficile',
-		titleWo: 'Contraception ak sëy : bu waxtaan jafee',
+		titleWo: 'Contraception ak séy : bu waxtaan jafee',
 		description:
 			"Quand le partenaire n'est pas d'accord ou n'est pas informé : ton corps, ta décision, les méthodes plus discrètes, et comment distinguer un désaccord d'une situation à risque.",
 		descriptionWo:
-			"Bu àndandoo bi bañee nangu walla xamul : sa yaram, sa dogal, méthodes yu gëna sutura, ak ni ñu ràññee désaccord ak situation bu am risque.",
+			"Bu àndandoo bi bañee nangu walla xamul : sa yaram, sa dogal, méthodes yu gën a sutura, ak ni ñu ràññee désaccord ak situation bu am risque.",
 		stage: 'young',
 		audio: true,
 		readTime: '13 min',
@@ -5668,7 +5668,7 @@ const BASE_ARTICLES: Article[] = [
 		readers: 0,
 		featured: false,
 		tags: ['Contraception', 'Couple', 'Autonomie', 'Discrétion'],
-		tagsWo: ['Contraception', 'Sëy', 'Sa bopp', 'Sutura'],
+		tagsWo: ['Contraception', 'Séy', 'Sa bopp', 'Sutura'],
 		content: [
 			{
 				type: 'heading',
@@ -5678,7 +5678,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Beaucoup de femmes utilisent une contraception sans l'accord complet — voire sans que le partenaire le sache — de leur conjoint : désaccord sur le nombre d'enfants souhaité, peur du conflit, idées reçues du partenaire sur la contraception, ou simplement volonté de garder cette décision privée. Ce n'est ni rare ni honteux. Cette page t'aide à faire un choix éclairé, en toute sécurité.",
-				wo: "Jigéen yu bare dañuy jëfandikoo contraception te àndandoo bi nanguwul ko bu mat — walla xamul ko — : désaccord ci lim doom yi ñu bëgg, ragal xuloo, xalaat yu bawoo fen àndandoo bi am ci contraception, walla bëgg rekk denc dogal bi ci sa bopp. Loolu du lu xew tuuti te du lu ñu war a rus. Xët wii dafay dimbali la def tànn bu leer, ci sécurité.",
+				wo: "Jigéen ñu bare dañuy jëfandikoo contraception te àndandoo bi nanguwul ko bu mat — walla xamul ko — : désaccord ci lim doom yi ñu bëgg, ragal xuloo, xalaat yu bawoo fen àndandoo bi am ci contraception, walla bëgg rekk denc dogal bi ci sa bopp. Loolu du lu xew tuuti te du lu ñu war a rus. Xët wii dafay dimbali la def tànn bu leer, ci sécurité.",
 			},
 			{
 				type: 'heading',
@@ -5688,12 +5688,12 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Sur le plan médical comme sur le plan des droits, la décision d'utiliser une contraception t'appartient : aucun professionnel de santé sérieux ne demande l'autorisation du conjoint pour prescrire une contraception à une femme majeure. L'idéal reste d'en parler en couple quand c'est possible, pour que la décision soit partagée — mais ce n'est pas une condition pour que ton choix soit légitime.",
-				wo: "Ci wàllu médical ni ci wàllu droits, dogal jëfandikoo contraception, sa bopp la : benn professionnel wér-gu-yaram bu wóor laajul ndigal àndandoo ngir ordonner contraception ngir jigéen bu màggat. Li gëna baax mooy wax ko ci sëy bu mën nañu, ngir dogal bi bokk — waaye du condition ngir sa tànn di légitime.",
+				wo: "Ci wàllu médical ni ci wàllu droits, dogal jëfandikoo contraception, sa bopp la : benn professionnel wér-gu-yaram bu wóor laajul ndigal àndandoo ngir ordonner contraception ngir jigéen bu màggat. Li gën a baax mooy wax ko ci séy bu mën nañu, ngir dogal bi bokk — waaye du condition ngir sa tànn di légitime.",
 			},
 			{
 				type: 'heading',
 				fr: 'Des méthodes plus discrètes si tu en as besoin',
-				wo: 'Méthodes yu gëna sutura su la ko soxla',
+				wo: 'Méthodes yu gën a sutura su la ko soxla',
 			},
 			{
 				type: 'list',
@@ -5707,7 +5707,7 @@ const BASE_ARTICLES: Article[] = [
 					"Injectable (piqûre trimestriel) : amul boîte buy feeñ ci kër gi, effet sutura dès nga dellusi clinique bi",
 					"Implant : bâtonnet bu ndaw ci suuf loxo, sutura te mënuñu ko yég lu dul palpation bu jege lool",
 					"DIU (stérilet, hormonal walla cuivre) : mat na ci biir, amul trace buy feeñ ni ci gis ni ci laal ngir àndandoo bi",
-					"Ci lu ko moy, pilule (boîte bés-bu-nekk buy feeñ) walla préservatif (negociation ci waxtu jaxaan) gëna néew sutura su fekkee confidentialité mooy sa jëmm-jëmm",
+					"Ci lu ko moy, pilule (boîte bés-bu-nekk buy feeñ) walla préservatif (negociation ci waxtu séy) gën a néew sutura su fekkee confidentialité mooy sa jëmm-jëmm",
 				],
 			},
 			{
@@ -5718,12 +5718,12 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Si ton couple le permet, une discussion ouverte sur la planification familiale — combien d'enfants, à quel rythme, avec quelle méthode — évite souvent bien des tensions. Beaucoup d'idées reçues sur la contraception (elle rendrait infertile, elle serait contraire à la religion) peuvent être désamorcées calmement, éventuellement avec l'aide d'une sage-femme ou d'un guide religieux de confiance pour les couples qui le souhaitent. Mais ce dialogue doit rester ton choix, au moment où tu le sens juste — jamais une obligation.",
-				wo: "Su sëy bi ko may, waxtaan bu ubbi ci planning familial — ñaata doom, ci lu dëppóo, ak lan méthode — dafay faral moytu tension yu bare. Xalaat yu bare yu bawoo fen ci contraception (dafay tere am doom, safaanul diine) mën nañu leen désamorcer ci teey, yenn saa yi ak ndimbal sage-femme walla kilifa diine bu la wóor ngir couples yu ko bëgg. Waaye waxtaan bii war na des sa tànn, ci waxtu nga ko yëgee di jub — du mukk obligation.",
+				wo: "Su séy bi ko may, waxtaan bu ubbi ci planning familial — ñaata doom, ci lu dëppóo, ak lan méthode — dafay faral moytu tension yu bare. Xalaat yu bare yu bawoo fen ci contraception (dafay tere am doom, safaanul diine) mën nañu leen désamorcer ci teey, yenn saa yi ak ndimbal sage-femme walla kilifa diine bu la wóor ngir couples yu ko bëgg. Waaye waxtaan bii war na des sa tànn, ci waxtu nga ko yëgee di jub — du mukk obligation.",
 			},
 			{
 				type: 'warning',
 				fr: "Il y a une différence importante entre un désaccord de couple et une situation de contrôle ou de violence : si tu caches ta contraception par peur d'être frappée, menacée, privée de ressources ou surveillée, ce n'est plus seulement une question de contraception. Tu n'es pas seule et des solutions existent — l'orientation sensible de l'application et l'espace Soutien & écoute peuvent t'aider à identifier les ressources adaptées, en toute confidentialité. En cas d'urgence, contacte le SAMU (1515).",
-				wo: "Am na wuute bu am solo diggante désaccord ci sëy ak situation contrôle walla violence : su nga nëbbee sa contraception ndax ragal ñu dóor la, tiital la, wàddi la ressources walla seetaan la, loolu du mukk laaj contraception rekk. Doo yaw rekk te wàll am nañu — orientation sensible ci application bi ak béréb Soutien & écoute mën nañu la dimbali xam ressources yu jëm ci sa mbir, ci sutura bu mat. Su amee aajo, jokkoo ci SAMU (1515).",
+				wo: "Am na wuute bu am solo diggante désaccord ci séy ak situation contrôle walla violence : su nga nëbbee sa contraception ndax ragal ñu dóor la, tiital la, wàddi la ressources walla seetaan la, loolu du mukk laaj contraception rekk. Doo yaw rekk te wàll am nañu — orientation sensible ci application bi ak béréb Soutien & écoute mën nañu la dimbali xam ressources yu jëm ci sa mbir, ci sutura bu mat. Su amee aajo, jokkoo ci SAMU (1515).",
 			},
 			{
 				type: 'heading',
@@ -5733,7 +5733,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "❌ Idée reçue : « Une femme mariée doit obtenir l'accord de son mari pour se faire poser une contraception. »\n✅ Réalité : Aucun texte médical ni légal n'exige le consentement du conjoint pour qu'une femme majeure accède à une contraception au Sénégal.\n\n❌ Idée reçue : « Utiliser une contraception sans en parler à son partenaire est une trahison. »\n✅ Réalité : C'est une décision de santé personnelle. L'idéal est un dialogue de couple quand il est possible et sûr, mais l'absence de ce dialogue ne remet pas en cause ta décision.\n\n❌ Idée reçue : « Si mon partenaire refuse, je n'ai pas d'autre choix que le préservatif. »\n✅ Réalité : Des méthodes très discrètes (injectable, implant, DIU) existent et sont accessibles sans que le partenaire ait besoin d'en être informé au quotidien.",
-				wo: "❌ Xalaat bu bawoo fen : « Jigéen bu takk war na am ndigal jëkkër ngir def contraception. »\n✅ Dëgg : Amul texte médical walla légal buy laaj consentement àndandoo bi ngir jigéen bu màggat am contraception ci Sénégal.\n\n❌ Xalaat bu bawoo fen : « Jëfandikoo contraception te waxuloo àndandoo bi trahison la. »\n✅ Dëgg : Dogal santé bu sa bopp la. Li gëna baax mooy waxtaan ci sëy bu mënee te amul risque, waaye ñàkk waxtaan bii du wàññi solo sa dogal.\n\n❌ Xalaat bu bawoo fen : « Su àndandoo bi bañee, amuma beneen tànn lu dul préservatif. »\n✅ Dëgg : Méthodes yu sutura lool (injectable, implant, DIU) am nañu te am nañu leen amul soxla àndandoo bi xam ko bés bu nekk.",
+				wo: "❌ Xalaat bu bawoo fen : « Jigéen bu takk war na am ndigal jëkkër ngir def contraception. »\n✅ Dëgg : Amul texte médical walla légal buy laaj consentement àndandoo bi ngir jigéen bu màggat am contraception ci Senegaal.\n\n❌ Xalaat bu bawoo fen : « Jëfandikoo contraception te waxuloo àndandoo bi trahison la. »\n✅ Dëgg : Dogal santé bu sa bopp la. Li gën a baax mooy waxtaan ci séy bu mënee te amul risque, waaye ñàkk waxtaan bii du wàññi solo sa dogal.\n\n❌ Xalaat bu bawoo fen : « Su àndandoo bi bañee, amuma beneen tànn lu dul préservatif. »\n✅ Dëgg : Méthodes yu sutura lool (injectable, implant, DIU) am nañu te am nañu leen amul soxla àndandoo bi xam ko bés bu nekk.",
 			},
 			{
 				type: 'heading',
@@ -5743,7 +5743,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Une sage-femme ou un centre de planning familial peut t'orienter vers la méthode la plus discrète et adaptée à ta situation, en toute confidentialité. Si des questions autour de la sécurité dans ton couple te préoccupent, l'orientation sensible de l'application est un premier pas confidentiel pour faire le point.",
-				wo: "Sage-femme walla centre planning familial mën na la jubbanti ci méthode bi gëna sutura te jub ci sa situation, ci sutura bu mat. Su laaj yu ci aju ci sécurité ci sa sëy di la tiital, orientation sensible ci application bi mooy tànk bu njëkk bu sutura ngir xool sa mbir.",
+				wo: "Sage-femme walla centre planning familial mën na la jubbanti ci méthode bi gën a sutura te jub ci sa situation, ci sutura bu mat. Su laaj yu ci aju ci sécurité ci sa séy di la tiital, orientation sensible ci application bi mooy tànk bu njëkk bu sutura ngir xool sa mbir.",
 			},
 			{
 				type: 'tip',
@@ -5755,13 +5755,13 @@ const BASE_ARTICLES: Article[] = [
 	{
 		id: 18,
 		category: 'Grossesse',
-		categoryWo: 'Gàtt',
+		categoryWo: 'Ëmb',
 		lifeStage: 'Maternité',
 		lifeStageWo: 'Yaayam',
 		lifeSituations: ['pregnant', 'trying', 'general'],
 		ageRange: 'all',
 		title: "Premiers signes de grossesse : ce qu'ils veulent dire",
-		titleWo: "Signes yu njëkk ci gàtt : lan lañuy tekki",
+		titleWo: "Signes yu njëkk ci ëmb : lan lañuy tekki",
 		description:
 			"Retard de règles, nausées, fatigue, seins sensibles : comment reconnaître les premiers changements et quand faire un test.",
 		descriptionWo:
@@ -5775,7 +5775,7 @@ const BASE_ARTICLES: Article[] = [
 		readers: 1764,
 		featured: false,
 		tags: ['Grossesse', 'Test de grossesse', 'Retard de règles', 'Symptômes'],
-		tagsWo: ['Gàtt', 'Test gàtt', 'Retard règles', 'Symptômes'],
+		tagsWo: ['Ëmb', 'Test ëmb', 'Retard règles', 'Symptômes'],
 		content: [
 			{
 				type: 'heading',
@@ -5785,7 +5785,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Chaque grossesse est différente, et certains signes apparaissent parfois dès quelques jours après la conception, d'autres seulement plusieurs semaines plus tard. Voici les signes les plus fréquents, qui n'apparaissent pas forcément tous ensemble :",
-				wo: "Gàtt bu nekk am na sa aw yoon, te yenn signes yi mën nañu feeñ ay fan rekk ginnaaw conception, yeneen ay semaine ginnaaw. Nii la signes yi gëna bari, yi war a feeñ ci lu bokk waaye du yëpp ci benn yoon :",
+				wo: "Gàtt bu nekk am na sa aw yoon, te yenn signes yi mën nañu feeñ ay fan rekk ginnaaw conception, yeneen ay semaine ginnaaw. Nii la signes yi gën a bari, yi war a feeñ ci lu bokk waaye du yépp ci benn yoon :",
 			},
 			{
 				type: 'list',
@@ -5799,7 +5799,7 @@ const BASE_ARTICLES: Article[] = [
 					'Changements d\'humeur, ballonnements, léger goût métallique en bouche',
 				],
 				itemsWo: [
-					'Retard règles (signe bi gëna feeñ, waaye du toujours fiable ci boppam)',
+					'Retard règles (signe bi gën a feeñ, waaye du toujours fiable ci boppam)',
 					'Fatigue bu bees, ci lu bari bu tar li dale ci njëkk semaine yi',
 					'Nausées walla bëggul yenn lekk, du rekk ci suba doonte turu bi wax "nausées matinales"',
 					'Ween yi gën a metti, buy fees walla buy metti',
@@ -5811,12 +5811,12 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'heading',
 				fr: 'Quand et comment faire un test de grossesse',
-				wo: 'Kañ ak naka def test gàtt',
+				wo: 'Kañ ak naka def test ëmb',
 			},
 			{
 				type: 'text',
 				fr: "Un test urinaire de grossesse (vendu en pharmacie, peu coûteux) devient fiable environ 1 à 2 semaines après un rapport à risque, ou dès le premier jour de retard de règles. Fais-le de préférence avec les premières urines du matin, plus concentrées en hormone de grossesse (hCG). Un test positif est presque toujours fiable ; un test négatif alors que le retard persiste mérite d'être refait quelques jours plus tard ou confirmé par une prise de sang, plus précise. Une ligne pâle, même très légère, signale en général la présence d'hormone de grossesse, souvent parce que le test a été fait tôt : lis le résultat dans le délai indiqué sur la notice, puis refais un test 2 à 3 jours plus tard avec les urines du matin. Si la grossesse évolue, la ligne devient plus nette ; en cas de doute, une prise de sang permet de trancher. Une ligne pâle accompagnée de saignements ou de douleurs mérite une consultation.",
-				wo: "Test urinaire gàtt (ñu koy jaay ci pharmacie, du jafe fay) dafay fiable ci 1 ba 2 semaine ginnaaw jëfu sexuel bu risque, walla li dale ci njëkk bés bu retard règles bi. Defal ko ak njëkk suuxat bu suba, buy gën a am hormone gàtt (hCG). Test bu positif dafa fiable ci lu ëpp; test bu négatif te retard bi di sax war na ñu ko def ginnaaw ay fan walla ñu wóorale ko ak prise de sang, bu gën a précis. Rëdd bu leeral, doonte tuuti la, dafay faral di wone ne hormone gàtt am na, ndax test bi dafa gaaw : jàng njeexital bi ci waxtu wi ñu bind ci notice bi, te defaat test ginnaaw 2 ba 3 fan ak suuxat bu suba. Su gàtt gi di dox, rëdd bi dafay gën a leer ; su sik amee, prise de sang mën na ko leeral. Rëdd bu leeral bu ànd ak deret walla metit, war nga dem ci consultation.",
+				wo: "Test urinaire gàtt (ñu koy jaay ci pharmacie, du jafe fay) dafay fiable ci 1 ba 2 semaine ginnaaw jëfu sexuel bu risque, walla li dale ci njëkk bés bu retard règles bi. Defal ko ak njëkk suuxat bu suba, buy gën a am hormone gàtt (hCG). Test bu positif dafa fiable ci lu ëpp; test bu négatif te retard bi di sax war na ñu ko def ginnaaw ay fan walla ñu wóorale ko ak prise de sang, bu gën a précis. Rëdd bu leeral, doonte tuuti la, dafay faral di wone ne hormone gàtt am na, ndax test bi dafa gaaw : jàng njeexital bi ci waxtu wi ñu bind ci notice bi, te defaat test ginnaaw 2 ba 3 fan ak suuxat bu suba. Su ëmb bi di dox, rëdd bi dafay gën a leer ; su sik amee, prise de sang mën na ko leeral. Rëdd bu leeral bu ànd ak deret walla metit, war nga dem ci consultation.",
 			},
 			{
 				type: 'heading',
@@ -5848,7 +5848,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "❌ Mythe : « Sans nausées, ce n'est pas une vraie grossesse ou elle est fragile. » ✅ Réalité : de nombreuses grossesses tout à fait saines se déroulent sans aucune nausée — ce n'est absolument pas un signe d'alerte.\n\n❌ Mythe : « Un test de grossesse fait le soir n'est pas fiable. » ✅ Réalité : le matin est préférable pour plus de sensibilité, mais un test bien après le retard de règles reste fiable à n'importe quelle heure.\n\n❌ Mythe : « Des saignements signifient forcément une fausse couche. » ✅ Réalité : un saignement léger en tout début de grossesse est fréquent (implantation) et n'est pas automatiquement inquiétant — mais mérite d'être signalé à un·e professionnel·le.",
-				wo: "❌ Njuumte : « Su nausées amutul, du gàtt bu dëgg walla dafa fragile. » ✅ Dëgg : gàtt yu bari yu wér lañu dund amul benn nausée — du signe d'alerte mukk.\n\n❌ Njuumte : « Test gàtt bu ñu def ci guddi du fiable. » ✅ Dëgg : suba mooy li gëna baax ngir sensibilité, waaye test bu ñu def ginnaaw retard règles bi dafa fiable ci lu ne waxtu.\n\n❌ Njuumte : « Deret war na tekki fausse couche. » ✅ Dëgg : deret bu woyof ci njëkk gàtt gi siiw na (implantation) te du tey tey jamp — waaye war nga ko wax ak professionnel bi.",
+				wo: "❌ Njuumte : « Su nausées amutul, du gàtt bu dëgg walla dafa fragile. » ✅ Dëgg : gàtt yu bari yu wér lañu dund amul benn nausée — du signe d'alerte mukk.\n\n❌ Njuumte : « Test ëmb bu ñu def ci guddi du fiable. » ✅ Dëgg : suba mooy li gën a baax ngir sensibilité, waaye test bu ñu def ginnaaw retard règles bi dafa fiable ci lu ne waxtu.\n\n❌ Njuumte : « Deret war na tekki fausse couche. » ✅ Dëgg : deret bu woyof ci njëkk ëmb bi siiw na (implantation) te du tey tey jamp — waaye war nga ko wax ak professionnel bi.",
 			},
 			{
 				type: 'heading',
@@ -5858,12 +5858,12 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Après un test positif, prends rapidement rendez-vous avec une sage-femme, un centre de santé ou une maternité pour la première consultation prénatale (idéalement avant 12 semaines). Si tu n'es pas sûre de vouloir cette grossesse ou que tu as besoin d'en parler, un centre de planning familial peut t'écouter sans jugement et t'orienter selon ta situation.",
-				wo: "Ginnaaw test bu positif, jël gaaw rendez-vous ak sage-femme, centre santé walla maternité ngir njëkk consultation prénatale (li gën mooy balaa 12 semaine). Su fekkee dangaa wóoruwul ci gàtt gi walla dangaa soxla wax ci mbir mi, centre planning familial mën na la déglu te amul jugement, te yóbbu la ci lu dëppóo ak sa situation.",
+				wo: "Ginnaaw test bu positif, jël gaaw rendez-vous ak sage-femme, centre santé walla maternité ngir njëkk consultation prénatale (li gën mooy balaa 12 semaine). Su fekkee dangaa wóoruwul ci ëmb bi walla dangaa soxla wax ci mbir mi, centre planning familial mën na la déglu te amul jugement, te yóbbu la ci lu dëppóo ak sa situation.",
 			},
 			{
 				type: 'tip',
 				fr: "Ces signes ne suffisent pas toujours à eux seuls à confirmer une grossesse — un test de grossesse ou une consultation permet d'y voir plus clair. Si le résultat te surprend ou t'inquiète, tu n'as pas à le vivre seule.",
-				wo: "Signes yii duñu doy ngir firndeel gàtt ci yeneen xaalis. Test gàtt walla consultation mën na leeral xaalis bi. Su njeexital bi la jaaxal walla sonal la, war nga ko dund sa bopp rekk.",
+				wo: "Signes yii duñu doy ngir firndeel gàtt ci yeneen xaalis. Test ëmb walla consultation mën na leeral xaalis bi. Su njeexital bi la jaaxal walla sonal la, war nga ko dund sa bopp rekk.",
 			},
 		],
 	},
@@ -5876,7 +5876,7 @@ const BASE_ARTICLES: Article[] = [
 		lifeSituations: ['cycles', 'general', 'menopause'],
 		ageRange: '25+',
 		title: 'Fibromes utérins : saignements, douleurs et options',
-		titleWo: 'Fibromes utérins : deret, mettit ak options',
+		titleWo: 'Fibromes utérins : deret, metit ak options',
 		description:
 			"Comprendre les fibromes, leurs signes fréquents et les solutions possibles selon les symptômes et le projet de vie.",
 		descriptionWo:
@@ -5890,7 +5890,7 @@ const BASE_ARTICLES: Article[] = [
 		readers: 1322,
 		featured: false,
 		tags: ['Fibrome', 'Saignements', 'Douleurs pelviennes', 'Utérus'],
-		tagsWo: ['Fibrome', 'Deret', 'Mettit pelvienne', 'Utérus'],
+		tagsWo: ['Fibrome', 'Deret', 'Metit pelvienne', 'Utérus'],
 		sources: [
 			{ title: 'Elsan — Fibrome utérin : définition, causes, traitement', url: 'https://www.elsan.care/fr/pathologie-et-traitement/maladies-gynecologiques/fibrome-uterin-definition-causes-traitement' },
 		],
@@ -5899,7 +5899,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Les fibromes utérins — aussi appelés myomes ou léiomyomes, trois noms pour la même chose — sont des masses bénignes qui se développent à partir des cellules musculaires de la paroi de l'utérus. C'est la tumeur gynécologique bénigne la plus fréquente : selon l'âge, l'origine et la méthode de dépistage, 20 à 80% des femmes en développent au moins un, avec un pic entre 30 et 50 ans, et une fréquence et une précocité plus marquées chez les femmes d'ascendance africaine. Leur taille varie de moins d'un centimètre à plus de 20 cm, et leur nombre aussi : certaines femmes n'en ont qu'un seul, d'autres plusieurs (on parle alors d'utérus polymyomateux). 70 à 85% des femmes concernées n'ont aucun symptôme et découvrent leurs fibromes par hasard lors d'une échographie ; d'autres ont des règles très abondantes, une sensation de pesanteur dans le bas-ventre, ou des douleurs. La bonne nouvelle : les fibromes sont bénins et ne se transforment pour ainsi dire jamais en cancer, et de nombreuses solutions existent selon la gêne ressentie et le projet de vie.",
-				wo: "Fibromes utérins yi — ñu leen di woowe itam myomes walla léiomyomes, ñatti tur ngir benn mbir — ay masses yu baax lañu yuy sax ci cellules muscle yu paroi utérus bi. Mooy tumeur gynécologique bu baax bu gëna bari : ci lu dëppóo ak at, asli ak méthode dépistage, 20 ba 80% jigéen yi dañuy am lu mat benn, te dafa gën a bari diggante 30-50 at, te gën a bari te gaaw ci jigéen yu asli Afrik. Seen taille dafay wuute li dale ci ndaw lool ba lu mag lool (ëpp 20 cm), seen lim itam : yenn jigéen amuñu ci kenn rekk, yeneen am nañu bare (ñu koy wax utérus polymyomateux). 70 ba 85% jigéen yi ame ko amuñu benn symptôme te dañuy gis seen fibromes ci hasard ci diirub échographie ; yeneen am nañu règles yu bari lool, biir buy diis, walla mettit. Xibaar bu baax bi : fibromes yi baax lañu te duñu mukk soppiku cancer, te wàll yu bari am nañu ci njort mettit bi ak projet de vie.",
+				wo: "Fibromes utérins yi — ñu leen di woowe itam myomes walla léiomyomes, ñatti tur ngir benn mbir — ay masses yu baax lañu yuy sax ci cellules muscle yu paroi utérus bi. Mooy tumeur gynécologique bu baax bu gën a bari : ci lu dëppóo ak at, asli ak méthode dépistage, 20 ba 80% jigéen ñi dañuy am lu mat benn, te dafa gën a bari diggante 30-50 at, te gën a bari te gaaw ci jigéen ñu asli Afrik. Seen taille dafay wuute li dale ci ndaw lool ba lu mag lool (ëpp 20 cm), seen lim itam : yenn jigéen amuñu ci kenn rekk, yeneen am nañu bare (ñu koy wax utérus polymyomateux). 70 ba 85% jigéen ñi ame ko amuñu benn symptôme te dañuy gis seen fibromes ci hasard ci diirub échographie ; yeneen am nañu règles yu bari lool, biir buy diis, walla metit. Xibaar bu baax bi : fibromes yi baax lañu te duñu mukk soppiku cancer, te wàll yu bari am nañu ci njort metit bi ak projet de vie.",
 			},
 			{
 				type: 'heading',
@@ -5909,12 +5909,12 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Les causes exactes restent imprécises, mais les fibromes sont clairement hormono-dépendants : les œstrogènes et la progestérone stimulent leur croissance, ce qui explique qu'ils se développent surtout pendant la période d'activité génitale et régressent le plus souvent après la ménopause, quand ces hormones baissent (un traitement hormonal de la ménopause peut cependant ralentir cette régression). Les facteurs qui augmentent le risque : antécédents familiaux — mère ou sœur concernée, risque multiplié par 2 à 3 —, surpoids, origine africaine (risque également 2 à 3 fois plus élevé, avec des fibromes souvent plus précoces et plus volumineux), nulliparité (n'avoir jamais accouché), règles apparues avant 10-12 ans, et consommation d'alcool régulière. On les classe aussi selon leur position dans l'utérus (classification FIGO), ce qui influence beaucoup le choix du traitement : intramural — dans l'épaisseur du muscle, le type le plus fréquent —, sous-muqueux — vers l'intérieur de la cavité utérine, souvent responsable des saignements les plus abondants et de difficultés à concevoir —, sous-séreux — vers l'extérieur de l'utérus, pouvant comprimer les organes voisins (vessie, rectum) —, intracavitaire — faisant saillie dans la cavité utérine —, ou pédiculé — relié à l'utérus par une fine tige, avec un risque de torsion qui provoque une douleur brutale et intense. Quand l'utérus contient plusieurs fibromes à la fois, on parle d'utérus polymyomateux.",
-				wo: "Cause yu wóor yi xamuñu leen bu mat, waaye fibromes yi dañuy sukkandiku ci hormones : œstrogènes ak progestérone dañuy jógloo seen màggug, moo tax dañuy gën a sax ci diirub jamono génitale te wàññi ginnaaw ménopause, bu hormones yooyu wàccee (garab hormonal ménopause mën na wonewaat wàññi gi). Facteurs yiy yokk risque bi : antécédents familiaux — yaay walla rakk ju am ko, risque dafa yokku 2 ba 3 yoon —, diis, asli Afrik (risque itam 2 ba 3 yoon gën a kawe, ak fibromes yu gaaw te mag lool), nulliparité (bañ am doom mukk), règles yu feeñ balaa 10-12 at, ak naan sangara bu sax. Ñu ngi leen itam classer ci seen palaas ci utérus bi (classification FIGO), loolu dafay jubbanti tànn garab bi : intramural — ci sidit muscle bi, xeet bi gën a bari —, sous-muqueux — jëm ci biir cavité utérine bi, day gën a waral deret yu bari ak jafe-jafe ci am doom —, sous-séreux — jëm ci biti utérus bi, mën na compriimee organes yi ci wet (vessie, rectum) —, intracavitaire — feeñ ci biir cavité utérine bi —, walla pédiculé — jokkoo ak utérus bi ak ab tijax bu ndaw, ak risque torsion buy indi mettit bu gaaw te metti. Bu utérus bi ame fibromes yu bare ci benn yoon, ñu koy wax utérus polymyomateux.",
+				wo: "Cause yu wóor yi xamuñu leen bu mat, waaye fibromes yi dañuy sukkandiku ci hormones : œstrogènes ak progestérone dañuy jógloo seen màggug, moo tax dañuy gën a sax ci diirub jamono génitale te wàññi ginnaaw ménopause, bu hormones yooyu wàccee (garab hormonal ménopause mën na wonewaat wàññi gi). Facteurs yiy yokk risque bi : antécédents familiaux — yaay walla rakk ju am ko, risque dafa yokku 2 ba 3 yoon —, diis, asli Afrik (risque itam 2 ba 3 yoon gën a kawe, ak fibromes yu gaaw te mag lool), nulliparité (bañ am doom mukk), règles yu feeñ balaa 10-12 at, ak naan sangara bu sax. Ñu ngi leen itam classer ci seen palaas ci utérus bi (classification FIGO), loolu dafay jubbanti tànn garab bi : intramural — ci sidit muscle bi, xeet bi gën a bari —, sous-muqueux — jëm ci biir cavité utérine bi, day gën a waral deret yu bari ak jafe-jafe ci am doom —, sous-séreux — jëm ci biti utérus bi, mën na compriimee organes yi ci wet (vessie, rectum) —, intracavitaire — feeñ ci biir cavité utérine bi —, walla pédiculé — jokkoo ak utérus bi ak ab tijax bu ndaw, ak risque torsion buy indi metit bu gaaw te metti. Bu utérus bi ame fibromes yu bare ci benn yoon, ñu koy wax utérus polymyomateux.",
 			},
 			{
 				type: 'heading',
 				fr: 'Les symptômes possibles',
-				wo: 'Symptômes yi mën a am',
+				wo: 'Màndarga yi mën a am',
 			},
 			{
 				type: 'list',
@@ -5933,8 +5933,8 @@ const BASE_ARTICLES: Article[] = [
 					'Deret ci diggante règles yi (métrorragies), rawatina ak fibromes sous-muqueux',
 					'Biir buy diis, mel ni am boul, walla pression ci suuf biir',
 					'Bëgg ci saw bu bari (su fibrome bi compriimee vessie bi) walla constipation (su compriimee rectum bi)',
-					'Mettit ci diirub jaxaan (dyspareunie)',
-					'Mettit pelvienne walla ci ginnaaw',
+					'Metit ci diirub séy (dyspareunie)',
+					'Metit pelvienne walla ci ginnaaw',
 					'Anémie yu aju ci deret yu bari : sonn bu réy, souffler bu jafe, xel buy wëndéelu, léegi kawar buy daanu',
 					'Léegi, jafe-jafe ci am doom walla fausses couches yuy delluwaat ci localisation bi',
 				],
@@ -5947,7 +5947,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Le diagnostic repose sur l'examen clinique puis l'imagerie : l'échographie pelvienne (par voie abdominale ou endovaginale) est l'examen de première intention, qui précise taille, nombre et localisation des fibromes. En cas de doute ou avant une opération, une IRM pelvienne donne une cartographie plus précise ; une hystéroscopie permet d'explorer directement la cavité utérine, utile notamment pour les fibromes sous-muqueux. Si tu n'as aucun symptôme gênant, une simple surveillance régulière suffit souvent — pas besoin de traitement systématique. Si les symptômes gênent ta vie quotidienne, plusieurs options existent, en général en commençant par les moins invasives : des médicaments (progestatifs — en comprimé ou stérilet hormonal, pour réduire les saignements ; certains progestatifs oraux sont désormais limités à moins d'un an par précaution, ton médecin choisira l'option la plus adaptée —, pilule œstroprogestative, anti-inflammatoires, ou analogues de la GnRH qui réduisent temporairement les fibromes jusqu'à 50% en préparation d'une opération) ; une technique peu invasive (embolisation des artères utérines, qui interrompt l'irrigation du fibrome sans incision) ; ou une chirurgie (myomectomie pour retirer les fibromes en conservant l'utérus — le traitement de référence en cas de désir de grossesse, avec un risque de récidive d'environ 20% à long terme —, ou hystérectomie, seul traitement définitif, réservée aux femmes sans projet de grossesse ou en cas de fibromes très volumineux résistants aux autres traitements). Le choix dépend de la taille et de la localisation des fibromes, de ton âge, et surtout de ton souhait ou non d'avoir des enfants — n'hésite pas à exprimer clairement ce souhait, il oriente fortement la décision.",
-				wo: "Diagnostic bi dafay tegu ci seetukaay clinique te topp ci imagerie : échographie pelvienne (ci biir kaw bopp walla endovaginale) mooy seetukaay bu njëkk, buy leeral taille, lim ak localisation fibromes yi. Su amee doute walla balaa opération, IRM pelvienne dafay jox cartographie bu gëna wóor ; hystéroscopie dafay may seetu ci biir cavité utérine bi, jariñ na lool ngir fibromes sous-muqueux. Su amoo benn symptôme buy jafe la, benn surveillance bu sax doy na ci li ëpp — soxlawoo garab bu sax. Su symptômes yi jafe say dund gu bés bu nekk, wàll yu bari am nañu, ñu koy tàmbali ci lu néew a invasive : garab (progestatifs — comprimé walla stérilet hormonal, ngir wàññi deret ; yenn progestatifs comprimé ñu ngi leen léegi wàññi ba lu néew benn at ngir aar, sa dokkeer moo lay wone option bi gëna dëppóo — pilule œstroprogestative, anti-inflammatoires, walla analogues GnRH yuy wàññi fibromes yi ba 50% ci diirub waajal opération) ; technique bu néew a invasive (embolisation artères utérines, buy taxaw deret bi jëm ci fibrome bi te amul incision) ; walla opération (myomectomie ngir dindi fibromes yi te des ak utérus bi — garab bi ñu gëna digal su nga bëggee am doom, ak risque récidive ci 20% ci las yàgg —, walla hystérectomie, mooy garab bu dul dellu bi rekk, ci jigéen yu amul projet gàtt walla fibromes yu mag lool yu bañ a tontu ak yeneen garab). Tànn bi dafay aju ci taille ak localisation fibromes yi, sa at, te rawatina sa bëgg-bëgg am walla bañ am doom — bul werante ci wax bëgg-bëgg boobu bu leer, dafay jubbanti dogal bi lool.",
+				wo: "Diagnostic bi dafay tegu ci seetukaay clinique te topp ci imagerie : échographie pelvienne (ci biir kaw bopp walla endovaginale) mooy seetukaay bu njëkk, buy leeral taille, lim ak localisation fibromes yi. Su amee doute walla balaa opération, IRM pelvienne dafay jox cartographie bu gën a wóor ; hystéroscopie dafay may seetu ci biir cavité utérine bi, jariñ na lool ngir fibromes sous-muqueux. Su amoo benn symptôme buy jafe la, benn surveillance bu sax doy na ci li ëpp — soxlawoo garab bu sax. Su màndarga yi jafe say dund gu bés bu nekk, wàll yu bari am nañu, ñu koy tàmbali ci lu néew a invasive : garab (progestatifs — comprimé walla stérilet hormonal, ngir wàññi deret ; yenn progestatifs comprimé ñu ngi leen léegi wàññi ba lu néew benn at ngir aar, sa doktoor moo lay wone option bi gën a dëppóo — pilule œstroprogestative, anti-inflammatoires, walla analogues GnRH yuy wàññi fibromes yi ba 50% ci diirub waajal opération) ; technique bu néew a invasive (embolisation artères utérines, buy taxaw deret bi jëm ci fibrome bi te amul incision) ; walla opération (myomectomie ngir dindi fibromes yi te des ak utérus bi — garab bi ñu gën a digal su nga bëggee am doom, ak risque récidive ci 20% ci las yàgg —, walla hystérectomie, mooy garab bu dul dellu bi rekk, ci jigéen ñu amul projet ëmb walla fibromes yu mag lool yu bañ a tontu ak yeneen garab). Tànn bi dafay aju ci taille ak localisation fibromes yi, sa at, te rawatina sa bëgg-bëgg am walla bañ am doom — bul werante ci wax bëgg-bëgg boobu bu leer, dafay jubbanti dogal bi lool.",
 			},
 			{
 				type: 'heading',
@@ -5967,14 +5967,14 @@ const BASE_ARTICLES: Article[] = [
 					'Topp ab lekk bu am fer (yàpp bu xonq, légumes verts, légumineuses) su say règles baree, ngir fagaru anémie',
 					'Bindal njëmbetu say règles ci journal bu application bi : ab xibaar bu am solo la ngir sa consultation',
 					'Bul werante ci laaj contrôle taux hémoglobine su nga yëgee sonn bu sax',
-					'Su nga am projet gàtt, waxal ko sa gynécologue ngir xam ndax say fibromes soxla nañu topptoo balaa ëmb',
-					'Xam ne am fibromes du tekki automatiquement ñàkk doom walla hystérectomie : jigéen yu bari dañuy dund ak ñoom bu ñàkk njàqare bu réy',
+					'Su nga am projet ëmb, waxal ko sa gynécologue ngir xam ndax say fibromes soxla nañu topptoo balaa ëmb',
+					'Xam ne am fibromes du tekki automatiquement ñàkk doom walla hystérectomie : jigéen ñu bari dañuy dund ak ñoom bu ñàkk njàqare bu réy',
 				],
 			},
 			{
 				type: 'text',
 				fr: "❌ Mythe : « Un fibrome, c'est le début d'un cancer. »\n✅ Réalité : Les fibromes sont bénins et ne se transforment pour ainsi dire jamais en cancer — d'où la règle, après une opération, de toujours faire analyser le fibrome retiré, par précaution systématique plutôt que par inquiétude particulière.\n\n❌ Mythe : « Avoir des fibromes signifie qu'il faut retirer l'utérus. »\n✅ Réalité : L'hystérectomie n'est qu'une option parmi d'autres, réservée à des cas précis. La myomectomie permet souvent de retirer les fibromes en conservant l'utérus et la fertilité.\n\n❌ Mythe : « Les fibromes empêchent toujours d'avoir des enfants. »\n✅ Réalité : Cela dépend de leur taille et surtout de leur localisation. Beaucoup de femmes avec des fibromes ont des grossesses sans problème.\n\n❌ Mythe : « Des règles très abondantes, c'est juste être une femme qui a des règles fortes. »\n✅ Réalité : Des règles qui trempent une protection en moins d'une heure ou qui durent plus de 7 jours ne sont pas juste « fortes » : elles méritent une consultation pour en chercher la cause.\n\n❌ Mythe : « Myome, fibrome, léiomyome : ce sont des maladies différentes. »\n✅ Réalité : Ce sont trois noms pour exactement la même chose — les médecins les utilisent de façon interchangeable.\n\n❌ Mythe : « Un fibrome peut disparaître tout seul si j'attends. »\n✅ Réalité : Avant la ménopause, un fibrome reste le plus souvent stable pendant des années sans disparaître spontanément (l'expulsion spontanée d'un fibrome pédiculé est rare). C'est surtout après la ménopause qu'une régression naturelle est habituelle.",
-				wo: "❌ Fen : « Fibrome, mooy tàmbalig cancer. »\n✅ Dëgg : Fibromes yi baax lañu te duñu mukk soppiku cancer — moo tax, ginnaaw opération, dañuy sax analysé fibrome bi ñu dindi, ngir aar rekk du ndax njort bu sax.\n\n❌ Fen : « Am fibromes day tekki war nañu dindi utérus bi. »\n✅ Dëgg : Hystérectomie benn wàll rekk la ci yeneen, ci cas yu wóor rekk. Myomectomie dafay dimbali dindi fibromes yi te des ak utérus bi ak fertilité.\n\n❌ Fen : « Fibromes dañuy tere saa su ne am doom. »\n✅ Dëgg : Dafay aju ci seen taille ak rawatina seen localisation. Jigéen yu bari yu am fibromes dañuy am gàtt bu ñàkk problème.\n\n❌ Fen : « Règles yu bari lool, mooy rekk jigéen ju am règles yu am doole. »\n✅ Dëgg : Règles yuy fees protection ci lu néew ci benn waxtu walla yuy sax ëpp 7 fan, du rekk « am doole » : yelloo nañu consultation ngir wut siin bi.\n\n❌ Fen : « Myome, fibrome, léiomyome : feebar yu wuute lañu. »\n✅ Dëgg : Ñatti tur lañu ngir benn mbir rekk — doktoor yi dañu leen jëfandikoo ci lu bokk.\n\n❌ Fen : « Fibrome mën na tas ci boppam su ma xaararee. »\n✅ Dëgg : Balaa ménopause, fibrome dafay sax stable diirub ay at te tasul ci boppam (génn ci boppam su fibrome pédiculé bare na ñàkk). Ginnaaw ménopause moo gën a am régression naturelle.",
+				wo: "❌ Fen : « Fibrome, mooy tàmbalig cancer. »\n✅ Dëgg : Fibromes yi baax lañu te duñu mukk soppiku cancer — moo tax, ginnaaw opération, dañuy sax analysé fibrome bi ñu dindi, ngir aar rekk du ndax njort bu sax.\n\n❌ Fen : « Am fibromes day tekki war nañu dindi utérus bi. »\n✅ Dëgg : Hystérectomie benn wàll rekk la ci yeneen, ci cas yu wóor rekk. Myomectomie dafay dimbali dindi fibromes yi te des ak utérus bi ak fertilité.\n\n❌ Fen : « Fibromes dañuy tere saa su ne am doom. »\n✅ Dëgg : Dafay aju ci seen taille ak rawatina seen localisation. Jigéen ñu bari yu am fibromes dañuy am ëmb bu ñàkk problème.\n\n❌ Fen : « Règles yu bari lool, mooy rekk jigéen ju am règles yu am doole. »\n✅ Dëgg : Règles yuy fees protection ci lu néew ci benn waxtu walla yuy sax ëpp 7 fan, du rekk « am doole » : yelloo nañu consultation ngir wut màndarga bi.\n\n❌ Fen : « Myome, fibrome, léiomyome : feebar yu wuute lañu. »\n✅ Dëgg : Ñatti tur lañu ngir benn mbir rekk — doktoor yi dañu leen jëfandikoo ci lu bokk.\n\n❌ Fen : « Fibrome mën na tas ci boppam su ma xaararee. »\n✅ Dëgg : Balaa ménopause, fibrome dafay sax stable diirub ay at te tasul ci boppam (génn ci boppam su fibrome pédiculé bare na ñàkk). Ginnaaw ménopause moo gën a am régression naturelle.",
 			},
 			{
 				type: 'heading',
@@ -5984,7 +5984,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Avoir un fibrome ne signifie pas renoncer à un projet de grossesse : dans la majorité des cas, les femmes concernées mènent leur grossesse à terme sans complication majeure, et beaucoup ne savent même pas qu'elles en portent un. Selon le type et la localisation, certains risques existent cependant : un fibrome sous-muqueux peut gêner la nidation de l'embryon et augmenter le risque de fausse couche précoce ; pendant la grossesse, les fibromes peuvent grossir sous l'effet des hormones, avec parfois des douleurs vives soudaines (nécrobiose aseptique), un risque d'accouchement prématuré ou de saignement après l'accouchement — surtout pour les fibromes sous-muqueux et intramuraux. Si tu as un projet de grossesse et des fibromes connus, ta gynécologue évaluera avec toi si une prise en charge est utile avant de concevoir, et un suivi rapproché sera mis en place. Après la ménopause, les fibromes régressent naturellement dans la plupart des cas, faute d'œstrogènes pour les stimuler — un traitement hormonal de la ménopause peut ralentir ce processus, ce qui vaut la peine d'en parler à ta gynécologue si tu y as recours.",
-				wo: "Am fibrome du tekki war a bàyyi projet gàtt : ci li ëpp, jigéen yi ame ko dañuy am gàtt gu mat te ñàkk njàqare bu réy, te bari ci ñoom xamuñu sax ne ame nañu ko. Ci lu dëppóo ak xeet ak localisation bi, yenn risque am nañu : fibrome sous-muqueux mën na jafe nidation embryon bi te yokk risque fausse couche bu gaaw ; ci diirub gàtt, fibromes yi mën nañu mag ci ndimbalu hormones, léegi ak mettit yu gaaw te metti (nécrobiose aseptique), risque accouchement bu gaaw walla deret ginnaaw accouchement — rawatina fibromes sous-muqueux ak intramurals. Su nga am projet gàtt te am fibromes, sa gynécologue dinga ko xool ak yaw ndax topptoo war na am balaa ëmb, te suivi bu jege dinañu ko def. Ginnaaw ménopause, fibromes yi dañuy wàññi ci seen bopp ci li ëpp, ndax amatuñu œstrogènes yuy leen jógloo — garab hormonal ménopause mën na wonewaat wàññi gi, moo tax baax na nga ko wax sa gynécologue su nga koy jëfandikoo.",
+				wo: "Am fibrome du tekki war a bàyyi projet ëmb : ci li ëpp, jigéen ñi ame ko dañuy am ëmb gu mat te ñàkk njàqare bu réy, te bari ci ñoom xamuñu sax ne ame nañu ko. Ci lu dëppóo ak xeet ak localisation bi, yenn risque am nañu : fibrome sous-muqueux mën na jafe nidation embryon bi te yokk risque fausse couche bu gaaw ; ci jamonoy ëmb, fibromes yi mën nañu mag ci ndimbalu hormones, léegi ak metit yu gaaw te metti (nécrobiose aseptique), risque accouchement bu gaaw walla deret ginnaaw accouchement — rawatina fibromes sous-muqueux ak intramurals. Su nga am projet ëmb te am fibromes, sa gynécologue dinga ko xool ak yaw ndax topptoo war na am balaa ëmb, te suivi bu jege dinañu ko def. Ginnaaw ménopause, fibromes yi dañuy wàññi ci seen bopp ci li ëpp, ndax amatuñu œstrogènes yuy leen jógloo — garab hormonal ménopause mën na wonewaat wàññi gi, moo tax baax na nga ko wax sa gynécologue su nga koy jëfandikoo.",
 			},
 			{
 				type: 'heading',
@@ -5994,7 +5994,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Une sage-femme ou un médecin généraliste peut orienter vers une échographie en première intention. Pour le suivi et les décisions de traitement, une consultation avec un(e) gynécologue est recommandée, surtout si les saignements sont abondants, si tu ressens des douleurs, ou si tu as un projet de grossesse. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver une consultation près de chez toi.",
-				wo: "Sage-femme walla médecin généraliste mën na la yóbbu ci échographie bu njëkk. Ngir topptoo ak dogal garab, consultation ak gynécologue lañu digal, rawatina su deret yi baree, su nga yëgee mettit, walla su nga am projet gàtt. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis consultation jege sa kër.",
+				wo: "Sage-femme walla médecin généraliste mën na la yóbbu ci échographie bu njëkk. Ngir topptoo ak dogal garab, consultation ak gynécologue lañu digal, rawatina su deret yi baree, su nga yëgee metit, walla su nga am projet ëmb. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis consultation jege sa kër.",
 			},
 			{
 				type: 'list',
@@ -6006,15 +6006,15 @@ const BASE_ARTICLES: Article[] = [
 				],
 				itemsWo: [
 					'Anémie bu metti yu aju ci deret yu delluwaat : sonn bu réy, xel buy wëndéelu, souffler bu jafe, kawar buy daanu',
-					'Torsion fibrome pédiculé : mettit bu gaaw te metti buy laaj jàppale bu gaaw',
-					'Nécrobiose aseptique (nécrose ci wenn wàllu fibrome bi) : tàngoor ak mettit yu gaaw',
+					'Torsion fibrome pédiculé : metit bu gaaw te metti buy laaj jàppale bu gaaw',
+					'Nécrobiose aseptique (nécrose ci wenn wàllu fibrome bi) : tàngoor ak metit yu gaaw',
 					'Compression organes yi ci wet su fibrome bi mag lool (uretères, vessie)',
 				],
 			},
 			{
 				type: 'warning',
 				fr: "Des saignements très abondants, des signes d'anémie sévère, une douleur pelvienne brutale et intense, un ventre qui grossit rapidement ou une fièvre avec douleurs méritent une consultation rapide, voire un passage aux urgences.",
-				wo: "Deret bu bari lool, siin anémie bu metti, mettit pelvienne bu gaaw te metti, biir buy rëy gaaw walla tàngoor ak mettit war naa tax consultation bu gaaw, walla dem urgences.",
+				wo: "Deret bu bari lool, màndarga anémie bu metti, metit pelvienne bu gaaw te metti, biir buy rëy gaaw walla tàngoor ak metit war naa tax consultation bu gaaw, walla dem urgences.",
 			},
 		],
 	},
@@ -6031,7 +6031,7 @@ const BASE_ARTICLES: Article[] = [
 		description:
 			"Couleur, odeur, démangeaisons, douleur : apprendre à distinguer ce qui est habituel de ce qui doit faire consulter.",
 		descriptionWo:
-			"Melo, xet, démangeaisons, mettit : jàng ni nga man a xam li normal ak li wara tax consultation.",
+			"Melo, xet, démangeaisons, metit : jàng ni nga man a xam li normal ak li wara tax consultation.",
 		stage: 'young',
 		audio: true,
 		readTime: '14 min',
@@ -6047,12 +6047,12 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Les pertes vaginales (aussi appelées pertes blanches ou leucorrhées) sont un phénomène naturel et sain : elles nettoient le vagin, le protègent des infections et témoignent d'un équilibre hormonal normal. Leur aspect varie selon le cycle : plus transparentes, filantes et abondantes autour de l'ovulation (comme du blanc d'œuf cru), plus épaisses et crémeuses avant les règles. Elles peuvent aussi augmenter pendant la grossesse ou avec certaines contraceptions hormonales. Une perte blanche ou légèrement jaunâtre en séchant, sans odeur forte et sans gêne, est tout à fait normale — il n'y a rien à « nettoyer » ni à corriger.",
-				wo: "Pertes vaginales yi (ñu leen di woowe itam pertes blanches walla leucorrhées) lu naturel te wér la : dañuy setal vagin bi, aar ko ci infections te wone équilibre hormonal bu normal. Seen melo dafay soppeeku ci cycle bi : gën a leer, gën a bari ci waxtu ovulation (ni blanc d'œuf), gën a wow te crémeux balaa règles yi. Mën nañu itam yokku ci diirub gàtt walla ak yenn contraceptions hormonales. Perte bu weex walla bu jaune tuuti bu wowee, bu amul xet bu tar te amul jafe-jafe, lu normal la lool — amul dara lu war a « setal » walla jubbanti.",
+				wo: "Pertes vaginales yi (ñu leen di woowe itam pertes blanches walla leucorrhées) lu naturel te wér la : dañuy setal vagin bi, aar ko ci infections te wone équilibre hormonal bu normal. Seen melo dafay soppeeku ci cycle bi : gën a leer, gën a bari ci waxtu ovulation (ni blanc d'œuf), gën a wow te crémeux balaa règles yi. Mën nañu itam yokku ci jamonoy ëmb walla ak yenn contraceptions hormonales. Perte bu weex walla bu jaune tuuti bu wowee, bu amul xet bu tar te amul jafe-jafe, lu normal la lool — amul dara lu war a « setal » walla jubbanti.",
 			},
 			{
 				type: 'heading',
 				fr: 'Les signes qui doivent faire consulter',
-				wo: 'Siin yi wara tax nga woolu',
+				wo: 'Màndarga yi wara tax nga woolu',
 			},
 			{
 				type: 'list',
@@ -6066,15 +6066,15 @@ const BASE_ARTICLES: Article[] = [
 				itemsWo: [
 					'Xet bu tar bu dul siiw, rawatina xetu jën (mën na wone vaginose bactérienne)',
 					'Ñaxtu bu tar ak pertes yu wow te weex ni soow (mën na wone mycose)',
-					'Brûlure walla mettit ci saw walla ci diirub jaxaan',
+					'Brûlure walla metit ci saw walla ci diirub séy',
 					'Melo bu vert, gris, mousseux, walla deret ci biti règles',
-					'Mettit ci suuf biir walla fievre yu ànd ak pertes yi',
+					'Metit ci suuf biir walla fièvre yu ànd ak pertes yi',
 				],
 			},
 			{
 				type: 'heading',
 				fr: 'Les causes les plus fréquentes',
-				wo: 'Siin yi gëna bari',
+				wo: 'Màndarga yi gën a bari',
 			},
 			{
 				type: 'text',
@@ -6113,7 +6113,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "❌ Mythe : « Avoir des pertes, c'est signe de saleté ou de maladie. »\n✅ Réalité : Les pertes vaginales sont un mécanisme naturel d'auto-nettoyage du vagin. Leur absence totale serait plutôt inhabituelle.\n\n❌ Mythe : « Il faut nettoyer l'intérieur du vagin pour être propre. »\n✅ Réalité : Le vagin se nettoie tout seul. Les douches vaginales détruisent la flore protectrice et augmentent le risque d'infections — c'est l'inverse de l'effet recherché.\n\n❌ Mythe : « Une mycose, c'est forcément une IST attrapée avec un partenaire. »\n✅ Réalité : La mycose n'est pas une IST : elle vient d'un déséquilibre de la flore et peut survenir sans aucun rapport sexuel.\n\n❌ Mythe : « Si les pertes changent, un remède maison (citron, plantes, produits) va rééquilibrer. »\n✅ Réalité : Ces pratiques aggravent presque toujours l'irritation et le déséquilibre. Un traitement adapté prescrit après examen est plus rapide, plus sûr et moins cher qu'une infection qui traîne.",
-				wo: "❌ Fen : « Am pertes, siin la ci tilim walla feebar. »\n✅ Dëgg : Pertes vaginales yi ab mécanisme naturel bu setal boppam la ci vagin bi. Seen ñàkk lépp moo doon lu dul siiw.\n\n❌ Fen : « War nga setal biir vagin bi ngir set. »\n✅ Dëgg : Vagin bi dafay setal boppam. Douches vaginales dañuy yàq flore biy aar te yokk risque infections — safaan la ci li ñu bëgg.\n\n❌ Fen : « Mycose, IST la bu jóge ci àndandoo. »\n✅ Dëgg : Mycose du IST : dafay bawoo ci jubadi flore te mën na am bu ñàkk benn jaxaan.\n\n❌ Fen : « Su pertes yi soppikoo, garab kër (citron, garab, produits) dana jubbanti. »\n✅ Dëgg : Jëf yooyu dañuy soxorlu ñaxtu bi ak jubadi bi lu bari yoon. Garab bu jub bu ñu digal ginnaaw seetukaay moo gëna gaaw, gëna wóor te gëna yomb njëg ci infection buy yàgg.",
+				wo: "❌ Fen : « Am pertes, màndarga la ci tilim walla feebar. »\n✅ Dëgg : Pertes vaginales yi ab mécanisme naturel bu setal boppam la ci vagin bi. Seen ñàkk lépp moo doon lu dul siiw.\n\n❌ Fen : « War nga setal biir vagin bi ngir set. »\n✅ Dëgg : Vagin bi dafay setal boppam. Douches vaginales dañuy yàq flore biy aar te yokk risque infections — safaan la ci li ñu bëgg.\n\n❌ Fen : « Mycose, IST la bu jóge ci àndandoo. »\n✅ Dëgg : Mycose du IST : dafay bawoo ci jubadi flore te mën na am bu ñàkk benn séy.\n\n❌ Fen : « Su pertes yi soppikoo, garab kër (citron, garab, produits) dana jubbanti. »\n✅ Dëgg : Jëf yooyu dañuy soxorlu ñaxtu bi ak jubadi bi lu bari yoon. Garab bu jub bu ñu digal ginnaaw seetukaay moo gën a gaaw, gën a wóor te gën a yomb njëg ci infection buy yàgg.",
 			},
 			{
 				type: 'heading',
@@ -6123,17 +6123,17 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Une sage-femme, un médecin généraliste ou un(e) gynécologue peut faire le diagnostic, souvent avec un simple examen et parfois un prélèvement. N'aie pas honte de consulter pour des pertes inhabituelles : c'est l'un des motifs de consultation les plus courants en gynécologie, et le traitement est en général simple et rapide. Évite l'automédication répétée : une « mycose » qui revient sans cesse peut cacher autre chose. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver une consultation près de chez toi.",
-				wo: "Sage-femme, médecin généraliste walla gynécologue mën na def diagnostic bi, lu bari ak seetukaay bu yomb te léegi prélèvement. Bul am kersa woolu ngir pertes yu dul siiw : benn la ci siin yi gëna bari ci gynécologie, te garab bi lu yomb te gaaw la ci li ëpp. Moytul jël garab sa bopp bu sax : « mycose » buy delluwaat bu sax mën na nëbb leneen. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis consultation jege sa kër.",
+				wo: "Sage-femme, médecin généraliste walla gynécologue mën na def diagnostic bi, lu bari ak seetukaay bu yomb te léegi prélèvement. Bul am kersa woolu ngir pertes yu dul siiw : benn la ci màndarga yi gën a bari ci gynécologie, te garab bi lu yomb te gaaw la ci li ëpp. Moytul jël garab sa bopp bu sax : « mycose » buy delluwaat bu sax mën na nëbb leneen. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis consultation jege sa kër.",
 			},
 			{
 				type: 'warning',
 				fr: "Consulte rapidement si les pertes s'accompagnent de fièvre, de douleurs importantes dans le bas-ventre, ou de saignements en dehors des règles : cela peut signaler une infection qui monte vers l'utérus et doit être traitée sans attendre.",
-				wo: "Woolu bu gaaw su pertes yi àndee ak fievre, mettit bu réy ci suuf biir, walla deret ci biti règles : mën na wone infection buy yéeg ci utérus bi te war nañu ko faj bu ñàkk yaakaar.",
+				wo: "Woolu bu gaaw su pertes yi àndee ak fièvre, metit bu réy ci suuf biir, walla deret ci biti règles : mën na wone infection buy yéeg ci utérus bi te war nañu ko faj bu ñàkk yaakaar.",
 			},
 			{
 				type: 'tip',
 				fr: "Apprends à connaître TES pertes normales en les observant au fil du cycle : c'est le meilleur moyen de repérer rapidement un vrai changement. Le journal de l'application peut t'aider à noter ces observations.",
-				wo: "Jàngal xam SA pertes yu normal ci seet leen ci diirub cycle bi : mooy yoon wi gëna baax ngir gis gaaw coppite bu wóor. Journal bu application bi mën na la dimbali bind seet yooyu.",
+				wo: "Jàngal xam SA pertes yu normal ci seet leen ci diirub cycle bi : mooy yoon wi gën a baax ngir gis gaaw coppite bu wóor. Journal bu application bi mën na la dimbali bind seet yooyu.",
 			},
 		],
 	},
@@ -6160,13 +6160,13 @@ const BASE_ARTICLES: Article[] = [
 		readers: 1189,
 		featured: false,
 		tags: ['Ménopause', 'Sommeil', 'Humeur', 'Bien-être'],
-		tagsWo: ['Ménopause', 'Nelaw', 'Humeur', 'Jàmm'],
+		tagsWo: ['Ménopause', 'Nelaw', 'Humeur', 'Dund gu dal'],
 		content: [
 			{ type: 'heading', fr: 'Des changements fréquents et bien réels', wo: 'Coppite yu bari te yu wóor' },
 			{
 				type: 'text',
 				fr: "Pendant la périménopause et la ménopause, beaucoup de femmes dorment moins bien : difficultés d'endormissement, réveils nocturnes (souvent liés aux sueurs), sommeil moins réparateur. L'humeur peut aussi devenir plus instable — irritabilité, tristesse passagère, anxiété nouvelle. Ces changements ne sont ni imaginaires ni un signe de faiblesse : ils sont directement liés à la baisse des œstrogènes, qui influencent les circuits du sommeil et de l'humeur dans le cerveau. Les reconnaître comme un phénomène physiologique aide déjà à mieux les vivre et à en parler sans honte.",
-				wo: "Ci périménopause ak ménopause, jigéen yu bari dañu leen jafe ci nelaw : jafe-jafe ci sóobu nelaw, yeewu ci guddi (lu bari dafa aju ci ñaq yi), nelaw bu doyul noflaay. Xol bi itam mën na gën a jubadi — mer gu yomb, naqar buy weesu, tiitaange bu bees. Coppite yii du ay xalaat te du siin ci néew-doole : dañu aju bu wóor ci wàcc œstrogènes yi, ñuy jëflante ak yoonu nelaw ak xol ci yuur gi. Xam ne lu physiologique la dafay dimbali ba léegi gën ko dund te wax ko bu ñàkk kersa.",
+				wo: "Ci périménopause ak ménopause, jigéen ñu bari dañu leen jafe ci nelaw : jafe-jafe ci sóobu nelaw, yeewu ci guddi (lu bari dafa aju ci ñaq yi), nelaw bu doyul noflaay. Xol bi itam mën na gën a jubadi — mer gu yomb, naqar buy weesu, tiitaange bu bees. Coppite yii du ay xalaat te du màndarga ci néew-doole : dañu aju bu wóor ci wàcc œstrogènes yi, ñuy jëflante ak yoonu nelaw ak xol ci yuur gi. Xam ne lu physiologique la dafay dimbali ba léegi gën ko dund te wax ko bu ñàkk kersa.",
 			},
 			{
 				type: 'heading',
@@ -6207,11 +6207,11 @@ const BASE_ARTICLES: Article[] = [
 					'Si la tristesse devient profonde, durable, ou s\'accompagne d\'une perte d\'intérêt pour tout, parles-en à un professionnel : une vraie dépression peut survenir à cette période et se soigne bien',
 				],
 				itemsWo: [
-					'Wax li ngay jaar ak say mbokk walla yeneen jigéen yu sa at : wax dafay woyofal te dammu wéet',
+					'Wax li ngay jaar ak say mbokk walla yeneen jigéen ñu sa at : wax dafay woyofal te dammu wéet',
 					'Sàmmal jëf yi lay dundal : lëkkaloo, projets, jottali sa xam-xam',
 					'Noyyi bu xóot, julli walla méditation dañuy dimbali dalal tiitaange bés bu nekk',
 					'Muñal sa bopp : mer gu jóge ci hormones du benn ayibu jikko',
-					'Su naqar bi xóotee, di dëkk, walla àndee ak ñàkk yitte ci lépp, waxal ko dokkeer : dépression bu wóor mën na am ci jamono jii te dañu koy faj bu baax',
+					'Su naqar bi xóotee, di dëkk, walla àndee ak ñàkk yitte ci lépp, waxal ko doktoor : dépression bu wóor mën na am ci jamono jii te dañu koy faj bu baax',
 				],
 			},
 			{
@@ -6222,7 +6222,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "❌ Mythe : « Mal dormir après 50 ans, c'est normal, il n'y a rien à faire. »\n✅ Réalité : Les troubles du sommeil de la ménopause ont des solutions concrètes — hygiène de sommeil, traitement des sueurs nocturnes, parfois thérapie ou traitement hormonal. Il n'y a aucune fatalité.\n\n❌ Mythe : « L'irritabilité à la ménopause, c'est un mauvais caractère qui se révèle. »\n✅ Réalité : C'est un effet hormonal documenté, pas un trait de personnalité. Les proches gagnent à le comprendre, et la femme à ne pas s'en culpabiliser.\n\n❌ Mythe : « Les somnifères sont la seule solution pour retrouver le sommeil. »\n✅ Réalité : Les somnifères ne sont pas recommandés au long cours. Les approches comportementales (hygiène du sommeil, gestion des bouffées) sont plus efficaces et durables.",
-				wo: "❌ Fen : « Nelaw bu bon ginnaaw 50 at, normal la, amul dara lu ñu mëna def. »\n✅ Dëgg : Jafe-jafe nelaw yu ménopause am nañu wàll yu wóor — dundinu nelaw, faj ñaq guddi yi, léegi thérapie walla traitement hormonal. Amul benn ndogal.\n\n❌ Fen : « Mer gu yomb ci ménopause, jikko ju bon la juy feeñ. »\n✅ Dëgg : Ab effet hormonal la bu wóor, du jikko. Mbokk yi war nañu ko xam, te jigéen ji warul ci jàppe boppam bàkkaar.\n\n❌ Fen : « Somnifères rekk mooy wàll ngir delloosi nelaw. »\n✅ Dëgg : Somnifères duñu leen digal ci lu yàgg. Wàll yu comportement (dundinu nelaw, yóbbu bouffées yi) ñoo gën a am solo te gën a yàgg.",
+				wo: "❌ Fen : « Nelaw bu bon ginnaaw 50 at, normal la, amul dara lu ñu mën a def. »\n✅ Dëgg : Jafe-jafe nelaw yu ménopause am nañu wàll yu wóor — dundinu nelaw, faj ñaq guddi yi, léegi thérapie walla traitement hormonal. Amul benn ndogal.\n\n❌ Fen : « Mer gu yomb ci ménopause, jikko ju bon la juy feeñ. »\n✅ Dëgg : Ab effet hormonal la bu wóor, du jikko. Mbokk yi war nañu ko xam, te jigéen ji warul ci jàppe boppam bàkkaar.\n\n❌ Fen : « Somnifères rekk mooy wàll ngir delloosi nelaw. »\n✅ Dëgg : Somnifères duñu leen digal ci lu yàgg. Wàll yu comportement (dundinu nelaw, yóbbu bouffées yi) ñoo gën a am solo te gën a yàgg.",
 			},
 			{
 				type: 'heading',
@@ -6232,7 +6232,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Parler du sommeil, de l'anxiété ou de l'humeur en consultation peut ouvrir la porte à des solutions simples et utiles : ton médecin généraliste ou ta gynécologue peut vérifier qu'aucune autre cause n'est en jeu (thyroïde, anémie, apnée du sommeil) et te proposer un accompagnement adapté. Si le moral est durablement bas, un soutien psychologique est précieux et n'a rien d'exceptionnel. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver une consultation près de chez toi.",
-				wo: "Wax ci nelaw, tiitaange walla xol ci consultation mën na ubbi bunt ci wàll yu yomb te jariñ : sa dokkeer généraliste walla sa gynécologue mën na seetal ne beneen siin nekku ci (thyroïde, ñàkk deret, apnée nelaw) te digal la ndimbal bu jub. Su xel mi wàccee bu yàgg, ndimbal psychologique dafa am solo te du dara lu doy waar. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis consultation jege sa kër.",
+				wo: "Wax ci nelaw, tiitaange walla xol ci consultation mën na ubbi bunt ci wàll yu yomb te jariñ : sa doktoor généraliste walla sa gynécologue mën na seetal ne beneen màndarga nekku ci (thyroïde, ñàkk deret, apnée nelaw) te digal la ndimbal bu jub. Su xel mi wàccee bu yàgg, ndimbal psychologique dafa am solo te du dara lu doy waar. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis consultation jege sa kër.",
 			},
 			{
 				type: 'tip',
@@ -6270,12 +6270,12 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Le consentement veut dire un accord libre, éclairé et réversible. Libre : donné sans pression, sans chantage, sans peur des conséquences. Éclairé : en sachant à quoi on dit oui. Réversible : on a le droit de changer d'avis à tout moment, même après avoir dit oui, même au milieu d'un rapport, même dans le mariage. Le silence, la passivité, la peur ou la résignation ne sont pas un oui. Un vrai consentement s'exprime librement et peut se retirer librement — c'est valable pour la vie intime, mais aussi pour tout examen médical ou décision concernant ton corps.",
-				wo: "Consentement mooy ndigël bu libre, bu leer te mën a soppeeku. Libre : joxe ko bu ñàkk pression, bu ñàkk tëj-loxo, bu ñàkk ragal njeexit. Leer : xam lu ngay waaw. Mën a soppeeku : am nga droit soppi sa xalaat saa su ne, doonte waaw nga woon, doonte ci diggu jaxaan bi, doonte ci sëy bi. Noppalu, teey, tiit walla muñ du waaw. Consentement bu wóor dafay génn ci coobare te mën a delluwaat ci coobare — dëgg la ci dund gu intime, waaye itam ci seetukaay médical mu ne walla dogal ci sa yaram.",
+				wo: "Consentement mooy ndigël bu libre, bu leer te mën a soppeeku. Libre : joxe ko bu ñàkk pression, bu ñàkk tëj-loxo, bu ñàkk ragal njeexit. Leer : xam lu ngay waaw. Mën a soppeeku : am nga droit soppi sa xalaat saa su ne, doonte waaw nga woon, doonte ci diggu séy bi, doonte ci séy bi. Noppalu, teey, tiit walla muñ du waaw. Consentement bu wóor dafay génn ci coobare te mën a delluwaat ci coobare — dëgg la ci dund gu intime, waaye itam ci seetukaay médical mu ne walla dogal ci sa yaram.",
 			},
 			{
 				type: 'heading',
 				fr: 'Le respect dans le couple, concrètement',
-				wo: 'Respect ci sëy bi, ci dëgg-dëgg',
+				wo: 'Respect ci séy bi, ci dëgg-dëgg',
 			},
 			{
 				type: 'list',
@@ -6288,7 +6288,7 @@ const BASE_ARTICLES: Article[] = [
 				],
 				itemsWo: [
 					'Ku ne mën na wax ay bëgg-bëggam, ay limitam ak ay bañam bu ñàkk ragal mbugal',
-					'Takk du dindi droit wax déet : weg sa moroom dafay dox itam ci sëy bu takk',
+					'Takk du dindi droit wax déet : weg sa moroom dafay dox itam ci séy bu takk',
 					'Dogal yi ci contraception ak gàtt, ñaar ñooy ko jël, bu ñàkk sañ-sañ',
 					'Ñàkk-déggoo dañu koy waxtaane ak ay baat, du mukk ak threats, ay dóor walla ay tere',
 					'Sa yaram, yaw la : kenn amul « droit » automatique ci moom, lu mu mën a doon lien bi',
@@ -6297,7 +6297,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'heading',
 				fr: 'Reconnaître les signes de violence ou de pression',
-				wo: 'Xàmmee siin violence walla pression',
+				wo: 'Xàmmee màndarga violence walla pression',
 			},
 			{
 				type: 'list',
@@ -6310,7 +6310,7 @@ const BASE_ARTICLES: Article[] = [
 					'Peur de sa réaction quand tu exprimes un désaccord',
 				],
 				itemsWo: [
-					'Jaxaan yu ñu teg walla am ci ëmbal, tuumaal walla threats',
+					'Séy yu ñu teg walla am ci ëmbal, tuumaal walla threats',
 					'Kontrole say génn, sa téléphone, sa xaalis, say yére',
 					'Tere la jëfandikoo contraception walla yàq sa méthode',
 					'Toroxal, xas, suufeel bu sax — violence du rekk ci yaram',
@@ -6326,7 +6326,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "❌ Mythe : « Dans le mariage, le consentement est automatique et permanent. »\n✅ Réalité : Le consentement se donne à chaque fois, dans le mariage comme ailleurs. Le respect du refus fait partie du respect du conjoint.\n\n❌ Mythe : « Si elle ne dit pas non clairement, c'est qu'elle est d'accord. »\n✅ Réalité : La peur, la sidération ou la pression peuvent empêcher de dire non. Seul un oui libre et clair est un consentement.\n\n❌ Mythe : « La violence conjugale, c'est une affaire privée qui se règle en famille. »\n✅ Réalité : La violence est une atteinte à la santé et à la dignité, et des structures existent pour accompagner les femmes qui la subissent. Chercher de l'aide à l'extérieur n'est pas une trahison.\n\n❌ Mythe : « Si elle reste, c'est que ce n'est pas si grave. »\n✅ Réalité : Partir est souvent difficile (dépendance financière, enfants, pression sociale, peur). Rester ne signifie jamais consentir à la violence.",
-				wo: "❌ Fen : « Ci takk, consentement automatique la te du jeex. »\n✅ Dëgg : Consentement, saa su ne lañu koy joxe, ci takk ni ci feneen. Weg déet bokk na ci weg sa moroom.\n\n❌ Fen : « Su waxul déet bu leer, dafa nangu. »\n✅ Dëgg : Tiit, waaru walla pression mën nañu tere wax déet. Waaw bu libre te bu leer rekk mooy consentement.\n\n❌ Fen : « Violence ci sëy, mbir bu biir kër la buy faju ci njaboot. »\n✅ Dëgg : Violence ab tooñ la ci wér ak dignité, te structures am nañu ngir ànd ak jigéen ñi koy dund. Wut ndimbal ci biti du benn wor.\n\n❌ Fen : « Su desee, du lu réy. »\n✅ Dëgg : Dem dafa faral jafe (aju ci xaalis, doom yi, pression sociale, ragal). Des du mukk tekki nangu violence.",
+				wo: "❌ Fen : « Ci takk, consentement automatique la te du jeex. »\n✅ Dëgg : Consentement, saa su ne lañu koy joxe, ci takk ni ci feneen. Weg déet bokk na ci weg sa moroom.\n\n❌ Fen : « Su waxul déet bu leer, dafa nangu. »\n✅ Dëgg : Tiit, waaru walla pression mën nañu tere wax déet. Waaw bu libre te bu leer rekk mooy consentement.\n\n❌ Fen : « Violence ci séy, mbir bu biir kër la buy faju ci njaboot. »\n✅ Dëgg : Violence ab tooñ la ci wér ak dignité, te structures am nañu ngir ànd ak jigéen ñi koy dund. Wut ndimbal ci biti du benn wor.\n\n❌ Fen : « Su desee, du lu réy. »\n✅ Dëgg : Dem dafa faral jafe (aju ci xaalis, doom yi, pression sociale, ragal). Des du mukk tekki nangu violence.",
 			},
 			{
 				type: 'heading',
@@ -6336,7 +6336,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Si tu vis une situation de pression ou de violence, tu n'es pas seule et des solutions existent. Tu peux en parler à un professionnel de santé (sage-femme, médecin — ils sont tenus à la confidentialité), à la bajenu gox de ton quartier, ou aux structures d'écoute et « boutiques de droit » d'associations de défense des femmes. En cas de violence physique ou sexuelle, un certificat médical établi rapidement protège tes droits, même si tu ne veux pas porter plainte tout de suite. L'espace Soutien & écoute de l'application recense des lignes d'écoute et des contacts utiles.",
-				wo: "Su nga nekkee ci pression walla violence, doo yaw rekk te wàll am nañu. Mën nga ko wax professionnel santé (sage-femme, dokkeer — dañu leen teg sekk), bajenu gox bu sa gox, walla structures déglu ak « boutiques de droit » yu associations yuy aar jigéen. Su amee violence ci yaram walla ci jaxaan, certificat médical bu gaaw dafay aar say droits, doonte bëgguloo teg plainte ci saa si. Béréb Soutien & écoute bu application bi dafa lim ay lignes déglu ak contacts yu jariñ.",
+				wo: "Su nga nekkee ci pression walla violence, doo yaw rekk te wàll am nañu. Mën nga ko wax professionnel santé (sage-femme, doktoor — dañu leen teg sekk), bajenu gox bu sa gox, walla structures déglu ak « boutiques de droit » yu associations yuy aar jigéen. Su amee violence ci yaram walla ci séy, certificat médical bu gaaw dafay aar say droits, doonte bëgguloo teg plainte ci saa si. Béréb Soutien & écoute bu application bi dafa lim ay lignes déglu ak contacts yu jariñ.",
 			},
 			{
 				type: 'warning',
@@ -6363,7 +6363,7 @@ const BASE_ARTICLES: Article[] = [
 		description:
 			"Position, fréquence, douleurs, crevasses et signes qui justifient de demander de l'aide pendant l'allaitement.",
 		descriptionWo:
-			"Position, fréquence, mettit, crevasses ak signes yi wara tax nga laaj ndimbal ci allaitement.",
+			"Position, fréquence, metit, crevasses ak signes yi wara tax nga laaj ndimbal ci allaitement.",
 		stage: 'pregnant',
 		audio: true,
 		readTime: '16 min',
@@ -6373,13 +6373,13 @@ const BASE_ARTICLES: Article[] = [
 		readers: 1438,
 		featured: false,
 		tags: ['Allaitement', 'Post-partum', 'Maternité', 'Douleurs'],
-		tagsWo: ['Allaitement', 'Après doom', 'Maternité', 'Mettit'],
+		tagsWo: ['Allaitement', 'Après doom', 'Maternité', 'Metit'],
 		content: [
 			{ type: 'heading', fr: 'Les premiers jours : un apprentissage à deux', wo: 'Fan yu njëkk yi : njàng ci ñaar' },
 			{
 				type: 'text',
 				fr: "L'allaitement est naturel mais rarement instinctif dès le premier essai : c'est un apprentissage, pour toi comme pour ton bébé. Une bonne position et une prise correcte du sein réduisent la douleur et aident bébé à téter efficacement. Ne t'inquiète pas si les premiers jours sont maladroits — la plupart des mamans et des bébés trouvent leur rythme en une à deux semaines, avec un peu de patience et, si besoin, l'aide d'une sage-femme ou d'une conseillère en lactation.",
-				wo: "Nàmp bi dafa bawoo ci aada waaye du bés bu njëkk mu yomb : dafa ab njàng, pour yaw ni pour sa doom. Position bu baax ak ni doom bi di jàpp ween wi bu baax dañuy wàññi mettit te dimbali doom bi mu naan bu baax. Bul jaaxle su fekkee fan yu njëkk yi dañu tar tuuti — lu bari ci yaay yi ak seen doom yi dañuy gis seen rythme ci benn ba ñaar weer, ak muñ ak, su soxla, ndimbal sage-femme walla conseillère lactation.",
+				wo: "Nàmp bi dafa bawoo ci aada waaye du bés bu njëkk mu yomb : dafa ab njàng, pour yaw ni pour sa doom. Position bu baax ak ni doom bi di jàpp ween wi bu baax dañuy wàññi metit te dimbali doom bi mu naan bu baax. Bul jaaxle su fekkee fan yu njëkk yi dañu tar tuuti — lu bari ci yaay yi ak seen doom yi dañuy gis seen rythme ci benn ba ñaar weer, ak muñ ak, su soxla, ndimbal sage-femme walla conseillère lactation.",
 			},
 			{
 				type: 'heading',
@@ -6411,7 +6411,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Un nouveau-né tète en général 8 à 12 fois par 24 heures, y compris la nuit, souvent sans horaire fixe : c'est l'allaitement « à la demande ». Cette fréquence peut sembler épuisante mais elle est normale et nécessaire pour bien stimuler ta production de lait. Les signes que bébé mange assez : il mouille 5 à 6 couches par jour, prend du poids régulièrement, et paraît détendu après les tétées.",
-				wo: "Doom ju bees jur dafay nàmp li mëna 8 ba 12 yoon ci 24 waxtu, ci guddi itam, lu bari amul waxtu wu wóor : moom mooy allaitement « à la demande ». Ñaata yoon yii mën na feeñ ni coono waaye normal la te soxla ngir dooleel sa production meew. Siin yi wone ne doom bi lekk na bu doy : couche 5 ba 6 ci bés, yaram bi day yokku léegi léegi, te doom bi day feeñ bu jàmm ginnaaw nàmp.",
+				wo: "Doom ju bees jur dafay nàmp li mën a 8 ba 12 yoon ci 24 waxtu, ci guddi itam, lu bari amul waxtu wu wóor : moom mooy allaitement « à la demande ». Ñaata yoon yii mën na feeñ ni coono waaye normal la te soxla ngir dooleel sa production meew. Màndarga yi wone ne doom bi lekk na bu doy : couche 5 ba 6 ci bés, yaram bi day yokku léegi léegi, te doom bi day feeñ bu jàmm ginnaaw nàmp.",
 			},
 			{
 				type: 'heading',
@@ -6431,14 +6431,14 @@ const BASE_ARTICLES: Article[] = [
 					'Crevasses ci suuf yi : lu bari dafay bawoo ci jàpp bu bon, jubal position bi njëkk, def tuuti meew ginnaaw nàmp',
 					'Engorgement (suuf yu wow te metti, li tollu 3eelu bés) : nàmpal léegi léegi, massal ndànk njëkk nàmp, def sedd ginnaaw',
 					'Canal lactifère buy tere (ndaw boyoyoy buy metti) : massal fu nekk ndànk ci diirub nàmp, coppite position yi',
-					'Mastite (fu xonq, tàng, buy metti ak fievre) : su mën nga, dàggal nàmp walla génne sa meew ci wetu boobu, te woolu gaaw',
+					'Mastite (fu xonq, tàng, buy metti ak fièvre) : su mën nga, dàggal nàmp walla génne sa meew ci wetu boobu, te woolu gaaw',
 					'Yëg ni meew mi néew : nàmpal bu bari day dooleel production — du problème ci quantité bu wóor lu bari yoon',
 				],
 			},
 			{
 				type: 'warning',
 				fr: "Consulte rapidement une sage-femme ou un médecin si : douleur persistante au mamelon malgré une bonne prise, fièvre, sein rouge et très douloureux, bébé qui ne prend pas bien le sein ou qui urine très peu (moins de 5-6 couches mouillées par jour), ou perte de poids importante du bébé.",
-				wo: "Woolu gaaw sage-femme walla dokkeer su fekkee : mettit buy yàgg ci mamelon doonte jàpp bi baax, fievre, ween wu xonq te metti lool, doom buy jàpp ween wi lu bon walla buy suuxat lu néew lool (suuf 5-6 couches ci bés), walla doom bi mu wàññiku ci yaram lool.",
+				wo: "Woolu gaaw sage-femme walla doktoor su fekkee : metit buy yàgg ci mamelon doonte jàpp bi baax, fièvre, ween wu xonq te metti lool, doom buy jàpp ween wi lu bon walla buy suuxat lu néew lool (suuf 5-6 couches ci bés), walla doom bi mu wàññiku ci yaram lool.",
 			},
 			{
 				type: 'heading',
@@ -6472,7 +6472,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "❌ Mythe : « Si tu as mal en allaitant, c'est normal, il faut serrer les dents. »\n✅ Réalité : Une douleur vive et persistante n'est jamais normale, c'est presque toujours un signe de mauvaise prise du sein. Corriger la position résout le problème dans la grande majorité des cas.\n\n❌ Mythe : « Des petits seins produisent moins de lait. »\n✅ Réalité : La taille des seins n'a aucun lien avec la capacité à produire du lait — c'est la fréquence de succion qui stimule la production, pas la taille.\n\n❌ Mythe : « Il faut donner de l'eau ou une tisane au bébé en plus du lait maternel, surtout quand il fait chaud. »\n✅ Réalité : Le lait maternel contient déjà toute l'eau dont le bébé a besoin, même sous la chaleur, jusqu'à 6 mois d'allaitement exclusif.\n\n❌ Mythe : « Si le bébé pleure beaucoup après la tétée, c'est que le lait de la mère n'est pas assez nourrissant. »\n✅ Réalité : Les pleurs après la tétée ont souvent d'autres causes (coliques, besoin de contact, fatigue) et ne signifient pas automatiquement un manque de lait.",
-				wo: "❌ Fen : « Su metee bi ngay nàmp, normal la, war nga muñ. »\n✅ Dëgg : Metit bu tar buy yàgg du mukk normal, lu bari yoon dafay siiw jàpp bu bon. Jubal position bi dana faj problème bi ci li ëpp.\n\n❌ Fen : « Suuf yu ndaw dañuy génne meew lu néew. »\n✅ Dëgg : Yaatu suuf yi amul lien ak seen kàttan production meew : nàmp bu bari mooy dooleel production, du yaatu suuf.\n\n❌ Fen : « War nga jox doom bi ndox walla ndox garab ci kaw meew mi, rawatina bu tàng. »\n✅ Dëgg : Meew mi am na lépp ndox doom bi soxla, doonte bu tàng, ba 6 weer nàmp bu mat.\n\n❌ Fen : « Su doom bi di jooy bu bari ginnaaw nàmp, day wone meew yaay ji doyul. »\n✅ Dëgg : Jooy ginnaaw nàmp dafay bawoo yeneen siin (coliques, soxla contact, sonn) te du firndeel ne meew mi néew.",
+				wo: "❌ Fen : « Su metee bi ngay nàmp, normal la, war nga muñ. »\n✅ Dëgg : Metit bu tar buy yàgg du mukk normal, lu bari yoon dafay siiw jàpp bu bon. Jubal position bi dana faj problème bi ci li ëpp.\n\n❌ Fen : « Suuf yu ndaw dañuy génne meew lu néew. »\n✅ Dëgg : Yaatu suuf yi amul lien ak seen kàttan production meew : nàmp bu bari mooy dooleel production, du yaatu suuf.\n\n❌ Fen : « War nga jox doom bi ndox walla ndox garab ci kaw meew mi, rawatina bu tàng. »\n✅ Dëgg : Meew mi am na lépp ndox doom bi soxla, doonte bu tàng, ba 6 weer nàmp bu mat.\n\n❌ Fen : « Su doom bi di jooy bu bari ginnaaw nàmp, day wone meew yaay ji doyul. »\n✅ Dëgg : Jooy ginnaaw nàmp dafay bawoo yeneen màndarga (coliques, soxla contact, sonn) te du firndeel ne meew mi néew.",
 			},
 			{
 				type: 'heading',
@@ -6482,7 +6482,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "La sage-femme et la conseillère en lactation sont tes premières ressources pour tout problème de mise en route de l'allaitement : elles peuvent observer une tétée et corriger la position en direct, ce qui résout souvent le problème en une seule visite. En cas de fièvre, de zone rouge et chaude sur le sein, ou de douleur qui ne passe pas malgré les ajustements, consulte rapidement un centre de santé. N'hésite jamais à demander de l'aide : l'allaitement n'est pas censé être une épreuve solitaire, et le soutien de l'entourage ou d'un groupe de mamans peut faire une vraie différence.",
-				wo: "Sage-femme ak conseillère lactation mooy sa ressources yu njëkk ngir jafe-jafe tàmbali nàmp bi : dañu mëna xool nàmp gu nekk te jubal position bi ci waxtu bi, loolu dafay faj problème bi ci benn visite. Su amee fievre, fu xonq te tàng ci suuf bi, walla metit buñ jóggewul doonte coppite yi, woolu gaaw centre de santé. Bul werante mukk ci laaj ndimbal : allaitement warul nekk nattu bu yaw rekk, te ndimbalu njaboot walla groupe yaay yi mën na soppi lépp.",
+				wo: "Sage-femme ak conseillère lactation mooy sa ressources yu njëkk ngir jafe-jafe tàmbali nàmp bi : dañu mën a xool nàmp gu nekk te jubal position bi ci waxtu bi, loolu dafay faj problème bi ci benn visite. Su amee fièvre, fu xonq te tàng ci suuf bi, walla metit buñ jóggewul doonte coppite yi, woolu gaaw centre de santé. Bul werante mukk ci laaj ndimbal : allaitement warul nekk nattu bu yaw rekk, te ndimbalu njaboot walla groupe yaay yi mën na soppi lépp.",
 			},
 			{
 				type: 'tip',
@@ -6527,7 +6527,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "L'Organisation Mondiale de la Santé recommande l'allaitement exclusif (rien d'autre que le lait maternel, ni eau ni tisane) pendant les 6 premiers mois de vie, puis la poursuite de l'allaitement associé à une alimentation complémentaire adaptée jusqu'à 2 ans ou plus, aussi longtemps que la mère et l'enfant le souhaitent. C'est l'investissement le plus rentable en santé publique selon l'OMS : il profite à l'enfant, à la mère, et réduit les coûts de santé à long terme.",
-				wo: "Organisation Mondiale de la Santé dafay digal allaitement exclusif (dara lu dul meew yaay, du ndox du tisane) ci 6 weer yu njëkk ci dund, gannaaw loolu topp allaitement ak lekk complémentaire bu jub ba 2 at walla lu ëpp, li mu yàgg yaay ak doom bëggee. Mooy investissement bi gëna am njariñ ci santé publique ci OMS, dafay jariñu doom bi, yaay bi, te wàññi coûts santé ci lu yàgg.",
+				wo: "Organisation Mondiale de la Santé dafay digal allaitement exclusif (dara lu dul meew yaay, du ndox du tisane) ci 6 weer yu njëkk ci dund, ginnaaw loolu topp allaitement ak lekk complémentaire bu jub ba 2 at walla lu ëpp, li mu yàgg yaay ak doom bëggee. Mooy investissement bi gën a am njariñ ci santé publique ci OMS, dafay jariñu doom bi, yaay bi, te wàññi coûts santé ci lu yàgg.",
 			},
 			{
 				type: 'heading',
@@ -6591,12 +6591,12 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Pour bien démarrer l'allaitement au quotidien (position, prise du sein, douleurs), la fiche « Allaitement : bien démarrer et gérer les difficultés » complète cette page. Une sage-femme, une conseillère en lactation ou le poste de santé le plus proche peuvent t'accompagner à chaque étape — allaiter est un choix personnel, jamais une obligation, et toute mère mérite d'être soutenue quel que soit son choix.",
-				wo: "Ngir tàmbali allaitement bu baax bés bu nekk (position, jàpp ween wi, mettit), fiche « Allaitement : bien démarrer et gérer les difficultés » day complète xët wii. Sage-femme, conseillère lactation walla poste de santé bi gëna jege mën nañu la ànd ci étape bu nekk — allaitement tànn bu sa bopp la, du fardo, te yaay bu nekk yelloo am ndimbal doonte lan mooy sa tànn.",
+				wo: "Ngir tàmbali allaitement bu baax bés bu nekk (position, jàpp ween wi, metit), fiche « Allaitement : bien démarrer et gérer les difficultés » day complète xët wii. Sage-femme, conseillère lactation walla poste de santé bi gën a jege mën nañu la ànd ci étape bu nekk — allaitement tànn bu sa bopp la, du fardo, te yaay bu nekk yelloo am ndimbal doonte lan mooy sa tànn.",
 			},
 			{
 				type: 'warning',
 				fr: "Cette page présente les bénéfices reconnus de l'allaitement selon l'OMS. Elle ne remplace pas un avis médical : certaines situations (VIH sans traitement suivi, certains médicaments, épuisement sévère de la mère) demandent un accompagnement personnalisé pour décider de la meilleure option.",
-				wo: "Xët wii dafay won njariñ yi OMS nangu ci allaitement. Wuutuwul avis médical : yenn xew-xew (VIH bu amul traitement suivi, yenn médicaments, tàyyeel bu réy yaay bi) laaj ndimbal bu personnalisé ngir dogal option bi gëna baax.",
+				wo: "Xët wii dafay won njariñ yi OMS nangu ci allaitement. Wuutuwul avis médical : yenn xew-xew (VIH bu amul traitement suivi, yenn médicaments, tàyyeel bu réy yaay bi) laaj ndimbal bu personnalisé ngir dogal option bi gën a baax.",
 			},
 			{
 				type: 'tip',
@@ -6628,18 +6628,18 @@ const BASE_ARTICLES: Article[] = [
 		readers: 1094,
 		featured: false,
 		tags: ['Fausse couche', 'Grossesse', 'Douleur', 'Soutien émotionnel'],
-		tagsWo: ['Fausse couche', 'Gàtt', 'Mettit', 'Ndimbal xol'],
+		tagsWo: ['Fausse couche', 'Ëmb', 'Metit', 'Ndimbal xol'],
 		content: [
 			{ type: 'heading', fr: 'Une épreuve qui demande du soutien', wo: 'Nattu bu soxla ndimbal' },
 			{
 				type: 'text',
 				fr: "Une fausse couche est la perte spontanée d'une grossesse avant 22 semaines, le plus souvent dans les 12 premières semaines. C'est une expérience physique et émotionnelle difficile, bien plus fréquente qu'on ne le pense : environ 1 grossesse sur 8 à 10 se termine ainsi, souvent avant même que la femme ne sache qu'elle était enceinte. Dans la grande majorité des cas, elle est due à une anomalie chromosomique du fœtus, un événement du hasard biologique, et n'est causée par aucune faute de la femme — ni un effort physique, ni un rapport sexuel, ni une contrariété, ni quelque chose qu'elle aurait mangé.",
-				wo: "Fausse couche mooy tuuti gàtt bu ñàkk yaakaar laata 22 weer, lu bari ci 12 weer yu njëkk yi. Dafa expérience bu metti ci yaram ak ci xol, lu bari lu ëpp lu ñu foog : lu tollu benn gàtt ci 8 ba 10 dañuy jeex ci noonu, lu bari laata jigéen ji xam ne am na gàtt. Ci li ëpp, dafay bawoo ci anomalie chromosomique bu fœtus bi, lu bawoo ci hasard biologique, te du aju ci bàkkaaru jigéen ji — du coono yaram, du jaxaan, du naqar, du dara mu lekk.",
+				wo: "Fausse couche mooy tuuti gàtt bu ñàkk yaakaar laata 22 weer, lu bari ci 12 weer yu njëkk yi. Dafa expérience bu metti ci yaram ak ci xol, lu bari lu ëpp lu ñu foog : lu tollu benn gàtt ci 8 ba 10 dañuy jeex ci noonu, lu bari laata jigéen ji xam ne am na gàtt. Ci li ëpp, dafay bawoo ci anomalie chromosomique bu fœtus bi, lu bawoo ci hasard biologique, te du aju ci bàkkaaru jigéen ji — du coono yaram, du séy, du naqar, du dara mu lekk.",
 			},
 			{
 				type: 'heading',
 				fr: 'Reconnaître les signes',
-				wo: 'Xàmmee siin yi',
+				wo: 'Xàmmee màndarga yi',
 			},
 			{
 				type: 'list',
@@ -6651,11 +6651,11 @@ const BASE_ARTICLES: Article[] = [
 					'Des saignements légers en début de grossesse ne signifient pas systématiquement une fausse couche : consulte pour être rassurée',
 				],
 				itemsWo: [
-					'Deret ci vagin, léegi ak caillots — siin bi gëna bari',
-					'Metit ci suuf biir, meneen ak metitu règles waaye léegi bu gëna tar',
-					'Wàññi walla mucc siin gàtt yi (nausées, wéñ yu metti)',
-					'Léegi, amul siin : ñuy gis tuuti bi ci échographie bu ñu jëfandikoo (« fausse couche bu néew »)',
-					'Deret bu ndaw ci njëkk gàtt du firndeel fausse couche bu wóor : woolu ngir am kóolute',
+					'Deret ci vagin, léegi ak caillots — màndarga bi gën a bari',
+					'Metit ci suuf biir, meneen ak metitu règles waaye léegi bu gën a tar',
+					'Wàññi walla mucc màndarga gàtt yi (nausées, wéñ yu metti)',
+					'Léegi, amul màndarga : ñuy gis tuuti bi ci échographie bu ñu jëfandikoo (« fausse couche bu néew »)',
+					'Deret bu ndaw ci njëkk ëmb du firndeel fausse couche bu wóor : woolu ngir am kóolute',
 				],
 			},
 			{
@@ -6666,7 +6666,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Selon le stade de la grossesse et la situation, trois options médicales existent : la surveillance (attendre que le corps évacue naturellement le contenu de l'utérus, en quelques jours à quelques semaines), le traitement médicamenteux (des médicaments qui accélèrent l'évacuation), ou une intervention chirurgicale (aspiration ou curetage, en cas de saignement important ou d'évacuation incomplète). Aucune option n'est « meilleure » dans l'absolu : le choix dépend de ton état de santé, du terme de la grossesse et de tes préférences, à discuter avec ta gynécologue ou sage-femme.",
-				wo: "Ci njeexitalu gàtt bi ak jamono, ñatti wàll doktoor am nañu : topptoo (xaar ba yaram bi génne boppam li nekk ci utérus bi, ci ay bés ba ay ayubés), garab (garab yuy gaawal génne bi), walla opération (aspiration walla curetage, su deret bi barewoon walla génne bi baaxutul lépp). Amul wàll bu gëna baax ci lépp : tànn bi day aju ci sa wér-gu-yaram, jamono gàtt bi ak sa mbëggeel, war a wax ko ak sa gynécologue walla sage-femme.",
+				wo: "Ci njeexitalu ëmb bi ak jamono, ñatti wàll doktoor am nañu : topptoo (xaar ba yaram bi génne boppam li nekk ci utérus bi, ci ay bés ba ay ayubés), garab (garab yuy gaawal génne bi), walla opération (aspiration walla curetage, su deret bi barewoon walla génne bi baaxutul lépp). Amul wàll bu gën a baax ci lépp : tànn bi day aju ci sa wér-gu-yaram, jamono ëmb bi ak sa mbëggeel, war a wax ko ak sa gynécologue walla sage-femme.",
 			},
 			{
 				type: 'heading',
@@ -6676,7 +6676,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Sur le plan physique, des saignements peuvent durer une à deux semaines, et les règles reviennent en général 4 à 6 semaines après. Sur le plan émotionnel, il n'existe pas de « bonne » façon de vivre une fausse couche : tristesse profonde, colère, culpabilité (souvent injustifiée), soulagement mêlé de peine — tout est possible, et le deuil peut prendre du temps, parfois plusieurs mois. Le partenaire aussi peut être touché et a le droit d'exprimer sa peine. Il n'y a pas de calendrier universel pour « aller mieux » : sois patiente avec toi-même.",
-				wo: "Ci wàllu yaram, deret bi mën na sax benn ba ñaari ayubés, te weer yi dañuy dellusi li tollu 4 ba 6 ayubés ginnaaw. Ci wàllu xol, amul « yoon bu baax » ngir dund fausse couche : naqar bu xóot, mer, bàkkaar (lu bari du wóor), noflaay boole ak metit — lépp mën na am, te deuil bi mën na yagg, léegi ay weer. Sa àndandoo itam mën na laal te am na sañ-sañu wax metitam. Amul benn calendrier ngir « gën a baax » : muñal sa bopp.",
+				wo: "Ci wàllu yaram, deret bi mën na sax benn ba ñaari ayubés, te weer yi dañuy dellusi li tollu 4 ba 6 ayubés ginnaaw. Ci wàllu xol, amul « yoon bu baax » ngir dund fausse couche : naqar bu xóot, mer, bàkkaar (lu bari du wóor), noflaay boole ak metit — lépp mën na am, te deuil bi mën na yàgg, léegi ay weer. Sa àndandoo itam mën na laal te am na sañ-sañu wax metitam. Amul benn calendrier ngir « gën a baax » : muñal sa bopp.",
 			},
 			{
 				type: 'heading',
@@ -6693,17 +6693,17 @@ const BASE_ARTICLES: Article[] = [
 					'N\'hésite pas à consulter un psychologue si le deuil pèse trop lourd : ce n\'est pas réservé aux cas « graves »',
 				],
 				itemsWo: [
-					'Man nga yëg li nga yëg, bu ñàkk atte sa bopp walla comparé sa bopp ak ku ci bok',
-					'Wax ko sa àndandoo, xarit bu wóolu, walla groupe ndimbal : ne dara du barele mën na tax nga gëna soxor',
+					'Mën nga yëg li nga yëg, bu ñàkk atte sa bopp walla comparé sa bopp ak ku ci bok',
+					'Wax ko sa àndandoo, xarit bu wóolu, walla groupe ndimbal : ne dara du barele mën na tax nga gën a soxor',
 					'Jël jamono yaram bi soxla laata nga delluwaat ci liggéey walla ay défu bu nekk',
-					'Su nga di xalaat ci am gàtt bu bees, xam ne benn fausse couche du feetal li ëpp sa chance yi ci kanam te benn cycle doy na ci wàllu doktoor — waaye xaar ba nga wóor ci sa xel, bu ñàkk pression',
+					'Su nga di xalaat ci am ëmb bu bees, xam ne benn fausse couche du feetal li ëpp sa chance yi ci kanam te benn cycle doy na ci wàllu doktoor — waaye xaar ba nga wóor ci sa xel, bu ñàkk pression',
 					'Bul werante ci woolu psychologue su deuil bi diise lool : du rekk pour cas yu « soxor lool »',
 				],
 			},
 			{
 				type: 'text',
 				fr: "❌ Mythe : « Une fausse couche est presque toujours causée par quelque chose que la femme a fait ou n'a pas fait. »\n✅ Réalité : Dans plus de 80% des cas, la cause est une anomalie chromosomique aléatoire du fœtus, totalement indépendante du mode de vie de la mère.\n\n❌ Mythe : « Après une fausse couche, il faut attendre longtemps (plusieurs mois) avant de retenter une grossesse. »\n✅ Réalité : Médicalement, un seul cycle menstruel normal suffit souvent avant une nouvelle tentative — mais le plus important est d'être prête émotionnellement, à ton propre rythme.\n\n❌ Mythe : « Si tu as déjà fait une fausse couche, tu risques d'en refaire une. »\n✅ Réalité : La grande majorité des femmes ayant vécu une fausse couche ont ensuite une grossesse qui se déroule normalement.",
-				wo: "❌ Fen : « Fausse couche dafay bawoo ci lu jigéen ji def walla defwul. »\n✅ Dëgg : Ci ëpp 80% ci sax yi, dafay bawoo ci anomalie chromosomique bu fœtus bi, buñ mënul jàppale ci dundu yaay ji.\n\n❌ Fen : « Ginnaaw fausse couche, war nga xaar lu yagg (ay weer) laata delluwaat ci am gàtt. »\n✅ Dëgg : Ci wàllu doktoor, benn cycle bu normal doy na ci li ëpp laata benn essai bu bees — waaye lu gëna am solo mooy wóor ci sa xel, ci sa rythme.\n\n❌ Fen : « Su defoon fausse couche bu njëkk, dangay am beneen bu ci topp. »\n✅ Dëgg : Lu bari ci jigéen ñi jaar ci fausse couche dañuy am gàtt gu ci topp buy jaar bu baax.",
+				wo: "❌ Fen : « Fausse couche dafay bawoo ci lu jigéen ji def walla defwul. »\n✅ Dëgg : Ci ëpp 80% ci sax yi, dafay bawoo ci anomalie chromosomique bu fœtus bi, buñ mënul jàppale ci dundu yaay ji.\n\n❌ Fen : « Ginnaaw fausse couche, war nga xaar lu yàgg (ay weer) laata delluwaat ci am ëmb. »\n✅ Dëgg : Ci wàllu doktoor, benn cycle bu normal doy na ci li ëpp laata benn essai bu bees — waaye lu gën a am solo mooy wóor ci sa xel, ci sa rythme.\n\n❌ Fen : « Su defoon fausse couche bu njëkk, dangay am beneen bu ci topp. »\n✅ Dëgg : Lu bari ci jigéen ñi jaar ci fausse couche dañuy am ëmb gu ci topp buy jaar bu baax.",
 			},
 			{
 				type: 'heading',
@@ -6713,17 +6713,17 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "En cas de saignement, ta gynécologue-obstétricienne ou ta sage-femme t'accompagne pour le suivi médical et pour discuter des options si besoin. Pour le soutien émotionnel, n'hésite pas à te tourner vers un psychologue, une association de soutien au deuil périnatal, ou tout simplement une personne de confiance qui saura t'écouter sans juger. Si tu envisages une nouvelle grossesse après plusieurs fausses couches (3 ou plus), une consultation spécialisée peut rechercher une cause sous-jacente. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver rapidement de l'aide.",
-				wo: "Su amee deret, sa gynécologue-obstétricienne walla sa sage-femme dana la topp ci wàllu doktoor te wax ci wàll yi su soxla. Ngir ndimbal xel, bul werante ci jëm ci psychologue, association ndimbal deuil périnatal, walla ku la wóolu ku la déglu bu ñàkk atte. Su nga di xalaat ci am gàtt bu bees ginnaaw fausse couche yu bari (3 walla ëpp), consultation spécialisée mën na wut siin bu ci ëmb. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis gaaw ndimbal.",
+				wo: "Su amee deret, sa gynécologue-obstétricienne walla sa sage-femme dana la topp ci wàllu doktoor te wax ci wàll yi su soxla. Ngir ndimbal xel, bul werante ci jëm ci psychologue, association ndimbal deuil périnatal, walla ku la wóolu ku la déglu bu ñàkk atte. Su nga di xalaat ci am ëmb bu bees ginnaaw fausse couche yu bari (3 walla ëpp), consultation spécialisée mën na wut màndarga bu ci ëmb. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis gaaw ndimbal.",
 			},
 			{
 				type: 'warning',
 				fr: "En cas de saignement très abondant (plus d'une serviette par heure), de fièvre, de malaise, de vertiges, ou de douleur abdominale intense, une consultation rapide est nécessaire — n'attends pas.",
-				wo: "Su amee deret bu bari lool (ëpp benn serviette ci waxtu), fievre, malaise, vertiges, walla metit abdominal bu tar, consultation bu gaaw war na am — bul yaakaar.",
+				wo: "Su amee deret bu bari lool (ëpp benn serviette ci waxtu), fièvre, malaise, vertiges, walla metit abdominal bu tar, consultation bu gaaw war na am — bul yaakaar.",
 			},
 			{
 				type: 'tip',
 				fr: "Ton deuil est légitime, quel que soit le stade de la grossesse. Entoure-toi de personnes bienveillantes, et sache que demander de l'aide — médicale ou psychologique — est un acte de courage, pas de faiblesse.",
-				wo: "Sa deuil bi am na sañ-sañ, du feetal jamono gàtt bi. Wërale sa bopp ak ñi la bëgg, te xam ne laaj ndimbal — médical walla psychologique — dafa fit, du néew-doole.",
+				wo: "Sa deuil bi am na sañ-sañ, du feetal jamono ëmb bi. Wërale sa bopp ak ñi la bëgg, te xam ne laaj ndimbal — médical walla psychologique — dafa fit, du néew-doole.",
 			},
 		],
 	},
@@ -6750,7 +6750,7 @@ const BASE_ARTICLES: Article[] = [
 		readers: 1786,
 		featured: true,
 		tags: ['Cycle menstruel', 'Règles', 'Douleurs', 'Ovulation', 'Suivi du cycle'],
-		tagsWo: ['Cycle menstruel', 'Règles', 'Mettit', 'Ovulation', 'Topptoo cycle'],
+		tagsWo: ['Cycle menstruel', 'Règles', 'Metit', 'Ovulation', 'Topptoo cycle'],
 		content: [
 			{
 				type: 'heading',
@@ -6810,7 +6810,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Un ovule est libéré et peut être fécondé pendant 12 à 24 heures ; comme les spermatozoïdes survivent jusqu'à 5 jours, la période fertile couvre environ 6 jours avant et pendant l'ovulation. Signes possibles : glaire transparente et filante comme du blanc d'œuf, légère douleur d'un côté du bas-ventre, libido plus élevée. Attention : le jour exact varie d'un cycle à l'autre, surtout si tes cycles sont irréguliers.",
-				wo: 'Ovule dafay génn te mën nañu ko boole ak soqu ci diirub 12 ba 24 waxtu ; ndax spermatozoïdes yi mën nañu dund ba 5 fan, waxtu fertile bi dafa tollu ci 6 fan balaa ak ci diirub ovulation. Signes yi mën a am : glaire bu leer tey xëcc ni blanc d\'œuf, mettit wu ndaw ci benn wet ci suufu biir, libido bu gën a kawe. Moytul : bés bi dafay soppeeku ci cycle bu nekk, rawatina su sa cycles dul sax.',
+				wo: 'Ovule dafay génn te mën nañu ko boole ak soqu ci diirub 12 ba 24 waxtu ; ndax spermatozoïdes yi mën nañu dund ba 5 fan, waxtu fertile bi dafa tollu ci 6 fan balaa ak ci diirub ovulation. Signes yi mën a am : glaire bu leer tey xëcc ni blanc d\'œuf, metit wu ndaw ci benn wet ci suufu biir, libido bu gën a kawe. Moytul : bés bi dafay soppeeku ci cycle bu nekk, rawatina su sa cycles dul sax.',
 			},
 			{
 				type: 'heading',
@@ -6841,7 +6841,7 @@ const BASE_ARTICLES: Article[] = [
 					'Des pertes qui changent d’aspect au cours du cycle, surtout autour de l’ovulation.',
 				],
 				itemsWo: [
-					'Mettit bu moy ci suufu biir walla ci ginnaaw.',
+					'Metit bu moy ci suufu biir walla ci ginnaaw.',
 					'Deret bu gën a bari ci fan yu njëkk yi, ginnaaw loolu mu wàññi.',
 					'Fatigue, lekk buy soppeeku walla xol buy gën a yëngu.',
 					'Pertes yiy soppeeku ci diggante cycle bi, rawatina ci waxtu ovulation.',
@@ -6850,7 +6850,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'tip',
 				fr: "Chaque corps a son rythme. Noter la date de début des règles, la durée, l'intensité du flux et les douleurs peut t'aider à mieux te connaître et à expliquer clairement ce que tu vis en consultation.",
-				wo: "Yaram bu nekk am na sa rythme. Bind bésu règles yi tambalee, ni ñuy yàgge, ni deret bi bari ak mettit bi mën na la dimbali nga gën a xam sa bopp te wax li ngay dund ci consultation.",
+				wo: "Yaram bu nekk am na sa rythme. Bind bésu règles yi tambalee, ni ñuy yàgge, ni deret bi bari ak metit bi mën na la dimbali nga gën a xam sa bopp te wax li ngay dund ci consultation.",
 			},
 			{
 				type: 'heading',
@@ -6866,10 +6866,10 @@ const BASE_ARTICLES: Article[] = [
 					'Si tu saignes entre les règles, après un rapport, ou si tu as de la fièvre, une mauvaise odeur ou un malaise.',
 				],
 				itemsWo: [
-					'Su mettit bi la tere dem ekool, liggéey, dox bu baax walla nelaw.',
+					'Su metit bi la tere dem ekool, liggéey, dox bu baax walla nelaw.',
 					'Su règles yi bari lool, am caillots yu bari, yëngu-yëngu walla fatigue bu tar.',
 					'Su sa cycles yi tàmbalee soppeeku lool, taxaw ay weer ci biti gàtt, post-partum walla contraception, walla soppeeku ci gaaw.',
-					'Su nga di deret ci diggante règles yi, ginnaaw rapport, walla am fievre, xet bu bon walla malaise.',
+					'Su nga di deret ci diggante règles yi, ginnaaw rapport, walla am fièvre, xet bu bon walla malaise.',
 				],
 			},
 			{
@@ -6887,9 +6887,9 @@ const BASE_ARTICLES: Article[] = [
 					'Si le flux est abondant, prévois toujours une protection de rechange et n\'hésite pas à alterner serviettes, tampons ou cup selon ce qui te convient',
 				],
 				itemsWo: [
-					'Bouillotte bu tàng ci suufu biir dafay wàññi mettit bi, lu ëpp li ñu xalaat',
-					'Magnésium (banaana, chocolat bu ñuul, oléagineux) mën na wàññi mettit ak mer bu balaa règles',
-					'Dox walla tàggat-yaram bu woyof ci diirub règles yi dafay dimbali deret bi jaar te wàññi mettit ci ñu bari',
+					'Bouillotte bu tàng ci suufu biir dafay wàññi metit bi, lu ëpp li ñu xalaat',
+					'Magnésium (banaana, chocolat bu ñuul, oléagineux) mën na wàññi metit ak mer bu balaa règles',
+					'Dox walla tàggat-yaram bu woyof ci diirub règles yi dafay dimbali deret bi jaar te wàññi metit ci ñu bari',
 					'Jëfandikoo application walla carnet ngir bind say bés : loolu dafay dimbali xam bala ak gis ci gaaw su am soppite bu dëgg',
 					'Su deret bi baree, waajal sa toujours benn protection bu ci des, te bul tiit jaxasoo serviette, tampon walla cup ci lu la gën a dëppóo',
 				],
@@ -6902,7 +6902,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "❌ Mythe : « Il ne faut pas se laver les cheveux ou prendre une douche fraîche pendant les règles. » ✅ Réalité : l'hygiène normale n'a aucun effet négatif sur les règles, bien au contraire, elle apporte du confort.\n\n❌ Mythe : « On ne peut pas tomber enceinte pendant les règles. » ✅ Réalité : c'est rare mais possible, surtout avec des cycles courts ou irréguliers, car les spermatozoïdes peuvent survivre plusieurs jours.\n\n❌ Mythe : « Des règles douloureuses, c'est normal et il faut juste les supporter. » ✅ Réalité : une douleur légère est fréquente, mais une douleur qui empêche de vivre normalement n'est jamais à « juste supporter » — elle mérite d'être examinée (endométriose, fibromes...).\n\n❌ Mythe : « Le cycle doit toujours durer exactement 28 jours. » ✅ Réalité : un cycle entre 21 et 35 jours est considéré comme normal ; ce qui compte surtout, c'est la régularité pour toi.",
-				wo: "❌ Njuumte : « Waruloo raxas kawar walla sang ci ndox bu sedd ci diirub règles yi. » ✅ Dëgg : hygiène normal amul effet bu bon ci règles yi, loolu dafay indi confort.\n\n❌ Njuumte : « Mënuloo am gàtt ci diirub règles yi. » ✅ Dëgg : du bari waaye mën na am, rawatina su sa cycles yi gàtt walla dul sax, ndax spermatozoïdes yi mën nañu dund ay fan.\n\n❌ Njuumte : « Règles yu metti, normal la, war nga ko muñ rekk. » ✅ Dëgg : mettit bu woyof, siiw na, waaye mettit buy tere la dund bu baax warula « muñ rekk » — dafa war a saytu (endométriose, fibromes...).\n\n❌ Njuumte : « Cycle bi war na yàgg 28 fan rekk. » ✅ Dëgg : cycle bu tollu ci 21 ba 35 fan normal la ; li gëna am solo mooy régularité bu yaw.",
+				wo: "❌ Njuumte : « Waruloo raxas kawar walla sang ci ndox bu sedd ci diirub règles yi. » ✅ Dëgg : hygiène normal amul effet bu bon ci règles yi, loolu dafay indi confort.\n\n❌ Njuumte : « Mënuloo am ëmb ci diirub règles yi. » ✅ Dëgg : du bari waaye mën na am, rawatina su sa cycles yi gàtt walla dul sax, ndax spermatozoïdes yi mën nañu dund ay fan.\n\n❌ Njuumte : « Règles yu metti, normal la, war nga ko muñ rekk. » ✅ Dëgg : metit bu woyof, siiw na, waaye metit buy tere la dund bu baax warula « muñ rekk » — dafa war a saytu (endométriose, fibromes...).\n\n❌ Njuumte : « Cycle bi war na yàgg 28 fan rekk. » ✅ Dëgg : cycle bu tollu ci 21 ba 35 fan normal la ; li gën a am solo mooy régularité bu yaw.",
 			},
 			{
 				type: 'heading',
@@ -6912,12 +6912,12 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Une sage-femme ou un médecin généraliste peut répondre à la plupart des questions sur le cycle. Un·e gynécologue est recommandé·e si les douleurs sont fortes, si les cycles sont très irréguliers, ou pour explorer des pathologies comme l'endométriose ou le SMOP (ex-SOPK). La carte des centres de santé de l'application t'aide à localiser une structure proche, et le répertoire médecins recense les professionnel·les par spécialité.",
-				wo: "Sage-femme walla médecin généraliste mën na tontu li bari ci laaj ci cycle bi. Gynécologue lañu digal su mettit yi bari, su cycles yi dul sax lool, walla ngir saytu pathologies ni endométriose walla SMOP (ex-SOPK). Carte bu centres santé bu application bi dafay dimbali gis benn structure bu jege, te répertoire médecins bi dafa lim professionnels ci seen spécialité.",
+				wo: "Sage-femme walla médecin généraliste mën na tontu li bari ci laaj ci cycle bi. Gynécologue lañu digal su metit yi bari, su cycles yi dul sax lool, walla ngir saytu pathologies ni endométriose walla SMOP (ex-SOPK). Carte bu centres santé bu application bi dafay dimbali gis benn structure bu jege, te répertoire médecins bi dafa lim professionnels ci seen spécialité.",
 			},
 			{
 				type: 'warning',
 				fr: "Une douleur très intense, un saignement qui trempe rapidement plusieurs protections, un malaise ou un retard de règles avec douleur importante méritent une consultation sans tarder.",
-				wo: "Mettit bu tar lool, deret buy noy protections yu bari ci gaaw, malaise walla retard règles ak mettit bu tar war na tax consultation bu gaaw.",
+				wo: "Metit bu tar lool, deret buy noy protections yu bari ci gaaw, malaise walla retard règles ak metit bu tar war na tax consultation bu gaaw.",
 			},
 		],
 	},
@@ -6954,7 +6954,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Préparer une consultation ne veut pas dire tout savoir à l'avance. Le plus utile est d'arriver avec quelques repères simples pour expliquer tes symptômes, ton vécu et ce qui t'inquiète le plus, même avec des mots très ordinaires.",
-				wo: 'Waajal consultation du tekki ne dangaa wara xam lépp bala ko. Li gëna jariñ mooy nga ñëw ak ay repères yu yomb ngir wax sa symptômes, li nga dund ak li la gëna sonal, doonte ak ay wax yu yomb.',
+				wo: 'Waajal consultation du tekki ne dangaa wara xam lépp bala ko. Li gën a jariñ mooy nga ñëw ak ay repères yu yomb ngir wax sa màndarga, li nga dund ak li la gën a sonal, doonte ak ay wax yu yomb.',
 			},
 			{
 				type: 'list',
@@ -6966,7 +6966,7 @@ const BASE_ARTICLES: Article[] = [
 				],
 				itemsWo: [
 					'Bindal kañ la jafe-jafe bi tàmbali ak li soppeeku.',
-					'Xam symptômes yi la gëna jafe-jafe : mettit, deret, retard règles, pertes, fatigue, fievre walla leneen.',
+					'Xam màndarga yi la gën a jafe-jafe : metit, deret, retard règles, pertes, fatigue, fièvre walla leneen.',
 					'Su mënée, bind bésu sa règles yu mujj, traitements yi nga mas a jëfandikoo ak contraception bi nga jëfandikoo.',
 					'Fàttalikul wax sa antécédents yu am solo : maladies chroniques, opérations, allergies, gàtt yu weesu walla traitements yi ngay jëfandikoo.',
 				],
@@ -6986,9 +6986,9 @@ const BASE_ARTICLES: Article[] = [
 					'“J’aimerais comprendre ce que vous pensez et quel diagnostic vous évoquez.”',
 				],
 				itemsWo: [
-					'“Li ma gëna sonal mooy…”',
+					'“Li ma gën a sonal mooy…”',
 					'“Sama symptômes tàmbali nañu am…”',
-					'“Mettit bi di ñëw rawatina su…”',
+					'“Metit bi di ñëw rawatina su…”',
 					'“Jéem naa jëfandikoo lii, waaye…”',
 					'“Bëgg naa xam li ngeen xalaat ak ban diagnostic ngeen di xool.”',
 				],
@@ -7030,17 +7030,17 @@ const BASE_ARTICLES: Article[] = [
 					'Avant de partir, reformule ce que tu as compris (« Donc je dois... ») pour vérifier que tout est clair',
 				],
 				itemsWo: [
-					'Jëfandikoo journal bu application bi ngir wone say cycles ak siin yi nga bind',
+					'Jëfandikoo journal bu application bi ngir wone say cycles ak màndarga yi nga bind',
 					'Ñëwal ak ku la wóolu su loolu lay dalal — mën nga itam laaj wax ak moom yaw rekk',
-					'Bindal say 2-3 laaj yu gëna am solo balaa nga dugg : stress dafay faral fàttele lépp',
-					'Bul xaar jeexitalu consultation bi ngir wax sujet bi la gëna jafe : tàmbalil ci moom',
+					'Bindal say 2-3 laaj yu gën a am solo balaa nga dugg : stress dafay faral fàttele lépp',
+					'Bul xaar jeexitalu consultation bi ngir wax sujet bi la gën a jafe : tàmbalil ci moom',
 					'Balaa nga dem, waxaat li nga dégg (« Kon damay war... ») ngir wóoral ne lépp leer na',
 				],
 			},
 			{
 				type: 'text',
 				fr: "❌ Idée reçue : « Poser trop de questions au soignant, c'est mettre en doute sa compétence. »\n✅ Réalité : Les questions font partie d'une bonne consultation. Un soignant sérieux préfère une patiente qui comprend son traitement à une patiente qui repart avec des doutes.\n\n❌ Idée reçue : « Certains sujets (sexualité, violences, pertes) sont trop gênants pour être abordés en consultation. »\n✅ Réalité : Les soignants entendent ces sujets tous les jours. Ce sont souvent les informations les plus utiles au diagnostic — et elles restent confidentielles.",
-				wo: "❌ Xalaat bu bawoo fen : « Laaj bu bari ci soignant, day tekki nga weddi xam-xamam. »\n✅ Dëgg : Laaj yi bokk nañu ci consultation bu baax. Soignant bu dëggu dafa gën a bëgg jigéen ju dégg garabam ci jigéen juy dem ak werante.\n\n❌ Xalaat bu bawoo fen : « Yenn sujets (jaxaan, violences, pertes) dañu jafe lool ngir wax leen ci consultation. »\n✅ Dëgg : Soignants yi dañuy dégg sujets yii bés bu nekk. Ñooy faral xibaar yi gëna jariñ diagnostic bi — te dañuy des sekk.",
+				wo: "❌ Xalaat bu bawoo fen : « Laaj bu bari ci soignant, day tekki nga weddi xam-xamam. »\n✅ Dëgg : Laaj yi bokk nañu ci consultation bu baax. Soignant bu dëggu dafa gën a bëgg jigéen ju dégg garabam ci jigéen juy dem ak werante.\n\n❌ Xalaat bu bawoo fen : « Yenn sujets (séy, violences, pertes) dañu jafe lool ngir wax leen ci consultation. »\n✅ Dëgg : Soignants yi dañuy dégg sujets yii bés bu nekk. Ñooy faral xibaar yi gën a jariñ diagnostic bi — te dañuy des sekk.",
 			},
 			{
 				type: 'heading',
@@ -7050,12 +7050,12 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Pour un premier avis : sage-femme, poste ou centre de santé — accessibles, proches et moins chers. Pour un problème spécifique ou persistant : médecin généraliste, puis gynécologue si nécessaire. La carte des centres de santé et le répertoire de médecins de l'application t'aident à trouver la bonne structure. Et si une consultation s'est mal passée, cela ne doit pas te décourager : tu as le droit de changer de soignant.",
-				wo: "Ngir xalaat bu njëkk : sage-femme, poste walla centre de santé — yomb, jege te gën a néew njëg. Ngir problème bu wóor walla buy dëkk : médecin généraliste, gannaaw gynécologue su soxla. Carte des centres de santé ak répertoire des médecins ci application bi dañuy dimbali gis structure bu baax. Te su consultation jaaree lu bon, warul la xàddi : am nga droit soppi soignant.",
+				wo: "Ngir xalaat bu njëkk : sage-femme, poste walla centre de santé — yomb, jege te gën a néew njëg. Ngir problème bu wóor walla buy dëkk : médecin généraliste, ginnaaw gynécologue su soxla. Carte des centres de santé ak répertoire des médecins ci application bi dañuy dimbali gis structure bu baax. Te su consultation jaaree lu bon, warul la xàddi : am nga droit soppi soignant.",
 			},
 			{
 				type: 'tip',
 				fr: "Tu as le droit de demander qu'on répète, qu'on reformule ou qu'on explique un mot difficile. Une bonne consultation, c'est aussi une consultation que tu comprends.",
-				wo: 'Am nga sañ-sañu laaj ñu waxaat, ñu wax ko ci beneen niro wala ñu leeral baat bu metti. Consultation bu baax mooy itam consultation bu nga dégg.',
+				wo: 'Am nga sañ-sañu laaj ñu waxaat, ñu wax ko ci beneen niro walla ñu leeral baat bu metti. Consultation bu baax mooy itam consultation bu nga dégg.',
 			},
 			{
 				type: 'warning',
@@ -7067,7 +7067,7 @@ const BASE_ARTICLES: Article[] = [
 	{
 		id: 101,
 		category: 'Douleurs gynécologiques',
-		categoryWo: 'Metit yu jigéen',
+		categoryWo: 'Metiti jigéen (gynécologiques)',
 		lifeStage: 'Symptômes',
 		lifeStageWo: 'Firnde',
 		lifeSituations: ['general', 'curious'],
@@ -7093,7 +7093,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Des douleurs légères pendant les règles sont fréquentes. Mais une douleur intense, qui t’empêche d’aller à l’école ou au travail, qui revient en dehors des règles ou pendant les rapports, mérite l’avis d’une professionnelle de santé. Ce n’est pas « dans la tête » et ce n’est pas une fatalité.",
-				wo: "Metit bu woyof ci weer dafa bare. Waaye metit bu metti, bu lay tere dem ekool walla liggéey, bu di dellusi ci biti weer walla ci jëkkër, war na am avis u jiganaaw wér-gi-yaram. Du « ci xel » te du yoon bu àndul ak saxal.",
+				wo: "Metit bu woyof ci weer dafa bare. Waaye metit bu metti, bu lay tere dem ekool walla liggéey, bu di dellusi ci biti weer walla ci jëkkër, war na am avis u jiganaaw wér-gu-yaram. Du « ci xel » te du yoon bu àndul ak saxal.",
 			},
 			{
 				type: 'text',
@@ -7103,7 +7103,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'heading',
 				fr: 'Les causes les plus fréquentes',
-				wo: 'Siin yi gëna bari',
+				wo: 'Màndarga yi gën a bari',
 			},
 			{
 				type: 'list',
@@ -7117,9 +7117,9 @@ const BASE_ARTICLES: Article[] = [
 				],
 				itemsWo: [
 					'Dysménorrhée (weer wu metti) : contractions utérus yu normal waaye léegi yu tar, faral yombal ak anti-inflammatoires ak tàngoor',
-					'Feebar (IST, vaginose, feebaru saw) : metit dafay faral ànd ak pertes yu bon, brûlure walla fievre',
+					'Feebar (IST, vaginose, feebaru saw) : metit dafay faral ànd ak pertes yu bon, brûlure walla fièvre',
 					'Kystes ovaires : mën nañu nekk bu ñàkk feeñ walla jur metit ci benn wet, léegi bu gaaw',
-					'Endométriose : metit yu tar lool ci diirub règles, ci diirub jaxaan, walla ci biti cycle bi',
+					'Endométriose : metit yu tar lool ci diirub règles, ci diirub séy, walla ci biti cycle bi',
 					'Metit ci ovulation (« mittelschmerz ») : bu gàtt, ci benn wet, li tollu diggu cycle bi — li ëpp du dara',
 					'Constipation walla jafe-jafe digestif : mën nañu niroo ak metit pelvienne te ñu leen confondre bu yomb',
 				],
@@ -7140,16 +7140,16 @@ const BASE_ARTICLES: Article[] = [
 				],
 				itemsWo: [
 					'Bouillotte bu tàng ci suuf biir walla ci suufu ginnaaw',
-					'Anti-inflammatoires yu yomb (ibuprofène) jël leen gaaw ci siin yu njëkk yi, du xaar ba metit bi tar',
+					'Anti-inflammatoires yu yomb (ibuprofène) jël leen gaaw ci màndarga yu njëkk yi, du xaar ba metit bi tar',
 					'Jëf yaram bu woyof (dox, tallal) : dafay faral wàññi metit bi, safaan ak xalaat ne war nga taxaw bu ñàkk yëngu',
-					'Naan ndox bu sax ak lekk bu woyof ci diirub jamono mettit yi',
-					'Yorleen journal say mettit (bés, dooleem, li koy jur) ci application bi : dafay dimbali lool diagnostic bi',
+					'Naan ndox bu sax ak lekk bu woyof ci diirub jamono metit yi',
+					'Yorleen journal say metit (bés, dooleem, li koy jur) ci application bi : dafay dimbali lool diagnostic bi',
 				],
 			},
 			{
 				type: 'text',
 				fr: "❌ Mythe : « Avoir mal pendant les règles, c’est le lot de toutes les femmes, il faut juste tenir. »\n✅ Réalité : Une gêne légère est courante, mais une douleur qui empêche de vivre normalement n’est pas à « supporter » — elle mérite un diagnostic, souvent celui d’une endométriose ou d’un autre trouble traitable.\n\n❌ Mythe : « Il vaut mieux rester allongée et ne pas bouger quand on a mal. »\n✅ Réalité : Une activité physique douce améliore souvent la circulation et réduit la douleur, contrairement au repos strict.\n\n❌ Mythe : « Une douleur pendant les rapports, c’est psychologique. »\n✅ Réalité : La douleur pendant les rapports a le plus souvent une cause physique identifiable (endométriose, infection, sécheresse vaginale) qui se traite.",
-				wo: "❌ Fen : « Metti ci règles, mooy dundu jigéen yépp, war nga muñ rekk. »\n✅ Dëgg : Jafe-jafe bu néew dafa bari, waaye metit buy tere dund bu baax warul ñu ko « muñ » — yelloo na diagnostic, lu bari endométriose walla beneen jafe-jafe buñ mëna faj.\n\n❌ Fen : « Gën na tëdd te bul yëngu su metee. »\n✅ Dëgg : Jëf yaram bu woyof dafay faral baaxal circulation te wàññi metit, safaan ak noflaay bu tar.\n\n❌ Fen : « Metit ci diirub jaxaan, lu xel la. »\n✅ Dëgg : Metit ci diirub jaxaan dafay faral am ab siin ci yaram bu ñu mëna xam (endométriose, feebar, wow vagin) te dañu koy faj.",
+				wo: "❌ Fen : « Metti ci règles, mooy dundu jigéen yépp, war nga muñ rekk. »\n✅ Dëgg : Jafe-jafe bu néew dafa bari, waaye metit buy tere dund bu baax warul ñu ko « muñ » — yelloo na diagnostic, lu bari endométriose walla beneen jafe-jafe buñ mën a faj.\n\n❌ Fen : « Gën na tëdd te bul yëngu su metee. »\n✅ Dëgg : Jëf yaram bu woyof dafay faral baaxal circulation te wàññi metit, safaan ak noflaay bu tar.\n\n❌ Fen : « Metit ci diirub séy, lu xel la. »\n✅ Dëgg : Metit ci diirub séy dafay faral am ab màndarga ci yaram bu ñu mën a xam (endométriose, feebar, wow vagin) te dañu koy faj.",
 			},
 			{
 				type: 'heading',
@@ -7159,19 +7159,19 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Une sage-femme ou un médecin généraliste peut faire un premier bilan et t’orienter si besoin vers un(e) gynécologue, en particulier si les douleurs sont intenses, cycliques et résistantes aux antalgiques simples. Utilise la carte des centres de santé et le répertoire de médecins de l’application pour trouver une consultation près de chez toi. N’accepte jamais qu’on minimise une douleur qui affecte réellement ta vie quotidienne.",
-				wo: "Sage-femme walla médecin généraliste mën na def bilan bu njëkk te yóbbu la su soxla ci gynécologue, rawatina su mettit yi tar, di delluwaat ak cycle bi te garab yu yomb mënuñu leen dakkal. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis consultation jege sa kër. Bul nangu mukk ñu wàññi solo metit buy laal say dund gu bés bu nekk.",
+				wo: "Sage-femme walla médecin généraliste mën na def bilan bu njëkk te yóbbu la su soxla ci gynécologue, rawatina su metit yi tar, di delluwaat ak cycle bi te garab yu yomb mënuñu leen dakkal. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis consultation jege sa kër. Bul nangu mukk ñu wàññi solo metit buy laal say dund gu bés bu nekk.",
 			},
 			{
 				type: 'warning',
 				fr: "Consulte rapidement en cas de douleur brutale et intense, de fièvre associée, de malaise, ou de douleur qui ne cède pas malgré le repos et les antalgiques : cela peut signaler une urgence (kyste qui se complique, grossesse extra-utérine, infection).",
-				wo: "Woolu bu gaaw su metit bi tar te gaaw a ñëw, ànd ak fievre, malaise, walla metit buñ jóggewul doonte noflaay ak antalgiques : mën na wone urgence (kyste buy soxor, gàtt bu biti utérus, feebar).",
+				wo: "Woolu bu gaaw su metit bi tar te gaaw a ñëw, ànd ak fièvre, malaise, walla metit buñ jóggewul doonte noflaay ak antalgiques : mën na wone urgence (kyste buy soxor, gàtt bu biti utérus, feebar).",
 			},
 		],
 	},
 	{
 		id: 102,
 		category: 'Pertes vaginales',
-		categoryWo: 'Setu jigéen',
+		categoryWo: 'Ndox yuy génn (pertes vaginales)',
 		lifeStage: 'Corps',
 		lifeStageWo: 'Yaram',
 		lifeSituations: ['general', 'curious'],
@@ -7191,13 +7191,13 @@ const BASE_ARTICLES: Article[] = [
 		readers: 0,
 		featured: true,
 		tags: ['Pertes', 'Hygiène intime', 'Infections', 'Cycle'],
-		tagsWo: ['Set', 'Setal yaram', 'Feebar', 'Weer'],
+		tagsWo: ['Set', 'Setal yaram', 'Feebar', 'Weer (cycle)'],
 		content: [
 			{ type: 'heading', fr: 'Des pertes, c\'est sain', wo: 'Set, dafa wér' },
 			{
 				type: 'text',
 				fr: "Le vagin se nettoie naturellement : des pertes claires ou blanchâtres, sans forte odeur, sont normales et varient pendant le cycle. Plus abondantes et filantes autour de l'ovulation, plus épaisses avant les règles — ces variations témoignent d'un bon équilibre hormonal. Elles protègent ta santé intime en évacuant cellules mortes et micro-organismes, et maintiennent un pH protecteur. Il n'y a donc rien à « nettoyer » à l'intérieur : le vagin fait ce travail lui-même.",
-				wo: "Vagin dafay setal boppam : set bu leer walla bu weex, bu amul xeeñ bu metti, dafa baax te dafay soppiku ci weer bi. Gën a bari ci waxtu ovulation, gën a wow balaa règles — coppite yii dañuy wone équilibre hormonal bu baax. Dañuy aar sa wér-gi-yaram intime ci génne cellules yu dee ak micro-organismes, te sàmm pH biy aar. Amul dara lu war a « setal » ci biir : vagin bi dafay def liggéey boobu boppam.",
+				wo: "Vagin dafay setal boppam : set bu leer walla bu weex, bu amul xeeñ bu metti, dafa baax te dafay soppiku ci weer bi. Gën a bari ci waxtu ovulation, gën a wow balaa règles — coppite yii dañuy wone équilibre hormonal bu baax. Dañuy aar sa wér-gu-yaram intime ci génne cellules yu dee ak micro-organismes, te sàmm pH biy aar. Amul dara lu war a « setal » ci biir : vagin bi dafay def liggéey boobu boppam.",
 			},
 			{
 				type: 'heading',
@@ -7236,7 +7236,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "❌ Mythe : « Une femme propre n'a pas de pertes ou en a très peu. »\n✅ Réalité : Les pertes sont un signe de bonne santé hormonale, pas de manque d'hygiène. Leur absence totale serait plutôt surprenante.\n\n❌ Mythe : « Se laver plusieurs fois par jour, y compris à l'intérieur, est plus hygiénique. »\n✅ Réalité : Un lavage externe une fois par jour suffit. Se laver trop souvent, surtout à l'intérieur, détruit la flore protectrice et favorise les infections.\n\n❌ Mythe : « Les produits parfumés intimes protègent mieux contre les odeurs et infections. »\n✅ Réalité : Ils irritent souvent la zone et perturbent l'équilibre naturel, ce qui peut au contraire favoriser les infections et les mauvaises odeurs.",
-				wo: "❌ Fen : « Jigéen ju set amul set walla am na lu néew. »\n✅ Dëgg : Set, ab siin la bu wér-gu-yaram hormonal bu baax, du ñàkk propre. Seen ñàkk lépp moo doon lu jaaxal.\n\n❌ Fen : « Raxas bari ci bés, boole ci biir, mooy gën propre. »\n✅ Dëgg : Raxas biti benn yoon ci bés doy na. Raxas bari lool, rawatina ci biir, dafay yàq flore biy aar te yombal infections.\n\n❌ Fen : « Produits parfumés intimes ñoo gën a aar ci xeeñ ak feebar. »\n✅ Dëgg : Dañuy faral irriter bérab bi te jaxase équilibre naturel bi, loolu mën na yombal infections ak xeeñ yu bon.",
+				wo: "❌ Fen : « Jigéen ju set amul set walla am na lu néew. »\n✅ Dëgg : Set, ab màndarga la bu wér-gu-yaram hormonal bu baax, du ñàkk propre. Seen ñàkk lépp moo doon lu jaaxal.\n\n❌ Fen : « Raxas bari ci bés, boole ci biir, mooy gën propre. »\n✅ Dëgg : Raxas biti benn yoon ci bés doy na. Raxas bari lool, rawatina ci biir, dafay yàq flore biy aar te yombal infections.\n\n❌ Fen : « Produits parfumés intimes ñoo gën a aar ci xeeñ ak feebar. »\n✅ Dëgg : Dañuy faral irriter bérab bi te jaxase équilibre naturel bi, loolu mën na yombal infections ak xeeñ yu bon.",
 			},
 			{
 				type: 'heading',
@@ -7246,7 +7246,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Une sage-femme, un médecin généraliste ou un(e) gynécologue peut examiner rapidement des pertes inhabituelles et proposer un traitement adapté. N'hésite jamais à consulter par pudeur : c'est l'un des motifs les plus courants en gynécologie. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver une consultation près de chez toi.",
-				wo: "Sage-femme, médecin généraliste walla gynécologue mën na seetu gaaw set yu bon te digal garab bu jub. Bul werante mukk woolu ndax kersa : benn la ci siin yi gëna bari ci gynécologie. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis consultation jege sa kër.",
+				wo: "Sage-femme, médecin généraliste walla gynécologue mën na seetu gaaw set yu bon te digal garab bu jub. Bul werante mukk woolu ndax kersa : benn la ci màndarga yi gën a bari ci gynécologie. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis consultation jege sa kër.",
 			},
 			{
 				type: 'tip',
@@ -7258,17 +7258,17 @@ const BASE_ARTICLES: Article[] = [
 	{
 		id: 103,
 		category: 'Sexualité & rapports',
-		categoryWo: 'Séy ak jëkkër',
+		categoryWo: 'Séy ak jokkoo',
 		lifeStage: 'Intimité',
 		lifeStageWo: 'Intimite',
 		lifeSituations: ['general', 'curious'],
 		ageRange: 'all',
 		title: 'Sexualité : confort, consentement et santé',
-		titleWo: 'Séy : neexal, ndigal ak wér-gi-yaram',
+		titleWo: 'Séy : neexal, ndigal ak wér-gu-yaram',
 		description:
 			"Consentement, confort et protection : les bases d’une sexualité vécue sereinement et en bonne santé.",
 		descriptionWo:
-			"Ndigal, neexal ak aar : pexe yu mag ci séy bu jàmm ak wér-gi-yaram.",
+			"Ndigal, neexal ak aar : pexe yu mag ci séy bu jàmm ak wér-gu-yaram.",
 		stage: 'young',
 		audio: false,
 		readTime: '15 min',
@@ -7299,7 +7299,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Une sexualité épanouie repose sur la communication : exprimer ce qui plaît, ce qui gêne, et écouter l'autre sans jugement. Il n'y a pas de « norme » à atteindre — chaque personne et chaque couple a son propre rythme et ses propres préférences. Prendre le temps des préliminaires, oser parler de ses envies et de ses limites, et accepter qu'un désir puisse varier d'un jour à l'autre (fatigue, stress, hormones) fait partie d'une vie intime saine.",
-				wo: "Séy bu neex dafa tegu ci waxtaan : wax li neex, li jafe, te déglu keneen ki bu ñàkk atte. Amul « norme » bu war a àgg — nit ku nekk ak sëy gu nekk am na seen rythme ak seen mbëggeel. Jël jamono préliminaires, ñeme wax say bëgg-bëgg ak say limite, ak nangu ne bëgg-bëgg mën na wuute bés ci bés (sonn, stress, hormones) bokk na ci dund gu intime bu wér.",
+				wo: "Séy bu neex dafa tegu ci waxtaan : wax li neex, li jafe, te déglu keneen ki bu ñàkk atte. Amul « norme » bu war a àgg — nit ku nekk ak séy gu nekk am na seen rythme ak seen mbëggeel. Jël jamono préliminaires, ñeme wax say bëgg-bëgg ak say limite, ak nangu ne bëgg-bëgg mën na wuute bés ci bés (sonn, stress, hormones) bokk na ci dund gu intime bu wér.",
 			},
 			{
 				type: 'heading',
@@ -7316,17 +7316,17 @@ const BASE_ARTICLES: Article[] = [
 					'Si le désir baisse durablement ou que la sexualité devient source de mal-être, il existe des professionnels (sexologues) formés pour en parler sans tabou',
 				],
 				itemsWo: [
-					'Wax contraception ak aar ci IST balaa jaxaan bu njëkk ak àndandoo bu bees',
+					'Wax contraception ak aar ci IST balaa séy bu njëkk ak àndandoo bu bees',
 					'Jëfandikoo lubrifiant bu ndox su nga yëgee jafe-jafe aju ci noyy : dafa yomb te am solo',
 					'Seet sa bopp bu sax, rawatina su nga soppee àndandoo',
-					'Bul werante mukk wax stop, doonte ci diggu jaxaan, su lu ñàkk la yeggi',
-					'Su bëgg-bëgg wàccee bu yàgg walla séy di doon siin njàqare, professionnels am nañu (sexologues) yu jàng waxtaan bu ñàkk kersa',
+					'Bul werante mukk wax stop, doonte ci diggu séy, su lu ñàkk la yeggi',
+					'Su bëgg-bëgg wàccee bu yàgg walla séy di doon màndarga njàqare, professionnels am nañu (sexologues) yu jàng waxtaan bu ñàkk kersa',
 				],
 			},
 			{
 				type: 'text',
 				fr: "❌ Mythe : « Dans un couple stable ou marié, le consentement est automatique. »\n✅ Réalité : Le consentement se donne à chaque fois, quelle que soit la durée ou le statut de la relation. Le respect du refus fait partie du respect du partenaire.\n\n❌ Mythe : « Le plaisir féminin est secondaire, l'essentiel est la pénétration. »\n✅ Réalité : Le plaisir se construit à deux, et les préliminaires ainsi que la communication y jouent un rôle central pour les deux partenaires.\n\n❌ Mythe : « Parler de ses envies ou de ses limites gâche le moment. »\n✅ Réalité : La communication renforce la confiance et le plaisir partagé — le silence, lui, mène souvent à la frustration ou à l'inconfort.",
-				wo: "❌ Fen : « Ci sëy bu sax walla bu takk, ndigal automatique la. »\n✅ Dëgg : Ndigal, saa su ne lañu koy joxe, du feetal jamono walla statut relation bi. Weg déet bokk na ci weg sa àndandoo.\n\n❌ Fen : « Neex jigéen, du lu am solo, lu am solo mooy pénétration. »\n✅ Dëgg : Neex dafay sos ci ñaar, te préliminaires ak waxtaan am nañu wàll bu am solo ngir ñaar ñi.\n\n❌ Fen : « Wax say bëgg-bëgg walla say limite dafay yàq waxtu wi. »\n✅ Dëgg : Waxtaan dafay dooleel kóolute ak neex bu ñu bokk — teey, moom, dafay faral yóbbu ci njàqare walla jafe-jafe.",
+				wo: "❌ Fen : « Ci séy bu sax walla bu takk, ndigal automatique la. »\n✅ Dëgg : Ndigal, saa su ne lañu koy joxe, du feetal jamono walla statut relation bi. Weg déet bokk na ci weg sa àndandoo.\n\n❌ Fen : « Neex jigéen, du lu am solo, lu am solo mooy pénétration. »\n✅ Dëgg : Neex dafay sos ci ñaar, te préliminaires ak waxtaan am nañu wàll bu am solo ngir ñaar ñi.\n\n❌ Fen : « Wax say bëgg-bëgg walla say limite dafay yàq waxtu wi. »\n✅ Dëgg : Waxtaan dafay dooleel kóolute ak neex bu ñu bokk — teey, moom, dafay faral yóbbu ci njàqare walla jafe-jafe.",
 			},
 			{
 				type: 'heading',
@@ -7336,20 +7336,20 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Pour toute question sur la contraception, les IST ou une douleur pendant les rapports, une sage-femme, un médecin généraliste ou un(e) gynécologue peut t'aider. Pour des difficultés plus spécifiques (désir, plaisir, vaginisme), un(e) sexologue ou une conseillère conjugale est formé(e) pour en discuter sans tabou. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver la bonne personne près de chez toi.",
-				wo: "Ngir laaj yu ci aju contraception, IST walla metit ci jaxaan, sage-femme, médecin généraliste walla gynécologue mën na la dimbali. Ngir jafe-jafe yu gëna wóor (bëgg-bëgg, neex, vaginisme), sexologue walla conseillère conjugale dañu leen jàng ngir waxtaane bu ñàkk kersa. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis moroom bu jub jege sa kër.",
+				wo: "Ngir laaj yu ci aju contraception, IST walla metit ci séy, sage-femme, médecin généraliste walla gynécologue mën na la dimbali. Ngir jafe-jafe yu gën a wóor (bëgg-bëgg, neex, vaginisme), sexologue walla conseillère conjugale dañu leen jàng ngir waxtaane bu ñàkk kersa. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis moroom bu jub jege sa kër.",
 			},
 		],
 	},
 	{
 		id: 104,
 		category: 'Col & dépistage',
-		categoryWo: 'Bopp matrice ak saytu',
+		categoryWo: 'Col bi ak seetu (dépistage)',
 		lifeStage: 'Prévention',
 		lifeStageWo: 'Aar',
 		lifeSituations: ['general', 'curious'],
 		ageRange: 'all',
 		title: 'Santé du col de l’utérus et dépistage',
-		titleWo: 'Wér-gi-yaram bopp matrice ak saytu',
+		titleWo: 'Wér-gu-yaram bopp matrice ak saytu',
 		description:
 			"Le cancer du col se prévient et se dépiste. Comprendre le rôle du HPV, du vaccin et du frottis pour se protéger tôt.",
 		descriptionWo:
@@ -7394,11 +7394,11 @@ const BASE_ARTICLES: Article[] = [
 					'Le dépistage continue même après la ménopause et même en l\'absence de rapports récents, selon l\'âge et les antécédents',
 				],
 				itemsWo: [
-					'Li dale 25 at (walla li dale njëkk jaxaan bu dale ci recommandations locales) : frottis bu njëkk walla test HPV',
+					'Li dale 25 at (walla li dale njëkk séy bu dale ci recommandations locales) : frottis bu njëkk walla test HPV',
 					'Frottis cervico-vaginal : dañu ko digal tous les 3 at su amul anomalie',
 					'Test HPV : wut virus bi directement, gën a sensible, dañu ko digal tous les 5 at li dale 30 at ci protocoles yu bari',
 					'IVA (Inspection Visuelle Acide acétique) : alternative bu yomb te bu am ci Afrik sowu jant, ak résultat ci saa si',
-					'Saytu bi dafay wéy doonte ginnaaw ménopause te doonte amoo jaxaan bu bees, ci at ak antécédents',
+					'Saytu bi dafay wéy doonte ginnaaw ménopause te doonte amoo séy bu bees, ci at ak antécédents',
 				],
 			},
 			{
@@ -7419,14 +7419,14 @@ const BASE_ARTICLES: Article[] = [
 					'Bindal bésu sa frottis bu mujj ci application bi te defal rappel ngir bu ci topp',
 					'Jëfandikoo campagnes saytu gratuit (Octobre Rose, bésu jigéen) yu ñu organiser bu sax',
 					'Su seetukaay bi soraale la, xam ne ay minutes rekk la te mën na ko def jigéen su nga ko laaj',
-					'Vaccine say doom jigéen ci HPV bu mënee (9-14 at li gëna baax) : mooy jëf préventif bi gëna am solo',
-					'Vaccin bi jariñu na ba 26 at doonte am nga jaxaan bu bees',
+					'Vaccine say doom jigéen ci HPV bu mënee (9-14 at li gën a baax) : mooy jëf préventif bi gën a am solo',
+					'Vaccin bi jariñu na ba 26 at doonte am nga séy bu bees',
 				],
 			},
 			{
 				type: 'text',
 				fr: "❌ Mythe : « Sans symptôme, pas besoin de dépistage. »\n✅ Réalité : Le HPV et les lésions précancéreuses sont silencieux pendant des années. Le dépistage régulier est le seul moyen de les détecter avant qu'ils n'évoluent.\n\n❌ Mythe : « Après la ménopause ou sans activité sexuelle récente, le dépistage n'est plus utile. »\n✅ Réalité : Le dépistage reste recommandé selon l'âge et les antécédents, indépendamment de l'activité sexuelle récente.\n\n❌ Mythe : « Le vaccin HPV n'est utile qu'avant le premier rapport. »\n✅ Réalité : Il reste bénéfique jusqu'à 26 ans, même en cas de vie sexuelle active, car il protège contre des types de HPV qu'on n'a pas forcément déjà rencontrés.",
-				wo: "❌ Fen : « Bu amul symptôme, soxlawoo dépistage. »\n✅ Dëgg : HPV ak lésions précancéreuses dañuy nëbb ay at. Dépistage bu sax mooy genn yoon wu leen mëna gis balaa ñu soppiku.\n\n❌ Fen : « Ginnaaw ménopause walla bu amoo jaxaan bu bees, dépistage amatul solo. »\n✅ Dëgg : Dépistage dafay des lu ñu digal ci at ak antécédents, du aju ci jaxaan bu bees.\n\n❌ Fen : « Vaccin HPV jariñu na rekk balaa jaxaan bu njëkk. »\n✅ Dëgg : Jariñu na ba 26 at, doonte am nga jaxaan bu bees, ndax dafay aar ci types HPV yu ñu masuloo am.",
+				wo: "❌ Fen : « Bu amul symptôme, soxlawoo dépistage. »\n✅ Dëgg : HPV ak lésions précancéreuses dañuy nëbb ay at. Dépistage bu sax mooy genn yoon wu leen mën a gis balaa ñu soppiku.\n\n❌ Fen : « Ginnaaw ménopause walla bu amoo séy bu bees, dépistage amatul solo. »\n✅ Dëgg : Dépistage dafay des lu ñu digal ci at ak antécédents, du aju ci séy bu bees.\n\n❌ Fen : « Vaccin HPV jariñu na rekk balaa séy bu njëkk. »\n✅ Dëgg : Jariñu na ba 26 at, doonte am nga séy bu bees, ndax dafay aar ci types HPV yu ñu masuloo am.",
 			},
 			{
 				type: 'heading',
@@ -7436,14 +7436,14 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Le frottis et l'IVA sont réalisables en centre de santé, en maternité ou chez un(e) gynécologue. La vaccination HPV est disponible dans les centres de santé et lors des campagnes scolaires. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver la structure la plus proche.",
-				wo: "Frottis ak IVA mën nañu leen def ci centre de santé, maternité walla gynécologue. Vaccination HPV am na ci centres de santé ak campagnes scolaires. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis structure bi gëna jege.",
+				wo: "Frottis ak IVA mën nañu leen def ci centre de santé, maternité walla gynécologue. Vaccination HPV am na ci centres de santé ak campagnes scolaires. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis structure bi gën a jege.",
 			},
 		],
 	},
 	{
 		id: 105,
 		category: 'Vulve & santé intime',
-		categoryWo: 'Vulve ak setal yaram',
+		categoryWo: 'Vulve ak wér-gu-yaramu bérab yu nëbbu',
 		lifeStage: 'Corps',
 		lifeStageWo: 'Yaram',
 		lifeSituations: ['general', 'curious'],
@@ -7463,13 +7463,13 @@ const BASE_ARTICLES: Article[] = [
 		readers: 0,
 		featured: true,
 		tags: ['Vulve', 'Hygiène intime', 'Corps', 'Bien-être'],
-		tagsWo: ['Vulve', 'Setal yaram', 'Yaram', 'Jàmm'],
+		tagsWo: ['Vulve', 'Setal yaram', 'Yaram', 'Dund gu dal'],
 		content: [
 			{ type: 'heading', fr: 'Connaître son anatomie, sans tabou', wo: 'Xam sa anatomie, bu ñàkk tabou' },
 			{
 				type: 'text',
 				fr: "La vulve désigne l'ensemble des organes génitaux externes de la femme (grandes et petites lèvres, clitoris, entrée du vagin) — le vagin, lui, est le canal interne. Beaucoup de femmes n'ont jamais vraiment observé leur vulve ou ne connaissent pas les noms de ses différentes parties, souvent par manque d'éducation sur le sujet. Se familiariser avec son propre corps — par exemple à l'aide d'un miroir — aide à repérer plus facilement un changement inhabituel, et fait aussi partie d'une relation saine avec soi-même.",
-				wo: "Vulve mooy mbooleem organes génitaux externes bu jigéen (lèvres yu mag ak yu ndaw, clitoris, buntu vagin) — vagin moom mooy canal interne bi. Jigéen yu bari musuñu mëna seet seen vulve walla xamuñu turu wàll yi ko yor, lu bari ndax ñàkk njàngale ci sujet bi. Xamante sa yaram — misaal ci jëfandikoo miroir — dafay dimbali gis bu yomb coppite bu bees, te bokk na itam ci relation bu wér ak sa bopp.",
+				wo: "Vulve mooy mbooleem organes génitaux externes bu jigéen (lèvres yu mag ak yu ndaw, clitoris, buntu vagin) — vagin moom mooy canal interne bi. Jigéen ñu bari musuñu mën a seet seen vulve walla xamuñu turu wàll yi ko yor, lu bari ndax ñàkk njàngale ci sujet bi. Xamante sa yaram — misaal ci jëfandikoo miroir — dafay dimbali gis bu yomb coppite bu bees, te bokk na itam ci relation bu wér ak sa bopp.",
 			},
 			{ type: 'heading', fr: 'La douceur avant tout', wo: 'Woyof ci lu jëkk' },
 			{
@@ -7512,7 +7512,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "❌ Mythe : « Il existe une forme « normale » de vulve, et les autres formes sont anormales. »\n✅ Réalité : La diversité des formes et tailles est la norme biologique. Aucune forme n'est plus « normale » qu'une autre.\n\n❌ Mythe : « Se raser ou s'épiler est plus hygiénique. »\n✅ Réalité : Les poils pubiens ont un rôle protecteur (barrière contre les frottements et micro-organismes). L'épilation est un choix esthétique personnel, pas une nécessité d'hygiène.\n\n❌ Mythe : « Une bonne odeur intime, c'est l'absence totale d'odeur. »\n✅ Réalité : Une légère odeur naturelle est normale et varie selon le cycle. Une odeur forte et inhabituelle (poisson, etc.) est en revanche un signe à surveiller.",
-				wo: "❌ Fen : « Am na forme « normal » bu vulve, yeneen forme yi normal-uñu. »\n✅ Dëgg : Wuute forme ak taille mooy norme biologique. Amul forme bu gëna « normal » ci beneen.\n\n❌ Fen : « Wagn walla epiler mooy gën propre. »\n✅ Dëgg : Bawoo yi am nañu wàll biy aar (barrière ci frottements ak micro-organismes). Epilation ab tànn esthétique bu bopp la, du soxla hygiène.\n\n❌ Fen : « Xet bu baax intime, mooy ñàkk xet lépp. »\n✅ Dëgg : Xet bu woyof bu naturel normal la te dafay soppiku ci cycle bi. Xet bu tar te bu dul siiw (jën, ak yeneen) moom mooy siin bu war a topptoo.",
+				wo: "❌ Fen : « Am na forme « normal » bu vulve, yeneen forme yi normal-uñu. »\n✅ Dëgg : Wuute forme ak taille mooy norme biologique. Amul forme bu gën a « normal » ci beneen.\n\n❌ Fen : « Wagn walla epiler mooy gën propre. »\n✅ Dëgg : Bawoo yi am nañu wàll biy aar (barrière ci frottements ak micro-organismes). Epilation ab tànn esthétique bu bopp la, du soxla hygiène.\n\n❌ Fen : « Xet bu baax intime, mooy ñàkk xet lépp. »\n✅ Dëgg : Xet bu woyof bu naturel normal la te dafay soppiku ci cycle bi. Xet bu tar te bu dul siiw (jën, ak yeneen) moom mooy màndarga bu war a topptoo.",
 			},
 			{
 				type: 'heading',
@@ -7534,7 +7534,7 @@ const BASE_ARTICLES: Article[] = [
 	{
 		id: 106,
 		category: 'Urgences gynécologiques',
-		categoryWo: 'Aajo yu jigéen',
+		categoryWo: 'Jamp yu jigéen (urgences gynécologiques)',
 		lifeStage: 'Urgence',
 		lifeStageWo: 'Aajo',
 		lifeSituations: ['general', 'curious'],
@@ -7583,7 +7583,7 @@ const BASE_ARTICLES: Article[] = [
 					'Hémorragie bu bari (règles walla ginnaaw wàll) : ëpp benn protection buy fees ci waxtu, walla ak vertiges ak néew doole',
 					'Infection pelvienne bu tar (salpingite) : tàngoor, metit pelvienne yu tar, léegi pertes yu bon',
 					'Complication fausse couche walla avortement : deret bu bari, tàngoor, metit bu tar',
-					'Pré-éclampsie (ci diirub gàtt) : metitu bopp bu tar, jafe-jafe gis, newet bu gaaw, metit ci kaw biir',
+					'Pré-éclampsie (ci jamonoy ëmb) : metitu bopp bu tar, jafe-jafe gis, newet bu gaaw, metit ci kaw biir',
 				],
 			},
 			{
@@ -7601,10 +7601,10 @@ const BASE_ARTICLES: Article[] = [
 					'En cas de doute sur la gravité, mieux vaut consulter et être rassurée que d\'attendre',
 				],
 				itemsWo: [
-					'Denc ci sa xel walla sa téléphone limero aajo yi ak adresse centre de santé bi gëna jege',
+					'Denc ci sa xel walla sa téléphone limero aajo yi ak adresse centre de santé bi gën a jege',
 					'Su nga ëmb walla mën nga nekk, xamal gaaw ku lay ànd ci urgence yi',
 					'Bul werante mukk laaj ñu la seetu gaaw, leeral bu jub dooleu metit bi',
-					'Ñëwal ak ku la wóolu su mënee : mën na la dimbali wax symptômes yi ak jël dogal',
+					'Ñëwal ak ku la wóolu su mënee : mën na la dimbali wax màndarga yi ak jël dogal',
 					'Su amee werante ci gravité bi, gën na woolu te am kóolute ci xaar',
 				],
 			},
@@ -7621,14 +7621,14 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "Au Sénégal, en cas d'urgence : SAMU 1515, Pompiers 18, Police 17. N'hésite pas à te faire accompagner et à te rendre dans l'établissement de santé le plus proche, ou dans une maternité si tu es enceinte. Utilise la carte des centres de santé de l'application pour localiser rapidement la structure la plus proche en cas de besoin urgent.",
-				wo: "Ci Senegaal, su amee aajo : SAMU 1515, Sapër-pompier 18, Polis 17. Bul ñàkk ñu ànd ak yaw te dem fu gën a jege u loppitaan, walla maternité su nga ëmb. Jëfandikoo carte des centres de santé ci application bi ngir gis gaaw structure bi gëna jege su soxla amee.",
+				wo: "Ci Senegaal, su amee aajo : SAMU 1515, Sapër-pompier 18, Polis 17. Bul ñàkk ñu ànd ak yaw te dem fu gën a jege u loppitaan, walla maternité su nga ëmb. Jëfandikoo carte des centres de santé ci application bi ngir gis gaaw structure bi gën a jege su soxla amee.",
 			},
 		],
 	},
 	{
 		id: 107,
 		category: 'Prévention & dépistage',
-		categoryWo: 'Fagaru ak saytu',
+		categoryWo: 'Moytu ak seetu (dépistage)',
 		lifeStage: 'Prévention',
 		lifeStageWo: 'Fagaru',
 		lifeSituations: ['general', 'curious'],
@@ -7638,7 +7638,7 @@ const BASE_ARTICLES: Article[] = [
 		description:
 			"Visites régulières, vaccins et dépistages : les rendez-vous qui protègent ta santé sur le long terme.",
 		descriptionWo:
-			"Visit yu sax, vaksen ak saytu : ndaje yiy aar sa wér-gi-yaram ci àdduna bu gudd.",
+			"Visit yu sax, vaksen ak saytu : ndaje yiy aar sa wér-gu-yaram ci àdduna bu gudd.",
 		stage: 'mature',
 		audio: false,
 		readTime: '15 min',
@@ -7654,7 +7654,7 @@ const BASE_ARTICLES: Article[] = [
 			{
 				type: 'text',
 				fr: "La prévention ne sert pas qu’aux malades : un suivi régulier permet de repérer tôt et d’éviter beaucoup de problèmes. Prendre l'habitude de consultations préventives, même sans symptôme, est l'un des gestes de santé les plus rentables sur le long terme : la plupart des problèmes gynécologiques se traitent d'autant mieux qu'ils sont détectés tôt.",
-				wo: "Fagaru du ngir ñiy feebar rekk : toppatoo bu sax dafay tax ñu gis ci njëkk te moytu jafe-jafe yu bare. Am aada consultations préventives, doonte bu ñàkk symptôme, benn la ci jëf wér-gu-yaram yi gëna am njariñ ci àdduna bu gudd : lu bari jafe-jafe gynécologiques dañuy faral gën a yomb faj su ñu leen gisee gaaw.",
+				wo: "Fagaru du ngir ñiy feebar rekk : toppatoo bu sax dafay tax ñu gis ci njëkk te moytu jafe-jafe yu bare. Am aada consultations préventives, doonte bu ñàkk symptôme, benn la ci jëf wér-gu-yaram yi gën a am njariñ ci àdduna bu gudd : lu bari jafe-jafe gynécologiques dañuy faral gën a yomb faj su ñu leen gisee gaaw.",
 			},
 			{
 				type: 'heading',
@@ -7671,11 +7671,11 @@ const BASE_ARTICLES: Article[] = [
 					'À tout âge : consultation dès qu\'un symptôme inhabituel apparaît, sans attendre le rendez-vous annuel',
 				],
 				itemsWo: [
-					'Njàng-25 at : vaccin HPV (li gëna baax 9-14 at), vaccin hépatite B, njàngale ci cycle ak contraception',
+					'Njàng-25 at : vaccin HPV (li gën a baax 9-14 at), vaccin hépatite B, njàngale ci cycle ak contraception',
 					'25-40 at : frottis walla test HPV tous les 3-5 at, dépistage IST ci activité sexuelle, seetu wéñ ci at',
 					'40-50 at : wéy dépistage col bi, tàmbali topptoo wéñ bu gën a doole, bilan général (tension, glycémie)',
 					'50 at ak lu ko ëpp : mammographie bu sax, wéy dépistage col ba at buñ digal, topptoo yax (ostéoporose) ak cardiovasculaire',
-					'Ci at mu ne : consultation su siin bu bees feeñee, du xaar rendez-vous bu at',
+					'Ci at mu ne : consultation su màndarga bu bees feeñee, du xaar rendez-vous bu at',
 				],
 			},
 			{
@@ -7696,8 +7696,8 @@ const BASE_ARTICLES: Article[] = [
 					'Bindal ci application bi bésu say seetukaay yu mujj (frottis, mammographie, vaccins) te defal rappels',
 					'Boole plusieurs seetukaay ci benn bés walla benn ayubés ngir yombal jamono',
 					'Jëfandikoo campagnes dépistage gratuit yu ñu organiser bu sax (Octobre Rose, bésu jigéen)',
-					'Vaccine say doom jigéen ci HPV bu mënee : benn la ci jëf préventif yi gëna am solo',
-					'Bul xaar am siin ngir woolu : fagaru mooy def ci bu ñàkk siin',
+					'Vaccine say doom jigéen ci HPV bu mënee : benn la ci jëf préventif yi gën a am solo',
+					'Bul xaar am màndarga ngir woolu : fagaru mooy def ci bu ñàkk màndarga',
 				],
 			},
 			{
@@ -7720,9 +7720,9 @@ const BASE_ARTICLES: Article[] = [
 	{
 		id: 108,
 		category: 'Bien-être & corps',
-		categoryWo: 'Jàmm ak yaram',
+		categoryWo: 'Dund gu dal ak yaram',
 		lifeStage: 'Bien-être',
-		lifeStageWo: 'Jàmm',
+		lifeStageWo: 'Dund gu dal',
 		lifeSituations: ['general', 'curious'],
 		ageRange: 'all',
 		title: 'Bien-être, corps et estime de soi',
@@ -7740,7 +7740,7 @@ const BASE_ARTICLES: Article[] = [
 		readers: 0,
 		featured: false,
 		tags: ['Bien-être', 'Corps', 'Sommeil', 'Estime de soi'],
-		tagsWo: ['Jàmm', 'Yaram', 'Nelaw', 'Xam-sa-bopp'],
+		tagsWo: ['Dund gu dal', 'Yaram', 'Nelaw', 'Xam-sa-bopp'],
 		content: [
 			{ type: 'heading', fr: 'Ton corps mérite de l’attention', wo: 'Sa yaram yelloo na ngeen koy topptoo' },
 			{
@@ -7764,7 +7764,7 @@ const BASE_ARTICLES: Article[] = [
 					'Liens sociaux : entretenir des relations de qualité protège autant la santé mentale que physique',
 				],
 				itemsWo: [
-					'Nelaw : jubal 7 ba 9 waxtu ci guddi, ak horaires yu sax lu ñu mëna',
+					'Nelaw : jubal 7 ba 9 waxtu ci guddi, ak horaires yu sax lu ñu mën a',
 					'Lekk : tànnal ñam yu wuute te yu mat (céréales, légumes, protéines, doomi garab) du régimes yu tar',
 					'Jëf yaram : doonte 20-30 minutes dox ci bés dafay soppi lu bare ci doole ak xel',
 					'Naan ndox bu sax ci bés bi yépp',
@@ -7801,13 +7801,13 @@ const BASE_ARTICLES: Article[] = [
 					'Comparé sa bopp lu néew ak ñeneen, rawatina ci réseaux sociaux : ku nekk am na say jafe-jafe yu ñu gisul',
 					'Jàngal wax déet ci soxla yuy sonn la, bu ñàkk justifier bu bari',
 					'Màggal ndogal yu ndaw yu bés bu nekk, du rekk réalisations yu mag',
-					'Su xel bu bon saxee ëpp ñaari ayubés walla laalee sa dund gu bés bu nekk, jàppe ko ni siin wér-gu-yaram bu mat, ni metit yaram',
+					'Su xel bu bon saxee ëpp ñaari ayubés walla laalee sa dund gu bés bu nekk, jàppe ko ni màndarga wér-gu-yaram bu mat, ni metit yaram',
 				],
 			},
 			{
 				type: 'text',
 				fr: "❌ Mythe : « Prendre du temps pour soi, c'est égoïste. »\n✅ Réalité : Prendre soin de soi permet d'être plus disponible pour les autres. Un réservoir vide ne peut rien donner.\n\n❌ Mythe : « Se sentir mal alors qu'on n'a « pas de raison », ce n'est pas légitime. »\n✅ Réalité : Le mal-être n'a pas toujours besoin d'une cause visible pour être réel et mériter attention.\n\n❌ Mythe : « Le bien-être, c'est réservé à celles qui ont du temps et de l'argent. »\n✅ Réalité : Beaucoup de gestes essentiels au bien-être (sommeil, marche, lien social, respiration) sont accessibles à tous les budgets et emplois du temps.",
-				wo: "❌ Fen : « Jël jamono ngir sa bopp, égoïste la. »\n✅ Dëgg : Toppatoo sa bopp dafay tax nga gën am jamono ngir ñeneen. Réservoir bu neen mënul dara jox.\n\n❌ Fen : « Yëg naqar te « amoo raison », du dëgg. »\n✅ Dëgg : Xel bu bon soxlawu benn siin buy feeñ ngir doon dëgg te yelloo attention.\n\n❌ Fen : « Jàmm, ay ñi am jamono ak xaalis rekk. »\n✅ Dëgg : Lu bari jëf yu am solo ci jàmm (nelaw, dox, lëkkaloo social, noyyi) am nañu ngir budget ak jamono yu ne.",
+				wo: "❌ Fen : « Jël jamono ngir sa bopp, égoïste la. »\n✅ Dëgg : Toppatoo sa bopp dafay tax nga gën am jamono ngir ñeneen. Réservoir bu neen mënul dara jox.\n\n❌ Fen : « Yëg naqar te « amoo raison », du dëgg. »\n✅ Dëgg : Xel bu bon soxlawu benn màndarga buy feeñ ngir doon dëgg te yelloo attention.\n\n❌ Fen : « Jàmm, ay ñi am jamono ak xaalis rekk. »\n✅ Dëgg : Lu bari jëf yu am solo ci jàmm (nelaw, dox, lëkkaloo social, noyyi) am nañu ngir budget ak jamono yu ne.",
 			},
 			{
 				type: 'heading',
@@ -7825,13 +7825,13 @@ const BASE_ARTICLES: Article[] = [
   {
     id: 109,
     category: 'Post-partum',
-    categoryWo: 'Ci gannaaw wàll',
+    categoryWo: 'Ci ginnaaw wàll',
     lifeStage: 'Maternité',
     lifeStageWo: 'Ndëyu',
     lifeSituations: ['general', 'curious'],
     ageRange: '18-44',
     title: 'Le post-partum : prendre soin de soi après la naissance',
-    titleWo: 'Ci gannaaw wàll : toppatoo sa bopp bu xale bi juddoo',
+    titleWo: 'Ci ginnaaw wàll : toppatoo sa bopp bu xale bi juddoo',
     description:
       "Le corps et le cœur changent après l'accouchement. Ce qui est normal, ce qui doit alerter, et comment être bien entourée.",
     descriptionWo:
@@ -7845,19 +7845,19 @@ const BASE_ARTICLES: Article[] = [
     readers: 0,
     featured: true,
     tags: ['Post-partum', 'Récupération', 'Allaitement', 'Baby blues'],
-    tagsWo: ['Ci gannaaw wàll', 'Faju', 'Nàmpal', 'Tiisu ndëy'],
+    tagsWo: ['Ci ginnaaw wàll', 'Faju', 'Nàmpal', 'Tiisu ndëy'],
     content: [
       { type: 'heading', fr: 'Une période de grands changements', wo: 'Jamono ju am coppite yu réy' },
       {
         type: 'text',
         fr: "Les semaines qui suivent l'accouchement sont un moment de récupération, aussi bien physique qu'émotionnelle. Le corps se remet doucement de neuf mois de grossesse et de l'effort de l'accouchement, les émotions sont souvent fortes et changeantes, et chaque femme vit cette période à son propre rythme. Se reposer, se faire aider et se ménager ne sont pas un luxe : c'est ce qui permet réellement de récupérer et d'être disponible pour le bébé.",
-        wo: "Ayubés yi ci gannaaw wàll ay jamono yu faju la, ci yaram ak ci xel. Yaram dafay dellu ndànk ci juróom-ñeenti weer biir bi ak coono wàll bi, xel dafa tàng te di soppiku, te jigéen ju nekk dafay ko dund ci sa yoon. Noppalu, am ndimbal ak muñ sa bopp du lu yombul : mooy li lay may faju bu wóor te am jamono ngir xale bi.",
+        wo: "Ayubés yi ci ginnaaw wàll ay jamono yu faju la, ci yaram ak ci xel. Yaram dafay dellu ndànk ci juróom-ñeenti weer biir bi ak coono wàll bi, xel dafa tàng te di soppiku, te jigéen ju nekk dafay ko dund ci sa yoon. Noppalu, am ndimbal ak muñ sa bopp du lu yombul : mooy li lay may faju bu wóor te am jamono ngir xale bi.",
       },
-      { type: 'heading', fr: 'Le corps après la naissance', wo: 'Yaram ci gannaaw wàll' },
+      { type: 'heading', fr: 'Le corps après la naissance', wo: 'Yaram ci ginnaaw wàll' },
       {
         type: 'text',
         fr: "Des saignements (les lochies) durent souvent 4 à 6 semaines et diminuent peu à peu, d'abord rouges puis de plus en plus clairs. La zone du périnée ou la cicatrice de césarienne peut être sensible pendant plusieurs semaines : prends le temps de guérir sans forcer. Les seins se préparent à l'allaitement et peuvent devenir tendus vers le 3e jour. Le retour des règles se fait en général 6 à 8 semaines après l'accouchement, plus tard en cas d'allaitement exclusif, mais l'ovulation peut revenir avant. Bois beaucoup, mange varié et nutritif, et bouge doucement quand tu te sens prête — sans te presser à reprendre une activité intense.",
-        wo: "Deret (lochies yi) dañuy sax 4 ba 6 ayubés te ñuy wàññiku ndànk, njëkk khonq, gannaaw wecc. Bérab bi (périnée) walla xel-xelu césarienne bi mën na metti diirub ay ayubés yu bare : jël sa jamono ngir wersal, bul forceel. Wéñ yi dañuy waajal nàmpal te mën nañu am doole li tollu 3eelu bés. Weer yi dañuy dellusi li tollu 6 ba 8 ayubés ginnaaw wàll bi, yagg su nga nàmpal doom bi rekk, waaye ovulation bi mën na dellusi laata. Naanal lu bare, lekkal lu wuute te am doole, te dox ndànk bu nga yëgee ne yaram bi jàpp na — bul gaawal delluwaat ci coono bu réy.",
+        wo: "Deret (lochies yi) dañuy sax 4 ba 6 ayubés te ñuy wàññiku ndànk, njëkk khonq, ginnaaw wecc. Bérab bi (périnée) walla xel-xelu césarienne bi mën na metti diirub ay ayubés yu bare : jël sa jamono ngir wersal, bul forceel. Wéñ yi dañuy waajal nàmpal te mën nañu am doole li tollu 3eelu bés. Weer yi dañuy dellusi li tollu 6 ba 8 ayubés ginnaaw wàll bi, yàgg su nga nàmpal doom bi rekk, waaye ovulation bi mën na dellusi laata. Naanal lu bare, lekkal lu wuute te am doole, te dox ndànk bu nga yëgee ne yaram bi jàpp na — bul gaawal delluwaat ci coono bu réy.",
       },
       { type: 'heading', fr: 'Allaitement : les grandes lignes', wo: 'Nàmpal : mbir yu mag yi' },
       {
@@ -7873,15 +7873,15 @@ const BASE_ARTICLES: Article[] = [
           'Meew yaay ji day may xale bi lépp lu mu soxla te aar ko ci feebar',
           'Nàmpal dafay dimbali itam utérus bi mu contracter gaawa',
           'Xale bu bees juddoo dafay nàmp li tollu 8 ba 12 yoon ci bés, lu bare amul waxtu wu wóor',
-          'Position bu baax ak jàpp bu baax dañuy moytu li ëpp ci mettit yi',
-          'Su amee crevasses, engorgement walla mettit buy yàgg, sage-femme mën na la dimbali gaaw',
+          'Position bu baax ak jàpp bu baax dañuy moytu li ëpp ci metit yi',
+          'Su amee crevasses, engorgement walla metit buy yàgg, sage-femme mën na la dimbali gaaw',
         ],
       },
       { type: 'heading', fr: 'Le cœur aussi : le baby blues', wo: 'Xol bi itam : tiisu ndëy' },
       {
         type: 'text',
         fr: "Se sentir fatiguée, à fleur de peau ou triste dans les premiers jours est très fréquent (jusqu'à 80% des femmes) : c'est le « baby blues », lié à la chute brutale des hormones et au manque de sommeil. Il disparaît en général en 1 à 2 semaines. Mais si la tristesse est profonde, dure plus de deux semaines, ou t'empêche de t'occuper de toi ou du bébé, il peut s'agir d'une dépression post-partum, qui touche 10 à 15% des femmes. Ce n'est pas une faiblesse et cela se soigne bien : parles-en sans attendre.",
-        wo: "Yëg tàyyeel, gaaw a mer walla naqar ci bés yu njëkk yi lu bare la (ba 80% jigéen yi) : mooy « tiisu ndëy », dafay bawoo ci wàcc gaaw hormones yi ak ñàkk nelaw. Dana jóge ci 1 ba 2 ayubés ci li ëpp. Waaye su naqar bi xóote, weesu ñaari ayubés, walla teree la topptoo sa bopp walla xale bi, mën na doon dépression post-partum, buy laal 10 ba 15% jigéen yi. Du néew-doole te mën nañu ko faj bu baax : wax ko bu ñàkk yaakaar.",
+        wo: "Yëg tàyyeel, gaaw a mer walla naqar ci bés yu njëkk yi lu bare la (ba 80% jigéen ñi) : mooy « tiisu ndëy », dafay bawoo ci wàcc gaaw hormones yi ak ñàkk nelaw. Dana jóge ci 1 ba 2 ayubés ci li ëpp. Waaye su naqar bi xóote, weesu ñaari ayubés, walla teree la topptoo sa bopp walla xale bi, mën na doon dépression post-partum, buy laal 10 ba 15% jigéen ñi. Du néew-doole te mën nañu ko faj bu baax : wax ko bu ñàkk yaakaar.",
       },
       { type: 'heading', fr: 'Astuces pour bien traverser cette période', wo: 'Ay digal ngir jaar ci jamono jii bu baax' },
       {
@@ -7898,13 +7898,13 @@ const BASE_ARTICLES: Article[] = [
           'Nelaw su doom bi nelaw, doonte ci bëccëg',
           'Wax li nga dégg ak ku la wóolu, du mucc lépp ci sa biir',
           'Bul comparé sa bopp ak yeneen yaay : gàtt gu nekk ak doom gu nekk am na xellam',
-          'Waajal seetu gu ci gannaaw wàll (6 ba 8 ayubés) te jëfandikoo ko ngir wax ci faju-biir',
+          'Waajal seetu gu ci ginnaaw wàll (6 ba 8 ayubés) te jëfandikoo ko ngir wax ci faju-biir',
         ],
       },
       {
         type: 'text',
         fr: "❌ Idée reçue : « Une bonne mère supporte tout sans se plaindre. »\n✅ Réalité : Demander de l'aide et parler de sa fatigue est un signe de bonne santé mentale, pas un échec — cela te rend plus disponible pour ton bébé.\n\n❌ Idée reçue : « Le baby blues, ça passe tout seul, pas besoin d'en parler. »\n✅ Réalité : Le baby blues passe seul en général, mais s'il dure ou s'aggrave en dépression post-partum, un accompagnement précoce évite bien des souffrances.",
-        wo: "❌ Xalaat bu bawoo fen : « Yaay ju baax dafay muñ lépp te du woy. »\n✅ Dëgg : Laaj ndimbal ak wax sa tàyyeel dafa siin bu am wér-gu-yaram xel bu baax, du benn ndàggal — dana la gëna am jamono pour sa doom.\n\n❌ Xalaat bu bawoo fen : « Tiisu ndëy, dana jóge boppam, amul solo wax ko. »\n✅ Dëgg : Tiisu ndëy dana jóge boppam ci li ëpp, waaye su yàggee walla soxoree ci dépression post-partum, ndimbal bu gaaw dana aar bare metit.",
+        wo: "❌ Xalaat bu bawoo fen : « Yaay ju baax dafay muñ lépp te du woy. »\n✅ Dëgg : Laaj ndimbal ak wax sa tàyyeel dafa màndarga bu am wér-gu-yaram xel bu baax, du benn ndàggal — dana la gën a am jamono pour sa doom.\n\n❌ Xalaat bu bawoo fen : « Tiisu ndëy, dana jóge boppam, amul solo wax ko. »\n✅ Dëgg : Tiisu ndëy dana jóge boppam ci li ëpp, waaye su yàggee walla soxoree ci dépression post-partum, ndimbal bu gaaw dana aar bare metit.",
       },
       {
         type: 'warning',
@@ -7915,12 +7915,12 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "La sage-femme est la première personne à contacter pour tout ce qui concerne la récupération physique, l'allaitement ou un doute sur ton état émotionnel : elle assure la visite postnatale et peut t'orienter vers un soutien psychologique si besoin. En cas d'urgence physique (fièvre, saignement abondant, douleur intense), rends-toi dans un centre de santé ou une maternité sans attendre. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver rapidement de l'aide près de chez toi.",
-        wo: "Sage-femme mooy kenn ku njëkk ngay woolu ci lépp li aju ci récupération, nàmpal walla xalaat ci sa xel : moo di def seetu gu ci gannaaw wàll te mën na la yóbbu ci ndimbal xel su soxla. Su amee mbir bu gaaw (tàngoor, deret bu bare, metit bu réy), jëm ci centre de santé walla maternité bu ñàkk yaakaar. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis gaaw ndimbal jege sa kër.",
+        wo: "Sage-femme mooy kenn ku njëkk ngay woolu ci lépp li aju ci récupération, nàmpal walla xalaat ci sa xel : moo di def seetu gu ci ginnaaw wàll te mën na la yóbbu ci ndimbal xel su soxla. Su amee mbir bu gaaw (tàngoor, deret bu bare, metit bu réy), jëm ci centre de santé walla maternité bu ñàkk yaakaar. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis gaaw ndimbal jege sa kër.",
       },
       {
         type: 'tip',
         fr: "N'oublie pas la consultation post-natale et parle de la contraception : la fertilité peut revenir avant le retour des règles. Ta professionnelle t'aidera à choisir ce qui te convient.",
-        wo: "Bul fàtte seetu gu ci gannaaw wàll te wax ci faju-biir : mën nga xàjjeeti laata sa weer dellusi. Sa jiganaaw dina la dimbali ngir tànn lu la war.",
+        wo: "Bul fàtte seetu gu ci ginnaaw wàll te wax ci faju-biir : mën nga xàjjeeti laata sa weer dellusi. Sa jiganaaw dina la dimbali ngir tànn lu la war.",
       },
     ],
   },
@@ -7933,7 +7933,7 @@ const BASE_ARTICLES: Article[] = [
     lifeSituations: ['general', 'curious'],
     ageRange: 'all',
     title: 'Maladies chroniques et santé des femmes',
-    titleWo: 'Feebar yu yàgg ak wérgu-yaramu jigéen',
+    titleWo: 'Feebar yu yàgg ak wér-gu-yaramu jigéen',
     description:
       "Diabète, hypertension, drépanocytose… Comment ces maladies touchent le cycle, la contraception et la grossesse, et pourquoi le suivi est essentiel.",
     descriptionWo:
@@ -7947,7 +7947,7 @@ const BASE_ARTICLES: Article[] = [
     readers: 0,
     featured: false,
     tags: ['Maladies chroniques', 'Diabète', 'Hypertension', 'Suivi'],
-    tagsWo: ['Feebar yu yàgg', 'Sukkar', 'Tension', 'Topptoo'],
+    tagsWo: ['Feebar yu yàgg', 'Sukkar', 'Tension', 'Topp'],
     content: [
       { type: 'heading', fr: 'Vivre avec une maladie au long cours', wo: 'Dund ak feebar bu yàgg' },
       {
@@ -7959,7 +7959,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Certaines maladies ou certains traitements peuvent modifier le cycle. Ils influencent aussi le choix de la contraception : toutes les méthodes ne conviennent pas à toutes les situations. Dis toujours à la personne qui te conseille les maladies que tu as et les médicaments que tu prends.",
-        wo: "Ay feebar walla ay garab mën nañu soppi weer. Ñu ngi laal itam tànnu faju-biir : du ñépp la yépp jaxaan. Wax sa jiganaaw feebar yi nga am ak garab yi ngay jël.",
+        wo: "Ay feebar walla ay garab mën nañu soppi weer. Ñu ngi laal itam tànnu faju-biir : du ñépp la yépp séy. Wax sa jiganaaw feebar yi nga am ak garab yi ngay jël.",
       },
       { type: 'heading', fr: 'Avant et pendant une grossesse', wo: 'Laata biir ak ci biir bi' },
       {
@@ -7992,7 +7992,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "❌ Mythe : « Une maladie chronique, c'est un secret qu'il vaut mieux cacher à son entourage. »\n✅ Réalité : Le cacher isole et peut retarder l'aide en cas d'urgence. En parler à des personnes de confiance permet d'être mieux soutenue.\n\n❌ Mythe : « Si je me sens bien, je peux espacer mes rendez-vous de suivi. »\n✅ Réalité : Se sentir bien ne veut pas dire que la maladie est stable sur le plan biologique. Le suivi régulier permet de détecter les déséquilibres avant l'apparition de symptômes.",
-        wo: "❌ Fen : « Feebar bu yàgg, ab sekk la buy gën a nëbb ci waa kër. »\n✅ Dëgg : Nëbb ko dafay tàggat la te mën na yeexal ndimbal su amee gaaw-gaaw. Wax ko ku la wóolu dafay tax ñu gën a jàppale la.\n\n❌ Fen : « Su nga yëgee yaram bi baax, mën nga wàññi say rendez-vous topptoo. »\n✅ Dëgg : Yëg yaram bi baax du tekki feebar bi dal ci wàllu biologique. Topptoo bu sax mooy xam jubadi yi balaa siin yi feeñ.",
+        wo: "❌ Fen : « Feebar bu yàgg, ab sekk la buy gën a nëbb ci waa kër. »\n✅ Dëgg : Nëbb ko dafay tàggat la te mën na yeexal ndimbal su amee gaaw-gaaw. Wax ko ku la wóolu dafay tax ñu gën a jàppale la.\n\n❌ Fen : « Su nga yëgee yaram bi baax, mën nga wàññi say rendez-vous topptoo. »\n✅ Dëgg : Yëg yaram bi baax du tekki feebar bi dal ci wàllu biologique. Topptoo bu sax mooy xam jubadi yi balaa màndarga yi feeñ.",
       },
       {
         type: 'heading',
@@ -8002,7 +8002,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Ton médecin généraliste coordonne le suivi de routine et t'oriente vers un spécialiste si besoin (diabétologue, cardiologue, endocrinologue). Pour toute question liée au cycle, à la contraception ou à une grossesse, ta sage-femme ou ta gynécologue doit être informée de ta maladie et de tes traitements. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour coordonner facilement ton suivi entre les différents professionnels.",
-        wo: "Sa dokkeer généraliste moo di coordonner topptoo routine te yóbbu la ci spécialiste su soxla (diabétologue, cardiologue, endocrinologue). Ngir laaj yu aju ci cycle bi, contraception walla gàtt, sa sage-femme walla sa gynécologue war nañu xam sa feebar ak say garab. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir coordonner bu yomb sa topptoo diggante professionnels yi.",
+        wo: "Sa doktoor généraliste moo di coordonner topptoo routine te yóbbu la ci spécialiste su soxla (diabétologue, cardiologue, endocrinologue). Ngir laaj yu aju ci cycle bi, contraception walla gàtt, sa sage-femme walla sa gynécologue war nañu xam sa feebar ak say garab. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir coordonner bu yomb sa topptoo diggante professionnels yi.",
       },
       {
         type: 'tip',
@@ -8052,7 +8052,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Le vaccin contre le HPV protège le mieux quand il est fait tôt, avant les premiers rapports (souvent chez les jeunes filles). Après, le frottis (ou test HPV) réalisé régulièrement permet de repérer très tôt les anomalies du col et de les traiter avant qu'elles ne deviennent graves. Les préservatifs réduisent le risque sans l'annuler totalement.",
-        wo: "Ñaqu HPV dafay gën a aar bu ñu ko defee bu yàgg, laata rapports yi njëkk (ci janq yi). Gannaaw ga, frottis (walla test HPV) bu ñu def bu sax dafay tax ñu gis gaaw coppite yu baŋ bi te faj leen laata ñu doon lu réy. Kaas yi dañuy wàññi bayyi waaye du ko faŋ fu mat sëkk.",
+        wo: "Ñaqu HPV dafay gën a aar bu ñu ko defee bu yàgg, laata rapports yi njëkk (ci janq yi). Ginnaaw ga, frottis (walla test HPV) bu ñu def bu sax dafay tax ñu gis gaaw coppite yu baŋ bi te faj leen laata ñu doon lu réy. Kaas yi dañuy wàññi bàyyi waaye du ko faŋ fu mat sëkk.",
       },
       {
         type: 'text',
@@ -8067,7 +8067,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Ta sage-femme, ton médecin généraliste ou ta gynécologue peuvent t'orienter vers le vaccin (pour toi ou tes filles) et le dépistage régulier. Le répertoire de médecins et la carte des centres de santé de l'application aident à trouver rapidement une structure proposant ces deux services.",
-        wo: "Sa sage-femme, sa dokkeer généraliste walla sa gynécologue mën nañu la jubbanti jëm ci ñaq bi (ngir yaw walla sa doom yu jigéen) ak dépistage bu sax. Répertoire des médecins ak carte des centres de santé ci application bi dañuy dimbali gis gaaw structure buy jox ñaari services yii.",
+        wo: "Sa sage-femme, sa doktoor généraliste walla sa gynécologue mën nañu la jubbanti jëm ci ñaq bi (ngir yaw walla sa doom yu jigéen) ak dépistage bu sax. Répertoire des médecins ak carte des centres de santé ci application bi dañuy dimbali gis gaaw structure buy jox ñaari services yii.",
       },
       {
         type: 'tip',
@@ -8117,12 +8117,12 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Certains signes doivent amener à consulter : des saignements en dehors des règles, après les rapports ou après la ménopause, des pertes inhabituelles ou malodorantes, une douleur pendant les rapports. Ils ne signifient pas forcément un cancer, mais ils méritent un avis médical.",
-        wo: "Ay kàddu dañu la war a yóbbu ci seetu : deret bu génn ci weer bi, ci gannaaw rapports walla gannaaw ménopause, ay pertes yu ràññeeku walla yu am xob bu bon, metit ci rapports yi. Du tekki ne cancer la, waaye war nañu ko wax ak fajkat.",
+        wo: "Ay kàddu dañu la war a yóbbu ci seetu : deret bu génn ci weer bi, ci ginnaaw rapports walla ginnaaw ménopause, ay pertes yu ràññeeku walla yu am xob bu bon, metit ci rapports yi. Du tekki ne cancer la, waaye war nañu ko wax ak fajkat.",
       },
       {
         type: 'warning',
         fr: "Des saignements après les rapports ou après la ménopause ne sont jamais « normaux » : ils doivent toujours être montrés à une professionnelle, même s'ils sont légers.",
-        wo: "Deret bu génn ci gannaaw rapports walla gannaaw ménopause du mës a doon 'lu baax' : war nga ko wone jiganaaw ju jigéen, doonte dafa néew.",
+        wo: "Deret bu génn ci ginnaaw rapports walla ginnaaw ménopause du mës a doon 'lu baax' : war nga ko wone jiganaaw ju jigéen, doonte dafa néew.",
       },
       {
         type: 'heading',
@@ -8147,7 +8147,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "❌ Mythe : « Ce cancer frappe sans prévenir, on ne peut rien faire. »\n✅ Réalité : C'est l'un des cancers qui se prévient et se dépiste le mieux — le dépistage régulier détecte les lésions des années avant qu'elles ne deviennent un cancer.\n\n❌ Mythe : « Si le dernier frottis était normal, plus besoin de refaire. »\n✅ Réalité : Le dépistage se répète à intervalles réguliers (tous les 3 à 5 ans selon la méthode) car de nouvelles lésions peuvent apparaître avec le temps.",
-        wo: "❌ Fen : « Cancer bii dafay ñëw bu ñu ko xamul, amul dara lu ñu mëna def. »\n✅ Dëgg : Mooy benn ci cancer yi gën a mëna fagaru te saytu — saytu bu sax dafay gis gaañu-gaañu ay at balaa ñu doon cancer.\n\n❌ Fen : « Su frottis bu mujj baaxee, soxlawoo defaat. »\n✅ Dëgg : Dépistage dañu koy defaat ci waxtu yu sax (3 ba 5 at ci méthode bi) ndax gaañu-gaañu yu bees mën nañu feeñ ak jamono.",
+        wo: "❌ Fen : « Cancer bii dafay ñëw bu ñu ko xamul, amul dara lu ñu mën a def. »\n✅ Dëgg : Mooy benn ci cancer yi gën a mën a fagaru te saytu — saytu bu sax dafay gis gaañu-gaañu ay at balaa ñu doon cancer.\n\n❌ Fen : « Su frottis bu mujj baaxee, soxlawoo defaat. »\n✅ Dëgg : Dépistage dañu koy defaat ci waxtu yu sax (3 ba 5 at ci méthode bi) ndax gaañu-gaañu yu bees mën nañu feeñ ak jamono.",
       },
       {
         type: 'tip',
@@ -8165,7 +8165,7 @@ const BASE_ARTICLES: Article[] = [
     lifeSituations: ['general', 'curious'],
     ageRange: '18-49',
     title: 'La thyroïde et la santé sexuelle',
-    titleWo: 'Thyroïde ak wérgu-yaramu séy',
+    titleWo: 'Thyroïde ak wér-gu-yaramu séy',
     description:
       "Cette petite glande influence l'énergie, l'humeur, le cycle, la fertilité et le désir. Quand consulter et pourquoi un simple bilan peut tout changer.",
     descriptionWo:
@@ -8187,7 +8187,7 @@ const BASE_ARTICLES: Article[] = [
         fr: "La thyroïde est une petite glande en forme de papillon située à la base du cou. Elle produit des hormones qui règlent le métabolisme, c'est-à-dire la vitesse à laquelle ton corps utilise son énergie. Quand elle fonctionne trop peu (hypothyroïdie) ou trop (hyperthyroïdie), tout le corps le ressent — énergie, poids, humeur, cycle, et même la sphère intime. Les troubles thyroïdiens touchent nettement plus les femmes que les hommes, et deviennent plus fréquents après 40 ans, mais peuvent survenir à tout âge.",
         wo: "Thyroïde benn glande bu tuuti la, meloo ni papillon, bu nekk ci suufu baat bi. Dafay génne hormones yuy jubbanti métabolisme bi, buy tekki gaawaay gi sa yaram di jëfandikoo sa doole. Su liggéeyul lu doy (hypothyroïdie) walla mu liggéey lu ëpp (hyperthyroïdie), yaram bi yépp dafay ko yëg — doole, peesu, xel, cycle, ba ci wàllu séy. Jafe-jafe thyroïde dañuy laal lool jigéen ñi ci góor ñi, te dañuy gën a bari ginnaaw 40 at, waaye mën nañu am ci at mu ne.",
       },
-      { type: 'heading', fr: 'Les signes possibles', wo: 'Siin yi mën a am' },
+      { type: 'heading', fr: 'Les signes possibles', wo: 'Màndarga yi mën a am' },
       {
         type: 'list',
         itemsFr: [
@@ -8196,8 +8196,8 @@ const BASE_ARTICLES: Article[] = [
           'Dans les deux cas : baisse du désir, difficultés à concevoir, fausses couches à répétition possibles si la thyroïde n\'est pas équilibrée',
         ],
         itemsWo: [
-          'Hypothyroïdie (thyroïde bu néew liggéey) : sonn bu réy, yokku peesu, sedd bu tar, der wu wow, constipation, cycles yu bari walla yu yagg, xel buy naqarlu',
-          'Hyperthyroïdie (thyroïde buy liggéey lu ëpp) : xiiroo, palpitations, wàññi peesu doonte lekk bu baax, sey bu bari, cycles yu gàtt walla yu amul',
+          'Hypothyroïdie (thyroïde bu néew liggéey) : sonn bu réy, yokku peesu, sedd bu tar, der wu wow, constipation, cycles yu bari walla yu yàgg, xel buy naqarlu',
+          'Hyperthyroïdie (thyroïde buy liggéey lu ëpp) : xiiroo, palpitations, wàññi peesu doonte lekk bu baax, séy bu bari, cycles yu gàtt walla yu amul',
           'Ci ñaar yi : wàññiku bëgg-bëgg, jafe-jafe ci am doom, fausses couches yuy delluwaat mën nañu am su thyroïde bi ëquwul',
         ],
       },
@@ -8205,7 +8205,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Un simple bilan sanguin (dosage de la TSH, parfois complété par T3/T4) permet de vérifier le fonctionnement de la thyroïde. Si elle est en cause, un traitement adapté (souvent un comprimé quotidien pour l'hypothyroïdie) rétablit en quelques semaines à quelques mois l'énergie, le cycle et le désir. C'est particulièrement important avant et pendant une grossesse : une thyroïde mal équilibrée peut affecter le développement du bébé, d'où l'intérêt d'un dépistage précoce en cas de désir d'enfant.",
-        wo: "Benn bilanu deret (dosage TSH, léegi ak T3/T4) dafay tax ñu seet ni thyroïde bi di liggéeye. Su mooy jur, garab bu jub (lu bari benn comprimé bés bu nekk ngir hypothyroïdie) dafay delloosi ci ay weer doole, cycle ak bëgg-bëgg. Am na solo lool balaa ak ci diirub gàtt : thyroïde bu ëquwul mën na laal doom ji, moo tax dépistage bu gaaw am solo su bëgg doom.",
+        wo: "Benn bilanu deret (dosage TSH, léegi ak T3/T4) dafay tax ñu seet ni thyroïde bi di liggéeye. Su mooy jur, garab bu jub (lu bari benn comprimé bés bu nekk ngir hypothyroïdie) dafay delloosi ci ay weer doole, cycle ak bëgg-bëgg. Am na solo lool balaa ak ci jamonoy ëmb : thyroïde bu ëquwul mën na laal doom ji, moo tax dépistage bu gaaw am solo su bëgg doom.",
       },
       {
         type: 'heading',
@@ -8222,15 +8222,15 @@ const BASE_ARTICLES: Article[] = [
         ],
         itemsWo: [
           'Bul ëllal saa su ne tàyyeel ak « normal la, dama liggéey lool » : su dëkkee, bilan thyroïde bu yomb te bu gaaw la',
-          'Xorom iodé bu bés bu nekk dafay dimbali wér-gu-yaram thyroïde bu baax — ñàkk iode ab siin bu bari la ci jafe-jafe thyroïde ci àdduna bi',
+          'Xorom iodé bu bés bu nekk dafay dimbali wér-gu-yaram thyroïde bu baax — ñàkk iode ab màndarga bu bari la ci jafe-jafe thyroïde ci àdduna bi',
           'Su ñu la digal garab, jël ko ci waxtu bu wóor, bu ñàkk lekk, ak diirub ak yeneen garab walla kafe (dañuy wàññi absorption bi)',
-          'Topptoo thyroïde ci diirub gàtt dafay faral laaj ajustement dose : bul ko fàtte ci waxtu déclaration gàtt bi',
+          'Topptoo thyroïde ci jamonoy ëmb dafay faral laaj ajustement dose : bul ko fàtte ci waxtu déclaration ëmb bi',
         ],
       },
       {
         type: 'text',
         fr: "❌ Mythe : « La fatigue chronique, c'est juste du stress, pas besoin de bilan. »\n✅ Réalité : Un dérèglement thyroïdien est une cause fréquente et souvent oubliée de fatigue persistante. Un bilan sanguin simple permet de trancher.\n\n❌ Mythe : « Les problèmes de thyroïde ne concernent que les personnes âgées. »\n✅ Réalité : Ils touchent des femmes de tout âge, y compris jeunes, et sont particulièrement à rechercher en cas de désir de grossesse.\n\n❌ Mythe : « Une fois le traitement commencé, on peut l'arrêter dès qu'on se sent mieux. »\n✅ Réalité : Le traitement de la thyroïde se prend généralement au long cours, avec des dosages réguliers pour ajuster la dose — l'arrêter seul fait revenir les symptômes.",
-        wo: "❌ Fen : « Tàyyeel bu sax, stress rekk la, soxlawoo bilan. »\n✅ Dëgg : Jubadi thyroïde ab siin bu bari la buñ fàtte ci tàyyeel buy dëkk. Benn bilan deret bu yomb dafay leeral.\n\n❌ Fen : « Jafe-jafe thyroïde day laal rekk nit ñu mag. »\n✅ Dëgg : Dañuy laal jigéen yu at mu ne, ba ndaw yi, te war nañu leen wut rawatina su bëgg gàtt.\n\n❌ Fen : « Bu garab bi tàmbalee, mën nga ko dakkal bu nga yëgee gën. »\n✅ Dëgg : Garab thyroïde dañu koy jël ci li ëpp ci lu yàgg, ak dosages yu sax ngir jubbanti dose bi — dakkal ko sa bopp dana delloosi siin yi.",
+        wo: "❌ Fen : « Tàyyeel bu sax, stress rekk la, soxlawoo bilan. »\n✅ Dëgg : Jubadi thyroïde ab màndarga bu bari la buñ fàtte ci tàyyeel buy dëkk. Benn bilan deret bu yomb dafay leeral.\n\n❌ Fen : « Jafe-jafe thyroïde day laal rekk nit ñu mag. »\n✅ Dëgg : Dañuy laal jigéen ñu at mu ne, ba ndaw yi, te war nañu leen wut rawatina su bëgg gàtt.\n\n❌ Fen : « Bu garab bi tàmbalee, mën nga ko dakkal bu nga yëgee gën. »\n✅ Dëgg : Garab thyroïde dañu koy jël ci li ëpp ci lu yàgg, ak dosages yu sax ngir jubbanti dose bi — dakkal ko sa bopp dana delloosi màndarga yi.",
       },
       {
         type: 'heading',
@@ -8240,7 +8240,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Un médecin généraliste peut prescrire le premier bilan sanguin (TSH) et démarrer un traitement simple si besoin. En cas de résultat anormal persistant, de projet de grossesse ou de situation complexe, il t'orientera vers un(e) endocrinologue. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver une consultation près de chez toi.",
-        wo: "Médecin généraliste mën na digal bilan deret bu njëkk (TSH) te tàmbali garab bu yomb su soxla. Su résultat bu bon dëkkee, projet gàtt walla mbir bu jafe, dana la yóbbu ci endocrinologue. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis consultation jege sa kër.",
+        wo: "Médecin généraliste mën na digal bilan deret bu njëkk (TSH) te tàmbali garab bu yomb su soxla. Su résultat bu bon dëkkee, projet ëmb walla mbir bu jafe, dana la yóbbu ci endocrinologue. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis consultation jege sa kër.",
       },
       {
         type: 'tip',
@@ -8252,7 +8252,7 @@ const BASE_ARTICLES: Article[] = [
   {
     id: 114,
     category: 'SSR',
-    categoryWo: 'Wérgu-yaramu séy ak jur',
+    categoryWo: 'Wér-gu-yaramu séy ak jur',
     lifeStage: 'Protection',
     lifeStageWo: 'Aar',
     lifeSituations: ['general', 'curious'],
@@ -8262,7 +8262,7 @@ const BASE_ARTICLES: Article[] = [
     description:
       "Reconnaître les violences, comprendre qu'elles ne sont jamais ta faute, protéger ta santé et savoir vers qui te tourner.",
     descriptionWo:
-      "Xàmmee fitna yi, xam ne du mës a doon sa njort, aar sa wérgu-yaram te xam kan ngay jublu.",
+      "Xàmmee fitna yi, xam ne du mës a doon sa njort, aar sa wér-gu-yaram te xam kan ngay jublu.",
     stage: 'young',
     audio: false,
     readTime: '12 min',
@@ -8286,11 +8286,11 @@ const BASE_ARTICLES: Article[] = [
         fr: "Quoi qu'on ait pu te dire, la responsabilité de la violence est toujours celle de la personne qui la commet, jamais la tienne. Ressentir de la peur, de la honte ou de la confusion est normal. Tu mérites d'être en sécurité et respectée.",
         wo: "Lu ñu la mën a wax, kuy def fitna moo ci yelloo, du yaw mukk. Yëg tiitange, rus walla jaaxle lu baax la. Yaa yelloo nga am kaaraange te ñu teral la.",
       },
-      { type: 'heading', fr: 'Protéger ta santé', wo: 'Aar sa wérgu-yaram' },
+      { type: 'heading', fr: 'Protéger ta santé', wo: 'Aar sa wér-gu-yaram' },
       {
         type: 'text',
         fr: "Après une violence, surtout sexuelle, consulter rapidement un centre de santé est important : pour être soignée, pour prévenir une grossesse ou une infection, et parce que certaines prises en charge sont plus efficaces dans les premières heures. Le personnel de santé est là pour t'aider, pas pour te juger.",
-        wo: "Ci gannaaw fitna, rawatina bu séy, seetu gaaw ci centre bu wér am na solo : ngir ñu faj la, fañ biir walla feebar, te ndax ay pare dañuy gën a jariñ ci waxtu yi njëkk. Liggéeykat yu wérgu-yaram ñu ngi fi ngir dimbali la, du àtte la.",
+        wo: "Ci ginnaaw fitna, rawatina bu séy, seetu gaaw ci centre bu wér am na solo : ngir ñu faj la, fañ biir walla feebar, te ndax ay pare dañuy gën a jariñ ci waxtu yi njëkk. Liggéeykat yu wér-gu-yaram ñu ngi fi ngir dimbali la, du àtte la.",
       },
       {
         type: 'heading',
@@ -8307,7 +8307,7 @@ const BASE_ARTICLES: Article[] = [
           'Après des violences, un certificat médical établi rapidement protège tes droits, même si tu ne portes pas plainte tout de suite',
         ],
         itemsWo: [
-          'Xàmmeel béréb bu wóor foo mëna dem su amee gaaw-gaaw (njaboot, xarit, dëkkandoo bu wóolu)',
+          'Xàmmeel béréb bu wóor foo mën a dem su amee gaaw-gaaw (njaboot, xarit, dëkkandoo bu wóolu)',
           'Dencal ci béréb bu wóor (walla ci ku la wóolu) say këyit yu am solo ak tuuti xaalis',
           'Fàttalikul walla bind ci sutura limero yu jariñ : ku la wóolu, centre de santé, ligne déglu',
           'Su mënee, defal ak sa xarit baat bu sekk ngir xamal ay bu ñàkk ñu gis',
@@ -8317,7 +8317,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "❌ Idée reçue : « Les violences conjugales sont une affaire privée qui doit rester dans la famille. »\n✅ Réalité : La violence est une atteinte à la santé et aux droits, reconnue par la loi sénégalaise. Chercher de l'aide à l'extérieur n'est ni une trahison ni une honte.\n\n❌ Idée reçue : « Si elle ne part pas, c'est qu'elle accepte. »\n✅ Réalité : Partir est souvent très difficile : dépendance financière, enfants, pression sociale, peur des représailles. Rester ne signifie jamais consentir.\n\n❌ Idée reçue : « Les violences psychologiques, ce n'est pas de la vraie violence. »\n✅ Réalité : Humiliations, menaces, contrôle et isolement détruisent la santé mentale aussi sûrement que les coups détruisent le corps. Elles sont reconnues et prises au sérieux par les structures d'aide.",
-        wo: "❌ Xalaat bu bawoo fen : « Fitna ci sëy mbir bu biir kër la buy des ci njaboot. »\n✅ Dëgg : Fitna ab tooñ la ci wér ak droits, te yoonu Senegaal xam na ko. Wut ndimbal ci biti du wor te du ruslu.\n\n❌ Xalaat bu bawoo fen : « Su demul, dafa nangu. »\n✅ Dëgg : Dem dafa faral jafe lool : aju ci xaalis, doom yi, pression sociale, ragal mbugal. Des du mukk tekki nangu.\n\n❌ Xalaat bu bawoo fen : « Fitna ci xel, du fitna bu wóor. »\n✅ Dëgg : Toroxal, threats, kontrole ak tàggat dañuy yàq wér xel ni dóor di yàqe yaram. Structures ndimbal yi xam nañu leen te jàppe leen ci solo.",
+        wo: "❌ Xalaat bu bawoo fen : « Fitna ci séy mbir bu biir kër la buy des ci njaboot. »\n✅ Dëgg : Fitna ab tooñ la ci wér ak droits, te yoonu Senegaal xam na ko. Wut ndimbal ci biti du wor te du ruslu.\n\n❌ Xalaat bu bawoo fen : « Su demul, dafa nangu. »\n✅ Dëgg : Dem dafa faral jafe lool : aju ci xaalis, doom yi, pression sociale, ragal mbugal. Des du mukk tekki nangu.\n\n❌ Xalaat bu bawoo fen : « Fitna ci xel, du fitna bu wóor. »\n✅ Dëgg : Toroxal, threats, kontrole ak tàggat dañuy yàq wér xel ni dóor di yàqe yaram. Structures ndimbal yi xam nañu leen te jàppe leen ci solo.",
       },
       {
         type: 'heading',
@@ -8327,7 +8327,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Plusieurs portes d'entrée existent, choisis celle qui te semble la plus accessible : le centre de santé ou l'hôpital pour les soins et le certificat médical, les « boutiques de droit » et associations de défense des femmes pour l'accompagnement juridique et social, la bajenu gox pour une écoute de proximité, la police ou la gendarmerie pour signaler les faits. Les professionnels de santé sont tenus à la confidentialité. L'espace Soutien & écoute de l'application regroupe des lignes d'écoute et des contacts utiles, accessibles discrètement.",
-        wo: "Bunt yu bari am nañu, tànnal bi la gëna yomb : centre de santé walla hôpital ngir faj ak certificat médical, « boutiques de droit » ak associations yuy aar jigéen ngir ndimbal yoon ak social, bajenu gox ngir déglu bu jege, police walla gendarmerie ngir layal mbir mi. Professionnels santé dañu leen teg sekk. Béréb Soutien & écoute bu application bi dafa boole ay lignes déglu ak contacts yu jariñ, yu nga mëna am ci sutura.",
+        wo: "Bunt yu bari am nañu, tànnal bi la gën a yomb : centre de santé walla hôpital ngir faj ak certificat médical, « boutiques de droit » ak associations yuy aar jigéen ngir ndimbal yoon ak social, bajenu gox ngir déglu bu jege, police walla gendarmerie ngir layal mbir mi. Professionnels santé dañu leen teg sekk. Béréb Soutien & écoute bu application bi dafa boole ay lignes déglu ak contacts yu jariñ, yu nga mën a am ci sutura.",
       },
       {
         type: 'warning',
@@ -8370,7 +8370,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Parler d'avortement peut être délicat, mais l'information peut sauver des vies. Dans le monde, les avortements pratiqués dans de mauvaises conditions sont une cause majeure et évitable de complications graves chez les femmes. Le but ici n'est pas de juger, mais de protéger ta santé.",
-        wo: "Wax ci génnee biir mën na jafe, waaye xibaar mën na musal dund. Ci àddina si, génnee biir yu ñu def ci anam yu bon ñooy benn ci li gën a indi jafe-jafe yu réy ci jigéen, te mën na ñu ko fañ. Lëñuy fi du àtte, mooy aar sa wérgu-yaram.",
+        wo: "Wax ci génnee biir mën na jafe, waaye xibaar mën na musal dund. Ci àddina si, génnee biir yu ñu def ci anam yu bon ñooy benn ci li gën a indi jafe-jafe yu réy ci jigéen, te mën na ñu ko fañ. Lëñuy fi du àtte, mooy aar sa wér-gu-yaram.",
       },
       { type: 'heading', fr: 'Pourquoi c\'est dangereux', wo: 'Lu tax mu am ay bàyyi' },
       {
@@ -8382,12 +8382,12 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Après tout avortement ou toute perte, il faut consulter d'urgence en cas de : saignements très abondants ou prolongés, fièvre ou frissons, douleur intense au ventre, pertes malodorantes, malaise, évanouissement. Ces signes peuvent indiquer une hémorragie ou une infection qui doivent être soignées vite.",
-        wo: "Ci gannaaw génnee biir walla ñàkk biir bu mu mën a doon, war ngaa seetu ci aajo bu am : deret bu bare lool walla bu yàgg, tàngoor walla sedd, metit bu réy ci biir, pertes yu am xob bu bon, ndoxe-ndoxe, walla dànu. Kàddu yii mën nañu wone deret walla feebar bu war a faju gaaw.",
+        wo: "Ci ginnaaw génnee biir walla ñàkk biir bu mu mën a doon, war ngaa seetu ci aajo bu am : deret bu bare lool walla bu yàgg, tàngoor walla sedd, metit bu réy ci biir, pertes yu am xob bu bon, ndoxe-ndoxe, walla dànu. Kàddu yii mën nañu wone deret walla feebar bu war a faju gaaw.",
       },
       {
         type: 'warning',
         fr: "Les soins après un avortement (soins post-avortement) visent à te sauver, pas à te punir. En cas de complication, va au centre de santé sans attendre et sans peur : ta vie passe avant tout. Tu peux demander la confidentialité.",
-        wo: "Faj yu ci gannaaw génnee biir (soins post-avortement) ñu ngi ci ngir musal la, du ngir mbugal la. Bu am jafe-jafe, dem ci centre bu wér te bul xaar walla ragal : sa dund moo jiitu lépp. Mën nga laaj kumpa.",
+        wo: "Faj yu ci ginnaaw génnee biir (soins post-avortement) ñu ngi ci ngir musal la, du ngir mbugal la. Bu am jafe-jafe, dem ci centre bu wér te bul xaar walla ragal : sa dund moo jiitu lépp. Mën nga laaj kumpa.",
       },
       {
         type: 'heading',
@@ -8404,17 +8404,17 @@ const BASE_ARTICLES: Article[] = [
           'Sache que la confidentialité médicale s\'applique : ce que tu confies à un soignant reste entre toi et lui',
         ],
         itemsWo: [
-          'Waxal njëkk sage-femme walla dokkeer, doonte nga ragalee ñu la àtte : seen liggéey mooy faj la, du dee la',
+          'Waxal njëkk sage-femme walla doktoor, doonte nga ragalee ñu la àtte : seen liggéey mooy faj la, du dee la',
           'Bul jël mukk produits « cosaan » walla garab yu ñu la digalul ngir jur fausse couche : risques hémorragie ak infection dañu réy lool',
           'Su dogal bi jël ci wàllu médical, topp bu wóor consignes topptoo yi soignant bi jox',
-          'Waajal xàmmee siin complications (tàngoor, deret bu bari, metit bu tar) doonte ginnaaw topptoo médical',
+          'Waajal xàmmee màndarga complications (tàngoor, deret bu bari, metit bu tar) doonte ginnaaw topptoo médical',
           'Xam ne sekk médical dafay dox : li nga wax soignant bi, diggante yaw ak moom la des',
         ],
       },
       {
         type: 'text',
         fr: "❌ Mythe : « Les produits traditionnels ou « faits maison » sont plus sûrs que les procédures médicales. »\n✅ Réalité : Ce sont justement ces méthodes non encadrées qui causent la majorité des complications graves (hémorragie, infection, perforation utérine) partout où elles sont pratiquées.\n\n❌ Mythe : « Si j'ai des complications après un avortement pratiqué hors cadre médical, je risque d'être dénoncée ou punie si je vais à l'hôpital. »\n✅ Réalité : Le rôle du personnel de santé est de te soigner. Les soins post-avortement (pour hémorragie ou infection) sont un droit et une urgence médicale, traités avec confidentialité.\n\n❌ Mythe : « Une fois la grossesse expulsée, il n'y a plus de risque. »\n✅ Réalité : Des complications (rétention de tissus, infection) peuvent apparaître dans les jours suivants, même si le saignement initial semble terminé — la surveillance reste importante.",
-        wo: "❌ Fen : « Produits cosaan walla « bu kër » ñoo gën a wóor ci procédures médicales. »\n✅ Dëgg : Méthodes yii yu amul topptoo ñoo jur ci ëpp jafe-jafe yu réy (hémorragie, infection, perforation utérine) fu ñu leen di def.\n\n❌ Fen : « Su amee complications ginnaaw génnee biir bu biti wàllu médical, mën nañu ma denoncer walla mbugal su nga dem hôpital. »\n✅ Dëgg : Liggéeyu personnel santé mooy faj la. Soins post-avortement (ngir hémorragie walla infection) ab droit lañu te urgence médicale, ñu koy faj ci sekk.\n\n❌ Fen : « Bu gàtt bi génnee, amatul risque. »\n✅ Dëgg : Complications (rétention tissus, infection) mën nañu feeñ ci bés yiy topp, doonte deret bu njëkk bi feeñ mu jeex — topptoo bi dafa des am solo.",
+        wo: "❌ Fen : « Produits cosaan walla « bu kër » ñoo gën a wóor ci procédures médicales. »\n✅ Dëgg : Méthodes yii yu amul topptoo ñoo jur ci ëpp jafe-jafe yu réy (hémorragie, infection, perforation utérine) fu ñu leen di def.\n\n❌ Fen : « Su amee complications ginnaaw génnee biir bu biti wàllu médical, mën nañu ma denoncer walla mbugal su nga dem hôpital. »\n✅ Dëgg : Liggéeyu personnel santé mooy faj la. Soins post-avortement (ngir hémorragie walla infection) ab droit lañu te urgence médicale, ñu koy faj ci sekk.\n\n❌ Fen : « Bu ëmb bi génnee, amatul risque. »\n✅ Dëgg : Complications (rétention tissus, infection) mën nañu feeñ ci bés yiy topp, doonte deret bu njëkk bi feeñ mu jeex — topptoo bi dafa des am solo.",
       },
       {
         type: 'heading',
@@ -8429,7 +8429,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'tip',
         fr: "Pour éviter une grossesse non désirée, une contraception adaptée existe pour chaque situation. Une professionnelle ou le répertoire de médecins de l'application peut te conseiller en toute discrétion.",
-        wo: "Ngir fañ biir bu nga bëggul, am na faju-biir bu jaxaan ngir jataay bu nekk. Jiganaaw walla répertoire des médecins ci application bi mën na la jubbanti ci kumpa gu mat.",
+        wo: "Ngir fañ biir bu nga bëggul, am na faju-biir bu séy ngir jataay bu nekk. Jiganaaw walla répertoire des médecins ci application bi mën na la jubbanti ci kumpa gu mat.",
       },
     ],
   },
@@ -8462,7 +8462,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Normalement, après la fécondation, l'œuf s'installe dans l'utérus. Dans une grossesse extra-utérine, il s'implante ailleurs, le plus souvent dans une trompe. Cette grossesse ne peut pas se poursuivre normalement et, si elle n'est pas prise en charge, elle peut mettre la vie en danger.",
-        wo: "Ci anam bu jub, gannaaw fécondation, nen bi dafay dëkk ci utérus bi. Ci biir bu génn utérus, dafay takku fu dul foofu, ci ëpp li ci benn trompe. Biir bii mënul a jàll ci anam bu jub te, su ñu ko topptoowul, mën na indi aajoy dund.",
+        wo: "Ci anam bu jub, ginnaaw fécondation, nen bi dafay dëkk ci utérus bi. Ci biir bu génn utérus, dafay takku fu dul foofu, ci ëpp li ci benn trompe. Biir bii mënul a jàll ci anam bu jub te, su ñu ko topptoowul, mën na indi aajoy dund.",
       },
       { type: 'heading', fr: 'Les signes qui doivent alerter', wo: 'Kàddu yi war a jagléel' },
       {
@@ -8496,9 +8496,9 @@ const BASE_ARTICLES: Article[] = [
           'En cas de doute, appelle ou rends-toi directement dans un centre de santé plutôt que d\'attendre un rendez-vous programmé',
         ],
         itemsWo: [
-          'Su weer bi yàggee te am nga metit ci benn wàll suuf biir, def test gàtt gaaw ngir jubbanti diagnostic bi',
+          'Su weer bi yàggee te am nga metit ci benn wàll suuf biir, def test ëmb gaaw ngir jubbanti diagnostic bi',
           'Su test bi positif te metit bi saxee, laajal échographie bu gaaw, du xaar',
-          'Jigéen ñi am woon feebaru biir, opération trompes walla biir bu génn utérus bu jëkk am nañu risque bu kawe : nanga gën a topptoo siin yi',
+          'Jigéen ñi am woon feebaru biir, opération trompes walla biir bu génn utérus bu jëkk am nañu risque bu kawe : nanga gën a topptoo màndarga yi',
           'Bul wàññi solo mukk metit ci benn wàll bu àndee ak weer bu yàgg, doonte mu feeñ mu muñeeku ci njëkk',
           'Su nga am werante, woo walla dem gaaw ci centre de santé, du xaar rendez-vous bu programmé',
         ],
@@ -8506,7 +8506,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "❌ Mythe : « Une douleur d'un côté pendant un retard de règles, c'est juste une douleur de kyste normale. »\n✅ Réalité : Ce tableau doit toujours faire évoquer une grossesse extra-utérine en premier, car c'est l'urgence la plus dangereuse à ne pas manquer.\n\n❌ Mythe : « Si le test de grossesse urinaire est négatif, on peut exclure une grossesse extra-utérine. »\n✅ Réalité : Dans de rares cas, le test urinaire peut être faussement négatif en tout début de grossesse. En cas de doute clinique fort, une prise de sang (dosage des β-hCG) est plus fiable.\n\n❌ Mythe : « Après une grossesse extra-utérine, on ne peut plus jamais avoir d'enfant. »\n✅ Réalité : La plupart des femmes ayant vécu une grossesse extra-utérine peuvent encore concevoir, notamment si l'autre trompe est saine — un suivi de fertilité aide à évaluer la situation.",
-        wo: "❌ Fen : « Metit ci benn wàll ci diirub weer bu yàgg, mooy rekk metit kyste bu normal. »\n✅ Dëgg : Tableau bii war na tax ñu njort njëkk biir bu génn utérus, ndax mooy urgence bi gëna am doole bu ñu waru xàddi.\n\n❌ Fen : « Su test gàtt urinaire bi negatif, mën nañu dindi biir bu génn utérus. »\n✅ Dëgg : Ci ay cas yu néew, test urinaire mën na doon negatif bu dul wóor ci njëkk gàtt bi. Su njort clinique bi tar, jël deret (dosage β-hCG) moo gën a wóor.\n\n❌ Fen : « Ginnaaw biir bu génn utérus, mënatuloo mukk am doom. »\n✅ Dëgg : Lu bari ci jigéen ñi jaar ci biir bu génn utérus mën nañu wéy am doom, rawatina su trompe bu ci des bi wér — suivi fertilité dafay dimbali saytu nekkin bi.",
+        wo: "❌ Fen : « Metit ci benn wàll ci diirub weer bu yàgg, mooy rekk metit kyste bu normal. »\n✅ Dëgg : Tableau bii war na tax ñu njort njëkk biir bu génn utérus, ndax mooy urgence bi gën a am doole bu ñu waru xàddi.\n\n❌ Fen : « Su test ëmb urinaire bi negatif, mën nañu dindi biir bu génn utérus. »\n✅ Dëgg : Ci ay cas yu néew, test urinaire mën na doon negatif bu dul wóor ci njëkk ëmb bi. Su njort clinique bi tar, jël deret (dosage β-hCG) moo gën a wóor.\n\n❌ Fen : « Ginnaaw biir bu génn utérus, mënatuloo mukk am doom. »\n✅ Dëgg : Lu bari ci jigéen ñi jaar ci biir bu génn utérus mën nañu wéy am doom, rawatina su trompe bu ci des bi wér — suivi fertilité dafay dimbali saytu nekkin bi.",
       },
       {
         type: 'heading',
@@ -8516,7 +8516,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Devant les signes décrits, rends-toi immédiatement dans un centre de santé, une maternité ou un service d'urgences gynécologiques — n'attends pas un rendez-vous classique. Une échographie et une prise de sang permettront de confirmer rapidement le diagnostic et d'agir. Utilise la carte des centres de santé de l'application pour localiser la structure la plus proche en cas de doute urgent.",
-        wo: "Su gisee siin yi ñu wax, jëm gaaw ci centre de santé, maternité walla service urgences gynécologiques — bul xaar rendez-vous classique. Échographie ak jël deret dañuy wóoral gaaw diagnostic bi te jëf. Jëfandikoo carte des centres de santé ci application bi ngir gis structure bi gëna jege su amee werante gaaw.",
+        wo: "Su gisee màndarga yi ñu wax, jëm gaaw ci centre de santé, maternité walla service urgences gynécologiques — bul xaar rendez-vous classique. Échographie ak jël deret dañuy wóoral gaaw diagnostic bi te jëf. Jëfandikoo carte des centres de santé ci application bi ngir gis structure bi gën a jege su amee werante gaaw.",
       },
       {
         type: 'tip',
@@ -8566,7 +8566,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Le vaginisme se traite très bien, souvent sans médicament. Des exercices de relâchement du plancher pelvien, une progression douce à ton rythme, parfois l'aide d'une sage-femme, d'une kinésithérapeute spécialisée ou d'une psychologue, permettent à la grande majorité des femmes de retrouver une vie intime sereine.",
-        wo: "Vaginisme mën nañu ko faj bu baax, te du garab ci ëpp. Ay tàggat ngir jaŋ yi noflaay, dox ndànk ci sa yoon, léegi-léegi ndimbalu jiganaaw, kiné bu ci jàng walla psychologue, dañuy tax jigéen yu bare delloosi séy bu jàmm.",
+        wo: "Vaginisme mën nañu ko faj bu baax, te du garab ci ëpp. Ay tàggat ngir jaŋ yi noflaay, dox ndànk ci sa yoon, léegi-léegi ndimbalu jiganaaw, kiné bu ci jàng walla psychologue, dañuy tax jigéen ñu bare delloosi séy bu jàmm.",
       },
       {
         type: 'heading',
@@ -8584,7 +8584,7 @@ const BASE_ARTICLES: Article[] = [
         ],
         itemsWo: [
           'Tàmbalil ak tàggat noflaay yaw rekk, bu ñàkk pression performance walla objectif dugg-dugg gaaw',
-          'Dilatateurs vaginaux yu taille yuy yokku, jëfandikoo leen ndànk ci sa rythme, dañuy dimbali jigéen yu bare désensibiliser bérab bi',
+          'Dilatateurs vaginaux yu taille yuy yokku, jëfandikoo leen ndànk ci sa rythme, dañuy dimbali jigéen ñu bare désensibiliser bérab bi',
           'Noyyi bu xóot ak noflaay yaram bi yépp (du rekk bérab pelvien) bokk nañu ci garab bi',
           'Boole sa àndandoo ci xam-xam vaginisme : ndimbalam bu ñàkk pression dafay soppi lu bare',
           'Màggal jéego bu nekk, doonte bu ndaw : faj vaginisme ab yoon la buy dox ndànk, du benn interrupteur',
@@ -8603,7 +8603,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Une sage-femme ou un médecin généraliste est un bon point de départ pour écarter une cause médicale et t'orienter. Une kinésithérapeute spécialisée en rééducation périnéale peut t'accompagner dans les exercices de relâchement, et une psychologue ou sexologue peut travailler sur la peur associée si elle est présente. Le combiné des deux approches donne souvent les meilleurs résultats. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver ces professionnels près de chez toi.",
-        wo: "Sage-femme walla médecin généraliste ab bon point départ la ngir seetal siin médical te yóbbu la. Kinésithérapeute spécialisé rééducation périnéale mën na la ànd ci tàggat noflaay, te psychologue walla sexologue mën na liggéey ci ragal bi su amee. Boole ñaari approches yi dafay faral joxe résultats yu gëna baax. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis professionnels yii jege sa kër.",
+        wo: "Sage-femme walla médecin généraliste ab bon point départ la ngir seetal màndarga médical te yóbbu la. Kinésithérapeute spécialisé rééducation périnéale mën na la ànd ci tàggat noflaay, te psychologue walla sexologue mën na liggéey ci ragal bi su amee. Boole ñaari approches yi dafay faral joxe résultats yu gën a baax. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis professionnels yii jege sa kër.",
       },
       {
         type: 'tip',
@@ -8641,13 +8641,13 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "La douleur pendant les rapports (dyspareunie) touche beaucoup de femmes à un moment de leur vie. On croit souvent qu'il faut l'accepter en silence : c'est faux. La douleur est un signal du corps, et elle mérite d'être écoutée et comprise.",
-        wo: "Metit ci jamonoy séy (dyspareunie) dafay laal jigéen yu bare ci seen dund. Ñu bare dañuy foog ne war nañu ko nangu ci lu ñuul : loolu du dëgg. Metit mooy kàddu gu yaram, war nañu ko déglu te xam ko.",
+        wo: "Metit ci jamonoy séy (dyspareunie) dafay laal jigéen ñu bare ci seen dund. Ñu bare dañuy foog ne war nañu ko nangu ci lu ñuul : loolu du dëgg. Metit mooy kàddu gu yaram, war nañu ko déglu te xam ko.",
       },
       { type: 'heading', fr: 'Des causes très différentes', wo: 'Li ko waral wuute na lool' },
       {
         type: 'text',
         fr: "Les raisons possibles incluent : un manque de lubrification, une infection (mycose, IST), une sécheresse liée aux hormones, le vaginisme, l'endométriose, des suites d'accouchement, ou une excision. Selon l'origine, la douleur est superficielle (à l'entrée) ou profonde. C'est ce qui guide la prise en charge.",
-        wo: "Li ko mën a waral : ñàkk lubrification, feebar (mycose, IST), noyy bu jóge ci hormones, vaginisme, endométriose, li ci gannaaw wàll, walla xarafal. Ci li ko jur, metit bi mën na nekk ci kaw (ci bunt bi) walla ci biir. Loolu mooy jubbanti faj bi.",
+        wo: "Li ko mën a waral : ñàkk lubrification, feebar (mycose, IST), noyy bu jóge ci hormones, vaginisme, endométriose, li ci ginnaaw wàll, walla xarafal. Ci li ko jur, metit bi mën na nekk ci kaw (ci bunt bi) walla ci biir. Loolu mooy jubbanti faj bi.",
       },
       { type: 'heading', fr: 'Quand consulter', wo: 'Kañ ngay seetu' },
       {
@@ -8670,17 +8670,17 @@ const BASE_ARTICLES: Article[] = [
           'N\'hésite jamais à interrompre un rapport douloureux : ta santé et ton confort passent avant tout',
         ],
         itemsWo: [
-          'Jëfandikoo lubrifiant bu ndox ci diirub jaxaan : dafay faj boppam bare ci mettit yu woyof yu aju ci noyy',
+          'Jëfandikoo lubrifiant bu ndox ci diirub séy : dafay faj boppam bare ci metit yu woyof yu aju ci noyy',
           'Jëlal jamono bu doy ngir préliminaires — noyy naturel dafay laaj lu ëpp jamono lu ñu foog',
           'Waxtaan ak sa àndandoo ci position walla jëf yuy metti, bu ñàkk force sa bopp topp',
           'Su nga yëgee ragal (tiit metit), wax ko sa àndandoo dafay faral wàññi tension muscles yiy soxorlu metit bi',
-          'Bul werante mukk taxaw jaxaan buy metti : sa wér-gu-yaram ak sa jàmm moo jiitu lépp',
+          'Bul werante mukk taxaw séy buy metti : sa wér-gu-yaram ak sa jàmm moo jiitu lépp',
         ],
       },
       {
         type: 'text',
         fr: "❌ Mythe : « Avoir mal pendant les rapports, c'est normal quand on n'est pas assez « détendue ». »\n✅ Réalité : Dans la grande majorité des cas, la douleur a une cause physique identifiable et traitable — ce n'est pas une question de volonté ou de détente.\n\n❌ Mythe : « Il faut continuer malgré la douleur pour que ça devienne plus facile avec le temps. »\n✅ Réalité : Continuer malgré la douleur peut au contraire créer une appréhension qui aggrave le problème. S'arrêter et consulter est la bonne approche.\n\n❌ Mythe : « Après une excision, la douleur pendant les rapports est inévitable et ne se soigne pas. »\n✅ Réalité : Des solutions existent (chirurgie réparatrice, accompagnement spécialisé, rééducation) et méritent d'être explorées avec une équipe formée à ces questions.",
-        wo: "❌ Fen : « Metti ci jaxaan, normal la bu ñàkk « détendue » lool. »\n✅ Dëgg : Ci li ëpp, metit bi am na ab siin ci yaram bu ñu mëna xam te faj — du mbir volonté walla détente.\n\n❌ Fen : « War nga topp doonte metti ngir mu gën a yomb ak jamono. »\n✅ Dëgg : Topp doonte metti mën na jur ragal buy soxorlu problème bi. Taxaw te consulter mooy jëf bu jub.\n\n❌ Fen : « Ginnaaw xarafal, metit ci jaxaan warul te mënul faj. »\n✅ Dëgg : Wàll am nañu (opération réparatrice, ndimbal spécialisé, rééducation) te yelloo nañu ñu leen seet ak équipe bu jàng mbir yii.",
+        wo: "❌ Fen : « Metti ci séy, normal la bu ñàkk « détendue » lool. »\n✅ Dëgg : Ci li ëpp, metit bi am na ab màndarga ci yaram bu ñu mën a xam te faj — du mbir volonté walla détente.\n\n❌ Fen : « War nga topp doonte metti ngir mu gën a yomb ak jamono. »\n✅ Dëgg : Topp doonte metti mën na jur ragal buy soxorlu problème bi. Taxaw te consulter mooy jëf bu jub.\n\n❌ Fen : « Ginnaaw xarafal, metit ci séy warul te mënul faj. »\n✅ Dëgg : Wàll am nañu (opération réparatrice, ndimbal spécialisé, rééducation) te yelloo nañu ñu leen seet ak équipe bu jàng mbir yii.",
       },
       {
         type: 'heading',
@@ -8690,7 +8690,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Une sage-femme, un médecin généraliste ou un(e) gynécologue peut chercher la cause précise, sans jugement. Selon l'origine identifiée, tu pourras être orientée vers un traitement local (mycose, sécheresse), une prise en charge de l'endométriose, une sexologue, ou une kinésithérapeute spécialisée en rééducation périnéale (utile notamment pour le vaginisme ou après un accouchement). Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver une consultation près de chez toi.",
-        wo: "Sage-femme, médecin généraliste walla gynécologue mën na wut siin bi, bu ñàkk atte. Ci siin bi ñu gis, mën nañu la yóbbu ci garab local (mycose, noyy), topptoo endométriose, sexologue, walla kinésithérapeute spécialisé rééducation périnéale (jariñu rawatina ngir vaginisme walla ginnaaw wàll). Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis consultation jege sa kër.",
+        wo: "Sage-femme, médecin généraliste walla gynécologue mën na wut màndarga bi, bu ñàkk atte. Ci màndarga bi ñu gis, mën nañu la yóbbu ci garab local (mycose, noyy), topptoo endométriose, sexologue, walla kinésithérapeute spécialisé rééducation périnéale (jariñu rawatina ngir vaginisme walla ginnaaw wàll). Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis consultation jege sa kër.",
       },
       {
         type: 'tip',
@@ -8728,7 +8728,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "La sécheresse vaginale peut provoquer des tiraillements, des démangeaisons ou une gêne pendant les rapports. Elle est très courante et n'a rien de honteux. Elle ne concerne pas que les femmes ménopausées.",
-        wo: "Noyyu vagin mën na indi tàkk, xasan walla coono ci jamonoy séy. Dafa bare lool te amul kersa. Du jigéen yu ménopause rekk moo ko am.",
+        wo: "Noyyu vagin mën na indi tàkk, xasan walla coono ci jamonoy séy. Dafa bare lool te amul kersa. Du jigéen ñu ménopause rekk moo ko am.",
       },
       { type: 'heading', fr: 'Les causes possibles', wo: 'Li ko mën a waral' },
       {
@@ -8740,7 +8740,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Un lubrifiant à base d'eau, plus de douceur et de temps, éviter les savons agressifs, et traiter la cause (hormonale par exemple) suffisent souvent. Si la gêne persiste, une professionnelle peut proposer un soin adapté.",
-        wo: "Lubrifiant bu ndox, gën a noyyi te am jamono, bàyyi saabu yu metti, ak faj li ko waral (hormones ci misaal) dañuy doy ci ëpp. Su coono bi saxee, jiganaaw mën na jox faj bu jaxaan.",
+        wo: "Lubrifiant bu ndox, gën a noyyi te am jamono, bàyyi saabu yu metti, ak faj li ko waral (hormones ci misaal) dañuy doy ci ëpp. Su coono bi saxee, jiganaaw mën na jox faj bu séy.",
       },
       {
         type: 'heading',
@@ -8757,7 +8757,7 @@ const BASE_ARTICLES: Article[] = [
           'Si la sécheresse est liée à l\'allaitement ou à une contraception, sache qu\'elle est temporaire et liée à un mécanisme hormonal connu',
         ],
         itemsWo: [
-          'Tànnal lubrifiant bu ndox (buy dëppoo ak préservatifs), jël ko bu bari balaa ak ci diirub jaxaan',
+          'Tànnal lubrifiant bu ndox (buy dëppoo ak préservatifs), jël ko bu bari balaa ak ci diirub séy',
           'Yokk jamono préliminaires : lubrification naturel dafay laaj lu ëpp jamono lu ñu foog',
           'Moytul saabu yu am xeeñ ak douches vaginales, yuy faral soxorlu noyy bi',
           'Naan ndox bu doy te wàññi tabak, mën na wow muqueuses yi',
@@ -8767,7 +8767,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "❌ Mythe : « La sécheresse vaginale ne touche que les femmes ménopausées. »\n✅ Réalité : Elle touche des femmes de tout âge — allaitement, contraception hormonale, stress, ou simplement des préliminaires trop courts peuvent en être la cause.\n\n❌ Mythe : « Utiliser un lubrifiant, c'est avouer un problème dans le couple. »\n✅ Réalité : Le lubrifiant est un simple geste de confort, comme une crème hydratante pour la peau — il n'a rien à voir avec la qualité de la relation ou du désir.",
-        wo: "❌ Fen : « Noyyu vagin day laal rekk jigéen yu ménopause. »\n✅ Dëgg : Dafay laal jigéen yu at mu ne — nàmpal, contraception hormonale, stress, walla préliminaires yu gàtt mën nañu ko waral.\n\n❌ Fen : « Jëfandikoo lubrifiant, day tekki problème ci sëy bi. »\n✅ Dëgg : Lubrifiant ab jëf ju yomb la ngir yomb, ni crème hydratante ngir der bi — amul lien ak qualité relation bi walla bëgg-bëgg bi.",
+        wo: "❌ Fen : « Noyyu vagin day laal rekk jigéen ñu ménopause. »\n✅ Dëgg : Dafay laal jigéen ñu at mu ne — nàmpal, contraception hormonale, stress, walla préliminaires yu gàtt mën nañu ko waral.\n\n❌ Fen : « Jëfandikoo lubrifiant, day tekki problème ci séy bi. »\n✅ Dëgg : Lubrifiant ab jëf ju yomb la ngir yomb, ni crème hydratante ngir der bi — amul lien ak qualité relation bi walla bëgg-bëgg bi.",
       },
       {
         type: 'heading',
@@ -8777,7 +8777,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Si la gêne persiste malgré un lubrifiant, ou si elle s'accompagne de douleurs, de brûlures ou de pertes inhabituelles, une sage-femme ou un(e) gynécologue peut chercher la cause et proposer un traitement local adapté (souvent à base d'œstrogènes en cas de cause hormonale). Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver une consultation près de chez toi.",
-        wo: "Su coono bi saxee doonte lubrifiant, walla àndee ak metit, brûlure walla pertes yu bon, sage-femme walla gynécologue mën na wut siin bi te digal garab local bu jub (lu bari ci œstrogènes su siin bi hormonal). Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis consultation jege sa kër.",
+        wo: "Su coono bi saxee doonte lubrifiant, walla àndee ak metit, brûlure walla pertes yu bon, sage-femme walla gynécologue mën na wut màndarga bi te digal garab local bu jub (lu bari ci œstrogènes su màndarga bi hormonal). Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis consultation jege sa kër.",
       },
       {
         type: 'tip',
@@ -8809,7 +8809,7 @@ const BASE_ARTICLES: Article[] = [
     readers: 0,
     featured: false,
     tags: ['Désir', 'Libido', 'Couple', 'Bien-être'],
-    tagsWo: ['Bëgg-bëg', 'Libido', 'Ñoom-ñaar', 'Jàmm'],
+    tagsWo: ['Bëgg-bëg', 'Libido', 'Ñoom-ñaar', 'Dund gu dal'],
     content: [
       { type: 'heading', fr: 'Le désir n\'est pas une ligne droite', wo: 'Bëgg-bëg du yoon wu jub' },
       {
@@ -8838,7 +8838,7 @@ const BASE_ARTICLES: Article[] = [
           'Si la baisse coïncide avec une contraception hormonale, une grossesse ou une ménopause, sache que des solutions existent — n\'hésite pas à en parler',
         ],
         itemsWo: [
-          'Jox solo nelaw ak noflaay : tàyyeel bu sax benn la ci siin bu njëkk buy tere bëgg-bëgg',
+          'Jox solo nelaw ak noflaay : tàyyeel bu sax benn la ci màndarga bu njëkk buy tere bëgg-bëgg',
           'Wàññi coono xel su mënee te séddoo liggéey ak sa waa kër',
           'Yokk xariteef ci biti waxtu intime : jëf yu neex, waxtaan, jamono bu ñu bokk bu ñàkk yaakaar',
           'Bul comparé sa bopp ak « norme » ci ñaata yoon : rythme bu baax mooy bi la yeggi yaw ak sa àndandoo',
@@ -8848,7 +8848,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "❌ Mythe : « Une baisse de désir signifie que le couple ne fonctionne plus. »\n✅ Réalité : Le désir fluctue naturellement dans toute relation durable, sous l'effet de la fatigue, des hormones ou du quotidien. Cela ne remet pas en cause l'amour ou l'attirance.\n\n❌ Mythe : « Le manque de désir est toujours d'origine psychologique. »\n✅ Réalité : Des causes physiques (thyroïde, contraception, ménopause, certains médicaments) sont fréquentes et méritent d'être recherchées avant de conclure à une cause uniquement psychologique.\n\n❌ Mythe : « Si on s'aime, le désir devrait rester constant avec le temps. »\n✅ Réalité : Le désir évolue avec les étapes de la vie (parentalité, âge, stress). Ces variations sont normales et se travaillent, elles ne signifient pas une fin de l'amour.",
-        wo: "❌ Fen : « Wàññiku bëgg-bëg day tekki sëy bi liggéeyu ci. »\n✅ Dëgg : Bëgg-bëg dafay soppiku naturellement ci relation bu ne bu sax, ci effet tàyyeel, hormones walla dund gu bés bu nekk. Loolu du feetal mbëggeel walla yaram.\n\n❌ Fen : « Ñàkk bëgg-bëg, dafay bawoo ci xel rekk. »\n✅ Dëgg : Siin yu yaram (thyroïde, contraception, ménopause, yenn garab) dañu bari te yelloo nañu ñu leen wut balaa ñu wax lu xel rekk.\n\n❌ Fen : « Su nu bëggante, bëgg-bëgg war na des ci lu ne ak jamono. »\n✅ Dëgg : Bëgg-bëgg dafay soppiku ak étapes dund (yaay/baay, at, stress). Coppite yii normal lañu te dañu leen mëna liggéey, duñu tekki jeexitalu mbëggeel.",
+        wo: "❌ Fen : « Wàññiku bëgg-bëg day tekki séy bi liggéeyu ci. »\n✅ Dëgg : Bëgg-bëg dafay soppiku naturellement ci relation bu ne bu sax, ci effet tàyyeel, hormones walla dund gu bés bu nekk. Loolu du feetal mbëggeel walla yaram.\n\n❌ Fen : « Ñàkk bëgg-bëg, dafay bawoo ci xel rekk. »\n✅ Dëgg : Màndarga yu yaram (thyroïde, contraception, ménopause, yenn garab) dañu bari te yelloo nañu ñu leen wut balaa ñu wax lu xel rekk.\n\n❌ Fen : « Su nu bëggante, bëgg-bëgg war na des ci lu ne ak jamono. »\n✅ Dëgg : Bëgg-bëgg dafay soppiku ak étapes dund (yaay/baay, at, stress). Coppite yii normal lañu te dañu leen mën a liggéey, duñu tekki jeexitalu mbëggeel.",
       },
       {
         type: 'heading',
@@ -8858,7 +8858,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Un médecin généraliste ou une sage-femme peut vérifier une cause hormonale (thyroïde, contraception) par une simple prise de sang. Si la baisse de désir est liée à la relation, une conseillère conjugale ou un(e) sexologue peut aider le couple à en discuter. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver la bonne personne près de chez toi.",
-        wo: "Médecin généraliste walla sage-femme mën na seetal siin hormonal (thyroïde, contraception) ak benn jël deret bu yomb. Su wàññiku bëgg-bëgg aju ci relation bi, conseillère conjugale walla sexologue mën na dimbali sëy bi waxtaane ko. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis moroom bu jub jege sa kër.",
+        wo: "Médecin généraliste walla sage-femme mën na seetal màndarga hormonal (thyroïde, contraception) ak benn jël deret bu yomb. Su wàññiku bëgg-bëgg aju ci relation bi, conseillère conjugale walla sexologue mën na dimbali séy bi waxtaane ko. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis moroom bu jub jege sa kër.",
       },
       {
         type: 'tip',
@@ -8876,11 +8876,11 @@ const BASE_ARTICLES: Article[] = [
     lifeSituations: ['general', 'curious'],
     ageRange: 'all',
     title: 'Excision (MGF) et santé : comprendre, être écoutée, être soignée',
-    titleWo: 'Xarafal (MGF) ak wérgu-yaram : xam, ñu la déglu, ñu la faj',
+    titleWo: 'Xarafal (MGF) ak wér-gu-yaram : xam, ñu la déglu, ñu la faj',
     description:
       "Les mutilations génitales féminines peuvent avoir des conséquences sur la santé et l'intimité. Un accompagnement existe, sans jugement.",
     descriptionWo:
-      "Xarafal jigéen mën na am ay njeexital ci wérgu-yaram ak séy. Am na ndimbal, te àtteul kenn.",
+      "Xarafal jigéen mën na am ay njeexital ci wér-gu-yaram ak séy. Am na ndimbal, te àtteul kenn.",
     stage: 'young',
     audio: false,
     readTime: '15 min',
@@ -8890,15 +8890,15 @@ const BASE_ARTICLES: Article[] = [
     readers: 0,
     featured: false,
     tags: ['Excision', 'MGF', 'Santé', 'Soutien'],
-    tagsWo: ['Xarafal', 'MGF', 'Wérgu-yaram', 'Ndimbal'],
+    tagsWo: ['Xarafal', 'MGF', 'Wér-gu-yaram', 'Ndimbal'],
     content: [
       { type: 'heading', fr: 'De quoi parle-t-on', wo: 'Lan lañuy wax' },
       {
         type: 'text',
         fr: "Les mutilations génitales féminines (MGF), ou excision, désignent des atteintes aux organes génitaux externes sans raison médicale. De nombreuses femmes en Afrique de l'Ouest y ont été soumises, souvent enfants, sans l'avoir choisi. Si cela te concerne, sache que tu n'es pas seule et que ta santé mérite attention et respect.",
-        wo: "Xarafal jigéen (MGF) mooy gaañu organes génitaux yu biti te amul benn ngériñu fajkat. Jigéen yu bare ci Afrig bu sowu-jant dañu leen ko def, ci ëpp bu ñu doon xale, te tànnuñu ko. Su la laal, xamal ne doo la kenn te sa wérgu-yaram yelloo na topptoo ak yég.",
+        wo: "Xarafal jigéen (MGF) mooy gaañu organes génitaux yu biti te amul benn ngériñu fajkat. Jigéen ñu bare ci Afrig bu sowu-jant dañu leen ko def, ci ëpp bu ñu doon xale, te tànnuñu ko. Su la laal, xamal ne doo la kenn te sa wér-gu-yaram yelloo na topptoo ak yég.",
       },
-      { type: 'heading', fr: 'Les conséquences possibles sur la santé', wo: 'Njeexital yi mën a am ci wérgu-yaram' },
+      { type: 'heading', fr: 'Les conséquences possibles sur la santé', wo: 'Njeexital yi mën a am ci wér-gu-yaram' },
       {
         type: 'text',
         fr: "Selon le type et l'histoire de chacune, il peut y avoir des douleurs, des infections à répétition, des difficultés urinaires ou menstruelles, des douleurs pendant les rapports, des complications à l'accouchement, ainsi qu'un vécu émotionnel difficile. Chacune de ces situations peut être écoutée et soulagée.",
@@ -8926,16 +8926,16 @@ const BASE_ARTICLES: Article[] = [
         ],
         itemsWo: [
           'Doo war a wax lépp ci détail ngir am faj : wax li nga yëg doy na ngir tàmbali topptoo',
-          'Su soignant bu njëkk feeñul ku jàng mbir yii, am nga droit wut beneen, ku gëna spécialisé',
-          'Ngir jaxaan yuy metti, lubrifiant ak waxtaan bu ubbeeku ak sa àndandoo dañuy faral dimbali ci kanam suivi médical',
-          'Ci diirub gàtt, xamal sa sage-femme li dale njëkk : loolu dafay tax waajal wàll bi ci njekk yu baax',
+          'Su soignant bu njëkk feeñul ku jàng mbir yii, am nga droit wut beneen, ku gën a spécialisé',
+          'Ngir séy yuy metti, lubrifiant ak waxtaan bu ubbeeku ak sa àndandoo dañuy faral dimbali ci kanam suivi médical',
+          'Ci jamonoy ëmb, xamal sa sage-femme li dale njëkk : loolu dafay tax waajal wàll bi ci njekk yu baax',
           'Ndimbal xel mën na la dimbali jaar ci xel bu metti, ci at mu ne ci sa dund, du rekk ci waxtu mbir mi amee',
         ],
       },
       {
         type: 'text',
         fr: "❌ Idée reçue : « L'excision est irréversible, rien ne peut être fait. »\n✅ Réalité : De nombreuses complications (douleurs, difficultés urinaires, accouchement) peuvent être soulagées ou traitées, et une chirurgie réparatrice existe dans certains cas — même si elle ne « répare » pas tout, elle peut réduire des douleurs et complications significatives.\n\n❌ Idée reçue : « En parler à un soignant, c'est trahir sa famille ou sa communauté. »\n✅ Réalité : Parler de sa santé à un professionnel de santé, tenu au secret médical, ne concerne que le soin — ce n'est ni une accusation ni une trahison.\n\n❌ Idée reçue : « Toutes les femmes excisées vivent la même chose. »\n✅ Réalité : Le vécu varie énormément selon le type de mutilation, l'âge, le contexte et la personne. Chaque situation mérite une écoute individualisée, sans généralisation.",
-        wo: "❌ Xalaat bu bawoo fen : « Xarafal, mënul dellu, amul lu ñu mëna def. »\n✅ Dëgg : Jafe-jafe yu bare (metit, jafe-jafe saw, wàll) mën nañu leen dalal walla faj, te opération réparatrice am na ci ay jataay — doonte du « delloosi » lépp, mën na wàññi metit ak jafe-jafe yu am solo.\n\n❌ Xalaat bu bawoo fen : « Wax ko soignant, day tekki wor sa njaboot walla sa communauté. »\n✅ Dëgg : Wax sa wérgu-yaram professionnel santé, buñ teg sekk médical, sa wér rekk la aju ci — du accusation te du wor.\n\n❌ Xalaat bu bawoo fen : « Jigéen ñépp ñu xarafal dañuy dund lu bokk. »\n✅ Dëgg : Li ñu dund dafay wuute lool ci xeetu xarafal, at, contexte ak nit ki. Jataay bu nekk yelloo na déglu bu ci aju, bu ñàkk généraliser.",
+        wo: "❌ Xalaat bu bawoo fen : « Xarafal, mënul dellu, amul lu ñu mën a def. »\n✅ Dëgg : Jafe-jafe yu bare (metit, jafe-jafe saw, wàll) mën nañu leen dalal walla faj, te opération réparatrice am na ci ay jataay — doonte du « delloosi » lépp, mën na wàññi metit ak jafe-jafe yu am solo.\n\n❌ Xalaat bu bawoo fen : « Wax ko soignant, day tekki wor sa njaboot walla sa communauté. »\n✅ Dëgg : Wax sa wér-gu-yaram professionnel santé, buñ teg sekk médical, sa wér rekk la aju ci — du accusation te du wor.\n\n❌ Xalaat bu bawoo fen : « Jigéen ñépp ñu xarafal dañuy dund lu bokk. »\n✅ Dëgg : Li ñu dund dafay wuute lool ci xeetu xarafal, at, contexte ak nit ki. Jataay bu nekk yelloo na déglu bu ci aju, bu ñàkk généraliser.",
       },
       {
         type: 'heading',
@@ -8950,7 +8950,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'tip',
         fr: "Si tu ressens des douleurs, une gêne ou simplement le besoin d'en parler, une sage-femme ou un centre de santé peut t'orienter avec discrétion. Le répertoire de médecins de l'application peut t'aider à trouver la bonne personne.",
-        wo: "Su nga yëg metit, coono walla soxla wax ko rekk, jiganaaw walla centre bu wér mën na la jubbanti ci kumpa. Répertoire des médecins ci application bi mën na la dimbali gis nit ku jaxaan.",
+        wo: "Su nga yëg metit, coono walla soxla wax ko rekk, jiganaaw walla centre bu wér mën na la jubbanti ci kumpa. Répertoire des médecins ci application bi mën na la dimbali gis nit ku séy.",
       },
     ],
   },
@@ -9013,7 +9013,7 @@ const BASE_ARTICLES: Article[] = [
         ],
         itemsWo: [
           'Sol sous-vêtements coton te moytul matières synthétiques yu wex lool',
-          'Soppi sous-vêtement gaaw ginnaaw féey walla sey bu bari',
+          'Soppi sous-vêtement gaaw ginnaaw féey walla séy bu bari',
           'Moytul sucre bu ëpp su mycoses yi barewoon : mën na yombal seen sax',
           'Bul jëfandikoo mukk saabu bu am xeeñ walla douche vaginale, doonte « ngir fagaru » mycoses yi',
           'Su ñu la digal antibiotique, laajal ndax garab antifongique préventif soxla na ci kanam, rawatina su nga am antécédents mycoses yuy delluwaat',
@@ -9022,7 +9022,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "❌ Mythe : « La mycose est une IST attrapée avec un partenaire. »\n✅ Réalité : La mycose n'est pas une infection sexuellement transmissible — elle vient d'un déséquilibre de la flore vaginale et peut survenir sans aucun rapport sexuel.\n\n❌ Mythe : « Se laver plus souvent élimine la mycose plus vite. »\n✅ Réalité : Se laver davantage, surtout avec des produits agressifs, aggrave le déséquilibre et peut prolonger l'épisode.\n\n❌ Mythe : « Une mycose qui revient souvent est juste « de malchance », rien à faire. »\n✅ Réalité : Des mycoses récidivantes (plus de 4 par an) méritent une consultation pour en chercher la cause (diabète non contrôlé, immunité affaiblie, contraception) et adapter le traitement.",
-        wo: "❌ Fen : « Mycose ab IST la buñ am ci àndandoo. »\n✅ Dëgg : Mycose du IST — dafay bawoo ci jubadi flore vaginale te mën na am bu ñàkk benn jaxaan.\n\n❌ Fen : « Raxas ëpp dafay dindi mycose gaaw. »\n✅ Dëgg : Raxas ëpp, rawatina ak produits yu metti, dafay soxorlu jubadi bi te mën na yàgg jamono mycose bi.\n\n❌ Fen : « Mycose buy delluwaat bu bari, ay malchance rekk, amul lu ñu mëna def. »\n✅ Dëgg : Mycoses yuy delluwaat (ëpp 4 ci at) yelloo nañu consultation ngir wut siin bi (diabète bu ñu toppul, immunité bu néew, contraception) te jubbanti garab bi.",
+        wo: "❌ Fen : « Mycose ab IST la buñ am ci àndandoo. »\n✅ Dëgg : Mycose du IST — dafay bawoo ci jubadi flore vaginale te mën na am bu ñàkk benn séy.\n\n❌ Fen : « Raxas ëpp dafay dindi mycose gaaw. »\n✅ Dëgg : Raxas ëpp, rawatina ak produits yu metti, dafay soxorlu jubadi bi te mën na yàgg jamono mycose bi.\n\n❌ Fen : « Mycose buy delluwaat bu bari, ay malchance rekk, amul lu ñu mën a def. »\n✅ Dëgg : Mycoses yuy delluwaat (ëpp 4 ci at) yelloo nañu consultation ngir wut màndarga bi (diabète bu ñu toppul, immunité bu néew, contraception) te jubbanti garab bi.",
       },
       {
         type: 'heading',
@@ -9032,7 +9032,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Une sage-femme, un médecin généraliste ou un(e) gynécologue peut confirmer le diagnostic et prescrire un traitement antifongique adapté. En cas de mycoses très fréquentes, une consultation permet de chercher une cause sous-jacente. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver une consultation près de chez toi.",
-        wo: "Sage-femme, médecin généraliste walla gynécologue mën na wóoral diagnostic bi te digal garab antifongique bu jub. Su mycoses yi barewoon lool, consultation mën na wut siin bu ci ëmb. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis consultation jege sa kër.",
+        wo: "Sage-femme, médecin généraliste walla gynécologue mën na wóoral diagnostic bi te digal garab antifongique bu jub. Su mycoses yi barewoon lool, consultation mën na wut màndarga bu ci ëmb. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis consultation jege sa kër.",
       },
       {
         type: 'warning',
@@ -9076,7 +9076,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Boire beaucoup d'eau aide dès les premiers signes. Un traitement (souvent un antibiotique) est en général nécessaire : demande conseil rapidement. Pour prévenir : bien s'hydrater, uriner après les rapports, et s'essuyer d'avant en arrière.",
-        wo: "Naan ndox mu bare dafay dimbali ci kàddu yu njëkk. Garab (ci ëpp antibiotique) dafay soxla ci ëpp : laaj ndimbal gaaw. Ngir fañ ko : naan ndox, saw ci gannaaw séy, te fóot jëme kanam ba gannaaw.",
+        wo: "Naan ndox mu bare dafay dimbali ci kàddu yu njëkk. Garab (ci ëpp antibiotique) dafay soxla ci ëpp : laaj ndimbal gaaw. Ngir fañ ko : naan ndox, saw ci ginnaaw séy, te fóot jëme kanam ba ginnaaw.",
       },
       {
         type: 'heading',
@@ -9096,16 +9096,16 @@ const BASE_ARTICLES: Article[] = [
         itemsWo: [
           'Naanal li tollu 1,5 ba 2L ndox ci bés, gën a bari ci jamono tàng',
           'Saw bu bëgge, bul téye sa bopp, te wéral bu baax sa vessie',
-          'Saw saa su ne ginnaaw jaxaan : dafay génne bactéries yu mëna yéeg',
+          'Saw saa su ne ginnaaw séy : dafay génne bactéries yu mën a yéeg',
           'Fomp saa su nekk kanam jëm ginnaaw ci wanag',
           'Moytul sol yére yu tooy walla yu wex lu yàgg',
-          'Su cystites yi barewoon (ëpp 3-4 ci at), waxal ko sa dokkeer : wàll fagaru am nañu (canneberge, probiotiques, léegi antibiotique préventif)',
+          'Su cystites yi barewoon (ëpp 3-4 ci at), waxal ko sa doktoor : wàll fagaru am nañu (canneberge, probiotiques, léegi antibiotique préventif)',
         ],
       },
       {
         type: 'text',
         fr: "❌ Mythe : « Les infections urinaires ne touchent que les personnes peu hygiéniques. »\n✅ Réalité : L'anatomie féminine (urètre court, proximité avec le vagin et l'anus) explique la fréquence des cystites, indépendamment de l'hygiène. Les rapports sexuels sont d'ailleurs un facteur déclenchant fréquent, sans lien avec la propreté.\n\n❌ Mythe : « Le jus de cranberry guérit une cystite en cours. »\n✅ Réalité : La canneberge peut aider à prévenir les récidives, mais elle ne remplace pas un traitement antibiotique pour une infection déjà installée.\n\n❌ Mythe : « Si les symptômes s'améliorent, on peut arrêter le traitement avant la fin. »\n✅ Réalité : Il faut toujours terminer la cure d'antibiotique prescrite, même si tu te sens mieux avant, pour éviter une rechute ou une résistance bactérienne.",
-        wo: "❌ Fen : « Feebaru saw dañuy laal rekk ñi propre-ul. »\n✅ Dëgg : Anatomie jigéen (urètre bu gàtt, jege vagin ak anus) moo firndeel bari cystites yi, du aju ci hygiène. Jaxaan itam ab siin bu bari la, du aju ci propre.\n\n❌ Fen : « Jus cranberry dafay faj cystite bu ne. »\n✅ Dëgg : Canneberge mën na dimbali fagaru delluwaat, waaye du wuutu garab antibiotique ngir infection bu ne wóor.\n\n❌ Fen : « Su siin yi gën, mën nga dakkal garab bi balaa mu jeex. »\n✅ Dëgg : War nga jeexal saa antibiotique bu ñu la digal, doonte nga yëgee gën balaa, ngir moytu delluwaat walla résistance bactérienne.",
+        wo: "❌ Fen : « Feebaru saw dañuy laal rekk ñi propre-ul. »\n✅ Dëgg : Anatomie jigéen (urètre bu gàtt, jege vagin ak anus) moo firndeel bari cystites yi, du aju ci hygiène. Séy itam ab màndarga bu bari la, du aju ci propre.\n\n❌ Fen : « Jus cranberry dafay faj cystite bu ne. »\n✅ Dëgg : Canneberge mën na dimbali fagaru delluwaat, waaye du wuutu garab antibiotique ngir infection bu ne wóor.\n\n❌ Fen : « Su màndarga yi gën, mën nga dakkal garab bi balaa mu jeex. »\n✅ Dëgg : War nga jeexal saa antibiotique bu ñu la digal, doonte nga yëgee gën balaa, ngir moytu delluwaat walla résistance bactérienne.",
       },
       {
         type: 'heading',
@@ -9115,17 +9115,17 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Une sage-femme, un médecin généraliste ou un centre de santé peut confirmer le diagnostic (souvent avec une simple bandelette urinaire) et prescrire un traitement rapide. En cas de cystites très fréquentes, une consultation avec un(e) urologue ou un(e) gynécologue permet de chercher une cause sous-jacente. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver une consultation près de chez toi.",
-        wo: "Sage-femme, médecin généraliste walla centre de santé mën na wóoral diagnostic bi (lu bari ak bandelette urinaire bu yomb) te digal garab bu gaaw. Su cystites yi barewoon lool, consultation ak urologue walla gynécologue mën na wut siin bu ci ëmb. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis consultation jege sa kër.",
+        wo: "Sage-femme, médecin généraliste walla centre de santé mën na wóoral diagnostic bi (lu bari ak bandelette urinaire bu yomb) te digal garab bu gaaw. Su cystites yi barewoon lool, consultation ak urologue walla gynécologue mën na wut màndarga bu ci ëmb. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis consultation jege sa kër.",
       },
       {
         type: 'warning',
         fr: "Consulte sans attendre si apparaissent : fièvre, frissons, douleur dans le dos ou les reins, sang dans les urines, ou vomissements. Cela peut signaler une infection remontée aux reins, qui doit être traitée vite.",
-        wo: "Seetu te bul xaar su am : tàngoor, sedd, metit ci gannaaw walla ci reen yi, deret ci saw, walla waccu. Loolu mën na wone feebar bu yéeg ci reen yi, bu ñu war a faj gaaw.",
+        wo: "Seetu te bul xaar su am : tàngoor, sedd, metit ci ginnaaw walla ci reen yi, deret ci saw, walla waccu. Loolu mën na wone feebar bu yéeg ci reen yi, bu ñu war a faj gaaw.",
       },
       {
         type: 'tip',
         fr: "Ne garde pas une envie d'uriner trop longtemps et bois régulièrement dans la journée : ce sont des gestes simples qui réduisent beaucoup le risque.",
-        wo: "Bul téye bëgg saw lu yàgg te naanal ndox ci bés bi : ay jëf yu yomb yu ñuy wàññi bayyi bu bare.",
+        wo: "Bul téye bëgg saw lu yàgg te naanal ndox ci bés bi : ay jëf yu yomb yu ñuy wàññi bàyyi bu bare.",
       },
     ],
   },
@@ -9142,7 +9142,7 @@ const BASE_ARTICLES: Article[] = [
     description:
       "Règles irrégulières, pilosité, acné, difficultés à concevoir… Le SMOP (nouveau nom du SOPK) est fréquent et se gère bien avec un suivi adapté.",
     descriptionWo:
-      "Weer yu jubadi, karaw, acné, jafe-jafe ci ëmb… SMOP (tur wu bees wu SOPK) dafa bare te mën nañu ko yóbbu bu baax ak topptoo bu jaxaan.",
+      "Weer yu jubadi, karaw, acné, jafe-jafe ci ëmb… SMOP (tur wu bees wu SOPK) dafa bare te mën nañu ko yóbbu bu baax ak topptoo bu séy.",
     stage: 'young',
     audio: false,
     readTime: '15 min',
@@ -9152,7 +9152,7 @@ const BASE_ARTICLES: Article[] = [
     readers: 0,
     featured: false,
     tags: ['SMOP', 'SOPK', 'Cycle', 'Hormones', 'Fertilité'],
-    tagsWo: ['SMOP', 'SOPK', 'Weer', 'Hormones', 'Xàjjeeti'],
+    tagsWo: ['SMOP', 'SOPK', 'Weer (cycle)', 'Hormones', 'Xàjjeeti'],
     sources: [
       { title: 'The Lancet — Teede et al. (2026), Polyendocrine metabolic ovarian syndrome, the new name for polycystic ovary syndrome', url: 'https://doi.org/10.1016/S0140-6736(26)00717-8' },
       { title: 'Elsan — Pourquoi le SOPK change de nom et devient le SMOP', url: 'https://www.elsan.care/fr/nos-actualites/pourquoi-sopk-change-de-nom-devient-smop' },
@@ -9163,12 +9163,12 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Le syndrome métabolique ovarien polyendocrinien (SMOP), longtemps appelé syndrome des ovaires polykystiques (SOPK), est un déséquilibre hormonal fréquent, qui touche environ une femme sur huit. Il vient d'une production un peu excessive d'hormones masculines (androgènes), ce qui perturbe l'ovulation, et il touche aussi le métabolisme (sucre, poids, cœur). Il peut se manifester par des règles irrégulières ou absentes, une pilosité plus marquée sur le visage ou le corps, de l'acné persistante à l'âge adulte, une prise de poids, ou des difficultés à tomber enceinte. Chaque femme le vit différemment : certaines n'ont presque aucun symptôme visible, d'autres cumulent plusieurs signes. Contrairement à ce que laissait penser l'ancien nom « ovaires polykystiques », il ne s'agit pas de kystes : ce sont de petits follicules immatures visibles à l'échographie, pas des tumeurs.",
-        wo: "Syndrome métabolique ovarien polyendocrinien (SMOP), bi ñu woowe woon lu yàgg SOPK, mooy jubadi bu hormones bu bare, buy laal li tollu benn jigéen ci juróom-ñett. Dafay bawoo ci production bu ëpp tuuti hormones góor (androgènes), loolu day jaxase ovulation bi, te dafay laal itam métabolisme bi (sukkar, peesu, xol). Mën na feeñ ci weer yu jubadi walla yu ñàkk, karaw bu ëpp ci kanam walla yaram, acné buy dëkk ba mag, yokku peesu, walla jafe-jafe ci ëmb. Jigéen ju nekk dafay ko dund ci beneen anam : yenn du am siin bu feeñ, yenn dañuy am bare siin. Lu bokkul ak li tur wu njëkk wi « ovaires polykystiques » daan wone, du kyste : follicules yu ndaw yu ñàkk mat lañu, ñu ñu gis ci échographie, du tumeurs.",
+        wo: "Syndrome métabolique ovarien polyendocrinien (SMOP), bi ñu woowe woon lu yàgg SOPK, mooy jubadi bu hormones bu bare, buy laal li tollu benn jigéen ci juróom-ñett. Dafay bawoo ci production bu ëpp tuuti hormones góor (androgènes), loolu day jaxase ovulation bi, te dafay laal itam métabolisme bi (sukkar, peesu, xol). Mën na feeñ ci weer yu jubadi walla yu ñàkk, karaw bu ëpp ci kanam walla yaram, acné buy dëkk ba mag, yokku peesu, walla jafe-jafe ci ëmb. Jigéen ju nekk dafay ko dund ci beneen anam : yenn du am màndarga bu feeñ, yenn dañuy am bare màndarga. Lu bokkul ak li tur wu njëkk wi « ovaires polykystiques » daan wone, du kyste : follicules yu ndaw yu ñàkk mat lañu, ñu ñu gis ci échographie, du tumeurs.",
       },
       {
         type: 'didyouknow',
         fr: "Depuis le 12 mai 2026, le SOPK porte un nouveau nom : SMOP, pour « syndrome métabolique ovarien polyendocrinien » (PMOS en anglais). Ce changement a été décidé par un consensus international publié dans la revue médicale The Lancet, après la consultation de 14 360 patientes et professionnel·les de santé de toutes les régions du monde et de 56 organisations, dont des associations et universités africaines (Nigeria, RD Congo, Afrique du Sud).\n\nPourquoi ce changement ? L'ancien nom était trompeur. « Polykystique » laissait croire à des kystes sur les ovaires, alors qu'il s'agit en réalité de petits follicules immatures — et toutes les femmes concernées n'en ont pas. Il réduisait aussi la maladie aux seuls ovaires, alors qu'elle touche tout le corps : plusieurs glandes hormonales (« polyendocrinien »), le métabolisme — sucre, poids, cholestérol, cœur (« métabolique ») — mais aussi la peau et le moral. Ce nom trop étroit contribuait à des diagnostics tardifs — jusqu'à 70 % des femmes concernées ne seraient pas diagnostiquées —, à un suivi éparpillé et à de la stigmatisation, surtout là où la fertilité compte beaucoup aux yeux de l'entourage.\n\nCe qui ne change pas : si tu as reçu un diagnostic de SOPK, il reste entièrement valable, et tes examens comme ton traitement restent les mêmes. La transition se fait progressivement : les recommandations internationales n'utiliseront plus que le nouveau nom à partir de 2028. Il est donc normal que ton médecin, tes ordonnances ou d'autres sites parlent encore de SOPK.",
-        wo: "Li dale 12 mai 2026, SOPK am na tur wu bees : SMOP, ngir « syndrome métabolique ovarien polyendocrinien » (PMOS ci angale). Ndajem boroom xam-xam yu àddina sépp moo ko dogal, te ñu génne ko ci revue médicale The Lancet, ginnaaw ñu laaj 14 360 jigéen yu ko am ak jiganaaw yu wér-gi-yaram ci àddina bépp, ak 56 mbootaay, ci seen biir ay mbootaay ak iniwérsite yu Afrig (Nigeria, RD Congo, Afrique du Sud).\n\nLu tax ñu soppi ko ? Tur wu njëkk wi dafa naxe. « Polykystique » dafay wone ne am na ay kyste ci ovaires yi, fekk follicules yu ndaw yu matul lañu — te du jigéen yépp ñoo ko am. Dafa wàññi itam feebar bi ci ovaires yi rekk, fekk mu laal yaram wépp : ay glandes hormones yu bari (« polyendocrinien »), métabolisme bi — sukkar, peesu, cholestérol, xol (« métabolique ») — ak der bi ak xel mi. Tur wu xat woowu dafa tax diagnostic yi di yéex — ba 70 % ci jigéen yi ko am mën nañu dul xam ne am nañu ko —, topptoo bi di tasaaroo, te jigéen yi di yég kersa, rawatina fu am doom am solo lool ci kanam mbokk yi.\n\nLi soppiku wul : su ñu la xamle woon ne am nga SOPK, diagnostic boobu baax na ba tey, te say seetlu ak sa garab soppiku nuñu. Coppite bi dina dem ndànk-ndànk : li dale 2028, digle yu àddina sépp dinañu jëfandikoo tur wu bees wi rekk. Moo tax normal la sa doktoor, say ordonnance walla yeneen site di wax SOPK ba tey.",
+        wo: "Li dale 12 mai 2026, SOPK am na tur wu bees : SMOP, ngir « syndrome métabolique ovarien polyendocrinien » (PMOS ci angale). Ndajem boroom xam-xam yu àddina sépp moo ko dogal, te ñu génne ko ci revue médicale The Lancet, ginnaaw ñu laaj 14 360 jigéen ñu ko am ak jiganaaw yu wér-gu-yaram ci àddina bépp, ak 56 mbootaay, ci seen biir ay mbootaay ak iniwérsite yu Afrig (Nigeria, RD Congo, Afrique du Sud).\n\nLu tax ñu soppi ko ? Tur wu njëkk wi dafa naxe. « Polykystique » dafay wone ne am na ay kyste ci ovaires yi, fekk follicules yu ndaw yu matul lañu — te du jigéen yépp ñoo ko am. Dafa wàññi itam feebar bi ci ovaires yi rekk, fekk mu laal yaram wépp : ay glandes hormones yu bari (« polyendocrinien »), métabolisme bi — sukkar, peesu, cholestérol, xol (« métabolique ») — ak der bi ak xel mi. Tur wu xat woowu dafa tax diagnostic yi di yéex — ba 70 % ci jigéen ñi ko am mën nañu dul xam ne am nañu ko —, topptoo bi di tasaaroo, te jigéen ñi di yég kersa, rawatina fu am doom am solo lool ci kanam mbokk yi.\n\nLi soppiku wul : su ñu la xamle woon ne am nga SOPK, diagnostic boobu baax na ba tey, te say seetlu ak sa garab soppiku nuñu. Coppite bi dina dem ndànk-ndànk : li dale 2028, digle yu àddina sépp dinañu jëfandikoo tur wu bees wi rekk. Moo tax normal la sa doktoor, say ordonnance walla yeneen site di wax SOPK ba tey.",
       },
       {
         type: 'heading',
@@ -9178,7 +9178,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Un diagnostic repose généralement sur trois éléments (au moins deux suffisent) : des cycles irréguliers ou absents, des signes d'excès d'androgènes (acné, pilosité, à l'examen ou à la prise de sang), et l'aspect des ovaires à l'échographie. Bien suivi, le SMOP se gère très bien : les cycles, la peau et la fertilité peuvent s'améliorer nettement. Il est aussi lié, à long terme, à un risque accru de diabète de type 2 et de troubles cardiovasculaires, qu'un suivi médical régulier permet de prévenir ou de dépister tôt — ce n'est pas une fatalité, c'est une bonne raison de plus de se faire suivre.",
-        wo: "Xam feebar bi dafay tegu ci ñatti mbir (ñaar doy na) : weer yu jubadi walla yu ñàkk, siin androgènes yu bare (acné, karaw, ci seetukaay walla jël deret), ak melokaanu ovaires yi ci échographie. Su ñu ko toppee bu baax, SMOP mën nañu ko yóbbu bu baax lool : weer yi, der bi ak xàjjeeti mën nañu gën bu wér. Ñu ngi ko boole itam, ci lu yàgg, ak risque bu yokku ci sukkar type 2 ak feebar xol — loolu du wóor te du dara, waaye dafa ab njariñ ngir ñu topptoo bu sax.",
+        wo: "Xam feebar bi dafay tegu ci ñatti mbir (ñaar doy na) : weer yu jubadi walla yu ñàkk, màndarga androgènes yu bare (acné, karaw, ci seetukaay walla jël deret), ak melokaanu ovaires yi ci échographie. Su ñu ko toppee bu baax, SMOP mën nañu ko yóbbu bu baax lool : weer yi, der bi ak xàjjeeti mën nañu gën bu wér. Ñu ngi ko boole itam, ci lu yàgg, ak risque bu yokku ci sukkar type 2 ak feebar xol — loolu du wóor te du dara, waaye dafa ab njariñ ngir ñu topptoo bu sax.",
       },
       {
         type: 'heading',
@@ -9222,14 +9222,14 @@ const BASE_ARTICLES: Article[] = [
           'Topptoo say cycles (ci app SaxalWér) ngir gis patterns yi te yombal waxtaan ak sa jiganaaw',
           'Bul jàppe sa bopp bàkkaar ci sa peesu : SMOP mën na tax wàññi peesu jafe, du ñàkk volonté',
           'Wërale sa bopp ak ndimbal : wax ci SMOP, boole ci impact ci estime de soi (acné, karaw), dafay dimbali ko gën a dund',
-          'Su nga di xalaat ci am doom, waxal léegi sa gynécologue : jigéen yu bare yu am SMOP dañuy am doom, léegi ak ndimbal médical bu yomb',
+          'Su nga di xalaat ci am doom, waxal léegi sa gynécologue : jigéen ñu bare yu am SMOP dañuy am doom, léegi ak ndimbal médical bu yomb',
           'Muñal sa bopp : coppite dundin dafay laaj ay weer laata ñu gis effet ci cycles yi ak der bi',
         ],
       },
       {
         type: 'text',
         fr: "❌ Mythe : « Le SMOP signifie qu'on ne peut jamais avoir d'enfant. »\n✅ Réalité : Le SMOP est l'une des causes les plus fréquentes d'infertilité mais aussi l'une des plus traitables — de nombreuses femmes avec un SMOP ont des grossesses, naturellement ou avec une aide médicale simple.\n\n❌ Mythe : « Le SMOP, c'est juste être un peu en surpoids, il suffit de perdre du poids pour le guérir. »\n✅ Réalité : Toutes les femmes atteintes de SMOP n'ont pas de surpoids, et le SMOP est avant tout hormonal — perdre du poids peut améliorer les symptômes mais ne « guérit » pas la condition.\n\n❌ Mythe : « Si mes cycles sont irréguliers, ce n'est pas grave, ça ne veut pas forcément dire SMOP. »\n✅ Réalité : C'est vrai que des cycles irréguliers ont plusieurs causes possibles, mais s'ils persistent plusieurs mois, une consultation permet d'en identifier la cause et d'agir tôt.",
-        wo: "❌ Fen : « SMOP day wone ne doo mëna am doom mukk. »\n✅ Dëgg : SMOP mooy benn ci siin yi gëna bari ci ñàkk doom waaye itam benn ci yi gëna mëna faj — jigéen yu bare yu am SMOP dañuy am doom, ci anam naturel walla ak ndimbal médical bu yomb.\n\n❌ Fen : « SMOP, mooy rekk am tuuti peesu bu ëpp, doy na wàññi peesu ngir faj ko. »\n✅ Dëgg : Du jigéen yépp yu am SMOP yu am peesu bu ëpp, te SMOP mooy njëkk hormonal — wàññi peesu mën na yombal symptômes yi waaye du « faj » condition bi.\n\n❌ Fen : « Su sama weer yu jubadi, amul solo, du wóor ne SMOP la. »\n✅ Dëgg : Dëgg la ne weer yu jubadi am na bare siin yu mën, waaye su dëkkee ay weer, consultation mën na xam siin bi te jëf gaaw.",
+        wo: "❌ Fen : « SMOP day wone ne doo mën a am doom mukk. »\n✅ Dëgg : SMOP mooy benn ci màndarga yi gën a bari ci ñàkk doom waaye itam benn ci yi gën a mën a faj — jigéen ñu bare yu am SMOP dañuy am doom, ci anam naturel walla ak ndimbal médical bu yomb.\n\n❌ Fen : « SMOP, mooy rekk am tuuti peesu bu ëpp, doy na wàññi peesu ngir faj ko. »\n✅ Dëgg : Du jigéen yépp yu am SMOP yu am peesu bu ëpp, te SMOP mooy njëkk hormonal — wàññi peesu mën na yombal màndarga yi waaye du « faj » condition bi.\n\n❌ Fen : « Su sama weer yu jubadi, amul solo, du wóor ne SMOP la. »\n✅ Dëgg : Dëgg la ne weer yu jubadi am na bare màndarga yu mën, waaye su dëkkee ay weer, consultation mën na xam màndarga bi te jëf gaaw.",
       },
       {
         type: 'heading',
@@ -9239,7 +9239,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Une sage-femme ou un médecin généraliste peut faire un premier bilan si tu remarques des cycles irréguliers, de l'acné inhabituelle ou une pilosité qui augmente. Pour un diagnostic complet et un suivi adapté, une consultation avec un(e) gynécologue ou un(e) endocrinologue est recommandée, surtout si tu as un projet de grossesse ou si les symptômes sont marqués. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver une professionnelle formée au suivi du SMOP près de chez toi.",
-        wo: "Sage-femme walla médecin généraliste mën na def bilan bu njëkk su nga gisee weer yu jubadi, acné bu bees walla karaw buy yokku. Ngir diagnostic bu mat ak topptoo bu jaxaan, consultation ak gynécologue walla endocrinologue lañu digal, rawatina su nga am projet doom walla symptômes yi bari. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis professionnel bu xam SMOP jege sa kër.",
+        wo: "Sage-femme walla médecin généraliste mën na def bilan bu njëkk su nga gisee weer yu jubadi, acné bu bees walla karaw buy yokku. Ngir diagnostic bu mat ak topptoo bu séy, consultation ak gynécologue walla endocrinologue lañu digal, rawatina su nga am projet doom walla màndarga yi bari. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis professionnel bu xam SMOP jege sa kër.",
       },
       {
         type: 'tip',
@@ -9306,17 +9306,17 @@ const BASE_ARTICLES: Article[] = [
           'Rejoins une communauté de femmes concernées par l\'endométriose : constater que d\'autres vivent la même chose est souvent un vrai soulagement',
         ],
         itemsWo: [
-          'Bindal ci carnet walla application bi jamono mettit yu nekk : bés, dooleem, li koy jur, impact bi (bés daara walla liggéey yu nga ñàkk, garab yu nga jël)',
+          'Bindal ci carnet walla application bi jamono metit yu nekk : bés, dooleem, li koy jur, impact bi (bés daara walla liggéey yu nga ñàkk, garab yu nga jël)',
           'Su soignant bu njëkk wàññee solo sa metit, am nga droit laaj beneen xalaat — du ñàkk teraanga ci moom',
           'Ñëwal ak ku la wóolu ci consultation su loolu lay dimbali nga am kóolute ngir wax li ngay dund',
-          'Laajal bu leer échographie pelvienne su ñu la ko digalul boppam ginnaaw bare consultations pour mettit',
+          'Laajal bu leer échographie pelvienne su ñu la ko digalul boppam ginnaaw bare consultations pour metit',
           'Duggal ci communauté jigéen ñu am endométriose : gis ne ñeneen dañu ko dund itam, dafay faral soulager lool',
         ],
       },
       {
         type: 'text',
         fr: "❌ Mythe : « Si les examens de base (échographie simple) sont normaux, c'est que la douleur n'a pas de cause réelle. »\n✅ Réalité : L'endométriose est parfois invisible à l'échographie standard et nécessite une échographie spécialisée ou une IRM pour être détectée. Un premier examen normal ne clôt pas la recherche.\n\n❌ Mythe : « On ne peut rien faire avant d'avoir un diagnostic confirmé par chirurgie. »\n✅ Réalité : Un traitement (hormonal, antalgique) peut souvent être proposé dès la forte suspicion clinique, sans attendre une confirmation chirurgicale systématique.\n\n❌ Mythe : « Puisque c'est fréquent, ce n'est pas si grave. »\n✅ Réalité : La fréquence de l'endométriose ne diminue en rien la légitimité de la souffrance qu'elle cause — fréquent ne veut pas dire anodin.",
-        wo: "❌ Fen : « Su seetukaay yu njëkk (échographie bu yomb) baaxee, day tekki metit bi amul siin bu wóor. »\n✅ Dëgg : Endométriose léegi-léegi mënul feeñ ci échographie standard te laaj echographie spécialisé walla IRM ngir ko gis. Benn seetukaay bu baax du jeexal wut bi.\n\n❌ Fen : « Amul lu ñu mëna def balaa diagnostic wóoral ci opération. »\n✅ Dëgg : Garab (hormonal, antalgique) mën na ñu ko digal ci njort bu tar, du xaar wóoral opération bu wóor.\n\n❌ Fen : « Ndax dafa bare, du lu réy. »\n✅ Dëgg : Bari bu endométriose du wàññi solo mettit bi mu jur — bari du tekki lu néew.",
+        wo: "❌ Fen : « Su seetukaay yu njëkk (échographie bu yomb) baaxee, day tekki metit bi amul màndarga bu wóor. »\n✅ Dëgg : Endométriose léegi-léegi mënul feeñ ci échographie standard te laaj echographie spécialisé walla IRM ngir ko gis. Benn seetukaay bu baax du jeexal wut bi.\n\n❌ Fen : « Amul lu ñu mën a def balaa diagnostic wóoral ci opération. »\n✅ Dëgg : Garab (hormonal, antalgique) mën na ñu ko digal ci njort bu tar, du xaar wóoral opération bu wóor.\n\n❌ Fen : « Ndax dafa bare, du lu réy. »\n✅ Dëgg : Bari bu endométriose du wàññi solo metit bi mu jur — bari du tekki lu néew.",
       },
       {
         type: 'heading',
@@ -9326,7 +9326,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Commence par une sage-femme ou un médecin généraliste avec ton carnet de douleurs. Si l'endométriose est suspectée ou si tu sens que tu n'es pas prise au sérieux, demande une orientation vers un(e) gynécologue, idéalement sensibilisé(e) à cette maladie. Des centres de référence spécialisés en endométriose existent également pour les cas complexes. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver une consultation près de chez toi.",
-        wo: "Tàmbalil ak sage-femme walla médecin généraliste ak sa carnet mettit. Su ñu njortee endométriose walla nga yëgee ñu jàppewu la bu wóor, laajal ndimbal jëm ci gynécologue, li gëna baax ku xam feebar bi. Centres référence yu spécialisé ci endométriose am nañu itam ngir cas yu jafe. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis consultation jege sa kër.",
+        wo: "Tàmbalil ak sage-femme walla médecin généraliste ak sa carnet metit. Su ñu njortee endométriose walla nga yëgee ñu jàppewu la bu wóor, laajal ndimbal jëm ci gynécologue, li gën a baax ku xam feebar bi. Centres référence yu spécialisé ci endométriose am nañu itam ngir cas yu jafe. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis consultation jege sa kër.",
       },
       {
         type: 'tip',
@@ -9375,7 +9375,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'tip',
         fr: "Sous-vêtements en coton, changement régulier des protections pendant les règles, s'essuyer d'avant en arrière, et laisser le vagin faire son travail : c'est cela, une bonne hygiène intime.",
-        wo: "Yère yu coton, soppi protection yi bu sax ci weer, fóot jëme kanam ba gannaaw, te bàyyi vagin bi def liggéeyam : loolu mooy setalu séy bu baax.",
+        wo: "Yère yu coton, soppi protection yi bu sax ci weer, fóot jëme kanam ba ginnaaw, te bàyyi vagin bi def liggéeyam : loolu mooy setalu séy bu baax.",
       },
       {
         type: 'text',
@@ -9424,13 +9424,13 @@ const BASE_ARTICLES: Article[] = [
   {
     id: 127,
     category: 'Grossesse',
-    categoryWo: 'Gàtt',
+    categoryWo: 'Ëmb',
     lifeStage: 'Maternité',
     lifeStageWo: 'Yaayam',
     lifeSituations: ['pregnant', 'trying'],
     ageRange: 'all',
     title: 'Grossesse trimestre par trimestre : à quoi s\'attendre',
-    titleWo: 'Gàtt bi ci ñetti trimestre : lu ngay xaar',
+    titleWo: 'Ëmb bi ci ñetti trimestre : lu ngay xaar',
     description:
       "Les grandes étapes du premier, deuxième et troisième trimestre : ce qui change dans ton corps, chez bébé et les rendez-vous à ne pas manquer.",
     descriptionWo:
@@ -9444,25 +9444,25 @@ const BASE_ARTICLES: Article[] = [
     readers: 0,
     featured: false,
     tags: ['Grossesse', 'Maternité', 'Trimestre', 'Suivi prénatal'],
-    tagsWo: ['Gàtt', 'Yaayam', 'Trimestre', 'Suivi prénatal'],
+    tagsWo: ['Ëmb', 'Yaayam', 'Trimestre', 'Suivi prénatal'],
     content: [
       { type: 'heading', fr: 'Premier trimestre (0-13 semaines) : la formation', wo: 'Trimestre bu njëkk (0-13 semaine) : sos gi' },
       {
         type: 'text',
         fr: "C'est la période où ton corps s'adapte le plus vite : fatigue intense, seins sensibles, nausées (pas seulement le matin), envie fréquente d'uriner, parfois une légère anxiété face à ce grand changement. Chez bébé, tous les organes principaux se forment progressivement — le cœur commence à battre dès la 6e semaine environ. Émotionnellement, c'est souvent une période d'ambivalence : joie et inquiétude peuvent cohabiter, surtout si la grossesse était inattendue. La première consultation prénatale doit avoir lieu avant 12 semaines, avec un bilan sanguin complet et souvent la première échographie de datation.",
-        wo: "Loolu mooy waxtu bi sa yaram di soppeeku gën a gaaw : tàyyeel bu tar, sino yu metti, nausées (du rekk ci suba), yónnee bu yagg, yenn yoon jaaxle bu woyof ci coppite bu réy bii. Ci doom bi, organes yu mag yépp ñuy sos ndànk-ndànk — xol bi dafay tàmbali dogu li dale ci 6e semaine. Ci wàllu xel, ci lu bari mooy waxtu bu bég ak jaaxle di bokk, rawatina su gàtt gi doonoo lu ñu xalaatoowul. Consultation prénatale bu njëkk war na am balaa 12 semaine, ak bilan sanguin bu mat te ci lu bari njëkk échographie bu datation.",
+        wo: "Loolu mooy waxtu bi sa yaram di soppeeku gën a gaaw : tàyyeel bu tar, sino yu metti, nausées (du rekk ci suba), yónnee bu yàgg, yenn yoon jaaxle bu woyof ci coppite bu réy bii. Ci doom bi, organes yu mag yépp ñuy sos ndànk-ndànk — xol bi dafay tàmbali dogu li dale ci 6e semaine. Ci wàllu xel, ci lu bari mooy waxtu bu bég ak jaaxle di bokk, rawatina su ëmb bi doonoo lu ñu xalaatoowul. Consultation prénatale bu njëkk war na am balaa 12 semaine, ak bilan sanguin bu mat te ci lu bari njëkk échographie bu datation.",
       },
       { type: 'heading', fr: 'Deuxième trimestre (14-27 semaines) : le regain d\'énergie', wo: 'Trimestre bu ñaareel (14-27 semaine) : dellusi bu doole' },
       {
         type: 'text',
         fr: "Souvent la période la plus confortable : les nausées s'estompent progressivement, l'énergie revient, l'appétit aussi. Tu peux commencer à sentir bébé bouger vers 18-20 semaines (parfois plus tôt si c'est déjà une grossesse ultérieure) — un moment souvent très émouvant. C'est le moment de l'échographie morphologique (vers 22 semaines), qui vérifie en détail le bon développement des organes de bébé et permet, si tu le souhaites, de connaître son sexe. La peau du ventre peut démanger en s'étirant ; hydrater sa peau régulièrement (beurre de karité, huiles) aide au confort, même si cela ne prévient pas totalement les vergetures.",
-        wo: "Ci ëpp mooy waxtu bi gën a woyof : nausées yi dañuy wàcc ndànk-ndànk, doole bi dellusi, xiif bi itam. Mën nga tàmbali xam doom bi di jëfandiku ci 18-20 semaine (yenn yoon gën bu njëkk su fekkee gàtt bu ñaareel la) — waxtu buy faral di soppeeku xol. Loolu mooy waxtu échographie morphologique (ci 22 semaine), buy seet ci detail ni organes bu doom bi di màgge te man na, su ko bëggee, xam sexe bi. Der bu biir bi mën na jarax bu koy yaatu ; sang der bi ci lu sax (beurre karité, huile) dafay dimbali confort, doonte du tere vergetures ci lu mat.",
+        wo: "Ci ëpp mooy waxtu bi gën a woyof : nausées yi dañuy wàcc ndànk-ndànk, doole bi dellusi, xiif bi itam. Mën nga tàmbali xam doom bi di jëfandiku ci 18-20 semaine (yenn yoon gën bu njëkk su fekkee gàtt bu ñaareel la) — waxtu buy faral di soppeeku xol. Loolu mooy waxtu échographie morphologique (ci 22 semaine), buy seet ci detail ni organes bu doom bi di màgge te mën na, su ko bëggee, xam sexe bi. Der bu biir bi mën na jarax bu koy yaatu ; sang der bi ci lu sax (beurre karité, huile) dafay dimbali confort, doonte du tere vergetures ci lu mat.",
       },
       { type: 'heading', fr: 'Troisième trimestre (28-40 semaines) : la préparation', wo: 'Trimestre bu ñetteel (28-40 semaine) : waajal gi' },
       {
         type: 'text',
         fr: "Bébé grossit vite et prend du poids chaque semaine, ce qui peut ramener fatigue, mal de dos, jambes lourdes et essoufflement (l'utérus comprime les poumons). Les consultations deviennent plus fréquentes (toutes les 2 semaines après 7 mois, puis chaque semaine en fin de grossesse) pour surveiller la position de bébé, sa croissance et préparer l'accouchement. C'est le moment de finaliser ton plan de naissance, ta valise de maternité (vers le 8e mois) et de te renseigner sur les signes annonçant le travail (contractions régulières, perte des eaux, perte du bouchon muqueux).",
-        wo: "Doom bi dafay màgge gaaw te yokku diir ci semaine bu nekk, loolu mën na indi tàyyeel, metitu ginnaaw, tànk yu diis ak yaxantu (utérus bi dafay wuti poumons yi). Consultations yi ñuy yokku (bu ne 2 semaine gannaaw 7 weer, ba mujj bés bu nekk ci mujjug gàtt gi) ngir seetaan position doom bi, croissance-am te waajal wuute bi. Loolu mooy waxtu ngir jeexal sa plan de naissance, sa valise maternité (ci 8e mois) te xam signes yi wone travail bi (contractions yu sax, perte des eaux, perte du bouchon muqueux).",
+        wo: "Doom bi dafay màgge gaaw te yokku diir ci semaine bu nekk, loolu mën na indi tàyyeel, metitu ginnaaw, tànk yu diis ak yaxantu (utérus bi dafay wuti poumons yi). Consultations yi ñuy yokku (bu ne 2 semaine ginnaaw 7 weer, ba mujj bés bu nekk ci mujjug ëmb bi) ngir seetaan position doom bi, croissance-am te waajal wuute bi. Loolu mooy waxtu ngir jeexal sa plan de naissance, sa valise maternité (ci 8e mois) te xam signes yi wone travail bi (contractions yu sax, perte des eaux, perte du bouchon muqueux).",
       },
       {
         type: 'heading',
@@ -9492,7 +9492,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "❌ Mythe : « On ressent forcément bébé bouger dès 4 mois pile. » ✅ Réalité : cela varie de 16 à 24 semaines selon les femmes, la position du placenta et si c'est une première grossesse.\n\n❌ Mythe : « Après 7 mois, il ne se passe plus grand-chose. » ✅ Réalité : le 3e trimestre est essentiel — bébé prend l'essentiel de son poids et ses poumons finissent de mûrir, d'où l'importance de ne pas relâcher le suivi.\n\n❌ Mythe : « Chaque grossesse se ressemble. » ✅ Réalité : deux grossesses chez la même femme peuvent être très différentes en symptômes, sans que cela ait de signification particulière.",
-        wo: "❌ Njuumte : « War nga yëg doom bi di jëfandiku li dale ci 4 weer exact. » ✅ Dëgg : dafay soppeeku ci 16 ba 24 semaine ci lu dëppóo ak jigéen ji, position bu placenta bi ak su fekkee njëkk gàtt la.\n\n❌ Njuumte : « Ginnaaw 7 mois, dara amatul. » ✅ Dëgg : 3e trimestre am na solo lool — doom bi dafay yokku li ëpp ci diir-am te poumons-am dañuy jeexal màgg, looloo tax war nga sax ci suivi bi.\n\n❌ Njuumte : « Gàtt bu nekk dafay méngoo ak beneen. » ✅ Dëgg : ñaari gàtt ci benn jigéen mën nañu wuute lool ci symptômes, te loolu amul signification bu wóor.",
+        wo: "❌ Njuumte : « War nga yëg doom bi di jëfandiku li dale ci 4 weer exact. » ✅ Dëgg : dafay soppeeku ci 16 ba 24 semaine ci lu dëppóo ak jigéen ji, position bu placenta bi ak su fekkee njëkk ëmb la.\n\n❌ Njuumte : « Ginnaaw 7 mois, dara amatul. » ✅ Dëgg : 3e trimestre am na solo lool — doom bi dafay yokku li ëpp ci diir-am te poumons-am dañuy jeexal màgg, looloo tax war nga sax ci suivi bi.\n\n❌ Njuumte : « Gàtt bu nekk dafay méngoo ak beneen. » ✅ Dëgg : ñaari gàtt ci benn jigéen mën nañu wuute lool ci symptômes, te loolu amul signification bu wóor.",
       },
       {
         type: 'heading',
@@ -9507,7 +9507,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'tip',
         fr: "Chaque grossesse est différente : ces repères sont indicatifs. Note tes questions au fil des semaines pour en parler à ta sage-femme ou ton médecin à chaque consultation.",
-        wo: "Gàtt bu nekk dafa wuute : ëtape yii ñoo di rekk pexe. Bindal say laaj ci diggante bés yi ngir wax ko ak sa sage-femme walla dokteur bi ci consultation bu nekk.",
+        wo: "Gàtt bu nekk dafa wuute : ëtape yii ñoo di rekk pexe. Bindal say laaj ci diggante bés yi ngir wax ko ak sa sage-femme walla doktoor bi ci consultation bu nekk.",
       },
       {
         type: 'warning',
@@ -9519,13 +9519,13 @@ const BASE_ARTICLES: Article[] = [
   {
     id: 128,
     category: 'Grossesse',
-    categoryWo: 'Gàtt',
+    categoryWo: 'Ëmb',
     lifeStage: 'Maternité',
     lifeStageWo: 'Yaayam',
     lifeSituations: ['pregnant'],
     ageRange: 'all',
     title: 'Petits maux de la grossesse : nausées, dos, jambes lourdes',
-    titleWo: 'Metit yu ndaw ci gàtt : nausées, ginnaaw, tànk yu diis',
+    titleWo: 'Metit yu ndaw ci ëmb : nausées, ginnaaw, tànk yu diis',
     description:
       "Des désagréments courants et généralement sans danger, avec des gestes simples pour se sentir mieux au quotidien.",
     descriptionWo:
@@ -9539,7 +9539,7 @@ const BASE_ARTICLES: Article[] = [
     readers: 0,
     featured: false,
     tags: ['Grossesse', 'Nausées', 'Bien-être', 'Maternité'],
-    tagsWo: ['Gàtt', 'Nausées', 'Jàmm', 'Yaayam'],
+    tagsWo: ['Ëmb', 'Nausées', 'Dund gu dal', 'Yaayam'],
     content: [
       { type: 'heading', fr: 'Nausées et vomissements', wo: 'Nausées ak fecc' },
       {
@@ -9567,7 +9567,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Surélever les jambes en position allongée, éviter de rester debout trop longtemps, boire suffisamment d'eau et limiter le sel excessif aident à réduire les gonflements des chevilles et des pieds.",
-        wo: "Yékkati tànk yi bu ngay lëf, bàyyi taxaw yagg lool, naan ndox lu doy ak wàññi xorom yu bari dañuy wàññi fóorewu tànk yi.",
+        wo: "Yékkati tànk yi bu ngay lëf, bàyyi taxaw yàgg lool, naan ndox lu doy ak wàññi xorom yu bari dañuy wàññi fóorewu tànk yi.",
       },
       {
         type: 'heading',
@@ -9597,7 +9597,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "❌ Mythe : « Il faut souffrir en silence, c'est normal d'avoir mal pendant la grossesse. » ✅ Réalité : ces désagréments sont fréquents mais il existe presque toujours des gestes ou traitements sûrs pour les soulager — en parler n'est jamais exagéré.\n\n❌ Mythe : « Les nausées s'arrêtent forcément à la fin du premier trimestre. » ✅ Réalité : pour la plupart des femmes oui, mais certaines les ressentent plus longtemps — cela ne veut pas dire qu'il y a un problème.",
-        wo: "❌ Njuumte : « War nga muñ ci ndeye ku dul lay wax, normal la nga am metit ci gàtt gi. » ✅ Dëgg : metit yii dañu faral di am waaye am na toujours jëf walla traitement bu wóor ngir wàññi leen — wax ci mbir mi du njàggat mukk.\n\n❌ Njuumte : « Nausées yi war nañu jeex ci mujjug njëkk trimestre bi. » ✅ Dëgg : ngir li bari jigéen waaw, waaye yenn dañu leen di yëg lu yàgg — loolu du tekki ne am na jafe-jafe.",
+        wo: "❌ Njuumte : « War nga muñ ci ndeye ku dul lay wax, normal la nga am metit ci ëmb bi. » ✅ Dëgg : metit yii dañu faral di am waaye am na toujours jëf walla traitement bu wóor ngir wàññi leen — wax ci mbir mi du njàggat mukk.\n\n❌ Njuumte : « Nausées yi war nañu jeex ci mujjug njëkk trimestre bi. » ✅ Dëgg : ngir li bari jigéen waaw, waaye yenn dañu leen di yëg lu yàgg — loolu du tekki ne am na jafe-jafe.",
       },
       {
         type: 'heading',
@@ -9607,7 +9607,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Ta sage-femme peut proposer des solutions simples et sûres pour la plupart de ces désagréments (compléments, positions, gestes). Si un symptôme devient invalidant (vomissements empêchant de s'alimenter, douleur intense), une consultation dédiée permet d'exclure une cause plus sérieuse et de te soulager rapidement.",
-        wo: "Sa sage-femme mën na jox solutions yu yomb te wóor ngir li bari ci metit yii (compléments, positions, jëf). Su benn symptôme di doon bu tar (fecc buy tere lekk, mettit bu tar), consultation bu jëkk mën na wóorale ne amul jafe-jafe bu tar te wàññi la ko gaaw.",
+        wo: "Sa sage-femme mën na jox solutions yu yomb te wóor ngir li bari ci metit yii (compléments, positions, jëf). Su benn symptôme di doon bu tar (fecc buy tere lekk, metit bu tar), consultation bu jëkk mën na wóorale ne amul jafe-jafe bu tar te wàññi la ko gaaw.",
       },
       {
         type: 'tip',
@@ -9659,7 +9659,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'warning',
         fr: "Les usages décrits ici sont issus de la tradition et sont encore en cours de vérification par des professionnels de santé. Une plante « naturelle » n'est pas toujours sans danger, surtout pendant la grossesse. En cas de symptôme inquiétant, consulter d'abord : le remède traditionnel ne doit jamais retarder les soins.",
-        wo: 'Jëfandikoo yi nu wax fii ci cosaan lañu jóge te ñu ngi leen di seetaat ak professionnels de santé. Garab bu « naturel » du saa su nekk lu wóor, rawatina ci gàtt. Su symptôme buy jaaxal feeñee, jëkkal ci consultation : garab u cosaan warul yeexal topptoo bi mukk.',
+        wo: 'Jëfandikoo yi nu wax fii ci cosaan lañu jóge te ñu ngi leen di seetaat ak professionnels de santé. Garab bu « naturel » du saa su nekk lu wóor, rawatina ci ëmb. Su symptôme buy jaaxal feeñee, jëkkal ci consultation : garab u cosaan warul yeexal topptoo bi mukk.',
       },
       {
         type: 'heading',
@@ -9675,8 +9675,8 @@ const BASE_ARTICLES: Article[] = [
           'Repos, marche douce et hydratation : aident le corps à traverser la période',
         ],
         itemsWo: [
-          'Tàngal ci suufu biir (buyot, sér bu tàng) : dindi mettitu crampes, lu ñu xam la',
-          'Jinjeer ci ndox mu tàng : gëstu yi wone nañu njeriñ ci mettitu règles',
+          'Tàngal ci suufu biir (buyot, sér bu tàng) : dindi metitu crampes, lu ñu xam la',
+          'Jinjeer ci ndox mu tàng : gëstu yi wone nañu njeriñ ci metitu règles',
           'Kenkeliba ci attaaya : naan gu dal te di naanloo ndox, amul lor bu ñu xam',
           'Noppalu, dox bu woyof ak naan ndox : dañuy dimbali yaram bi ci waxtu boobu',
         ],
@@ -9689,12 +9689,12 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Pendant la grossesse, beaucoup de plantes sont déconseillées car elles peuvent provoquer des contractions ou nuire au bébé. Les décoctions concentrées, les purges et les plantes « pour nettoyer le ventre » sont à éviter. Ce qui reste sûr : une alimentation locale riche (feuilles de nébéday en sauce, poisson, fruits), le repos et le suivi prénatal régulier.",
-        wo: 'Ci gàtt, garab yu bare terewuñu leen ndax mën nañu jur contractions walla lor doom ji. Décoctions yu dëgër, purge yi ak garab yu « setal biir » war nañu leen bàyyi. Li des lu wóor : lekk gu naat gu sunu réew (xobi nebedaay ci ñeex, jën, doomi garab), noppalu ak suivi prénatal bu sax.',
+        wo: 'Ci ëmb, garab yu bare terewuñu leen ndax mën nañu jur contractions walla lor doom ji. Décoctions yu dëgër, purge yi ak garab yu « setal biir » war nañu leen bàyyi. Li des lu wóor : lekk gu naat gu sunu réew (xobi nebedaay ci ñeex, jën, doomi garab), noppalu ak suivi prénatal bu sax.',
       },
       {
         type: 'warning',
         fr: "Ne prends aucune tisane ou décoction pendant la grossesse sans en parler à la sage-femme ou au médecin qui te suit, même si une proche te la recommande avec bienveillance.",
-        wo: 'Bul naan attaaya walla décoction ci gàtt te waxuloo ko sage-femme walla doktoor biy topp sa yaram, doonte sa mbokk moo la ko digal ak xol bu leer.',
+        wo: 'Bul naan attaaya walla décoction ci ëmb te waxuloo ko sage-femme walla doktoor biy topp sa yaram, doonte sa mbokk moo la ko digal ak xol bu leer.',
       },
       {
         type: 'heading',
@@ -9724,7 +9724,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Pour les bouffées de chaleur et le sommeil difficile, les tisanes apaisantes (kinkeliba, bissap léger peu sucré), les vêtements en coton et l'activité physique régulière apportent un confort réel. Le lait caillé et les feuilles vertes locales soutiennent les os grâce au calcium. Aucun remède traditionnel ne remplace un avis médical si les symptômes sont intenses.",
-        wo: 'Ngir tàngoor yi ak nelaw bu jafe, attaaya yu dal (kenkeliba, bisaab bu woyof bu néew suukër), yére yu koton ak jëf yaram bu sax dañuy indi dal bu wér. Soow ak xob yu wert yu sunu réew dañuy dëgëral yax yi ndax calcium. Benn garab u cosaan du wuutu xalaatu doktoor su symptômes yi tara.',
+        wo: 'Ngir tàngoor yi ak nelaw bu jafe, attaaya yu dal (kenkeliba, bisaab bu woyof bu néew suukër), yére yu koton ak jëf yaram bu sax dañuy indi dal bu wér. Soow ak xob yu wert yu sunu réew dañuy dëgëral yax yi ndax calcium. Benn garab u cosaan du wuutu xalaatu doktoor su màndarga yi tara.',
       },
       {
         type: 'heading',
@@ -9734,7 +9734,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Certaines pratiques répandues sont à éviter formellement : bains de vapeur intimes, herbes ou produits placés dans le vagin, « nettoyages » internes, produits pour resserrer ou parfumer. Le vagin se nettoie tout seul ; ces pratiques détruisent son équilibre naturel et favorisent infections, irritations et douleurs.",
-        wo: 'Yenn pexe yu tas war nañu leen bàyyi bu wér : duusu vapeur ci yaram wu sutura, garab walla produit yu ñu def ci biir vagin, « setal » biir, produits yuy ñeewal walla xetal. Vagin bi dafay setu boppam ; pexe yooyu dañuy yàq natt bi te jur feebar, xasan ak mettit.',
+        wo: 'Yenn pexe yu tas war nañu leen bàyyi bu wér : duusu vapeur ci yaram wu sutura, garab walla produit yu ñu def ci biir vagin, « setal » biir, produits yuy ñeewal walla xetal. Vagin bi dafay setu boppam ; pexe yooyu dañuy yàq natt bi te jur feebar, xasan ak metit.',
       },
       {
         type: 'heading',
@@ -9752,10 +9752,10 @@ const BASE_ARTICLES: Article[] = [
         ],
         itemsWo: [
           'Deret ju bare walla ju feeñ ci biti règles yi',
-          'Yaram wu tàng, mettit wu tar walla wuy yàgg',
+          'Yaram wu tàng, metit wu tar walla wuy yàgg',
           'Pertes yu ràññeeku yu am xet gu tar walla xasan',
-          'Mettit wuy tere nelaw, liggéey walla jàng',
-          'Bépp symptôme ci diirub gàtt',
+          'Metit wuy tere nelaw, liggéey walla jàng',
+          'Bépp symptôme ci jamonoy ëmb',
         ],
       },
       {
@@ -9766,7 +9766,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "❌ Mythe : « Ce qui est naturel ne peut jamais être dangereux. »\n✅ Réalité : Certaines plantes puissantes peuvent provoquer des contractions, des interactions avec des médicaments, ou des effets indésirables — « naturel » ne veut pas dire « sans risque », surtout pendant la grossesse.\n\n❌ Mythe : « Si un remède traditionnel ne fait pas d'effet immédiat, c'est qu'il n'est pas assez fort, il faut en prendre plus. »\n✅ Réalité : Augmenter les doses de son propre chef, notamment pour des décoctions concentrées, peut être dangereux. Si un remède ne suffit pas, c'est le signal d'aller consulter, pas d'augmenter les quantités.\n\n❌ Mythe : « Parler de ses remèdes traditionnels à un soignant va le vexer ou le faire douter de sa confiance en la médecine. »\n✅ Réalité : Un bon soignant préfère savoir ce que tu utilises, pour vérifier qu'il n'y a pas d'interaction dangereuse avec un traitement — c'est une information utile, pas un aveu embarrassant.",
-        wo: "❌ Fen : « Li naturel du am doole mukk. »\n✅ Dëgg : Yenn garab yu doole mën nañu jur contractions, interactions ak garab, walla effets yu bon — « naturel » du tekki « bu ñàkk risque », rawatina ci gàtt.\n\n❌ Fen : « Su garab cosaan bi amul effet ci saa si, dafa néew doole, war nga yokk lim bi. »\n✅ Dëgg : Yokk doses sa bopp, rawatina décoctions yu dëgër, mën na am lor. Su garab bi doyul, siin la ngir woolu, du yokk lim bi.\n\n❌ Fen : « Wax sa garab cosaan ci soignant dana ko mer walla dañu la weddi kóolute ci médecine. »\n✅ Dëgg : Soignant bu baax dafay gën a bëgg xam li ngay jëfandikoo, ngir seet ndax amul interaction bu bon ak garab — ab xibaar bu jariñ la, du benn aveu bu ruslu.",
+        wo: "❌ Fen : « Li naturel du am doole mukk. »\n✅ Dëgg : Yenn garab yu doole mën nañu jur contractions, interactions ak garab, walla effets yu bon — « naturel » du tekki « bu ñàkk risque », rawatina ci ëmb.\n\n❌ Fen : « Su garab cosaan bi amul effet ci saa si, dafa néew doole, war nga yokk lim bi. »\n✅ Dëgg : Yokk doses sa bopp, rawatina décoctions yu dëgër, mën na am lor. Su garab bi doyul, màndarga la ngir woolu, du yokk lim bi.\n\n❌ Fen : « Wax sa garab cosaan ci soignant dana ko mer walla dañu la weddi kóolute ci médecine. »\n✅ Dëgg : Soignant bu baax dafay gën a bëgg xam li ngay jëfandikoo, ngir seet ndax amul interaction bu bon ak garab — ab xibaar bu jariñ la, du benn aveu bu ruslu.",
       },
       {
         type: 'tip',
@@ -9793,7 +9793,7 @@ const BASE_ARTICLES: Article[] = [
     description:
       "La « quarantaine » après l'accouchement, très répandue au Sénégal : ce qui aide vraiment la récupération, et ce qu'il vaut mieux ajuster.",
     descriptionWo:
-      "Waxtu bu 40 fan ginnaaw doom, buy am ci Sénégal bu bare : li dëgg dimbali récupération bi, ak li gëna baax soppi.",
+      "Waxtu bu 40 fan ginnaaw doom, buy am ci Senegaal bu bare : li dëgg dimbali récupération bi, ak li gën a baax soppi.",
     stage: 'young',
     audio: true,
     readTime: '13 min',
@@ -9803,7 +9803,7 @@ const BASE_ARTICLES: Article[] = [
     readers: 0,
     featured: false,
     tags: ['Savoirs traditionnels', 'Post-partum', 'Culture', 'Repos'],
-    tagsWo: ['Xam-xamu cosaan', 'Ginnaaw doom', 'Aada', 'Noflaay'],
+    tagsWo: ['Xam-xamu cosaan', 'Ginnaaw wasin', 'Aada', 'Noflaay'],
     content: [
       {
         type: 'heading',
@@ -9813,7 +9813,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Dans beaucoup de familles sénégalaises, la nouvelle mère reste principalement à la maison pendant environ 40 jours après l'accouchement, entourée des femmes de la famille et souvent de la bajenu gox. Elle est déchargée des tâches ménagères, se concentre sur sa récupération et sur son bébé, et reçoit des soins (massages, bains, plats reconstituants). Cette pratique varie d'une famille à l'autre dans sa durée et sa rigueur, mais l'idée de fond — donner du temps et du soutien à une mère qui vient d'accoucher — est une vraie richesse, que la médecine confirme aujourd'hui : le corps a réellement besoin de plusieurs semaines pour récupérer.",
-        wo: "Ci njaboot yu bare ci Sénégal, yaay bu bees jur dafay des lu bare ci kër gi diirub 40 fan ginnaaw fànnaan, ànd ak jigéen njaboot gi te ci lu bari bajenu gox. Dañu koy jële ci liggéey kër gi, mu di sopp boppam ci récupération ak ci doom ji, te am topptoo (massage, ndox, ñeex yu dëgëral). Pexe bii dafa wuute ci diirub ak seen rigueur ci njaboot ak njaboot, waaye xalaat bi ci biir — jox jamono ak ndimbal yaay buy jur — ab ndam la, te médecine dafa ko wóoral tey : yaram bi dafa soxla ay ayubés ngir récupérer bu wóor.",
+        wo: "Ci njaboot yu bare ci Senegaal, yaay bu bees jur dafay des lu bare ci kër gi diirub 40 fan ginnaaw fànnaan, ànd ak jigéen njaboot gi te ci lu bari bajenu gox. Dañu koy jële ci liggéey kër gi, mu di sopp boppam ci récupération ak ci doom ji, te am topptoo (massage, ndox, ñeex yu dëgëral). Pexe bii dafa wuute ci diirub ak seen rigueur ci njaboot ak njaboot, waaye xalaat bi ci biir — jox jamono ak ndimbal yaay buy jur — ab ndam la, te médecine dafa ko wóoral tey : yaram bi dafa soxla ay ayubés ngir récupérer bu wóor.",
       },
       {
         type: 'heading',
@@ -9840,7 +9840,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'heading',
         fr: 'Quand certaines habitudes méritent d\'être ajustées',
-        wo: 'Bu yenn aada yi gëna baax soppi',
+        wo: 'Bu yenn aada yi gën a baax soppi',
       },
       {
         type: 'text',
@@ -9897,7 +9897,7 @@ const BASE_ARTICLES: Article[] = [
     description:
       "Certains aliments sont traditionnellement évités pendant la grossesse. Ce qui est fondé, ce qui ne l'est pas, et ce dont le corps a vraiment besoin.",
     descriptionWo:
-      "Yenn lekk dañu leen tere ci cosaan diirub gàtt. Li am fondement, li amul, ak li yaram dëgg-dëgg soxla.",
+      "Yenn lekk dañu leen tere ci cosaan jamonoy ëmb. Li am fondement, li amul, ak li yaram dëgg-dëgg soxla.",
     stage: 'young',
     audio: true,
     readTime: '12 min',
@@ -9907,7 +9907,7 @@ const BASE_ARTICLES: Article[] = [
     readers: 0,
     featured: false,
     tags: ['Savoirs traditionnels', 'Grossesse', 'Alimentation', 'Culture'],
-    tagsWo: ['Xam-xamu cosaan', 'Gàtt', 'Lekk', 'Aada'],
+    tagsWo: ['Xam-xamu cosaan', 'Ëmb', 'Lekk', 'Aada'],
     content: [
       {
         type: 'heading',
@@ -9917,7 +9917,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Presque toutes les femmes enceintes entendent, un jour ou l'autre, qu'il faut éviter tel ou tel aliment « pour le bien du bébé » : certains fruits jumeaux, certains poissons, des aliments jugés « trop forts » ou « qui font grossir le bébé trop vite ». Ces conseils viennent souvent d'une intention protectrice réelle, transmise de génération en génération. Mais la plupart de ces interdits n'ont pas de base médicale, et certains, s'ils sont suivis strictement, peuvent priver la grossesse de nutriments importants.",
-        wo: "Fépp jigéen buy am gàtt dinga dégg, bés walla beneen, ne war nga moytu lii walla lale « ngir yomb doom ji » : yenn doomi garab yu ñaar-ñaar, yenn jën, lekk yu ñu xalaat ne « dafa dëgër » walla « dafay yokk doom ji gaaw lool ». Digal yii dañu bawoo ci xalaat bu wér, buñ jottali generation ci generation. Waaye li ëpp ci interdits yii amul fondement médical, te yenn, su ñu leen topp bu wóor, mën nañu wàddi gàtt bi nutriments yu am solo.",
+        wo: "Fépp jigéen buy am ëmb dinga dégg, bés walla beneen, ne war nga moytu lii walla lale « ngir yomb doom ji » : yenn doomi garab yu ñaar-ñaar, yenn jën, lekk yu ñu xalaat ne « dafa dëgër » walla « dafay yokk doom ji gaaw lool ». Digal yii dañu bawoo ci xalaat bu wér, buñ jottali generation ci generation. Waaye li ëpp ci interdits yii amul fondement médical, te yenn, su ñu leen topp bu wóor, mën nañu wàddi ëmb bi nutriments yu am solo.",
       },
       {
         type: 'heading',
@@ -9942,7 +9942,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'heading',
         fr: 'Ce qui est réellement à éviter pendant la grossesse',
-        wo: 'Li dëgg-dëgg war a moytu ci gàtt',
+        wo: 'Li dëgg-dëgg war a moytu ci ëmb',
       },
       {
         type: 'list',
@@ -9962,7 +9962,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'warning',
         fr: "Ne restreins jamais fortement ton alimentation pendant la grossesse sur la base d'une croyance seule, même bienveillante : parles-en à ta sage-femme ou ton médecin si un interdit alimentaire t'inquiète ou te pèse.",
-        wo: "Bul wàññi lool sa lekk ci gàtt ci lu dul xalaat rekk, doonte bu bon la : wax ko sa sage-femme walla doktoor su interdit alimentaire bu la tiital walla diise la.",
+        wo: "Bul wàññi lool sa lekk ci ëmb ci lu dul xalaat rekk, doonte bu bon la : wax ko sa sage-femme walla doktoor su interdit alimentaire bu la tiital walla diise la.",
       },
       {
         type: 'heading',
@@ -9972,7 +9972,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "❌ Idée reçue : « Manger des fruits ou légumes jumeaux donnera des jumeaux, ou portera malchance. »\n✅ Réalité : Les grossesses gémellaires ont des causes génétiques et biologiques (hérédité, âge, traitements de fertilité) ; aucun aliment n'influence ce résultat.\n\n❌ Idée reçue : « Manger épicé ou certains aliments « chauds » fera naître le bébé prématurément. »\n✅ Réalité : Aucune étude ne relie les épices à un accouchement prématuré ; elles sont sans danger pour une grossesse en bonne santé, sauf inconfort digestif personnel.\n\n❌ Idée reçue : « Il faut manger « pour deux » en quantité. »\n✅ Réalité : Les besoins caloriques augmentent modérément (surtout au 2e et 3e trimestre), pas du double — c'est la qualité et la variété de l'alimentation qui comptent le plus, pas la quantité doublée.",
-        wo: "❌ Xalaat bu bawoo fen : « Lekk doomi garab walla xob yu ñaar-ñaar dinga am ñaar-ñaar, walla dafay indi malchance. »\n✅ Dëgg : Gàtt yu ñaar-ñaar am nañu cause génétique ak biologique (hérédité, at, traitement fertilité) ; benn lekk du influencer njariñ boobu.\n\n❌ Xalaat bu bawoo fen : « Lekk gu diis walla lekk yu « tàng » dinay indi juddu bu njëkk jamono. »\n✅ Dëgg : Amul étude buy lëkkale épices ak juddu bu njëkk jamono ; amuñu risque ngir gàtt bu wér, lu dul diisoo digestion bu sa bopp.\n\n❌ Xalaat bu bawoo fen : « War nga lekk « ngir ñaar » ci lim. »\n✅ Dëgg : Soxla calories yi dañuy yokku ndànk (rawatina ci 2eelu ak 3eelu trimestre), du ñaari yoon — qualité ak variété lekk bi moo gëna am solo, du lim bi ñu ñaaral.",
+        wo: "❌ Xalaat bu bawoo fen : « Lekk doomi garab walla xob yu ñaar-ñaar dinga am ñaar-ñaar, walla dafay indi malchance. »\n✅ Dëgg : Gàtt yu ñaar-ñaar am nañu cause génétique ak biologique (hérédité, at, traitement fertilité) ; benn lekk du influencer njariñ boobu.\n\n❌ Xalaat bu bawoo fen : « Lekk gu diis walla lekk yu « tàng » dinay indi juddu bu njëkk jamono. »\n✅ Dëgg : Amul étude buy lëkkale épices ak juddu bu njëkk jamono ; amuñu risque ngir gàtt bu wér, lu dul diisoo digestion bu sa bopp.\n\n❌ Xalaat bu bawoo fen : « War nga lekk « ngir ñaar » ci lim. »\n✅ Dëgg : Soxla calories yi dañuy yokku ndànk (rawatina ci 2eelu ak 3eelu trimestre), du ñaari yoon — qualité ak variété lekk bi moo gën a am solo, du lim bi ñu ñaaral.",
       },
       {
         type: 'heading',
@@ -9982,7 +9982,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "La sage-femme ou le médecin qui suit ta grossesse peut faire le point sur ton alimentation en consultation prénatale et corriger, sans jugement, les habitudes qui mériteraient d'être ajustées.",
-        wo: "Sage-femme walla doktoor biy topp sa gàtt mën na xool sa lekk ci consultation prénatale te jubal, te du la àtte, aada yi gëna baax soppi.",
+        wo: "Sage-femme walla doktoor biy topp sa ëmb mën na xool sa lekk ci consultation prénatale te jubal, te du la àtte, aada yi gën a baax soppi.",
       },
       {
         type: 'tip',
@@ -10014,7 +10014,7 @@ const BASE_ARTICLES: Article[] = [
     readers: 0,
     featured: false,
     tags: ['Savoirs traditionnels', 'Fertilité', 'Culture', 'Infertilité'],
-    tagsWo: ['Xam-xamu cosaan', 'Fertilité', 'Aada', 'Ñàkk doom'],
+    tagsWo: ['Xam-xamu cosaan', 'Fertilité', 'Aada', 'Ëmb bu yeex (infertilité)'],
     content: [
       {
         type: 'heading',
@@ -10024,7 +10024,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Au Sénégal comme ailleurs, la difficulté à concevoir s'accompagne souvent d'une forte pression sociale, en particulier pour les femmes, à qui on attribue trop souvent seules la responsabilité — alors que l'infertilité concerne les deux membres du couple dans une proportion équivalente. Face à cette pression et à l'attente, beaucoup se tournent vers des gris-gris, des rituels, des prières ou des consultations auprès de guérisseurs traditionnels. C'est une réponse compréhensible face à une épreuve difficile, souvent vécue dans la honte ou le silence.",
-        wo: "Ci Sénégal ni ci yeneen bérab, jafe-jafe am doom dafay faral ànd ak pression sociale bu tar, rawatina ngir jigéen ñi, ñu ñoo leen di jox responsabilité bi doonte ñàkk doom dafay laal ñaar ñépp ci couple bi, wax kepp. Ci pression bii ak xaar bi, ñu bare dañuy jëm ci gris-gris, rituels, julli walla consultation ak guérisseurs cosaan. Tontu la bu ñu mëna xam ci jafe-jafe bu tar, buñ dund ci lu bari ci kersa walla teey.",
+        wo: "Ci Senegaal ni ci yeneen bérab, jafe-jafe am doom dafay faral ànd ak pression sociale bu tar, rawatina ngir jigéen ñi, ñu ñoo leen di jox responsabilité bi doonte ñàkk doom dafay laal ñaar ñépp ci couple bi, wax kepp. Ci pression bii ak xaar bi, ñu bare dañuy jëm ci gris-gris, rituels, julli walla consultation ak guérisseurs cosaan. Tontu la bu ñu mën a xam ci jafe-jafe bu tar, buñ dund ci lu bari ci kersa walla teey.",
       },
       {
         type: 'heading',
@@ -10050,10 +10050,10 @@ const BASE_ARTICLES: Article[] = [
           'Des examens simples permettent souvent d\'identifier une cause traitable (déséquilibre hormonal, trompes bouchées, qualité du sperme...)',
         ],
         itemsWo: [
-          'Gis sa waxtu fertile (ci wetu ovulation) ngir jubale jaxaan ci waxtu bu jub',
+          'Gis sa waxtu fertile (ci wetu ovulation) ngir jubale séy ci waxtu bu jub',
           'Dund gu wér : poids bu sax, bàyyi tabac, wàññi sangara, gérer stress',
           'Consulter ginnaaw 12 weer bu ci jéem amul njariñ (walla 6 weer su ëppee 35 at) — ngir ñaar ñépp ci couple bi, du jigéen bi rekk',
-          'Examens yu yomb dañuy faral gis cause buñ mëna faju (déséquilibre hormonal, trompes yu tëju, qualité sperme...)',
+          'Examens yu yomb dañuy faral gis cause buñ mën a faju (déséquilibre hormonal, trompes yu tëju, qualité sperme...)',
         ],
       },
       {
@@ -10111,7 +10111,7 @@ const BASE_ARTICLES: Article[] = [
     readers: 0,
     featured: false,
     tags: ['Savoirs traditionnels', 'Post-partum', 'Culture'],
-    tagsWo: ['Xam-xamu cosaan', 'Ginnaaw doom', 'Aada'],
+    tagsWo: ['Xam-xamu cosaan', 'Ginnaaw wasin', 'Aada'],
     content: [
       {
         type: 'heading',
@@ -10121,7 +10121,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Masser le ventre au beurre de karité et le maintenir avec un tissu noué (le « bandage ») dans les semaines suivant l'accouchement est une pratique très répandue au Sénégal, souvent transmise par les femmes de la famille. Elle est associée à un vrai confort et à un moment de soin, mais aussi, dans les croyances populaires, à l'idée qu'elle « remet le ventre en place » plus vite ou évite qu'il ne reste distendu.",
-        wo: "Massage biir ak karité te takk ko ak sér (« bandage ») ci ay weer ginnaaw fànnaan, pexe bu am bu bare ci Sénégal la, buñ jottali ci jigéen njaboot gi. Dañu ko lëkkalee ak dal bu wér ak waxtu topptoo, waaye itam, ci xalaat yu bare, ak xalaat ne « dafay dellu biir bi ci barabam » gaaw walla moytu mu des mu yaatu.",
+        wo: "Massage biir ak karité te takk ko ak sér (« bandage ») ci ay weer ginnaaw fànnaan, pexe bu am bu bare ci Senegaal la, buñ jottali ci jigéen njaboot gi. Dañu ko lëkkalee ak dal bu wér ak waxtu topptoo, waaye itam, ci xalaat yu bare, ak xalaat ne « dafay dellu biir bi ci barabam » gaaw walla moytu mu des mu yaatu.",
       },
       {
         type: 'heading',
@@ -10137,7 +10137,7 @@ const BASE_ARTICLES: Article[] = [
         ],
         itemsWo: [
           'Waxtu bu wér ci dalal sa bopp ak connexion ak sa yaram, buy faral am njariñ ginnaaw fànnaan',
-          'Karité dafay hydrater te dundal der buy am saa yu gàtt marqué ci gàtt',
+          'Karité dafay hydrater te dundal der buy am saa yu gàtt marqué ci ëmb',
           'Jëf bi nga topptoo sa bopp, buñ faral séddoo ak mbokk, am na njariñ psychologique bu wér',
         ],
       },
@@ -10186,7 +10186,7 @@ const BASE_ARTICLES: Article[] = [
   {
     id: 130,
     category: 'Infertilité',
-    categoryWo: 'Ñàkk doom',
+    categoryWo: 'Ëmb bu yeex (infertilité)',
     lifeStage: 'Conception',
     lifeStageWo: 'Am doom',
     lifeSituations: ['trying', 'general', 'curious'],
@@ -10206,7 +10206,7 @@ const BASE_ARTICLES: Article[] = [
     readers: 642,
     featured: false,
     tags: ['PMA', 'FIV', 'Insémination', 'Infertilité', 'Cadre légal'],
-    tagsWo: ['PMA', 'FIV', 'Insémination', 'Ñàkk doom', 'Yoon'],
+    tagsWo: ['PMA', 'FIV', 'Insémination', 'Ëmb bu yeex (infertilité)', 'Yoon'],
     content: [
       {
         type: 'heading',
@@ -10216,7 +10216,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "La Procréation Médicalement Assistée (PMA) regroupe les techniques médicales qui aident un couple à concevoir quand la grossesse ne vient pas naturellement. Les deux principales sont l'insémination artificielle et la fécondation in vitro (FIV). Elles sont pratiquées au Sénégal, principalement dans des cliniques privées à Dakar.",
-        wo: 'PMA mooy mbooleem pexe médecine yiy dimbali jëkkër ak jabar am doom su gàtt bi ñëwul ci anam bu naturel. Ñaari yi gën a mag ñooy insémination artificielle ak FIV. Dañu leen di def ci Senegaal, rawatina ci cliniques privées ci Ndakaaru.',
+        wo: 'PMA mooy mbooleem pexe médecine yiy dimbali jëkkër ak jabar am doom su ëmb bi ñëwul ci anam bu naturel. Ñaari yi gën a mag ñooy insémination artificielle ak FIV. Dañu leen di def ci Senegaal, rawatina ci cliniques privées ci Ndakaaru.',
       },
       {
         type: 'heading',
@@ -10276,12 +10276,12 @@ const BASE_ARTICLES: Article[] = [
           '6. Test de grossesse environ 12 jours après le transfert',
         ],
         itemsWo: [
-          '1. Consultation fertilité bu sëy bi (gynécologue walla centre spécialisé), ginnaaw 12 weer di jéem — walla 6 weer ginnaaw 35 at',
+          '1. Consultation fertilité bu séy bi (gynécologue walla centre spécialisé), ginnaaw 12 weer di jéem — walla 6 weer ginnaaw 35 at',
           '2. Bilan bu mat : bilan hormonal (FSH, LH, AMH), échographie pelvienne, hystérosalpingographie ngir moom ; spermogramme ngir góor gi',
           '3. Waxtaane options yi ci résultats yi : stimulation bu yomb, insémination walla FIV',
           '4. Su FIV : stimulation ovarienne (10-12 fan yu piqûres ak topp), jël ovocytes yi, boole ci laboratoire',
           '5. Teg embryon bi ci utérus bi (du metti, ay minutes rekk)',
-          '6. Test gàtt lu tollu 12 fan ginnaaw teg bi',
+          '6. Test ëmb lu tollu 12 fan ginnaaw teg bi',
         ],
       },
       {
@@ -10312,12 +10312,12 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'heading',
         fr: 'Foi, couple et PMA',
-        wo: 'Ngëm, sëy ak PMA',
+        wo: 'Ngëm, séy ak PMA',
       },
       {
         type: 'text',
         fr: "Au Sénégal, les autorités religieuses musulmanes et chrétiennes acceptent généralement la PMA quand elle utilise les gamètes du couple marié, car elle aide le couple à réaliser son désir d'enfant sans tiers. Le recours à un donneur extérieur reste en revanche largement refusé. Parler avec un guide religieux de confiance peut aider à cheminer sereinement.",
-        wo: 'Ci Senegaal, kilifa diine yu lislaam ak yu kerceen dañuy gën a nangu PMA su jëfandikoo gamètes yu jëkkër ak jabar yu takk, ndax dafay dimbali sëy bi am doom te kenn du ci dugal boppam. Waaye jël donneur bu biti, lu ñu bañ la lu bare. Waxtaan ak kilifa diine bu la wóor mën na la dimbali.',
+        wo: 'Ci Senegaal, kilifa diine yu lislaam ak yu kerceen dañuy gën a nangu PMA su jëfandikoo gamètes yu jëkkër ak jabar yu takk, ndax dafay dimbali séy bi am doom te kenn du ci dugal boppam. Waaye jël donneur bu biti, lu ñu bañ la lu bare. Waxtaan ak kilifa diine bu la wóor mën na la dimbali.',
       },
       {
         type: 'heading',
@@ -10344,7 +10344,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "❌ Mythe : « La PMA garantit toujours une grossesse. »\n✅ Réalité : Le taux de réussite d'une FIV varie selon l'âge et la cause d'infertilité, souvent entre 20 et 40% par cycle — plusieurs tentatives sont parfois nécessaires.\n\n❌ Mythe : « La PMA est réservée aux couples riches vivant en ville. »\n✅ Réalité : Si le coût reste un frein réel, certains centres proposent des paiements échelonnés — se renseigner sur les options est toujours utile avant de renoncer.\n\n❌ Mythe : « Un enfant né par PMA n'est pas vraiment « ton » enfant. »\n✅ Réalité : Quand les gamètes du couple sont utilisés (ce qui est la norme au Sénégal), l'enfant est génétiquement celui des deux parents — la PMA n'est qu'une aide technique à la conception.",
-        wo: "❌ Fen : « PMA dana wóor am gàtt bu ne. »\n✅ Dëgg : Taux réussite bu FIV dafay wuute ci at ak siin ñàkk doom bi, faral diggante 20 ba 40% ci cycle bu nekk — léegi laaj na ñaari yoon.\n\n❌ Fen : « PMA ay dëkk-jigéen rekk moo ci am. »\n✅ Dëgg : Doonte njëg mi dafa jur jafe-jafe, yenn centres dañuy proposer fay bu séddaliku — laaj xibaar ci options yi dafa am solo balaa nga bàyyi.\n\n❌ Fen : « Doom ju juddu ci PMA du sa doom bu wóor. »\n✅ Dëgg : Bu jëfandikoo gamètes yu sëy bi (mooy normal ci Senegaal), doom ji dafay bokk génétique ak ñaari waajur yi — PMA mooy rekk ab ndimbal ci wàllu technique.",
+        wo: "❌ Fen : « PMA dana wóor am ëmb bu ne. »\n✅ Dëgg : Taux réussite bu FIV dafay wuute ci at ak màndarga ñàkk doom bi, faral diggante 20 ba 40% ci cycle bu nekk — léegi laaj na ñaari yoon.\n\n❌ Fen : « PMA ay dëkk-jigéen rekk moo ci am. »\n✅ Dëgg : Doonte njëg mi dafa jur jafe-jafe, yenn centres dañuy proposer fay bu séddaliku — laaj xibaar ci options yi dafa am solo balaa nga bàyyi.\n\n❌ Fen : « Doom ju juddu ci PMA du sa doom bu wóor. »\n✅ Dëgg : Bu jëfandikoo gamètes yu séy bi (mooy normal ci Senegaal), doom ji dafay bokk génétique ak ñaari waajur yi — PMA mooy rekk ab ndimbal ci wàllu technique.",
       },
       {
         type: 'tip',
@@ -10356,7 +10356,7 @@ const BASE_ARTICLES: Article[] = [
   {
     id: 131,
     category: 'Infertilité',
-    categoryWo: 'Ñàkk doom',
+    categoryWo: 'Ëmb bu yeex (infertilité)',
     lifeStage: 'Conception',
     lifeStageWo: 'Am doom',
     lifeSituations: ['trying', 'general', 'curious', 'contraception'],
@@ -10405,7 +10405,7 @@ const BASE_ARTICLES: Article[] = [
           'Balaa chimiothérapie walla radiothérapie bu mën a yàq ovaires yi (oncofertilité) — mooy indication médicale bi gën a mag',
           'Balaa opération ci ovaires yi (endométriose bu tar, kystes yuy delluwaat)',
           'Su insuffisance ovarienne précoce am ci mbokk yi',
-          'Ngir doom bu ñu yeexal, su dund bi mayul leegi',
+          'Ngir doom bu ñu yeexal, su dund bi mayul léegi',
         ],
       },
       {
@@ -10442,7 +10442,7 @@ const BASE_ARTICLES: Article[] = [
           'Fais-toi accompagner psychologiquement : la décision touche à des questions intimes sur le désir d\'enfant et l\'avenir',
         ],
         itemsWo: [
-          'Laajal estimation ñaata ovocytes ñu mëna jël ci sa at (réserve ovarienne) balaa nga fas yéene',
+          'Laajal estimation ñaata ovocytes ñu mën a jël ci sa at (réserve ovarienne) balaa nga fas yéene',
           'Comparé njëg denc bi at mu nekk diggante centre yu bare su nga am tànn',
           'Su dee ngir traitement cancer, gaawal : ayubés bu nekk am na solo balaa chimiothérapie tàmbali',
           'Nanga ànd ak ndimbal xel : dogal bi dafay laal laaj yu ëpp solo ci mbëggeelu doom ak ëllëg',
@@ -10451,7 +10451,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "❌ Mythe : « Congeler ses ovocytes garantit une grossesse plus tard, sans limite d'âge. »\n✅ Réalité : La technique augmente les chances mais ne les garantit pas — la réussite dépend fortement du nombre et de la qualité des ovocytes prélevés, eux-mêmes liés à l'âge au moment du prélèvement.\n\n❌ Mythe : « C'est une technique réservée aux femmes qui veulent repousser la maternité par choix de carrière. »\n✅ Réalité : L'indication médicale la plus fréquente reste la préservation de la fertilité avant un traitement du cancer ou une chirurgie pouvant affecter les ovaires.",
-        wo: "❌ Fen : « Denc say ovocytes dana wóor gàtt ëllëg, du sax ci at. »\n✅ Dëgg : Pexe mi dafay yokk chances yi waaye du leen garantir — réussite bi dafa aju lool ci lim ak qualité bu ovocytes yi ñu jële, seen bopp aju ci at ma ñu leen jële.\n\n❌ Fen : « Pexe mi ay jigéen yu bëgg yeexal seen mag doom ngir liggéey rekk moo ci am. »\n✅ Dëgg : Indication médicale bi gën a bari mooy aar fertilité balaa traitement cancer walla opération bu mën a laal ovaires yi.",
+        wo: "❌ Fen : « Denc say ovocytes dana wóor gàtt ëllëg, du sax ci at. »\n✅ Dëgg : Pexe mi dafay yokk chances yi waaye du leen garantir — réussite bi dafa aju lool ci lim ak qualité bu ovocytes yi ñu jële, seen bopp aju ci at ma ñu leen jële.\n\n❌ Fen : « Pexe mi ay jigéen ñu bëgg yeexal seen mag doom ngir liggéey rekk moo ci am. »\n✅ Dëgg : Indication médicale bi gën a bari mooy aar fertilité balaa traitement cancer walla opération bu mën a laal ovaires yi.",
       },
       {
         type: 'heading',
@@ -10478,7 +10478,7 @@ const BASE_ARTICLES: Article[] = [
   {
     id: 132,
     category: 'Grossesse',
-    categoryWo: 'Gàtt',
+    categoryWo: 'Ëmb',
     lifeStage: 'Maternité',
     lifeStageWo: 'Yaayam',
     lifeSituations: ['pregnant', 'trying'],
@@ -10498,7 +10498,7 @@ const BASE_ARTICLES: Article[] = [
     readers: 512,
     featured: false,
     tags: ['Plan de naissance', 'Accouchement', 'Grossesse', 'Maternité', 'Préparation'],
-    tagsWo: ['Plan de naissance', 'Fànnaan', 'Gàtt', 'Yaayam', 'Waajal'],
+    tagsWo: ['Plan de naissance', 'Fànnaan', 'Ëmb', 'Yaayam', 'Waajal'],
     content: [
       {
         type: 'heading',
@@ -10508,7 +10508,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "C'est un document simple, d'une page, où tu notes tes souhaits pour le jour de l'accouchement : qui t'accompagne, comment tu veux gérer la douleur, ce qui compte pour toi juste après la naissance. Ce n'est pas un contrat : c'est une base de dialogue avec la sage-femme et l'équipe, qui reste maîtresse des décisions médicales si la situation l'exige.",
-        wo: 'Kayit bu yomb la, benn xët, foo bind sa bëgg-bëgg ci bésu fànnaan : kan mooy ànd ak yow, naka nga bëgg saytu mettit wi, lu am solo ci yow ginnaaw juddu gi. Du kontara : ndeyu waxtaan la ak sage-femme bi ak ekib bi, ñoom ñooy wéy di dogal ci wàllu médecine su aajo amee.',
+        wo: 'Kayit bu yomb la, benn xët, foo bind sa bëgg-bëgg ci bésu fànnaan : kan mooy ànd ak yow, naka nga bëgg saytu metit wi, lu am solo ci yow ginnaaw juddu gi. Du kontara : ndeyu waxtaan la ak sage-femme bi ak ekib bi, ñoom ñooy wéy di dogal ci wàllu médecine su aajo amee.',
       },
       {
         type: 'heading',
@@ -10527,7 +10527,7 @@ const BASE_ARTICLES: Article[] = [
         ],
         itemsWo: [
           'Ki lay ànd (jëkkër, yaay, mag jigéen) — seetal lu sa maternité may',
-          'Sa bëgg-bëgg ngir saytu mettit wi (yëngu, positions, noyyi, pétrisaas)',
+          'Sa bëgg-bëgg ngir saytu metit wi (yëngu, positions, noyyi, pétrisaas)',
           'Sa bëgg ci peau à peau ak nàmpal bu jëkk ginnaaw juddu gi',
           'Sa bëgg-bëgg ci aada walla diine (julli, woo mbokk, teraanga ngir doom ji)',
           'Xibaar yu médecine yu am solo : groupe sanguin, allergies, suivi bu wóor',
@@ -10591,7 +10591,7 @@ const BASE_ARTICLES: Article[] = [
   {
     id: 133,
     category: 'Post-partum',
-    categoryWo: 'Ginnaaw doom',
+    categoryWo: 'Ginnaaw wasin',
     lifeStage: 'Maternité',
     lifeStageWo: 'Yaayam',
     lifeSituations: ['postpartum', 'pregnant'],
@@ -10611,7 +10611,7 @@ const BASE_ARTICLES: Article[] = [
     readers: 634,
     featured: false,
     tags: ['Post-partum', 'Soutien', 'Baby blues', 'Dépression post-partum', 'Santé mentale'],
-    tagsWo: ['Ginnaaw doom', 'Ndimbal', 'Baby blues', 'Dépression', 'Wér gu xel'],
+    tagsWo: ['Ginnaaw wasin', 'Ndimbal', 'Baby blues', 'Dépression', 'Wér gu xel'],
     content: [
       {
         type: 'heading',
@@ -10681,10 +10681,10 @@ const BASE_ARTICLES: Article[] = [
         ],
         itemsWo: [
           'Xàmmeel léegi ci biir bi benn walla ñaari nit ñu wóolu ngay wax ak seen bu ñàkk atte',
-          'Bind limero bajenu gox bi walla centre de santé bi gëna jege, laata juddu gi, du ginnaaw',
+          'Bind limero bajenu gox bi walla centre de santé bi gën a jege, laata juddu gi, du ginnaaw',
           'Nangul ñam walla ndimbal kër gi ñu la may, du bëgg « moom lépp sa bopp »',
           'Def ak baay bi walla njaboot gi wàll guddi yi, doonte bu tuuti, ngir noppalu',
-          'Man nga wax « dama sonn » bu ñàkk yaakaar mbir mi soxor lool',
+          'Mën nga wax « dama sonn » bu ñàkk yaakaar mbir mi soxor lool',
         ],
       },
       {
@@ -10722,7 +10722,7 @@ const BASE_ARTICLES: Article[] = [
     description:
       "Avant même la grossesse, quelques mois de préparation font une vraie différence : bilan préconceptionnel, acide folique, hygiène de vie, équilibre émotionnel et dialogue de couple.",
     descriptionWo:
-      'Balaa gàtt bi sax, ay weer yu waajal dañuy am njeriñ bu wér : bilan préconceptionnel, acide folique, dundin bu sell, jàmm xel ak waxtaanu sëy.',
+      'Balaa ëmb bi sax, ay weer yu waajal dañuy am njeriñ bu wér : bilan préconceptionnel, acide folique, dundin bu sell, jàmm xel ak waxtaanu séy.',
     stage: 'pregnant',
     audio: true,
     readTime: '14 min',
@@ -10732,22 +10732,22 @@ const BASE_ARTICLES: Article[] = [
     readers: 728,
     featured: false,
     tags: ['Préconception', 'Fertilité', 'Grossesse', 'Préparation', 'Bien-être'],
-    tagsWo: ['Balaa gàtt', 'Fertilité', 'Gàtt', 'Waajal', 'Jàmm'],
+    tagsWo: ['Balaa ëmb', 'Fertilité', 'Ëmb', 'Waajal', 'Dund gu dal'],
     content: [
       {
         type: 'heading',
         fr: 'Pourquoi se préparer avant la grossesse ?',
-        wo: 'Lu tax waajal balaa gàtt bi ?',
+        wo: 'Lu tax waajal balaa ëmb bi ?',
       },
       {
         type: 'text',
         fr: "Les trois premiers mois de grossesse sont décisifs pour le bébé — souvent avant même que tu saches que tu es enceinte. Préparer son corps 3 à 6 mois à l'avance augmente les chances de concevoir, réduit les risques de complications et permet d'aborder la grossesse plus sereinement.",
-        wo: 'Ñetti weer yu njëkk yu gàtt bi ñoo gën a am solo ngir doom ji — faral la balaa nga xam sax ne dangaa ëmb. Waajal sa yaram 3 ba 6 weer balaa, dafay yokk chances yu am doom, wàññi risques yu complications te tax nga dund gàtt bi ci jàmm.',
+        wo: 'Ñetti weer yu njëkk yu ëmb bi ñoo gën a am solo ngir doom ji — faral la balaa nga xam sax ne dangaa ëmb. Waajal sa yaram 3 ba 6 weer balaa, dafay yokk chances yu am doom, wàññi risques yu complications te tax nga dund ëmb bi ci jàmm.',
       },
       {
         type: 'heading',
         fr: 'La consultation préconceptionnelle',
-        wo: 'Consultation balaa gàtt',
+        wo: 'Consultation balaa ëmb',
       },
       {
         type: 'text',
@@ -10775,13 +10775,13 @@ const BASE_ARTICLES: Article[] = [
           'Wàññi attaaya/kafe, bàyyi tabak ak sangara — dañuy wàññi fertilité te lor doom ji',
           'Am poids bu sell : dund gu ëpp walla gu néew dañuy jaxase ovulation',
           'Jëf yaram bu sax ak nelaw bu doy',
-          'Faj bëñ yi : feebar yu bëñ dañuy yokk risques ci diirub gàtt',
+          'Faj bëñ yi : feebar yu bëñ dañuy yokk risques ci jamonoy ëmb',
         ],
       },
       {
         type: 'heading',
         fr: 'Préparer son esprit et son couple',
-        wo: 'Waajal sa xel ak sa sëy',
+        wo: 'Waajal sa xel ak sa séy',
       },
       {
         type: 'list',
@@ -10803,7 +10803,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "❌ Mythe : « La préparation à la grossesse, c'est uniquement l'affaire de la femme. »\n✅ Réalité : Le partenaire a lui aussi un rôle : son hygiène de vie (tabac, alcool, stress) influence la fertilité du couple, et son implication dès la préparation renforce le projet commun.\n\n❌ Mythe : « Si le premier mois d'essai ne marche pas, il y a un problème. »\n✅ Réalité : Il est tout à fait normal qu'une conception prenne plusieurs mois — jusqu'à 12 mois d'essais réguliers est considéré comme normal avant de consulter pour un bilan de fertilité.\n\n❌ Mythe : « Prendre de l'acide folique n'est utile qu'une fois la grossesse confirmée. »\n✅ Réalité : L'acide folique est surtout utile AVANT la conception et dans les toutes premières semaines, quand le système nerveux du bébé se forme — souvent avant que la grossesse ne soit détectée.",
-        wo: "❌ Fen : « Waajal gàtt bi, jigéen ji rekk moo koy yor. »\n✅ Dëgg : Sa àndandoo itam am na wàllam : dundinam (tabak, sangara, stress) dafay laal fertilité bu ñaar ñi, te boole boppam ci waajal bi dafay dooleel projet bi ñu bokk.\n\n❌ Fen : « Su weer bu njëkk bu jéem bi baaxul, am na problème. »\n✅ Dëgg : Dafa normal lool conception di yàgg ay weer — ba 12 weer di jéem léegi léegi, lu normal la laata woolu ngir bilan fertilité.\n\n❌ Fen : « Acide folique jariñu na rekk bu gàtt bi wóoree. »\n✅ Dëgg : Acide folique jariñu na lool BALAA conception ak ci fan yu njëkk yi, bu système nerveux doom ji di sos — lu bari laata gàtt bi feeñ.",
+        wo: "❌ Fen : « Waajal ëmb bi, jigéen ji rekk moo koy yor. »\n✅ Dëgg : Sa àndandoo itam am na wàllam : dundinam (tabak, sangara, stress) dafay laal fertilité bu ñaar ñi, te boole boppam ci waajal bi dafay dooleel projet bi ñu bokk.\n\n❌ Fen : « Su weer bu njëkk bu jéem bi baaxul, am na problème. »\n✅ Dëgg : Dafa normal lool conception di yàgg ay weer — ba 12 weer di jéem léegi léegi, lu normal la laata woolu ngir bilan fertilité.\n\n❌ Fen : « Acide folique jariñu na rekk bu ëmb bi wóoree. »\n✅ Dëgg : Acide folique jariñu na lool BALAA conception ak ci fan yu njëkk yi, bu système nerveux doom ji di sos — lu bari laata ëmb bi feeñ.",
       },
       {
         type: 'heading',
@@ -10813,12 +10813,12 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Ta sage-femme ou ton médecin généraliste peut réaliser la consultation préconceptionnelle et t'orienter si besoin vers un(e) gynécologue pour un bilan plus approfondi. N'oublie pas d'y associer ton partenaire : certains examens (spermogramme, dépistage d'IST) le concernent directement. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver rapidement un rendez-vous près de chez toi et bien démarrer cette période de préparation.",
-        wo: "Sa sage-femme walla sa dokkeer généraliste mën na def consultation préconceptionnelle te yóbbu la su soxla ci gynécologue ngir bilan bu gëna xóot. Bul fàtte boole sa àndandoo : yenn seetu (spermogramme, dépistage IST) dañu ko laal itam. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis gaaw rendez-vous jege sa kër te tàmbali bu baax jamono waajal jii.",
+        wo: "Sa sage-femme walla sa doktoor généraliste mën na def consultation préconceptionnelle te yóbbu la su soxla ci gynécologue ngir bilan bu gën a xóot. Bul fàtte boole sa àndandoo : yenn seetu (spermogramme, dépistage IST) dañu ko laal itam. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis gaaw rendez-vous jege sa kër te tàmbali bu baax jamono waajal jii.",
       },
       {
         type: 'warning',
         fr: "Si tu prends un traitement au long cours (épilepsie, hypertension, diabète, dépression...), n'arrête jamais seule : consulte AVANT le projet de grossesse pour adapter le traitement.",
-        wo: 'Su ngay jël garab gu yàgg (épilepsie, tension, diabète, dépression...), bul ko bàyyi sa bopp mukk : consultez BALAA projet gàtt bi ngir jubbanti garab gi.',
+        wo: 'Su ngay jël garab gu yàgg (épilepsie, tension, diabète, dépression...), bul ko bàyyi sa bopp mukk : consultez BALAA projet ëmb bi ngir jubbanti garab gi.',
       },
       {
         type: 'tip',
@@ -10830,9 +10830,9 @@ const BASE_ARTICLES: Article[] = [
   {
     id: 135,
     category: 'Bien-être',
-    categoryWo: 'Jàmm',
+    categoryWo: 'Dund gu dal',
     lifeStage: 'Découverte',
-    lifeStageWo: 'Sëttali',
+    lifeStageWo: 'Feeñal',
     lifeSituations: ['curious', 'general'],
     ageRange: 'all',
     title: 'Écoute de soi : comprendre ses émotions et les signaux du corps',
@@ -10840,7 +10840,7 @@ const BASE_ARTICLES: Article[] = [
     description:
       'Fatigue, irritabilité, changements d’appétit ou de sommeil : apprendre à relier ce que ressent ton corps à ce que tu vis, pour mieux te comprendre et en parler si besoin.',
     descriptionWo:
-      'Tàyyeel, mer, soppeeku ci lekk walla ci nelaw : jàng nga jokkoo li sa yaram di yëg ak li ngay dund, ngir gëna xam sa bopp te wax ko su soxla.',
+      'Tàyyeel, mer, soppeeku ci lekk walla ci nelaw : jàng nga jokkoo li sa yaram di yëg ak li ngay dund, ngir gën a xam sa bopp te wax ko su soxla.',
     stage: 'young',
     audio: true,
     readTime: '9 min',
@@ -10850,7 +10850,7 @@ const BASE_ARTICLES: Article[] = [
     readers: 0,
     featured: false,
     tags: ['Émotions', 'Bien-être', 'Écoute de soi', 'Santé mentale'],
-    tagsWo: ['Yëgin', 'Jàmm', 'Dégante boppam', 'Wér xel'],
+    tagsWo: ['Yëgin', 'Dund gu dal', 'Dégante boppam', 'Wér xel'],
     content: [
       {
         type: 'heading',
@@ -10874,8 +10874,8 @@ const BASE_ARTICLES: Article[] = [
         itemsWo: [
           'Soppeeku ci lekk (lekk lu bari walla lu tuuti, wuute ak sa aada)',
           'Nelaw buy jaaxal : jafe gaa nelaw, yee bu bari, walla bëgg a nelaw lu tar',
-          'Tension ci yaram : bëñ yu tëj, simis yu jóg, metit biir walla bopp bu amul siin médical bu leer',
-          'Mer walla bëgg a jooy bu ñëwaale « amul siin »',
+          'Tension ci yaram : bëñ yu tëj, simis yu jóg, metit biir walla bopp bu amul màndarga médical bu leer',
+          'Mer walla bëgg a jooy bu ñëwaale « amul màndarga »',
           'Bëgg a des sa bopp walla, ci wéneen, soxla ñu wër la lu tar',
         ],
       },
@@ -10897,16 +10897,16 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'warning',
         fr: 'Si la tristesse, l’anxiété ou la perte d’intérêt pour ce que tu aimais durent depuis plusieurs semaines et t’empêchent de vivre normalement, ce n’est pas quelque chose à « surmonter seule » : parles-en à un adulte de confiance ou une professionnelle de santé.',
-        wo: 'Su tiis, jaaxle walla ñàkk bëgg-bëgg ci lu la neexoon yagg ay ayubés te tere la dund ci anam bu normal, du lu nga war a « muñ sa bopp » : wax ko ak ku la mag te wóolu walla jiganaaw wér-gi-yaram.',
+        wo: 'Su tiis, jaaxle walla ñàkk bëgg-bëgg ci lu la neexoon yàgg ay ayubés te tere la dund ci anam bu normal, du lu nga war a « muñ sa bopp » : wax ko ak ku la mag te wóolu walla jiganaaw wér-gu-yaram.',
       },
     ],
   },
   {
     id: 136,
     category: 'Sexualité & rapports',
-    categoryWo: 'Séy ak jëkkër',
+    categoryWo: 'Séy ak jokkoo',
     lifeStage: 'Autonomie',
-    lifeStageWo: 'Sag bopp',
+    lifeStageWo: 'Yor sa bopp',
     lifeSituations: ['general', 'contraception', 'curious'],
     ageRange: '18-49',
     title: 'Sexualité et vie de couple : communication, plaisir et prévention',
@@ -10924,7 +10924,7 @@ const BASE_ARTICLES: Article[] = [
     readers: 0,
     featured: false,
     tags: ['Sexualité', 'Couple', 'Communication', 'Plaisir', 'Prévention'],
-    tagsWo: ['Séy', 'Ñaar', 'Waxtaan', 'Neex', 'Jiitu'],
+    tagsWo: ['Séy', 'Ñaar', 'Waxtaan', 'Neex', 'Moytu'],
     content: [
       {
         type: 'heading',
@@ -10957,7 +10957,7 @@ const BASE_ARTICLES: Article[] = [
         itemsWo: [
           'Wax balaa, ci diggante ak ginnaaw : lan moo neex, lan moo tar, lan soppeeku',
           'Jëfandikoo lubrifiant ci ndox bu sedd : yombu te am njeriñ ci ay metit yu woyof',
-          'Xoolaat tànn contraception bu ñaar ñi ci jamono yu yagg : li baaxoon ci 20 at duñu waroon baax 10 at ci kanam',
+          'Xoolaat tànn contraception bu ñaar ñi ci jamono yu yàgg : li baaxoon ci 20 at duñu waroon baax 10 at ci kanam',
           'Bul bàyyi metit ci jëkkër « ngir bañ jaaxal » : mëriñ na ñu dégluel ko te faj ko',
         ],
       },
@@ -10969,7 +10969,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: 'La confiance dans une relation ne remplace pas le suivi médical : un dépistage IST reste pertinent après un changement de partenaire, et un bilan gynécologique annuel garde son utilité même sans symptôme. Prendre soin de sa vie intime, c’est aussi continuer à en parler avec une professionnelle de santé.',
-        wo: 'Kóolute ci séy du wuutu suivi médical : dépistage IST am na solo ginnaaw soppeeku partenaire, te bilan gynécologique bu at bu nekk am na njeriñ, symptôme walla amul. Xool sa dund intime, mooy itam sax wax ko ak jiganaaw wér-gi-yaram.',
+        wo: 'Kóolute ci séy du wuutu suivi médical : dépistage IST am na solo ginnaaw soppeeku partenaire, te bilan gynécologique bu at bu nekk am na njeriñ, symptôme walla amul. Xool sa dund intime, mooy itam sax wax ko ak jiganaaw wér-gu-yaram.',
       },
       {
         type: 'tip',
@@ -11001,7 +11001,7 @@ const BASE_ARTICLES: Article[] = [
     readers: 0,
     featured: false,
     tags: ['Ménopause', 'Santé osseuse', 'Ostéoporose', 'Prévention'],
-    tagsWo: ['Ménopause', 'Wér buur', 'Ostéoporose', 'Jiitu'],
+    tagsWo: ['Ménopause', 'Wér buur', 'Ostéoporose', 'Moytu'],
     content: [
       {
         type: 'heading',
@@ -11026,8 +11026,8 @@ const BASE_ARTICLES: Article[] = [
           'Waa kër bu am ostéoporose walla fracture',
           'Ménopause bu njëkk waxtu (balaa 40-45 at) walla ménopause bu chirurgie',
           'Tabañ ak naan sangara bu bari',
-          'Toog bu yagg te ñàkk jant',
-          'Lekk bu néew calcium ci ay at yu yagg',
+          'Toog bu yàgg te ñàkk jant',
+          'Lekk bu néew calcium ci ay at yu yàgg',
         ],
       },
       {
@@ -11045,7 +11045,7 @@ const BASE_ARTICLES: Article[] = [
         ],
         itemsWo: [
           'Calcium : meew ak li ci bawoo, jën yu ndaw ak yax, lëkk yu vert',
-          'Vitamine D : jant bu doy, compléments su soxla (wax ko ak dokkeer)',
+          'Vitamine D : jant bu doy, compléments su soxla (wax ko ak doktoor)',
           'Jëf yaram buy yor poids-am : dox, yéegu escalier, dëgg matt bu woyof',
           'Wàññi walla bàyyi tabañ, wàññi sangara',
         ],
@@ -11053,7 +11053,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'tip',
         fr: 'En cas de facteurs de risque, une ostéodensitométrie (examen simple et non invasif) permet de mesurer la densité osseuse et d’agir tôt si besoin. Utilise la carte des centres de santé et le répertoire de médecins de l’application pour en parler à une professionnelle.',
-        wo: 'Bu ameek facteurs de risque, ostéodensitométrie (examen bu yomb) mën na natt densité buur yi te jëf gaaw su soxla. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir wax ko ak jiganaaw wér-gi-yaram.',
+        wo: 'Bu ameek facteurs de risque, ostéodensitométrie (examen bu yomb) mën na natt densité buur yi te jëf gaaw su soxla. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir wax ko ak jiganaaw wér-gu-yaram.',
       },
       {
         type: 'warning',
@@ -11085,7 +11085,7 @@ const BASE_ARTICLES: Article[] = [
     readers: 0,
     featured: false,
     tags: ['Ménopause', 'Santé cardiovasculaire', 'Hypertension', 'Prévention'],
-    tagsWo: ['Ménopause', 'Wér xol', 'Tension', 'Jiitu'],
+    tagsWo: ['Ménopause', 'Wér xol', 'Tension', 'Moytu'],
     content: [
       {
         type: 'heading',
@@ -11108,7 +11108,7 @@ const BASE_ARTICLES: Article[] = [
         itemsWo: [
           'Tension : natt ko bu dëgëër, symptôme walla amul',
           'Cholestérol ak glycémie : bilan sanguin bu dëgëër war na am',
-          'Tour taille : biir buy yokk mooy siin bu war a jël bu wóor',
+          'Tour taille : biir buy yokk mooy màndarga bu war a jël bu wóor',
           'Ñàkk souffle bu bees ci jëf walla tàyyeel bu dëkk',
         ],
       },
@@ -11157,7 +11157,7 @@ const BASE_ARTICLES: Article[] = [
     description:
       'Verrues génitales dues au papillomavirus (HPV) : causes, symptômes, traitements possibles et surtout comment les prévenir (vaccination, préservatif, dépistage).',
     descriptionWo:
-      'Verrues génitales yu bawoo ci papillomavirus (HPV) : siin yi, symptômes yi, garab yi am ak lu gën a am solo ni ngay aar sa bopp (vaccination, préservatif, dépistage).',
+      'Verrues génitales yu bawoo ci papillomavirus (HPV) : màndarga yi, màndarga yi, garab yi am ak lu gën a am solo ni ngay aar sa bopp (vaccination, préservatif, dépistage).',
     stage: 'young',
     audio: true,
     readTime: '10 min',
@@ -11177,12 +11177,12 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: 'Les condylomes génitaux (aussi appelés verrues génitales) sont de petites excroissances causées par certains types du papillomavirus humain (HPV), une infection sexuellement transmissible (IST) très fréquente. La majorité des personnes sexuellement actives rencontreront un HPV au moins une fois dans leur vie, mais tous les types ne causent pas de condylomes : ceux qui en sont responsables (surtout les types 6 et 11) sont différents des types à risque de cancer du col de l’utérus — d’où l’importance de continuer le dépistage régulier même sans lésion visible.',
-        wo: 'Condylomes génitaux yi (ñu leen di woowe itam verrues génitales) ay excroissances yu ndaw yu bawoo ci yenn types bu papillomavirus humain (HPV), IST bu bari lool. Ëpp ci ñi am jaxaan dinañu dund HPV benn yoon ci seen dund, waaye du ñu ñépp di indi condylomes : ñi koy indi (rawatina types 6 ak 11) wuute nañu ak types yi mën a indi cancer du col de l’utérus — moo tax war nañu wattu dépistage bu sax, su fekkee amul lésion bu feeñ.',
+        wo: 'Condylomes génitaux yi (ñu leen di woowe itam verrues génitales) ay excroissances yu ndaw yu bawoo ci yenn types bu papillomavirus humain (HPV), IST bu bari lool. Ëpp ci ñi am séy dinañu dund HPV benn yoon ci seen dund, waaye du ñu ñépp di indi condylomes : ñi koy indi (rawatina types 6 ak 11) wuute nañu ak types yi mën a indi cancer du col de l’utérus — moo tax war nañu wattu dépistage bu sax, su fekkee amul lésion bu feeñ.',
       },
       {
         type: 'heading',
         fr: 'Transmission et facteurs favorisants',
-        wo: 'Naka mu di jëloo ak siin yi koy yokk',
+        wo: 'Naka mu di jëloo ak màndarga yi koy yokk',
       },
       {
         type: 'list',
@@ -11192,15 +11192,15 @@ const BASE_ARTICLES: Article[] = [
           'Facteurs qui augmentent le risque : immunodépression, tabac, multipartenariat, jeune âge',
         ],
         itemsWo: [
-          'Dafay jëloo ci jaxaan (vaginal, anal walla oral) ak nit ku ame ko',
+          'Dafay jëloo ci séy (vaginal, anal walla oral) ak nit ku ame ko',
           'Virus bi mën na jëloo su fekkee lésion bu feeñ amul',
-          'Siin yi koy yokk : immunodépression, tabañ, jaxaan ak nit yu bare, ndaw at',
+          'Màndarga yi koy yokk : immunodépression, tabañ, séy ak nit yu bare, ndaw at',
         ],
       },
       {
         type: 'heading',
         fr: 'Les symptômes à repérer',
-        wo: 'Symptômes yi war a gis',
+        wo: 'Màndarga yi war a gis',
       },
       {
         type: 'list',
@@ -11214,7 +11214,7 @@ const BASE_ARTICLES: Article[] = [
           'Excroissances yu ndaw, yu nooy, rose walla melo yaram',
           'Anam bu mel ni chou-fleur walla crête de coq',
           'Mën na feeñ ci : vulve, vagin, col, pénis, scrotum, périnée walla anus',
-          'Lu bari du metti, waaye mën na indi ñaxtu, jafe-jafe walla deret ginnaaw jaxaan',
+          'Lu bari du metti, waaye mën na indi ñaxtu, jafe-jafe walla deret ginnaaw séy',
         ],
       },
       {
@@ -11259,7 +11259,7 @@ const BASE_ARTICLES: Article[] = [
         itemsWo: [
           'Vaccination ci HPV : dañu koy digal li dale ci 11-14 at (jigéen ak góor), mën na am ba 26 at te yenn saay ba 45 at ci ndigalu doktoor',
           'Jëfandikoo préservatif bu jub te bu sax : dafay wàññi risque jëloo waaye du aar bu mat 100 %',
-          'Wàññi limu jaxaan yi',
+          'Wàññi limu séy yi',
           'Dëgëral système immunitaire : bàyyi tabañ, lekk bu wér, jëf yaram, xool stress',
         ],
       },
@@ -11276,7 +11276,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'warning',
         fr: 'Consulte sans attendre si une lésion apparaît ou change pendant la grossesse, saigne, grossit rapidement, ou s’accompagne de douleur importante : ces situations nécessitent un avis médical adapté.',
-        wo: 'Woolu bu ñàkk yaakaar su lésion feeñee walla soppikoo ci diirub gàtt, deret, gaaw a réy, walla àndaale ak metit bu réy : xew-xew yooyu war nañu ndigalu doktoor bu jub.',
+        wo: 'Woolu bu ñàkk yaakaar su lésion feeñee walla soppikoo ci jamonoy ëmb, deret, gaaw a réy, walla àndaale ak metit bu réy : xew-xew yooyu war nañu ndigalu doktoor bu jub.',
       },
       {
         type: 'tip',
@@ -11294,11 +11294,11 @@ const BASE_ARTICLES: Article[] = [
     lifeSituations: ['contraception', 'general', 'curious'],
     ageRange: 'all',
     title: 'La charge contraceptive : un poids porté à 90 % par les femmes',
-    titleWo: 'Jafe contraception bi : 90 % ci jigéen yi lay yor',
+    titleWo: 'Jafe contraception bi : 90 % ci jigéen ñi lay yor',
     description:
       'Pourquoi la contraception repose presque toujours sur les femmes, ce que ce déséquilibre coûte vraiment au corps et à la tête, et les options — actuelles et à venir — pour la partager en couple.',
     descriptionWo:
-      'Lu tax contraception bi dafay dëkk ci jigéen yi rekk, lu jafe bi di reer ci yaram ak xel, ak wàll yi am — tey ak ëllëg — ngir bokk ko ci séy.',
+      'Lu tax contraception bi dafay dëkk ci jigéen ñi rekk, lu jafe bi di reer ci yaram ak xel, ak wàll yi am — tey ak ëllëg — ngir bokk ko ci séy.',
     stage: 'young',
     audio: true,
     readTime: '12 min',
@@ -11316,12 +11316,12 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'heading',
         fr: 'Une charge portée à 90 % par les femmes',
-        wo: 'Jafe bu 90 % ci jigéen yi lay yor',
+        wo: 'Jafe bu 90 % ci jigéen ñi lay yor',
       },
       {
         type: 'text',
         fr: "Dans ton couple, qui pense à la contraception ? Le plus souvent, c'est elle qui avale une pilule chaque soir avec une alarme sur le téléphone pour ne pas oublier. C'est elle qui prend rendez-vous, qui attend à la clinique, qui paie la consultation et le stérilet. C'est elle qui subit les crampes de pose, les saignements, les hormones qui chamboulent tout. Et c'est encore elle qu'on regarde de travers si une grossesse arrive « par accident ». Lui, on ne lui demande rien — et personne ne trouve ça bizarre.",
-        wo: "Ci sa séy, kan moo xalaat ci contraception bi ? Li gën a bari, moom mooy naan pilule bés bu nekk, alarme ci téléphone ngir bañ a fàtte. Moom mooy jël rendez-vous, xaar ci clinique, fey consultation bi ak stérilet bi. Moom mooy dund metit poste bi, deret yi, hormones yiy soppi lépp. Te moom lañuy xool bu bon su gàtt bi juddoo « aksidaŋ ». Góor gi moom, kenn du ko laaj dara — te kenn xamul ne dafa jaaxal.",
+        wo: "Ci sa séy, kan moo xalaat ci contraception bi ? Li gën a bari, moom mooy naan pilule bés bu nekk, alarme ci téléphone ngir bañ a fàtte. Moom mooy jël rendez-vous, xaar ci clinique, fey consultation bi ak stérilet bi. Moom mooy dund metit poste bi, deret yi, hormones yiy soppi lépp. Te moom lañuy xool bu bon su ëmb bi juddoo « aksidaŋ ». Góor gi moom, kenn du ko laaj dara — te kenn xamul ne dafa jaaxal.",
       },
       {
         type: 'heading',
@@ -11331,7 +11331,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "On parle rarement de la facture invisible que beaucoup de femmes règlent en silence, parfois pendant des années.",
-        wo: "Ñu wax na tuuti ci facture bu nëbbu bi jigéen yu bare di fey ci nëbb, léegi-léegi diirub ay at.",
+        wo: "Ñu wax na tuuti ci facture bu nëbbu bi jigéen ñu bare di fey ci nëbb, léegi-léegi diirub ay at.",
       },
       {
         type: 'list',
@@ -11361,7 +11361,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "C'est la phrase qu'on entend partout, même chez le médecin, même entre amies. Elle est fausse : des solutions masculines existent déjà, et d'autres arrivent. Si on en parle si peu, c'est simplement parce que tout le monde a pris l'habitude que la contraception soit « une affaire de femmes ».",
-        wo: "Kàddu googu dañu koy dégg fu nekk, ba ci dokkeer, ba ci xarit yi. Fen la : solutions góor yi am nañu, te yeneen ñoo ngi ñëw. Su ñu ko waxul lool, mooy ndax ñépp jappe nañu ne contraception « affaire jigéen » la.",
+        wo: "Kàddu googu dañu koy dégg fu nekk, ba ci doktoor, ba ci xarit yi. Fen la : solutions góor yi am nañu, te yeneen ñoo ngi ñëw. Su ñu ko waxul lool, mooy ndax ñépp jappe nañu ne contraception « affaire jigéen » la.",
       },
       {
         type: 'heading',
@@ -11409,7 +11409,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Beaucoup de femmes portent la contraception comme un fardeau solitaire, en pensant que c'est « leur rôle ». Pourtant, dans la tradition islamique, l'espacement des naissances est une pratique reconnue depuis l'époque du Prophète (paix sur lui) — le retrait (al-'azl) était pratiqué par les compagnons, avec le consentement de l'épouse. Le consentement mutuel est central : la décision contraceptive appartient au couple, pas à un seul des deux. Et préserver la santé de la mère est une priorité — une contraception qui épuise le corps mérite d'être rediscutée à deux.",
-        wo: "Jigéen yu bare dañuy yor contraception bi ci seen bopp rekk, di jàppe ne « seen wàll » la. Waaye ci tradition islamique, digganteel juddu yi dañu ko xam li dale ci jamonoy Yonent bi (jàmm ak xéewal ci moom) — al-'azl (génne ci biti) dañu ko doon def ci compagnons yi, ak ndigalu jabar ji. Consentement bu ñaar ñépp mooy njëkk : dogal contraception bi bokk la, du kenn rekk. Aar wér yaay ji itam am na solo — contraception buy sonn yaram war na ñu ko waxtaanal ci ñaar.",
+        wo: "Jigéen ñu bare dañuy yor contraception bi ci seen bopp rekk, di jàppe ne « seen wàll » la. Waaye ci tradition islamique, digganteel juddu yi dañu ko xam li dale ci jamonoy Yonent bi (jàmm ak xéewal ci moom) — al-'azl (génne ci biti) dañu ko doon def ci compagnons yi, ak ndigalu jabar ji. Consentement bu ñaar ñépp mooy njëkk : dogal contraception bi bokk la, du kenn rekk. Aar wér yaay ji itam am na solo — contraception buy sonn yaram war na ñu ko waxtaanal ci ñaar.",
       },
       {
         type: 'warning',
@@ -11442,11 +11442,11 @@ const BASE_ARTICLES: Article[] = [
     lifeSituations: ['general', 'curious'],
     ageRange: 'all',
     title: "Intimité conjugale : ce que la tradition enseigne, sortir du silence",
-    titleWo: 'Séy ak jaxaan ci diine : génn ci nëbb',
+    titleWo: 'Séy ak séy ci diine : génn ci nëbb',
     description:
       "L'intimité conjugale n'est ni honteuse ni taboue en islam : la métaphore du vêtement, le droit de l'épouse au plaisir, et les blocages invisibles (culpabilité, vaginisme, peur) qui empêchent d'en parler.",
     descriptionWo:
-      "Jaxaan ci séy du dara lu rus walla lu ñu war a nëbb ci diine : métaphore vêtement bi, droit jabar ji ci neex, ak jafe-jafe yu nëbbu (kersa, vaginisme, ragal) yiy tere ñu wax ko.",
+      "Séy ci séy du dara lu rus walla lu ñu war a nëbb ci diine : métaphore vêtement bi, droit jabar ji ci neex, ak jafe-jafe yu nëbbu (kersa, vaginisme, ragal) yiy tere ñu wax ko.",
     stage: 'young',
     audio: true,
     readTime: '14 min',
@@ -11456,17 +11456,17 @@ const BASE_ARTICLES: Article[] = [
     readers: 0,
     featured: false,
     tags: ['Islam', 'Foi', 'Couple', 'Intimité', 'Sexualité'],
-    tagsWo: ['Islam', 'Dëgg-dëgg', 'Séy', 'Intimité', 'Jaxaan'],
+    tagsWo: ['Islam', 'Dëgg-dëgg', 'Séy', 'Intimité', 'Séy'],
     content: [
       {
         type: 'heading',
         fr: "L'intimité, un acte béni, pas honteux",
-        wo: 'Jaxaan, jëf bu barkeel, du lu rus',
+        wo: 'Séy, jëf bu barkeel, du lu rus',
       },
       {
         type: 'text',
         fr: "On t'a peut-être appris que l'intimité conjugale était un sujet honteux, dont on ne parle pas. Ce silence pèse en couple. Pourtant, l'islam ne l'a jamais présenté ainsi : l'intimité entre époux y est reconnue comme un acte de dévotion (ibadah), source de récompense spirituelle autant que de plaisir partagé.",
-        wo: "Léegi-léegi ñu jàngal la ne jaxaan ci séy mooy lu rus, lu ñu waxul. Nëbb googu dafay yomb ci séy. Waaye islam jàngalul ko noonu mukk : jaxaan ci diggante jëkkër ak jabar, jëf bu ibadah la, buy indi njariñ ci Yàlla ak neex bu ñuy bokk.",
+        wo: "Léegi-léegi ñu jàngal la ne séy ci séy mooy lu rus, lu ñu waxul. Nëbb googu dafay yomb ci séy. Waaye islam jàngalul ko noonu mukk : séy ci diggante jëkkër ak jabar, jëf bu ibadah la, buy indi njariñ ci Yàlla ak neex bu ñuy bokk.",
       },
       {
         type: 'heading',
@@ -11481,7 +11481,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Un vêtement protège, réchauffe, couvre les imperfections avec dignité, et reste tout proche du corps. Le Coran décrit les deux époux avec cette même image, dans les deux sens : chacun est le vêtement de l'autre. C'est une responsabilité partagée de protection et de proximité, pas un devoir à sens unique.",
-        wo: "Yéere dafay aar, tàngale, muur njumte yi ak teraanga, te dafa jege yaram bi lool. Alxuraan bi mel ne ñaari sëy yi ak nataal bii, ci ñaari wàll yi : ku nekk mooy yéereb moroomam. Responsabilité bu bokk la ci aar ak jegeñaale, du liggéey bu kenn rekk war a def.",
+        wo: "Yéere dafay aar, tàngale, muur njuumte yi ak teraanga, te dafa jege yaram bi lool. Alxuraan bi mel ne ñaari séy yi ak nataal bii, ci ñaari wàll yi : ku nekk mooy yéereb moroomam. Responsabilité bu bokk la ci aar ak jegeñaale, du liggéey bu kenn rekk war a def.",
       },
       {
         type: 'heading',
@@ -11491,7 +11491,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "La Sounnah protège fermement le bien-être de la femme dans l'intimité : son plaisir et son épanouissement ne sont pas des accessoires ou une faveur qu'on lui accorde, ce sont des droits reconnus, au même titre que ceux de son époux.",
-        wo: "Sunna si dafa aar bu wóor jàmmu jigéen ji ci jaxaan : neexam ak yokkuteem, du lu ñu ko may ci ndogal, ay droit lañu ñu ko xam, ni droit jëkkëram.",
+        wo: "Sunna si dafa aar bu wóor jàmmu jigéen ji ci séy : neexam ak yokkuteem, du lu ñu ko may ci ndogal, ay droit lañu ñu ko xam, ni droit jëkkëram.",
       },
       {
         type: 'heading',
@@ -11506,8 +11506,8 @@ const BASE_ARTICLES: Article[] = [
           "Le respect absolu du rythme : honorer son épouse, c'est être à l'écoute de sa fatigue, de son stress ou de son post-partum, sans jamais forcer son corps",
         ],
         itemsWo: [
-          "Solo préliminaires yi : téere yi dañuy jàppale fecc, laal ak baat yu neex laata jaxaan — yaram jigéen ji war na diir ak sécurité ngir ubbeeku",
-          'Jegeñaale xol : jaxaan yaram, mooy fóotal jegeñaale xol rekk — reeree, waxtaan ak xamante mooy njëlbeen bëgg-bëgg bi',
+          "Solo préliminaires yi : téere yi dañuy jàppale fecc, laal ak baat yu neex laata séy — yaram jigéen ji war na diir ak sécurité ngir ubbeeku",
+          'Jegeñaale xol : séy yaram, mooy fóotal jegeñaale xol rekk — reeree, waxtaan ak xamante mooy njëlbeen bëgg-bëgg bi',
           "Fonk yoon bi ci lépp : fonk sa jabar mooy déglu tàyyeelam, stressam walla post-partumam, te bul mukk forcé yaramam",
         ],
       },
@@ -11525,10 +11525,10 @@ const BASE_ARTICLES: Article[] = [
           "La peur de l'inconnu : pour les futures mariées, l'appréhension du premier rapport par manque de repères sains et bienveillants",
         ],
         itemsWo: [
-          'Kersa bu ñu jàngal : xalaat ne jaxaan « tilim » la, li bawoo ci njàngale bu tabou woon',
-          "Liggéey bu amul xol : dund jaxaan ni ndogal rekk, di fàtte fóotal mbëggeel ak bennoo",
+          'Kersa bu ñu jàngal : xalaat ne séy « tilim » la, li bawoo ci njàngale bu tabou woon',
+          "Liggéey bu amul xol : dund séy ni ndogal rekk, di fàtte fóotal mbëggeel ak bennoo",
           "Nëbb metit bi : bañ a wax bu yaram feebaree (vaginisme, sec) ndax kersa bu jubadi, fekk yaram dafay woo ndimbal",
-          'Ragal lu xamul : jigéen yu bëgg a takk, dañuy ragal jaxaan bu njëkk ndax amuñu repères yu wér',
+          'Ragal lu xamul : jigéen ñu bëgg a takk, dañuy ragal séy bu njëkk ndax amuñu repères yu wér',
         ],
       },
       {
@@ -11554,7 +11554,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Quand le corps se ferme (vaginisme) ou souffre, ce n'est ni un manque de foi ni une fatalité : un accompagnement thérapeutique — sage-femme, kinésithérapeute spécialisée ou sexologue — permet, dans la grande majorité des cas, de retrouver une intimité sereine. Pour aller plus loin, l'application propose un article dédié au vaginisme.",
-        wo: "Bu yaram tëjee boppam (vaginisme) walla feebar, du ñàkk ngëm, du itam dogal bu dul soppiku : ndimbal thérapeutique — sage-femme, kiné bu ci jàng walla sexologue — dafay tax jigéen yu bare delloosi jaxaan bu jàmm. Ngir gën a xam, application bi am na xët bu aju rekk ci vaginisme.",
+        wo: "Bu yaram tëjee boppam (vaginisme) walla feebar, du ñàkk ngëm, du itam dogal bu dul soppiku : ndimbal thérapeutique — sage-femme, kiné bu ci jàng walla sexologue — dafay tax jigéen ñu bare delloosi séy bu jàmm. Ngir gën a xam, application bi am na xët bu aju rekk ci vaginisme.",
       },
       {
         type: 'warning',
@@ -11569,12 +11569,12 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Pour concilier repères religieux et bien-être conjugal, deux interlocuteurs se complètent : un guide religieux de confiance pour la dimension spirituelle, et un professionnel de santé (sage-femme, médecin, sexologue) pour la dimension médicale. La carte des centres de santé et le répertoire de médecins de l'application peuvent t'aider à trouver une consultation où tu te sentiras à l'aise.",
-        wo: "Ngir méngale diine ak jàmmu séy, ñaari moroom ñoo koy mottali : kilifa diine bu la wóor ngir wàllu diine, ak professionnel santé (sage-femme, dokkeer, sexologue) ngir wàllu médical. Carte des centres de santé ak répertoire des médecins ci application bi mën nañu la dimbali gis consultation fu ngay yëg jàmm.",
+        wo: "Ngir méngale diine ak jàmmu séy, ñaari moroom ñoo koy mottali : kilifa diine bu la wóor ngir wàllu diine, ak professionnel santé (sage-femme, doktoor, sexologue) ngir wàllu médical. Carte des centres de santé ak répertoire des médecins ci application bi mën nañu la dimbali gis consultation fu ngay yëg jàmm.",
       },
       {
         type: 'tip',
         fr: "L'intimité est un art de la préservation mutuelle. En prendre soin, à deux, n'a rien de honteux.",
-        wo: "Jaxaan mooy ab arts bu aar ñaari nit. Wóoral ko, ci ñaar, du dara lu rus.",
+        wo: "Séy mooy ab arts bu aar ñaari nit. Wóoral ko, ci ñaar, du dara lu rus.",
       },
     ],
   },
@@ -11591,7 +11591,7 @@ const BASE_ARTICLES: Article[] = [
     description:
       "Le tissu qui tapisse l'intérieur de l'utérus s'infiltre dans sa paroi musculaire : règles abondantes, douleurs, et ce qu'il faut savoir sur la fertilité.",
     descriptionWo:
-      "Tissu bi nekk ci biir utérus bi dafay dugg ci paroi muscle bi : règles yu bari, mettit, ak lu nga war a xam ci fertilité.",
+      "Tissu bi nekk ci biir utérus bi dafay dugg ci paroi muscle bi : règles yu bari, metit, ak lu nga war a xam ci fertilité.",
     stage: 'mature',
     audio: true,
     readTime: '13 min',
@@ -11601,7 +11601,7 @@ const BASE_ARTICLES: Article[] = [
     readers: 0,
     featured: false,
     tags: ['Adénomyose', 'Règles abondantes', 'Douleurs pelviennes', 'Utérus'],
-    tagsWo: ['Adénomyose', 'Règles', 'Mettit pelvienne', 'Utérus'],
+    tagsWo: ['Adénomyose', 'Règles', 'Metit pelvienne', 'Utérus'],
     sources: [
       { title: 'Elsan — Adénomyose : définition, causes, traitement', url: 'https://www.elsan.care/fr/pathologie-et-traitement/maladies-gynecologiques/adenomyose-definition-causes-traitement' },
     ],
@@ -11624,12 +11624,12 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "L'adénomyose est asymptomatique dans 2 cas sur 3 : beaucoup de femmes concernées n'ont jamais aucun signe. C'est une maladie bénigne qui n'évolue jamais vers un cancer, et qui régresse naturellement à la ménopause, quand les hormones qui la font progresser diminuent.",
-        wo: "Adénomyose amul symptôme ci 2 cas ci 3 : jigéen yu bare yu ame ko amuñu benn siin mukk. Maladie bu baax la buy soppikoowul mukk cancer, te dafay wàññi ci boppam ci ménopause, bu hormones yiy tax mu yokku wàccee.",
+        wo: "Adénomyose amul symptôme ci 2 cas ci 3 : jigéen ñu bare yu ame ko amuñu benn màndarga mukk. Maladie bu baax la buy soppikoowul mukk cancer, te dafay wàññi ci boppam ci ménopause, bu hormones yiy tax mu yokku wàccee.",
       },
       {
         type: 'heading',
         fr: 'Les symptômes possibles',
-        wo: 'Symptômes yi mën a am',
+        wo: 'Màndarga yi mën a am',
       },
       {
         type: 'list',
@@ -11644,7 +11644,7 @@ const BASE_ARTICLES: Article[] = [
           'Règles yu bari lool te yuy yàgg (ménorragies)',
           'Règles yu metti, léegi-léegi day gën a metti ak jamono',
           'Deret ci diggante règles yi',
-          'Mettit pelvienne buy sax',
+          'Metit pelvienne buy sax',
           'Biir buy diis walla mel ni am boul',
         ],
       },
@@ -11666,7 +11666,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Le traitement dépend des symptômes ressentis et du désir ou non de grossesse. Le stérilet hormonal est souvent proposé en première intention : il réduit nettement les saignements et les douleurs pour beaucoup de femmes. D'autres options médicales existent si besoin (progestatifs, analogues de la GnRH), et une chirurgie peut être envisagée dans les formes plus résistantes ou très symptomatiques — le choix se construit avec ta gynécologue, selon ce qui te gêne le plus et tes projets.",
-        wo: "Garab bi dafay aju ci symptômes yi ngay dund ak sa bëgg-bëgg am walla bañ am doom. Stérilet hormonal, ñoo koy gën a digal ci njëkk : dafay wàññi bu wóor deret yi ak mettit yi ci jigéen yu bare. Yeneen options médicales am nañu su ko soxlaa (progestatifs, analogues GnRH), te opération mën nañu ko xalaat ci xeet yu gëna résistant walla yu tar lool — tànn bi, ci ñaar (yaw ak sa gynécologue) lañu koy defar, ci lu la gëna jafe ak say projet.",
+        wo: "Garab bi dafay aju ci màndarga yi ngay dund ak sa bëgg-bëgg am walla bañ am doom. Stérilet hormonal, ñoo koy gën a digal ci njëkk : dafay wàññi bu wóor deret yi ak metit yi ci jigéen ñu bare. Yeneen options médicales am nañu su ko soxlaa (progestatifs, analogues GnRH), te opération mën nañu ko xalaat ci xeet yu gën a résistant walla yu tar lool — tànn bi, ci ñaar (yaw ak sa gynécologue) lañu koy defar, ci lu la gën a jafe ak say projet.",
       },
       {
         type: 'heading',
@@ -11676,12 +11676,12 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "L'adénomyose peut compliquer la conception et multiplie par environ deux le risque de fausse couche, mais elle n'empêche pas d'avoir des enfants : beaucoup de femmes atteintes conçoivent naturellement. Si tu as un projet de grossesse et une adénomyose connue (ou des symptômes qui te font penser à ça), en parler tôt avec ta gynécologue permet d'adapter le suivi.",
-        wo: "Adénomyose mën na jafe am doom te yokk ñaar yoon risque fausse couche, waaye du tere am doom : jigéen yu bare yu ame ko dañuy am doom ci seen bopp. Su nga am projet gàtt te am nga adénomyose (walla symptômes yuy waral xalaat boobu), wax ko sa gynécologue gaaw dafay dimbali jubbanti suivi bi.",
+        wo: "Adénomyose mën na jafe am doom te yokk ñaar yoon risque fausse couche, waaye du tere am doom : jigéen ñu bare yu ame ko dañuy am doom ci seen bopp. Su nga am projet ëmb te am nga adénomyose (walla symptômes yuy waral xalaat boobu), wax ko sa gynécologue gaaw dafay dimbali jubbanti suivi bi.",
       },
       {
         type: 'text',
         fr: "❌ Mythe : « Adénomyose et endométriose, c'est la même maladie. »\n✅ Réalité : Ce sont deux maladies différentes, même si elles touchent parfois la même personne. L'adénomyose infiltre le muscle de l'utérus lui-même ; l'endométriose touche des tissus situés en dehors de l'utérus.\n\n❌ Mythe : « Si j'ai une adénomyose, je ne pourrai jamais avoir d'enfant. »\n✅ Réalité : La grande majorité des femmes concernées peuvent concevoir, parfois avec un accompagnement adapté si besoin.\n\n❌ Mythe : « Des règles très douloureuses et abondantes, c'est juste comme ça pour certaines femmes. »\n✅ Réalité : Une douleur ou un saignement qui s'aggrave avec le temps a une cause qui se recherche — ce n'est pas une fatalité à endurer en silence.",
-        wo: "❌ Fen : « Adénomyose ak endométriose, benn maladie la. »\n✅ Dëgg : Ñaari maladie yu wuute lañu, doonte léegi dañuy bokk kenn ki. Adénomyose dafay dugg ci muscle utérus bi ci boppam ; endométriose dafay laal tissus yi nekk ci biti utérus bi.\n\n❌ Fen : « Su ma amee adénomyose, mënuma mukk am doom. »\n✅ Dëgg : Ëpp jigéen yu ame ko mën nañu am doom, léegi-léegi ak ndimbal bu dëppóo su ko soxlaa.\n\n❌ Fen : « Règles yu metti lool te bari, nii lañu mel ci yenn jigéen. »\n✅ Dëgg : Metit walla deret buy gën a tar ak jamono am na cause buñ war a wut — du dara lu war a muñ ci suuf sekk.",
+        wo: "❌ Fen : « Adénomyose ak endométriose, benn maladie la. »\n✅ Dëgg : Ñaari maladie yu wuute lañu, doonte léegi dañuy bokk kenn ki. Adénomyose dafay dugg ci muscle utérus bi ci boppam ; endométriose dafay laal tissus yi nekk ci biti utérus bi.\n\n❌ Fen : « Su ma amee adénomyose, mënuma mukk am doom. »\n✅ Dëgg : Ëpp jigéen ñu ame ko mën nañu am doom, léegi-léegi ak ndimbal bu dëppóo su ko soxlaa.\n\n❌ Fen : « Règles yu metti lool te bari, nii lañu mel ci yenn jigéen. »\n✅ Dëgg : Metit walla deret buy gën a tar ak jamono am na cause buñ war a wut — du dara lu war a muñ ci suuf sekk.",
       },
       {
         type: 'heading',
@@ -11691,29 +11691,29 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Une sage-femme ou un médecin généraliste peut orienter vers une échographie en première intention. Pour le suivi et les décisions de traitement, une consultation avec un(e) gynécologue est recommandée, surtout si les saignements sont abondants, si tu as un projet de grossesse, ou si les douleurs gênent ton quotidien. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver une consultation près de chez toi.",
-        wo: "Sage-femme walla médecin généraliste mën na la yóbbu ci échographie bu njëkk. Ngir topptoo ak dogal garab, consultation ak gynécologue lañu digal, rawatina su deret yi baree, su nga am projet gàtt, walla su mettit yi jafee say bés yu nekk. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis consultation jege sa kër.",
+        wo: "Sage-femme walla médecin généraliste mën na la yóbbu ci échographie bu njëkk. Ngir topptoo ak dogal garab, consultation ak gynécologue lañu digal, rawatina su deret yi baree, su nga am projet ëmb, walla su metit yi jafee say bés yu nekk. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis consultation jege sa kër.",
       },
       {
         type: 'warning',
         fr: "Des règles qui trempent une protection en moins d'une heure, des douleurs qui s'aggravent ou une anémie (fatigue intense, essoufflement) méritent une consultation rapide.",
-        wo: "Règles yuy fees protection ci lu néew ci benn waxtu, mettit yuy gën a tar walla anémie (sonn bu réy, souffler bu jafe) war naa tax consultation bu gaaw.",
+        wo: "Règles yuy fees protection ci lu néew ci benn waxtu, metit yuy gën a tar walla anémie (sonn bu réy, souffler bu jafe) war naa tax consultation bu gaaw.",
       },
     ],
   },
   {
     id: 212,
     category: 'Vulve & santé intime',
-    categoryWo: 'Vulve ak setal yaram',
+    categoryWo: 'Vulve ak wér-gu-yaramu bérab yu nëbbu',
     lifeStage: 'Corps',
     lifeStageWo: 'Yaram',
     lifeSituations: ['general', 'curious'],
     ageRange: '18-44',
     title: 'Bartholinite : quand la glande de Bartholin s\'infecte',
-    titleWo: 'Bartholinite : bu glande Bartholin am jaxaan',
+    titleWo: 'Bartholinite : bu glande Bartholin am séy',
     description:
       "Douleur soudaine et intense d'un seul côté de la vulve ? Comprendre le kyste et l'infection des glandes de Bartholin, et comment les soigner.",
     descriptionWo:
-      "Mettit bu gaaw te metti ci wenn wàllu vulve bi ? Xam kyste ak jaxaan glandes Bartholin yi, ak ni ñu leen di faj.",
+      "Metit bu gaaw te metti ci wenn wàllu vulve bi ? Xam kyste ak séy glandes Bartholin yi, ak ni ñu leen di faj.",
     stage: 'young',
     audio: true,
     readTime: '10 min',
@@ -11723,7 +11723,7 @@ const BASE_ARTICLES: Article[] = [
     readers: 0,
     featured: false,
     tags: ['Bartholinite', 'Douleur vulvaire', 'Infection', 'Vulve'],
-    tagsWo: ['Bartholinite', 'Mettit vulve', 'Jaxaan', 'Vulve'],
+    tagsWo: ['Bartholinite', 'Metit vulve', 'Séy', 'Vulve'],
     sources: [
       { title: 'Elsan — Bartholinite : définition, causes, traitement', url: 'https://www.elsan.care/fr/pathologie-et-traitement/maladies-gynecologiques/bartholinite-definition-causes-traitement' },
     ],
@@ -11736,7 +11736,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Les glandes de Bartholin sont deux petites glandes situées de chaque côté de l'entrée du vagin, qui produisent normalement le liquide lubrifiant. Quand le canal de l'une d'elles s'obstrue, le liquide s'accumule et forme un kyste ; si ce kyste s'infecte, on parle de bartholinite — une inflammation douloureuse, mais qui se soigne bien.",
-        wo: "Glandes Bartholin yi ay ñaari glandes yu ndaw yu nekk ci ñaari wàllu buntu vagin bi, di génne liquide buy lubrifier. Bu canal bu benn ci ñoom tëjee, liquide bi dafay dajaloo te sos kyste ; su kyste bi amee jaxaan, ñu koy wax bartholinite — inflammation bu metti waaye buy faju bu baax.",
+        wo: "Glandes Bartholin yi ay ñaari glandes yu ndaw yu nekk ci ñaari wàllu buntu vagin bi, di génne liquide buy lubrifier. Bu canal bu benn ci ñoom tëjee, liquide bi dafay dajaloo te sos kyste ; su kyste bi amee séy, ñu koy wax bartholinite — inflammation bu metti waaye buy faju bu baax.",
       },
       {
         type: 'heading',
@@ -11755,13 +11755,13 @@ const BASE_ARTICLES: Article[] = [
           'Infection bactérienne : chlamydia, gonocoque, walla bactéries digestives',
           'Diabète mën na yokk infections yi',
           'Setal yaram intime bu jubadi (bu tar lool walla bu doyul)',
-          'Jaxaan yu bari',
+          'Séy yu bari',
         ],
       },
       {
         type: 'heading',
         fr: 'Les symptômes',
-        wo: 'Symptômes yi',
+        wo: 'Màndarga yi',
       },
       {
         type: 'list',
@@ -11772,7 +11772,7 @@ const BASE_ARTICLES: Article[] = [
           'Parfois de la fièvre ou un écoulement de pus',
         ],
         itemsWo: [
-          'Mettit bu metti ci wenn wàllu vulve bi',
+          'Metit bu metti ci wenn wàllu vulve bi',
           "Jafe-jafe ci dox walla toog",
           'Am boul buñ mën a laal',
           'Léegi tàngoor walla pus buy génn',
@@ -11791,7 +11791,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'tip',
         fr: "N'essaie jamais de percer ou de vider le kyste toi-même : cela peut aggraver l'infection. Consulte plutôt une sage-femme ou un médecin.",
-        wo: "Bul jéem ne ubbi walla wuti kyste bi sa bopp mukk : dafay mën a yokk jaxaan bi. Woolu sage-femme walla médecin.",
+        wo: "Bul jéem ne ubbi walla wuti kyste bi sa bopp mukk : dafay mën a yokk séy bi. Woolu sage-femme walla médecin.",
       },
       {
         type: 'text',
@@ -11806,12 +11806,12 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Devant une grosseur douloureuse de la vulve, consulte une sage-femme, un médecin généraliste ou une gynécologue plutôt que d'attendre que ça passe. Elle touche surtout les femmes entre 20 et 30 ans, et se soigne bien une fois prise en charge. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver une consultation près de chez toi.",
-        wo: "Su nga am boul buy metti ci vulve bi, woolu sage-femme, médecin généraliste walla gynécologue, bul xaar mu jóge boppam. Dafay gën a laal jigéen yi ci diggante 20 ak 30 at, te dafay faju bu baax bu ñu ko jàppee. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis consultation jege sa kër.",
+        wo: "Su nga am boul buy metti ci vulve bi, woolu sage-femme, médecin généraliste walla gynécologue, bul xaar mu jóge boppam. Dafay gën a laal jigéen ñi ci diggante 20 ak 30 at, te dafay faju bu baax bu ñu ko jàppee. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis consultation jege sa kër.",
       },
       {
         type: 'warning',
         fr: "Une douleur qui s'aggrave rapidement, une fièvre élevée, ou une grosseur qui grossit vite méritent une consultation rapide.",
-        wo: "Mettit buy gën a tar bu gaaw, tàngoor bu réy, walla boul buy mag gaaw war naa tax consultation bu gaaw.",
+        wo: "Metit buy gën a tar bu gaaw, tàngoor bu réy, walla boul buy mag gaaw war naa tax consultation bu gaaw.",
       },
     ],
   },
@@ -11898,7 +11898,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "❌ Mythe : « Les bouffées de chaleur ne touchent que les femmes ménopausées. »\n✅ Réalité : Elles peuvent survenir pendant les règles, la grossesse, en cas de stress ou de troubles thyroïdiens, à tout âge.\n\n❌ Mythe : « Il n'y a rien à faire, il faut juste les endurer. »\n✅ Réalité : Des solutions hormonales et non hormonales existent, et méritent d'être essayées si elles gênent ton quotidien.",
-        wo: "❌ Fen : « Bouffées de chaleur, jigéen yu ménopause rekk lañu laal. »\n✅ Dëgg : Mën nañu am ci diirub règles, gàtt, stress walla jafe-jafe thyroïde, ci nit ku mag walla ku ndaw.\n\n❌ Fen : « Amul dara lu ñu def, war nañu muñ rekk. »\n✅ Dëgg : Solutions hormonales ak yu dul hormonales am nañu, te yelloo nañu ñu ci jéem su ñu jafee say bés yu nekk.",
+        wo: "❌ Fen : « Bouffées de chaleur, jigéen ñu ménopause rekk lañu laal. »\n✅ Dëgg : Mën nañu am ci diirub règles, gàtt, stress walla jafe-jafe thyroïde, ci nit ku mag walla ku ndaw.\n\n❌ Fen : « Amul dara lu ñu def, war nañu muñ rekk. »\n✅ Dëgg : Solutions hormonales ak yu dul hormonales am nañu, te yelloo nañu ñu ci jéem su ñu jafee say bés yu nekk.",
       },
       {
         type: 'heading',
@@ -11908,7 +11908,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Une sage-femme, un médecin généraliste ou une gynécologue peut t'aider à trouver la solution la mieux adaptée. Pour aller plus loin sur la ménopause dans son ensemble, l'application propose un article dédié. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver une consultation près de chez toi.",
-        wo: "Sage-femme, médecin généraliste walla gynécologue mën na la dimbali gis solution bi gëna dëppóo. Ngir gën a xam ci ménopause bi ci mbatiitam, application bi am na xët bu ci aju rekk. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis consultation jege sa kër.",
+        wo: "Sage-femme, médecin généraliste walla gynécologue mën na la dimbali gis solution bi gën a dëppóo. Ngir gën a xam ci ménopause bi ci mbatiitam, application bi am na xët bu ci aju rekk. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis consultation jege sa kër.",
       },
       {
         type: 'tip',
@@ -11926,7 +11926,7 @@ const BASE_ARTICLES: Article[] = [
     lifeSituations: ['general', 'contraception', 'curious'],
     ageRange: 'all',
     title: "Chlamydia : l'infection silencieuse à ne pas ignorer",
-    titleWo: 'Chlamydia : jaxaan bu nëbbu buñ war a moytu',
+    titleWo: 'Chlamydia : séy bu nëbbu buñ war a moytu',
     description:
       "IST très répandue, souvent sans aucun symptôme : transmission, dépistage, traitement simple et efficace, et pourquoi ne pas la négliger.",
     descriptionWo:
@@ -11953,7 +11953,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "La chlamydia est une infection sexuellement transmissible (IST) très répandue, causée par la bactérie Chlamydia trachomatis. On la surnomme « l'infection silencieuse », car elle ne provoque souvent aucun symptôme — ce qui ne l'empêche pas de pouvoir avoir des conséquences si elle n'est pas dépistée et traitée.",
-        wo: "Chlamydia mooy IST bu bari lool, buy bawoo ci bactérie Chlamydia trachomatis. Ñu koy woowe « jaxaan bu nëbbu », ndax souvent amul symptôme — loolu tekkiwul ne amul conséquences su ñu ko dépistéwul te faju.",
+        wo: "Chlamydia mooy IST bu bari lool, buy bawoo ci bactérie Chlamydia trachomatis. Ñu koy woowe « séy bu nëbbu », ndax souvent amul symptôme — loolu tekkiwul ne amul conséquences su ñu ko dépistéwul te faju.",
       },
       {
         type: 'heading',
@@ -11967,14 +11967,14 @@ const BASE_ARTICLES: Article[] = [
           "Transmission possible de la mère à l'enfant lors de l'accouchement",
         ],
         itemsWo: [
-          'Jaxaan bu amul protection (vaginal, anal, oral)',
+          'Séy bu amul protection (vaginal, anal, oral)',
           'Mën na jëloo yaay-doom ci diirub accouchement',
         ],
       },
       {
         type: 'heading',
         fr: 'Les symptômes, quand ils existent',
-        wo: 'Symptômes yi, bu ame nañu',
+        wo: 'Màndarga yi, bu ame nañu',
       },
       {
         type: 'list',
@@ -11984,9 +11984,9 @@ const BASE_ARTICLES: Article[] = [
           "Souvent : aucun symptôme du tout, d'où l'importance du dépistage même sans signe",
         ],
         itemsWo: [
-          'Ci jigéen ji : mettit biir, pertes vaginales yu jubadi, brûlures ci uriner, deret ci diggante règles yi',
-          'Ci góor ji : brûlures urinaires, écoulement, mettit testicules',
-          'Souvent : amul benn symptôme, moo tax dépistage am solo doonte amul siin',
+          'Ci jigéen ji : metit biir, pertes vaginales yu jubadi, brûlures ci uriner, deret ci diggante règles yi',
+          'Ci góor ji : brûlures urinaires, écoulement, metit testicules',
+          'Souvent : amul benn symptôme, moo tax dépistage am solo doonte amul màndarga',
         ],
       },
       {
@@ -12017,12 +12017,12 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Le préservatif systématique reste la meilleure protection, associé à un dépistage régulier — particulièrement recommandé chez les personnes sexuellement actives de 15 à 25 ans, même sans aucun symptôme.",
-        wo: "Préservatif bu sax mooy aar bi gën a baax, boole ko ak dépistage bu sax — ñu koy gën a digal ñi am jaxaan te am 15 ba 25 at, doonte amul benn symptôme.",
+        wo: "Préservatif bu sax mooy aar bi gën a baax, boole ko ak dépistage bu sax — ñu koy gën a digal ñi am séy te am 15 ba 25 at, doonte amul benn symptôme.",
       },
       {
         type: 'text',
         fr: "❌ Mythe : « Si je n'ai aucun symptôme, je n'ai rien à craindre. »\n✅ Réalité : La chlamydia est le plus souvent silencieuse — le dépistage régulier est le seul moyen fiable de savoir.\n\n❌ Mythe : « Une fois traitée, je suis protégée pour toujours. »\n✅ Réalité : On peut être réinfectée après un nouveau rapport avec une personne infectée — se protéger reste nécessaire à chaque fois.",
-        wo: "❌ Fen : « Su amul symptôme, amul dara lu ma war a ragal. »\n✅ Dëgg : Chlamydia souvent nëbbu la — dépistage bu sax mooy kese wàll bu wóor ngir xam.\n\n❌ Fen : « Bu ma ko fajee benn yoon, aar naa ba fàww. »\n✅ Dëgg : Mën nga delluwaat am ko ginnaaw beneen jaxaan ak nit ku ame ko — aar sa bopp war na sax bépp yoon.",
+        wo: "❌ Fen : « Su amul symptôme, amul dara lu ma war a ragal. »\n✅ Dëgg : Chlamydia souvent nëbbu la — dépistage bu sax mooy kese wàll bu wóor ngir xam.\n\n❌ Fen : « Bu ma ko fajee benn yoon, aar naa ba fàww. »\n✅ Dëgg : Mën nga delluwaat am ko ginnaaw beneen séy ak nit ku ame ko — aar sa bopp war na sax bépp yoon.",
       },
       {
         type: 'heading',
@@ -12037,7 +12037,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'warning',
         fr: "Des douleurs abdominales basses associées à de la fièvre peuvent signaler une infection qui a évolué : consulte rapidement plutôt que d'attendre.",
-        wo: "Mettit biir bu suuf ak tàngoor mën na wone jaxaan bu yëngu : woolu bu gaaw, bul xaar.",
+        wo: "Metit biir bu suuf ak tàngoor mën na wone séy bu yëngu : woolu bu gaaw, bul xaar.",
       },
     ],
   },
@@ -12103,7 +12103,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "La pose se fait en quelques minutes, en consultation. Elle peut provoquer une gêne ou des crampes passagères, comparables à des douleurs de règles — rien qui doive t'empêcher d'en parler si tu appréhendes. Contrairement à une idée reçue répandue, le stérilet peut être posé que tu aies déjà eu un enfant ou non.",
-        wo: "Pose bi dafay def ay simili, ci consultation. Mën na indi jafe-jafe walla crampes bu diirub tuuti, mel ni mettitu règles — dara lu war a tere nga ko wax su nga ragalee. Ci lu wuute ak njuumte bu siiw, stérilet bi mën nañu ko teg doonte am nga doom walla amoo ko.",
+        wo: "Pose bi dafay def ay simili, ci consultation. Mën na indi jafe-jafe walla crampes bu diirub tuuti, mel ni metitu règles — dara lu war a tere nga ko wax su nga ragalee. Ci lu wuute ak njuumte bu siiw, stérilet bi mën nañu ko teg doonte am nga doom walla amoo ko.",
       },
       {
         type: 'heading',
@@ -12143,7 +12143,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'tip',
         fr: "Un léger inconfort les premiers jours après la pose est normal. Une douleur intense et persistante, ou de la fièvre, mérite en revanche une consultation rapide.",
-        wo: "Jafe-jafe bu néew ci njëkk fan yi ginnaaw pose bi, normal la. Waaye mettit bu tar te sax, walla tàngoor, war naa tax consultation bu gaaw.",
+        wo: "Jafe-jafe bu néew ci njëkk fan yi ginnaaw pose bi, normal la. Waaye metit bu tar te sax, walla tàngoor, war naa tax consultation bu gaaw.",
       },
     ],
   },
@@ -12183,7 +12183,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "L'implant est un petit bâtonnet flexible, inséré sous la peau du bras par un(e) professionnel(le) de santé. Il diffuse en continu une hormone progestative (étonogestrel) pendant 3 ans, empêchant l'ovulation. C'est une bonne alternative à la pilule ou au stérilet, notamment pour les femmes qui craignent les oublis, ou qui ne peuvent pas prendre d'œstrogènes.",
-        wo: "Implant bi mooy bant bu ndaw te flexible, buñ dugal ci suuf deru loxo bi ak ndimbalu professionnel santé. Dafay génne bu sax hormone progestative (étonogestrel) diirub 3 at, di tere ovulation bi. Alternative bu baax la ci pilule bi walla stérilet bi, rawatina ngir jigéen yi ragal fàtte, walla yi mënul jël œstrogènes.",
+        wo: "Implant bi mooy bant bu ndaw te flexible, buñ dugal ci suuf deru loxo bi ak ndimbalu professionnel santé. Dafay génne bu sax hormone progestative (étonogestrel) diirub 3 at, di tere ovulation bi. Alternative bu baax la ci pilule bi walla stérilet bi, rawatina ngir jigéen ñi ragal fàtte, walla yi mënul jël œstrogènes.",
       },
       {
         type: 'heading',
@@ -12203,7 +12203,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Les premiers mois, les règles peuvent devenir irrégulières : plus légères, absentes, ou avec des saignements imprévisibles. Ce n'est pas dangereux, mais ça peut surprendre — beaucoup de femmes voient ce rythme se stabiliser avec le temps. Chez certaines, de légers changements de poids ou d'humeur sont rapportés, de façon variable selon les personnes.",
-        wo: "Njëkk weer yi, règles yi mën nañu doon irrégulières : yu gën a woyof, yu ñàkk, walla ak deret buñ waxul. Du dara lu dañu, waaye mën na jaaxal — jigéen yu bare dañuy gis rythme bi taxaw ak jamono. Ci yenn jigéen, soppikug diis walla xol yu néew mën nañu am, ci lu wuute ci nit ku nekk.",
+        wo: "Njëkk weer yi, règles yi mën nañu doon irrégulières : yu gën a woyof, yu ñàkk, walla ak deret buñ waxul. Du dara lu dañu, waaye mën na jaaxal — jigéen ñu bare dañuy gis rythme bi taxaw ak jamono. Ci yenn jigéen, soppikug diis walla xol yu néew mën nañu am, ci lu wuute ci nit ku nekk.",
       },
       {
         type: 'heading',
@@ -12228,7 +12228,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'warning',
         fr: "Une douleur intense, une rougeur qui s'étend, ou une impossibilité de sentir l'implant méritent une consultation rapide.",
-        wo: "Mettit bu tar, xonq buy yaatu, walla bañ a laal implant bi war naa tax consultation bu gaaw.",
+        wo: "Metit bu tar, xonq buy yaatu, walla bañ a laal implant bi war naa tax consultation bu gaaw.",
       },
     ],
   },
@@ -12302,7 +12302,7 @@ const BASE_ARTICLES: Article[] = [
           'Pince réservoir bi bu nga koy teg ngir bàyyi bërëb ngir liquide bi',
           'Sol ko BALAA jokkoo génital bu nekk, du rekk balaa pénétration',
           "Jëfandikoo lubrifiant bu ndox walla silicone ak préservatif latex — lubrifiant bu huile mën na ko yàq",
-          'Génne ko ak nga jàpp base bi, bu jaxaan bi jeexee, balaa mu ramoll',
+          'Génne ko ak nga jàpp base bi, bu séy bi jeexee, balaa mu ramoll',
           'Benn jëfandikoo rekk : bul ko delluwaat jëfandikoo mukk',
         ],
       },
@@ -12314,7 +12314,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Si le préservatif se déchire ou glisse, consulte rapidement pour évaluer si un traitement post-exposition au VIH est nécessaire (idéalement dans les 4h, au plus tard dans les 48h), et envisage la pilule du lendemain si une grossesse n'est pas souhaitée.",
-        wo: "Su préservatif bi feccee walla glissé, woolu bu gaaw ngir seetal ndax traitement post-exposition VIH war na (bu baax ci 4h, au plus tard ci 48h), te xalaat pilule du lendemain su gàtt doonul li nga bëgg.",
+        wo: "Su préservatif bi feccee walla glissé, woolu bu gaaw ngir seetal ndax traitement post-exposition VIH war na (bu baax ci 4h, au plus tard ci 48h), te xalaat pilule du lendemain su ëmb doonul li nga bëgg.",
       },
       {
         type: 'text',
@@ -12346,7 +12346,7 @@ const BASE_ARTICLES: Article[] = [
     description:
       "Après un rapport non ou mal protégé : ce qu'est la contraception d'urgence, les deux options qui existent, et pourquoi agir vite compte.",
     descriptionWo:
-      "Ginnaaw jaxaan bu amul walla bu bon aar : lan la contraception d'urgence, ñaari options yi am, ak lu tax gaaw am solo.",
+      "Ginnaaw séy bu amul walla bu bon aar : lan la contraception d'urgence, ñaari options yi am, ak lu tax gaaw am solo.",
     stage: 'young',
     audio: true,
     readTime: '9 min',
@@ -12369,7 +12369,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "La pilule du lendemain est une contraception hormonale ponctuelle, prise après un rapport non protégé ou mal protégé (préservatif déchiré, oubli de pilule...). Elle peut être utilisée par toute femme, quel que soit son âge, et n'est pas réservée à une situation ou une autre en particulier.",
-        wo: "Pilule du lendemain bi contraception hormonale bu benn yoon la, buñ jël ginnaaw jaxaan bu amul aar walla bu bon aar (préservatif bu fecc, fàtte pilule...). Jigéen bu nekk mën na ko jëfandikoo, doonte at yaan, te du rekk ngir situation bu wóor.",
+        wo: "Pilule du lendemain bi contraception hormonale bu benn yoon la, buñ jël ginnaaw séy bu amul aar walla bu bon aar (préservatif bu fecc, fàtte pilule...). Jigéen bu nekk mën na ko jëfandikoo, doonte at yaan, te du rekk ngir situation bu wóor.",
       },
       {
         type: 'heading',
@@ -12379,7 +12379,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Il existe deux options : le lévonorgestrel, à prendre dans les 72 heures après le rapport, et l'ulipristal, efficace jusqu'à 120 heures. Dans les deux cas, le principe est le même : plus elle est prise tôt, plus elle est efficace. N'attends pas.",
-        wo: "Ñaari options am nañu : lévonorgestrel, buñ jël ci 72 waxtu ginnaaw jaxaan bi, ak ulipristal, efficace ba 120 waxtu. Ci ñaar yi, njëlbeen bi bokk na : su ko gën a jël gaaw, la gën a efficace. Bul xaar.",
+        wo: "Ñaari options am nañu : lévonorgestrel, buñ jël ci 72 waxtu ginnaaw séy bi, ak ulipristal, efficace ba 120 waxtu. Ci ñaar yi, njëlbeen bi bokk na : su ko gën a jël gaaw, la gën a efficace. Bul xaar.",
       },
       {
         type: 'heading',
@@ -12389,7 +12389,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "L'efficacité varie de 58 à 95% selon le délai entre le rapport et la prise. Ce n'est donc pas garanti à 100% : si tes règles n'arrivent pas dans les jours qui suivent, fais un test de grossesse pour en avoir le cœur net. Une alternative encore plus efficace, si tu peux y accéder rapidement, est la pose d'un stérilet au cuivre dans les jours suivant le rapport.",
-        wo: "Efficacité bi dafay wuute li dale 58 ba 95% ci lu dëppóo ak délai diggante jaxaan bi ak jël bi. Du garanti 100% : su say règles ñëwul ci fan yiy topp, def test de grossesse ngir xam bu wóor. Beneen alternative bu gëna efficace, su nga ko mën a ame gaaw, mooy teg stérilet cuivre ci fan yiy topp jaxaan bi.",
+        wo: "Efficacité bi dafay wuute li dale 58 ba 95% ci lu dëppóo ak délai diggante séy bi ak jël bi. Du garanti 100% : su say règles ñëwul ci fan yiy topp, def test de grossesse ngir xam bu wóor. Beneen alternative bu gën a efficace, su nga ko mën a ame gaaw, mooy teg stérilet cuivre ci fan yiy topp séy bi.",
       },
       {
         type: 'heading',
@@ -12405,8 +12405,8 @@ const BASE_ARTICLES: Article[] = [
         ],
         itemsWo: [
           'Aarul ci IST',
-          'Du méthode contraception bu sax — su nga koy jëfandikoo bari, siin la ne yelloo nga waxtaanal ak soignant ci benn méthode bu sax',
-          'Terewul gàtt bu nekkoon léegi : dafay jëf ci yeexal walla tere ovulation bi, balaa gàtt bi tàmbali',
+          'Du méthode contraception bu sax — su nga koy jëfandikoo bari, màndarga la ne yelloo nga waxtaanal ak soignant ci benn méthode bu sax',
+          'Terewul gàtt bu nekkoon léegi : dafay jëf ci yeexal walla tere ovulation bi, balaa ëmb bi tàmbali',
         ],
       },
       {
@@ -12422,7 +12422,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "La pilule du lendemain s'obtient en pharmacie ou en centre de santé — renseigne-toi sur les modalités auprès du point le plus proche de chez toi, sans attendre. Utilise la carte des centres de santé de l'application pour en trouver un rapidement.",
-        wo: "Pilule du lendemain bi, ci pharmacie walla centre de santé nga koy am — laaj xibaar ci bërëb bi gëna jege sa kër, bul xaar. Jëfandikoo carte des centres de santé ci application bi ngir gis benn gaaw.",
+        wo: "Pilule du lendemain bi, ci pharmacie walla centre de santé nga koy am — laaj xibaar ci bërëb bi gën a jege sa kër, bul xaar. Jëfandikoo carte des centres de santé ci application bi ngir gis benn gaaw.",
       },
       {
         type: 'tip',
@@ -12434,7 +12434,7 @@ const BASE_ARTICLES: Article[] = [
   {
     id: 220,
     category: 'Grossesse',
-    categoryWo: 'Gàtt',
+    categoryWo: 'Ëmb',
     lifeStage: 'Maternité',
     lifeStageWo: 'Yaayam',
     lifeSituations: ['pregnant', 'general'],
@@ -12444,7 +12444,7 @@ const BASE_ARTICLES: Article[] = [
     description:
       "Un taux de sucre élevé qui apparaît pendant la grossesse : dépistage, risques à comprendre calmement, et comment il se gère au quotidien.",
     descriptionWo:
-      "Sucre buy yokku ci diirub gàtt : dépistage, siin yi war a xam ci jàmm, ak ni ñu koy topptoo bés bu nekk.",
+      "Sucre buy yokku ci jamonoy ëmb : dépistage, màndarga yi war a xam ci jàmm, ak ni ñu koy topptoo bés bu nekk.",
     stage: 'pregnant',
     audio: true,
     readTime: '11 min',
@@ -12454,7 +12454,7 @@ const BASE_ARTICLES: Article[] = [
     readers: 0,
     featured: false,
     tags: ['Diabète gestationnel', 'Grossesse', 'Dépistage', 'Alimentation'],
-    tagsWo: ['Diabète gestationnel', 'Gàtt', 'Dépistage', 'Lekk'],
+    tagsWo: ['Diabète gestationnel', 'Ëmb', 'Dépistage', 'Lekk'],
     sources: [
       { title: 'Elsan — Diabète gestationnel : définition, causes, traitement', url: 'https://www.elsan.care/fr/pathologie-et-traitement/maladies-gynecologiques/diabete-gestationnel-definition-causes-traitement' },
     ],
@@ -12467,7 +12467,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Le diabète gestationnel est une élévation du taux de sucre dans le sang qui apparaît pendant la grossesse. Le placenta produit des hormones qui créent une résistance à l'insuline ; quand le pancréas n'arrive pas à sécréter assez d'insuline pour compenser, le sucre s'accumule dans le sang. Dans la grande majorité des cas, il disparaît après l'accouchement.",
-        wo: "Diabète gestationnel mooy sucre buy yokku ci deret bi ci diirub gàtt. Placenta bi dafay génne hormones yuy waral résistance ci insuline ; bu pancréas bi mënatul a génne insuline bu doy ngir compenser, sucre bi dafay dajaloo ci deret bi. Ci li ëpp, dafay ñàkk ginnaaw accouchement bi.",
+        wo: "Diabète gestationnel mooy sucre buy yokku ci deret bi ci jamonoy ëmb. Placenta bi dafay génne hormones yuy waral résistance ci insuline ; bu pancréas bi mënatul a génne insuline bu doy ngir compenser, sucre bi dafay dajaloo ci deret bi. Ci li ëpp, dafay ñàkk ginnaaw accouchement bi.",
       },
       {
         type: 'heading',
@@ -12477,7 +12477,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Le dépistage se fait par une prise de sang et/ou un test d'hyperglycémie provoquée, entre la 24ᵉ et la 28ᵉ semaine de grossesse — un moment de routine du suivi prénatal, pas un signe que quelque chose ne va pas.",
-        wo: "Dépistage bi dafay def ak prise de sang ak/walla test hyperglycémie provoquée, diggante 24ᵉ ak 28ᵉ semaine gàtt bi — waxtu bu routine ci suivi prénatal, du siin ne dara jaxasoo.",
+        wo: "Dépistage bi dafay def ak prise de sang ak/walla test hyperglycémie provoquée, diggante 24ᵉ ak 28ᵉ semaine ëmb bi — waxtu bu routine ci suivi prénatal, du màndarga ne dara jaxasoo.",
       },
       {
         type: 'heading',
@@ -12534,9 +12534,9 @@ const BASE_ARTICLES: Article[] = [
   {
     id: 221,
     category: 'Bien-être & corps',
-    categoryWo: 'Jàmm ak yaram',
+    categoryWo: 'Dund gu dal ak yaram',
     lifeStage: 'Bien-être',
-    lifeStageWo: 'Jàmm',
+    lifeStageWo: 'Dund gu dal',
     lifeSituations: ['general', 'postpartum', 'menopause'],
     ageRange: '25+',
     title: 'Prolapsus : quand un organe pelvien descend',
@@ -12590,12 +12590,12 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'heading',
         fr: 'Les symptômes',
-        wo: 'Symptômes yi',
+        wo: 'Màndarga yi',
       },
       {
         type: 'text',
         fr: "Souvent, il n'y a aucun signe — un prolapsus léger est parfois découvert lors d'un examen de routine. Quand des symptômes existent : sensation de lourdeur pelvienne qui s'aggrave au cours de la journée, présence d'une « boule » à l'entrée du vagin, fuites urinaires, ou infections urinaires à répétition.",
-        wo: "Souvent, amul benn siin — prolapsus bu néew mën nañu ko gis ci examen de routine. Bu ame symptômes : biir buy diis buy gën a tar ci bés bi, am « boul » ci buntu vagin bi, deret uriner buy génn boppam, walla infections urinaires yuy delluwaat.",
+        wo: "Souvent, amul benn màndarga — prolapsus bu néew mën nañu ko gis ci examen de routine. Bu ame symptômes : biir buy diis buy gën a tar ci bés bi, am « boul » ci buntu vagin bi, deret uriner buy génn boppam, walla infections urinaires yuy delluwaat.",
       },
       {
         type: 'heading',
@@ -12610,7 +12610,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "❌ Mythe : « Un prolapsus, c'est juste une conséquence normale de l'âge, il n'y a rien à faire. »\n✅ Réalité : Ce n'est pas une fatalité — la rééducation ou la chirurgie améliorent nettement la situation, à tout âge.\n\n❌ Mythe : « Ça n'arrive qu'après plusieurs accouchements. »\n✅ Réalité : Un seul accouchement, ou même l'absence de grossesse, peuvent parfois suffire — l'important est d'en parler dès que quelque chose te semble anormal.",
-        wo: "❌ Fen : « Prolapsus, conséquence normale bu at la, amul dara lu ñu def. »\n✅ Dëgg : Du dogal bu war a am fàww — rééducation walla chirurgie dañuy dimbali bu wóor, ci at bu nekk.\n\n❌ Fen : « Du am lu dul ginnaaw ay accouchement. »\n✅ Dëgg : Benn accouchement rekk, walla doonte amoo am gàtt, mën na doy — lu am solo mooy wax ko su nga yëgee dara jubadi.",
+        wo: "❌ Fen : « Prolapsus, conséquence normale bu at la, amul dara lu ñu def. »\n✅ Dëgg : Du dogal bu war a am fàww — rééducation walla chirurgie dañuy dimbali bu wóor, ci at bu nekk.\n\n❌ Fen : « Du am lu dul ginnaaw ay accouchement. »\n✅ Dëgg : Benn accouchement rekk, walla doonte amoo am ëmb, mën na doy — lu am solo mooy wax ko su nga yëgee dara jubadi.",
       },
       {
         type: 'heading',
@@ -12637,7 +12637,7 @@ const BASE_ARTICLES: Article[] = [
     description:
       "Rougeur et douleur soudaines au sein en allaitant ? Comprendre la mastite, pourquoi continuer d'allaiter aide, et quand consulter.",
     descriptionWo:
-      "Xonq ak mettit buy feeñ bu gaaw ci sino bi ngay nàmpal ? Xam mastite bi, lu tax sax nàmpal dimbali, ak kañ nga war a woolu.",
+      "Xonq ak metit buy feeñ bu gaaw ci sino bi ngay nàmpal ? Xam mastite bi, lu tax sax nàmpal dimbali, ak kañ nga war a woolu.",
     stage: 'young',
     audio: true,
     readTime: '9 min',
@@ -12665,12 +12665,12 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'heading',
         fr: 'Les symptômes',
-        wo: 'Symptômes yi',
+        wo: 'Màndarga yi',
       },
       {
         type: 'text',
         fr: "Elle apparaît de façon brutale : rougeur et douleur au niveau du sein, parfois avec une sensation de fièvre ou de grippe.",
-        wo: "Dafay feeñ bu gaaw : xonq ak mettit ci sino bi, léegi ak yëg tàngoor walla grippe.",
+        wo: "Dafay feeñ bu gaaw : xonq ak metit ci sino bi, léegi ak yëg tàngoor walla grippe.",
       },
       {
         type: 'heading',
@@ -12727,7 +12727,7 @@ const BASE_ARTICLES: Article[] = [
   {
     id: 223,
     category: 'Grossesse',
-    categoryWo: 'Gàtt',
+    categoryWo: 'Ëmb',
     lifeStage: 'Maternité',
     lifeStageWo: 'Yaayam',
     lifeSituations: ['pregnant', 'general'],
@@ -12737,7 +12737,7 @@ const BASE_ARTICLES: Article[] = [
     description:
       "Une bactérie fréquente et sans danger pour toi, mais dépistée en fin de grossesse pour protéger ton bébé pendant l'accouchement.",
     descriptionWo:
-      "Bactérie bu bari te amul danger ngir yaw, waaye ñu koy dépister ci mujjug gàtt ngir aar sa waxambaane ci accouchement.",
+      "Bactérie bu bari te amul danger ngir yaw, waaye ñu koy dépister ci mujjug ëmb ngir aar sa waxambaane ci accouchement.",
     stage: 'pregnant',
     audio: true,
     readTime: '7 min',
@@ -12747,7 +12747,7 @@ const BASE_ARTICLES: Article[] = [
     readers: 0,
     featured: false,
     tags: ['Streptocoque B', 'Grossesse', 'Dépistage', 'Accouchement'],
-    tagsWo: ['Streptocoque B', 'Gàtt', 'Dépistage', 'Accouchement'],
+    tagsWo: ['Streptocoque B', 'Ëmb', 'Dépistage', 'Accouchement'],
     sources: [
       { title: 'Elsan — Streptocoque B : définition, causes, traitement', url: 'https://www.elsan.care/fr/pathologie-et-traitement/maladies-gynecologiques/streptocoque-b-definition-causes-traitement' },
     ],
@@ -12760,7 +12760,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Le streptocoque B (Streptococcus agalactiae) est une bactérie que beaucoup de femmes portent naturellement, sans le savoir et sans aucun symptôme, dans leur flore vaginale ou digestive. Le problème n'est pas pour toi, mais pour le bébé : elle peut se transmettre pendant l'accouchement et causer, dans de rares cas, une infection néonatale.",
-        wo: "Streptocoque B (Streptococcus agalactiae) bactérie la buy am ci jigéen yu bare ci seen bopp, ñu xamul te amul symptôme, ci seen flore vaginale walla digestive. Jafe-jafe bi du ngir yaw, waaye ngir waxambaane bi : mën na jëloo ci diirub accouchement te waral, ci cas yu néew, infection néonatale.",
+        wo: "Streptocoque B (Streptococcus agalactiae) bactérie la buy am ci jigéen ñu bare ci seen bopp, ñu xamul te amul symptôme, ci seen flore vaginale walla digestive. Jafe-jafe bi du ngir yaw, waaye ngir waxambaane bi : mën na jëloo ci diirub accouchement te waral, ci cas yu néew, infection néonatale.",
       },
       {
         type: 'heading',
@@ -12770,7 +12770,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Le dépistage est systématique en fin de grossesse : un simple prélèvement, sans douleur, qui détermine si tu es porteuse ou non.",
-        wo: "Dépistage bi systématique la ci mujjug gàtt : prélèvement bu yomb, amul metit, buy jubbanti ndax ame nga ko walla déet.",
+        wo: "Dépistage bi systématique la ci mujjug ëmb : prélèvement bu yomb, amul metit, buy jubbanti ndax ame nga ko walla déet.",
       },
       {
         type: 'heading',
@@ -12780,12 +12780,12 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Être porteuse du streptocoque B ne veut pas dire que tu es malade ou qu'il y a un problème avec ta grossesse — c'est juste une information qui aide l'équipe médicale à bien préparer l'accouchement. Une antibioprophylaxie (antibiotiques donnés pendant le travail) réduit considérablement le risque de transmission au bébé.",
-        wo: "Ame streptocoque B tekkiwul ne dangaa feebar walla ne am na problème ci sa gàtt — xibaar rekk la buy dimbali équipe médical waajal bu baax accouchement bi. Antibioprophylaxie (antibiotiques buñ jox ci diirub travail) dafay wàññi bu réy risque transmission ci waxambaane bi.",
+        wo: "Ame streptocoque B tekkiwul ne dangaa feebar walla ne am na problème ci sa ëmb — xibaar rekk la buy dimbali équipe médical waajal bu baax accouchement bi. Antibioprophylaxie (antibiotiques buñ jox ci diirub travail) dafay wàññi bu réy risque transmission ci waxambaane bi.",
       },
       {
         type: 'text',
         fr: "❌ Mythe : « Être porteuse du streptocoque B veut dire que je suis malade. »\n✅ Réalité : C'est une bactérie ordinaire, présente chez de nombreuses femmes en bonne santé — le dépistage sert juste à protéger le bébé au moment de la naissance.",
-        wo: "❌ Fen : « Ame streptocoque B tekki ne dama feebar. »\n✅ Dëgg : Bactérie bu yomb la, buy am ci jigéen yu bare yu wér — dépistage bi ngir aar rekk waxambaane bi ci waxtu juddu.",
+        wo: "❌ Fen : « Ame streptocoque B tekki ne dama feebar. »\n✅ Dëgg : Bactérie bu yomb la, buy am ci jigéen ñu bare yu wér — dépistage bi ngir aar rekk waxambaane bi ci waxtu juddu.",
       },
       {
         type: 'heading',
@@ -12835,7 +12835,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Pendant la grossesse, l'utérus grandit énormément (d'environ 7 cm à 32-34 cm). Après l'accouchement, il retrouve progressivement sa taille et son poids d'origine — un processus qui dure en général 6 à 8 semaines. Juste après la naissance, il se contracte et devient dur : ces contractions, parfois appelées « tranchées », peuvent se faire sentir, surtout pendant l'allaitement (l'ocytocine libérée en tétant stimule ces contractions).",
-        wo: "Ci diirub gàtt, utérus bi dafay mag lool (li dale 7 cm ba 32-34 cm). Ginnaaw accouchement bi, dafay dellusi ndank ndank taille-am ak diis-am bu njëkk — ab processus buy yàgg 6 ba 8 semaine. Bu jekk ginnaaw juddu bi, dafay contracté te dëgër : contractions yooyu, ñu leen di wax « tranchées », mën nañu leen yëg, rawatina ci diirub nàmpal (ocytocine buy génn ci nàmpal dafay jógloo contractions yooyu).",
+        wo: "Ci jamonoy ëmb, utérus bi dafay mag lool (li dale 7 cm ba 32-34 cm). Ginnaaw accouchement bi, dafay dellusi ndànk ndànk taille-am ak diis-am bu njëkk — ab processus buy yàgg 6 ba 8 semaine. Bu jekk ginnaaw juddu bi, dafay contracté te dëgër : contractions yooyu, ñu leen di wax « tranchées », mën nañu leen yëg, rawatina ci diirub nàmpal (ocytocine buy génn ci nàmpal dafay jógloo contractions yooyu).",
       },
       {
         type: 'heading',
@@ -12845,7 +12845,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Les lochies sont les écoulements vaginaux naturels après l'accouchement, qui résultent du « nettoyage » de l'utérus à l'endroit où était fixé le placenta. Elles durent généralement 4 à 6 semaines : abondantes et rouge vif les premiers jours, elles deviennent progressivement moins abondantes, passant du rouge au rose puis au jaunâtre ou blanc.",
-        wo: "Lochies yi mooy deret vaginales yu naturel ginnaaw accouchement bi, buy bawoo ci « setal » utérus bi fu placenta bi nekkoon. Dañuy yàgg souvent 4 ba 6 semaine : bari te xonq bu tar ci njëkk fan yi, dañuy gën a wàññi ndank ndank, jóge xonq ba rose ba jaune walla weex.",
+        wo: "Lochies yi mooy deret vaginales yu naturel ginnaaw accouchement bi, buy bawoo ci « setal » utérus bi fu placenta bi nekkoon. Dañuy yàgg souvent 4 ba 6 semaine : bari te xonq bu tar ci njëkk fan yi, dañuy gën a wàññi ndànk ndànk, jóge xonq ba rose ba jaune walla weex.",
       },
       {
         type: 'heading',
@@ -12890,7 +12890,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "❌ Mythe : « Si mes règles ne reviennent pas, ça veut dire que quelque chose ne va pas. »\n✅ Réalité : Le délai varie énormément, surtout si tu allaites — jusqu'à plusieurs mois d'absence de règles est tout à fait normal en allaitement exclusif.\n\n❌ Mythe : « Le petit retour de couches est un signe d'infection. »\n✅ Réalité : C'est une variation hormonale normale et transitoire, sans lien avec une infection.",
-        wo: "❌ Fen : « Su sama règles delluwaatul, tekki na dara jaxasoo. »\n✅ Dëgg : Délai bi dafay wuute lool, rawatina su nga nàmpal rekk — ba ay weer ñàkk règles normal la ci nàmpal exclusif.\n\n❌ Fen : « Petit retour de couches, siin infection la. »\n✅ Dëgg : Soppikug hormonal bu normal te bu diirub tuuti la, amul jokkoo ak infection.",
+        wo: "❌ Fen : « Su sama règles delluwaatul, tekki na dara jaxasoo. »\n✅ Dëgg : Délai bi dafay wuute lool, rawatina su nga nàmpal rekk — ba ay weer ñàkk règles normal la ci nàmpal exclusif.\n\n❌ Fen : « Petit retour de couches, màndarga infection la. »\n✅ Dëgg : Soppikug hormonal bu normal te bu diirub tuuti la, amul jokkoo ak infection.",
       },
       {
         type: 'heading',
@@ -12900,14 +12900,14 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Ta sage-femme est la personne la mieux placée pour répondre à tes questions pendant cette période. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver une consultation près de chez toi.",
-        wo: "Sa sage-femme mooy nit ki gëna baax ngir tontu say laaj ci diirub jamono bii. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis consultation jege sa kër.",
+        wo: "Sa sage-femme mooy nit ki gën a baax ngir tontu say laaj ci diirub jamono bii. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis consultation jege sa kër.",
       },
     ],
   },
   {
     id: 225,
     category: 'Grossesse',
-    categoryWo: 'Gàtt',
+    categoryWo: 'Ëmb',
     lifeStage: 'Maternité',
     lifeStageWo: 'Yaayam',
     lifeSituations: ['pregnant', 'general'],
@@ -12917,7 +12917,7 @@ const BASE_ARTICLES: Article[] = [
     description:
       "Une aide contre la douleur de l'accouchement, pas une obligation : comment elle fonctionne, à quoi t'attendre, et les contre-indications.",
     descriptionWo:
-      "Ndimbal ci mettit accouchement bi, du obligation : ni mu doxe, lu nga war a xàll, ak contre-indications yi.",
+      "Ndimbal ci metit accouchement bi, du obligation : ni mu doxe, lu nga war a xàll, ak contre-indications yi.",
     stage: 'pregnant',
     audio: true,
     readTime: '10 min',
@@ -12927,7 +12927,7 @@ const BASE_ARTICLES: Article[] = [
     readers: 0,
     featured: false,
     tags: ['Péridurale', 'Accouchement', 'Douleur', 'Anesthésie'],
-    tagsWo: ['Péridurale', 'Accouchement', 'Mettit', 'Anesthésie'],
+    tagsWo: ['Péridurale', 'Accouchement', 'Metit', 'Anesthésie'],
     sources: [
       { title: 'Elsan — Péridurale : définition, indications', url: 'https://www.elsan.care/fr/pathologie-et-traitement/maternite/accouchement/peridurale' },
     ],
@@ -12940,7 +12940,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "La péridurale est une technique d'anesthésie loco-régionale, posée par un cathéter dans le bas du dos, utilisée pour soulager la douleur pendant le travail. Elle peut aussi servir d'anesthésie complète en cas de césarienne réalisée en urgence.",
-        wo: "Péridurale bi technique anesthésie loco-régionale la, buñ teg ak cathéter ci suuf ginnaaw bi, buy jëfandikoo ngir soulage mettit ci diirub travail. Mën na itam jëfandikoo ni anesthésie complète su césarienne bu urgence amee.",
+        wo: "Péridurale bi technique anesthésie loco-régionale la, buñ teg ak cathéter ci suuf ginnaaw bi, buy jëfandikoo ngir soulage metit ci diirub travail. Mën na itam jëfandikoo ni anesthésie complète su césarienne bu urgence amee.",
       },
       {
         type: 'heading',
@@ -13052,7 +13052,7 @@ const BASE_ARTICLES: Article[] = [
           'Subtotale : yaramu utérus bi rekk lañuy dindi, col bi dañu koy des',
           'Totale : utérus bi ak col bi, ñoom ñaar lañuy dindi',
           'Ak salpingo-ovariectomie : trompes ak ovaires yi itam lañuy dindi',
-          'Radicale : ci yenn contextes cancer, intervention bu gëna yaatu',
+          'Radicale : ci yenn contextes cancer, intervention bu gën a yaatu',
         ],
       },
       {
@@ -13078,7 +13078,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "❌ Mythe : « Une hystérectomie rend automatiquement ménopausée. »\n✅ Réalité : Seulement si les ovaires sont aussi retirés. Sinon, ils continuent à produire des hormones jusqu'à l'âge naturel de la ménopause.\n\n❌ Mythe : « Après une hystérectomie, on ne peut plus avoir de désir ni de plaisir. »\n✅ Réalité : La grande majorité des femmes gardent une vie sexuelle satisfaisante après la récupération — la sensibilité du clitoris et du vagin n'est pas retirée avec l'utérus.\n\n❌ Mythe : « L'hystérectomie est toujours le premier traitement proposé. »\n✅ Réalité : Elle intervient généralement après avoir envisagé des options qui préservent l'utérus (myomectomie, traitements médicamenteux, rééducation...), sauf urgence ou contexte cancéreux.",
-        wo: "❌ Fen : « Hystérectomie dafay tax ménopause automatiquement. »\n✅ Dëgg : Su ovaires yi itam ñu leen dindi rekk. Bu dul loolu, dañuy sax génne hormones ba at bu naturel ménopause.\n\n❌ Fen : « Ginnaaw hystérectomie, mënatuñu am bëgg-bëgg walla neex. »\n✅ Dëgg : Ëpp jigéen yi dañuy des ak dund sexuel bu leen begg ginnaaw récupération bi — sensibilité clitoris ak vagin bi, du ci ñu koy dindi ak utérus bi.\n\n❌ Fen : « Hystérectomie mooy garab bu njëkk ñuy digal sax. »\n✅ Dëgg : Souvent day ñëw ginnaaw ñu xalaat options yuy des ak utérus bi (myomectomie, garab, rééducation...), lu dul urgence walla contexte cancer.",
+        wo: "❌ Fen : « Hystérectomie dafay tax ménopause automatiquement. »\n✅ Dëgg : Su ovaires yi itam ñu leen dindi rekk. Bu dul loolu, dañuy sax génne hormones ba at bu naturel ménopause.\n\n❌ Fen : « Ginnaaw hystérectomie, mënatuñu am bëgg-bëgg walla neex. »\n✅ Dëgg : Ëpp jigéen ñi dañuy des ak dund sexuel bu leen bëgg ginnaaw récupération bi — sensibilité clitoris ak vagin bi, du ci ñu koy dindi ak utérus bi.\n\n❌ Fen : « Hystérectomie mooy garab bu njëkk ñuy digal sax. »\n✅ Dëgg : Souvent day ñëw ginnaaw ñu xalaat options yuy des ak utérus bi (myomectomie, garab, rééducation...), lu dul urgence walla contexte cancer.",
       },
       {
         type: 'heading',
@@ -13100,17 +13100,17 @@ const BASE_ARTICLES: Article[] = [
   {
     id: 227,
     category: 'Grossesse',
-    categoryWo: 'Gàtt',
+    categoryWo: 'Ëmb',
     lifeStage: 'Maternité',
     lifeStageWo: 'Yaayam',
     lifeSituations: ['pregnant', 'general'],
     ageRange: '18-49',
     title: 'Le cytomégalovirus (CMV) pendant la grossesse',
-    titleWo: 'Cytomégalovirus (CMV) bi ci diirub gàtt',
+    titleWo: 'Cytomégalovirus (CMV) bi ci jamonoy ëmb',
     description:
       "Un virus fréquent et bénin chez l'adulte, mais à surveiller pendant la grossesse : transmission, suivi et gestes simples de prévention.",
     descriptionWo:
-      "Virus bu bari te baax ci nit ku mag, waaye war na topptoo ci diirub gàtt : transmission, suivi ak jëf yu yomb ngir moytu.",
+      "Virus bu bari te baax ci nit ku mag, waaye war na topptoo ci jamonoy ëmb : transmission, suivi ak jëf yu yomb ngir moytu.",
     stage: 'pregnant',
     audio: true,
     readTime: '9 min',
@@ -13120,7 +13120,7 @@ const BASE_ARTICLES: Article[] = [
     readers: 0,
     featured: false,
     tags: ['Cytomégalovirus', 'CMV', 'Grossesse', 'Prévention'],
-    tagsWo: ['Cytomégalovirus', 'CMV', 'Gàtt', 'Moytu'],
+    tagsWo: ['Cytomégalovirus', 'CMV', 'Ëmb', 'Moytu'],
     sources: [
       { title: 'Elsan — Cytomégalovirus : définition, causes, traitement', url: 'https://www.elsan.care/fr/pathologie-et-traitement/maladies-gynecologiques/cytomegalovirus-definition-causes-traitement' },
     ],
@@ -13133,7 +13133,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Le cytomégalovirus (CMV) est un virus de la famille de l'herpès, très fréquent, en général bénin ou même complètement asymptomatique chez l'adulte. Le problème n'est pas pour toi : c'est pendant la grossesse qu'il devient important à surveiller, car il peut, dans certains cas, entraîner de graves conséquences pour le fœtus. C'est la première cause d'infection congénitale.",
-        wo: "Cytomégalovirus (CMV) bi virus la bu bokk ci famille herpès, bu bari lool, souvent baax walla amul mukk symptôme ci nit ku mag. Jafe-jafe bi du ngir yaw : ci diirub gàtt moo gën a am solo war a topptoo, ndax mën na, ci yenn cas, indi conséquences yu tar ngir fœtus bi. Mooy première cause infection congénitale.",
+        wo: "Cytomégalovirus (CMV) bi virus la bu bokk ci famille herpès, bu bari lool, souvent baax walla amul mukk symptôme ci nit ku mag. Jafe-jafe bi du ngir yaw : ci jamonoy ëmb moo gën a am solo war a topptoo, ndax mën na, ci yenn cas, indi conséquences yu tar ngir fœtus bi. Mooy première cause infection congénitale.",
       },
       {
         type: 'heading',
@@ -13143,17 +13143,17 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Le CMV se transmet par contact avec la salive, l'urine ou d'autres sécrétions. Les femmes enceintes non immunisées qui sont en contact fréquent avec de jeunes enfants (dans une crèche, ou avec leurs propres enfants en bas âge) sont les plus exposées, car les jeunes enfants sont souvent porteurs du virus sans le savoir.",
-        wo: "CMV bi dafay jëloo ak jokkoo ak salive, uriner walla sécrétions yeneen. Jigéen yu ëmb yu amul immunité te jëkkoo souvent ak xale yu ndaw (ci crèche, walla ak seen doom yu ndaw) ñoo gëna am risque, ndax xale yu ndaw souvent dañuy am virus bi te xamuñu ko.",
+        wo: "CMV bi dafay jëloo ak jokkoo ak salive, uriner walla sécrétions yeneen. Jigéen ñu ëmb yu amul immunité te jëkkoo souvent ak xale yu ndaw (ci crèche, walla ak seen doom yu ndaw) ñoo gën a am risque, ndax xale yu ndaw souvent dañuy am virus bi te xamuñu ko.",
       },
       {
         type: 'heading',
         fr: 'Le suivi pendant la grossesse',
-        wo: 'Suivi bi ci diirub gàtt',
+        wo: 'Suivi bi ci jamonoy ëmb',
       },
       {
         type: 'text',
         fr: "Une sérologie CMV peut être proposée en cas de symptômes évocateurs. Si une infection récente est suspectée, une amniocentèse peut être proposée pour vérifier si le fœtus a été contaminé — une démarche qui permet d'adapter le suivi, pas une source d'inquiétude systématique.",
-        wo: "Sérologie CMV mën nañu la ko digal su amee symptômes yu leer. Su ñu suspecté infection bu bees, amniocentèse mën nañu la ko digal ngir seetal ndax fœtus bi am na virus bi — jëf buy dimbali jubbanti suivi bi, du siin bu war a tiital sax.",
+        wo: "Sérologie CMV mën nañu la ko digal su amee symptômes yu leer. Su ñu suspecté infection bu bees, amniocentèse mën nañu la ko digal ngir seetal ndax fœtus bi am na virus bi — jëf buy dimbali jubbanti suivi bi, du màndarga bu war a tiital sax.",
       },
       {
         type: 'heading',
@@ -13163,12 +13163,12 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Il n'existe ni vaccin ni traitement curatif contre le CMV. La bonne nouvelle : l'infection guérit le plus souvent spontanément chez l'adulte, sans séquelles. Les gestes de prévention (bien se laver les mains après avoir changé une couche, essuyé un nez, éviter de partager couverts et verres avec un jeune enfant) restent la meilleure protection pendant la grossesse.",
-        wo: "Amul vaccin walla garab curatif ngir CMV bi. Xibaar bu baax bi : infection bi souvent dafay wér ci boppam ci nit ku mag, te amul séquelles. Jëf yu moytu (raxas bu baax say loxo ginnaaw nga soppi couche, torch bakkan, moytu bokk kuddu ak verre ak xale bu ndaw) mooy aar bi gën a baax ci diirub gàtt.",
+        wo: "Amul vaccin walla garab curatif ngir CMV bi. Xibaar bu baax bi : infection bi souvent dafay wér ci boppam ci nit ku mag, te amul séquelles. Jëf yu moytu (raxas bu baax say loxo ginnaaw nga soppi couche, torch bakkan, moytu bokk kuddu ak verre ak xale bu ndaw) mooy aar bi gën a baax ci jamonoy ëmb.",
       },
       {
         type: 'text',
         fr: "❌ Mythe : « Le CMV est toujours dangereux pour mon bébé. »\n✅ Réalité : La grande majorité des bébés exposés au CMV pendant la grossesse naissent sans aucun problème — un suivi adapté permet de surveiller et d'agir si besoin.\n\n❌ Mythe : « On peut se faire vacciner contre le CMV. »\n✅ Réalité : Il n'existe pas encore de vaccin — la prévention passe par des gestes d'hygiène simples.",
-        wo: "❌ Fen : « CMV bi dafay dañu la danger sama waxambaane sax. »\n✅ Dëgg : Ëpp waxambaane yi ame CMV ci diirub gàtt dañuy judd te amul benn problème — suivi bu dëppóo dafay may topptoo te jëf su ko soxlaa.\n\n❌ Fen : « Mën nañu vacciné boppam ci CMV. »\n✅ Dëgg : Amagul vaccin — moytu bi dafay jaar ci jëf yu yomb bu hygiène.",
+        wo: "❌ Fen : « CMV bi dafay dañu la danger sama waxambaane sax. »\n✅ Dëgg : Ëpp waxambaane yi ame CMV ci jamonoy ëmb dañuy judd te amul benn problème — suivi bu dëppóo dafay may topptoo te jëf su ko soxlaa.\n\n❌ Fen : « Mën nañu vacciné boppam ci CMV. »\n✅ Dëgg : Amagul vaccin — moytu bi dafay jaar ci jëf yu yomb bu hygiène.",
       },
       {
         type: 'heading',
@@ -13191,7 +13191,7 @@ const BASE_ARTICLES: Article[] = [
     lifeSituations: ['postpartum', 'general'],
     ageRange: '18-49',
     title: 'Le diastasis : quand le ventre reste séparé après la grossesse',
-    titleWo: 'Diastasis bi : bu biir bi desee tass ginnaaw gàtt',
+    titleWo: 'Diastasis bi : bu biir bi desee tass ginnaaw ëmb',
     description:
       "Un ventre qui reste relâché ou bombé après l'accouchement ? Comprendre l'étirement des muscles abdominaux et comment le rééduquer.",
     descriptionWo:
@@ -13218,12 +13218,12 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Le diastasis est un étirement excessif des muscles droits de l'abdomen, le long de la « ligne blanche » qui les relie au centre du ventre. Il est le plus souvent provoqué par une grossesse — le ventre qui s'agrandit écarte progressivement ces muscles — ou par une variation de poids importante.",
-        wo: "Diastasis mooy étirement bu réy muscles droits abdomen yi, ci wetu « ligne blanche » bi leen boole ci digg biir bi. Souvent gàtt moo koy waral — biir buy mag dafay tàggat ndank ndank muscles yooyu — walla soppikug diis bu réy.",
+        wo: "Diastasis mooy étirement bu réy muscles droits abdomen yi, ci wetu « ligne blanche » bi leen boole ci digg biir bi. Souvent gàtt moo koy waral — biir buy mag dafay tàggat ndànk ndànk muscles yooyu — walla soppikug diis bu réy.",
       },
       {
         type: 'heading',
         fr: 'Les symptômes',
-        wo: 'Symptômes yi',
+        wo: 'Màndarga yi',
       },
       {
         type: 'text',
@@ -13260,7 +13260,7 @@ const BASE_ARTICLES: Article[] = [
   {
     id: 229,
     category: 'Bien-être & corps',
-    categoryWo: 'Jàmm ak yaram',
+    categoryWo: 'Dund gu dal ak yaram',
     lifeStage: 'Corps',
     lifeStageWo: 'Yaram',
     lifeSituations: ['general', 'curious'],
@@ -13270,7 +13270,7 @@ const BASE_ARTICLES: Article[] = [
     description:
       "20 à 30% des femmes ont un utérus basculé vers l'arrière. Comprendre pourquoi ce n'est ni rare ni inquiétant.",
     descriptionWo:
-      "20 ba 30% jigéen yi am nañu utérus bu tëf ci ginnaaw. Xam lu tax du dara lu néew walla lu war a tiital.",
+      "20 ba 30% jigéen ñi am nañu utérus bu tëf ci ginnaaw. Xam lu tax du dara lu néew walla lu war a tiital.",
     stage: 'young',
     audio: true,
     readTime: '8 min',
@@ -13293,7 +13293,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Un utérus rétroversé est basculé vers l'arrière (vers le rectum), au lieu de la position la plus fréquente — antéversée, inclinée vers l'avant. Ça concerne 20 à 30% des femmes. Ce n'est pas une maladie : c'est une variante anatomique tout à fait normale, comme être droitière ou gauchère.",
-        wo: "Utérus rétroversé mooy utérus bu tëf ci ginnaaw (jëm ci rectum), ci lu wuute ak position bi gëna bari — antéversée, buy tëf ci kanam. Dafay laal 20 ba 30% jigéen yi. Du feebar : variante anatomique bu normal la, mel ni am loxo ndeye walla loxo càmmoñ.",
+        wo: "Utérus rétroversé mooy utérus bu tëf ci ginnaaw (jëm ci rectum), ci lu wuute ak position bi gën a bari — antéversée, buy tëf ci kanam. Dafay laal 20 ba 30% jigéen ñi. Du feebar : variante anatomique bu normal la, mel ni am loxo ndeye walla loxo càmmoñ.",
       },
       {
         type: 'heading',
@@ -13308,12 +13308,12 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'heading',
         fr: 'Les symptômes, quand ils existent',
-        wo: 'Symptômes yi, bu ame nañu',
+        wo: 'Màndarga yi, bu ame nañu',
       },
       {
         type: 'text',
         fr: "La grande majorité des femmes concernées n'ont absolument aucun signe et le découvrent par hasard lors d'un examen gynécologique. Quand des symptômes existent : douleurs un peu plus fortes pendant les règles, ou douleurs pendant les rapports selon certaines positions.",
-        wo: "Ëpp jigéen yi ame ko amuñu benn siin te dañuy ko gis ci hasard ci diirub examen gynécologique. Bu ame symptômes : metit bu gën a tar tuuti ci diirub règles, walla metit ci diirub jaxaan ci lu dëppóo ak positions yu wóor.",
+        wo: "Ëpp jigéen ñi ame ko amuñu benn màndarga te dañuy ko gis ci hasard ci diirub examen gynécologique. Bu ame symptômes : metit bu gën a tar tuuti ci diirub règles, walla metit ci diirub séy ci lu dëppóo ak positions yu wóor.",
       },
       {
         type: 'heading',
@@ -13328,7 +13328,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "❌ Mythe : « Un utérus rétroversé rend difficile de tomber enceinte. »\n✅ Réalité : Sa position n'a généralement aucun effet sur la fertilité.\n\n❌ Mythe : « Ça complique forcément l'accouchement. »\n✅ Réalité : L'utérus se repositionne naturellement à mesure que la grossesse avance — sa position initiale n'a pas d'impact sur l'accouchement.\n\n❌ Mythe : « C'est rare et anormal. »\n✅ Réalité : Ça concerne 1 femme sur 4 à 3 — c'est une variante courante, pas une exception.",
-        wo: "❌ Fen : « Utérus rétroversé dafay jafe am doom. »\n✅ Dëgg : Position-am souvent amul effet ci fertilité.\n\n❌ Fen : « Dafay jafe accouchement fàww. »\n✅ Dëgg : Utérus bi dafay dellu boppam naturellement bu gàtt bi di dox — position-am bu njëkk amul effet ci accouchement.\n\n❌ Fen : « Néew la te jubadi. »\n✅ Dëgg : Dafay laal benn jigéen ci ñeenti walla ñatti — variante bu bari la, du exception.",
+        wo: "❌ Fen : « Utérus rétroversé dafay jafe am doom. »\n✅ Dëgg : Position-am souvent amul effet ci fertilité.\n\n❌ Fen : « Dafay jafe accouchement fàww. »\n✅ Dëgg : Utérus bi dafay dellu boppam naturellement bu ëmb bi di dox — position-am bu njëkk amul effet ci accouchement.\n\n❌ Fen : « Néew la te jubadi. »\n✅ Dëgg : Dafay laal benn jigéen ci ñeenti walla ñatti — variante bu bari la, du exception.",
       },
       {
         type: 'heading',
@@ -13338,14 +13338,14 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Si tu ressens des douleurs pendant les rapports ou les règles qui te gênent, une gynécologue peut confirmer la position de ton utérus et t'orienter vers des solutions de confort si besoin. Utilise la carte des centres de santé et le répertoire de médecins de l'application pour trouver une consultation près de chez toi.",
-        wo: "Su nga yëgee metit ci diirub jaxaan walla règles yu la jafe, gynécologue mën na confirmé position utérus-am te yóbbu la ci solutions confort su ko soxlaa. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis consultation jege sa kër.",
+        wo: "Su nga yëgee metit ci diirub séy walla règles yu la jafe, gynécologue mën na confirmé position utérus-am te yóbbu la ci solutions confort su ko soxlaa. Jëfandikoo carte des centres de santé ak répertoire des médecins ci application bi ngir gis consultation jege sa kër.",
       },
     ],
   },
   {
     id: 230,
     category: 'Grossesse',
-    categoryWo: 'Gàtt',
+    categoryWo: 'Ëmb',
     lifeStage: 'Maternité',
     lifeStageWo: 'Yaayam',
     lifeSituations: ['pregnant', 'general'],
@@ -13378,7 +13378,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Un bébé est dit prématuré s'il naît avant 37 semaines d'aménorrhée, le terme moyen d'une grossesse étant de 40 semaines. On distingue différents degrés : la grande majorité des naissances prématurées ont lieu proches du terme (après 32 semaines), tandis que les « grands prématurés » et « très grands prématurés » sont plus rares et nécessitent une prise en charge plus poussée.",
-        wo: "Waxambaane dañu koy wax prématuré su juddoo balaa 37 semaine aménorrhée, fekk terme moyen gàtt mooy 40 semaine. Am na degrés yu wuute : ëpp naissances prématurées yi dañuy am jege terme bi (ginnaaw 32 semaine), fekk « grands prématurés » ak « très grands prématurés » yi néew nañu te laaj jàppale bu gëna xóot.",
+        wo: "Waxambaane dañu koy wax prématuré su juddoo balaa 37 semaine aménorrhée, fekk terme moyen gàtt mooy 40 semaine. Am na degrés yu wuute : ëpp naissances prématurées yi dañuy am jege terme bi (ginnaaw 32 semaine), fekk « grands prématurés » ak « très grands prématurés » yi néew nañu te laaj jàppale bu gën a xóot.",
       },
       {
         type: 'heading',
@@ -13473,7 +13473,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Contrairement à une idée reçue, le périnée peut aussi être affaibli après une césarienne — le poids de la grossesse elle-même sollicite ces muscles, pas seulement l'accouchement par voie basse. La rééducation peut être légèrement retardée le temps de la cicatrisation, avec des exercices particulièrement doux pour ne pas tendre la zone abdominale.",
-        wo: "Ci lu wuute ak njuumte bu siiw, périnée bi mën na itam yombal ginnaaw césarienne — diis gàtt bi ci boppam dafay solliciter jaŋ yooyu, du rekk accouchement voie basse. Rééducation bi mën nañu ko yeexal tuuti diirub cicatrisation bi, ak exercices yu woyof lool ngir bañ a tendre zone abdominale bi.",
+        wo: "Ci lu wuute ak njuumte bu siiw, périnée bi mën na itam yombal ginnaaw césarienne — diis ëmb bi ci boppam dafay solliciter jaŋ yooyu, du rekk accouchement voie basse. Rééducation bi mën nañu ko yeexal tuuti diirub cicatrisation bi, ak exercices yu woyof lool ngir bañ a tendre zone abdominale bi.",
       },
       {
         type: 'heading',
@@ -13483,7 +13483,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Une sage-femme ou un(e) kinésithérapeute t'apprend à identifier et contracter les bons muscles (souvent difficile au début — beaucoup de femmes contractent d'abord les fesses ou les cuisses par erreur), puis propose des exercices progressifs. Quelques séances suffisent souvent à voir une nette amélioration, à condition de pratiquer aussi chez toi entre les séances.",
-        wo: "Sage-femme walla kinésithérapeute dafay la jàng nga xam te contracté jaŋ yu jub (souvent jafe ci njëkk — jigéen yu bare dañuy contracté fesses walla cuisses ci njuumte ci njëkk), te digal exercices yu progressif. Ay séances doy na souvent ngir gis amélioration bu wóor, waaye war nga def itam ci sa kër diggante séances yi.",
+        wo: "Sage-femme walla kinésithérapeute dafay la jàng nga xam te contracté jaŋ yu jub (souvent jafe ci njëkk — jigéen ñu bare dañuy contracté fesses walla cuisses ci njuumte ci njëkk), te digal exercices yu progressif. Ay séances doy na souvent ngir gis amélioration bu wóor, waaye war nga def itam ci sa kër diggante séances yi.",
       },
       {
         type: 'text',
@@ -13633,7 +13633,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "❌ Mythe : « Si la plaie a disparu toute seule, je suis guérie. »\n✅ Réalité : La disparition des premiers symptômes ne veut pas dire que l'infection est partie — sans traitement, elle continue d'évoluer silencieusement. Seul un dépistage confirme la guérison.\n\n❌ Mythe : « La syphilis, c'est une maladie du passé. »\n✅ Réalité : Elle circule encore aujourd'hui — le dépistage régulier reste pertinent pour toute personne sexuellement active.",
-        wo: "❌ Fen : « Su pere bi jógee ci boppam, wér naa. »\n✅ Dëgg : Jóg symptômes yu njëkk yi tekkiwul ne infection bi jóge — su amul garab, dafay sax yëngu ci nëbb. Dépistage rekk moo confirmé wér gi.\n\n❌ Fen : « Syphilis, feebar bu jamono bu jiitu la. »\n✅ Dëgg : Dafay sax am tey — dépistage bu sax am na solo ngir ku am jaxaan bu nekk.",
+        wo: "❌ Fen : « Su pere bi jógee ci boppam, wér naa. »\n✅ Dëgg : Jóg symptômes yu njëkk yi tekkiwul ne infection bi jóge — su amul garab, dafay sax yëngu ci nëbb. Dépistage rekk moo confirmé wér gi.\n\n❌ Fen : « Syphilis, feebar bu jamono bu jiitu la. »\n✅ Dëgg : Dafay sax am tey — dépistage bu sax am na solo ngir ku am séy bu nekk.",
       },
       {
         type: 'heading',
@@ -13791,7 +13791,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Environ 99,7% en usage correct. Une souplesse pratique : tu peux le retirer jusqu'à 3 heures (par exemple pour un rapport) sans perte d'efficacité, à condition de le remettre dans ce délai.",
-        wo: "Ci 99,7% su ko jëfandikoo bu jub. Yomb bu jariñ : mën nga ko génne ba 3 waxtu (par exemple ngir jaxaan) te efficacité bi desul — waaye war nga ko delluwaat ci delai boobu.",
+        wo: "Ci 99,7% su ko jëfandikoo bu jub. Yomb bu jariñ : mën nga ko génne ba 3 waxtu (par exemple ngir séy) te efficacité bi desul — waaye war nga ko delluwaat ci delai boobu.",
       },
       {
         type: 'text',
@@ -13813,7 +13813,7 @@ const BASE_ARTICLES: Article[] = [
   {
     id: 236,
     category: 'Col & dépistage',
-    categoryWo: 'Bopp matrice ak saytu',
+    categoryWo: 'Col bi ak seetu (dépistage)',
     lifeStage: 'Prévention',
     lifeStageWo: 'Aar',
     lifeSituations: ['general', 'curious'],
@@ -13846,7 +13846,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Le frottis cervico-utérin est un examen gynécologique de dépistage qui consiste à prélever, en douceur, quelques cellules du col de l'utérus. Ces cellules sont ensuite analysées pour détecter des anomalies précoces (avant qu'elles ne deviennent un cancer) ou la présence du papillomavirus (HPV). C'est l'examen le plus efficace qui existe pour prévenir le cancer du col.",
-        wo: "Frottis cervico-utérin mooy examen gynécologique dépistage buy jël, ak yërmande, ay cellules col utérus bi. Cellules yooyu ñu leen di analysé ngir gis anomalies bu gaaw (balaa mu doon cancer) walla xam ndax am na papillomavirus (HPV). Mooy examen bi gëna efficace bu am ngir jiitu cancer col bi.",
+        wo: "Frottis cervico-utérin mooy examen gynécologique dépistage buy jël, ak yërmande, ay cellules col utérus bi. Cellules yooyu ñu leen di analysé ngir gis anomalies bu gaaw (balaa mu doon cancer) walla xam ndax am na papillomavirus (HPV). Mooy examen bi gën a efficace bu am ngir jiitu cancer col bi.",
       },
       {
         type: 'heading',
@@ -13866,12 +13866,12 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Le frottis se fait en dehors des règles, idéalement sans rapport sexuel dans les 24 à 48 heures précédentes, sans toilette vaginale ni produit intime juste avant. L'examen lui-même est rapide (quelques secondes) et sans douleur, même s'il peut être un peu inconfortable.",
-        wo: "Frottis bi dañu koy def ci biti règles yi, bu baax amul jaxaan ci 24 ba 48 waxtu balaa, amul toilette vaginale walla produit intime laata. Examen bi ci boppam gaaw na (ay simili) te du metti, doonte mën na doon tuuti inconfortable.",
+        wo: "Frottis bi dañu koy def ci biti règles yi, bu baax amul séy ci 24 ba 48 waxtu balaa, amul toilette vaginale walla produit intime laata. Examen bi ci boppam gaaw na (ay simili) te du metti, doonte mën na doon tuuti inconfortable.",
       },
       {
         type: 'text',
         fr: "❌ Mythe : « Je n'ai pas besoin de frottis si je n'ai aucun symptôme. »\n✅ Réalité : C'est justement l'intérêt du dépistage — les anomalies précancéreuses ne provoquent généralement aucun symptôme, d'où l'importance de le faire régulièrement même en bonne santé.\n\n❌ Mythe : « Le frottis, c'est la même chose que la colposcopie. »\n✅ Réalité : Le frottis est l'examen de dépistage systématique ; la colposcopie n'est prescrite qu'en cas de frottis anormal ou de test HPV positif, pour un examen plus approfondi.",
-        wo: "❌ Fen : « Soxlawuma frottis su amuma benn symptôme. »\n✅ Dëgg : Mooy njariñ dépistage bi — anomalies précancéreuses souvent amuñu benn symptôme, moo tax war nañu ko def bu sax doonte wér nga.\n\n❌ Fen : « Frottis, benn la ak colposcopie. »\n✅ Dëgg : Frottis mooy examen dépistage bu sax ; colposcopie ñu koy digal rekk su frottis bi anormal walla test HPV positif, ngir examen bu gëna xóot.",
+        wo: "❌ Fen : « Soxlawuma frottis su amuma benn symptôme. »\n✅ Dëgg : Mooy njariñ dépistage bi — anomalies précancéreuses souvent amuñu benn symptôme, moo tax war nañu ko def bu sax doonte wér nga.\n\n❌ Fen : « Frottis, benn la ak colposcopie. »\n✅ Dëgg : Frottis mooy examen dépistage bu sax ; colposcopie ñu koy digal rekk su frottis bi anormal walla test HPV positif, ngir examen bu gën a xóot.",
       },
       {
         type: 'heading',
@@ -13893,7 +13893,7 @@ const BASE_ARTICLES: Article[] = [
   {
     id: 237,
     category: 'Col & dépistage',
-    categoryWo: 'Bopp matrice ak saytu',
+    categoryWo: 'Col bi ak seetu (dépistage)',
     lifeStage: 'Prévention',
     lifeStageWo: 'Aar',
     lifeSituations: ['general', 'curious', 'cycles'],
@@ -13936,12 +13936,12 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "L'examen se fait en consultation ou au bloc opératoire selon qu'il est diagnostique ou thérapeutique. Il peut provoquer des crampes similaires à des douleurs de règles pendant quelques minutes. Les complications sont très rares — c'est un examen bien maîtrisé et couramment pratiqué.",
-        wo: "Examen bi dañu koy def ci consultation walla bloc opératoire ci lu dëppóo ak ndax diagnostique walla thérapeutique la. Mën na indi crampes yu mel ni mettitu règles ay simili. Complications yi néew lool lañu — examen bu ñu xam bu baax te ñu koy def souvent.",
+        wo: "Examen bi dañu koy def ci consultation walla bloc opératoire ci lu dëppóo ak ndax diagnostique walla thérapeutique la. Mën na indi crampes yu mel ni metitu règles ay simili. Complications yi néew lool lañu — examen bu ñu xam bu baax te ñu koy def souvent.",
       },
       {
         type: 'text',
         fr: "❌ Mythe : « L'hystéroscopie, c'est une chirurgie lourde. »\n✅ Réalité : C'est un geste peu invasif, souvent réalisable en consultation, sans incision de l'abdomen.\n\n❌ Mythe : « Ça va forcément faire très mal. »\n✅ Réalité : L'inconfort ressenti est généralement comparable à des douleurs de règles, et bref.",
-        wo: "❌ Fen : « Hystéroscopie, chirurgie bu diis la. »\n✅ Dëgg : Jëf bu néew invasif la, souvent ñu koy def ci consultation, amul incision abdomen bi.\n\n❌ Fen : « Dinga metti lool fàww. »\n✅ Dëgg : Inconfort bi souvent mel na ni mettitu règles, te gàtt.",
+        wo: "❌ Fen : « Hystéroscopie, chirurgie bu diis la. »\n✅ Dëgg : Jëf bu néew invasif la, souvent ñu koy def ci consultation, amul incision abdomen bi.\n\n❌ Fen : « Dinga metti lool fàww. »\n✅ Dëgg : Inconfort bi souvent mel na ni metitu règles, te gàtt.",
       },
       {
         type: 'heading',
@@ -13958,13 +13958,13 @@ const BASE_ARTICLES: Article[] = [
   {
     id: 238,
     category: 'Grossesse',
-    categoryWo: 'Gàtt',
+    categoryWo: 'Ëmb',
     lifeStage: 'Maternité',
     lifeStageWo: 'Yaayam',
     lifeSituations: ['pregnant', 'general'],
     ageRange: '18-49',
     title: "L'amniocentèse : un examen proposé en cas de grossesse à risque",
-    titleWo: 'Amniocentèse bi : examen buñ digal ci gàtt bu risque',
+    titleWo: 'Amniocentèse bi : examen buñ digal ci ëmb bu risque',
     description:
       "Un prélèvement de liquide amniotique pour évaluer la santé du bébé : à quel moment, pourquoi, et ce que l'examen permet de vérifier.",
     descriptionWo:
@@ -13978,7 +13978,7 @@ const BASE_ARTICLES: Article[] = [
     readers: 0,
     featured: false,
     tags: ['Amniocentèse', 'Grossesse', 'Examen', 'Dépistage'],
-    tagsWo: ['Amniocentèse', 'Gàtt', 'Examen', 'Dépistage'],
+    tagsWo: ['Amniocentèse', 'Ëmb', 'Examen', 'Dépistage'],
     sources: [
       { title: 'Elsan — Amniocentèse : définition, déroulement, suites', url: 'https://www.elsan.care/fr/pathologie-et-traitement/maladies-gynecologiques/amniocentese-definition-deroulement-suites' },
     ],
@@ -13991,7 +13991,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "L'amniocentèse consiste à prélever un peu de liquide amniotique, à travers le ventre, à l'aide d'une seringue à aiguille très fine. Elle est réalisée à partir de la 13ᵉ-14ᵉ semaine d'aménorrhée, et seulement proposée en cas de grossesse identifiée comme à risque — jamais de façon systématique.",
-        wo: "Amniocentèse dafay def prélèvement tuuti liquide amniotique, jaar ci biir bi, ak seringue bu aiguille bu ndaw lool. Ñu koy def li dale ci 13ᵉ-14ᵉ semaine aménorrhée, te ñu koy digal rekk ci gàtt buñ jàppe ni bu risque — du systématique mukk.",
+        wo: "Amniocentèse dafay def prélèvement tuuti liquide amniotique, jaar ci biir bi, ak seringue bu aiguille bu ndaw lool. Ñu koy def li dale ci 13ᵉ-14ᵉ semaine aménorrhée, te ñu koy digal rekk ci ëmb buñ jàppe ni bu risque — du systématique mukk.",
       },
       {
         type: 'heading',
@@ -14006,7 +14006,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "❌ Mythe : « L'amniocentèse est systématique pendant la grossesse. »\n✅ Réalité : Elle n'est proposée que dans des situations précises jugées à risque, jamais de façon automatique.\n\n❌ Mythe : « C'est extrêmement dangereux pour le bébé. »\n✅ Réalité : C'est un geste encadré avec un risque de complication faible — ta gynécologue en discute avec toi avant de le proposer, pour que la décision soit éclairée.",
-        wo: "❌ Fen : « Amniocentèse, systématique la ci diirub gàtt. »\n✅ Dëgg : Ñu koy digal rekk ci situations yu wóor buñ jàppe ni bu risque, du automatique mukk.\n\n❌ Fen : « Danger bu réy la ngir waxambaane bi. »\n✅ Dëgg : Jëf bu ñu encadré la ak risque complication bu néew — sa gynécologue dafay waxtaanal ko ak yaw balaa mu la ko digal, ngir dogal bi doon bu leer.",
+        wo: "❌ Fen : « Amniocentèse, systématique la ci jamonoy ëmb. »\n✅ Dëgg : Ñu koy digal rekk ci situations yu wóor buñ jàppe ni bu risque, du automatique mukk.\n\n❌ Fen : « Danger bu réy la ngir waxambaane bi. »\n✅ Dëgg : Jëf bu ñu encadré la ak risque complication bu néew — sa gynécologue dafay waxtaanal ko ak yaw balaa mu la ko digal, ngir dogal bi doon bu leer.",
       },
       {
         type: 'heading',
@@ -14023,7 +14023,7 @@ const BASE_ARTICLES: Article[] = [
   {
     id: 239,
     category: 'Col & dépistage',
-    categoryWo: 'Bopp matrice ak saytu',
+    categoryWo: 'Col bi ak seetu (dépistage)',
     lifeStage: 'Prévention',
     lifeStageWo: 'Aar',
     lifeSituations: ['general', 'curious'],
@@ -14099,7 +14099,7 @@ const BASE_ARTICLES: Article[] = [
     description:
       "Moins de cancers, mais plus graves et plus jeunes : ce que la recherche dit du cancer du sein chez les femmes noires, du cancer triple négatif, et comment agir tôt.",
     descriptionWo:
-      "Cancer yu néew, waaye yu gëna tar te ci at yu gëna ndaw : li gëstu yi wax ci cancer sein ci jigéen ñu ñuul, cancer triple négatif, ak naka ngay jëfe gaaw.",
+      "Cancer yu néew, waaye yu gën a tar te ci at yu gën a ndaw : li gëstu yi wax ci cancer sein ci jigéen ñu ñuul, cancer triple négatif, ak naka ngay jëfe gaaw.",
     stage: 'mature',
     audio: true,
     readTime: '8 min',
@@ -14109,7 +14109,7 @@ const BASE_ARTICLES: Article[] = [
     readers: 0,
     featured: false,
     tags: ['Cancer du sein', 'Triple négatif', 'Dépistage', 'Femmes noires'],
-    tagsWo: ['Cancer sein', 'Triple négatif', 'Dépistage', 'Jigéen ñu ñuul'],
+    tagsWo: ['Cancer du sein', 'Triple négatif', 'Dépistage', 'Jigéen ñu ñuul'],
     sources: [
       { title: 'Regional Cancer Care Associates — Ce que les femmes noires doivent savoir sur le risque de cancer du sein', url: 'https://www.regionalcancercare.org/fr/news/what-black-women-need-to-know-about-breast-cancer-risk/' },
       { title: 'Gazette des femmes — Cancer du sein : un risque différencié chez les femmes noires', url: 'https://gazettedesfemmes.ca/24718/cancer-du-sein-un-risque-differencie-chez-les-femmes-noires/' },
@@ -14124,17 +14124,17 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Les études menées aux États-Unis et au Canada révèlent une réalité importante : les femmes noires ne développent pas plus souvent un cancer du sein que les autres femmes, mais elles en meurent plus souvent, et plus jeunes. Une étude américaine montre par exemple qu'elles ont 42 % de risque en plus de mourir du cancer du sein le plus fréquent chez elles (dit « hormonosensible » ou ER+) que les femmes blanches. Comprendre pourquoi, c'est se donner les moyens d'agir tôt — et la grande majorité des cancers du sein repérés tôt se soignent bien.",
-        wo: "Gëstu yi ñu def ci États-Unis ak Canada dañuy won lu am solo : jigéen ñu ñuul yi duñu gëna faral a am cancer sein ci yeneen jigéen, waaye dañuy gëna faral a dee ci, te ci at yu gëna ndaw. Benn gëstu bu amerikain dafa won ne seen risque ngir dee ci cancer sein bi gëna bari ci ñoom (bi ñuy wax « hormonosensible » walla ER+) dafa ëpp 42 % ci jigéen ñu weex ñi. Xam lu ko waral, mooy am pexe ngir jëf gaaw — te li ëpp ci cancer sein yi ñu gis gaaw dañu koy faj bu baax.",
+        wo: "Gëstu yi ñu def ci États-Unis ak Canada dañuy won lu am solo : jigéen ñu ñuul yi duñu gën a faral a am cancer sein ci yeneen jigéen, waaye dañuy gën a faral a dee ci, te ci at yu gën a ndaw. Benn gëstu bu amerikain dafa won ne seen risque ngir dee ci cancer sein bi gën a bari ci ñoom (bi ñuy wax « hormonosensible » walla ER+) dafa ëpp 42 % ci jigéen ñu weex ñi. Xam lu ko waral, mooy am pexe ngir jëf gaaw — te li ëpp ci cancer sein yi ñu gis gaaw dañu koy faj bu baax.",
       },
       {
         type: 'heading',
         fr: "Le cancer « triple négatif », plus fréquent",
-        wo: "Cancer « triple négatif » bi, dafa gëna bari",
+        wo: "Cancer « triple négatif » bi, dafa gën a bari",
       },
       {
         type: 'text',
         fr: "Le cancer du sein triple négatif est une forme dont les cellules ne portent aucune des trois « cibles » sur lesquelles agissent les traitements hormonaux et ciblés. Il est plus agressif, se propage plus vite et touche plus souvent des femmes jeunes, avant 40 ans. Dans la population générale, il représente 10 à 15 % des cancers du sein ; chez les femmes afrodescendantes, ce chiffre monte autour de 30 %, soit près du double. Comme le résume la Fondation cancer du sein du Québec : « On a moins d'options de traitement ciblé pour ce type de cancer » — d'où l'importance de le repérer le plus tôt possible.",
-        wo: "Cancer sein triple négatif mooy benn xeet bu cellules yi amul benn ci ñetti « cibles » yi garab hormonaux ak garab ciblés yi di jëfe. Dafa gëna tar, dafay gëna gaaw a law te dafay gëna faral a laal jigéen yu ndaw, bala 40 at. Ci askan wi yépp, mooy 10 ba 15 % ci cancer sein yi ; ci jigéen ñu bokk ci askanu Afrig, mu tollu ci 30 %, mooy lu jege ñaari yoon. Ni ko Fondation cancer du sein du Québec waxe : « Garab ciblés yi néew nañu ngir xeetu cancer bii » — moo tax am solo ngir gis ko gaaw ba fu mën.",
+        wo: "Cancer sein triple négatif mooy benn xeet bu cellules yi amul benn ci ñetti « cibles » yi garab hormonaux ak garab ciblés yi di jëfe. Dafa gën a tar, dafay gën a gaaw a law te dafay gën a faral a laal jigéen ñu ndaw, bala 40 at. Ci askan wi yépp, mooy 10 ba 15 % ci cancer sein yi ; ci jigéen ñu bokk ci askanu Afrig, mu tollu ci 30 %, mooy lu jege ñaari yoon. Ni ko Fondation cancer du sein du Québec waxe : « Garab ciblés yi néew nañu ngir xeetu cancer bii » — moo tax am solo ngir gis ko gaaw ba fu mën.",
       },
       {
         type: 'heading',
@@ -14150,16 +14150,16 @@ const BASE_ARTICLES: Article[] = [
           "Ce n'est pas « la faute » du mode de vie : les chercheuses insistent sur le fait que l'hygiène de vie et les facteurs économiques ne suffisent pas à expliquer cet écart. Si tu es concernée, tu n'as rien à te reprocher.",
         ],
         itemsWo: [
-          "Wuute ci biologie : benn gëstu bu ñu génne ci revue Therapeutic Advances in Medical Oncology dafa won ne juróom-ñetti gènes yu aju ci defar ADN dañuy jëf ci beneen anam ci jigéen ñu ñuul yi — ba ci tissus yu wér yi. Gëstukat bi Juliet Daniel (Université McMaster) gis na itam benn gène, Kaiso, bu gëna jëf ci tumeurs jigéen ñu ñuul yi te aju ci survie bu gëna néew.",
-          "Diagnostic bu faral di yéex : ay lal ci xibaar, ci dépistage ak ci jot faju yi tax ñu léegi gis cancer bi ci stade bu gëna yàgg.",
-          "Gëstu yu néew : jigéen ñu ñuul yi bariwuñu ci lu bari ci données yi ci tumeurs ak ci essais cliniques yi, moo tax ñu gëna gëstu garab yi ci yeneen jigéen.",
+          "Wuute ci biologie : benn gëstu bu ñu génne ci revue Therapeutic Advances in Medical Oncology dafa won ne juróom-ñetti gènes yu aju ci defar ADN dañuy jëf ci beneen anam ci jigéen ñu ñuul yi — ba ci tissus yu wér yi. Gëstukat bi Juliet Daniel (Université McMaster) gis na itam benn gène, Kaiso, bu gën a jëf ci tumeurs jigéen ñu ñuul yi te aju ci survie bu gën a néew.",
+          "Diagnostic bu faral di yéex : ay lal ci xibaar, ci dépistage ak ci jot faju yi tax ñu léegi gis cancer bi ci stade bu gën a yàgg.",
+          "Gëstu yu néew : jigéen ñu ñuul yi bariwuñu ci lu bari ci données yi ci tumeurs ak ci essais cliniques yi, moo tax ñu gën a gëstu garab yi ci yeneen jigéen.",
           "Du « tooñu » dundin : gëstukat yi dañuy wax ne dundin ak mbiri koom duñu doy ngir leeral wuute bii. Su la laalee, amoo lenn lu nga war a yedd sa bopp.",
         ],
       },
       {
         type: 'didyouknow',
         fr: "La recherche avance : en analysant les tissus de 185 femmes noires, des chercheuses américaines ont observé des taux plus élevés de certaines protéines (les CDK) dans leurs tumeurs. Elles suggèrent qu'utiliser plus tôt des médicaments qui existent déjà (les inhibiteurs de CDK) pourrait mieux soigner ces femmes — « simplement en changeant l'ordre des traitements ». Ce n'est pas encore une recommandation officielle, mais cela montre qu'étudier les femmes noires améliore les soins pour elles.",
-        wo: "Gëstu yi dañuy jëm kanam : ci seetlu tissus 185 jigéen ñu ñuul, ay gëstukat yu amerikain gis nañu ne yenn protéines (CDK) dañu ëpp ci seen tumeurs. Ñu ngi xalaat ne jëfandikoo gaaw garab yu fi am ba noppi (inhibiteurs de CDK) mën na gëna faj jigéen yooyu — « ci soppi rekk ndeyu garab yi ». Du ab digle bu wóor ba tey, waaye dafay won ne gëstu jigéen ñu ñuul dafay gëna rafetal seen faju.",
+        wo: "Gëstu yi dañuy jëm kanam : ci seetlu tissus 185 jigéen ñu ñuul, ay gëstukat yu amerikain gis nañu ne yenn protéines (CDK) dañu ëpp ci seen tumeurs. Ñu ngi xalaat ne jëfandikoo gaaw garab yu fi am ba noppi (inhibiteurs de CDK) mën na gën a faj jigéen yooyu — « ci soppi rekk ndeyu garab yi ». Du ab digle bu wóor ba tey, waaye dafay won ne gëstu jigéen ñu ñuul dafay gën a rafetal seen faju.",
       },
       {
         type: 'heading',
@@ -14177,8 +14177,8 @@ const BASE_ARTICLES: Article[] = [
         ],
         itemsWo: [
           "Jàngal xam say seins : autopalpation benn yoon ci weer dafay dimbali la gis coppite (xool sunu article « Cancer sein bi : autopalpation, dépistage ak traitements »).",
-          "Toppatool siin yii : boule bu bees ci sein bi walla ci suufu loxo ; sein bu dëgër walla bu newi ci benn wàll ; der bu mel ni « der orange » ; der bu xonq, bu yiir walla bu yàqu ci sein bi ; lu génne ci mamelon bi te du meew.",
-          "Bul xaar ndax sa at : cancer triple négatif dafay gëna faral a laal jigéen yu des 40 at. Doonte yaa ngi ndaw, coppite ci sa sein yelloo na consultation.",
+          "Toppatool màndarga yii : boule bu bees ci sein bi walla ci suufu loxo ; sein bu dëgër walla bu newi ci benn wàll ; der bu mel ni « der orange » ; der bu xonq, bu yiir walla bu yàqu ci sein bi ; lu génne ci mamelon bi te du meew.",
+          "Bul xaar ndax sa at : cancer triple négatif dafay gën a faral a laal jigéen ñu des 40 at. Doonte yaa ngi ndaw, coppite ci sa sein yelloo na consultation.",
           "Waxal sa jaar-jaaru njaboot : su sa yaay, sa mag walla sa bàjjan amoon cancer sein walla ovaire, wax ko sa sage-femme walla sa doktoor — yenn mutations génétiques (BRCA1, BRCA2) dañuy yokk risque bi.",
           "Laajal ñu natt sa risque : yenn xamkat dañuy digal jigéen ñu ñuul yi ñu waxtaan ak benn jiganaaw li dale 25-30 at, ngir dogal ñoom ñaar kañ ak naka ngay tàmbali dépistage (seetlu seins yi, échographie, mammographie).",
         ],
@@ -14186,7 +14186,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'warning',
         fr: "Un sein qui devient rouge, gonflé, avec un aspect « peau d'orange », doit être montré à une professionnelle sans attendre : c'est l'un des signes d'une forme rare de cancer du sein (le cancer inflammatoire), plus fréquente chez les femmes noires. La plupart des boules et des changements sont bénins, mais seul un examen permet de le savoir.",
-        wo: "Sein bu xonq, bu newi, bu der bi mel ni « der orange », war nga ko won benn jiganaaw te bul xaar : benn la ci siin yi ci xeetu cancer sein bu néew (cancer inflammatoire), bu gëna bari ci jigéen ñu ñuul. Li ëpp ci boule yi ak coppite yi duñu lu bon, waaye seetlu rekk moo la koy xamal.",
+        wo: "Sein bu xonq, bu newi, bu der bi mel ni « der orange », war nga ko won benn jiganaaw te bul xaar : benn la ci màndarga yi ci xeetu cancer sein bu néew (cancer inflammatoire), bu gën a bari ci jigéen ñu ñuul. Li ëpp ci boule yi ak coppite yi duñu lu bon, waaye seetlu rekk moo la koy xamal.",
       },
       {
         type: 'text',
@@ -14215,11 +14215,11 @@ const BASE_ARTICLES: Article[] = [
     lifeSituations: ['general', 'menopause', 'cycles'],
     ageRange: 'all',
     title: "Cancer de l'ovaire : des signes discrets à ne pas laisser traîner",
-    titleWo: "Cancer ovaire : ay siin yu nëbbu yoo warul a bàyyi",
+    titleWo: "Cancer ovaire : ay màndarga yu nëbbu yoo warul a bàyyi",
     description:
       "Ballonnements qui durent, satiété rapide, gêne pelvienne : reconnaître les signes du cancer de l'ovaire, connaître les risques familiaux et savoir quand consulter.",
     descriptionWo:
-      "Biir buy fees te yàgg, regg gaaw, metit ci suuf biir : xam siin yu cancer ovaire, risque yu njaboot ak kañ ngay seeti dokkeer.",
+      "Biir buy fees te yàgg, regg gaaw, metit ci suuf biir : xam màndarga yu cancer ovaire, risque yu njaboot ak kañ ngay seeti doktoor.",
     stage: 'mature',
     audio: true,
     readTime: '7 min',
@@ -14243,12 +14243,12 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Le cancer de l'ovaire touche surtout les femmes de 50 à 70 ans. On l'a longtemps appelé « tueur silencieux », car il donne peu de signes au début et il est souvent découvert tard. En réalité, il donne souvent des signes, mais ils sont vagues et faciles à confondre avec des troubles digestifs. Les connaître permet de consulter plus tôt.",
-        wo: "Cancer ovaire dafay gëna laal jigéen yu am 50 ba 70 at. Ñu ngi ko woowe lu yàgg « ray bu ñaaw », ndax du won siin yu bari ci ndoorte bi te ñu faral koy gis ci lu yàgg. Ci dëgg, dafay faral won ay siin, waaye dañu leer tuuti te dañu mel ni jafe-jafe ci biir. Xam leen dafay may nga seeti dokkeer ci teel.",
+        wo: "Cancer ovaire dafay gën a laal jigéen ñu am 50 ba 70 at. Ñu ngi ko woowe lu yàgg « ray bu ñaaw », ndax du won màndarga yu bari ci ndoorte bi te ñu faral koy gis ci lu yàgg. Ci dëgg, dafay faral won ay màndarga, waaye dañu leer tuuti te dañu mel ni jafe-jafe ci biir. Xam leen dafay may nga seeti doktoor ci teel.",
       },
       {
         type: 'heading',
         fr: "Les signes qui doivent alerter",
-        wo: "Siin yi war a la yee",
+        wo: "Màndarga yi war a la yee",
       },
       {
         type: 'list',
@@ -14258,12 +14258,12 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'warning',
         fr: "Si un de ces signes est nouveau et dure plus de 3 semaines, consulte une ou un gynécologue. Ce sont le plus souvent des troubles sans gravité, mais seul un examen permet de le dire.",
-        wo: "Su benn ci siin yii beesee te yàgg lu ëpp 3 ayu-bés, seeti gynécologue. Li ëpp ci dañuy lu woyof, waaye seetukaay rekk moo koy xamle.",
+        wo: "Su benn ci màndarga yii beesee te yàgg lu ëpp 3 ayu-bés, seeti gynécologue. Li ëpp ci dañuy lu woyof, waaye seetukaay rekk moo koy xamle.",
       },
       {
         type: 'heading',
         fr: "Qui est plus à risque ?",
-        wo: "Ñan ñoo gëna am risque ?",
+        wo: "Ñan ñoo gën a am risque ?",
       },
       {
         type: 'list',
@@ -14283,7 +14283,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Il n'existe pas encore de test de dépistage efficace pour toutes les femmes. Devant des signes qui durent, le médecin fait un examen, une échographie du bassin et parfois une prise de sang (dosage du CA-125, qui ne suffit pas seul à conclure). Seule une biopsie confirme le diagnostic. Si plusieurs proches ont eu un cancer de l'ovaire ou du sein, un test génétique (BRCA) peut être proposé.",
-        wo: "Amagul test dépistage bu baax ngir jigéen ñépp. Bu siin yi yàggee, dokkeer bi dafay seet, def échographie bassin walla jël deret (CA-125, bu doyul rekk ngir xam). Biopsie rekk moo koy wóoral. Su ay mbokk amoon cancer ovaire walla sein, test génétique (BRCA) mën nañu ko la digal.",
+        wo: "Amagul test dépistage bu baax ngir jigéen ñépp. Bu màndarga yi yàggee, doktoor bi dafay seet, def échographie bassin walla jël deret (CA-125, bu doyul rekk ngir xam). Biopsie rekk moo koy wóoral. Su ay mbokk amoon cancer ovaire walla sein, test génétique (BRCA) mën nañu ko la digal.",
       },
       {
         type: 'heading',
@@ -14293,7 +14293,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Le traitement associe le plus souvent une chirurgie, pour retirer la tumeur, et une chimiothérapie. Quand le cancer est découvert tôt chez une femme qui souhaite encore des enfants, il est parfois possible de ne retirer que l'ovaire atteint. Plus il est pris tôt, meilleures sont les chances de guérison.",
-        wo: "Faj bi dafay faral boole operation, ngir dindi tumeur bi, ak chimiothérapie. Bu ñu gisee cancer bi ci teel ci jigéen ju bëggati am doom, mën nañu dindi ovaire bi laal rekk. Bu ñu ko jàppee ci teel, la ñuy gëna am yaakaar ci wér.",
+        wo: "Faj bi dafay faral boole opération, ngir dindi tumeur bi, ak chimiothérapie. Bu ñu gisee cancer bi ci teel ci jigéen ju bëggati am doom, mën nañu dindi ovaire bi laal rekk. Bu ñu ko jàppee ci teel, la ñuy gën a am yaakaar ci wér.",
       },
     ],
   },
@@ -14311,7 +14311,7 @@ const BASE_ARTICLES: Article[] = [
     description:
       "Le cancer de l'utérus le plus fréquent se manifeste tôt par des saignements anormaux. Découvert tôt, il se soigne bien.",
     descriptionWo:
-      "Cancer utérus bi gëna bari dafay won ci teel deret yu baaxul. Bu ñu ko gisee ci teel, dañu koy faj bu baax.",
+      "Cancer utérus bi gën a bari dafay won ci teel deret yu baaxul. Bu ñu ko gisee ci teel, dañu koy faj bu baax.",
     stage: 'mature',
     audio: true,
     readTime: '6 min',
@@ -14329,32 +14329,32 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'heading',
         fr: "Le cancer de l'utérus le plus fréquent",
-        wo: "Cancer utérus bi gëna bari",
+        wo: "Cancer utérus bi gën a bari",
       },
       {
         type: 'text',
         fr: "Le cancer de l'endomètre naît dans la muqueuse qui tapisse l'intérieur de l'utérus. Il survient surtout après la ménopause, le plus souvent entre 55 et 64 ans. Bonne nouvelle : il donne tôt un signe visible, le saignement, et environ 8 cas sur 10 sont découverts à un stade précoce, quand les chances de guérison sont élevées.",
-        wo: "Cancer endomètre dafay juddu ci muqueuse bi lal biir utérus bi. Dafay gëna am ginnaaw ménopause, faral diggante 55 ak 64 at. Xibaar bu baax : dafay won ci teel benn siin bu ñuy gis, mooy deret, te lu tollu ci 8 ci 10 dañu leen di gis ci teel, bu yaakaaru wér gi bari.",
+        wo: "Cancer endomètre dafay juddu ci muqueuse bi lal biir utérus bi. Dafay gën a am ginnaaw ménopause, faral diggante 55 ak 64 at. Xibaar bu baax : dafay won ci teel benn màndarga bu ñuy gis, mooy deret, te lu tollu ci 8 ci 10 dañu leen di gis ci teel, bu yaakaaru wér gi bari.",
       },
       {
         type: 'warning',
         fr: "Après la ménopause, tout saignement vaginal, même une petite trace rose ou brune, doit amener à consulter rapidement. Ce n'est pas forcément un cancer, mais il faut vérifier.",
-        wo: "Ginnaaw ménopause, deret bu nekk bu génn ci vagin, bu sax tuuti lu xonq-xonq walla lu ñuul-ñuul, war na la indi ci dokkeer ci gaaw. Du cancer saa yu nekk, waaye war nañu ko seet.",
+        wo: "Ginnaaw ménopause, deret bu nekk bu génn ci vagin, bu sax tuuti lu xonq-xonq walla lu ñuul-ñuul, war na la indi ci doktoor ci gaaw. Du cancer saa yu nekk, waaye war nañu ko seet.",
       },
       {
         type: 'heading',
         fr: "Les autres signes",
-        wo: "Yeneen siin yi",
+        wo: "Yeneen màndarga yi",
       },
       {
         type: 'list',
         itemsFr: ["Avant la ménopause : saignements entre les règles", "Règles devenues irrégulières, beaucoup plus abondantes ou plus longues", "Plus tard : douleurs du bas-ventre, fatigue, perte de poids"],
-        itemsWo: ["Balaa ménopause : deret diggante ay weer", "Weer gu soppiku, gu gëna bari lool walla gu gëna yàgg", "Ginnaaw ga : metit ci suuf biir, coono, wàññiku"],
+        itemsWo: ["Balaa ménopause : deret diggante ay weer", "Weer gu soppiku, gu gën a bari lool walla gu gën a yàgg", "Ginnaaw ga : metit ci suuf biir, coono, wàññiku"],
       },
       {
         type: 'heading',
         fr: "Qui est plus à risque ?",
-        wo: "Ñan ñoo gëna am risque ?",
+        wo: "Ñan ñoo gën a am risque ?",
       },
       {
         type: 'list',
@@ -14374,7 +14374,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Le médecin commence par une échographie, puis prélève un petit morceau de l'endomètre (biopsie), un examen fiable à plus de 90 %. Le traitement de base est l'ablation de l'utérus (hystérectomie), parfois complétée par une radiothérapie, une chimiothérapie ou une hormonothérapie. Dans les formes très précoces, une préservation de la fertilité peut parfois être discutée.",
-        wo: "Dokkeer bi dafay tàmbalee ci échographie, ginnaaw ga dafay jël ndaw xaaj ci endomètre bi (biopsie), seetukaay bu wóor lu ëpp 90 %. Faj bi ci boppam mooy dindi utérus bi (hystérectomie), te léegi ñu yokk ci radiothérapie, chimiothérapie walla hormonothérapie. Ci cancer yu ñu gis ci teel lool, mën nañu waxtaan ci aar fertilité bi.",
+        wo: "Doktoor bi dafay tàmbalee ci échographie, ginnaaw ga dafay jël ndaw xaaj ci endomètre bi (biopsie), seetukaay bu wóor lu ëpp 90 %. Faj bi ci boppam mooy dindi utérus bi (hystérectomie), te léegi ñu yokk ci radiothérapie, chimiothérapie walla hormonothérapie. Ci cancer yu ñu gis ci teel lool, mën nañu waxtaan ci aar fertilité bi.",
       },
     ],
   },
@@ -14392,7 +14392,7 @@ const BASE_ARTICLES: Article[] = [
     description:
       "Rare mais de plus en plus fréquent chez des femmes jeunes, le cancer de la vulve est lié au HPV et se soigne bien quand il est vu tôt. Les signes, les risques, la prévention.",
     descriptionWo:
-      "Dafa néew waaye dafay gëna bari ci jigéen yu ndaw, cancer vulve dafa aju ci HPV te dañu koy faj bu baax bu ñu ko gisee ci teel. Siin yi, risque yi, aar gi.",
+      "Dafa néew waaye dafay gën a bari ci jigéen ñu ndaw, cancer vulve dafa aju ci HPV te dañu koy faj bu baax bu ñu ko gisee ci teel. Màndarga yi, risque yi, aar gi.",
     stage: 'mature',
     audio: true,
     readTime: '6 min',
@@ -14416,22 +14416,22 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Le cancer de la vulve touche les parties génitales externes (lèvres, clitoris, entrée du vagin). Il survient surtout après 60 ans, mais touche de plus en plus de femmes jeunes. Beaucoup attendent longtemps avant d'en parler, par pudeur ou parce qu'elles pensent à une simple infection. Pourtant, quand il est soigné tôt, près de 3 femmes sur 4 sont sans signe de cancer 5 ans après.",
-        wo: "Cancer vulve dafay laal pàcc yu biti yu jigéen (lèvres, clitoris, buntu vagin). Dafay gëna am ginnaaw 60 at, waaye dafay gëna laal jigéen yu ndaw. Ñu bari dañuy xaar lu yàgg balaa ñuy wax ci, ndax kersa walla ndax dañu foog ne infection doŋŋ la. Waaye bu ñu ko fajee ci teel, lu jege 3 ci 4 jigéen amatuñu benn siinu cancer 5 at ginnaaw ga.",
+        wo: "Cancer vulve dafay laal pàcc yu biti yu jigéen (lèvres, clitoris, buntu vagin). Dafay gën a am ginnaaw 60 at, waaye dafay gën a laal jigéen ñu ndaw. Ñu bari dañuy xaar lu yàgg balaa ñuy wax ci, ndax kersa walla ndax dañu foog ne infection doŋŋ la. Waaye bu ñu ko fajee ci teel, lu jege 3 ci 4 jigéen amatuñu benn siinu cancer 5 at ginnaaw ga.",
       },
       {
         type: 'heading',
         fr: "Les signes à surveiller",
-        wo: "Siin yi war nga topp",
+        wo: "Màndarga yi war nga topp",
       },
       {
         type: 'list',
         itemsFr: ["Des démangeaisons de la vulve qui durent malgré les traitements", "Une petite bosse, une plaque épaissie ou une plaie qui ne guérit pas", "Un saignement ou un écoulement en dehors des règles", "Une zone qui change de couleur (plus blanche, plus foncée ou rouge)"],
-        itemsWo: ["Xaw-xaw ci vulve buy yàgg bu sax ñu faj ko", "Ndaw bopp, bérab bu dëgër walla gaañu-gaañu bu wérul", "Deret walla lu génn bu dul weer", "Bérab buy soppi melo (gëna weex, gëna ñuul walla xonq)"],
+        itemsWo: ["Xaw-xaw ci vulve buy yàgg bu sax ñu faj ko", "Ndaw bopp, bérab bu dëgër walla gaañu-gaañu bu wérul", "Deret walla lu génn bu dul weer", "Bérab buy soppi melo (gën a weex, gën a ñuul walla xonq)"],
       },
       {
         type: 'warning',
         fr: "Une démangeaison ou une plaie de la vulve qui dure plus de 3 semaines doit être montrée à une sage-femme ou à un médecin. Il n'y a aucune honte à le faire : c'est un examen courant.",
-        wo: "Xaw-xaw walla gaañu-gaañu ci vulve bu yàgg lu ëpp 3 ayu-bés, war nga ko won sage-femme walla dokkeer. Amul benn gàcce ci : seetukaay bu bari la.",
+        wo: "Xaw-xaw walla gaañu-gaañu ci vulve bu yàgg lu ëpp 3 ayu-bés, war nga ko won sage-femme walla doktoor. Amul benn gàcce ci : seetukaay bu bari la.",
       },
       {
         type: 'heading',
@@ -14446,7 +14446,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'tip',
         fr: "La vaccination contre le HPV, le préservatif, l'arrêt du tabac et le traitement du lichen scléreux réduisent le risque. Le cancer du vagin, encore plus rare, partage les mêmes causes et les mêmes moyens de prévention.",
-        wo: "Vaccin HPV, préservatif, bàyyi sigaret ak faj lichen scléreux dañuy wàññi risque bi. Cancer vagin, bu gëna néew, am na ay waral yu niroo ak ay pexe aar yu niroo.",
+        wo: "Vaccin HPV, préservatif, bàyyi sigaret ak faj lichen scléreux dañuy wàññi risque bi. Cancer vagin, bu gën a néew, am na ay waral yu niroo ak ay pexe aar yu niroo.",
       },
       {
         type: 'heading',
@@ -14456,7 +14456,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Le diagnostic repose sur une biopsie, un petit prélèvement fait sous anesthésie locale. Le traitement est surtout chirurgical : on retire la zone atteinte, parfois avec les ganglions voisins ; une radiothérapie ou une chimiothérapie peuvent compléter. Une chirurgie réparatrice est possible, et les rapports sexuels restent en général possibles après le traitement.",
-        wo: "Xamle bi dafa sukkandiku ci biopsie, ndaw jël bu ñuy def ak anesthésie locale. Faj bi operation la ci li ëpp : dañuy dindi bérab bi laal, léegi ak ganglions yi ko wër ; radiothérapie walla chimiothérapie mën nañu ko mottali. Operation ngir defaraat mën na am, te faral rapports sexuels mën nañu dellu ginnaaw faj bi.",
+        wo: "Xamle bi dafa sukkandiku ci biopsie, ndaw jël bu ñuy def ak anesthésie locale. Faj bi opération la ci li ëpp : dañuy dindi bérab bi laal, léegi ak ganglions yi ko wër ; radiothérapie walla chimiothérapie mën nañu ko mottali. Opération ngir defaraat mën na am, te faral rapports sexuels mën nañu dellu ginnaaw faj bi.",
       },
     ],
   },
@@ -14503,12 +14503,12 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'heading',
         fr: "Les signes",
-        wo: "Siin yi",
+        wo: "Màndarga yi",
       },
       {
         type: 'list',
         itemsFr: ["Des saignements en début de grossesse, parfois abondants", "Des nausées et vomissements très importants", "Un ventre plus gros que prévu pour la durée de la grossesse", "À l'échographie : pas de battements de cœur du bébé, aspect typique en « grappe »", "Un taux d'hormone de grossesse (hCG) anormalement élevé"],
-        itemsWo: ["Deret ci ndoorteelu grossesse, léegi bu bari", "Xel-xelu ak wàcc yu bari lool", "Biir bu gëna mag li ñu xaaraan ci jamonoy grossesse bi", "Ci échographie : amul xolu xale buy dox, mel ni « grappe »", "Hormone grossesse (hCG) bu yéeg lool"],
+        itemsWo: ["Deret ci ndoorteelu grossesse, léegi bu bari", "Xel-xelu ak wàcc yu bari lool", "Biir bu gën a mag li ñu xaaraan ci jamonoy grossesse bi", "Ci échographie : amul xolu xale buy dox, mel ni « grappe »", "Hormone grossesse (hCG) bu yéeg lool"],
       },
       {
         type: 'warning',
@@ -14523,7 +14523,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Les grossesses molaires concernent environ 1 grossesse sur 1 000 en Europe et aux États-Unis, et sont plus fréquentes en Asie et au Moyen-Orient. En Afrique de l'Ouest, les données sont encore rares : une étude menée à Abidjan a trouvé 25 môles sur un peu plus de 12 000 échographies obstétricales. Elles surviennent plus souvent avant 20 ans et après 40 ans.",
-        wo: "Grossesses molaires dañuy laal lu tollu ci 1 grossesse ci 1 000 ci Europe ak États-Unis, te dañu gëna bari ci Asie ak Moyen-Orient. Ci Afrique bu sowwu, xibaar yi néew nañu : benn gëstu bu ñu def ci Abidjan dafa gis 25 môles ci lu ëpp tuuti 12 000 échographies grossesse. Dañuy gëna am balaa 20 at ak ginnaaw 40 at.",
+        wo: "Grossesses molaires dañuy laal lu tollu ci 1 grossesse ci 1 000 ci Europe ak États-Unis, te dañu gën a bari ci Asie ak Moyen-Orient. Ci Afrique bu sowwu, xibaar yi néew nañu : benn gëstu bu ñu def ci Abidjan dafa gis 25 môles ci lu ëpp tuuti 12 000 échographies grossesse. Dañuy gën a am balaa 20 at ak ginnaaw 40 at.",
       },
       {
         type: 'heading',
@@ -14533,12 +14533,12 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Le traitement consiste à vider l'utérus par aspiration, à l'hôpital. Ensuite vient l'étape la plus importante : des prises de sang régulières pour mesurer l'hCG, jusqu'à ce qu'elle revienne à zéro, puis encore pendant plusieurs mois. Si le taux ne baisse pas comme prévu, une chimiothérapie est proposée : elle guérit 90 à 95 % des formes à faible risque, et la fertilité est le plus souvent préservée.",
-        wo: "Faj bi mooy setal utérus bi ak aspiration, ci opitaal. Ginnaaw ga, lu gëna am solo ñëw : jël deret léegi-léegi ngir natt hCG, ba mu dellu ci zéro, te ñu topp ko ay weer ginnaaw ga. Su dayo bi wàññikul ni mu ware, ñu digal chimiothérapie : dafay wéral 90 ba 95 % ci xeet yu néew risque, te fertilité bi dañu koy faral aar.",
+        wo: "Faj bi mooy setal utérus bi ak aspiration, ci opitaal. Ginnaaw ga, lu gën a am solo ñëw : jël deret léegi-léegi ngir natt hCG, ba mu dellu ci zéro, te ñu topp ko ay weer ginnaaw ga. Su dayo bi wàññikul ni mu ware, ñu digal chimiothérapie : dafay wéral 90 ba 95 % ci xeet yu néew risque, te fertilité bi dañu koy faral aar.",
       },
       {
         type: 'tip',
         fr: "Pendant le suivi, une contraception efficace est recommandée : une nouvelle grossesse ferait remonter l'hCG et empêcherait de savoir si la maladie est guérie. Ne manque aucun rendez-vous de prise de sang, même si tu te sens bien.",
-        wo: "Ci jamonoy topp gi, contraception bu baax lañu digal : grossesse bu bees dina yéegal hCG te du may ñu xam ndax feebar bi wér na. Bul ñàkk benn rendez-vous jël deret, bu sax yaa ngi ci jamm.",
+        wo: "Ci jamonoy topp gi, contraception bu baax lañu digal : grossesse bu bees dina yéegal hCG te du may ñu xam ndax feebar bi wér na. Bul ñàkk benn rendez-vous jël deret, bu sax yaa ngi ci jàmm.",
       },
     ],
   },
@@ -14556,7 +14556,7 @@ const BASE_ARTICLES: Article[] = [
     description:
       "Un geste de quelques minutes, une fois par mois, pour connaître tes seins et repérer tôt ce qui change. Comment faire, quand, et ce qui doit amener à consulter.",
     descriptionWo:
-      "Jëf bu gàtt, benn yoon ci weer, ngir xam say sein te gis ci teel li soppiku. Naka ngay def, kañ, ak lan mooy war a la indi ci dokkeer.",
+      "Jëf bu gàtt, benn yoon ci weer, ngir xam say sein te gis ci teel li soppiku. Naka ngay def, kañ, ak lan mooy war a la indi ci doktoor.",
     stage: 'young',
     audio: true,
     readTime: '6 min',
@@ -14566,7 +14566,7 @@ const BASE_ARTICLES: Article[] = [
     readers: 0,
     featured: false,
     tags: ["Autopalpation", "Cancer du sein", "Octobre rose", "Dépistage"],
-    tagsWo: ["Autopalpation", "Cancer sein", "Octobre rose", "Dépistage"],
+    tagsWo: ["Autopalpation", "Cancer du sein", "Octobre rose", "Dépistage"],
     sources: [
       { title: "Organisation mondiale de la santé — Cancer du sein (aide-mémoire)", url: "https://www.who.int/fr/news-room/fact-sheets/detail/breast-cancer" },
       { title: "Ligue contre le cancer — Autoexamen des seins", url: "https://www.ligue-cancer.net/sites/default/files/media/downloadable-files/2026-01/LigueContreLeCancer%20-%20autoexamen%20des%20seins%20-%20lecture.pdf" },
@@ -14581,7 +14581,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Le cancer du sein est le cancer le plus fréquent chez les femmes dans le monde : environ 2,4 millions de nouveaux cas en 2024 selon l'OMS. Une masse dans le sein n'est le plus souvent pas un cancer, mais quand c'en est un, il se soigne beaucoup mieux s'il est petit et pris tôt. L'autopalpation ne remplace pas un examen médical : elle t'aide surtout à connaître l'aspect et la texture habituels de tes seins, pour remarquer vite un changement et consulter.",
-        wo: "Cancer sein mooy cancer bi gëna bari ci jigéen ñi ci àddina si : lu tollu ci 2,4 milyoŋ ci 2024 ci li OMS wax. Bopp bu nekk ci sein du cancer ci li ëpp, waaye su dee cancer, dañu koy gëna faj bu baax su ndawee te ñu jàpp ko ci teel. Autopalpation du wuutu seetukaayu dokkeer : dafay la dimbali rawatina ngir xam naka say sein di mel bés bu nekk, ngir gis gaaw lu soppiku te seeti dokkeer.",
+        wo: "Cancer sein mooy cancer bi gën a bari ci jigéen ñi ci àddina si : lu tollu ci 2,4 milyoŋ ci 2024 ci li OMS wax. Bopp bu nekk ci sein du cancer ci li ëpp, waaye su dee cancer, dañu koy gën a faj bu baax su ndawee te ñu jàpp ko ci teel. Autopalpation du wuutu seetukaayu doktoor : dafay la dimbali rawatina ngir xam naka say sein di mel bés bu nekk, ngir gis gaaw lu soppiku te seeti doktoor.",
       },
       {
         type: 'heading',
@@ -14591,7 +14591,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'list',
         itemsFr: ["Une fois par mois, à partir de 25 ans environ", "Quelques jours après la fin des règles, quand les seins sont moins tendus", "Après la ménopause, pendant la grossesse ou si tes règles sont irrégulières : choisis une date fixe, par exemple le 1er du mois"],
-        itemsWo: ["Benn yoon ci weer, dale ci 25 at", "Ay fan ginnaaw bu weer gi jeexee, bu sein yi gëna woyof", "Ginnaaw ménopause, ci grossesse walla su sa weer jubadi : tànnal bés bu sax, ni 1er ci weer wi"],
+        itemsWo: ["Benn yoon ci weer, dale ci 25 at", "Ay fan ginnaaw bu weer gi jeexee, bu sein yi gën a woyof", "Ginnaaw ménopause, ci grossesse walla su sa weer jubadi : tànnal bés bu sax, ni 1er ci weer wi"],
       },
       {
         type: 'heading',
@@ -14611,7 +14611,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Lève un bras derrière la tête. Avec les trois doigts du milieu de l'autre main, à plat, fais de petits cercles en appuyant d'abord doucement, puis plus fermement. Parcours tout le sein, de l'extérieur vers le mamelon, sans oublier le haut du sein vers la clavicule. Recommence de l'autre côté. Sur une peau savonnée, les doigts glissent plus facilement.",
-        wo: "Yéegal benn loxo ginnaaw sa bopp. Ak ñetti baaraam yu diggu beneen loxo bi, tëralal, defal ay ndaw wërngal, nga bës ndànk, ginnaaw ga gëna dëgër. Wëral sein bi yépp, dale ci biti ba ci bopp sein bi, te bul fàtte kaw sein bi ba ci yaxu baat bi. Defaatal ci beneen wet bi. Su der bi am saabu, baaraam yi dañuy gëna rëcc.",
+        wo: "Yéegal benn loxo ginnaaw sa bopp. Ak ñetti baaraam yu diggu beneen loxo bi, tëralal, defal ay ndaw wërngal, nga bës ndànk, ginnaaw ga gën a dëgër. Wëral sein bi yépp, dale ci biti ba ci bopp sein bi, te bul fàtte kaw sein bi ba ci yaxu baat bi. Defaatal ci beneen wet bi. Su der bi am saabu, baaraam yi dañuy gën a rëcc.",
       },
       {
         type: 'heading',
@@ -14621,7 +14621,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Allonge-toi sur le dos, un petit coussin sous l'épaule, le bras du même côté derrière la tête : le sein s'étale et se palpe plus facilement. Refais les mêmes petits cercles sur tout le sein.",
-        wo: "Tëddal ci sa ginnaaw, ndaw coussin ci suufu sa wet, loxo bu wet boobu ginnaaw sa bopp : sein bi dafay tasaaroo te dafay gëna yomb ci laal. Defaatal ndaw wërngal yooyu ci sein bi yépp.",
+        wo: "Tëddal ci sa ginnaaw, ndaw coussin ci suufu sa wet, loxo bu wet boobu ginnaaw sa bopp : sein bi dafay tasaaroo te dafay gën a yomb ci laal. Defaatal ndaw wërngal yooyu ci sein bi yépp.",
       },
       {
         type: 'heading',
@@ -14636,12 +14636,12 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'warning',
         fr: "Consulte sans attendre si tu remarques : une boule ou un épaississement, même sans douleur ; un changement de forme ou de taille ; une peau qui se creuse, rougit ou prend un aspect de peau d'orange ; un mamelon qui rentre vers l'intérieur ou change d'aspect ; un écoulement, surtout s'il contient du sang ; une boule sous l'aisselle.",
-        wo: "Seetil dokkeer te bul xaar su nga gisee : bopp walla bérab bu dëgër, bu sax metitul ; melo walla réy bu soppiku ; der buy suux, xonq walla mel ni deru orange ; bopp sein buy dugg ci biir walla soppiku ; lu génn, rawatina su am deret ; bopp ci suufu poqotaan.",
+        wo: "Seetil doktoor te bul xaar su nga gisee : bopp walla bérab bu dëgër, bu sax metitul ; melo walla réy bu soppiku ; der buy suux, xonq walla mel ni deru orange ; bopp sein buy dugg ci biir walla soppiku ; lu génn, rawatina su am deret ; bopp ci suufu poqotaan.",
       },
       {
         type: 'tip',
         fr: "Pas de panique si tu sens une boule : la grande majorité des masses du sein ne sont pas des cancers (kystes, adénofibromes). Seul un examen permet de le savoir, alors consulte rapidement plutôt que d'attendre.",
-        wo: "Bul tiit su nga laalee bopp : li ëpp ci bopp yi ci sein du cancer (kystes, adénofibromes). Seetukaay rekk moo koy xamle, kon seetil dokkeer ci gaaw te bul xaar.",
+        wo: "Bul tiit su nga laalee bopp : li ëpp ci bopp yi ci sein du cancer (kystes, adénofibromes). Seetukaay rekk moo koy xamle, kon seetil doktoor ci gaaw te bul xaar.",
       },
       {
         type: 'heading',
@@ -14651,7 +14651,7 @@ const BASE_ARTICLES: Article[] = [
       {
         type: 'text',
         fr: "Une sage-femme ou un médecin peut examiner tes seins lors d'une consultation : n'hésite pas à le demander, surtout si une proche a eu un cancer du sein. L'OMS recommande une mammographie de dépistage pour les femmes de 50 à 69 ans sans symptômes ; en cas d'antécédents familiaux, un suivi peut commencer plus tôt. Les femmes noires ont plus souvent des cancers du sein jeunes et agressifs : connaître ses seins dès 25 ans est d'autant plus utile.",
-        wo: "Sage-femme walla dokkeer mën na seet say sein ci consultation : bul ragal a ko laaj, rawatina su benn mbokk amoon cancer sein. OMS dafa digal mammographie dépistage ngir jigéen yu am 50 ba 69 at yu amul benn siin ; su am lu jóge ci njaboot, topp mën na tàmbali ci teel. Jigéen ñu ñuul dañuy gëna faral am cancer sein bu ndaw te tar : xam say sein dale 25 at dafa gëna am njariñ.",
+        wo: "Sage-femme walla doktoor mën na seet say sein ci consultation : bul ragal a ko laaj, rawatina su benn mbokk amoon cancer sein. OMS dafa digal mammographie dépistage ngir jigéen ñu am 50 ba 69 at yu amul benn màndarga ; su am lu jóge ci njaboot, topp mën na tàmbali ci teel. Jigéen ñu ñuul dañuy gën a faral am cancer sein bu ndaw te tar : xam say sein dale 25 at dafa gën a am njariñ.",
       },
     ],
   },

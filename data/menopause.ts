@@ -78,7 +78,7 @@ export const MENOPAUSE_SECTIONS: ParcoursSection[] = [
       'Fais contrôler ta tension, ton sucre dans le sang (diabète) et ton cholestérol.',
     ],
     pointsWo: [
-      'Ginnaaw ménopause, yax yi dañuy gëna yomb a toj (ostéoporose) te feebaru xol dafay gëna mën a am.',
+      'Ginnaaw ménopause, yax yi dañuy gën a yomb a toj (ostéoporose) te feebaru xol dafay gën a mën a am.',
       'Calcium : meew, soow, fromage, jën yu ndaw yu ñuy lekk ak seen yax (sardine), xob yu wert.',
       'Vitamine D : tuuti jant ci say loxo bés bu nekk.',
       'Dox ak yenu yëf yu woyof dañuy dëgëral yax yi. Bul tux, dafay aar xol bi ak yax yi.',
@@ -101,7 +101,7 @@ export const MENOPAUSE_SECTIONS: ParcoursSection[] = [
       'Tension, sukkar ci deret ak cholestérol, benn yoon ci at mu nekk lu néew.',
     ],
     links: [
-      { fr: 'Préparer ma consultation', wo: 'Waajal sama xayma', route: '/ma-consultation' },
+      { fr: 'Préparer ma consultation', wo: 'Waajal sama consultation', route: '/ma-consultation' },
       { fr: "Apprendre l'autopalpation", wo: 'Jàng autopalpation', route: '/bibliotheque/245' },
     ],
   },
@@ -143,7 +143,7 @@ export const MENOPAUSE_SECTIONS: ParcoursSection[] = [
     ],
     links: [
       { fr: 'Trouver un lieu de santé', wo: 'Wut bérab faj', route: '/carte' },
-      { fr: "Numéros d'urgence", wo: 'Limu jamp', route: '/urgence' },
+      { fr: "Numéros d'urgence", wo: 'Nimero yu jamp', route: '/urgence' },
     ],
   },
   {
@@ -157,7 +157,7 @@ export const MENOPAUSE_SECTIONS: ParcoursSection[] = [
       "Tu peux aussi poser tes questions à l'assistant SaxalWér, en toute discrétion.",
     ],
     pointsWo: [
-      'Ménopause du lu gàcce. Waxtaan ci ak say jigéen, say xarit walla benn Bajenu Gox dafay tax nga gëna yegg ne do kenn.',
+      'Ménopause du lu gàcce. Waxtaan ci ak say jigéen, say xarit walla benn Bajenu Gox dafay tax nga gën a yegg ne do kenn.',
       'Sage-femme, gynécologue walla doktoor mën nañu la ànd te méngale pexe yi ak sa mbir.',
       'Mën nga itam laaj assistant SaxalWér bi say laaj, ci sutura.',
     ],

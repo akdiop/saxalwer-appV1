@@ -115,15 +115,15 @@ export const ficheToText = (fiche: MyFiche): string => {
     ...fiche.points.map((point) => `• ${point}`),
   ];
   if (fiche.retain) {
-    lines.push('', wo ? 'BÀYYI CI XOL' : 'À RETENIR', fiche.retain);
+    lines.push('', wo ? 'LI NGAY FÀTTALIKU' : 'À RETENIR', fiche.retain);
   }
   if (fiche.consult) {
-    lines.push('', wo ? 'KAÑ NGA WARA WËR DOKTOOR ?' : 'QUAND CONSULTER ?', fiche.consult);
+    lines.push('', wo ? 'KAÑ LAY SEETAL DOKTOOR ?' : 'QUAND CONSULTER ?', fiche.consult);
   }
   lines.push(
     '',
     wo
-      ? 'Xibaar jàng — waxul ne dafa wuutu benn consultation médical.'
+      ? 'Xibaar ngir jàng — du wuutu seetu doktoor.'
       : 'Information éducative — ne remplace pas une consultation médicale.',
     'www.saxalwer.com'
   );
@@ -152,8 +152,8 @@ export const ficheToHtml = (fiche: MyFiche): string => {
 <p class="intro">${fiche.intro}</p>
 <h2>${wo ? 'Lu am solo' : "L'essentiel"}</h2>
 <ul>${fiche.points.map((point) => `<li>${point}</li>`).join('')}</ul>
-${fiche.retain ? `<div class="retain"><strong>${wo ? 'Bàyyi ci xol —' : 'À retenir —'}</strong> ${fiche.retain}</div>` : ''}
-${fiche.consult ? `<div class="consult"><strong>${wo ? 'Kañ nga wara wër doktoor ?' : 'Quand consulter ?'}</strong> ${fiche.consult}</div>` : ''}
-<p class="footer">${wo ? 'Fiche SaxalWér — xibaar jàng, waxul ne dafa wuutu benn consultation médical. www.saxalwer.com' : 'Fiche SaxalWér — information éducative, ne remplace pas une consultation médicale. www.saxalwer.com'}</p>
+${fiche.retain ? `<div class="retain"><strong>${wo ? 'Li ngay fàttaliku —' : 'À retenir —'}</strong> ${fiche.retain}</div>` : ''}
+${fiche.consult ? `<div class="consult"><strong>${wo ? 'Kañ lay seetal doktoor ?' : 'Quand consulter ?'}</strong> ${fiche.consult}</div>` : ''}
+<p class="footer">${wo ? 'Fiche SaxalWér — xibaar ngir jàng, du wuutu seetu doktoor. www.saxalwer.com' : 'Fiche SaxalWér — information éducative, ne remplace pas une consultation médicale. www.saxalwer.com'}</p>
 </div><script>window.onload = () => window.print();</script></body></html>`;
 };

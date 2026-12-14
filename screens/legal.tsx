@@ -38,7 +38,7 @@ const COLORS = {
 
 const HEADER = {
   fr: { eyebrow: 'Informations légales', back: 'Retour' },
-  wo: { eyebrow: 'Xibaar yu yoon', back: 'Dellusi' },
+  wo: { eyebrow: 'Xibaari yoon', back: 'Dellusi' },
 } as const;
 
 export default function LegalScreen() {
@@ -112,7 +112,7 @@ export default function LegalScreen() {
             <Ionicons name="open-outline" size={15} color={COLORS.deepGreen} />
             <Text style={styles.canonicalLinkText}>
               {wo
-                ? 'Xoolal version bu wóor bi ci www.saxalwer.com'
+                ? 'Xoolal sumb bu wóor bi ci www.saxalwer.com'
                 : 'Consulter la version de référence sur www.saxalwer.com'}
             </Text>
           </Pressable>

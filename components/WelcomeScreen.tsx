@@ -43,7 +43,7 @@ const VALUE_CARDS = [
     icon: 'heart-outline',
     color: COLORS.terracotta,
     fr: 'Bienveillant',
-    wo: 'Teranga',
+    wo: 'Yërmande',
   },
   {
     icon: 'star-four-points-outline',
@@ -156,7 +156,7 @@ export default function WelcomeScreen({ onEnter }: WelcomeScreenProps) {
             <Text style={styles.title}>SAXALWÉR</Text>
             <Text style={styles.subtitle}>
               {wo
-                ? 'Sa bërëbu kàràngë ak sutura ngir wéru yaram'
+                ? 'Sa bérab bu kaaraange am ngir sa wér-gu-yaram ci wàllu jur'
                 : 'Ton espace sécurisé de santé reproductive'}
             </Text>
           </View>
@@ -174,14 +174,14 @@ export default function WelcomeScreen({ onEnter }: WelcomeScreenProps) {
         <Animated.View style={[styles.consentCard, consentAnim]}>
           <Text style={styles.cardText}>
             {wo
-              ? "Sa xët-xët yuy jëfandikoo rekk ngir personnaliser contenus bi. Ñu xamul ko wala joxante bu amul sa diggante. "
+              ? "Say xibaar, ngir dëppoole app bi ak yaw rekk lañu leen di jëfandikoo, te duñu leen séddoo mukk te nanguloo. "
               : "Tes informations servent uniquement à personnaliser l'application et ne sont jamais partagées sans ton accord. "}
             <Text style={styles.legalInlineLink} onPress={() => Linking.openURL(CGU_URL)}>
-              {wo ? 'Yoon yu jëfandikoo' : "Conditions d'utilisation"}
+              {wo ? 'Sàrti jëfandikoo' : "Conditions d'utilisation"}
             </Text>
             {' · '}
             <Text style={styles.legalInlineLink} onPress={() => Linking.openURL(CONFIDENTIALITE_URL)}>
-              {wo ? 'Politig sutura' : 'Confidentialité'}
+              {wo ? 'Sutura' : 'Confidentialité'}
             </Text>
           </Text>
 
@@ -196,7 +196,7 @@ export default function WelcomeScreen({ onEnter }: WelcomeScreenProps) {
             </View>
             <Text style={styles.checkboxText}>
               {wo
-                ? 'Nangu naa yoon yu jëfandikoo ak politig sutura bi'
+                ? 'Nangu naa sàrti jëfandikoo yi ak sàrti sutura yi'
                 : "J'accepte les conditions d'utilisation et la politique de confidentialité"}
             </Text>
           </Pressable>
@@ -212,7 +212,7 @@ export default function WelcomeScreen({ onEnter }: WelcomeScreenProps) {
             </View>
             <Text style={styles.checkboxText}>
               {wo
-                ? 'Nangu naa SaxalWér denc ci sama telefon xibaar yi ma bind ci sama wér-gu-yaram (weer, metit, journal, biir) ngir topp leen. Mën naa leen far bés bu ne.'
+                ? 'Nangu naa SaxalWér denc ci sama telefon xibaar yi ma bind ci sama wér-gu-yaram (weer, màndarga, journal, ëmb) ngir ma topp leen. Mën naa leen far saa su ma neexee.'
                 : "J'accepte que SaxalWér enregistre sur mon téléphone les informations de santé que je saisis (cycle, symptômes, journal, grossesse) pour mon suivi. Je peux les effacer à tout moment."}
             </Text>
           </Pressable>
@@ -221,7 +221,7 @@ export default function WelcomeScreen({ onEnter }: WelcomeScreenProps) {
             <Feather name="info" size={14} color={COLORS.terracotta} style={styles.disclaimerIcon} />
             <Text style={styles.disclaimerText}>
               {wo
-                ? 'Xam-xam yu yépp la, du wuutu konsultasiyon médical.'
+                ? 'Ay xibaar yu daanaka, yu dul wuutu consultation.'
                 : 'Des informations générales, qui ne remplacent pas une consultation médicale.'}
             </Text>
           </View>

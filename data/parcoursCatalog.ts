@@ -53,7 +53,7 @@ export const PARCOURS_CATALOG: ParcoursEntry[] = [
     route: '/grossesse',
     icon: 'baby-face-outline',
     fr: 'Ma grossesse',
-    wo: 'Sama biir',
+    wo: 'Sama ëmb',
     descFr: 'Semaine après semaine, et les signes d’alerte.',
     descWo: 'Ayubés ci ayubés, ak màndarga yu jamp yi.',
   },
@@ -73,7 +73,7 @@ export const PARCOURS_CATALOG: ParcoursEntry[] = [
     fr: 'Mon parcours ménopause',
     wo: 'Sama yoonu ménopause',
     descFr: 'Comprendre, se sentir mieux, savoir quand consulter.',
-    descWo: 'Xam li soppiku, gëna dal te xam kañ nga wara seetlu.',
+    descWo: 'Xam li soppiku, gën a dal te xam kañ nga wara seetlu.',
   },
 ];
 

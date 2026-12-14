@@ -33,17 +33,17 @@ function buildConsultationFicheHtml(
       </div>`
         )
         .join('')
-    : `<p class="empty">${wo ? 'Symptôme bu bindaguleen' : 'Aucun symptôme enregistré'}</p>`;
+    : `<p class="empty">${wo ? 'Amul benn màndarga bu ñu bind' : 'Aucun symptôme enregistré'}</p>`;
 
   const questionsHtml = questions.length
     ? `<ul>${questions.map((question) => `<li>${escapeHtml(question.question)}</li>`).join('')}</ul>`
-    : `<p class="empty">${wo ? 'Laaj bu bindaguleen' : 'Aucune question enregistrée'}</p>`;
+    : `<p class="empty">${wo ? 'Amul benn laaj bu ñu bind' : 'Aucune question enregistrée'}</p>`;
 
   return `<!doctype html>
 <html lang="${wo ? 'wo' : 'fr'}">
   <head>
     <meta charset="utf-8" />
-    <title>${wo ? 'Fiche bu waajal consultation' : 'Fiche de consultation'}</title>
+    <title>${wo ? 'Fiche ngir seetu doktoor' : 'Fiche de consultation'}</title>
     <style>
       body {
         font-family: -apple-system, Helvetica, Arial, sans-serif;
@@ -88,19 +88,19 @@ function buildConsultationFicheHtml(
     </style>
   </head>
   <body>
-    <div class="brand">${wo ? 'SaxalWér — Fiche bu waajal consultation' : 'SaxalWér — Fiche de consultation'}</div>
+    <div class="brand">${wo ? 'SaxalWér — Fiche ngir seetu doktoor' : 'SaxalWér — Fiche de consultation'}</div>
     <h1>${wo ? 'Sama fiche ngir doktoor bi' : 'Ma fiche pour le médecin'}</h1>
     <div class="date">${dateLabel}</div>
 
-    <h2>${wo ? 'Symptômes yi' : 'Symptômes'}</h2>
+    <h2>${wo ? 'Màndarga yi' : 'Symptômes'}</h2>
     ${symptomsHtml}
 
-    <h2>${wo ? 'Sama laaj ak doute yi' : 'Mes questions et doutes'}</h2>
+    <h2>${wo ? 'Sama laaj ak li may xaar-xaarlu' : 'Mes questions et doutes'}</h2>
     ${questionsHtml}
 
     <p class="disclaimer">${
       wo
-        ? 'Fiche bii, xibaar rekk la, waxul ne dafa wuutu benn diagnostic médical. Yónnee ko ak sa doktoor ngir waxtaan.'
+        ? 'Fiche bii ab fàttalikaay bu sa bopp la, du wuutu xamal jàngoro bu doktoor (diagnostic). Wone ko sa doktoor ni lu ngeen di tàmbalee seetu bi.'
         : "Cette fiche est un aide-mémoire personnel, elle ne remplace pas un diagnostic médical. Présente-la à ton médecin comme point de départ pour la consultation."
     }</p>
   </body>
@@ -140,7 +140,7 @@ export async function downloadConsultationFiche(
   if (canShare) {
     await Sharing.shareAsync(uri, {
       mimeType: 'application/pdf',
-      dialogTitle: wo ? 'Fiche bu waajal consultation' : 'Fiche de consultation',
+      dialogTitle: wo ? 'Fiche ngir seetu doktoor' : 'Fiche de consultation',
       UTI: 'com.adobe.pdf',
     });
   } else {

@@ -24,47 +24,47 @@ const ROLES = [
   {
     icon: 'human-pregnant' as const,
     fr: 'Accompagner les grossesses : encourager les consultations prénatales et les accouchements en structure de santé.',
-    wo: 'Gunge gàtt yi : xiirtal consultations prénatales ak fànnaan ci structures de santé.',
+    wo: 'Ànd ak jigéen ñi ëmb : xiirtal leen ñu dem consultations prénatales te wasin ci bérébi faju.',
   },
   {
     icon: 'baby-face-outline' as const,
     fr: 'Veiller sur les mères et les nouveau-nés après la naissance (visites à domicile, conseils, vaccination).',
-    wo: 'Topp yaay yi ak liir yi ginnaaw juddu (seetsi kër, digalante, vaccination).',
+    wo: 'Topp yaay yi ak liir yi ginnaaw wasin (seetsi kër, digal, ñaq / vaccination).',
   },
   {
     icon: 'shield-check-outline' as const,
     fr: "Informer sur les méthodes de contraception disponibles et démonter les idées reçues, pour aider à un choix libre et éclairé — sans jamais l'imposer.",
-    wo: 'Xamal ci fànn contraception yi am te far xalaat yu bawoo fen, ngir dimbali tànn bu jub — te du fàddal dara.',
+    wo: 'Xamle méthode contraception yi am te far xalaat yu dul dëgg, ngir dimbali nit ki tànn ci coobare te xam lu muy def, te du ko sëkk mukk.',
   },
   {
     icon: 'scale-bathroom' as const,
     fr: 'Suivre la croissance des tout-petits : repérer les signes de malnutrition et encourager les pesées régulières au poste de santé.',
-    wo: 'Toppatoo màggug liir yi : gis firnde malnutrition te xiirtal peesu bu sax ci poste de santé.',
+    wo: 'Topp màggug xale yu ndaw yi : xàmmee màndargay xiif (malnutrition) te xiirtal ñuy natt seen diis saa su ne ci poste de santé.',
   },
   {
     icon: 'needle' as const,
     fr: 'Rappeler les dates du calendrier vaccinal et accompagner les familles au poste de santé le jour de la vaccination.',
-    wo: 'Fàttaliku bésu vaccination yi te àndaale njaboot yi ci poste de santé bés bi.',
+    wo: 'Fàttali bési ñaq (calendrier vaccinal) te ànd ak njaboot yi ba poste de santé bésu ñaq bi.',
   },
   {
     icon: 'calendar-clock' as const,
     fr: "Sensibiliser sur l'espacement des naissances : attendre entre deux grossesses protège la santé de la mère et de l'enfant.",
-    wo: 'Xamal ci espacement doom yi : xaar diggante ñaari gàtt dafay aar wérgu yaay ak doom ji.',
+    wo: 'Xamle ci soreel juddu yi : xaar diggante ñaari ëmb day aar wér-gu-yaramu yaay ji ak doom ji.',
   },
   {
     icon: 'account-heart-outline' as const,
     fr: 'Écouter et conseiller les femmes et les adolescentes sur la santé reproductive, sans jugement.',
-    wo: 'Déglu te digal jigéen ñi ak ndaw ñi ci wérgu juddu, te du àtte.',
+    wo: 'Déglu te digal jigéen ñi ak janq yi ci wér-gu-yaram ci wàllu jur, te bañ a àtte.',
   },
   {
     icon: 'alert-decagram-outline' as const,
     fr: 'Repérer les signes de danger (saignement, forte fièvre, douleurs inhabituelles) et orienter sans délai vers la structure de santé.',
-    wo: 'Gis firnde bu bon (deret, tàngoor bu metti, metit bu bees) te jubbanti ci saa si ci structure de santé.',
+    wo: 'Xàmmee màndarga yu am musiba (deret, tàngoor bu tar, metit bu wuute ak bu baax) te jubbal ci saa si ci bérébu faju.',
   },
   {
     icon: 'hospital-building' as const,
     fr: "Faire le lien avec le poste ou le centre de santé : orienter, accompagner physiquement si besoin.",
-    wo: 'Lëkkale ak poste walla centre de santé : jubbanti, gunge ba fa su aajo amee.',
+    wo: 'Jokkale ak poste walla centre de santé : jubbal, ànd ak nit ki ba fa su ko soxlaa.',
   },
 ];
 
@@ -76,10 +76,10 @@ export default function BajenuGoxScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <ScreenHeader title="Bajenu Gox" subtitle={wo ? 'Wér ci gox yi' : 'Santé communautaire'} />
+        <ScreenHeader title="Bajenu Gox" subtitle={wo ? 'Wér-gu-yaramu gox yi' : 'Santé communautaire'} />
         <Text style={styles.subtitle}>
           {wo
-            ? 'Jigéen ñu am xam-xam, taxawal ci gox yi ngir taxawu jigéen ñi ak njaboot yi — ci dara.'
+            ? '« Ndeyi-dëkk » yi : ay jigéen ñu ñu tàggat, nekk ci gox yi ak ci dëkk yi ngir ànd ak jigéen ñi ak njaboot yi, te duñu fey dara.'
             : 'Les « marraines de quartier » : des femmes relais formées, présentes dans les quartiers et villages pour accompagner les femmes et les familles — gratuitement.'}
         </Text>
 
@@ -87,7 +87,7 @@ export default function BajenuGoxScreen() {
           <MaterialCommunityIcons name="hand-heart" size={22} color={COLORS.terracotta} />
           <Text style={styles.introText}>
             {wo
-              ? 'Programme bu ministère de la Santé la : Bajenu Gox bu nekk, gox bi moo ko tànn te jàngal nañu ko ngir mu doon jokkalekaay diggante jigéen ñi ak structures de santé. Sutura, déglu ak teraanga ñooy njëkk.'
+              ? 'Programme ministeeru wér-gu-yaram bu Senegaal la : bépp Bajenu Gox, gox bi moo ko tànn, ñu tàggat ko ngir mu jokkale jigéen ñi ak bérébi faju yi. Sutura, déglu ak teggin ñooy ndeyu liggéeyam.'
               : "C'est un programme du ministère de la Santé du Sénégal : chaque Bajenu Gox est choisie par sa communauté et formée pour servir de relais entre les femmes et les structures de santé. Confidentialité, écoute et respect sont au cœur de son rôle."}
           </Text>
         </View>
@@ -96,12 +96,12 @@ export default function BajenuGoxScreen() {
         <View style={styles.originCard}>
           <Text style={styles.originText}>
             {wo
-              ? "Programme bi am na ci Sénégal li dale 2009, ministère de la Santé moo ko yore ak ndimbal partenaires communautaires. Dafa jëm ci « bajen », doomu baay bu jigéen bu ñu fonk lool ci njaboot yu bare Sénégal, ku ñu mën a wax lépp te wóolu ci ay jafe-jafe bu sutura. Ci loolu la program bi tudde : bajenu gox bu nekk, jigéen la ci gox bi, ku ñu xam te wóolu, ñu jàngal ko ngir mu gunge jigéen ñi ci wérgu-yaram bu reproductive ak bu yaay."
+              ? "Programme bi am na ci Senegaal li dale ci 2009, ministeeru wér-gu-yaram moo ko yor, ànd ak àndandoo yu gox yi. Mu sukkandiku ci nit ku ñépp xam : « bàjjan » ji, jigéenu baay ji, ki ñuy wóolu ba wax ko lépp ci njaboot yu bari ci Senegaal. Foofu la tur wi jóge : bépp Bajenu Gox jigéen la ju dëkk ci gox bi, ñu xam ko te wóolu ko, ñu tàggat ko ngir mu ànd ak jigéen ñi ci mbiri wér-gu-yaram ci wàllu jur ak ci wàllu yaay."
               : "Le programme existe au Sénégal depuis 2009, porté par le ministère de la Santé avec l'appui de partenaires communautaires. Il s'inspire d'une figure familière : la « bajen », la tante paternelle à qui l'on se confie facilement dans beaucoup de familles sénégalaises. C'est de là que vient le nom : chaque Bajenu Gox est une femme de son quartier, connue et digne de confiance, formée pour accompagner les femmes sur les sujets de santé reproductive et maternelle."}
           </Text>
         </View>
 
-        <Text style={styles.sectionTitle}>{wo ? 'Lu ñuy def' : 'Ce qu’elles font'}</Text>
+        <Text style={styles.sectionTitle}>{wo ? 'Li ñuy def' : 'Ce qu’elles font'}</Text>
         <View style={styles.rolesList}>
           {ROLES.map((role, index) => (
             <View key={index} style={styles.roleCard}>
@@ -117,18 +117,18 @@ export default function BajenuGoxScreen() {
           <MaterialCommunityIcons name="information-outline" size={20} color={COLORS.copper} />
           <Text style={styles.limitText}>
             {wo
-              ? 'Bajenu Gox dafay dimbali ekib wér-gu-yaram bi, du ko wuutu : du docteur, du sage-femme, du def diagnostic walla ordonnance. Jëf ji mooy déglu, xamal te jubbanti ci poste walla centre de santé, rawatina su amee siin bu bees walla xel ñaar.'
+              ? 'Mu ngi dolli ci ekibu wér-gu-yaram bi, du ko wuutu : du doktoor, du sage-femme, du def diagnostic te du bind garab. Liggéeyam mooy déglu, xamle ak jubbal ci poste walla centre de santé, rawatina su amee màndarga bu wuute walla sik.'
               : "Elle complète l'équipe de santé, elle ne la remplace pas : elle n'est ni médecin ni sage-femme, ne pose pas de diagnostic et ne prescrit rien. Son rôle est d'écouter, d'informer et d'orienter vers le poste ou centre de santé — surtout en cas de signe inhabituel ou de doute."}
           </Text>
         </View>
 
         <View style={styles.howCard}>
           <Text style={styles.howTitle}>
-            {wo ? 'Naka nga koy gise ?' : 'Comment joindre celle de ton quartier ?'}
+            {wo ? 'Naka nga man a jokkoo ak bu sa gox ?' : 'Comment joindre celle de ton quartier ?'}
           </Text>
           <Text style={styles.howText}>
             {wo
-              ? '1. Demal ci poste walla centre de santé bi gën a jege — ñoo koordone réseau Bajenu Gox bu gox bi te dinañu la jox kontaan bi.\n\n2. Mën nga it laaj ci sa dëkkandoo yi walla ci imam/kilifa gox bi : ku nekk xam na Bajenu Gox bu gox bi.\n\n3. Su aajo amee, Bajenu Gox bi mën na ñëw ba ci sa kër, ci sutura.'
+              ? '1. Laajal ci poste walla centre de santé bi la gën a jege : ñoo yor lëkkalekaayu Bajenu Gox yu sa wàll te dinañu la jokkale ak moom.\n\n2. Mën nga itam laaj ñi la wër (dëkkandoo yi, njiiti gox bi) : Bajenu Gox bi, gox bi xam na ko.\n\n3. Su ko soxlaa, mën na la seetsi ci sa kër, ci sutura.'
               : "1. Demande au poste ou centre de santé le plus proche : ce sont eux qui coordonnent le réseau des Bajenu Gox du secteur et te mettront en contact.\n\n2. Tu peux aussi demander autour de toi (voisines, responsables du quartier) : la Bajenu Gox est connue de sa communauté.\n\n3. Si besoin, elle peut venir te voir à domicile, en toute discrétion."}
           </Text>
         </View>
@@ -138,7 +138,7 @@ export default function BajenuGoxScreen() {
           filterTags={['Planning familial', 'Consultations', 'Maternité']}
           headline={
             wo
-              ? 'Postes ak centres yi jege — laaj fa Bajenu Gox bu gox bi'
+              ? 'Poste ak centre yi jege : laajal fa Bajenu Gox bu sa wàll'
               : 'Postes et centres proches — demandes-y la Bajenu Gox de ton secteur'
           }
         />
@@ -150,13 +150,13 @@ export default function BajenuGoxScreen() {
         >
           <Feather name="map-pin" size={16} color={COLORS.white} />
           <Text style={styles.mapButtonText}>
-            {wo ? 'Xool kàrt bi bépp' : 'Voir toute la carte des centres'}
+            {wo ? 'Xool kaart bi yépp' : 'Voir toute la carte des centres'}
           </Text>
         </Pressable>
 
         <Text style={styles.disclaimer}>
           {wo
-            ? 'Xibaar yii ci programme Bajenu Gox, ñu ngi leen di seetaat ak partenaires yi.'
+            ? 'Xibaar yi jëm ci programme Bajenu Gox, ñu ngi leen di wóoralaat ak sunuy àndandoo ci gox yi.'
             : 'Les informations sur le programme Bajenu Gox sont en cours de vérification avec nos partenaires communautaires.'}
         </Text>
       </ScrollView>

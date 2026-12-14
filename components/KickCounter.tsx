@@ -65,7 +65,7 @@ export function KickCounter({ wo, onSave, onClose }: KickCounterProps) {
   return (
     <View style={styles.wrap}>
       <View style={styles.header}>
-        <Text style={styles.title}>{wo ? 'Xayma yëngu-yëngu yi' : 'Compter les mouvements'}</Text>
+        <Text style={styles.title}>{wo ? 'Waññ yëngu-yëngu yi' : 'Compter les mouvements'}</Text>
         <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel={wo ? 'Tëj' : 'Fermer'}>
           <Feather name="x" size={20} color={C.cacao} />
         </Pressable>
@@ -73,7 +73,7 @@ export function KickCounter({ wo, onSave, onClose }: KickCounterProps) {
 
       <Text style={styles.hint}>
         {wo
-          ? `Bëtal bu nekk mu ne sa doom dafay dox. ${REFERENCE_COUNT} yëngu-yëngu ci ñaari waxtu mooy jubluwaay bu bare — su gëna néew, waxal ak dokteur bi.`
+          ? `Bësal saa su nga yëgee doom ji yëngu. ${REFERENCE_COUNT} yëngu-yëngu ci 2 waxtu, ab natt la bu ñuy faral di jëfandikoo : su yées loolu, gën na nga ko wax sa sage-femme walla sa doktoor.`
           : `Touche à chaque mouvement que tu sens. ${REFERENCE_COUNT} mouvements en 2 heures est un repère courant — en-dessous, mieux vaut en parler à ton soignant.`}
       </Text>
 
@@ -89,7 +89,7 @@ export function KickCounter({ wo, onSave, onClose }: KickCounterProps) {
           style={styles.tapBtn}
           onPress={() => setCount((c) => c + 1)}
           accessibilityRole="button"
-          accessibilityLabel={wo ? 'Yokk yëngu-yëngu' : 'Ajouter un mouvement'}
+          accessibilityLabel={wo ? 'Yokk ab yëngu-yëngu' : 'Ajouter un mouvement'}
         >
           <Feather name="plus" size={28} color="#fff" />
           <Text style={styles.tapBtnText}>{wo ? 'Yëngu-yëngu' : 'Mouvement'}</Text>
@@ -101,7 +101,7 @@ export function KickCounter({ wo, onSave, onClose }: KickCounterProps) {
           <Feather name="alert-triangle" size={16} color={C.copper} />
           <Text style={styles.warningText}>
             {wo
-              ? 'Néew yëngu-yëngu ci diirub bii. Bu baaxul, waxal ak dokteur walla dem tabax.'
+              ? 'Yëngu-yëngu yi néew nañu ci diir bii. Du tekki ne dafa metti, waaye jokkool ak sa sage-femme walla sa doktoor ngir wax ko.'
               : "Peu de mouvements sur cette durée. Sans que ce soit forcément grave, contacte ta sage-femme ou ton médecin pour en parler."}
           </Text>
         </View>

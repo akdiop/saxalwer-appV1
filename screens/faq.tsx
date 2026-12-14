@@ -604,8 +604,8 @@ export default function FAQScreen() {
       >
         <View style={styles.headerWrap}>
           <ScreenHeader
-            title={lang === 'wo' ? 'Laaj yi gën a jàppante' : 'Questions fréquentes'}
-            subtitle={lang === 'wo' ? 'Yit-yit ak réponses' : 'Trouve tes réponses'}
+            title={lang === 'wo' ? 'Laaj yi ñuy faral di laaj' : 'Questions fréquentes'}
+            subtitle={lang === 'wo' ? 'Gis say tontu' : 'Trouve tes réponses'}
           />
         </View>
 
@@ -647,17 +647,17 @@ export default function FAQScreen() {
           ))}
 
           <View style={styles.contactCtaCard}>
-            <Text style={styles.ctaTitle}>{lang === 'wo' ? 'Am na laaj wu yëg ?' : 'Une autre question ?'}</Text>
+            <Text style={styles.ctaTitle}>{lang === 'wo' ? 'Am nga beneen laaj ?' : 'Une autre question ?'}</Text>
             <Text style={styles.ctaDesc}>
               {lang === 'wo'
-                ? 'Waxal ñu ci Suggestions & Feedback.'
+                ? 'Bul xaar, wax nu ko ci « Ton avis ».'
                 : "N'hésite pas à nous la partager dans Ton avis."}
             </Text>
             <Pressable
               onPress={() => router.push('/feedback' as never)}
               style={({ pressed }) => [styles.ctaButton, pressed && styles.pressed]}
             >
-              <Text style={styles.ctaButtonText}>{lang === 'wo' ? 'Yónne sa xalaat' : 'Partager mon avis'}</Text>
+              <Text style={styles.ctaButtonText}>{lang === 'wo' ? 'Wax sama xalaat' : 'Partager mon avis'}</Text>
             </Pressable>
           </View>
         </View>
