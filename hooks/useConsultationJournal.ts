@@ -15,6 +15,11 @@ import {
 } from '../utils/consultationJournal';
 import { secureStorage } from '../utils/secureStorage';
 
+// Plusieurs écrans peuvent garder le journal ouvert en même temps (la fiche
+// à montrer reste montée sur la page article). Chaque écriture prévient les
+// autres instances, pour qu'aucune ne réécrive ensuite une copie périmée.
+const listeners = new Set<(journal: ConsultationJournal) => void>();
+
 /** Journal « Ma consultation », lu et enregistré dans le stockage chiffré. */
 export function useConsultationJournal() {
   const [journal, setJournal] = React.useState<ConsultationJournal>(EMPTY_JOURNAL);
@@ -33,14 +38,19 @@ export function useConsultationJournal() {
         setJournal(loaded);
         setReady(true);
       });
+    const listener = (next: ConsultationJournal) => {
+      journalRef.current = next;
+      setJournal(next);
+    };
+    listeners.add(listener);
     return () => {
       active = false;
+      listeners.delete(listener);
     };
   }, []);
 
   const commit = React.useCallback((next: ConsultationJournal) => {
-    journalRef.current = next;
-    setJournal(next);
+    listeners.forEach((listener) => listener(next));
     secureStorage.setJSON(CONSULTATION_JOURNAL_KEY, next).catch((error) => {
       console.error('Failed to save consultation journal', error);
     });

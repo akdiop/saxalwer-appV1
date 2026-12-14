@@ -6,6 +6,7 @@ import { checkRateLimit, getClientIp } from '../_shared/rateLimit.ts';
 import { layeredRules, withinAll } from '../_shared/limits.ts';
 import { buildRegisterPrompt, normalizeLanguage, normalizeRegister } from '../_shared/conversationRegister.ts';
 import { detectWolofMessage } from '../_shared/messageLanguage.ts';
+import { extractPartialAnswer, replyFromModelContent } from './reply.ts';
 
 // Fournisseur IA configurable par variables d'environnement, sans toucher au
 // code. Par défaut : l'endpoint compatible OpenAI de Gemini, dont le palier
@@ -61,46 +62,6 @@ const resolveAiConfig = () => {
   return { apiKey, baseUrl, model, fallbackModels, reasoningEffort };
 };
 
-// Certains fournisseurs enveloppent le JSON dans des clôtures markdown malgré
-// response_format : on les retire avant de parser plutôt que d'échouer.
-const parseModelJson = (content: string): unknown => {
-  const trimmed = content
-    .trim()
-    .replace(/^```(?:json)?\s*/i, '')
-    .replace(/\s*```$/, '');
-
-  try {
-    return JSON.parse(trimmed);
-  } catch {
-    return null;
-  }
-};
-
-// Extrait la valeur (même incomplète) du champ "answer" d'un JSON partiel en
-// cours de streaming, en gérant les échappements. Le schéma place "answer" en
-// premier, donc son texte est disponible très tôt dans le flux.
-const extractPartialAnswer = (s: string): string => {
-  const m = s.match(/"answer"\s*:\s*"/);
-  if (!m || m.index === undefined) return '';
-  let i = m.index + m[0].length;
-  let out = '';
-  const esc: Record<string, string> = { n: '\n', t: '\t', r: '\r', '"': '"', '\\': '\\', '/': '/' };
-  while (i < s.length) {
-    const c = s[i];
-    if (c === '\\') {
-      const next = s[i + 1];
-      if (next === undefined) break;
-      out += esc[next] ?? next;
-      i += 2;
-      continue;
-    }
-    if (c === '"') break; // fin de la chaîne "answer"
-    out += c;
-    i += 1;
-  }
-  return out;
-};
-
 type ChatAssistantRequest = {
   message?: string;
   stream?: boolean;
@@ -137,43 +98,6 @@ type ChatAssistantRequest = {
   personalization?: Record<string, unknown>;
   userProfile?: Record<string, unknown>;
   sensitiveOrientation?: Record<string, unknown>;
-};
-
-// 5 paliers de sévérité (cf. constants/urgency.ts côté app et
-// data/pathologyTriggers.ts, qui transcrit 02_Pathologies/04_Triggers_Chatbot
-// de l'architecture de contenu). Remplace l'ancien normal/urgent binaire.
-type Severity = 'information' | 'prevention' | 'consultation' | 'prioritaire' | 'urgence';
-
-type ChatAssistantReply = {
-  answer: string;
-  topic: 'symptom' | 'orientation' | 'definition' | 'fallback';
-  severity: Severity;
-  articleIds: number[];
-  locationTags: string[];
-  referToProfessional: boolean;
-  followUpOptions: { fr: string; wo: string }[];
-};
-
-const VALID_SEVERITIES: Severity[] = ['information', 'prevention', 'consultation', 'prioritaire', 'urgence'];
-
-const DEFAULT_REPLY: ChatAssistantReply = {
-  answer:
-    "Je suis là pour t'aider avec des informations générales. Si tu veux, décris-moi ce qui t'inquiète, ou demande-moi une explication simple.",
-  topic: 'fallback',
-  severity: 'information',
-  articleIds: [],
-  locationTags: [],
-  referToProfessional: false,
-  followUpOptions: [
-    {
-      fr: 'Explique-moi simplement',
-      wo: 'Leeral ma ko bu yomb',
-    },
-    {
-      fr: 'Trouver un centre de santé',
-      wo: 'Wut ab bérébu faju',
-    },
-  ],
 };
 
 const buildDeveloperPrompt = () => `
@@ -304,75 +228,6 @@ Output rules:
   an emergency. When a consultation would help, simply ask whether she would like to
   see centres near her, and wait for her answer.
 `.trim();
-
-const normalizeReply = (
-  raw: unknown,
-  allowedArticleIds: Set<number>
-): ChatAssistantReply => {
-  if (!raw || typeof raw !== 'object') {
-    return DEFAULT_REPLY;
-  }
-
-  const candidate = raw as Record<string, unknown>;
-  const topic =
-    candidate.topic === 'symptom' ||
-    candidate.topic === 'orientation' ||
-    candidate.topic === 'definition' ||
-    candidate.topic === 'fallback'
-      ? candidate.topic
-      : DEFAULT_REPLY.topic;
-  const severity = VALID_SEVERITIES.includes(candidate.severity as Severity)
-    ? (candidate.severity as Severity)
-    : DEFAULT_REPLY.severity;
-  const answer = typeof candidate.answer === 'string' ? candidate.answer.trim() : '';
-  const articleIds = Array.isArray(candidate.articleIds)
-    ? candidate.articleIds
-        .filter((value): value is number => typeof value === 'number' && allowedArticleIds.has(value))
-        .slice(0, 3)
-    : [];
-  const locationTags = Array.isArray(candidate.locationTags)
-    ? candidate.locationTags
-        .filter((value): value is string => typeof value === 'string' && value.trim().length > 0)
-        .map((value) => value.trim())
-        .slice(0, 4)
-    : [];
-  const followUpOptions = Array.isArray(candidate.followUpOptions)
-    ? candidate.followUpOptions
-        .filter((value): value is { fr: string; wo: string } => {
-          if (!value || typeof value !== 'object') {
-            return false;
-          }
-
-          const option = value as Record<string, unknown>;
-          return typeof option.fr === 'string' && typeof option.wo === 'string';
-        })
-        .map((option) => ({
-          fr: option.fr.trim(),
-          wo: option.wo.trim(),
-        }))
-        .filter((option) => option.fr.length > 0 && option.wo.length > 0)
-        .slice(0, 4)
-    : [];
-
-  if (!answer) {
-    return DEFAULT_REPLY;
-  }
-
-  return {
-    answer,
-    topic,
-    severity,
-    articleIds,
-    locationTags,
-    referToProfessional:
-      Boolean(candidate.referToProfessional) ||
-      severity === 'consultation' ||
-      severity === 'prioritaire' ||
-      severity === 'urgence',
-    followUpOptions:
-      followUpOptions.length > 0 ? followUpOptions : DEFAULT_REPLY.followUpOptions,
-  };
-};
 
 // Langue du message : une demande explicite (« explique-moi en wolof ») ou un
 // message écrit en wolof prime sur la langue de l'interface, pour toute la
@@ -668,8 +523,7 @@ Deno.serve(async (request) => {
                 }
               }
             }
-            const parsed = parseModelJson(content);
-            const reply = normalizeReply(parsed ?? DEFAULT_REPLY, articleIds);
+            const { reply, outcome } = replyFromModelContent(content, articleIds, replyLanguage(payload));
             send({ type: 'done', reply });
             logEvent({
               evt: 'ok_stream',
@@ -679,7 +533,9 @@ Deno.serve(async (request) => {
               topic: reply.topic,
               severity: reply.severity,
               articles: reply.articleIds.length,
-              fallback: !parsed,
+              fallback: outcome !== 'parsed',
+              outcome,
+              chars: content.length,
             });
           } catch (streamError) {
             logEvent({
@@ -709,8 +565,7 @@ Deno.serve(async (request) => {
       choices?: { message?: { content?: unknown } }[];
     };
     const content = result.choices?.[0]?.message?.content;
-    const parsed = typeof content === 'string' ? parseModelJson(content) : null;
-    const reply = normalizeReply(parsed ?? DEFAULT_REPLY, articleIds);
+    const { reply, outcome } = replyFromModelContent(content, articleIds, replyLanguage(payload));
 
     logEvent({
       evt: 'ok',
@@ -722,7 +577,9 @@ Deno.serve(async (request) => {
       articles: reply.articleIds.length,
       // true si le modèle n'a pas renvoyé de JSON exploitable et qu'on a servi
       // la réponse de repli — utile pour surveiller la qualité du fournisseur.
-      fallback: !parsed,
+      fallback: outcome !== 'parsed',
+      outcome,
+      chars: typeof content === 'string' ? content.length : 0,
     });
 
     return new Response(JSON.stringify({ reply }), {

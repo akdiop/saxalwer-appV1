@@ -888,6 +888,7 @@ export default function ArticleDetailScreen() {
           <ConsultationPrep
             articleTitle={article.title}
             articleId={article.id}
+            articleCategory={article.category}
             wo={wo}
           />
         </View>
