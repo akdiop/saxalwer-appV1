@@ -4,6 +4,7 @@ import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import SafeAreaView from '../components/SafeAreaView';
 
+import FollowUpReminder from '../components/FollowUpReminder';
 import ScreenHeader from '../components/ScreenHeader';
 import VoiceNotes from '../components/VoiceNotes';
 import { colors } from '../constants/colors';
@@ -467,6 +468,7 @@ function AfterTab({ wo, router, journalApi }: TabProps) {
             <Feather name="arrow-right" size={14} color={colors.copper} />
           </Pressable>
         ) : null}
+        {lastFeeling ? <FollowUpReminder wo={wo} /> : null}
       </View>
 
       {journalApi.journal.notes.length > 0 ? (
