@@ -20,6 +20,20 @@
 -- - service_role (fonction community) : les RPC community_* ci-dessous, qui
 --   vérifient la tranche d'âge et ne renvoient jamais participant_key.
 --
+-- Modération (même migration, une seule application) :
+-- - community_messages.status : 'pending' | 'approved' | 'rejected'. Seuls
+--   les messages 'approved' sont lus par les autres ; l'autrice voit ses
+--   messages 'pending' via community_list_messages (is_own).
+-- - Salons 'teen' : tout message attend une validation. Tous salons : un
+--   message qui contient un moyen de contact (téléphone, réseau social,
+--   e-mail, lien) ou une proposition de rencontre attend aussi.
+-- - 3 signalements distincts (depuis la dernière décision) remettent un
+--   message publié en attente.
+-- - Modératrices : table community_moderators (aucun accès client), RPC
+--   de file d'attente / approbation / refus / bannissement, sans jamais
+--   exposer l'identité de l'autrice. Compte banni : audience 'none', aucun
+--   salon accessible.
+--
 -- Âge inconnu (age_range NULL) = traitée comme mineure (audience 'teen').
 -- Choix de prudence : une personne dont on ignore l'âge ne doit pas pouvoir
 -- échanger en texte libre avec des adultes. Conséquence : une adulte qui
@@ -105,6 +119,44 @@ as $$
   from h;
 $$;
 
+-- Filtre anti-contact. Motifs recopiés À L'IDENTIQUE de
+-- supabase/functions/_shared/contactFilter.ts (vérifié par Jest :
+-- __tests__/security/contactFilter.test.ts). Comparaison insensible à la casse.
+create or replace function community_private.contact_patterns()
+returns text[]
+language sql
+immutable
+set search_path = ''
+as $$
+  select array[
+    '(^|[^a-z0-9])(whats ?app|watsap|wa\.me|snap ?chat|snap|insta|instagram|telegram|t\.me|tik ?tok|facebook|messenger|fb)([^a-z0-9]|$)',
+    '[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}',
+    '(^|\s)@[a-z0-9_.]{3,}',
+    '(https?://|www\.)',
+    '[a-z0-9-]+\.(com|net|org|sn|fr|io|me|ly|app|link|co)([^a-z0-9]|$)',
+    '(^|[^a-z])(on se voit|on peut se voir|se voir|se rencontrer|rendez-vous|rendez vous|rdv|viens chez|venir chez|passe chez|on se retrouve|retrouve-moi|retrouve moi)([^a-z]|$)',
+    '(^|[^a-z])(ton|ta|tes|votre|vos) (num[eé]ro|num|tel|t[eé]l[eé]phone|adresse|contact)([^a-z]|$)',
+    '(^|[^a-z])(en priv[eé]|inbox|dm|mp)([^a-z]|$)'
+  ]::text[];
+$$;
+
+-- Vrai si le texte propose un contact hors application ou une rencontre.
+-- Téléphone : séparateurs retirés, puis 8 chiffres consécutifs ou plus
+-- (+221 77 123 45 67, 77.123.45.67, 00221…, formats internationaux).
+create or replace function community_private.has_contact(p_text text)
+returns boolean
+language sql
+immutable
+set search_path = ''
+as $$
+  select regexp_replace(coalesce(p_text, ''), '[[:space:].()-]', '', 'g') ~ '[0-9]{8,}'
+      or exists (
+        select 1
+        from unnest(community_private.contact_patterns()) as pattern
+        where coalesce(p_text, '') ~* pattern
+      );
+$$;
+
 revoke all on all functions in schema community_private from public;
 
 -- ---------------------------------------------------------------------------
@@ -164,6 +216,49 @@ alter table public.community_room_memberships
   foreign key (room_id) references public.community_rooms (id) on delete cascade;
 
 -- ---------------------------------------------------------------------------
+-- 1 bis. Modération : statut des messages, modératrices, comptes bannis
+-- ---------------------------------------------------------------------------
+
+-- Messages existants : publiés ('approved'), comme avant la migration.
+alter table public.community_messages
+  add column if not exists status text not null default 'approved',
+  add column if not exists status_reason text,
+  add column if not exists moderated_at timestamptz;
+
+alter table public.community_messages drop constraint if exists community_messages_status_check;
+alter table public.community_messages
+  add constraint community_messages_status_check
+  check (status in ('pending', 'approved', 'rejected'));
+alter table public.community_messages drop constraint if exists community_messages_status_reason_check;
+alter table public.community_messages
+  add constraint community_messages_status_reason_check
+  check (status_reason is null or char_length(status_reason) <= 160);
+
+create index if not exists community_messages_room_status_created_idx
+  on public.community_messages (room_id, status, created_at desc);
+create index if not exists community_messages_pending_idx
+  on public.community_messages (created_at)
+  where status = 'pending';
+
+-- Modératrices (comptes de l'équipe), ajoutées à la main par l'équipe
+-- (éditeur SQL, rôle service). Aucune lecture ni écriture côté client.
+create table if not exists public.community_moderators (
+  user_id uuid primary key references auth.users (id) on delete cascade,
+  created_at timestamptz not null default now()
+);
+alter table public.community_moderators enable row level security;
+
+-- Comptes bannis depuis un message. Pas de lecture côté client ; la
+-- modératrice ne voit jamais l'identifiant du compte.
+create table if not exists public.community_bans (
+  user_id uuid primary key references auth.users (id) on delete cascade,
+  reason text,
+  created_at timestamptz not null default now(),
+  constraint community_bans_reason_check check (reason is null or char_length(reason) <= 160)
+);
+alter table public.community_bans enable row level security;
+
+-- ---------------------------------------------------------------------------
 -- 2. Tranche d'âge -> audience
 -- ---------------------------------------------------------------------------
 
@@ -187,9 +282,13 @@ stable
 security definer
 set search_path = ''
 as $$
-  select public.community_audience_for_age(
-    (select up.age_range from public.user_preferences up where up.user_id = p_user_id)
-  );
+  -- Compte banni : 'none', qui ne correspond à aucun salon.
+  select case
+    when exists (select 1 from public.community_bans b where b.user_id = p_user_id) then 'none'
+    else public.community_audience_for_age(
+      (select up.age_range from public.user_preferences up where up.user_id = p_user_id)
+    )
+  end;
 $$;
 
 -- Utilisée par les politiques RLS : audience de la session courante.
@@ -262,7 +361,8 @@ on public.community_messages
 for select
 to authenticated
 using (
-  exists (
+  community_messages.status = 'approved'
+  and exists (
     select 1
     from public.community_rooms r
     where r.id = community_messages.room_id
@@ -284,6 +384,9 @@ drop policy if exists "community_room_memberships_own_rows" on public.community_
 
 revoke all on public.community_message_reports from anon, authenticated;
 drop policy if exists "community_message_reports_own_rows" on public.community_message_reports;
+
+revoke all on public.community_moderators from anon, authenticated;
+revoke all on public.community_bans from anon, authenticated;
 
 -- ---------------------------------------------------------------------------
 -- 4. RPC appelées par la fonction community (service_role uniquement)
@@ -333,16 +436,19 @@ begin
 end;
 $$;
 
--- Session : audience et salons accessibles.
-create or replace function public.community_session(p_user_id uuid)
-returns table (audience text, rooms text[])
+-- Session : audience, salons accessibles, rôle de modératrice.
+-- (drop : le type de retour a changé pendant la préparation ; rejouable.)
+drop function if exists public.community_session(uuid);
+create function public.community_session(p_user_id uuid)
+returns table (audience text, rooms text[], is_moderator boolean)
 language sql
 stable
 security definer
 set search_path = ''
 as $$
   select a.audience,
-         coalesce((select array_agg(r.id order by r.id) from public.community_rooms r where r.audience = a.audience), '{}'::text[])
+         coalesce((select array_agg(r.id order by r.id) from public.community_rooms r where r.audience = a.audience), '{}'::text[]),
+         exists (select 1 from public.community_moderators mo where mo.user_id = p_user_id)
   from (select public.community_user_audience(p_user_id) as audience) a;
 $$;
 
@@ -386,7 +492,10 @@ $$;
 
 -- Lecture d'un salon : jamais participant_key / user_id ; identifiant et
 -- pseudonyme d'autrice dérivés par salon (ou par message si anonyme).
-create or replace function public.community_list_messages(p_user_id uuid, p_room_id text, p_limit integer default 100)
+-- Messages 'approved' pour toutes ; en plus, ses propres messages 'pending'
+-- pour l'autrice (is_own, status = 'pending').
+drop function if exists public.community_list_messages(uuid, text, integer);
+create function public.community_list_messages(p_user_id uuid, p_room_id text, p_limit integer default 100)
 returns table (
   message_id uuid,
   author_key text,
@@ -394,7 +503,8 @@ returns table (
   body text,
   anonymous boolean,
   sent_at timestamptz,
-  is_own boolean
+  is_own boolean,
+  status text
 )
 language plpgsql
 stable
@@ -416,11 +526,16 @@ begin
          m.text,
          m.is_anonymous,
          m.created_at,
-         coalesce(m.participant_key = v_me, false)
+         coalesce(m.participant_key = v_me, false),
+         m.status
   from (
-    select cm.id, cm.room_id, cm.participant_key, cm.text, cm.is_anonymous, cm.created_at
+    select cm.id, cm.room_id, cm.participant_key, cm.text, cm.is_anonymous, cm.created_at, cm.status
     from public.community_messages cm
     where cm.room_id = p_room_id
+      and (
+        cm.status = 'approved'
+        or (cm.status = 'pending' and v_me is not null and cm.participant_key = v_me)
+      )
     order by cm.created_at desc
     limit least(greatest(coalesce(p_limit, 100), 1), 200)
   ) m
@@ -428,12 +543,19 @@ begin
 end;
 $$;
 
--- Écriture d'un message : audience, borne de taille, débit (30 / 10 min).
-create or replace function public.community_post_message(
+-- Écriture d'un message : audience, borne de taille, débit (30 / 10 min),
+-- statut de modération ('pending' en salon ados ou si un contact est
+-- détecté ; sinon 'approved'). p_contact_hint : détection faite par la
+-- fonction community (même motifs) ; la base refait toujours sa propre
+-- détection, l'indice ne peut qu'ajouter une mise en attente.
+drop function if exists public.community_post_message(uuid, text, text, boolean);
+drop function if exists public.community_post_message(uuid, text, text, boolean, boolean);
+create function public.community_post_message(
   p_user_id uuid,
   p_room_id text,
   p_text text,
-  p_is_anonymous boolean default true
+  p_is_anonymous boolean default true,
+  p_contact_hint boolean default false
 )
 returns table (
   message_id uuid,
@@ -442,7 +564,8 @@ returns table (
   body text,
   anonymous boolean,
   sent_at timestamptz,
-  is_own boolean
+  is_own boolean,
+  status text
 )
 language plpgsql
 security definer
@@ -455,6 +578,8 @@ declare
   v_name text;
   v_id uuid;
   v_created timestamptz;
+  v_status text := 'approved';
+  v_reason text;
 begin
   perform public.community_assert_room_access(p_user_id, p_room_id);
 
@@ -471,12 +596,20 @@ begin
     raise exception 'too many messages' using errcode = 'PT429';
   end if;
 
+  if coalesce(p_contact_hint, false) or community_private.has_contact(v_text) then
+    v_status := 'pending';
+    v_reason := 'contact';
+  elsif (select r.audience from public.community_rooms r where r.id = p_room_id) = 'teen' then
+    v_status := 'pending';
+    v_reason := 'teen_review';
+  end if;
+
   v_key := public.community_ensure_participant(p_user_id);
   v_name := case when v_anonymous then 'Anonyme'
                  else community_private.room_pseudonym(v_key, p_room_id) end;
 
-  insert into public.community_messages (room_id, participant_key, user_id, user_name, text, is_anonymous)
-  values (p_room_id, v_key, p_user_id, v_name, v_text, v_anonymous)
+  insert into public.community_messages (room_id, participant_key, user_id, user_name, text, is_anonymous, status, status_reason)
+  values (p_room_id, v_key, p_user_id, v_name, v_text, v_anonymous, v_status, v_reason)
   returning id, created_at into v_id, v_created;
 
   return query
@@ -487,7 +620,8 @@ begin
          v_text,
          v_anonymous,
          v_created,
-         true;
+         true,
+         v_status;
 end;
 $$;
 
@@ -509,23 +643,43 @@ begin
 end;
 $$;
 
--- Signalement : seulement un message d'un salon de sa tranche d'âge.
-create or replace function public.community_report_message(p_user_id uuid, p_message_id uuid, p_reason text default null)
-returns void
+-- Signalement : seulement un message publié d'un salon de sa tranche
+-- d'âge, pas le sien. 3 signalements distincts depuis la dernière décision
+-- de modération remettent le message en attente (masqué). Renvoie le
+-- statut du message après signalement.
+drop function if exists public.community_report_message(uuid, uuid, text);
+create function public.community_report_message(p_user_id uuid, p_message_id uuid, p_reason text default null)
+returns text
 language plpgsql
 security definer
 set search_path = ''
 as $$
 declare
   v_room text;
+  v_status text;
+  v_author text;
+  v_moderated timestamptz;
   v_key text;
+  v_reports integer;
 begin
-  select cm.room_id into v_room from public.community_messages cm where cm.id = p_message_id;
-  if v_room is null then
+  select cm.room_id, cm.status, cm.participant_key, cm.moderated_at
+    into v_room, v_status, v_author, v_moderated
+  from public.community_messages cm
+  where cm.id = p_message_id
+  for update;
+  if v_room is null or v_status <> 'approved' then
     raise exception 'unknown message' using errcode = 'PT404';
   end if;
   perform public.community_assert_room_access(p_user_id, v_room);
   v_key := public.community_ensure_participant(p_user_id);
+  if v_key = v_author then
+    raise exception 'cannot report own message' using errcode = 'PT400';
+  end if;
+
+  -- Un nouveau signalement après une décision remplace l'ancien.
+  delete from public.community_message_reports rep
+  where rep.message_id = p_message_id and rep.reporter_key = v_key
+    and rep.created_at <= coalesce(v_moderated, '-infinity'::timestamptz);
 
   insert into public.community_message_reports (message_id, reporter_key, reporter_user_id, reason)
   values (
@@ -535,6 +689,145 @@ begin
     coalesce(nullif(left(btrim(coalesce(p_reason, '')), 160), ''), 'inappropriate')
   )
   on conflict (message_id, reporter_key) do nothing;
+
+  select count(distinct rep.reporter_key) into v_reports
+  from public.community_message_reports rep
+  where rep.message_id = p_message_id
+    and rep.created_at > coalesce(v_moderated, '-infinity'::timestamptz);
+
+  if v_reports >= 3 then
+    update public.community_messages
+    set status = 'pending', status_reason = 'reports'
+    where id = p_message_id and status = 'approved';
+    return 'pending';
+  end if;
+  return 'approved';
+end;
+$$;
+
+-- ---------------------------------------------------------------------------
+-- 5. RPC de modération (service_role uniquement ; modératrice vérifiée ici)
+-- ---------------------------------------------------------------------------
+
+create or replace function public.community_assert_moderator(p_moderator_id uuid)
+returns void
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+begin
+  if p_moderator_id is null
+     or not exists (select 1 from public.community_moderators mo where mo.user_id = p_moderator_id) then
+    raise exception 'moderator only' using errcode = 'PT403';
+  end if;
+end;
+$$;
+
+-- File d'attente : contenu et contexte, AUCUNE identité d'autrice (ni
+-- participant_key, ni user_id, ni pseudonyme).
+create or replace function public.community_moderation_queue(p_moderator_id uuid, p_limit integer default 50)
+returns table (
+  message_id uuid,
+  room_id text,
+  room_audience text,
+  body text,
+  anonymous boolean,
+  sent_at timestamptz,
+  hold_reason text,
+  report_count integer
+)
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+begin
+  perform public.community_assert_moderator(p_moderator_id);
+  return query
+  select cm.id,
+         cm.room_id,
+         r.audience,
+         cm.text,
+         cm.is_anonymous,
+         cm.created_at,
+         cm.status_reason,
+         (select count(distinct rep.reporter_key)::integer
+            from public.community_message_reports rep
+           where rep.message_id = cm.id
+             and rep.created_at > coalesce(cm.moderated_at, '-infinity'::timestamptz))
+  from public.community_messages cm
+  join public.community_rooms r on r.id = cm.room_id
+  where cm.status = 'pending'
+  order by cm.created_at asc
+  limit least(greatest(coalesce(p_limit, 50), 1), 200);
+end;
+$$;
+
+create or replace function public.community_approve_message(p_moderator_id uuid, p_message_id uuid)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  perform public.community_assert_moderator(p_moderator_id);
+  update public.community_messages
+  set status = 'approved', status_reason = null, moderated_at = now()
+  where id = p_message_id and status = 'pending';
+  if not found then
+    raise exception 'no pending message' using errcode = 'PT404';
+  end if;
+end;
+$$;
+
+create or replace function public.community_reject_message(p_moderator_id uuid, p_message_id uuid, p_reason text default null)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  perform public.community_assert_moderator(p_moderator_id);
+  update public.community_messages
+  set status = 'rejected',
+      status_reason = coalesce(nullif(left(btrim(coalesce(p_reason, '')), 160), ''), 'rejected'),
+      moderated_at = now()
+  where id = p_message_id and status = 'pending';
+  if not found then
+    raise exception 'no pending message' using errcode = 'PT404';
+  end if;
+end;
+$$;
+
+-- Bannit le compte de l'autrice d'un message, sans que la modératrice
+-- n'apprenne qui elle est (rien n'est renvoyé). Tous ses messages non
+-- refusés sont retirés ('rejected', motif 'banned').
+create or replace function public.community_ban_author(p_moderator_id uuid, p_message_id uuid, p_reason text default null)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_author uuid;
+begin
+  perform public.community_assert_moderator(p_moderator_id);
+  select cm.user_id into v_author from public.community_messages cm where cm.id = p_message_id;
+  if v_author is null then
+    raise exception 'unknown message' using errcode = 'PT404';
+  end if;
+  if v_author = p_moderator_id then
+    raise exception 'cannot ban own account' using errcode = 'PT400';
+  end if;
+
+  insert into public.community_bans (user_id, reason)
+  values (v_author, nullif(left(btrim(coalesce(p_reason, '')), 160), ''))
+  on conflict (user_id) do nothing;
+
+  update public.community_messages
+  set status = 'rejected', status_reason = 'banned', moderated_at = now()
+  where user_id = v_author and status <> 'rejected';
 end;
 $$;
 
@@ -548,9 +841,14 @@ begin
     'public.community_session(uuid)',
     'public.community_set_age_range(uuid, text)',
     'public.community_list_messages(uuid, text, integer)',
-    'public.community_post_message(uuid, text, text, boolean)',
+    'public.community_post_message(uuid, text, text, boolean, boolean)',
     'public.community_room_identity(uuid, text)',
-    'public.community_report_message(uuid, uuid, text)'
+    'public.community_report_message(uuid, uuid, text)',
+    'public.community_assert_moderator(uuid)',
+    'public.community_moderation_queue(uuid, integer)',
+    'public.community_approve_message(uuid, uuid)',
+    'public.community_reject_message(uuid, uuid, text)',
+    'public.community_ban_author(uuid, uuid, text)'
   ]
   loop
     execute format('revoke all on function %s from public', fn);
@@ -566,6 +864,9 @@ $$;
 -- Retour arrière (à n'exécuter qu'en cas de besoin, avec l'ancienne
 -- fonction community) : voir la note de déploiement. En résumé :
 --   drop function public.community_*(...) ; drop policy ... ;
+--   drop table public.community_bans, public.community_moderators ;
+--   alter table public.community_messages drop column status, status_reason, moderated_at
+--   (les messages en attente ou refusés redeviendraient visibles : les supprimer avant) ;
 --   recréer les politiques et droits de 202606210001 + privacy_hardening ;
 --   alter column room_id type public.community_room_id using room_id::public.community_room_id
 --   (impossible tant que des messages existent dans les salons ados).

@@ -9,7 +9,11 @@
 --   3. une mineure (ou âge inconnu) ne voit ni n'écrit dans un salon adulte, et inversement ;
 --   4. les identifiants d'autrice renvoyés ne permettent de relier ni deux salons,
 --      ni un message anonyme à son autrice ;
---   5. la tranche d'âge ne peut pas être relevée directement par la cliente.
+--   5. la tranche d'âge ne peut pas être relevée directement par la cliente ;
+--   6. modération : message en attente invisible des autres, visible de son
+--      autrice ; RPC de modération refusées à une non-modératrice ; file sans
+--      identité d'autrice ; 3 signalements masquent un message ; filtre
+--      anti-contact ; bannissement depuis un message.
 
 create or replace function pg_temp.expect_denied(sql text, label text) returns void language plpgsql as $$
 begin
@@ -45,7 +49,17 @@ insert into auth.users (id, is_anonymous) values
   ('a0000000-0000-4000-8000-00000000000a', true),
   ('b0000000-0000-4000-8000-00000000000b', true),
   ('c0000000-0000-4000-8000-00000000000c', true),
-  ('d0000000-0000-4000-8000-00000000000d', true);
+  ('d0000000-0000-4000-8000-00000000000d', true),
+  ('e0000000-0000-4000-8000-00000000000e', true),  -- modératrice
+  ('f0000000-0000-4000-8000-00000000000f', true),  -- 15-17 ans
+  ('a1000000-0000-4000-8000-0000000000a1', true),  -- adultes
+  ('a2000000-0000-4000-8000-0000000000a2', true),
+  ('a3000000-0000-4000-8000-0000000000a3', true);
+update public.user_preferences set age_range = '35-49'
+  where user_id in ('e0000000-0000-4000-8000-00000000000e', 'a1000000-0000-4000-8000-0000000000a1',
+                    'a2000000-0000-4000-8000-0000000000a2', 'a3000000-0000-4000-8000-0000000000a3');
+update public.user_preferences set age_range = '15-17' where user_id = 'f0000000-0000-4000-8000-00000000000f';
+insert into public.community_moderators (user_id) values ('e0000000-0000-4000-8000-00000000000e');
 update public.user_preferences set age_range = '25-34'
   where user_id in ('a0000000-0000-4000-8000-00000000000a', 'b0000000-0000-4000-8000-00000000000b');
 update public.user_preferences set age_range = '15-17'
@@ -177,6 +191,164 @@ begin
   end loop;
 end $$;
 select pg_temp.expect_state($q$select public.community_post_message('b0000000-0000-4000-8000-00000000000b', 'maternite', 'de trop', true)$q$, 'PT429', 'débit');
+
+-- ---------------------------------------------------------------------------
+-- Modération
+-- ---------------------------------------------------------------------------
+
+-- Filtre anti-contact (fonction de base, qui fait foi ; schéma privé,
+-- testé avec le rôle propriétaire).
+reset role;
+do $$
+declare
+  t text;
+begin
+  foreach t in array array[
+    'appelle-moi au 77 123 45 67', 'mon num +221 77 123 45 67', '00221771234567',
+    '76.123.45.67', 'écris au (33) 821-00-00', '+33 6 12 34 56 78',
+    'ajoute-moi sur WhatsApp', 'mon snap c''est awa', 'sur insta', 'Telegram ?', 'tik tok',
+    'awa.fictive@exemple.sn', 'suis-moi @awa_dkr', 'https://exemple.sn', 'www.exemple.com', 'va sur exemple.com',
+    'on se voit demain ?', 'Rendez-vous samedi', 'viens chez moi', 'donne-moi ton numéro', 'écris-moi en privé'
+  ] loop
+    if not community_private.has_contact(t) then
+      raise exception 'contact non détecté : %', t;
+    end if;
+  end loop;
+  foreach t in array array[
+    'J''ai 25 ans et 2 enfants', 'Mes règles durent 5 jours sur 28', 'La pilule coûte 1500 FCFA',
+    'Je signale ce message', 'Merci pour vos conseils, ça m''aide beaucoup', 'Le 12/10/2026 j''ai consulté'
+  ] loop
+    if community_private.has_contact(t) then
+      raise exception 'faux positif du filtre : %', t;
+    end if;
+  end loop;
+end $$;
+set role service_role;
+
+do $$
+declare
+  teen_msg uuid;
+  contact_msg uuid;
+  st text;
+  n int;
+begin
+  -- Salon ados : en attente, visible de l'autrice seulement.
+  select message_id, status into teen_msg, st
+  from public.community_post_message('f0000000-0000-4000-8000-00000000000f', 'ados-regles', 'question fictive d''ado', false);
+  if st <> 'pending' then raise exception 'message ado publié sans validation'; end if;
+  if not exists (select 1 from public.community_list_messages('f0000000-0000-4000-8000-00000000000f', 'ados-regles')
+                 where message_id = teen_msg and is_own and status = 'pending') then
+    raise exception 'l''autrice doit voir son message en attente';
+  end if;
+  if exists (select 1 from public.community_list_messages('c0000000-0000-4000-8000-00000000000c', 'ados-regles')
+             where message_id = teen_msg) then
+    raise exception 'message en attente visible d''une autre';
+  end if;
+
+  -- Salon adulte : publié, sauf contact détecté.
+  if (select status from public.community_post_message('a1000000-0000-4000-8000-0000000000a1', 'soutien', 'témoignage fictif', false)) <> 'approved' then
+    raise exception 'message adulte ordinaire non publié';
+  end if;
+  select message_id, status into contact_msg, st
+  from public.community_post_message('a3000000-0000-4000-8000-0000000000a3', 'soutien', 'écris-moi sur whatsapp 77 000 00 00', false);
+  if st <> 'pending' then raise exception 'message avec contact publié en salon adulte'; end if;
+  if exists (select 1 from public.community_list_messages('b0000000-0000-4000-8000-00000000000b', 'soutien')
+             where message_id = contact_msg) then
+    raise exception 'message avec contact visible des autres';
+  end if;
+  -- Indice de la fonction : met aussi en attente.
+  if (select status from public.community_post_message('a1000000-0000-4000-8000-0000000000a1', 'soutien', 'texte fictif', false, true)) <> 'pending' then
+    raise exception 'indice de contact ignoré';
+  end if;
+
+  -- File de modération : sans identité d'autrice.
+  if pg_get_function_result('public.community_moderation_queue(uuid, integer)'::regprocedure)
+     ~* '(participant|user_id|author|pseudonym|display_name)' then
+    raise exception 'la file de modération expose une identité d''autrice';
+  end if;
+  select count(*) into n from public.community_moderation_queue('e0000000-0000-4000-8000-00000000000e')
+  where message_id in (teen_msg, contact_msg);
+  if n <> 2 then raise exception 'file de modération incomplète (%)', n; end if;
+
+  -- Approbation : le message ado devient visible des autres ados.
+  perform public.community_approve_message('e0000000-0000-4000-8000-00000000000e', teen_msg);
+  if not exists (select 1 from public.community_list_messages('c0000000-0000-4000-8000-00000000000c', 'ados-regles')
+                 where message_id = teen_msg) then
+    raise exception 'message approuvé invisible';
+  end if;
+  -- Déjà approuvé : plus rien à valider.
+  begin
+    perform public.community_approve_message('e0000000-0000-4000-8000-00000000000e', teen_msg);
+    raise exception 'double approbation acceptée';
+  exception when sqlstate 'PT404' then
+    null;
+  end;
+end $$;
+
+-- Non-modératrice : refusée.
+select pg_temp.expect_state($q$select * from public.community_moderation_queue('b0000000-0000-4000-8000-00000000000b')$q$, 'PT403', 'file de modération par une non-modératrice');
+select pg_temp.expect_state($q$select public.community_approve_message('b0000000-0000-4000-8000-00000000000b', (select id from public.community_messages where status = 'pending' limit 1))$q$, 'PT403', 'approbation par une non-modératrice');
+select pg_temp.expect_state($q$select public.community_reject_message('c0000000-0000-4000-8000-00000000000c', (select id from public.community_messages where status = 'pending' limit 1), 'x')$q$, 'PT403', 'refus par une non-modératrice');
+select pg_temp.expect_state($q$select public.community_ban_author('a1000000-0000-4000-8000-0000000000a1', (select id from public.community_messages limit 1), 'x')$q$, 'PT403', 'bannissement par une non-modératrice');
+
+-- 3 signalements distincts masquent un message publié.
+do $$
+declare
+  target uuid := (select message_id from public.community_list_messages('b0000000-0000-4000-8000-00000000000b', 'soutien')
+                  where body = 'témoignage fictif');
+begin
+  begin
+    perform public.community_report_message('a1000000-0000-4000-8000-0000000000a1', target, 'auto');
+    raise exception 'auto-signalement accepté';
+  exception when sqlstate 'PT400' then null;
+  end;
+  if public.community_report_message('b0000000-0000-4000-8000-00000000000b', target, 'fictif') <> 'approved'
+     or public.community_report_message('b0000000-0000-4000-8000-00000000000b', target, 'doublon') <> 'approved'
+     or public.community_report_message('a2000000-0000-4000-8000-0000000000a2', target, 'fictif') <> 'approved' then
+    raise exception 'message masqué avant 3 signalements distincts';
+  end if;
+  if public.community_report_message('a0000000-0000-4000-8000-00000000000a', target, 'fictif') <> 'pending' then
+    raise exception '3 signalements distincts n''ont pas masqué le message';
+  end if;
+  if exists (select 1 from public.community_list_messages('b0000000-0000-4000-8000-00000000000b', 'soutien') where message_id = target) then
+    raise exception 'message signalé 3 fois encore visible';
+  end if;
+  if (select report_count from public.community_moderation_queue('e0000000-0000-4000-8000-00000000000e') where message_id = target) <> 3 then
+    raise exception 'nombre de signalements absent de la file';
+  end if;
+  -- Validé par la modératrice : republié ; il faut 3 NOUVEAUX signalements.
+  perform public.community_approve_message('e0000000-0000-4000-8000-00000000000e', target);
+  if public.community_report_message('b0000000-0000-4000-8000-00000000000b', target, 'encore') <> 'approved' then
+    raise exception 'anciens signalements comptés après la décision';
+  end if;
+end $$;
+
+-- Refus avec motif, puis bannissement depuis un message.
+do $$
+declare
+  contact_msg uuid := (select id from public.community_messages where text like 'écris-moi sur whatsapp%');
+  other uuid := (select id from public.community_messages where text = 'texte fictif');
+begin
+  perform public.community_reject_message('e0000000-0000-4000-8000-00000000000e', other, 'motif fictif');
+  if (select status from public.community_messages where id = other) <> 'rejected' then
+    raise exception 'refus non enregistré';
+  end if;
+  perform public.community_ban_author('e0000000-0000-4000-8000-00000000000e', contact_msg, 'contact proposé');
+  if (select audience from public.community_session('a3000000-0000-4000-8000-0000000000a3')) <> 'none' then
+    raise exception 'compte banni encore autorisé';
+  end if;
+  if exists (select 1 from public.community_messages where user_id = 'a3000000-0000-4000-8000-0000000000a3' and status <> 'rejected') then
+    raise exception 'messages du compte banni encore en ligne ou en attente';
+  end if;
+  if not (select is_moderator from public.community_session('e0000000-0000-4000-8000-00000000000e'))
+     or (select is_moderator from public.community_session('b0000000-0000-4000-8000-00000000000b')) then
+    raise exception 'rôle de modératrice mal renvoyé';
+  end if;
+end $$;
+select pg_temp.expect_state($q$select public.community_post_message('a3000000-0000-4000-8000-0000000000a3', 'soutien', 'retour', false)$q$, 'PT403', 'compte banni qui écrit');
+select pg_temp.expect_state($q$select * from public.community_list_messages('a3000000-0000-4000-8000-0000000000a3', 'soutien')$q$, 'PT403', 'compte banni qui lit');
+-- Un message en attente de f reste en attente pour la suite du test.
+select status from public.community_post_message('f0000000-0000-4000-8000-00000000000f', 'ados-soutien', 'autre question fictive', true);
 reset role;
 
 -- ---------------------------------------------------------------------------
@@ -193,6 +365,12 @@ select pg_temp.expect_denied('select participant_key from public.community_profi
 select pg_temp.expect_denied('select participant_key from public.community_room_memberships', 'appartenances');
 select pg_temp.expect_denied('select reporter_key from public.community_message_reports', 'signalements');
 select pg_temp.expect_denied('select author_salt from community_private.secrets', 'secret de dérivation');
+select pg_temp.expect_denied('select user_id from public.community_moderators', 'liste des modératrices');
+select pg_temp.expect_denied('select user_id from public.community_bans', 'liste des comptes bannis');
+select pg_temp.expect_denied('select status from public.community_messages', 'statut de modération');
+select pg_temp.expect_denied($q$insert into public.community_moderators (user_id) values ('b0000000-0000-4000-8000-00000000000b')$q$, 'auto-promotion modératrice');
+select pg_temp.expect_denied($q$select * from public.community_moderation_queue('e0000000-0000-4000-8000-00000000000e')$q$, 'file de modération appelée par une cliente');
+select pg_temp.expect_denied($q$select public.community_approve_message('e0000000-0000-4000-8000-00000000000e', gen_random_uuid())$q$, 'approbation appelée par une cliente');
 
 select pg_temp.expect_denied($q$insert into public.community_messages (room_id, participant_key, user_id, user_name, text) values ('soutien', 'pk-fictif', 'b0000000-0000-4000-8000-00000000000b', 'X', 'direct')$q$, 'insert direct de message');
 select pg_temp.expect_denied($q$update public.community_messages set text = 'modifié'$q$, 'update direct de message');
@@ -210,8 +388,9 @@ begin
   if has_column_privilege('authenticated', 'public.community_messages', 'participant_key', 'select') then
     raise exception 'authenticated a encore SELECT sur participant_key';
   end if;
-  if (select count(*) from public.community_messages where room_id = 'soutien') <> 3 then
-    raise exception 'une adulte doit lire les messages (sans autrice) des salons adultes';
+  -- 3 messages de a + le témoignage republié ; en attente et refusés exclus.
+  if (select count(*) from public.community_messages where room_id = 'soutien') <> 4 then
+    raise exception 'une adulte doit lire les messages publiés (sans autrice) des salons adultes, et eux seuls';
   end if;
   if exists (select 1 from public.community_messages where room_id like 'ados-%') then
     raise exception 'une adulte lit un salon ados';
@@ -230,8 +409,11 @@ begin
   if exists (select 1 from public.community_messages where room_id not like 'ados-%') then
     raise exception 'une mineure lit un salon adulte';
   end if;
-  if (select count(*) from public.community_messages where room_id = 'ados-soutien') <> 1 then
-    raise exception 'une mineure doit lire les salons ados';
+  if (select count(*) from public.community_messages where room_id = 'ados-regles') <> 1 then
+    raise exception 'une mineure doit lire les messages approuvés des salons ados';
+  end if;
+  if exists (select 1 from public.community_messages where room_id = 'ados-soutien') then
+    raise exception 'message ados en attente lisible en direct';
   end if;
   if exists (select 1 from public.community_rooms where audience = 'adult') then
     raise exception 'une mineure voit la liste des salons adultes';
