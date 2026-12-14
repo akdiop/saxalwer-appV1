@@ -67,6 +67,7 @@ import {
 } from '../lib/datalab';
 import { downloadConsultationFiche } from '../utils/consultationFicheExport';
 import { transcribeAudio } from '../utils/transcribeAudio';
+import { canUseRemoteAi, isMinorAgeRange, isRemoteAiBlockedForMinor } from '../utils/remoteAiPolicy';
 import {
     detectSensitiveChatIntent,
     getSensitiveChatFollowUpOptions,
@@ -1806,8 +1807,12 @@ export default function ChatScreen() {
     selectedGoals,
     lifeSituation,
     sensitiveOrientation,
+    selectedAge,
   } = useApp();
   const wo = language === 'wo';
+  // Profil 15-17 ans : pas d'IA distante (utils/remoteAiPolicy.ts).
+  const profileAgeRange = personalization?.ageRange ?? selectedAge ?? null;
+  const minorProfile = isMinorAgeRange(profileAgeRange);
   const keyboardOpen = useWebKeyboardOpen();
   const { declaredSymptoms, addDeclaredSymptom, savedQuestions, addQuestion } = useActionTracking();
   const lifeStage = inferLifeStage(personalization, lifeSituation, selectedGoals);
@@ -2988,18 +2993,34 @@ export default function ChatScreen() {
     [getFirstName]
   );
 
+  // Âge < 18 ans déclaré dans le message en cours ou un message précédent.
+  const conversationDeclaresMinor = useCallback(
+    (currentUserText: string) =>
+      declaredMinorAge(currentUserText) ||
+      messagesRef.current.some(
+        (message) => message.role === 'user' && declaredMinorAge(message.text ?? '')
+      ),
+    []
+  );
+
   // Âge déclaré < 18 ans dans la conversation : mode adolescente imposé à
   // l'assistante, quel que soit le profil (AI-08).
   const assistantLifeStage = useCallback(
-    (currentUserText: string) => {
-      const declaredMinor =
-        declaredMinorAge(currentUserText) ||
-        messagesRef.current.some(
-          (message) => message.role === 'user' && declaredMinorAge(message.text ?? '')
-        );
-      return declaredMinor ? ('adolescent' as const) : lifeStage;
-    },
-    [lifeStage]
+    (currentUserText: string) =>
+      conversationDeclaresMinor(currentUserText) ? ('adolescent' as const) : lifeStage,
+    [conversationDeclaresMinor, lifeStage]
+  );
+
+  // Seule porte vers l'assistant distant : accord donné et pas de mineure
+  // (profil 15-17 ans ou âge < 18 déclaré). Sinon, moteur local et fiches.
+  const remoteAiAllowed = useCallback(
+    (currentUserText: string) =>
+      canUseRemoteAi({
+        ageRange: profileAgeRange,
+        declaredMinor: conversationDeclaresMinor(currentUserText),
+        aiConsent,
+      }),
+    [aiConsent, conversationDeclaresMinor, profileAgeRange]
   );
 
   const buildRecentMessagesForAssistant = useCallback(
@@ -3147,8 +3168,9 @@ export default function ChatScreen() {
       imageUri?: string,
       overrideWo: boolean = wo
     ): Promise<ChatAssistantReply | null> => {
-      // Sans accord explicite pour l'assistant, rien ne part vers le serveur.
-      if (aiConsent !== true) return null;
+      // Sans accord explicite pour l'assistant, ou pour une mineure, rien ne
+      // part vers le serveur.
+      if (!remoteAiAllowed(messageText)) return null;
       try {
         const reply = await requestChatAssistantReply({
           message: messageText,
@@ -3180,12 +3202,12 @@ export default function ChatScreen() {
       }
     },
     [
-      aiConsent,
       assistantLifeStage,
       buildRecentMessagesForAssistant,
       chatRegister,
       discreteMode,
       personalization,
+      remoteAiAllowed,
       wo,
     ]
   );
@@ -3200,7 +3222,7 @@ export default function ChatScreen() {
       onDelta: (text: string) => void,
       overrideWo: boolean = wo
     ): Promise<ChatAssistantReply | null> => {
-      if (aiConsent !== true) return null;
+      if (!remoteAiAllowed(messageText)) return null;
       try {
         return await streamChatAssistantReply(
           {
@@ -3222,12 +3244,12 @@ export default function ChatScreen() {
       }
     },
     [
-      aiConsent,
       assistantLifeStage,
       buildRecentMessagesForAssistant,
       chatRegister,
       discreteMode,
       personalization,
+      remoteAiAllowed,
       wo,
     ]
   );
@@ -3627,8 +3649,16 @@ export default function ChatScreen() {
         setIsTyping(true);
 
         // Le vocal transcrit suit le pipeline normal ; une fiche écrite est proposée.
+        // Transcription distante (Whisper) seulement si l'IA distante est permise.
+        const minorBlocked = isRemoteAiBlockedForMinor({
+          ageRange: profileAgeRange,
+          declaredMinor: conversationDeclaresMinor(''),
+        });
+        const transcriptionAllowed = remoteAiAllowed('');
         void (async () => {
-          const transcription = await transcribeAudio(uri, wo ? 'wo' : 'fr');
+          const transcription = transcriptionAllowed
+            ? await transcribeAudio(uri, wo ? 'wo' : 'fr')
+            : null;
 
           if (transcription) {
             setMessages((prev) =>
@@ -3666,9 +3696,14 @@ export default function ChatScreen() {
             role: 'bot',
             text: buildAdaptiveText(
               {
-                text: wo
-                  ? 'Jot naa sa bataaxalu kàddu, waaye mënuma ko bind (réseau bi). Mën nga bind sa laaj walla jéemaat.'
-                  : "J'ai bien reçu ton message vocal mais je n'ai pas pu le transcrire (réseau). Tu peux écrire ta question ou réessayer.",
+                text: minorBlocked
+                  ? wo
+                    ? // Wolof à valider.
+                      'Jot naa sa bataaxalu kàddu. Ndaw yu amagul 18 at, bataaxalu kàddu yi duñu leen bind fii. Bindal sa laaj, app bi dina la tontu.'
+                    : "J'ai bien reçu ton message vocal. Pour les moins de 18 ans, les messages vocaux ne sont pas transcrits ici. Écris ta question, l'application te répondra."
+                  : wo
+                    ? 'Jot naa sa bataaxalu kàddu, waaye mënuma ko bind (réseau bi). Mën nga bind sa laaj walla jéemaat.'
+                    : "J'ai bien reçu ton message vocal mais je n'ai pas pu le transcrire (réseau). Tu peux écrire ta question ou réessayer.",
                 topic: 'fallback',
               },
               personalization,
@@ -3692,10 +3727,13 @@ export default function ChatScreen() {
       notify('Audio', wo ? 'Am na jafe-jafe ci dencal kàddu gi.' : "Problème avec l'enregistrement.");
     }
   }, [
+    conversationDeclaresMinor,
     generateResponse,
     lifeStage,
     personalization,
+    profileAgeRange,
     recordDuration,
+    remoteAiAllowed,
     sensitiveOrientation,
     wo,
   ]);
@@ -3781,7 +3819,12 @@ export default function ChatScreen() {
               {wo ? 'Laata ngay tàmbali' : 'Avant de commencer'}
             </Text>
             <Text style={styles.consentBody}>
-              {wo
+              {minorProfile
+                ? wo
+                  ? // Wolof à valider.
+                    "Ndaw yu amagul 18 at, tontu yi ci app bi rekk lañuy jóge : say laaj duñu leen yónnee benn IA bu bitti. Assistant bi dafay jox xibaar rekk, du diagnostic, te du wuutu benn doktoor."
+                  : "Pour les moins de 18 ans, les réponses viennent uniquement de l'application : tes questions ne sont envoyées à aucune intelligence artificielle externe. L'assistant donne des informations, jamais un diagnostic, et ne remplace pas une professionnelle de santé."
+                : wo
                 ? "Ci jamono ji ñuy seetlu app bi, say laaj dañu leen di yónnee benn prestataire IA bu bitti : Gemini, IA bu Google. Sunu serveur dafay yónnee : sa laaj, waxtaan yi mujj (ak say tontu ci laaj yi assistant bi la laaj ci say metit) ak fan nga tollu ci sa dund (misaal biir, contraception, ménopause), ngir jubluji tontu bi. Sa journal, sa topp weer, sa profil bu mat ak laaj yu nëbbu yi duñu leen yónnee. Bataaxal yu baat yi, Whisper bu OpenAI moo leen di bind. Prestataire yooyu nekkuñu ci Senegaal. Google mën na jëfandikoo li mu jot ngir gën a defar ay modelam : moo tax, bul bind sa tur, sa nimero walla benn xibaar bu mën a tax ñu xàmme la. Assistant bi dafay jox xibaar rekk, du diagnostic, te du wuutu benn doktoor."
                 : "Pendant la phase de test, tes questions sont envoyées à un fournisseur d'intelligence artificielle externe : Gemini, de Google. Nos serveurs lui envoient ta question, les derniers échanges (y compris tes réponses aux questions de l'assistant sur tes symptômes) et ton étape de vie (par exemple grossesse, contraception, ménopause), pour adapter la réponse. Ton journal, ton suivi de cycle, ton profil détaillé et le questionnaire d'orientation sensible ne sont pas envoyés. Les messages vocaux sont transcrits par Whisper (OpenAI). Ces prestataires sont situés hors du Sénégal. Google peut utiliser ces données pour améliorer ses modèles : n'écris donc ni ton nom, ni ton numéro, ni aucun détail permettant de t'identifier. L'assistant donne des informations, jamais un diagnostic, et ne remplace pas une professionnelle de santé."}
             </Text>

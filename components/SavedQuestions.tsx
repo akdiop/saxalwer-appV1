@@ -13,6 +13,8 @@ import {
 import { colors } from '../constants/colors';
 import { useActionTracking, type SavedQuestion } from '../context/ActionTrackingContext';
 import { useApp } from '../context/appcontext';
+import { useMinorProfile } from '../hooks/useMinorProfile';
+import { MINOR_TRANSCRIPTION_NOTICE } from '../utils/remoteAiPolicy';
 import { confirmAction, notify } from '../utils/confirm';
 import { transcribeAudio } from '../utils/transcribeAudio';
 
@@ -29,6 +31,8 @@ export default function SavedQuestions({
     useActionTracking();
   const { language } = useApp();
   const wo = language === 'wo';
+  // Mineure : pas de transcription distante (utils/remoteAiPolicy.ts).
+  const minorProfile = useMinorProfile();
   const [isAddingQuestion, setIsAddingQuestion] = useState(false);
   const [newQuestion, setNewQuestion] = useState('');
   // Dictée vocale : pour les utilisatrices qui préfèrent (ou ne peuvent que)
@@ -45,6 +49,13 @@ export default function SavedQuestions({
   );
 
   const toggleDictation = async () => {
+    if (minorProfile) {
+      await recordingRef.current?.stopAndUnloadAsync().catch(() => undefined);
+      recordingRef.current = null;
+      setIsRecording(false);
+      notify(wo ? 'Kàddu' : 'Audio', wo ? MINOR_TRANSCRIPTION_NOTICE.wo : MINOR_TRANSCRIPTION_NOTICE.fr);
+      return;
+    }
     if (isRecording) {
       const active = recordingRef.current;
       recordingRef.current = null;
