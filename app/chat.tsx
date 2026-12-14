@@ -4,6 +4,7 @@ import * as ImagePicker from 'expo-image-picker';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { speak as speakFluent, stopSpeech } from '../utils/speech';
 import { detectSmallTalk, smallTalkReply } from '../utils/smallTalk';
+import { detectWolofMessage } from '../supabase/functions/_shared/messageLanguage';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
     Animated,
@@ -257,28 +258,9 @@ function advanceSymptomFlow(
 const FLOW_CANCEL_PATTERN =
   /^\s*(stop|annuler?|laisse\s*tomber|non\s*merci|rien|c'est\s*bon|ça\s*va|autre\s*chose|bàyyi(\s*ko)?)\s*[.!]?\s*$/i;
 
-/**
- * Mots wolof de base qui n'apparaissent pratiquement jamais seuls dans une
- * phrase française (y compris « am naa », « dama am », « bu la metti »).
- * Permet de répondre dans la langue du message plutôt que celle du réglage.
- * « bu », « am » et « ci » seuls sont exclus : trop ambigus (« j'ai bu de
- * l'alcool », « ci-joint ») ; « am naa », « dama am » restent couverts.
- */
-const WOLOF_MARKERS =
-  /\b(naka|dëgg|degg|jàng|jang|xamul|xamuma|xam(?:oo|ngoo)?|dama|damay|dafa|dañu|nga|nañu|nanu|ngeen|moo|maa|ñu|ñoo|yaw|yow|ndax|waaw|déedéet|deedeet|bëgg|begg|bëggoon|soxla|mën|men|mënu|menu|dinaa|dinga|dina|leegi|léegi|jigéen|jigeen|góor|goor|doom|yaram|feebar|garab|liggéey|jamono|kañ|xool|laaj|wax|waxtaan|sama|seen|bopp|kenn|lépp|lepp|itam|walla|rekk|sax|ak|war|naa|koo|def|defal|mel|metti|metit|sonn|suba|guddi|demb|ëllëg|tey|bés|xale|jàpp|dëkk|dund|amul)\b/i;
-
-/**
- * true = wolof, false = français, null = signal trop faible (l'appelant garde
- * la langue en cours). Un seul marqueur wolof suffit : la liste exclut les
- * mots communs aux deux langues.
- */
-function detectMessageLanguage(text: string): boolean | null {
-  const trimmed = text.trim();
-  if (trimmed.length < 4 || /^[\d\s.,!?;:()%€/+-]+$/.test(trimmed)) {
-    return null;
-  }
-  return WOLOF_MARKERS.test(trimmed) ? true : null;
-}
+// Langue du message (true = wolof, false = français demandé, null = signal
+// trop faible) : supabase/functions/_shared/messageLanguage.
+const detectMessageLanguage = detectWolofMessage;
 
 /**
  * Les puces et cartes stockent les deux langues et sont résolues à

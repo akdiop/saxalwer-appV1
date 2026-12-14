@@ -5,6 +5,7 @@ import { getCallerUserId } from '../_shared/auth.ts';
 import { checkRateLimit, getClientIp } from '../_shared/rateLimit.ts';
 import { layeredRules, withinAll } from '../_shared/limits.ts';
 import { buildRegisterPrompt, normalizeLanguage, normalizeRegister } from '../_shared/conversationRegister.ts';
+import { detectWolofMessage } from '../_shared/messageLanguage.ts';
 
 // Fournisseur IA configurable par variables d'environnement, sans toucher au
 // code. Par défaut : l'endpoint compatible OpenAI de Gemini, dont le palier
@@ -373,14 +374,13 @@ const normalizeReply = (
   };
 };
 
-// Langue demandée dans le message (« explique-moi en wolof ») : elle prime sur
-// la langue de l'interface, pour toute la réponse.
-const WOLOF_REQUEST = /\b(en|ci|in)\s+wolof\b|\bwolof\s+(rekk|ci)\b|\bwax\s+ma\s+ko\s+ci\s+wolof\b/i;
-const FRENCH_REQUEST = /\ben\s+fran[cç]ais\b|\bci\s+farañse\b/i;
+// Langue du message : une demande explicite (« explique-moi en wolof ») ou un
+// message écrit en wolof prime sur la langue de l'interface, pour toute la
+// réponse. Filet de sécurité si l'app n'a pas déjà fait cette détection.
 const replyLanguage = (payload: ChatAssistantRequest) => {
-  const message = payload.message ?? '';
-  if (WOLOF_REQUEST.test(message)) return 'wo';
-  if (FRENCH_REQUEST.test(message)) return 'fr';
+  const detected = detectWolofMessage(payload.message ?? '');
+  if (detected === true) return 'wo';
+  if (detected === false) return 'fr';
   return normalizeLanguage(payload.language);
 };
 
