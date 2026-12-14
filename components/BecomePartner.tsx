@@ -32,9 +32,9 @@ export default function BecomePartner({ wo }: { wo: boolean }) {
     <View style={styles.card}>
       <View style={styles.head}>
         <MaterialCommunityIcons name="handshake-outline" size={22} color={C.terracotta} />
-        <Text style={styles.title}>{wo ? 'Nekk sunu partenaire' : 'Deviens partenaire'}</Text>
+        <Text style={styles.title}>{wo ? 'Nekkal sunu àndandoo' : 'Deviens partenaire'}</Text>
       </View>
-      <Text style={styles.lead}>{wo ? 'Kan nga ? Tànnal sa xeet :' : 'Qui êtes-vous ? Choisissez votre profil :'}</Text>
+      <Text style={styles.lead}>{wo ? 'Kan nga ? Tànnal sa profil :' : 'Qui êtes-vous ? Choisissez votre profil :'}</Text>
       <View style={styles.chips}>
         {PARTNER_TYPES.map((t) => {
           const on = t.id === selected;
@@ -54,12 +54,12 @@ export default function BecomePartner({ wo }: { wo: boolean }) {
       </View>
       <Text style={styles.pitch}>{wo ? type.pitchWo : type.pitchFr}</Text>
       <Pressable onPress={apply} style={styles.button} accessibilityRole="link">
-        <Text style={styles.buttonText}>{wo ? 'Bind sa bataaxal' : 'Postuler'}</Text>
+        <Text style={styles.buttonText}>{wo ? 'Bindu' : 'Postuler'}</Text>
         <Ionicons name="open-outline" size={16} color={C.white} />
       </Pressable>
       <Text style={styles.note}>
         {wo
-          ? 'Formulaire bi dafay ubbiku ci Airtable, ak sa xeet partenaire bu ñu tànn ba noppi.'
+          ? 'Formulaire bi day ubbiku ci Airtable, te xeetu liggéeyandoo bi nga tànn bind nañu ko ba noppi.'
           : 'Le formulaire s’ouvre sur Airtable, avec votre type de partenariat déjà renseigné.'}
       </Text>
     </View>

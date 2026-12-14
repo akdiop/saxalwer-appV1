@@ -37,17 +37,17 @@ const BASE = {
 type TrackerView = 'cycle' | 'journal' | 'pilule';
 
 const MOODS = [
-  { id: 'joyful', label: 'Joyeuse', labelWo: 'Neex', icon: 'sun', color: BASE.gold },
+  { id: 'joyful', label: 'Joyeuse', labelWo: 'Mbég', icon: 'sun', color: BASE.gold },
   { id: 'calm', label: 'Calme', labelWo: 'Dal', icon: 'moon', color: BASE.deepGreen },
   { id: 'neutral', label: 'Neutre', labelWo: 'Normal', icon: 'minus-circle', color: BASE.copper },
-  { id: 'difficult', label: 'Difficile', labelWo: 'Metti', icon: 'frown', color: BASE.terracotta },
+  { id: 'difficult', label: 'Difficile', labelWo: 'Metti na', icon: 'frown', color: BASE.terracotta },
 ];
 
 const FLOW = [
   { value: 0, fr: 'Aucun', wo: 'Amul' },
   { value: 1, fr: 'Léger', wo: 'Tuuti' },
   { value: 2, fr: 'Moyen', wo: 'Diggante' },
-  { value: 3, fr: 'Abondant', wo: 'Bari' },
+  { value: 3, fr: 'Abondant', wo: 'Bare' },
 ];
 
 function toDateKey(d: Date): string {
@@ -157,26 +157,26 @@ const CYCLE_PHASES = [
   {
     id: 'menstruation',
     label: 'Menstruation',
-    labelWo: 'Weer gi',
+    labelWo: 'Weer (règles)',
     days: 'Jours 1-5',
     daysWo: 'Fan 1-5',
     icon: 'droplet' as const,
     iconSet: 'feather' as const,
     color: '#A65D40',
     desc: 'Période de repos. Ton corps se renouvelle. Écoute-le et ralentis.',
-    descWo: 'Waxtu noflaay. Sa yaram dafay yeesal boppam. Déglul ko te noppalu.',
+    descWo: 'Jamonoy noflaay. Sa yaram dafay yeesal boppam. Déglu ko te ndànkal.',
   },
   {
     id: 'folliculaire',
     label: 'Phase Folliculaire',
-    labelWo: 'Waxtu Folliculaire',
+    labelWo: 'Jamono folliculaire',
     days: 'Jours 6-13',
     daysWo: 'Fan 6-13',
     icon: 'leaf' as const,
     iconSet: 'mci' as const,
     color: '#7A8C5A',
     desc: "L'énergie remonte. C'est le moment idéal pour commencer de nouveaux projets.",
-    descWo: 'Sa doole dafay dellusi. Waxtu bu baax ngir tàmbali proyee yu bees.',
+    descWo: 'Doole dafay dellusi. Jamono ju baax la ngir tàmbali ay naal yu bees.',
   },
   {
     id: 'ovulation',
@@ -188,19 +188,19 @@ const CYCLE_PHASES = [
     iconSet: 'mci' as const,
     color: '#D4AF37',
     desc: "Pic d'énergie et de confiance. Le moment idéal pour socialiser et créer.",
-    descWo: 'Doole ak wóolu sa bopp dañuy yokku. Jamono ju baax ngir gis nit ñi te sos.',
+    descWo: 'Doole ak kóolute ci sa bopp ñoo gën a kawe. Jamono ju baax la ngir dajeek nit ñi ak defar lu bees.',
   },
   {
     id: 'luteale',
     label: 'Phase Lutéale',
-    labelWo: 'Waxtu Lutéale',
+    labelWo: 'Jamono lutéale',
     days: 'Jours 17-28',
     daysWo: 'Fan 17-28',
     icon: 'weather-night' as const,
     iconSet: 'mci' as const,
     color: '#5C7C6B',
     desc: 'Ton corps se prépare. Prends soin de toi et ralentis le rythme si besoin.',
-    descWo: 'Sa yaram dafay waajal. Toppatool sa bopp te noppalu su ko soxla.',
+    descWo: 'Sa yaram mi ngi waajal. Toppatool sa bopp te ndànkal bu soxlaa.',
   },
 ];
 
@@ -210,22 +210,22 @@ const PHASE_SUGGESTIONS: Record<string, { articleId: number; tipFr: string; tipW
   menstruation: {
     articleId: 129,
     tipFr: "Chaleur sur le ventre, hydratation et repos aident à apaiser les crampes. Le kinkeliba en tisane est aussi utilisé traditionnellement pour se sentir mieux.",
-    tipWo: 'Yoot ci biir, ame ndox bu bari te noflaay dinañu la dimbali ci mettit yi. Kinkeliba ci tisane, cosaan bu ñu jëfandikoo itam ngir gën a mën.',
+    tipWo: 'Tàngal sa biir, naan ndox bu bare ak noflaay dañuy dimbali ngir wàññi metitu biir. Kinkeliba bu ñu togg, cosaan lañu ko daan jëfandikoo itam ngir gën a yëg sa bopp.',
   },
   folliculaire: {
     articleId: 25,
     tipFr: "Ton énergie remonte : bon moment pour une activité physique un peu plus intense et pour t'organiser.",
-    tipWo: 'Sa doole dafay dellusi : waxtu bu baax ngir tàggat-yaram bu gën a dëgër te waajal sa yëngu-yëngu yi.',
+    tipWo: 'Sa doole mi ngi dellusi : jamono ju baax ngir yëngu-yëngu yaram bu gën a dëgër tuuti ak ngir waajal say mbir.',
   },
   ovulation: {
     articleId: 3,
     tipFr: 'Tu es dans ta fenêtre la plus fertile. Une bonne hydratation et une alimentation équilibrée soutiennent aussi cette phase.',
-    tipWo: 'Yaw nga nekk ci sa waxtu bu gën a fertile. Ame ndox bu bari ak lekk bu baax dinañu la dimbali itam ci waxtu wii.',
+    tipWo: 'Yaa ngi ci sa jamono ji gën a mën a jur. Naan ndox bu doy ak lekk bu matale dañuy dimbali itam ci jamono jii.',
   },
   luteale: {
     articleId: 25,
     tipFr: 'Ballonnements, sensibilité ou fatigue sont fréquents avant les règles. Le magnésium (banane, chocolat noir, oléagineux) peut aider, avec du repos.',
-    tipWo: 'Biir buy foof, sensibilité walla tàyyeel dañuy faral di am balaa règles yi. Magnésium (banaana, chocolat noir, oléagineux) mën na dimbali, ak noflaay.',
+    tipWo: 'Biir buy fuuf, yaram bu yomb a metti walla sonn bare nañu balaa weer wi. Magnésium (banaana, sokolaa bu ñuul, gerte ak yeneen doom) mën na dimbali, ak noflaay.',
   },
 };
 
@@ -258,42 +258,42 @@ interface MicroTip {
 // jamais de complément. Wolof non relu par une locutrice native : à valider.
 const PHASE_MICRO_TIPS: Record<string, MicroTip[]> = {
   menstruation: [
-    { icon: 'leaf', category: 'food', labelFr: 'Bissap (vitamine C)', labelWo: 'Bisaap' },
-    { icon: 'sprout', category: 'food', labelFr: 'Niébé (riche en fer)', labelWo: 'Ñebbe' },
+    { icon: 'leaf', category: 'food', labelFr: 'Bissap (vitamine C)', labelWo: 'Bissap (witamin C)' },
+    { icon: 'sprout', category: 'food', labelFr: 'Niébé (riche en fer)', labelWo: 'Ñebbe (bare na weñ)' },
     { icon: 'fish', category: 'food', labelFr: 'Poisson', labelWo: 'Jën' },
-    { icon: 'leaf', category: 'food', labelFr: 'Moringa (nébéday)', labelWo: 'Nebedaay' },
-    { icon: 'fire', category: 'soin', labelFr: 'Chaleur sur le ventre', labelWo: 'Yoot ci biir' },
-    { icon: 'cup-water', category: 'food', labelFr: 'Tisane de kinkeliba', labelWo: 'Kinkeliba' },
-    { icon: 'walk', category: 'activity', labelFr: 'Marche légère', labelWo: 'Dox bu ndaw' },
+    { icon: 'leaf', category: 'food', labelFr: 'Moringa (nébéday)', labelWo: 'Nebedaay (moringa)' },
+    { icon: 'fire', category: 'soin', labelFr: 'Chaleur sur le ventre', labelWo: 'Tàngal sa biir' },
+    { icon: 'cup-water', category: 'food', labelFr: 'Tisane de kinkeliba', labelWo: 'Kinkeliba bu ñu togg' },
+    { icon: 'walk', category: 'activity', labelFr: 'Marche légère', labelWo: 'Dox bu lewet' },
     { icon: 'weather-night', category: 'soin', labelFr: 'Sommeil et repos', labelWo: 'Nelaw ak noflaay' },
   ],
   folliculaire: [
-    { icon: 'food-variant', category: 'food', labelFr: 'Mil ou fonio', labelWo: 'Dugub walla fonio' },
+    { icon: 'food-variant', category: 'food', labelFr: 'Mil ou fonio', labelWo: 'Dugub walla foñóo' },
     { icon: 'egg-outline', category: 'food', labelFr: 'Œufs', labelWo: 'Nen' },
     { icon: 'sprout', category: 'food', labelFr: 'Arachide', labelWo: 'Gerte' },
-    { icon: 'food-apple', category: 'food', labelFr: 'Mangue ou orange', labelWo: 'Mango walla orange' },
+    { icon: 'food-apple', category: 'food', labelFr: 'Mangue ou orange', labelWo: 'Mango walla sóraas' },
     { icon: 'run', category: 'activity', labelFr: 'Marche dynamique ou danse', labelWo: 'Dox bu gaaw walla fecc' },
-    { icon: 'weight-lifter', category: 'activity', labelFr: 'Sport un peu plus intense', labelWo: 'Sport bu gën a dëgër' },
-    { icon: 'white-balance-sunny', category: 'soin', labelFr: 'Bon moment pour planifier', labelWo: 'Waxtu bu baax ngir waajal' },
-    { icon: 'emoticon-happy-outline', category: 'activity', labelFr: 'Sortir, voir du monde', labelWo: 'Génn, seetsi say xarit' },
+    { icon: 'weight-lifter', category: 'activity', labelFr: 'Sport un peu plus intense', labelWo: 'Sport bu gën a dëgër tuuti' },
+    { icon: 'white-balance-sunny', category: 'soin', labelFr: 'Bon moment pour planifier', labelWo: 'Jamono ju baax ngir waajal' },
+    { icon: 'emoticon-happy-outline', category: 'activity', labelFr: 'Sortir, voir du monde', labelWo: 'Génn, gis nit ñi' },
   ],
   ovulation: [
     { icon: 'water', category: 'food', labelFr: 'Bien s’hydrater', labelWo: 'Naan ndox bu bari' },
-    { icon: 'cup-water', category: 'food', labelFr: 'Bissap non sucré', labelWo: 'Bisaap bu amul suukar' },
-    { icon: 'food-apple', category: 'food', labelFr: 'Pastèque ou orange', labelWo: 'Xaal walla orange' },
-    { icon: 'sprout', category: 'food', labelFr: 'Légumes verts (jaxatu…)', labelWo: 'Xob yu wert (jaxatu…)' },
+    { icon: 'cup-water', category: 'food', labelFr: 'Bissap non sucré', labelWo: 'Bissap bu amul suukar' },
+    { icon: 'food-apple', category: 'food', labelFr: 'Pastèque ou orange', labelWo: 'Xaal walla sóraas' },
+    { icon: 'sprout', category: 'food', labelFr: 'Légumes verts (jaxatu…)', labelWo: 'Lujum yu wert (jaxatu…)' },
     { icon: 'walk', category: 'activity', labelFr: 'Natation ou marche', labelWo: 'Féey walla dox' },
-    { icon: 'white-balance-sunny', category: 'soin', labelFr: 'Prendre l’air', labelWo: 'Génn taxaw ci biti' },
-    { icon: 'emoticon-happy-outline', category: 'activity', labelFr: 'Moment social', labelWo: 'Waxtu ak sa gaa yi' },
+    { icon: 'white-balance-sunny', category: 'soin', labelFr: 'Prendre l’air', labelWo: 'Génn jël ngelaw' },
+    { icon: 'emoticon-happy-outline', category: 'activity', labelFr: 'Moment social', labelWo: 'Jamono ak say nit' },
     { icon: 'heart-pulse', category: 'soin', labelFr: 'Écouter ton corps', labelWo: 'Déglu sa yaram' },
   ],
   luteale: [
-    { icon: 'food-apple', category: 'food', labelFr: 'Banane (magnésium)', labelWo: 'Banaana' },
+    { icon: 'food-apple', category: 'food', labelFr: 'Banane (magnésium)', labelWo: 'Banaana (magnésium)' },
     { icon: 'food-variant', category: 'food', labelFr: 'Chocolat noir', labelWo: 'Chocolat noir' },
     { icon: 'sprout', category: 'food', labelFr: 'Arachide ou oléagineux', labelWo: 'Gerte' },
-    { icon: 'leaf', category: 'food', labelFr: 'Gingembre (ballonnements)', labelWo: 'Gingembre' },
-    { icon: 'silverware-fork-knife', category: 'food', labelFr: 'Moins de sel ajouté', labelWo: 'Wàññi xorom' },
-    { icon: 'yoga', category: 'activity', labelFr: 'Étirements doux', labelWo: 'Tàggat bu woyof' },
+    { icon: 'leaf', category: 'food', labelFr: 'Gingembre (ballonnements)', labelWo: 'Jinjëmbeer (biir buy fuuf)' },
+    { icon: 'silverware-fork-knife', category: 'food', labelFr: 'Moins de sel ajouté', labelWo: 'Wàññi xorom bi ngay yokk' },
+    { icon: 'yoga', category: 'activity', labelFr: 'Étirements doux', labelWo: 'Yaatal siddit yi ndànk' },
     { icon: 'walk', category: 'activity', labelFr: 'Marche calme', labelWo: 'Dox bu dal' },
     { icon: 'weather-night', category: 'soin', labelFr: 'Prioriser le sommeil', labelWo: 'Jox nelaw bi solo' },
   ],
@@ -306,28 +306,28 @@ function getContraceptionMethodNote(methodId: string, wo: boolean): string {
   switch (methodId) {
     case 'implant':
       return wo
-        ? "Xoolal ak sa doktoor waxtu wu implant bi war a soppeeku."
+        ? "Xoolal ak sa liggéeykatu wér-gu-yaram kañ lañu war a soppi sa implant."
         : "Vérifie avec ta ou ton professionnel de santé la date de remplacement de ton implant.";
     case 'diu-cuivre':
     case 'diu-hormonal':
       return wo
-        ? 'Xoolal ak sa doktoor waxtu wu DIU bi war a soppeeku.'
+        ? 'Xoolal ak sa liggéeykatu wér-gu-yaram kañ lañu war a soppi sa DIU.'
         : 'Vérifie avec ta ou ton professionnel de santé la date de changement de ton DIU.';
     case 'injection':
       return wo
-        ? 'Booloo yeggal sa waxtu piqûre bi ëllëg, ngir bul ko fàtte.'
+        ? 'Bul fàtte tëral ab fàttali ngir sa pikiir bi ci topp.'
         : "Pense à programmer un rappel pour ta prochaine injection.";
     case 'preservatif':
       return wo
-        ? 'Méthode bii war naa jëfandikoo ko ci ne rapport.'
+        ? 'Doxalin bii, war nga koy jëfandikoo saa yu ngay séy ngir mu jariñ.'
         : "Cette méthode s'utilise à chaque rapport pour rester efficace.";
     case 'naturelle':
       return wo
-        ? "Topp bu wóor sa cycle dina la dimbali ci méthode bii."
+        ? "Toppatoo sa weer bu wóor dafay tax doxalin bii gën a wóor."
         : 'Un suivi précis de ton cycle rend cette méthode plus fiable.';
     default:
       return wo
-        ? 'Su am xalaat walla ceet, wax ak sa doktoor.'
+        ? 'Bu am lu la jaaxal walla ab laaj, waxtaanal ci ak sa liggéeykatu wér-gu-yaram.'
         : "En cas de doute ou de question, parles-en avec ta ou ton professionnel de santé.";
   }
 }
@@ -424,12 +424,12 @@ export default function TrackerScreen() {
   const fertilityBadge = useMemo(() => {
     switch (currentPhase?.id) {
       case 'menstruation':
-        return { label: wo ? 'Bésu règles' : soft('Règles'), color: BASE.terracotta };
+        return { label: wo ? 'Bésu weer' : soft('Règles'), color: BASE.terracotta };
       case 'ovulation':
-        return { label: wo ? 'Fécondité bu gëna réy' : 'Fécondité élevée', color: BASE.gold };
+        return { label: wo ? 'Mën a jur bu kawe' : 'Fécondité élevée', color: BASE.gold };
       case 'folliculaire':
       case 'luteale':
-        return { label: wo ? 'Fécondité néew' : 'Fécondité faible', color: BASE.cocoa };
+        return { label: wo ? 'Mën a jur bu néew' : 'Fécondité faible', color: BASE.cocoa };
       default:
         return null;
     }
@@ -615,7 +615,7 @@ export default function TrackerScreen() {
 
   const weekPills = useMemo(() => {
     const rows: { key: string; label: string; day: number }[] = [];
-    const dayNames = wo ? ['Dib', 'Alt', 'Tal', 'Ala', 'Alx', 'Ajj', 'Gaa'] : ['D', 'L', 'M', 'M', 'J', 'V', 'S'];
+    const dayNames = wo ? ['Dib', 'Alt', 'Tal', 'Àll', 'Alx', 'Àjj', 'Gaa'] : ['D', 'L', 'M', 'M', 'J', 'V', 'S'];
     for (let i = 6; i >= 0; i--) {
       const d = new Date(today.getTime() - i * 86400000);
       rows.push({ key: toDateKey(d), day: d.getDate(), label: dayNames[d.getDay()] });
@@ -664,29 +664,29 @@ export default function TrackerScreen() {
     if (lifeSituation === 'trying') {
       if (currentPhase?.id === 'ovulation') {
         return wo
-          ? 'Yaw nga nekk ci sa waxtu bu gën a fertile — jamono bu baax ngir seet am doom.'
+          ? 'Yaa ngi ci sa jamonoy jur — jamono ji gën a baax ngir jéem a am doom.'
           : 'Tu es dans ta fenêtre fertile — le moment le plus propice pour essayer de concevoir.';
       }
       return wo
-        ? 'Toppatoo sa cycle ngir gën a xam kañ dina dellusi sa waxtu bu fertile.'
+        ? 'Wéyal toppatoo sa weer ngir gën a xam kañ la sa jamonoy jur bi ci topp di ñëw.'
         : 'Continue à suivre ton cycle pour mieux repérer ta prochaine fenêtre fertile.';
     }
 
     if (lifeSituation === 'contraception') {
       return wo
-        ? 'Wottu bii dina la dimbali ngir seetlu effets secondaires yu sa méthode contraceptive.'
+        ? 'Toppatoo bii dafay dimbali ngir gis lu sa doxalinu fagaru ëmb mën a indi.'
         : 'Ce suivi t’aide à repérer d’éventuels effets secondaires de ta méthode contraceptive.';
     }
 
     if (lifeSituation === 'menopause') {
       return wo
-        ? 'Ci ménopause, weer gi mën na soppeeku walla taxaw : normal la. Wottu bi dina la gën a dimbali ci xam say jangoro.'
+        ? 'Ci ménopause, weer wi mën na soppeeku walla taxaw : lu ni mu ware la. Toppatoo bii dafay gën a dimbali ngir gis say màndarga.'
         : 'En ménopause, les cycles peuvent devenir irréguliers ou s’arrêter : c’est normal. Ce suivi t’aide surtout à repérer tes symptômes.';
     }
 
     if (lifeSituation === 'postpartum') {
       return wo
-        ? 'Ginnaaw wasin, sa règles mën na yàgg ba dellusi. Topp lu jëkk ni nga yëg.'
+        ? 'Ginnaaw wasin, sa weer mën na yàgg balaa dellusi. Bind ci kanam ni ngay yëge sa bopp.'
         : soft('Après l’accouchement, tes règles peuvent mettre plusieurs mois à revenir. Suis surtout comment tu te sens.');
     }
 
@@ -697,7 +697,7 @@ export default function TrackerScreen() {
     return (
       <SafeAreaView style={styles.safe}>
         <View style={styles.redirectingWrap}>
-          <Text style={styles.redirectingText}>{wo ? 'Dellu ci wottu ëmb gi…' : 'Direction ton suivi de grossesse…'}</Text>
+          <Text style={styles.redirectingText}>{wo ? 'Nu ngi dem ci sa toppatoo ëmb…' : 'Direction ton suivi de grossesse…'}</Text>
         </View>
       </SafeAreaView>
     );
@@ -709,15 +709,15 @@ export default function TrackerScreen() {
         <View style={styles.headerRow}>
           <ScreenHeader
             style={{ flex: 1 }}
-            title={wo ? 'Suivi cycle' : 'Mon cycle'}
-            subtitle={wo ? 'Sa boussole bu biir' : 'Ta boussole intérieure'}
+            title={wo ? 'Sama weer' : 'Mon cycle'}
+            subtitle={wo ? 'Sa yoon-gindikaayu biir' : 'Ta boussole intérieure'}
           />
           <Pressable
             style={styles.settingsBtn}
             hitSlop={4}
             onPress={() => router.push('/calendrier' as never)}
             accessibilityRole="button"
-            accessibilityLabel={wo ? 'Wottu wér-gu-yaram, rendez-vous' : 'Suivi médical, rendez-vous'}
+            accessibilityLabel={wo ? 'Toppatoo doktoor, ndajeem' : 'Suivi médical, rendez-vous'}
           >
             <Feather name="calendar" size={18} color={BASE.deepGreen} />
           </Pressable>
@@ -730,7 +730,7 @@ export default function TrackerScreen() {
               setShowPeriodModal(true);
             }}
             accessibilityRole="button"
-            accessibilityLabel={wo ? 'Réglages weer gi' : 'Réglages du cycle'}
+            accessibilityLabel={wo ? 'Tëralinu weer wi' : 'Réglages du cycle'}
           >
             <Feather name="sliders" size={18} color={BASE.deepGreen} />
           </Pressable>
@@ -748,7 +748,7 @@ export default function TrackerScreen() {
               <Text style={[styles.segmentText, view === v && styles.segmentTextActive]}>
                 {v === 'cycle'
                   ? wo
-                    ? 'Sama cycle'
+                    ? 'Sama weer'
                     : 'Mon Cycle'
                   : v === 'journal'
                     ? 'Journal'
@@ -780,14 +780,14 @@ export default function TrackerScreen() {
                     nextPeriodDate && daysUntilNextPeriod !== null
                       ? daysUntilNextPeriod <= 0
                         ? wo
-                          ? 'Règles yu ëllëg yi : tey'
+                          ? 'Weer wi ci topp : tey'
                           : soft("Prochaines règles : aujourd'hui")
                         : daysUntilNextPeriod === 1
                           ? wo
-                            ? 'Règles yu ëllëg yi : suba'
+                            ? 'Weer wi ci topp : ëllëg'
                             : soft('Prochaines règles : demain')
                           : wo
-                            ? `Règles yu ëllëg yi : ci ${daysUntilNextPeriod} fan (${formatShortDate(nextPeriodDate)})`
+                            ? `Weer wi ci topp : ci ${daysUntilNextPeriod} fan (${formatShortDate(nextPeriodDate)})`
                             : soft(`Prochaines règles : dans ${daysUntilNextPeriod} jours (${formatShortDate(nextPeriodDate)})`)
                       : undefined
                   }
@@ -806,7 +806,7 @@ export default function TrackerScreen() {
                 style={[styles.phaseSuggestionCard, discreteMode && styles.blurred]}
                 onPress={() => router.push(`/${PHASE_SUGGESTIONS[currentPhase.id].articleId}` as never)}
                 accessibilityRole="button"
-                accessibilityLabel={wo ? 'Xool jàngale bi ci sa waxtu cycle' : 'Voir la suggestion pour ta phase de cycle'}
+                accessibilityLabel={wo ? 'Xool digal bi ñeel sa jamono ci weer wi' : 'Voir la suggestion pour ta phase de cycle'}
               >
                 <View style={[styles.phaseSuggestionIconWrap, { backgroundColor: `${currentPhase.color}20` }]}>
                   <PhaseIcon icon={currentPhase.icon} iconSet={currentPhase.iconSet} color={currentPhase.color} size={18} />
@@ -814,13 +814,13 @@ export default function TrackerScreen() {
                 <View style={styles.phaseSuggestionTextWrap}>
                   <Text style={styles.phaseSuggestionEyebrow}>
                     {wo
-                      ? `Bés ${cycleDay} · ${currentPhase.labelWo}`
+                      ? `Fan ${cycleDay} · ${currentPhase.labelWo}`
                       : `Jour ${cycleDay} · ${currentPhase.label}`}
                   </Text>
                   <Text style={styles.phaseSuggestionTip}>
                     {wo ? PHASE_SUGGESTIONS[currentPhase.id].tipWo : PHASE_SUGGESTIONS[currentPhase.id].tipFr}
                   </Text>
-                  <Text style={styles.phaseSuggestionLink}>{wo ? 'Xool jàngale bi →' : 'Lire l’article →'}</Text>
+                  <Text style={styles.phaseSuggestionLink}>{wo ? 'Jàng bind bi →' : 'Lire l’article →'}</Text>
                 </View>
               </Pressable>
             ) : null}
@@ -828,7 +828,7 @@ export default function TrackerScreen() {
             {isCycleConfigured && currentPhase && phaseArticles.length ? (
               <View style={[styles.phaseArticlesCard, discreteMode && styles.blurred]}>
                 <Text style={styles.phaseArticlesTitle}>
-                  {wo ? 'Ci sa waxtu cycle wii' : 'En fonction de ton cycle actuel'}
+                  {wo ? 'Ci ni sa weer nekke léegi' : 'En fonction de ton cycle actuel'}
                 </Text>
                 <HorizontalScroll itemMinWidth={150} gap={12}>
                   {phaseArticles.map((article) => (
@@ -866,7 +866,7 @@ export default function TrackerScreen() {
             {isCycleConfigured && currentPhase && PHASE_MICRO_TIPS[currentPhase.id] ? (
               <View style={[{ gap: 8 }, discreteMode && styles.blurred]}>
                 <Text style={styles.microTipsHeading}>
-                  {wo ? `Ngir waxtu wii : ${currentPhase.labelWo}` : `Pour cette phase : ${currentPhase.label}`}
+                  {wo ? `Ñeel jamono jii : ${currentPhase.labelWo}` : `Pour cette phase : ${currentPhase.label}`}
                 </Text>
                 <HorizontalScroll itemMinWidth={92} gap={10}>
                   {PHASE_MICRO_TIPS[currentPhase.id].map((tip, index) => (
@@ -889,10 +889,10 @@ export default function TrackerScreen() {
                   <Feather name="calendar" size={20} color={BASE.copper} />
                 </View>
                 <View style={styles.promptTextWrap}>
-                  <Text style={styles.promptTitle}>{wo ? 'Waajal sa cycle' : 'Configure ton cycle'}</Text>
+                  <Text style={styles.promptTitle}>{wo ? 'Tëral sa weer' : 'Configure ton cycle'}</Text>
                   <Text style={styles.promptDesc}>
                     {wo
-                      ? 'Won bésu sa règles yu mujj ngir suivi bu jëm ci yow.'
+                      ? 'Joxe bésu sa weer wu mujj ngir toppatoo bu dëppoo ak yaw.'
                       : soft('Indique la date de tes dernières règles pour un suivi personnalisé.')}
                   </Text>
                 </View>
@@ -904,7 +904,7 @@ export default function TrackerScreen() {
                     setShowPeriodModal(true);
                   }}
                 >
-                  <Text style={styles.promptButtonText}>{wo ? 'Tannal' : 'Choisir'}</Text>
+                  <Text style={styles.promptButtonText}>{wo ? 'Tànnal' : 'Choisir'}</Text>
                 </Pressable>
               </View>
             ) : null}
@@ -918,7 +918,7 @@ export default function TrackerScreen() {
                     hitSlop={5}
                     onPress={() => setViewMonth((prev) => new Date(prev.getFullYear(), prev.getMonth() - 1, 1))}
                     accessibilityRole="button"
-                    accessibilityLabel={wo ? 'Weer bu weesu' : 'Mois précédent'}
+                    accessibilityLabel={wo ? 'Weer wi weesu' : 'Mois précédent'}
                   >
                     <Feather name="chevron-left" size={18} color={BASE.deepGreen} />
                   </Pressable>
@@ -927,7 +927,7 @@ export default function TrackerScreen() {
                     hitSlop={5}
                     onPress={() => setViewMonth((prev) => new Date(prev.getFullYear(), prev.getMonth() + 1, 1))}
                     accessibilityRole="button"
-                    accessibilityLabel={wo ? 'Weer bu ëllëg' : 'Mois suivant'}
+                    accessibilityLabel={wo ? 'Weer wi ci topp' : 'Mois suivant'}
                   >
                     <Feather name="chevron-right" size={18} color={BASE.deepGreen} />
                   </Pressable>
@@ -1013,7 +1013,7 @@ export default function TrackerScreen() {
               </View>
               <Text style={styles.calendarHint}>
                 {wo
-                  ? 'Bësal benn bés ngir won walla wàññi bés yu règles.'
+                  ? 'Bës ci ab bés ngir wone walla dindi bési weer.'
                   : soft('Touche un jour pour le marquer (ou le retirer) comme jour de règles.')}
               </Text>
               {isCycleConfigured && predictedOvulationDateKey ? (
@@ -1030,13 +1030,13 @@ export default function TrackerScreen() {
 
             {cycleStats ? (
               <View style={[styles.card, discreteMode && styles.blurred]}>
-                <Text style={styles.cardTitle}>{wo ? 'Résumé bu sa cycle' : 'Résumé de ton cycle'}</Text>
+                <Text style={styles.cardTitle}>{wo ? 'Gàttal bu sa weer' : 'Résumé de ton cycle'}</Text>
                 <View style={styles.statsList}>
                   <View style={styles.statsRow}>
-                    <Text style={styles.statsLabel}>{wo ? 'Diirub règles yu mujj' : soft('Durée des dernières règles')}</Text>
+                    <Text style={styles.statsLabel}>{wo ? 'Diirub weer wu mujj wi' : soft('Durée des dernières règles')}</Text>
                     <View style={styles.statsValueWrap}>
                       <Text style={styles.statsValue}>
-                        {wo ? `${cycleStats.lastPeriodLength} bés` : `${cycleStats.lastPeriodLength} jours`}
+                        {wo ? `${cycleStats.lastPeriodLength} fan` : `${cycleStats.lastPeriodLength} jours`}
                       </Text>
                       <View
                         style={[
@@ -1049,7 +1049,7 @@ export default function TrackerScreen() {
                         <Text style={styles.statsBadgeText}>
                           {cycleStats.lastPeriodLength >= 2 && cycleStats.lastPeriodLength <= 8
                             ? wo
-                              ? 'BU YEM'
+                              ? 'NI MU WARE'
                               : 'NORMAL'
                             : wo
                               ? 'XOOL KO'
@@ -1061,10 +1061,10 @@ export default function TrackerScreen() {
 
                   {cycleStats.lastCycleLength !== null ? (
                     <View style={styles.statsRow}>
-                      <Text style={styles.statsLabel}>{wo ? 'Diirub cycle bu mujj' : 'Durée du dernier cycle'}</Text>
+                      <Text style={styles.statsLabel}>{wo ? 'Diirub cycle bu mujj bi' : 'Durée du dernier cycle'}</Text>
                       <View style={styles.statsValueWrap}>
                         <Text style={styles.statsValue}>
-                          {wo ? `${cycleStats.lastCycleLength} bés` : `${cycleStats.lastCycleLength} jours`}
+                          {wo ? `${cycleStats.lastCycleLength} fan` : `${cycleStats.lastCycleLength} jours`}
                         </Text>
                         <View
                           style={[
@@ -1088,10 +1088,10 @@ export default function TrackerScreen() {
 
                   {cycleStats.cycleVariation !== null ? (
                     <View style={styles.statsRow}>
-                      <Text style={styles.statsLabel}>{wo ? 'Xewaate' : 'Régularité'}</Text>
+                      <Text style={styles.statsLabel}>{wo ? 'Ndoxalin' : 'Régularité'}</Text>
                       <View style={styles.statsValueWrap}>
                         <Text style={styles.statsValue}>
-                          {wo ? `+/- ${cycleStats.cycleVariation} bés` : `+/- ${cycleStats.cycleVariation} jours`}
+                          {wo ? `+/- ${cycleStats.cycleVariation} fan` : `+/- ${cycleStats.cycleVariation} jours`}
                         </Text>
                         <View
                           style={[
@@ -1102,10 +1102,10 @@ export default function TrackerScreen() {
                           <Text style={styles.statsBadgeText}>
                             {cycleStats.cycleVariation <= 7
                               ? wo
-                                ? 'DAFA SAX'
+                                ? 'DAFAY TOPPANTE'
                                 : 'RÉGULIER'
                               : wo
-                                ? 'SAXUL'
+                                ? 'TOPPANTEWUL'
                                 : 'IRRÉGULIER'}
                           </Text>
                         </View>
@@ -1114,7 +1114,7 @@ export default function TrackerScreen() {
                   ) : (
                     <Text style={styles.statsHint}>
                       {wo
-                        ? 'Bindal ay règles yu ëpp ngir xam régularité bu sa cycle.'
+                        ? 'Bindaatal ay weer ngir xam ndax sa weer dafay toppante.'
                         : 'Enregistre encore quelques cycles pour connaître ta régularité.'}
                     </Text>
                   )}
@@ -1124,7 +1124,7 @@ export default function TrackerScreen() {
 
             {isCycleConfigured && upcomingPhases.length > 0 ? (
               <View style={{ gap: 10 }}>
-                <Text style={styles.sectionHeading}>{wo ? 'Say jamono yiy ñëw' : 'Tes prochaines phases'}</Text>
+                <Text style={styles.sectionHeading}>{wo ? 'Say jamono yi ci topp' : 'Tes prochaines phases'}</Text>
                 <View style={[styles.card, discreteMode && styles.blurred]}>
                   {upcomingPhases.map((entry, index) => (
                     <View
@@ -1135,7 +1135,7 @@ export default function TrackerScreen() {
                       <View style={{ flex: 1 }}>
                         <Text style={styles.timelineLabel}>
                           {wo ? entry.phase.labelWo : entry.phase.label}
-                          {entry.isCurrent ? (wo ? ' · Tey' : ' · En cours') : entry.isPast ? (wo ? ' · Jeex' : ' · Passée') : ''}
+                          {entry.isCurrent ? (wo ? ' · Léegi' : ' · En cours') : entry.isPast ? (wo ? ' · Weesu na' : ' · Passée') : ''}
                         </Text>
                         <Text style={styles.timelineDates}>
                           {formatShortDate(entry.start)} – {formatShortDate(entry.end)}
@@ -1148,7 +1148,7 @@ export default function TrackerScreen() {
                       <Feather name="calendar" size={14} color={BASE.terracotta} />
                       <Text style={styles.timelineNextText}>
                         {wo
-                          ? `Règles yu ñëw : ${formatShortDate(nextPeriodDate)}`
+                          ? `Weer wi ci topp : ${formatShortDate(nextPeriodDate)}`
                           : soft(`Prochaines règles prévues : ${formatShortDate(nextPeriodDate)}`)}
                       </Text>
                     </View>
@@ -1158,7 +1158,7 @@ export default function TrackerScreen() {
             ) : null}
 
             <View style={{ gap: 10 }}>
-              <Text style={styles.sectionHeading}>{wo ? 'Waxtu yu sa cycle' : 'Les saisons de ton cycle'}</Text>
+              <Text style={styles.sectionHeading}>{wo ? 'Jamono yu sa weer' : 'Les saisons de ton cycle'}</Text>
               <HorizontalScroll itemMinWidth={230} gap={12}>
                 {CYCLE_PHASES.map((phase) => (
                   <View key={phase.id} style={styles.phaseCard}>
@@ -1177,7 +1177,7 @@ export default function TrackerScreen() {
 
         {view === 'journal' ? (
           <View style={[styles.card, discreteMode && styles.blurred]}>
-            <Text style={styles.cardTitle}>{wo ? 'Journal bés bi' : 'Journal du jour'}</Text>
+            <Text style={styles.cardTitle}>{wo ? 'Téere-bésu tey' : 'Journal du jour'}</Text>
 
             <View style={styles.journalDayRow}>
               {weekPills.map((d) => {
@@ -1205,7 +1205,7 @@ export default function TrackerScreen() {
             </View>
             <Text style={styles.dateLabel}>{selectedDateKey}</Text>
 
-            <Text style={styles.sectionTitle}>{wo ? 'Nekkin' : 'Humeur'}</Text>
+            <Text style={styles.sectionTitle}>{wo ? 'Sa nekkin' : 'Humeur'}</Text>
             <View style={styles.moodRow} accessibilityRole="radiogroup">
               {MOODS.map((m) => (
                 <Pressable
@@ -1221,7 +1221,7 @@ export default function TrackerScreen() {
               ))}
             </View>
 
-            <Text style={styles.sectionTitle}>{wo ? 'Sang bi' : 'Flux'}</Text>
+            <Text style={styles.sectionTitle}>{wo ? 'Deret bi' : 'Flux'}</Text>
             <View style={styles.flowRow} accessibilityRole="radiogroup">
               {FLOW.map((f) => (
                 <Pressable
@@ -1238,7 +1238,7 @@ export default function TrackerScreen() {
 
             <Pressable style={styles.primaryBtn} onPress={saveJournal}>
               <Feather name="check" size={16} color="#fff" />
-              <Text style={styles.primaryText}>{wo ? 'Wéy ci symptômes yi' : 'Continuer vers symptômes'}</Text>
+              <Text style={styles.primaryText}>{wo ? 'Wéy ci màndarga yi' : 'Continuer vers symptômes'}</Text>
             </Pressable>
           </View>
         ) : null}
@@ -1248,7 +1248,7 @@ export default function TrackerScreen() {
             <Text style={styles.cardTitle}>{wo ? 'Suivi contraception' : 'Suivi contraception'}</Text>
             <Text style={styles.cardLine}>
               {wo
-                ? 'Ndax dangay jëfandikoo benn moyen contraception ? Dinaa la dimbali ngir topp ko.'
+                ? 'Ndax dangay jëfandikoo ab doxalinu fagaru ëmb ? Mën nañu la dimbali ngir bañ koo fàtte.'
                 : "Utilises-tu un moyen de contraception ? On peut t'aider à ne pas l'oublier."}
             </Text>
             <Pressable
@@ -1259,7 +1259,7 @@ export default function TrackerScreen() {
               }}
             >
               <Feather name="check" size={16} color="#fff" />
-              <Text style={styles.primaryText}>{wo ? 'Waaw, konfigureel' : 'Oui, configurer mon suivi'}</Text>
+              <Text style={styles.primaryText}>{wo ? 'Waaw, tëral sama toppatoo' : 'Oui, configurer mon suivi'}</Text>
             </Pressable>
             <Pressable
               style={styles.ghostBtn}
@@ -1268,7 +1268,7 @@ export default function TrackerScreen() {
                 updateCycleData({ contraceptionDeclined: true });
               }}
             >
-              <Text style={styles.ghostText}>{wo ? 'Déet, bul ma laaj' : "Non, ça ne me concerne pas"}</Text>
+              <Text style={styles.ghostText}>{wo ? 'Déedéet, jëmul ci man' : "Non, ça ne me concerne pas"}</Text>
             </Pressable>
           </View>
         ) : null}
@@ -1278,18 +1278,18 @@ export default function TrackerScreen() {
             <Text style={styles.cardTitle}>{wo ? 'Baax na' : 'C’est noté'}</Text>
             <Text style={styles.cardLine}>
               {wo
-                ? 'Dinañu la bàyyi ak suivi contraception bi. Mën nga ko ubbi bu nekk.'
+                ? 'Toppatoo fagaru ëmb taxaw na ci yaw. Mën nga ko doxal saa su la neexee.'
                 : 'Pas de suivi contraception pour toi. Tu peux l’activer quand tu veux.'}
             </Text>
             <Pressable style={styles.ghostBtn} onPress={() => updateCycleData({ contraceptionDeclined: false })}>
-              <Text style={styles.ghostText}>{wo ? 'Soppi sama xalaat' : 'J’ai changé d’avis'}</Text>
+              <Text style={styles.ghostText}>{wo ? 'Soppi naa sama xalaat' : 'J’ai changé d’avis'}</Text>
             </Pressable>
           </View>
         ) : null}
 
         {view === 'pilule' && (userProfile.contraceptionActive || cd.pillTracking) && !userProfile.contraceptionMethod ? (
           <View style={[styles.card, discreteMode && styles.blurred]}>
-            <Text style={styles.cardTitle}>{wo ? 'Ban moyen nga jëfandikoo ?' : 'Quel moyen utilises-tu ?'}</Text>
+            <Text style={styles.cardTitle}>{wo ? 'Ban doxalin ngay jëfandikoo ?' : 'Quel moyen utilises-tu ?'}</Text>
             <View style={styles.chipsWrap}>
               {CONTRACEPTION_METHODS.map((item) => (
                 <Pressable
@@ -1307,12 +1307,12 @@ export default function TrackerScreen() {
         {view === 'pilule' && (userProfile.contraceptionActive || cd.pillTracking) && userProfile.contraceptionMethod === 'pilule' ? (
           <View style={[styles.card, discreteMode && styles.blurred]}>
             <View style={styles.cardTitleRow}>
-              <Text style={styles.cardTitle}>{wo ? 'Topp pilule bi' : 'Suivi pilule'}</Text>
+              <Text style={styles.cardTitle}>{wo ? 'Toppatoo pilule' : 'Suivi pilule'}</Text>
               <Pressable onPress={() => updateUserProfile({ contraceptionMethod: '' })}>
                 <Text style={styles.changeMethodText}>{wo ? 'Soppi' : 'Changer'}</Text>
               </Pressable>
             </View>
-            <Text style={styles.cardLine}>{wo ? 'Bés yu sax' : 'Série actuelle'}: {pillStreak}</Text>
+            <Text style={styles.cardLine}>{wo ? 'Fan yi toppante léegi' : 'Série actuelle'}: {pillStreak}</Text>
 
             <Pressable
               style={styles.todayPill}
@@ -1323,8 +1323,8 @@ export default function TrackerScreen() {
               <Feather name={cd.pillLogs?.[toDateKey(today)]?.taken ? 'check-circle' : 'circle'} size={20} color={BASE.deepGreen} />
               <Text style={styles.todayPillText}>
                 {cd.pillLogs?.[toDateKey(today)]?.taken
-                  ? (wo ? 'Pilule jël na tey' : 'Pilule prise aujourd\'hui')
-                  : (wo ? 'Firmal pilule bi jël' : 'Marquer pilule prise')}
+                  ? (wo ? 'Jël naa pilule tey' : 'Pilule prise aujourd\'hui')
+                  : (wo ? 'Màndargal ne jël naa pilule' : 'Marquer pilule prise')}
               </Text>
             </Pressable>
 
@@ -1356,7 +1356,7 @@ export default function TrackerScreen() {
         userProfile.contraceptionMethod !== 'pilule' ? (
           <View style={[styles.card, discreteMode && styles.blurred]}>
             <View style={styles.cardTitleRow}>
-              <Text style={styles.cardTitle}>{wo ? 'Sa methode' : 'Ta méthode'}</Text>
+              <Text style={styles.cardTitle}>{wo ? 'Sa méthode' : 'Ta méthode'}</Text>
               <Pressable onPress={() => updateUserProfile({ contraceptionMethod: '' })}>
                 <Text style={styles.changeMethodText}>{wo ? 'Soppi' : 'Changer'}</Text>
               </Pressable>
@@ -1377,7 +1377,7 @@ export default function TrackerScreen() {
             onPress={() => router.push(`/${methodContentArticle.id}` as never)}
           >
             <View style={styles.cardTitleRow}>
-              <Text style={styles.cardTitle}>{wo ? 'Jáng ci sa methode' : 'À lire sur ta méthode'}</Text>
+              <Text style={styles.cardTitle}>{wo ? 'Lu ngay jàng ci sa doxalin' : 'À lire sur ta méthode'}</Text>
               <Feather name="arrow-right" size={18} color={BASE.copper} />
             </View>
             <Text style={styles.cardLine}>{wo ? methodContentArticle.titleWo : methodContentArticle.title}</Text>
@@ -1395,7 +1395,7 @@ export default function TrackerScreen() {
             style={[styles.card, discreteMode && styles.blurred]}
             onPress={() => setMethodMythRevealed(true)}
           >
-            <Text style={styles.cardTitle}>{wo ? 'Dëgg walla njaaxum ?' : 'Vrai ou faux ?'}</Text>
+            <Text style={styles.cardTitle}>{wo ? 'Dëgg walla fen ?' : 'Vrai ou faux ?'}</Text>
             <Text style={styles.cardLine}>
               {wo ? methodContentMyth.statementWo : methodContentMyth.statementFr}
             </Text>
@@ -1411,14 +1411,14 @@ export default function TrackerScreen() {
                 >
                   {methodContentMyth.verdict === 'realite'
                     ? (wo ? 'DËGG' : 'RÉALITÉ')
-                    : (wo ? 'NJAAXUM' : 'MYTHE')}
+                    : (wo ? 'WAXI NIT' : 'MYTHE')}
                 </Text>
                 <Text style={styles.methodNote}>
                   {wo ? methodContentMyth.explanationWo : methodContentMyth.explanationFr}
                 </Text>
               </>
             ) : (
-              <Text style={styles.changeMethodText}>{wo ? 'Bëjjal ngir xam' : 'Toucher pour révéler'}</Text>
+              <Text style={styles.changeMethodText}>{wo ? 'Laal ngir wone' : 'Toucher pour révéler'}</Text>
             )}
           </Pressable>
         ) : null}
@@ -1445,7 +1445,7 @@ export default function TrackerScreen() {
         <View style={styles.modalBg}>
           <View style={styles.periodCard}>
             <Text style={styles.cardTitle}>
-              {wo ? 'Bésu tàmbali sa règles yu mujj' : soft('Date de début de tes dernières règles')}
+              {wo ? 'Bés bi sa weer wu mujj tàmbali' : soft('Date de début de tes dernières règles')}
             </Text>
             <View style={styles.monthPickerHeader}>
               <Pressable
@@ -1457,7 +1457,7 @@ export default function TrackerScreen() {
                   )
                 }
                 accessibilityRole="button"
-                accessibilityLabel={wo ? 'Weer bu weesu' : 'Mois précédent'}
+                accessibilityLabel={wo ? 'Weer wi weesu' : 'Mois précédent'}
               >
                 <Feather name="chevron-left" size={18} color={BASE.deepGreen} />
               </Pressable>
@@ -1471,7 +1471,7 @@ export default function TrackerScreen() {
                   )
                 }
                 accessibilityRole="button"
-                accessibilityLabel={wo ? 'Weer bu ëllëg' : 'Mois suivant'}
+                accessibilityLabel={wo ? 'Weer wi ci topp' : 'Mois suivant'}
               >
                 <Feather name="chevron-right" size={18} color={BASE.deepGreen} />
               </Pressable>
@@ -1536,7 +1536,7 @@ export default function TrackerScreen() {
               <Text style={styles.primaryText}>{wo ? 'Denc bés bii' : 'Enregistrer cette date'}</Text>
             </Pressable>
             <Pressable style={styles.ghostBtn} onPress={() => setShowPeriodModal(false)}>
-              <Text style={styles.ghostText}>{wo ? 'Bàyyi' : 'Annuler'}</Text>
+              <Text style={styles.ghostText}>{wo ? 'Neenal' : 'Annuler'}</Text>
             </Pressable>
           </View>
         </View>

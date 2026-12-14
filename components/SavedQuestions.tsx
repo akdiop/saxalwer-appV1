@@ -61,16 +61,16 @@ export default function SavedQuestions({
             setNewQuestion((prev) => (prev.trim() ? `${prev.trim()} ${transcription}` : transcription));
           } else {
             notify(
-              wo ? 'Mënula transcrire' : 'Transcription impossible',
+              wo ? 'Mënunu ko bind' : 'Transcription impossible',
               wo
-                ? "Mënuma transcrire sa baat yi (rezo?). Mën nga jéema beneen yoon walla bind sa laaj."
+                ? "Mënuma bind li nga wax (réseau bi ?). Mën nga jéemaat walla bind sa laaj."
                 : "Je n'ai pas pu transcrire l'audio (réseau ?). Tu peux réessayer ou écrire ta question."
             );
           }
         }
       } catch {
         setIsTranscribing(false);
-        notify(wo ? 'Baat' : 'Audio', wo ? 'Am na problem ci enregistrement bi.' : "Problème avec l'enregistrement.");
+        notify(wo ? 'Kàddu' : 'Audio', wo ? 'Am na jafe-jafe ci dencal kàddu gi.' : "Problème avec l'enregistrement.");
       }
       return;
     }
@@ -79,8 +79,8 @@ export default function SavedQuestions({
       const permission = await Audio.requestPermissionsAsync();
       if (!permission.granted) {
         notify(
-          wo ? 'Mikoro' : 'Micro',
-          wo ? "Dafa soxla mikoro bi ngir wax sa laaj." : "L'accès au micro est nécessaire pour dicter ta question."
+          wo ? 'Micro' : 'Micro',
+          wo ? "Soxla nañu micro bi ngir nga wax sa laaj." : "L'accès au micro est nécessaire pour dicter ta question."
         );
         return;
       }
@@ -91,7 +91,7 @@ export default function SavedQuestions({
       recordingRef.current = recording;
       setIsRecording(true);
     } catch {
-      notify(wo ? 'Baat' : 'Audio', wo ? "Mënula tambali enregistrement bi ci appareil bi." : "Impossible de démarrer l'enregistrement sur cet appareil.");
+      notify(wo ? 'Kàddu' : 'Audio', wo ? "Mënunu tàmbali dencal kàddu gi ci telefon bii." : "Impossible de démarrer l'enregistrement sur cet appareil.");
     }
   };
 
@@ -103,7 +103,7 @@ export default function SavedQuestions({
     if (!newQuestion.trim()) {
       notify(
         wo ? 'Laaj bu amul' : 'Question vide',
-        wo ? 'Bindal benn laaj' : 'Veuillez entrer une question'
+        wo ? 'Bindal ab laaj' : 'Veuillez entrer une question'
       );
       return;
     }
@@ -111,13 +111,13 @@ export default function SavedQuestions({
     await addQuestion(newQuestion.trim(), topicTitle, topicId);
     setNewQuestion('');
     setIsAddingQuestion(false);
-    notify(wo ? 'Baax na' : 'Succès', wo ? 'Laaj bi denc na' : 'Question enregistrée');
+    notify(wo ? 'Baax na' : 'Succès', wo ? 'Laaj bi denc nañu ko' : 'Question enregistrée');
   };
 
   const handleDeleteQuestion = async (id: string) => {
     const confirmed = await confirmAction({
       title: wo ? 'Far' : 'Supprimer',
-      message: wo ? 'Xam nga ne?' : 'Êtes-vous sûr ?',
+      message: wo ? 'Ndax wóor na la ?' : 'Êtes-vous sûr ?',
       confirmLabel: wo ? 'Far' : 'Supprimer',
       destructive: true,
     });
@@ -156,7 +156,7 @@ export default function SavedQuestions({
     <View style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.title}>
-          {wo ? `Sama laaj yi (${topicQuestions.length})` : `Mes questions (${topicQuestions.length})`}
+          {wo ? `Samay laaj (${topicQuestions.length})` : `Mes questions (${topicQuestions.length})`}
         </Text>
         <TouchableOpacity onPress={() => setIsAddingQuestion(true)}>
           <MaterialCommunityIcons
@@ -176,7 +176,7 @@ export default function SavedQuestions({
           />
           <Text style={styles.emptyText}>
             {wo
-              ? `Laaj bu bindaguleen ci ${topicTitle.toLowerCase()}`
+              ? `Amul benn laaj bu ñu denc ci ${topicTitle.toLowerCase()}`
               : `Aucune question enregistrée pour ${topicTitle.toLowerCase()}`}
           </Text>
         </View>
@@ -193,7 +193,7 @@ export default function SavedQuestions({
         <View style={styles.overlay}>
           <View style={styles.modal}>
             <View style={styles.modalHeader}>
-              <Text style={styles.modalTitle}>{wo ? 'Yokk benn laaj' : 'Ajouter une question'}</Text>
+              <Text style={styles.modalTitle}>{wo ? 'Yokk ab laaj' : 'Ajouter une question'}</Text>
               <TouchableOpacity
                 onPress={() => setIsAddingQuestion(false)}
                 accessibilityRole="button"
@@ -215,7 +215,7 @@ export default function SavedQuestions({
               onChangeText={setNewQuestion}
               multiline
               maxLength={200}
-              accessibilityLabel={wo ? 'Barab bi bind sa laaj' : 'Champ pour écrire ta question'}
+              accessibilityLabel={wo ? 'Fi ngay bind sa laaj' : 'Champ pour écrire ta question'}
             />
 
             <TouchableOpacity
@@ -223,7 +223,7 @@ export default function SavedQuestions({
               onPress={toggleDictation}
               disabled={isTranscribing}
               accessibilityRole="button"
-              accessibilityLabel={isRecording ? (wo ? 'Ba dictée bi' : 'Arrêter la dictée') : (wo ? 'Wax sa laaj' : 'Dicter ma question')}
+              accessibilityLabel={isRecording ? (wo ? 'Taxawal wax bi' : 'Arrêter la dictée') : (wo ? 'Wax sama laaj' : 'Dicter ma question')}
             >
               <MaterialCommunityIcons
                 name={isRecording ? 'stop-circle' : 'microphone'}
@@ -232,10 +232,10 @@ export default function SavedQuestions({
               />
               <Text style={[styles.dictationText, isRecording && styles.dictationTextActive]}>
                 {isTranscribing
-                  ? (wo ? 'Transcription ap dox...' : 'Transcription en cours...')
+                  ? (wo ? 'Mu ngi koy bind...' : 'Transcription en cours...')
                   : isRecording
-                    ? (wo ? "Parceel na — transcrire" : "J'ai fini — transcrire")
-                    : (wo ? 'Wax sa laaj ci baat' : 'Dicter ma question à voix haute')}
+                    ? (wo ? "Noppi naa : bind ko" : "J'ai fini — transcrire")
+                    : (wo ? 'Wax sama laaj ci kàddu' : 'Dicter ma question à voix haute')}
               </Text>
             </TouchableOpacity>
 
@@ -244,7 +244,7 @@ export default function SavedQuestions({
                 style={styles.buttonSecondary}
                 onPress={() => setIsAddingQuestion(false)}
               >
-                <Text style={styles.buttonSecondaryText}>{wo ? 'Bàyyi' : 'Annuler'}</Text>
+                <Text style={styles.buttonSecondaryText}>{wo ? 'Neenal' : 'Annuler'}</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 style={styles.buttonPrimary}

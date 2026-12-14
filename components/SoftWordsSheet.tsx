@@ -19,10 +19,10 @@ export default function SoftWordsSheet({ open, onClose, wo }: Props) {
       <Pressable style={styles.backdrop} onPress={onClose} accessibilityLabel={wo ? 'Tëj' : 'Fermer'} />
       <View style={styles.sheet}>
         <View style={styles.handle} />
-        <Text style={styles.title}>{wo ? 'Baat yu woyof' : 'Mots doux'}</Text>
+        <Text style={styles.title}>{wo ? 'Baat yu lewet' : 'Mots doux'}</Text>
         <Text style={styles.subtitle}>
           {wo
-            ? 'Ci français, app bi dina wax ak baat bi nga tànn. Wolof bi du soppiku léegi.'
+            ? 'Ci faranse, app bi day jëfandikoo baat bi nga tànn ngir « règles », ak baat yu gën a lewet ngir mbir yu nëbbu. Yégle yu jamp yi dañuy jëfandikoo baat yu dëggu yi. (Ci wolof, du soppiku ba léegi.)'
             : 'L’app emploie l’expression de ton choix à la place de « règles », et des mots plus doux pour l’intime. Les alertes gardent les vrais mots.'}
         </Text>
         <ScrollView style={{ maxHeight: 420 }} contentContainerStyle={{ gap: 8 }}>

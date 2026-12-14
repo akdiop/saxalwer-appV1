@@ -24,9 +24,9 @@ export default function JeuxScreen() {
 			icon: 'help-circle' as const,
 			color: colors.terracotta,
 			titleFr: 'Mythe ou réalité',
-			titleWo: 'Njaaxum walla dëgg',
+			titleWo: 'Gëm-gëm walla dëgg',
 			descFr: 'Démêle les idées reçues, thème par thème.',
-			descWo: 'Firi xalaat yu bon yi, sujet ci sujet.',
+			descWo: 'Leeral waxi nit yi, mbir ak mbir.',
 			progress: mythsAnswered.length,
 			total: MYTHS_REALITIES.length,
 		},
@@ -36,9 +36,9 @@ export default function JeuxScreen() {
 			icon: 'book-open' as const,
 			color: colors.deepGreen,
 			titleFr: 'Devine le mot',
-			titleWo: 'Xam baat yi',
+			titleWo: 'Feddli baat bi',
 			descFr: 'Associe chaque mot médical à sa définition simple.',
-			descWo: 'Boole baat yu doktoor yi ak seen firnde bu woyof.',
+			descWo: 'Boole baat bu nekk bu fajkat yi ak firi gu yomb.',
 			progress: glossaryGameAnswered.length,
 			total: Object.keys(GLOSSARY).length,
 		},
@@ -48,9 +48,9 @@ export default function JeuxScreen() {
 			icon: 'users' as const,
 			color: colors.copper,
 			titleFr: 'Que ferais-tu ?',
-			titleWo: 'Lu ngay def ?',
+			titleWo: 'Lan ngay def ?',
 			descFr: 'Des situations réelles, sans jugement, pour te préparer.',
-			descWo: 'Xew-xew yu dëgg, bu dul àtte, ngir waajal sa bopp.',
+			descWo: 'Mbir yu dëgg, te kenn du la àtte, ngir waajal sa bopp.',
 			progress: scenariosAnswered.length,
 			total: SCENARIOS.length,
 		},
@@ -60,9 +60,9 @@ export default function JeuxScreen() {
 			icon: 'activity' as const,
 			color: colors.gold,
 			titleFr: 'Le bon réflexe',
-			titleWo: 'Jëfin bu jub',
+			titleWo: 'Jëf ju jub',
 			descFr: 'Normal, à surveiller ou consulter vite : entraîne ton instinct.',
-			descWo: 'Normal, xool ko walla dem gaaw : xóotal sa xalaat.',
+			descWo: 'Lu ni mu ware, xool ko walla seetal doktoor ci saa si : tàggatal sa xel.',
 			progress: symptomReflexAnswered.length,
 			total: SYMPTOM_REFLEX_CARDS.length,
 		},
@@ -71,10 +71,10 @@ export default function JeuxScreen() {
 	return (
 		<SafeAreaView style={styles.safeArea}>
 			<ScrollView contentContainerStyle={styles.content}>
-				<ScreenHeader title={wo ? 'Fell yi' : 'Jeux'} />
+				<ScreenHeader title={wo ? 'Fowukaay (jeux)' : 'Jeux'} />
 				<Text style={styles.subtitle}>
 					{wo
-						? 'Jàng ci lu neex, ci sa yoon.'
+						? 'Jàng ci lu neex, ci sa ndànk.'
 						: "Apprendre en s'amusant, à ton rythme."}
 				</Text>
 
@@ -82,9 +82,9 @@ export default function JeuxScreen() {
 					<Feather name="award" size={18} color={colors.gold} />
 					<View style={{ flex: 1 }}>
 						<Text style={styles.scoreBannerText}>
-							{wo ? `${knowledgeScore} point xam-xam ci lépp` : `${knowledgeScore} points de connaissance au total`}
+							{wo ? `${knowledgeScore} poñu xam-xam ci lépp` : `${knowledgeScore} points de connaissance au total`}
 						</Text>
-						<Text style={styles.scoreBannerLink}>{wo ? 'Xool sa chance ci bant bu ñuy defe' : 'Voir mes chances au tirage au sort'}</Text>
+						<Text style={styles.scoreBannerLink}>{wo ? 'Xool say jot ci tegu bi' : 'Voir mes chances au tirage au sort'}</Text>
 					</View>
 					<Feather name="chevron-right" size={18} color={`${colors.cocoa}55`} />
 				</Pressable>

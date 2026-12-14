@@ -160,7 +160,7 @@ export function SymptomLogger({
               </View>
             ))}
             <Text style={styles.tipConsultText}>
-              <Text style={styles.tipConsultLabel}>{wo ? "Kañ laa war a dem ci fajkat : " : "Quand consulter : "}</Text>
+              <Text style={styles.tipConsultLabel}>{wo ? "Kañ la war a seeti doktoor : " : "Quand consulter : "}</Text>
               {wo ? tip.consultWo : tip.consultFr}
             </Text>
             <View style={styles.intensityRow}>
@@ -189,7 +189,7 @@ export function SymptomLogger({
           <>
             <Text style={styles.tipText}>{wo ? hint.wo : hint.fr}</Text>
             <Pressable onPress={() => router.push(`/${hint.articleId}` as never)} accessibilityRole="link">
-              <Text style={styles.hintLink}>{wo ? "Jàng jàngale bi →" : "Lire l’article →"}</Text>
+              <Text style={styles.hintLink}>{wo ? "Jàng article bi →" : "Lire l’article →"}</Text>
             </Pressable>
           </>
         ) : null}
@@ -217,10 +217,10 @@ export function SymptomLogger({
         <TextInput
           value={query}
           onChangeText={setQuery}
-          placeholder={wo ? "Seet" : "Rechercher"}
+          placeholder={wo ? "Wut" : "Rechercher"}
           placeholderTextColor={`${C.cacao}88`}
           style={styles.searchInput}
-          accessibilityLabel={wo ? "Seet" : "Rechercher"}
+          accessibilityLabel={wo ? "Wut" : "Rechercher"}
         />
         {query ? (
           <Pressable onPress={() => setQuery("")} accessibilityLabel={wo ? "Far" : "Effacer"} hitSlop={8}>
@@ -280,7 +280,7 @@ export function SymptomLogger({
           <TextInput
             value={notes}
             onChangeText={setNotes}
-            placeholder={wo ? "Naka nga yëge sa bopp tey ?" : "Comment te sens-tu aujourd'hui ?"}
+            placeholder={wo ? "Naka nga def tey ?" : "Comment te sens-tu aujourd'hui ?"}
             placeholderTextColor={`${C.deepGreen}66`}
             multiline
             style={styles.notesInput}
@@ -289,7 +289,7 @@ export function SymptomLogger({
 
         <Text style={styles.reassurance}>
           {wo
-            ? "Sa xibaar yépp dañu nekk ci sutura ci sa téléphone."
+            ? "Say xibaar ci sutura lañuy des, ci sa telefon."
             : "Tes données restent privées, sur ton téléphone."}
         </Text>
       </ScrollView>

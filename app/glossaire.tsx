@@ -188,7 +188,7 @@ function SuggestTermCard({
         <Text style={styles.suggestTitle}>{wo ? 'Jërëjëf !' : 'Merci !'}</Text>
         <Text style={styles.suggestText}>
           {wo
-            ? 'Sa baat bi jot na nu. Dinañu ko seetaat te yokk ko ci glossaire bi.'
+            ? 'Jot nañu sa sumb. Dinañu ko jàngaat, door koo yokk ci glossaire bi.'
             : 'Ta proposition a bien été enregistrée. Elle sera relue puis ajoutée au glossaire.'}
         </Text>
         <Pressable onPress={() => setStatus('idle')} style={styles.suggestButton}>
@@ -203,11 +203,11 @@ function SuggestTermCard({
   return (
     <View style={styles.suggestCard}>
       <Text style={styles.suggestTitle}>
-        {wo ? 'Gisuloo benn baat ? Digal ko nu !' : 'Tu ne trouves pas un terme ? Propose-le !'}
+        {wo ? 'Gisuloo ab baat ? Digal nu ko !' : 'Tu ne trouves pas un terme ? Propose-le !'}
       </Text>
       <Text style={styles.suggestText}>
         {wo
-          ? 'Bindal baat bi nga bëggoon gis, dinañu ko yokk ci glossaire bi.'
+          ? 'Bindal baat bi nga ñàkk : dinañu ko jàngaat, door koo yokk ci glossaire bi ngir ñépp.'
           : 'Écris le mot qui te manque : il sera relu puis ajouté au glossaire pour toutes.'}
       </Text>
       <View style={styles.suggestRow}>
@@ -218,7 +218,7 @@ function SuggestTermCard({
           onSubmitEditing={handleSubmit}
           returnKeyType="send"
           maxLength={80}
-          placeholder={wo ? 'Baat bi...' : 'Le terme manquant...'}
+          placeholder={wo ? 'Baat bi ñàkk...' : 'Le terme manquant...'}
           placeholderTextColor="rgba(74,47,39,0.45)"
         />
         <Pressable
@@ -230,7 +230,7 @@ function SuggestTermCard({
           ]}
         >
           <Text style={styles.suggestButtonText}>
-            {status === 'sending' ? (wo ? 'Yónni...' : 'Envoi...') : wo ? 'Yónni' : 'Proposer'}
+            {status === 'sending' ? (wo ? 'Mu ngi dem...' : 'Envoi...') : wo ? 'Yónne' : 'Proposer'}
           </Text>
         </Pressable>
       </View>
@@ -353,23 +353,23 @@ export default function GlossaireScreen() {
           setActiveLetter(current);
         }}
       >
-        <ScreenHeader title={wo ? 'Baatuwaay yi' : 'Glossaire'} subtitle={wo ? 'Baat yu am solo, leeral' : 'Les mots utiles, expliqués'} />
+        <ScreenHeader title={wo ? 'Glossaire (baat yi)' : 'Glossaire'} subtitle={wo ? 'Baat yu am solo, ñu leeral leen' : 'Les mots utiles, expliqués'} />
         <Text style={styles.subtitle}>
           {wo
-            ? 'Dégg ay wax yu am solo ci santé sexuelle ak reproductive.'
+            ? 'Baat yu am solo, ñu leeral leen ci làkk wu gën a yomb te gën a dal.'
             : 'Les mots utiles, expliqués dans un langage plus simple et plus apaisé.'}
         </Text>
 
         <View style={styles.heroCard}>
-          <Text style={styles.heroEyebrow}>{wo ? 'Yoon ngir jàng' : 'Repères de lecture'}</Text>
+          <Text style={styles.heroEyebrow}>{wo ? 'Ngir jàng' : 'Repères de lecture'}</Text>
           <Text style={styles.heroTitle}>
             {wo
-              ? 'Xam sa baat yi ngir gëna dégg sa yaram'
+              ? 'Xam baat yi ngir gën a xam sa yaram'
               : 'Comprendre les termes pour mieux comprendre ton corps'}
           </Text>
           <Text style={styles.heroDescription}>
             {wo
-              ? 'Seet, filtre te jàngat waxi santé yu am solo. Benn baat, benn tekki bu leer.'
+              ? 'Wut ab baat, tànn ab mbir, te gis tekki bu leer, bu yomb te dëppoo ak sa dund.'
               : 'Cherche un mot, filtre par thème, puis retrouve une définition claire, sobre et adaptée à ton contexte.'}
           </Text>
         </View>
@@ -380,7 +380,7 @@ export default function GlossaireScreen() {
             value={query}
             onChangeText={setQuery}
             placeholder={
-              wo ? 'Seet term wala définition...' : 'Rechercher un terme ou une définition...'
+              wo ? 'Wut ab baat walla ab tekki...' : 'Rechercher un terme ou une définition...'
             }
             placeholderTextColor="rgba(74,47,39,0.45)"
           />
@@ -389,7 +389,7 @@ export default function GlossaireScreen() {
         {suggestedTerms.length > 0 ? (
           <View style={styles.suggestionsBlock}>
             <Text style={styles.sectionLabel}>
-              {wo ? 'Mën nga doon seet lii' : 'Suggestions proches'}
+              {wo ? 'Baat yu ci jege' : 'Suggestions proches'}
             </Text>
             <ScrollView
               horizontal
@@ -434,18 +434,18 @@ export default function GlossaireScreen() {
         </ScrollView>
 
         <SwSectionTitle style={styles.countTitle}>
-          {wo ? `${glossaryItems.length} waxi-kàddu` : `${glossaryItems.length} termes`}
+          {wo ? `${glossaryItems.length} baat` : `${glossaryItems.length} termes`}
         </SwSectionTitle>
 
         <View style={styles.list}>
           {glossaryItems.length === 0 ? (
             <View style={styles.emptyCard}>
               <Text style={styles.emptyTitle}>
-                {wo ? 'Amul dara ci seet bi' : 'Aucun terme trouvé'}
+                {wo ? 'Gisunu benn baat' : 'Aucun terme trouvé'}
               </Text>
               <Text style={styles.emptyText}>
                 {wo
-                  ? 'Jéemaat ak beneen wax walla soppi theme bi.'
+                  ? 'Jéemaat ak beneen baat walla nga yaatal mbir mi nga tànn.'
                   : 'Essaie un autre mot-clé ou élargis le thème choisi.'}
               </Text>
             </View>

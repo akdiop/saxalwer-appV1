@@ -34,7 +34,7 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
         headingWo: 'Amul consultation ak doktoor',
         body: "Les contenus disponibles sur SaxalWér ne constituent ni un diagnostic médical, ni une consultation médicale, ni une prescription médicale.\n\nLa plateforme ne remplace pas la consultation d'un médecin, d'une sage-femme ou d'une professionnelle de santé qualifiée. En cas de problème de santé, de symptôme inquiétant ou de situation d'urgence, l'utilisatrice doit consulter une structure de santé ou une professionnelle de santé.",
         bodyWo:
-          "Jataay yi nekk ci SaxalWér du diagnostic bu doktoor, du consultation ak doktoor, du wax garab.\n\nApp bi wuutewul consultation ak doktoor, sage-femme walla benn doktoor bu am xam-xam. Su am jafe-jafe ci wér-gu-yaram, xàmmiukaay bu tiit walla jamp, jëfandikukat bi war naa dem ci benn structure wér-gu-yaram walla benn doktoor.",
+          "Jataay yi nekk ci SaxalWér du diagnostic bu doktoor, du consultation ak doktoor, du wax garab.\n\nApp bi wuutewul consultation ak doktoor, sage-femme walla benn doktoor bu am xam-xam. Su am jafe-jafe ci wér-gu-yaram, màndarga bu tiit walla jamp, jëfandikukat bi war naa dem ci benn structure wér-gu-yaram walla benn doktoor.",
       },
       {
         heading: 'Nature des services',
@@ -48,7 +48,7 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
         headingWo: 'Jataay yu ñu di seetlu',
         body: "Les contenus éducatifs de l'application sont progressivement relus et validés par des professionnels de santé. Le statut « Vérification en cours » est affiché tant que cette validation n'est pas achevée.",
         bodyWo:
-          "Jataay yu jàng yu app bi dañuy jàngat ndank ndank te doktoor yi wóoral leen. Statut « Ci seetlu » day feeñ ba wóoral bi mujjul.",
+          "Jataay yu jàng yu app bi dañuy jàngat ndànk ndànk te doktoor yi wóoral leen. Statut « Ci seetlu » day feeñ ba wóoral bi mujjul.",
       },
     ],
   },
@@ -86,7 +86,7 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
         headingWo: 'Amul consultation ak doktoor',
         body: "Les contenus disponibles sur SaxalWér ne constituent ni un diagnostic médical, ni une consultation médicale, ni une prescription médicale.\n\nLa plateforme ne remplace pas la consultation d'un médecin, d'une sage-femme ou d'une professionnelle de santé qualifiée. En cas de problème de santé, de symptôme inquiétant ou de situation d'urgence, l'utilisatrice doit consulter une structure de santé ou une professionnelle de santé.",
         bodyWo:
-          "Jataay yi nekk ci SaxalWér du diagnostic bu doktoor, du consultation ak doktoor, du wax garab.\n\nApp bi wuutewul consultation ak doktoor, sage-femme walla benn doktoor bu am xam-xam. Su am jafe-jafe ci wér-gu-yaram, xàmmiukaay bu tiit walla jamp, jëfandikukat bi war naa dem ci benn structure wér-gu-yaram walla benn doktoor.",
+          "Jataay yi nekk ci SaxalWér du diagnostic bu doktoor, du consultation ak doktoor, du wax garab.\n\nApp bi wuutewul consultation ak doktoor, sage-femme walla benn doktoor bu am xam-xam. Su am jafe-jafe ci wér-gu-yaram, màndarga bu tiit walla jamp, jëfandikukat bi war naa dem ci benn structure wér-gu-yaram walla benn doktoor.",
       },
       {
         heading: 'Utilisation responsable',
@@ -215,7 +215,7 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
         headingWo: 'Sa sañ-sañ',
         body: "Selon la loi n° 2008-12, tu peux demander l'accès à tes données, leur rectification ou leur suppression, et t'opposer à leur traitement.\n• Sur ton téléphone : modifie tes informations dans l'application, ou utilise « Effacer mes données et quitter » dans le Profil.\n• Sur nos serveurs ou dans nos formulaires : écris à contact@saxalwer.com. Comme ton compte n'a pas de nom, nous pouvons te demander l'identifiant affiché dans l'application pour retrouver tes données. Nous répondons dans un délai d'un mois.\n\nTu peux aussi adresser une réclamation à la Commission de protection des données personnelles du Sénégal (CDP), www.cdp.sn.",
         bodyWo:
-          "Ci sàrt n° 2008-12, mën nga laaj gis sa xibaar, defar leen walla far leen, te mën nga bañ ñu jëfe leen.\n• Ci sa telefon : soppi sa xibaar ci app bi, walla jëfandikoo « Fassal sama xibaar te génn » ci Profil.\n• Ci sunu serveur walla ci sunu formulaire : bind ci contact@saxalwer.com. Ndegam sa compte amul tur, mën nanu laaj identifiant bi feeñ ci app bi ngir gis sa xibaar. Dinanu tontu ci benn weer.\n\nMën nga itam yónnee benn plainte ci Commission de protection des données personnelles bu Senegaal (CDP), www.cdp.sn.",
+          "Ci sàrt n° 2008-12, mën nga laaj gis sa xibaar, defar leen walla far leen, te mën nga bañ ñu jëfe leen.\n• Ci sa telefon : soppi sa xibaar ci app bi, walla jëfandikoo « Fassal sama xibaar te génn » ci Profil.\n• Ci sunu serveur walla ci sunu formulaire : bind ci contact@saxalwer.com. Ndegam sa compte amul tur, mën nañu laaj identifiant bi feeñ ci app bi ngir gis sa xibaar. Dinanu tontu ci benn weer.\n\nMën nga itam yónnee benn plainte ci Commission de protection des données personnelles bu Senegaal (CDP), www.cdp.sn.",
       },
       {
         heading: 'Modifications',
@@ -229,7 +229,7 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
   {
     slug: 'mentions-legales',
     title: 'Mentions légales',
-    titleWo: 'Xibaar ci sàrt yi',
+    titleWo: 'Xibaari yoon',
     updated: 'Mise à jour : Mai 2026',
     updatedWo: 'Yeesalaat : Me 2026',
     canonicalUrl: 'https://www.saxalwer.com/mentions-legales',

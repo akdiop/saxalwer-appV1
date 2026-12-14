@@ -27,7 +27,7 @@ export default function FicheEducative({ fiche, articleTitle, language = 'fr' }:
 			console.error('Failed to export fiche as PDF', error);
 			notify(
 				'SaxalWér',
-				wo ? "Mënuma generé PDF bi léegi. Jéema ci kanam." : "Impossible de générer le PDF pour le moment. Réessaie plus tard."
+				wo ? "Mënunu sos PDF bi léegi. Jéemaatal ci kanam." : "Impossible de générer le PDF pour le moment. Réessaie plus tard."
 			);
 		} finally {
 			setIsSharing(false);
@@ -65,7 +65,7 @@ export default function FicheEducative({ fiche, articleTitle, language = 'fr' }:
 			<View style={styles.retain}>
 				<Ionicons name="sparkles-outline" size={20} color="#E8C9A6" style={styles.retainIcon} />
 				<Text style={styles.retainText}>
-					<Text style={styles.retainBold}>{wo ? 'Fàttalikoo. ' : 'À retenir. '}</Text>
+					<Text style={styles.retainBold}>{wo ? 'Li war a des ci xel. ' : 'À retenir. '}</Text>
 					{(wo && fiche.retainWo) || fiche.retain}
 				</Text>
 			</View>
@@ -73,14 +73,14 @@ export default function FicheEducative({ fiche, articleTitle, language = 'fr' }:
 			<View style={styles.consult}>
 				<View style={styles.consultHead}>
 					<Ionicons name="warning-outline" size={18} color={colors.copper} />
-					<Text style={styles.consultHeadText}>{wo ? 'Kañ nga war a dem ci doktoor ?' : 'Quand consulter ?'}</Text>
+					<Text style={styles.consultHeadText}>{wo ? 'Kañ la war a seeti doktoor ?' : 'Quand consulter ?'}</Text>
 				</View>
 				<Text style={styles.consultText}>{(wo && fiche.consultWo) || fiche.consult}</Text>
 			</View>
 
 			<Text style={styles.disclaimer}>
 				{wo
-					? 'Xibaar bii ngir jàng rekk la. Wuutewul benn consultation ak doktoor.'
+					? 'Xibaar ngir xamle la. Du wuutu consultation ak ab liggéeykatu wér-gu-yaram.'
 					: 'Information à visée éducative. Ne remplace pas une consultation médicale.'}
 			</Text>
 		</View>

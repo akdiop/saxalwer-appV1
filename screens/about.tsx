@@ -43,51 +43,51 @@ const METHODOLOGY_STEPS: MethodStep[] = [
   {
     icon: 'ear-outline',
     titleFr: 'Écoute communautaire',
-    titleWo: 'Dégg ci gox gi',
+    titleWo: 'Déglu gox yi',
     descFr:
       'Des cercles de parole avec des femmes de différentes générations, dans des quartiers de Dakar, Saint-Louis, Thiès et en zones rurales. Nous avons écouté leurs réalités, leurs silences, leurs besoins non-dits.',
     descWo:
-      'Ñu dëkkal ay rondu waxtaan ak jigéen yu bari att, ci Ndakaaru, Ndar, Cees ak dëkk bi. Ñu dégg seen dooleel, seen nëbb, ak seen soxla.',
+      'Ay mbooloo yuy waxtaan ak jigéen ñu bokkul jamono, ci ay gox ci Ndakaaru, Ndar, Cees ak ci àll bi. Nu déglu seen dund, li ñuy nëbb, ak aajo yi ñu dul wax.',
     color: BASE.copper,
   },
   {
     icon: 'people-outline',
     titleFr: 'Co-création participative',
-    titleWo: 'Bokk-liggéey',
+    titleWo: 'Defar ànd',
     descFr:
       'Chaque fonctionnalité a été imaginée, testée et validée avec les utilisatrices. Les sages-femmes, les bajenu gox (marraines de quartier), et les associations locales ont guidé nos choix.',
     descWo:
-      'Bépp njëlbéen jëfandikukat yi ko sàmm, jàngal ko, te baal ko. Bajenu gox yi ak liggéeykat yi ci wér gi ñu ngi ci nekk.',
+      'Bépp jumtukaay, nu xalaat ko, test ko te wóoral ko ànd ak jëfandikukat yi. Sage-femme yi, Bajenu Gox yi (ndeyi-dëkk) ak mbootaay yu gox yi ñoo jubbal sunuy tànnéef.',
     color: BASE.deepGreen,
   },
   {
     icon: 'earth-outline',
     titleFr: 'Ancrage culturel profond',
-    titleWo: 'Cosaan ci biir',
+    titleWo: 'Taxaw ci cosaan',
     descFr:
       'Les métaphores naturelles (lune, baobab, saisons) remplacent le vocabulaire clinique froid. Le wolof côtoie le français. Les illustrations s\'inspirent de l\'art visuel sénégalais.',
     descWo:
-      'Nataali askan wi (weer, guy, évèn) moo ci am, du baat yu sedd. Wolof ak français ñu bokk. Nataal yi jëm naa ci njàng Senegaal.',
+      'Misaal yu jóge ci àdduna (weer, guy, jamono yi) ñoo wuutu baat yu sedd yu doktoor yi. Wolof ak faranse dañoo ànd. Nataal yi, ci nataalu Senegaal lañu leen jële.',
     color: BASE.terracotta,
   },
   {
     icon: 'shield-checkmark-outline',
     titleFr: 'Respect des tabous & sécurité',
-    titleWo: 'Aar sëriñ ak kaarange',
+    titleWo: 'Sàmm tabu yi & kaaraange',
     descFr:
       'Le mode discret protège votre intimité. Aucun jugement, aucune donnée partagée. Nous savons que parler de santé reproductive est un acte de courage dans beaucoup de nos communautés.',
     descWo:
-      'Mode bu nëbb mooy aar sa biir. Amul ñàkk jëf, amul ay jëfëndiku baat. Xam nañu ne wax ci wéru jur dafa nekk jëf bu am fit.',
+      'Mode nëbbu bi day aar sa dund gu nëbbu. Kenn du la àtte, duñu séddoo benn xibaar. Xam nanu ne wax ci wér-gu-yaram ci wàllu jur, ci gox yu bari, fit la laaj.',
     color: BASE.green2,
   },
   {
     icon: 'bulb-outline',
     titleFr: 'Savoir validé & accessible',
-    titleWo: 'Xam-xam bu dëgg',
+    titleWo: 'Xam-xam bu ñu wóoral te yomb',
     descFr:
       'Tout le contenu est révisé par des professionnels de santé sénégalais et adapté au contexte local : plantes médicinales reconnues, structures de soins proches, droits des femmes.',
     descWo:
-      'Bépp baat ci biir dafay wëral ak doktoor yu Senegaal. Garab gu dëgg, jumtukaay yu jege, ak sañ-sañu jigéen.',
+      'Liggéeykati wér-gu-yaram yu Senegaal ñoo jàngaat xibaar yépp, te ñu dëppoole leen ak dundu fii : garab yu ñu xam, bérébi faju yu jege, sañ-sañi jigéen.',
     color: BASE.gold,
   },
 ];
@@ -102,30 +102,30 @@ type Principle = {
 const PRINCIPLES: Principle[] = [
   {
     titleFr: 'Rien sur nous sans nous',
-    titleWo: 'Dara ci nun, te nun nekku ci',
+    titleWo: 'Dara ci nun, bu nu ci nekkul, du baax',
     descFr:
       'Chaque décision de design est discutée et validée avec les communautés concernées.',
-    descWo: 'Bépp tànn ci nataal bi dañu ko wëral ak gox yi.',
+    descWo: 'Bépp tànnéef ci tabax app bi, nu waxtaane ko te wóoral ko ak gox yi ko soxla.',
   },
   {
     titleFr: 'Le silence n\'est pas un consentement',
-    titleWo: 'Nëbb du nangu',
+    titleWo: 'Noppi du nangu',
     descFr:
       'Nous créons des espaces sûrs pour que les questions non posées trouvent enfin des réponses.',
-    descWo: 'Ñu sos ay bërëb buy aar ngir laaj yi nëbboon am tontu.',
+    descWo: 'Nu ngi sos ay bérab yu kaaraange am, ngir laaj yi ñu laajul mujj gis tontu.',
   },
   {
     titleFr: 'La santé est un droit, pas un privilège',
-    titleWo: 'Wér sañ-sañ la, du njëg',
+    titleWo: 'Wér-gu-yaram sañ-sañ la, du cër',
     descFr: 'Information gratuite, accessible, dans votre langue, à votre rythme.',
-    descWo: 'Xam-xam bu amul fay, bu leer, ci sa lak, ci sa yoon.',
+    descWo: 'Xibaar bu ñu dul fay, bu yomb a jot, ci sa làkk, ci sa ndànk.',
   },
   {
     titleFr: 'Chaque parcours est unique',
-    titleWo: 'Bépp yoon mooy benn',
+    titleWo: 'Bépp yoon dafa wuute',
     descFr:
       'Pas de jugement, pas de norme unique. Votre réalité, vos choix, votre rythme.',
-    descWo: 'Amul ñàkk jëf, amul yoon benn rekk. Sa dooleel, sa tànn, sa diir.',
+    descWo: 'Kenn du la àtte, amul benn yoon rekk. Sa dund, say tànnéef, sa ndànk.',
   },
 ];
 
@@ -141,25 +141,25 @@ const PARTNERS: Partner[] = [
     nameFr: 'Bajenu Gox',
     nameWo: 'Bajenu Gox',
     roleFr: 'Marraines de quartier — relais communautaires',
-    roleWo: 'Yaay gox — liggéeykat ci gox',
+    roleWo: 'Ndeyi-dëkk (Bajenu Gox) : ñoo jokkale gox yi',
   },
   {
     nameFr: 'Sages-femmes communautaires',
-    nameWo: 'Jur-kaay ci gox',
+    nameWo: 'Sage-femme yu gox yi',
     roleFr: 'Validation médicale & formation',
-    roleWo: 'Sëlëktu dooktoor ak jàng',
+    roleWo: 'Wóoral ci wàllu paj & tàggat',
   },
   {
     nameFr: 'Associations de femmes',
-    nameWo: 'Mbotaay jigéen',
+    nameWo: 'Mbootaayi jigéen',
     roleFr: 'Groupes de parole & retours terrain',
-    roleWo: 'Rondu waxtaan ak defar',
+    roleWo: 'Mbooloo yuy waxtaan & li ñu seetlu ci suuf si',
   },
   {
     nameFr: 'Jeunes ambassadrices',
-    nameWo: 'Ndaw si yu jiitu',
+    nameWo: 'Janq yu jiite',
     roleFr: 'Voix des adolescentes & jeunes femmes',
-    roleWo: 'Baat yu ndaw si',
+    roleWo: 'Baatu janq yi ak jigéen ñu ndaw yi',
   },
 ];
 
@@ -204,7 +204,7 @@ export default function AboutScreen() {
 
   const handleSpeak = () => {
     const text = wo
-      ? 'Ci biir SaxalWér. Naka nyu jefandikoo, naka nyu defar. Benn jumtukaay bu jem ci gox yi, defar ak gox yi.'
+      ? 'Ci sunu mbir. Ni nu defaree app bi ànd ak gox yi. Gox yi ñoo ko defar, ngir gox yi.'
       : "À propos. Notre méthodologie de co-conception. Par les communautés, pour les communautés.";
 
     stopSpeech();
@@ -225,8 +225,8 @@ export default function AboutScreen() {
             <View style={[styles.header, isCompact && styles.headerCompact]}>
               <ScreenHeader
                 style={{ flex: 1 }}
-                title={wo ? 'Ci biir SaxalWér' : 'À propos'}
-                subtitle={wo ? 'Naka ñu jëfandikoo, naka ñu defar' : 'Notre méthodologie de co-conception'}
+                title={wo ? 'Ci sunu mbir' : 'À propos'}
+                subtitle={wo ? 'Ni nu defaree app bi ànd ak gox yi' : 'Notre méthodologie de co-conception'}
               />
 
               <View style={[styles.headerActionsRow, isCompact && styles.headerActionsRowCompact]}>
@@ -234,11 +234,11 @@ export default function AboutScreen() {
                   onPress={() => router.replace('/' as never)}
                   style={styles.headerPrimaryChip}
                   accessibilityRole="button"
-                  accessibilityLabel={wo ? 'Dem ci sama espace' : 'Découvrir mon espace'}
+                  accessibilityLabel={wo ? 'Xool sama bérab' : 'Découvrir mon espace'}
                 >
                   <Ionicons name="home-outline" size={14} color="#FFFFFF" />
                   <Text style={styles.headerPrimaryChipText}>
-                    {wo ? 'Sama espace' : 'Mon espace'}
+                    {wo ? 'Sama bérab' : 'Mon espace'}
                   </Text>
                 </Pressable>
 
@@ -252,8 +252,8 @@ export default function AboutScreen() {
                   accessibilityRole="button"
                   accessibilityLabel={
                     oralMode
-                      ? (wo ? 'Fàggu mode oral' : 'Désactiver le mode oral')
-                      : (wo ? 'Aktive mode oral' : 'Activer le mode oral')
+                      ? (wo ? 'Fey jàng ci kàddu' : 'Désactiver le mode oral')
+                      : (wo ? 'Ubbi jàng ci kàddu' : 'Activer le mode oral')
                   }
                 >
                   <Ionicons
@@ -282,17 +282,17 @@ export default function AboutScreen() {
                   { opacity: heroOpacity, transform: [{ translateY: heroTranslate }] },
                 ]}
               >
-                <Text style={styles.heroBadgeText}>{wo ? 'Bokk-defar' : 'Co-conception'}</Text>
+                <Text style={styles.heroBadgeText}>{wo ? 'Defar ànd' : 'Co-conception'}</Text>
 
                 <Text style={[styles.heroTitle, isCompact && styles.heroTitleCompact]}>
                   {wo
-                    ? 'Benn jumtukaay bu jëm ci gox yi, defar ak gox yi'
+                    ? 'Gox yi ñoo ko defar, ngir gox yi'
                     : 'Par les communautés, pour les communautés'}
                 </Text>
 
                 <Text style={[styles.heroDescription, isCompact && styles.heroDescriptionCompact]}>
                   {wo
-                    ? 'SaxalWér du benn jumtukaay bu ñu defar ci kaw. Moo jëm ci biiru askan wi, jëkk ci dégg yi, ci soxla yi, ak ci cosaan yi.'
+                    ? 'SaxalWér du app bu ñu defar ci kaw te bañ a laaj. Juddu na ci déglu, ci dund gu dëggu, ak ci fitu jigéen ñi nangu dagg noppi bi.'
                     : 'SaxalWér n\'est pas une application conçue en surplomb. Elle est née de l\'écoute, des réalités du terrain, et du courage de celles qui ont accepté de briser le silence.'}
                 </Text>
               </Animated.View>
@@ -304,11 +304,11 @@ export default function AboutScreen() {
 
             <View style={styles.sectionWrap}>
               <Text style={[styles.sectionTitle, isCompact && styles.sectionTitleCompact]}>
-                {wo ? 'Naka ñu defar ko' : 'Notre démarche'}
+                {wo ? 'Sunu anam' : 'Notre démarche'}
               </Text>
               <Text style={styles.sectionLead}>
                 {wo
-                  ? 'Juróom yoon yu ñu jëlee ngir defar SaxalWér ak gox yi'
+                  ? '5 kenu ci ni nuy defare app bi ànd ak gox yi'
                   : '5 piliers de notre méthodologie de co-conception communautaire'}
               </Text>
 
@@ -345,7 +345,7 @@ export default function AboutScreen() {
 
             <View style={styles.sectionWrap}>
               <Text style={[styles.sectionTitle, isCompact && styles.sectionTitleCompact]}>
-                {wo ? 'Sañ-sañ yu ñu tegal' : 'Nos principes fondateurs'}
+                {wo ? 'Sunuy jëmm yu njëkk' : 'Nos principes fondateurs'}
               </Text>
 
               <View style={styles.principlesCard}>
@@ -373,7 +373,7 @@ export default function AboutScreen() {
 
             <View style={styles.sectionWrap}>
               <Text style={[styles.sectionTitle, isCompact && styles.sectionTitleCompact]}>
-                {wo ? 'Ñi ñu bokk liggéey' : 'Nos partenaires communautaires'}
+                {wo ? 'Sunuy àndandoo ci gox yi' : 'Nos partenaires communautaires'}
               </Text>
 
               <View style={[styles.partnerGrid, isCompact && styles.partnerGridCompact]}>
@@ -405,16 +405,16 @@ export default function AboutScreen() {
               <View style={styles.ctaCard}>
                 <Ionicons name="heart" size={24} color={BASE.terracotta} style={styles.ctaIcon} />
 
-                <Text style={styles.ctaTitle}>{wo ? 'Sa baat am na njariñ' : 'Ta voix compte'}</Text>
+                <Text style={styles.ctaTitle}>{wo ? 'Sa baat am na solo' : 'Ta voix compte'}</Text>
 
                 <Text style={styles.ctaDescription}>
                   {wo
-                    ? 'SaxalWér dafay yokk ci seen xalaat. Ndax bëgg nga bokk ci liggéey bi? Jox nu sa xalaat!'
+                    ? 'SaxalWér day màgg ak li ngay wax. Bëgg nga bokk ci ndaje bu ci topp ngir defar ànd ? Wax nu li nga jaar !'
                     : 'SaxalWér grandit avec tes retours. Envie de participer à notre prochaine session de co-conception ? Partage-nous ton expérience !'}
                 </Text>
 
                 <Pressable onPress={() => router.push('/feedback' as never)} style={styles.ctaButton}>
-                  <Text style={styles.ctaButtonText}>{wo ? 'Jox sa xalaat' : 'Partager mon retour'}</Text>
+                  <Text style={styles.ctaButtonText}>{wo ? 'Wax sama xalaat' : 'Partager mon retour'}</Text>
                 </Pressable>
 
                 <Pressable

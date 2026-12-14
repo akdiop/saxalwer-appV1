@@ -66,7 +66,7 @@ export default function ParcoursModule({ titleFr, titleWo, subtitleFr, subtitleW
 
         <Text style={styles.note}>
           {wo
-            ? 'Xibaar yii du diagnostic. Su la dara jaaxle, waxal ak benn liggéeykat ci wér-gu-yaram.'
+            ? 'Xibaar yii duñu wuutu xalaatu ab liggéeykatu wér-gu-yaram. Su dara jaaxalee la, waxal ko.'
             : "Ces informations ne remplacent pas l'avis d'une professionnelle de santé. Si quelque chose t'inquiète, parles-en."}
         </Text>
       </ScrollView>

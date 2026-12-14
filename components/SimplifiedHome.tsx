@@ -51,12 +51,12 @@ export default function SimplifiedHome({
     pregnant
       ? discreteMode
         ? { key: 'cycle', icon: 'calendar-heart', fr: 'Mon suivi', wo: 'Sama topp', route: '/grossesse' }
-        : { key: 'cycle', icon: 'baby-face-outline', fr: 'Ma grossesse', wo: 'Sama biir', route: '/grossesse' }
+        : { key: 'cycle', icon: 'baby-face-outline', fr: 'Ma grossesse', wo: 'Sama ëmb', route: '/grossesse' }
       : { key: 'cycle', icon: 'moon-waning-crescent', fr: 'Mon cycle', wo: 'Sama weer', route: '/suivi' },
-    { key: 'chat', icon: 'message-text-outline', fr: 'Poser une question', wo: 'Laaj benn laaj', route: '/chat' },
+    { key: 'chat', icon: 'message-text-outline', fr: 'Poser une question', wo: 'Laaj ab laaj', route: '/chat' },
     { key: 'audio', icon: 'headphones', fr: 'Écouter', wo: 'Déglu', route: '/audio' },
-    { key: 'carte', icon: 'map-marker-outline', fr: 'Centre de santé', wo: 'Bérab faj', route: '/carte' },
-    { key: 'consultation', icon: 'clipboard-text-outline', fr: 'Préparer ma consultation', wo: 'Waajal sama xayma', route: '/ma-consultation' },
+    { key: 'carte', icon: 'map-marker-outline', fr: 'Centre de santé', wo: 'Bérébu faju', route: '/carte' },
+    { key: 'consultation', icon: 'clipboard-text-outline', fr: 'Préparer ma consultation', wo: 'Waajal sama consultation', route: '/ma-consultation' },
     {
       key: 'parcours',
       icon: 'map-outline',
@@ -85,7 +85,7 @@ export default function SimplifiedHome({
         <View style={styles.voiceIcon}>
           <MaterialCommunityIcons name="microphone" size={28} color={colors.white} />
         </View>
-        <Text style={styles.voiceText}>{wo ? 'Waxal, maa ngi la déglu' : 'Parle, je t’écoute'}</Text>
+        <Text style={styles.voiceText}>{wo ? 'Waxal, maa ngi lay déglu' : 'Parle, je t’écoute'}</Text>
       </Pressable>
 
       {showLockHint ? (
@@ -93,7 +93,7 @@ export default function SimplifiedHome({
           <MaterialCommunityIcons name="lock-outline" size={22} color={colors.copper} />
           <Pressable onPress={() => router.push('/parametres?code=1' as never)} style={{ flex: 1 }} accessibilityRole="button">
             <Text style={styles.hintText}>
-              {wo ? 'Def ab code ngir ubbi sa application ?' : 'Mettre un code pour ouvrir ton application ?'}
+              {wo ? 'Defal ab code ngir ubbi sa app ?' : 'Mettre un code pour ouvrir ton application ?'}
             </Text>
           </Pressable>
           <Pressable onPress={onDismissLockHint} accessibilityRole="button" accessibilityLabel={wo ? 'Tëj' : 'Fermer'} style={styles.hintClose}>
@@ -136,13 +136,13 @@ export default function SimplifiedHome({
         accessibilityRole="button"
       >
         <MaterialCommunityIcons name="phone-alert" size={26} color={colors.white} />
-        <Text style={styles.emergencyText}>{wo ? 'Jamp' : 'Urgence'}</Text>
+        <Text style={styles.emergencyText}>{wo ? 'Lu jamp (urgence)' : 'Urgence'}</Text>
       </Pressable>
 
       {oralMode ? (
         <View style={styles.audioBar}>
           <MaterialCommunityIcons name="volume-high" size={20} color={colors.deepGreen} />
-          <Text style={styles.audioText}>{wo ? 'Jàng ci baat dafa dox' : 'Lecture à voix haute activée'}</Text>
+          <Text style={styles.audioText}>{wo ? 'Jàng ci kàddu ubbi na' : 'Lecture à voix haute activée'}</Text>
           <Pressable onPress={toggleOralMode} accessibilityRole="button" style={styles.audioBtn}>
             <Text style={styles.audioBtnText}>{wo ? 'Taxawal' : 'Couper'}</Text>
           </Pressable>

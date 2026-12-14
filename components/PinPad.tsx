@@ -66,7 +66,7 @@ export default function PinPad({ value, onChange, onComplete, disabled, leftKey,
       <View
         style={styles.dots}
         accessible
-        accessibilityLabel={wo ? `${value.length} ci ${PIN_LENGTH} chiffres` : `${value.length} chiffres sur ${PIN_LENGTH}`}
+        accessibilityLabel={wo ? `${value.length} siifar ci ${PIN_LENGTH}` : `${value.length} chiffres sur ${PIN_LENGTH}`}
       >
         {Array.from({ length: PIN_LENGTH }).map((_, index) => (
           <View key={index} style={[styles.dot, index < value.length && styles.dotFilled]} />

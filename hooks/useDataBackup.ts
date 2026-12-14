@@ -49,12 +49,12 @@ export function useDataBackup(wo: boolean) {
     // Le fichier exporté n'est pas chiffré : confirmation explicite avant
     // de le générer et de le partager.
     const confirmed = await confirmAction({
-      title: wo ? 'Fichier bu ñàkk chiffrement' : 'Fichier non chiffré',
+      title: wo ? 'Fichier bu ñu tëjul ak caabi (non chiffré)' : 'Fichier non chiffré',
       message: wo
-        ? "Fichier bi dina bind sa profil, sa suivi cycle/gàtt, sa journal, say bind ci consultation, say baat (notes vocales) ak sa réglages ci clair, amul chiffrement. Aar ko bu baax te séddoo ko ak kenn ku la wóor rekk."
+        ? "Fichier bii dina ëmb sa profil, sa topp weer/ëmb, sa journal, li nga bind ci say consultation, say bataaxalu kàddu ak say tànnéef, te dara nëbbuwul ci (amul chiffrement). Dencal ko fu wóor te bul ko séddoo ak ku dul nit ku nga wóolu."
         : "Ce fichier contiendra ton profil, ton suivi cycle/grossesse, ton journal, tes notes de consultation, tes notes vocales et tes réglages en clair, sans chiffrement. Garde-le en lieu sûr et ne le partage qu'avec une personne de confiance.",
-      confirmLabel: wo ? 'Waaw, export' : "Oui, exporter",
-      cancelLabel: wo ? 'Bàyyi' : 'Annuler',
+      confirmLabel: wo ? 'Waaw, génne ko (exporter)' : "Oui, exporter",
+      cancelLabel: wo ? 'Neenal' : 'Annuler',
     });
     if (!confirmed) {
       return;
@@ -92,7 +92,7 @@ export function useDataBackup(wo: boolean) {
       if (!canShare) {
         notify(
           'SaxalWér',
-          wo ? 'Manul yónnee fichier ci telefon bii.' : "Le partage de fichiers n'est pas disponible sur cet appareil."
+          wo ? 'Séddoo fichier manul a dox ci telefon bii.' : "Le partage de fichiers n'est pas disponible sur cet appareil."
         );
         return;
       }
@@ -104,14 +104,14 @@ export function useDataBackup(wo: boolean) {
         notify(
           'SaxalWér',
           wo
-            ? `${skippedAudio} baat (notes vocales) duñu ci sauvegarde bi : dañu diis lool. Dañuy des ci téléphone bii.`
+            ? `${skippedAudio} bataaxalu kàddu diis nañu lool ngir sauvegarde bi (kàddu gu gudd lool walla dayo bi ëpp na) : ci telefon bii lañuy des.`
             : `${skippedAudio} note${skippedAudio > 1 ? 's' : ''} vocale${skippedAudio > 1 ? 's' : ''} trop lourde${skippedAudio > 1 ? 's' : ''} pour la sauvegarde (note très longue ou taille maximale atteinte) : elle${skippedAudio > 1 ? 's restent' : ' reste'} sur ce téléphone.`
         );
       }
     } catch {
       notify(
         'SaxalWér',
-        wo ? 'Mënuma export sa xibaar yi.' : "Impossible d'exporter tes données pour le moment."
+        wo ? 'Mënunu génne say xibaar léegi.' : "Impossible d'exporter tes données pour le moment."
       );
     } finally {
       if (Platform.OS !== 'android') deleteQuietly(backupFile);
@@ -139,18 +139,18 @@ export function useDataBackup(wo: boolean) {
         notify(
           'SaxalWér',
           wo
-            ? 'Fichier bii du benn sauvegarde SaxalWér bu wóor.'
+            ? 'Fichier bii du sauvegarde SaxalWér bu ñu xam.'
             : "Ce fichier n'est pas une sauvegarde SaxalWér reconnue."
         );
         return;
       }
 
       const confirmed = await confirmAction({
-        title: wo ? 'Restorer sa sauvegarde ?' : 'Restaurer cette sauvegarde ?',
+        title: wo ? 'Dellooo sauvegarde bii ?' : 'Restaurer cette sauvegarde ?',
         message: wo
-          ? 'Lii dina soppi say xibaar ci téléphone bii ak li nekk ci fichier bi.'
+          ? 'Lii dina wuutal say xibaar yu léegi ci telefon bii ak yi nekk ci fichier bi.'
           : "Cela remplacera tes données actuelles sur cet appareil par celles du fichier.",
-        confirmLabel: wo ? 'Restorer' : 'Restaurer',
+        confirmLabel: wo ? 'Delloo ko' : 'Restaurer',
         destructive: true,
       });
       if (!confirmed) {
@@ -166,12 +166,12 @@ export function useDataBackup(wo: boolean) {
       }
       notify(
         'SaxalWér',
-        wo ? 'Sa sauvegarde bi bindaat na.' : 'Ta sauvegarde a été restaurée avec succès.'
+        wo ? 'Sa sauvegarde dellu na, lépp baax na.' : 'Ta sauvegarde a été restaurée avec succès.'
       );
     } catch {
       notify(
         'SaxalWér',
-        wo ? 'Mënuma jàng fichier bii.' : "Impossible de lire ce fichier de sauvegarde."
+        wo ? 'Mënunu jàng fichier sauvegarde bii.' : "Impossible de lire ce fichier de sauvegarde."
       );
     } finally {
       deleteQuietly(pickedCopy);

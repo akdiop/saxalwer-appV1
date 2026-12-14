@@ -212,7 +212,7 @@ export async function scheduleAllNotifications(params: {
 			content: {
 				title: wo ? 'SaxalWér' : 'SaxalWér',
 				body: wo
-					? 'Benn artikel bees mungi la xaar ci bibliothèque bi.'
+					? 'Ab bind bu bees mi ngi lay xaar ci téere-dencukaay bi.'
 					: "Un nouvel article t'attend dans la bibliothèque.",
 			},
 			trigger: repeatingTriggerForFrequency(freqs.articleOfDay || 'daily', 9, 30),
@@ -224,7 +224,7 @@ export async function scheduleAllNotifications(params: {
 			identifier: NOTIF_IDS.dailyTip,
 			content: {
 				title: wo ? 'SaxalWér' : 'SaxalWér',
-				body: wo ? 'Sa jamono ci wér-gu-yaram bés bii.' : "Ton petit conseil bien-être du jour t'attend.",
+				body: wo ? 'Sa digal bu ndaw ci dund gu dal bu tey mi ngi lay xaar.' : "Ton petit conseil bien-être du jour t'attend.",
 			},
 			trigger: repeatingTriggerForFrequency(freqs.dailyTip || 'daily', 18, 0),
 		});
@@ -260,7 +260,7 @@ export async function scheduleAllNotifications(params: {
 			content: {
 				title: wo ? 'SaxalWér' : 'SaxalWér',
 				body: wo
-					? '5 laaj yu gaaw ngir am benn bilan jubluji.'
+					? '5 laaj yu gaaw ngir am bilaŋ bu dëppoo ak yaw — 2 simili rekk la.'
 					: '5 questions rapides pour un bilan personnalisé — ça ne prend que 2 minutes.',
 			},
 			trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: reminderDate },
@@ -304,7 +304,7 @@ export async function scheduleGoalReminders(
 				identifier: `${GOAL_REMINDER_PREFIX}${g.id}`,
 				content: {
 					title: 'SaxalWér',
-					body: wo ? 'Benn simili ngir sa bopp tey ?' : 'Un petit moment pour toi aujourd’hui ?',
+					body: wo ? 'Ab diir bu ndaw ngir yaw tey ?' : 'Un petit moment pour toi aujourd’hui ?',
 				},
 				trigger: { ...dailyTriggerAt(19, 0), channelId: CHANNEL_PRIVATE } as Notifications.NotificationTriggerInput,
 			}).catch(() => undefined)

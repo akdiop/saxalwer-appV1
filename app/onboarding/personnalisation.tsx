@@ -72,24 +72,24 @@ function buildQuestions(
       ? [
           {
             key: 'fertilityStage',
-            title: wo ? 'Foo nekk ci sa yoon jëm ci am doom ?' : 'Où en es-tu dans ton parcours vers la maternité ?',
+            title: wo ? 'Fan nga tollu ci sa yoon jëm ci nekk yaay ?' : 'Où en es-tu dans ton parcours vers la maternité ?',
             subtitle: wo
-              ? 'Bëgg nanu xam foo nekk ngir àndal ak yow ci jëm-jëm bu neex. Mën nga soppi tontu bii bu ne waxtu.'
+              ? 'Ci sunu diggante la, te day nu dimbali nu ànd ak yaw ak baat yu jub, dale ko léegi. Mën nga soppi tontu bii saa su la neexee.'
               : "C'est entre nous, et cela nous aide à t'accompagner avec les bons mots dès maintenant. Tu pourras changer cette réponse à tout moment.",
             options: [
               {
                 value: 'trying',
-                label: wo ? 'Maa ngi seeti am doom' : 'Je souhaite tomber enceinte',
+                label: wo ? 'Bëgg naa ëmb' : 'Je souhaite tomber enceinte',
                 description: wo
-                  ? "Maa ngi waajal walla seeti sama doom, te bëgg naa ndimbal ci jamono jii"
+                  ? "Maa ngi waajal walla maa ngi wut doom, te bëgg naa ñu ànd ak man ci jamono jii"
                   : "Je me prépare ou j'essaie de concevoir, et j'aimerais être accompagnée sur cette période",
                 icon: 'sun',
               },
               {
                 value: 'pregnant',
-                label: wo ? 'Maa ngi gatt' : 'Je suis enceinte',
+                label: wo ? 'Maa ngi ëmb' : 'Je suis enceinte',
                 description: wo
-                  ? 'Bëgg naa topp sama gatt, semaine ci semaine, ak xel mu dal'
+                  ? 'Bëgg naa topp sama ëmb, ayubés ci ayubés, ci jàmm'
                   : 'Je veux suivre ma grossesse, semaine après semaine, en toute sérénité',
                 icon: 'smile',
               },
@@ -97,15 +97,15 @@ function buildQuestions(
                 value: 'difficulty',
                 label: wo ? 'Am naa jafe-jafe ci am doom' : 'J’ai des difficultés à concevoir',
                 description: wo
-                  ? 'Yoon bi gën na gudde ci man, te bëgg naa ndimbal ak wottéef bu neex'
+                  ? 'Yoon wi gën na guddee li ma foogoon, te bëgg naa ndimbal, te kenn du ma àtte'
                   : "Le chemin est plus long que prévu, et j'aimerais du soutien, sans jugement",
                 icon: 'heart',
               },
               {
                 value: 'postpartum',
-                label: wo ? 'Sama doom feeñ na' : "Je viens d'accoucher",
+                label: wo ? 'Maa ngi mujj a wasin' : "Je viens d'accoucher",
                 description: wo
-                  ? 'Maa ngi ci ginnaaw wasin, te bëgg naa ndimbal ci jamono jii bu bees'
+                  ? 'Maa ngi ci ginnaaw wasin, te bëgg naa ndimbal ci tappu bu bees bii'
                   : "Je suis en post-partum, et j'aimerais du soutien pour cette nouvelle étape",
                 icon: 'sunrise',
               },
@@ -125,27 +125,27 @@ function buildQuestions(
       ? [
           {
             key: 'contraceptionUse',
-            title: wo ? 'Ndax dangay jëfandikoo benn moyen contraception ?' : 'Utilises-tu un moyen de contraception ?',
+            title: wo ? 'Ndax yaa ngi jëfandikoo ab contraception ?' : 'Utilises-tu un moyen de contraception ?',
             subtitle: wo
-              ? "Xam-xam bii dina nu dimbali ngir topp sa suivi bu wóor, te mën nga ko soppi ci kanam."
+              ? "Lii day tax nu man a yokk ci sa calendrier ab saytu bu dëppoo : mën nga leeral walla soppi méthode bi ci kanam."
               : "Cela nous permet d'intégrer un suivi adapté dans ton calendrier — tu pourras préciser ou changer la méthode plus tard.",
             options: [
               {
                 value: 'yes',
                 label: wo ? 'Waaw' : 'Oui',
-                description: wo ? 'Maa ngi jëfandikoo benn moyen léegi' : "J'utilise actuellement un moyen de contraception",
+                description: wo ? 'Maa ngi jëfandikoo ab contraception léegi' : "J'utilise actuellement un moyen de contraception",
                 icon: 'check-circle',
               },
               {
                 value: 'no',
-                label: wo ? 'Deet' : 'Non',
-                description: wo ? 'Jëfandikoowuma benn moyen léegi' : "Je n'utilise pas de contraception en ce moment",
+                label: wo ? 'Déedéet' : 'Non',
+                description: wo ? 'Jëfandikoowuma contraception léegi' : "Je n'utilise pas de contraception en ce moment",
                 icon: 'x-circle',
               },
               {
                 value: 'prefer-not-say',
                 label: wo ? 'Begguma wax' : 'Je préfère ne pas dire',
-                description: wo ? 'Bëgg naa des ci lii ci sama bopp' : 'Je préfère garder cette information privée',
+                description: wo ? 'Bëgg naa nëbb xibaar bii' : 'Je préfère garder cette information privée',
                 icon: 'lock',
               },
             ],
@@ -159,102 +159,102 @@ function buildQuestions(
       key: 'ageRange',
       title: wo ? "Ñaata at nga am ?" : "Quelle est ta tranche d'âge ?",
       subtitle: wo
-        ? 'Lii dina nu dimbali ngir jubluji misaal yi ak digal yi ci sa waxtu ci dund.'
+        ? 'Lii day dimbali ñu dëppoole misaal yi ak digal yi ak fi nga tollu ci sa dund.'
         : 'Cela nous aide à adapter les exemples et les conseils à ton moment de vie.',
       options: [
-        { value: '15-17', label: wo ? '15 ba 17 at' : '15 à 17 ans', description: wo ? 'Ndaw ak jëkk njariñ' : 'Adolescence et premiers repères', icon: 'calendar' },
-        { value: '18-24', label: wo ? '18 ba 24 at' : '18 à 24 ans', description: wo ? 'Ndaw ñu mag ak jëf yu bees' : 'Jeunes adultes et nouvelles habitudes', icon: 'calendar' },
-        { value: '25-34', label: wo ? '25 ba 34 at' : '25 à 34 ans', description: wo ? 'Dund gu am solo, njekk ak lëkkalekaay' : 'Vie active, projets et équilibre', icon: 'calendar' },
-        { value: '35-49', label: wo ? '35 ba 49 at' : '35 à 49 ans', description: wo ? 'Coppite, wóoraat ak wottu' : 'Transitions, stabilité et prévention', icon: 'calendar' },
-        { value: '50+', label: wo ? '50 at ak lu ëpp' : '50 ans et plus', description: wo ? 'Jëkk ménopause, ménopause walla ginnaaw ménopause' : 'Pré-ménopause, ménopause ou post-ménopause', icon: 'calendar' },
+        { value: '15-17', label: wo ? '15 ba 17 at' : '15 à 17 ans', description: wo ? 'Ndawi janq ak xam-xam yu njëkk' : 'Adolescence et premiers repères', icon: 'calendar' },
+        { value: '18-24', label: wo ? '18 ba 24 at' : '18 à 24 ans', description: wo ? 'Ndaw yu mag ak jikko yu bees' : 'Jeunes adultes et nouvelles habitudes', icon: 'calendar' },
+        { value: '25-34', label: wo ? '25 ba 34 at' : '25 à 34 ans', description: wo ? 'Liggéey, ay naal ak dëggoo' : 'Vie active, projets et équilibre', icon: 'calendar' },
+        { value: '35-49', label: wo ? '35 ba 49 at' : '35 à 49 ans', description: wo ? 'Coppite, dal ak moytu' : 'Transitions, stabilité et prévention', icon: 'calendar' },
+        { value: '50+', label: wo ? '50 at ak lu ko ëpp' : '50 ans et plus', description: wo ? 'Laata ménopause, ménopause walla ginnaaw ménopause' : 'Pré-ménopause, ménopause ou post-ménopause', icon: 'calendar' },
       ],
     },
     ...contraceptionQuestion,
     {
       key: 'livingContext',
-      title: wo ? 'Ku ngay dund ak moom léegi ?' : 'Avec qui vis-tu en ce moment ?',
+      title: wo ? 'Ak ñan nga dëkk léegi ?' : 'Avec qui vis-tu en ce moment ?',
       subtitle: wo
-        ? 'Lii dina nu dimbali ngir artu benn xët bu nëbbu bu jubluji sa bés-bu-nekk.'
+        ? 'Lii day dimbali nu jox la dayob sutura bu dëppoo ak sa dund bés bu nekk.'
         : 'Cela nous aide à proposer un niveau de discrétion adapté à ton quotidien.',
       options: [
-        { value: 'alone', label: wo ? 'Sama bopp rekk' : 'Seule', description: wo ? 'Maa ngi topp sama bérab sama bopp' : 'Je gère mon espace seule', icon: 'home' },
-        { value: 'parents', label: wo ? 'Ak sama waajur' : 'Avec mes parents', description: wo ? 'Maa ngi bokk sama bés-bu-nekk ak sama waajur' : 'Je partage mon quotidien avec mes parents', icon: 'users' },
-        { value: 'partner', label: wo ? 'Ak sama jëkker/jabar' : 'Avec mon partenaire', description: wo ? 'Maa ngi dund ak sama jëkker/jabar' : 'Je vis avec mon partenaire', icon: 'heart' },
-        { value: 'roommates', label: wo ? 'Ak samay xarit walla ñu bokk kër' : 'Avec des amies ou colocataires', description: wo ? 'Maa ngi bokk sama kër ak ñu ma jege' : 'Je partage mon logement avec des proches', icon: 'user-plus' },
-        { value: 'family', label: wo ? 'Ci mbokk yu bare' : 'En famille élargie', description: wo ? 'Maa ngi dund ci benn waa-kër bu réy' : 'Je vis dans un cadre familial plus large', icon: 'home' },
+        { value: 'alone', label: wo ? 'Man rekk' : 'Seule', description: wo ? 'Man rekk maay saytu sama bérab' : 'Je gère mon espace seule', icon: 'home' },
+        { value: 'parents', label: wo ? 'Ak sama waajur' : 'Avec mes parents', description: wo ? 'Maa ngi dëkk ak sama waajur' : 'Je partage mon quotidien avec mes parents', icon: 'users' },
+        { value: 'partner', label: wo ? 'Ak ki ma àndal (jëkkër walla ku ma bëgg)' : 'Avec mon partenaire', description: wo ? 'Maa ngi dëkk ak ki ma àndal' : 'Je vis avec mon partenaire', icon: 'heart' },
+        { value: 'roommates', label: wo ? 'Ak samay xarit walla ñu ma bokkal kër' : 'Avec des amies ou colocataires', description: wo ? 'Maa ngi bokk sama kër ak ay nit yu ma jege' : 'Je partage mon logement avec des proches', icon: 'user-plus' },
+        { value: 'family', label: wo ? 'Ci njaboot gu yaatu' : 'En famille élargie', description: wo ? 'Maa ngi dëkk ci kër gu am nit ñu bari' : 'Je vis dans un cadre familial plus large', icon: 'home' },
       ],
     },
     {
       key: 'privacyLevel',
-      title: wo ? 'Naka la sa soxla ci suf-sellal ?' : 'Quel est ton besoin de confidentialité ?',
+      title: wo ? 'Ban dayob sutura nga soxla ?' : 'Quel est ton besoin de confidentialité ?',
       subtitle: wo
-        ? 'Dinañu melal mode nëbbu bu ko soxla.'
+        ? 'Dinanu ubbi mode nëbbu bi su ko soxlaa.'
         : 'Nous activerons automatiquement le mode discret si nécessaire.',
       options: [
-        { value: 'low', label: wo ? 'Soxlawuma nëbbu lool' : 'Peu de besoin de discrétion', description: wo ? "Mën naa jëfandikoo app bi ci kaw" : "Je peux utiliser l'app ouvertement", icon: 'eye' },
-        { value: 'medium', label: wo ? 'Soxla bu diggante' : 'Besoin modéré', description: wo ? 'Bëgg naa des ci nëbbu' : 'Je préfère rester discrète', icon: 'lock' },
-        { value: 'high', label: wo ? 'Soxla bu réy' : 'Besoin élevé', description: wo ? 'Suf-sellal dafa am solo lool' : 'La confidentialité est importante', icon: 'shield' },
-        { value: 'very-high', label: wo ? 'Soxla bu réy lool' : 'Besoin très élevé', description: wo ? 'Sama kaaraange mooy jëkk' : 'Ma sécurité est prioritaire', icon: 'shield-off' },
+        { value: 'low', label: wo ? 'Soxlawuma sutura lool' : 'Peu de besoin de discrétion', description: wo ? "Man naa jëfandikoo app bi ci kanam ñépp" : "Je peux utiliser l'app ouvertement", icon: 'eye' },
+        { value: 'medium', label: wo ? 'Soxla bu diggante' : 'Besoin modéré', description: wo ? 'Bëgg naa des ci sutura' : 'Je préfère rester discrète', icon: 'lock' },
+        { value: 'high', label: wo ? 'Soxla bu kawe' : 'Besoin élevé', description: wo ? 'Sutura am na solo lool' : 'La confidentialité est importante', icon: 'shield' },
+        { value: 'very-high', label: wo ? 'Soxla bu kawe lool' : 'Besoin très élevé', description: wo ? 'Sama kaaraange moo jiitu' : 'Ma sécurité est prioritaire', icon: 'shield-off' },
       ],
     },
     {
       key: 'socialNorms',
-      title: wo ? 'Naka la sa waa-kër ak mbokk yi tegoo ?' : 'Comment est ton environnement social ?',
+      title: wo ? 'Naka la nit ñi la wër di jàppee mbir yii ?' : 'Comment est ton environnement social ?',
       subtitle: wo
-        ? 'Lii dina nu dimbali ngir jubluji baat bi ak aada yi.'
+        ? 'Lii day dimbali nu dëppoole anam gi ak aada yi.'
         : 'Cela nous aide à adapter le ton aux normes culturelles.',
       options: [
-        { value: 'conservative', label: wo ? 'Tabu yu am solo' : 'Tabous importants', description: wo ? 'Bëgg naa benn baat bu ñu gën a teral' : 'Je préfère un ton très respectueux', icon: 'users' },
-        { value: 'moderate', label: wo ? 'Diggante' : 'Modéré', description: wo ? 'Lëkkalekaay diggante teraal ak leeral' : 'Équilibre entre respect et franchise', icon: 'users' },
-        { value: 'open', label: wo ? 'Ubbeeku' : 'Ouvert', description: wo ? "Bég naa ci mbir yu leer" : "Je suis à l'aise avec des sujets directs", icon: 'users' },
+        { value: 'conservative', label: wo ? 'Tabu yu bari' : 'Tabous importants', description: wo ? 'Bëgg naa ñu waxe ma ak teggin bu bari' : 'Je préfère un ton très respectueux', icon: 'users' },
+        { value: 'moderate', label: wo ? 'Diggante' : 'Modéré', description: wo ? 'Teggin ak waxe lu leer, ñu yam' : 'Équilibre entre respect et franchise', icon: 'users' },
+        { value: 'open', label: wo ? 'Ubbeeku' : 'Ouvert', description: wo ? "Mbir yu ñuy wax ci kanam, duñu ma jaaxal" : "Je suis à l'aise avec des sujets directs", icon: 'users' },
       ],
     },
     {
       key: 'educationLevel',
-      title: wo ? 'Naka nga bëgg leeral yi ?' : 'Comment préfères-tu les explications ?',
+      title: wo ? 'Naka nga bëgg ñu leeral la ?' : 'Comment préfères-tu les explications ?',
       subtitle: wo
-        ? 'Lii dina nu dimbali ngir tëral tontu yi ci sa hakk.'
+        ? 'Lii day dimbali nu dëppoole tontu yi ak la nga bëgg.'
         : 'Cela nous aide à doser la complexité des réponses.',
       options: [
-        { value: 'basic', label: wo ? 'Leeral yu woyof' : 'Explications simples', description: wo ? 'Jëfandikoo baat yu bés-bu-nekk' : 'Utiliser des mots de tous les jours', icon: 'message-circle' },
-        { value: 'intermediate', label: wo ? 'Xët bu diggante' : 'Niveau intermédiaire', description: wo ? 'Jaxasoo baat yu woyof ak baat yu doktoor' : 'Mélange de vulgarisation et de termes médicaux', icon: 'message-circle' },
-        { value: 'advanced', label: wo ? 'Leeral yu xóot' : 'Explications détaillées', description: wo ? "Bëgg naa baat yu doktoor yu wóor" : "J'apprécie les termes médicaux précis", icon: 'message-circle' },
+        { value: 'basic', label: wo ? 'Leeral yu yomb' : 'Explications simples', description: wo ? 'Jëfandikoo baat yu ñuy wax bés bu nekk' : 'Utiliser des mots de tous les jours', icon: 'message-circle' },
+        { value: 'intermediate', label: wo ? 'Diggante' : 'Niveau intermédiaire', description: wo ? 'Boole baat yu yomb ak baati doktoor' : 'Mélange de vulgarisation et de termes médicaux', icon: 'message-circle' },
+        { value: 'advanced', label: wo ? 'Leeral yu xóot' : 'Explications détaillées', description: wo ? "Bëgg naa baati doktoor yu leer" : "J'apprécie les termes médicaux précis", icon: 'message-circle' },
       ],
     },
     {
       key: 'preferredTone',
-      title: wo ? "Naka nga bëgg chatbot bi wax ak yow ?" : "Comment souhaites-tu que le chatbot s'adresse à toi ?",
+      title: wo ? "Naka nga bëgg chatbot bi di la waxe ?" : "Comment souhaites-tu que le chatbot s'adresse à toi ?",
       subtitle: wo
-        ? 'Mën nga soppi baat bii ci kanam, ci sa bérab.'
+        ? 'Mën nga soppi anam gii ci kanam, ci sa bérab, soo ko bëggee.'
         : 'Tu pourras changer ce ton plus tard depuis ton espace si tu veux.',
       options: [
-        { value: 'sisterly', label: wo ? 'Baat bu mbokk' : 'Ton complice', description: wo ? 'Bu tàng, bu neex te jege lool' : 'Chaleureux, doux et très proche', icon: 'smile' },
-        { value: 'friendly', label: wo ? 'Baat bu baax' : 'Ton bienveillant', description: wo ? 'Bu woyof, dëgëral te dëggu' : 'Simple, rassurant et naturel', icon: 'sun' },
-        { value: 'formal', label: wo ? 'Baat bu teral' : 'Ton respectueux', description: wo ? 'Bu sedd, bu wóor te bu teral' : 'Plus posé, plus neutre et plus formel', icon: 'bookmark' },
+        { value: 'sisterly', label: wo ? 'Anam gu xaritu' : 'Ton complice', description: wo ? 'Mu tàng, mu lewet te jege lool' : 'Chaleureux, doux et très proche', icon: 'smile' },
+        { value: 'friendly', label: wo ? 'Anam gu yërmande' : 'Ton bienveillant', description: wo ? 'Mu yomb, di dalal xel te dëggu' : 'Simple, rassurant et naturel', icon: 'sun' },
+        { value: 'formal', label: wo ? 'Anam gu teggin' : 'Ton respectueux', description: wo ? 'Mu gën a dal, gën a diggante te gën a teggin' : 'Plus posé, plus neutre et plus formel', icon: 'bookmark' },
       ],
     },
     {
       key: 'audioPreference',
-      title: wo ? "Bëgg nga jëfandikoo baat (audio) ?" : "Souhaites-tu utiliser l'audio ?",
+      title: wo ? "Bëgg nga déglu (audio) ?" : "Souhaites-tu utiliser l'audio ?",
       subtitle: wo
-        ? "Mën nga soppi sa xalaat ci kanam te laaj transcription ci app bi."
+        ? "Mën nga soppi sa xalaat saa su la neexee te laaj ñu bind la ko ci app bi."
         : "Tu pourras toujours changer d'avis et demander une transcription dans l'application.",
       options: [
-        { value: 'always', label: wo ? 'Léegi léegi' : 'Toujours', description: wo ? "Bëgg naa jëfandikoo baat bu ko mën" : "Je veux privilégier l'audio quand c'est possible", icon: 'volume-2' },
-        { value: 'sometimes', label: wo ? 'Yenn yoon' : 'Parfois', description: wo ? "Bëgg naa baat rekk ci yenn waxtu" : "Je veux l'audio seulement selon le moment", icon: 'headphones' },
-        { value: 'never', label: wo ? 'Muñu ko' : 'Jamais', description: wo ? 'Bëgg naa des ci bataaxal' : 'Je préfère rester sur du texte', icon: 'volume-x' },
+        { value: 'always', label: wo ? 'Saa su ne' : 'Toujours', description: wo ? "Bëgg naa déglu saa su ko manee" : "Je veux privilégier l'audio quand c'est possible", icon: 'volume-2' },
+        { value: 'sometimes', label: wo ? 'Yenn yoon' : 'Parfois', description: wo ? "Bëgg naa déglu yenn saa yi rekk" : "Je veux l'audio seulement selon le moment", icon: 'headphones' },
+        { value: 'never', label: wo ? 'Mukk' : 'Jamais', description: wo ? 'Bëgg naa jàng rekk' : 'Je préfère rester sur du texte', icon: 'volume-x' },
       ],
     },
     {
       key: 'needsSupport',
-      title: wo ? 'Ndax soxla nga ndimbal ci xol ?' : 'As-tu besoin de soutien émotionnel ?',
+      title: wo ? 'Ndax soxla nga ndimbal ci xel ?' : 'As-tu besoin de soutien émotionnel ?',
       subtitle: wo
-        ? "Lii dina nu dimbali ngir jël benn baat bu gën a dëgëral la te gën lay àndal."
+        ? "Lii day dimbali nu waxe la ci anam gu gën a dalal xel, te gën a ànd ak yaw su ko soxlaa."
         : "Cela nous aide à adopter un ton plus rassurant et à mieux t'accompagner si besoin.",
       options: [
-        { value: 'yes', label: wo ? "Waaw, soxla naa ko" : "Oui, j'en ai besoin", description: wo ? "Bëgg naa ndimbal bu gën a neex te dëgëral" : "Je veux un accompagnement plus doux et réconfortant", icon: 'heart' },
-        { value: 'sometimes', label: wo ? 'Yenn yoon' : 'Parfois', description: wo ? 'Ci lu ci mbir mi walla waxtu wi, mën naa ci am njariñ' : 'Selon les sujets ou les moments, cela peut m’aider', icon: 'moon' },
-        { value: 'no', label: wo ? 'Bu ko wóor' : 'Pas spécialement', description: wo ? 'Bëgg naa lu jëkk tontu yu leer te njariñ' : 'Je préfère surtout des réponses directes et pratiques', icon: 'check-circle' },
+        { value: 'yes', label: wo ? "Waaw, soxla naa ko" : "Oui, j'en ai besoin", description: wo ? "Bëgg naa ndimbal gu gën a lewet te di dalal xel" : "Je veux un accompagnement plus doux et réconfortant", icon: 'heart' },
+        { value: 'sometimes', label: wo ? 'Yenn yoon' : 'Parfois', description: wo ? 'Aju ci mbir mi walla jamono ji, mën na ma dimbali' : 'Selon les sujets ou les moments, cela peut m’aider', icon: 'moon' },
+        { value: 'no', label: wo ? 'Déet, du lool' : 'Pas spécialement', description: wo ? 'Gën naa bëgg tontu yu leer te am njariñ' : 'Je préfère surtout des réponses directes et pratiques', icon: 'check-circle' },
       ],
     },
   ];
@@ -381,7 +381,7 @@ export default function PersonnalisationScreen() {
     if (isLastQuestion) {
       return wo ? 'Xool sama bérab' : 'Découvrir mon espace';
     }
-    return wo ? 'Jokkoo' : 'Continuer';
+    return wo ? 'Wéy' : 'Continuer';
   }, [isLastQuestion, wo]);
 
   const handleBack = () => {
@@ -580,13 +580,13 @@ export default function PersonnalisationScreen() {
 
           <Pressable onPress={handleSkip} style={styles.skipButton}>
             <Text style={styles.skipButtonText}>
-              {wo ? 'Wàcce etap bii léegi' : 'Passer cette étape pour le moment'}
+              {wo ? 'Bàyyi tappu bii ba ci kanam' : 'Passer cette étape pour le moment'}
             </Text>
           </Pressable>
 
       <Text style={styles.footnote}>
             {wo
-              ? 'Mën nga soppi tànneef yii ci Sama bérab, ci lu ne waxtu.'
+              ? 'Mën nga soppi tànnéef yii ci « Mon espace » saa su la neexee.'
               : 'Tu pourras modifier ces préférences dans Mon espace à tout moment.'}
           </Text>
         </View>

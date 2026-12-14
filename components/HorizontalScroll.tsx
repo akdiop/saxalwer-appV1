@@ -89,7 +89,7 @@ export function HorizontalScroll({
             pressed && styles.arrowPressed,
           ]}
           accessibilityRole="button"
-          accessibilityLabel={language === 'wo' ? 'Dem ci càmmooñ' : 'Défiler vers la gauche'}
+          accessibilityLabel={language === 'wo' ? 'Dem càmmoñ' : 'Défiler vers la gauche'}
         >
           <Feather name="chevron-left" size={18} color={arrowColor} />
         </Pressable>
@@ -131,7 +131,7 @@ export function HorizontalScroll({
             pressed && styles.arrowPressed,
           ]}
           accessibilityRole="button"
-          accessibilityLabel={language === 'wo' ? 'Dem ci ndijoor' : 'Défiler vers la droite'}
+          accessibilityLabel={language === 'wo' ? 'Dem ndijoor' : 'Défiler vers la droite'}
         >
           <Feather name="chevron-right" size={18} color={arrowColor} />
         </Pressable>

@@ -30,9 +30,9 @@ export default function OrientationHistory({ maxItems }: OrientationHistoryProps
   const handleMarkComplete = async (id: string) => {
     const confirmed = await confirmAction({
       title: wo ? 'Dem nga seetlu ?' : 'Consultation effectuée ?',
-      message: wo ? 'Bind ne jubluwaay bii jeex na ?' : 'Marquer cette orientation comme complétée ?',
+      message: wo ? 'Ndax nu bind ne jubbal bii mat na ?' : 'Marquer cette orientation comme complétée ?',
       confirmLabel: wo ? 'Waaw' : 'Oui',
-      cancelLabel: wo ? 'Bàyyi' : 'Annuler',
+      cancelLabel: wo ? 'Neenal' : 'Annuler',
     });
 
     if (confirmed) {
@@ -65,7 +65,7 @@ export default function OrientationHistory({ maxItems }: OrientationHistoryProps
             {new Date(item.timestamp).toLocaleDateString('fr-FR')}
           </Text>
           {item.completed && (
-            <Text style={styles.completed}>{wo ? '✓ Dem nga seetlu' : '✓ Consultation effectuée'}</Text>
+            <Text style={styles.completed}>{wo ? '✓ Seetsi nga doktoor' : '✓ Consultation effectuée'}</Text>
           )}
         </View>
         {!item.completed && (
@@ -92,7 +92,7 @@ export default function OrientationHistory({ maxItems }: OrientationHistoryProps
           size={32}
           color={colors.mutedText}
         />
-        <Text style={styles.emptyText}>{wo ? 'Amul benn jubluwaay bu ñu bind' : 'Aucune orientation enregistrée'}</Text>
+        <Text style={styles.emptyText}>{wo ? 'Amul benn jubbal bu ñu denc' : 'Aucune orientation enregistrée'}</Text>
       </View>
     );
   }

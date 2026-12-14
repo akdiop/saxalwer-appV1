@@ -104,23 +104,23 @@ const CONSULTATION_PREP = [
   {
     icon: 'edit-3',
     titleFr: 'Avant d’y aller',
-    titleWo: 'Bala ngay dem',
+    titleWo: 'Balaa ngay dem',
     textFr: 'Note la date de tes dernières règles, ce qui a changé, ce qui te gêne le plus et les traitements déjà essayés.',
-    textWo: 'Bind bésu sa règles yu mujj, li soppeeku, li la gëna sonal ak traitements yi nga mas a jëfandikoo.',
+    textWo: 'Bind bésu sa weer wu mujj, li soppeeku, li la gën a metti ak faju yi nga jéemoon.',
   },
   {
     icon: 'message-circle',
     titleFr: 'Pendant l’échange',
-    titleWo: 'Bu ngeen di wax',
+    titleWo: 'Ci biir waxtaan wi',
     textFr: 'Dis avec tes mots ce que tu ressens, depuis quand, à quelle fréquence et ce que tu aimerais comprendre.',
-    textWo: 'Wax ak sa baat li ngay yëg, kañ la tàmbali, ni mu faral di am ak li nga bëgg a dégg.',
+    textWo: 'Wax ak say baat li ngay yëg, ba kañ, ñaata yoon ak li nga bëgg a xam.',
   },
   {
     icon: 'help-circle',
     titleFr: 'Avant de sortir',
-    titleWo: 'Bala ngay génn',
+    titleWo: 'Balaa ngay génn',
     textFr: 'Vérifie que tu as compris le diagnostic proposé, les examens utiles, le traitement, et quand revenir.',
-    textWo: 'Xool ndax dégg nga diagnostic bi, examens yi am solo, traitement bi ak kañ nga wara dellu.',
+    textWo: 'Wóoral ne dégg nga li fajkat bi gis (diagnostic), seetu yi soxla, faj gi, ak kañ ngay dellusi.',
   },
 ] as const;
 
@@ -227,10 +227,10 @@ export default function RessourcesPage() {
           subtitle={
             isConsultationFocus
               ? wo
-                ? 'Waajal sa consultation ak ay repères yu leer'
+                ? 'Waajal sa seetu doktoor ak ay màndarga yu leer'
                 : 'Prépare ta consultation avec des repères clairs'
               : wo
-                ? 'Seetlu ndimbal yi ngay soxla'
+                ? 'Gis ci saa si ndimbal gi dëppoo ak yaw'
                 : "Trouve rapidement l'aide qui te correspond"
           }
         />
@@ -239,25 +239,25 @@ export default function RessourcesPage() {
           <View style={styles.heroBadge}>
             <Feather name="compass" size={13} color="rgba(255,255,255,0.82)" />
             <Text style={styles.heroBadgeText}>
-              {isConsultationFocus ? (wo ? 'Wàcc consultation' : 'Consultation') : wo ? 'Yoon yi' : 'Ressources'}
+              {isConsultationFocus ? (wo ? 'Seetu doktoor' : 'Consultation') : wo ? 'Gindikaay yi' : 'Ressources'}
             </Text>
           </View>
           <Text style={styles.heroTitle}>
             {isConsultationFocus
               ? wo
-                ? 'Jàng, waajal te gis baat yu am solo bala consultation'
+                ? 'Jàng, waajal sa bopp te gis baat yu jub balaa seetu doktoor bi'
                 : 'Lis, prépare-toi et trouve les bons mots avant la consultation'
               : wo
-                ? 'Seetal ndimbal yi gëna jëm ci sa soxla'
+                ? 'Gis gindikaay bu jub ci jamono ju jub'
                 : 'Trouve la bonne ressource au bon moment'}
           </Text>
           <Text style={styles.heroDescription}>
             {isConsultationFocus
               ? wo
-                ? 'Jàngale yu jëm ci consultation, waxi-kàddu yu am solo ak repères pratiques ngir nga man a wax sa soxla ci xel mu dal.'
+                ? 'Bind yu jëm ci mbir mi, baat yu am njariñ ak màndarga yu leer ngir dimbali jigéen ji mu mën a leeral ay màndargaam, laaj ay laajam te gën a dégg digal yi.'
                 : 'Articles ciblés, vocabulaire utile et repères pratiques pour aider la patiente à expliquer ses symptômes, poser ses questions et mieux comprendre les consignes.'
               : wo
-                ? 'Jàngale, termes utiles, centres ak yeneen ndimbal yu jëm ci sa yoon.'
+                ? 'Bind, firi baat, màndarga yu leer ak jot yu gaaw ngir gindi la te doo réer.'
                 : 'Articles, glossaire, repères pratiques et accès rapides pour t’orienter sans te perdre.'}
           </Text>
         </View>
@@ -271,10 +271,10 @@ export default function RessourcesPage() {
             placeholder={
               isConsultationFocus
                 ? wo
-                  ? 'Seetlu article bu jëm ci consultation...'
+                  ? 'Seet ab bind ngir waajal seetu doktoor bi...'
                   : 'Rechercher un article pour préparer la consultation...'
                 : wo
-                  ? 'Seetlu jàngale...'
+                  ? 'Seet ay gindikaay...'
                   : 'Rechercher des ressources...'
             }
             placeholderTextColor="rgba(74,47,39,0.45)"
@@ -285,7 +285,7 @@ export default function RessourcesPage() {
         {isConsultationFocus ? (
           <View style={styles.prepCard}>
             <Text style={styles.prepTitle}>
-              {wo ? 'Waajal balaa consultation' : 'Repères avant la consultation'}
+              {wo ? 'Màndarga balaa seetu doktoor' : 'Repères avant la consultation'}
             </Text>
             <View style={styles.prepList}>
               {CONSULTATION_PREP.map((item) => (
@@ -306,10 +306,10 @@ export default function RessourcesPage() {
         <Text style={styles.sectionLabel}>
           {isConsultationFocus
             ? wo
-              ? 'Sujet yi war a waajal'
+              ? 'Mbir yi ngay waajal'
               : 'Sujets à préparer'
             : wo
-              ? 'Sujet yu bare ñuy laaj'
+              ? 'Mbir yi ñu gën a bëgg'
               : 'Sujets populaires'}
         </Text>
         <View style={styles.tagsWrap}>
@@ -323,7 +323,7 @@ export default function RessourcesPage() {
         {isConsultationFocus ? (
           <>
             <Text style={styles.sectionLabel}>
-              {wo ? 'Waxi-kàddu yu jariñ bala consultation' : 'Glossaire utile avant le rendez-vous'}
+              {wo ? 'Firi baat yu am njariñ balaa ndajeem bi' : 'Glossaire utile avant le rendez-vous'}
             </Text>
             <View style={styles.glossaryPreviewList}>
               {glossaryPreview.map(({ term, entry }) => (
@@ -343,14 +343,14 @@ export default function RessourcesPage() {
             <Feather name="book-open" size={18} color={COLORS.deepGreen} />
           </View>
           <View style={{ flex: 1 }}>
-            <Text style={styles.glossaryTitle}>{wo ? 'Baatuwaay yi' : 'Glossaire'}</Text>
+            <Text style={styles.glossaryTitle}>{wo ? 'Glossaire (baat yi)' : 'Glossaire'}</Text>
             <Text style={styles.glossaryText}>
               {isConsultationFocus
                 ? wo
-                  ? 'Jàngat baat yu mën a feeñ ci consultation ngir nga gën a dégg li ñu lay wax.'
+                  ? 'Gisal baat yi ñuy faral di dégg ci seetu doktoor ngir gën a dégg li fajkat biy leeral.'
                   : 'Retrouve les mots qui reviennent souvent en consultation pour mieux comprendre ce que le soignant explique.'
                 : wo
-                  ? 'Seet waxi santé sexuelle ak reproductive te filtre ko ci theme.'
+                  ? 'Gisal baati wér-gu-yaramu séy ak jur, ak seetukaay ci mbir mu nekk.'
                   : 'Retrouve les termes de santé sexuelle et reproductive, avec filtres par thème.'}
             </Text>
           </View>
@@ -360,10 +360,10 @@ export default function RessourcesPage() {
         <Text style={styles.sectionLabel}>
           {isConsultationFocus
             ? wo
-              ? 'Articles bala consultation'
+              ? 'Bind yu balaa seetu doktoor'
               : 'Articles avant la consultation'
             : wo
-              ? 'Digalante yi'
+              ? 'Digal yi'
               : 'Suggestions'}
         </Text>
         <View style={styles.cards}>
@@ -395,7 +395,7 @@ export default function RessourcesPage() {
         <View style={styles.actionsRow}>
           <Pressable style={styles.actionBtn} onPress={() => router.push('/carte' as any)}>
             <Feather name="map-pin" size={15} color={COLORS.deepGreen} />
-            <Text style={styles.actionText}>{wo ? 'Centre yi' : 'Centres'}</Text>
+            <Text style={styles.actionText}>{wo ? 'Bérébi faju' : 'Centres'}</Text>
           </Pressable>
           <Pressable style={styles.actionBtn} onPress={() => router.push('/faq' as any)}>
             <Feather name="help-circle" size={15} color={COLORS.deepGreen} />
@@ -403,11 +403,11 @@ export default function RessourcesPage() {
           </Pressable>
           <Pressable style={styles.actionBtn} onPress={() => router.push('/bibliotheque' as any)}>
             <Feather name="book-open" size={15} color={COLORS.deepGreen} />
-            <Text style={styles.actionText}>{wo ? 'Jàngale' : 'Bibliothèque'}</Text>
+            <Text style={styles.actionText}>{wo ? 'Téere-dencukaay' : 'Bibliothèque'}</Text>
           </Pressable>
           <Pressable style={styles.actionBtn} onPress={() => router.push('/glossaire' as any)}>
             <Feather name="type" size={15} color={COLORS.deepGreen} />
-            <Text style={styles.actionText}>{wo ? 'Baatuwaay yi' : 'Glossaire'}</Text>
+            <Text style={styles.actionText}>{wo ? 'Glossaire (baat yi)' : 'Glossaire'}</Text>
           </Pressable>
         </View>
       </ScrollView>

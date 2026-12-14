@@ -9,9 +9,9 @@ import { useApp } from '../context/appcontext';
 import { SYMPTOM_REFLEX_CARDS, type ReflexLevel } from '../data/symptomReflexGame';
 
 const LEVELS: { value: ReflexLevel; labelFr: string; labelWo: string; icon: React.ComponentProps<typeof Feather>['name'] }[] = [
-	{ value: 'normal', labelFr: "C'est normal", labelWo: 'Normal la', icon: 'check' },
+	{ value: 'normal', labelFr: "C'est normal", labelWo: 'Lu ni mu ware la', icon: 'check' },
 	{ value: 'surveiller', labelFr: 'À surveiller', labelWo: 'Xool ko', icon: 'eye' },
-	{ value: 'urgent', labelFr: 'Consulter vite', labelWo: 'Dem gaaw', icon: 'alert-triangle' },
+	{ value: 'urgent', labelFr: 'Consulter vite', labelWo: 'Seetal doktoor ci saa si', icon: 'alert-triangle' },
 ];
 
 function pickIndex(answered: number[]): number {
@@ -49,17 +49,17 @@ export default function JeuReflexeScreen() {
 	return (
 		<SafeAreaView style={styles.safeArea}>
 			<ScrollView contentContainerStyle={styles.content}>
-				<ScreenHeader title={wo ? 'Jëfin bu jub' : 'Le bon réflexe'} />
+				<ScreenHeader title={wo ? 'Jëf ju jub' : 'Le bon réflexe'} />
 				<Text style={styles.subtitle}>
 					{wo
-						? 'Xool xewël bi, tànnal jëfin bi la gëna jub.'
+						? 'Jàng mbir mi, tànnal jëf ji la gën a jub.'
 						: 'Lis la situation, choisis le réflexe qui te semble le plus juste.'}
 				</Text>
 
 				<View style={styles.scoreBanner}>
 					<Text style={styles.scoreBannerText}>
 						{wo
-							? `${symptomReflexAnswered.length} / ${SYMPTOM_REFLEX_CARDS.length} jëfin yu jub · ${knowledgeScore} point xam-xam`
+							? `${symptomReflexAnswered.length} / ${SYMPTOM_REFLEX_CARDS.length} jëf yu jub · ${knowledgeScore} poñu xam-xam`
 							: `${symptomReflexAnswered.length} / ${SYMPTOM_REFLEX_CARDS.length} bons réflexes · ${knowledgeScore} points de connaissance`}
 					</Text>
 				</View>

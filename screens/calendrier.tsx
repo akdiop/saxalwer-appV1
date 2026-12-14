@@ -180,7 +180,7 @@ export default function CalendrierScreen() {
           notify(
             'SaxalWér',
             wo
-              ? "Mënuma denc sa rendez-vous léegi. Xool ndax sa telefon am na bérab."
+              ? "Mënunu denc sa rendez-vous léegi. Xoolal ndax am na bérab ci sa telefon."
               : "Impossible d'enregistrer ton rendez-vous pour le moment. Vérifie l'espace de stockage disponible sur ton appareil."
           );
         }
@@ -288,7 +288,7 @@ export default function CalendrierScreen() {
       <SaxalPage contentContainerStyle={styles.pageContent}>
         <View style={discreteMode ? styles.discreteBlur : undefined}>
           <SaxalPageHeading
-            eyebrow={wo ? 'Topptoo' : 'Suivi'}
+            eyebrow={wo ? 'Topp' : 'Suivi'}
             title={wo ? 'Sama calendrier' : 'Mon calendrier'}
             onBack={leaveScreen}
             rightSlot={
@@ -301,7 +301,7 @@ export default function CalendrierScreen() {
                   onPress={toggleOralMode}
                   style={styles.actionIconPill}
                   accessibilityRole="button"
-                  accessibilityLabel={wo ? (oralMode ? 'Fongi mode oral' : 'Ubbil mode oral') : (oralMode ? 'Désactiver le mode oral' : 'Activer le mode oral')}
+                  accessibilityLabel={wo ? (oralMode ? 'Fongi mode oral' : 'Ubbi jàngal tontu yi ci kàddu') : (oralMode ? 'Désactiver le mode oral' : 'Activer le mode oral')}
                   accessibilityState={{ selected: oralMode }}
                 >
                   <Ionicons
@@ -315,7 +315,7 @@ export default function CalendrierScreen() {
                   onPress={handleSpeak}
                   style={styles.actionIconPill}
                   accessibilityRole="button"
-                  accessibilityLabel={wo ? 'Dégluwaat péeteg bi' : 'Écouter le résumé'}
+                  accessibilityLabel={wo ? 'Déglu tënk bi' : 'Écouter le résumé'}
                 >
                   <Ionicons name="play-outline" size={16} color={colors.deepGreen} />
                 </Pressable>
@@ -331,7 +331,7 @@ export default function CalendrierScreen() {
                   onPress={goToPreviousMonth}
                   style={styles.monthNavButton}
                   accessibilityRole="button"
-                  accessibilityLabel={wo ? 'Weer bi jëkk' : 'Mois précédent'}
+                  accessibilityLabel={wo ? 'Weer wi weesu' : 'Mois précédent'}
                 >
                   <Ionicons name="chevron-back" size={20} color={colors.deepGreen} />
                 </Pressable>
@@ -342,7 +342,7 @@ export default function CalendrierScreen() {
                   onPress={goToNextMonth}
                   style={styles.monthNavButton}
                   accessibilityRole="button"
-                  accessibilityLabel={wo ? 'Weer biy ñëw' : 'Mois suivant'}
+                  accessibilityLabel={wo ? 'Weer wiy ñëw' : 'Mois suivant'}
                 >
                   <Ionicons name="chevron-forward" size={20} color={colors.deepGreen} />
                 </Pressable>
@@ -423,12 +423,12 @@ export default function CalendrierScreen() {
               </View>
 
               <View style={styles.legendCard}>
-                <Text style={styles.legendTitle}>{wo ? 'Firndeel' : 'Légende'}</Text>
+                <Text style={styles.legendTitle}>{wo ? 'Leeral màndarga yi' : 'Légende'}</Text>
 
                 <View style={styles.legendList}>
                   <View style={styles.legendItem}>
                     <View style={[styles.legendDot, { backgroundColor: colors.terracotta }]} />
-                    <Text style={styles.legendText}>{wo ? 'Jamonoy règles' : 'Période de règles'}</Text>
+                    <Text style={styles.legendText}>{wo ? 'Jamonoy weer (règles)' : 'Période de règles'}</Text>
                   </View>
 
                   <View style={styles.legendItem}>
@@ -473,7 +473,7 @@ export default function CalendrierScreen() {
                       <Text style={styles.emptyAppointmentsTitle}>{wo ? 'Amul benn rendez-vous' : 'Aucun rendez-vous'}</Text>
                       <Text style={styles.emptyAppointmentsText}>
                         {wo
-                          ? 'Yokkal benn fàttali, benn xayma walla benn bind ngir des am firnde bu leer ci bés bii.'
+                          ? 'Yokkal ab fàttali, ab consultation walla lu nga bind ngir fàttaliku bés bii.'
                           : 'Ajoute un rappel, une consultation ou une note de suivi pour garder une trace claire de cette journée.'}
                       </Text>
                     </View>
@@ -570,7 +570,7 @@ export default function CalendrierScreen() {
                                   color={itemColor}
                                 />
                                 <Text style={[styles.reminderActiveText, { color: itemColor }]}>
-                                  {wo ? 'Fàttali bi dox na' : 'Rappel activé'}
+                                  {wo ? 'Fàttali bi ubbi na' : 'Rappel activé'}
                                 </Text>
                               </View>
                             ) : null}
@@ -586,7 +586,7 @@ export default function CalendrierScreen() {
                   <Text style={styles.emptySelectionTitle}>{wo ? 'Tànnal benn bés ngir wéy' : 'Choisis une date pour continuer'}</Text>
                   <Text style={styles.emptySelectionText}>
                     {wo
-                      ? 'Rendez-vous yi, fàttali yi ak wottu weer wi dañuy feeñ fii bu nga tànnee benn bés.'
+                      ? 'Rendez-vous yi, fàttali yi ak topp weer wi dañuy feeñ fii bu nga tànnee ab bés.'
                       : 'Les rendez-vous, les rappels et le suivi du cycle apparaissent ici quand une journée est sélectionnée.'}
                   </Text>
                 </View>
@@ -607,7 +607,7 @@ export default function CalendrierScreen() {
 
           <View style={styles.modalSheet}>
             <View style={styles.modalHeader}>
-              <Text style={styles.modalTitle}>{wo ? 'Yokk rendez-vous' : 'Nouveau rendez-vous'}</Text>
+              <Text style={styles.modalTitle}>{wo ? 'Rendez-vous bu bees' : 'Nouveau rendez-vous'}</Text>
               <Pressable
                 onPress={() => setShowAddModal(false)}
                 style={styles.modalCloseButton}
@@ -628,10 +628,10 @@ export default function CalendrierScreen() {
 
                 <View style={styles.typeGrid}>
                   {[
-                    { value: 'medical' as const, labelFr: 'Médical', labelWo: 'Medical' },
+                    { value: 'medical' as const, labelFr: 'Médical', labelWo: 'Ci wàllu paj' },
                     { value: 'contraception' as const, labelFr: 'Contraception', labelWo: 'Contraception' },
-                    { value: 'cycle' as const, labelFr: 'Cycle', labelWo: 'Weer' },
-                    { value: 'other' as const, labelFr: 'Autre', labelWo: 'Beneen' },
+                    { value: 'cycle' as const, labelFr: 'Cycle', labelWo: 'Weer (cycle)' },
+                    { value: 'other' as const, labelFr: 'Autre', labelWo: 'Leneen' },
                   ].map((typeItem) => {
                     const isSelected = draft.type === typeItem.value;
                     const iconColor = isSelected
@@ -668,14 +668,14 @@ export default function CalendrierScreen() {
               </View>
 
               <View style={styles.formSection}>
-                <Text style={styles.fieldLabel}>{wo ? 'Turu' : 'Titre'} *</Text>
+                <Text style={styles.fieldLabel}>{wo ? 'Tur' : 'Titre'} *</Text>
                 <TextInput
                   value={draft.title}
                   onChangeText={(value) => setDraft((previousDraft) => ({ ...previousDraft, title: value }))}
-                  placeholder={wo ? 'Bind turu bi' : 'Ex: Consultation gyneco'}
+                  placeholder={wo ? 'Misaal : consultation gynéco' : 'Ex: Consultation gyneco'}
                   placeholderTextColor="rgba(74,47,39,0.45)"
                   style={styles.input}
-                  accessibilityLabel={wo ? 'Turu' : 'Titre'}
+                  accessibilityLabel={wo ? 'Tur' : 'Titre'}
                 />
               </View>
 
@@ -693,26 +693,26 @@ export default function CalendrierScreen() {
               </View>
 
               <View style={styles.formSection}>
-                <Text style={styles.fieldLabel}>{wo ? 'Doxtooru' : 'Médecin / Praticien'}</Text>
+                <Text style={styles.fieldLabel}>{wo ? 'Doktoor / liggéeykatu wér-gu-yaram' : 'Médecin / Praticien'}</Text>
                 <TextInput
                   value={draft.doctor}
                   onChangeText={(value) => setDraft((previousDraft) => ({ ...previousDraft, doctor: value }))}
-                  placeholder={wo ? 'Bind tur bi' : 'Ex: Dr. Diallo'}
+                  placeholder={wo ? 'Misaal : Dr. Diallo' : 'Ex: Dr. Diallo'}
                   placeholderTextColor="rgba(74,47,39,0.45)"
                   style={styles.input}
-                  accessibilityLabel={wo ? 'Doxtooru' : 'Médecin / Praticien'}
+                  accessibilityLabel={wo ? 'Doktoor / liggéeykatu wér-gu-yaram' : 'Médecin / Praticien'}
                 />
               </View>
 
               <View style={styles.formSection}>
-                <Text style={styles.fieldLabel}>{wo ? 'Taasu' : 'Lieu'}</Text>
+                <Text style={styles.fieldLabel}>{wo ? 'Bérab' : 'Lieu'}</Text>
                 <TextInput
                   value={draft.location}
                   onChangeText={(value) => setDraft((previousDraft) => ({ ...previousDraft, location: value }))}
-                  placeholder={wo ? 'Bind taasu bi' : 'Ex: Centre de sante du Plateau'}
+                  placeholder={wo ? 'Misaal : centre de santé bu Plateau' : 'Ex: Centre de sante du Plateau'}
                   placeholderTextColor="rgba(74,47,39,0.45)"
                   style={styles.input}
-                  accessibilityLabel={wo ? 'Taasu' : 'Lieu'}
+                  accessibilityLabel={wo ? 'Bérab' : 'Lieu'}
                 />
               </View>
 
@@ -721,7 +721,7 @@ export default function CalendrierScreen() {
                 <TextInput
                   value={draft.notes}
                   onChangeText={(value) => setDraft((previousDraft) => ({ ...previousDraft, notes: value }))}
-                  placeholder={wo ? 'Yokk bind yi...' : 'Ajoute des notes...'}
+                  placeholder={wo ? 'Yokkal li nga bëgg a bind...' : 'Ajoute des notes...'}
                   placeholderTextColor="rgba(74,47,39,0.45)"
                   multiline
                   numberOfLines={3}
@@ -742,7 +742,7 @@ export default function CalendrierScreen() {
               >
                 <View style={styles.reminderLeft}>
                   <Ionicons name="notifications-outline" size={18} color={colors.gold} />
-                  <Text style={styles.reminderLabel}>{wo ? 'Rappel' : 'Activer rappel'}</Text>
+                  <Text style={styles.reminderLabel}>{wo ? 'Ubbi fàttali bi' : 'Activer rappel'}</Text>
                 </View>
 
                 <View style={[styles.toggleTrack, draft.reminder && styles.toggleTrackOn]}>
@@ -752,7 +752,7 @@ export default function CalendrierScreen() {
 
               <View style={styles.modalButtonsRow}>
                 <Pressable onPress={() => setShowAddModal(false)} style={styles.cancelButton}>
-                  <Text style={styles.cancelButtonText}>{wo ? 'Dindi' : 'Annuler'}</Text>
+                  <Text style={styles.cancelButtonText}>{wo ? 'Neenal' : 'Annuler'}</Text>
                 </Pressable>
 
                 <Pressable

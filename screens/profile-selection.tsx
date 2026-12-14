@@ -17,21 +17,21 @@ const PROFILES = [
     label: 'Adolescente',
     labelWo: 'Ndaw',
     description: 'Un espace clair et rassurant pour comprendre ton corps.',
-    descriptionWo: 'Benn bérab bu leer te dal ngir dégg sa yaram.',
+    descriptionWo: 'Ab bérab bu leer te dalal xel ngir xam sa yaram.',
   },
   {
     id: 'jeune-femme',
     label: 'Jeune femme',
-    labelWo: 'Jigéen bu ndaw',
+    labelWo: 'Jigéen ju ndaw',
     description: 'Des ressources adaptées à ton cycle, ta santé et tes besoins.',
-    descriptionWo: 'Xibaar yu jubluji sa weer, sa wér-gu-yaram ak sa soxla yi.',
+    descriptionWo: 'Gindikaay yu dëppoo ak sa weer, sa wér-gu-yaram ak say soxla.',
   },
   {
     id: 'maman',
     label: 'Maman / future maman',
-    labelWo: 'Yaay / yaay bu ñëw',
+    labelWo: 'Yaay / yaay ju ñuy xaar',
     description: 'Un accompagnement doux pour ta santé et ton bien-être.',
-    descriptionWo: 'Ndimbal bu dal ngir sa wér-gu-yaram ak sa noflaay.',
+    descriptionWo: 'Ab ànd bu lewet ngir sa wér-gu-yaram ak sa dund gu dal.',
   },
 ];
 
@@ -53,7 +53,7 @@ export default function ProfileSelectionScreen() {
           <Text style={styles.title}>{wo ? 'Tànnal sa bérab' : 'Choisis ton espace'}</Text>
           <Text style={styles.subtitle}>
             {wo
-              ? "SaxalWér dafay adapter ci sa profil ngir jox la benn jëfandiku bu gën a jubluji, bu dal te am solo."
+              ? "SaxalWér dafay méngaloo ak sa profil ngir jox la jëfandikoo bu gën a dëppoo, gën a lewet te gën a am njariñ."
               : "SaxalWér s'adapte à ton profil pour t'offrir une expérience plus adaptée, plus douce et plus utile."}
           </Text>
         </View>
@@ -95,7 +95,7 @@ export default function ProfileSelectionScreen() {
           accessibilityRole="button"
         >
           <Text style={[styles.primaryBtnText, !selected && styles.primaryBtnTextDisabled]}>
-            {wo ? 'Kontinuwe' : 'Continuer'}
+            {wo ? 'Wéy' : 'Continuer'}
           </Text>
         </Pressable>
       </ScrollView>

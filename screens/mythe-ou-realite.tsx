@@ -89,10 +89,10 @@ export default function MytheOuRealiteScreen() {
 	return (
 		<SafeAreaView style={styles.safeArea}>
 			<ScrollView contentContainerStyle={styles.content}>
-				<ScreenHeader title={wo ? 'Njaaxum walla dëgg ?' : 'Mythe ou réalité ?'} />
+				<ScreenHeader title={wo ? 'Waxi nit walla dëgg ?' : 'Mythe ou réalité ?'} />
 				<Text style={styles.subtitle}>
 					{wo
-						? 'Xalaatal balaa nga xam tontu bi. Benn xalaat bu bon ci yoon, ngir gën a xam sa yaram.'
+						? 'Xalaatal balaa ngay gis tontu bi. Benn waxi nit ci yoon wu nekk, ngir gën a xam sa yaram.'
 						: 'Devine avant de découvrir la réponse. Une idée reçue à la fois, pour mieux connaître ton corps.'}
 				</Text>
 
@@ -120,10 +120,10 @@ export default function MytheOuRealiteScreen() {
 					<Text style={styles.roundTitle}>
 						{rounds.allDone
 							? wo
-								? `Seetlu nga ${DECK.length} xalaat yépp. Bravo !`
+								? `Xool nga ${DECK.length} xalaat yi yépp. Ayca !`
 								: `Tu as exploré les ${DECK.length} idées. Bravo !`
 							: wo
-								? `Tour ${rounds.round} · ${rounds.answeredInRound} / ${rounds.unlocked}`
+								? `Wër ${rounds.round} · ${rounds.answeredInRound} / ${rounds.unlocked} xalaat yu nga xool`
 								: `Tour ${rounds.round} · ${rounds.answeredInRound} / ${rounds.unlocked} idées explorées`}
 					</Text>
 					<View style={styles.roundBar}>
@@ -132,14 +132,14 @@ export default function MytheOuRealiteScreen() {
 					{!rounds.allDone && locked > 0 ? (
 						<Text style={styles.roundHint}>
 							{wo
-								? `Tontu ${remainingInRound} yi des ngir ubbi ${Math.min(NEXT_ROUND_SIZE, locked)} yu bees.`
+								? `Tontu ${remainingInRound} yi des ngir ubbi ${Math.min(NEXT_ROUND_SIZE, locked)} xalaat yu bees.`
 								: `Réponds aux ${remainingInRound} restante${remainingInRound > 1 ? 's' : ''} pour débloquer ${Math.min(NEXT_ROUND_SIZE, locked)} nouvelles idées.`}
 						</Text>
 					) : null}
 					{unlockMessage ? (
 						<Text style={styles.unlockText}>
 							{wo
-								? `${unlockMessage} xalaat yu bees ubbiku nañu ! Bësal « Suivant ».`
+								? `${unlockMessage} xalaat yu bees ubbeeku nañu ! Bës ci « Ci topp ».`
 								: `${unlockMessage} nouvelles idées débloquées ! Appuie sur « Suivant ».`}
 						</Text>
 					) : null}
@@ -148,16 +148,16 @@ export default function MytheOuRealiteScreen() {
 				<View style={styles.scoreBanner}>
 					<Text style={styles.scoreBannerText}>
 						{wo
-							? `${answeredInPool} / ${pool.length} xalaat yu seetlu · ${knowledgeScore} point xam-xam`
+							? `${answeredInPool} / ${pool.length} xalaat yu nga xool · ${knowledgeScore} poñu xam-xam`
 							: `${answeredInPool} / ${pool.length} idées explorées · ${knowledgeScore} points de connaissance`}
 					</Text>
 					<Text style={styles.scoreBannerHint}>
 						{wo
-							? "Point yi dinañu la may cëslaay ci bant bu ñuy defe (tirage au sort) : kits d'hygiène, consultations yu amul njëg, invitations, ak yeneen."
+							? "Say poñ dañuy yokk sa wërsëg ci tegu bi (tirage au sort) : kits d'hygiène, consultations yu ñu may, invitations, ak yeneen."
 							: "Tes points te donnent des chances au tirage au sort : kits d'hygiène, consultations gratuites, invitations, etc."}
 					</Text>
 					<Pressable onPress={() => router.push('/tirage' as never)}>
-						<Text style={styles.scoreBannerCta}>{wo ? 'Xool sa chance yi →' : 'Voir mes chances →'}</Text>
+						<Text style={styles.scoreBannerCta}>{wo ? 'Xool say jot →' : 'Voir mes chances →'}</Text>
 					</Pressable>
 				</View>
 

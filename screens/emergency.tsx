@@ -24,7 +24,7 @@ const CONTACTS = EMERGENCY_CONTACTS;
 
 const CALL_TIPS = {
   fr: ['Ton nom', 'Ta localisation exacte', 'Ce qui se passe', 'L’état des personnes concernées', 'Un numéro pour te rappeler'],
-  wo: ['Sa tur', 'Fu nga nekk, bu leer', 'Li xew', 'Ni ñi ci nekk tollu', 'Benn limu telefon ngir ñu woo la'],
+  wo: ['Sa tur', 'Fi nga nekk, bu leer', 'Li xew', 'Ni ñi ci laalu tollu', 'Ab nimero ngir ñu man laa woowaat'],
 };
 
 function ContactCard({ contact, wo, onCall }: { contact: Contact; wo: boolean; onCall: (tel: string) => Promise<void> }) {
@@ -60,7 +60,7 @@ export default function EmergencyScreen() {
     if (!supported) {
       notify(
         'SaxalWér',
-        wo ? 'Manul ubbi woote bi ci appareil bii.' : "Impossible de lancer l'appel sur cet appareil."
+        wo ? 'Mënunu woo ci telefon bii.' : "Impossible de lancer l'appel sur cet appareil."
       );
       return;
     }
@@ -72,12 +72,12 @@ export default function EmergencyScreen() {
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <ScreenHeader
-          title={wo ? 'Ndimbal bu gaaw' : 'Consulter sans attendre'}
-          subtitle={wo ? 'Jamp ci Senegaal' : 'Urgence Sénégal'}
+          title={wo ? 'Seeti doktoor te bañ a xaar' : 'Consulter sans attendre'}
+          subtitle={wo ? 'Lu jamp ci Senegaal' : 'Urgence Sénégal'}
         />
         <Text style={styles.subtitle}>
           {wo
-            ? 'Su la yaram jaaxalee walla mbir mu metti amee, demal ci structure de santé bu gëna jege walla wooteel numéro urgence.'
+            ? 'Su fekkee musiba la ci saa si walla ab màndarga bu la jaaxal, demal ci bérébu faju bi la gën a jege walla woo ab nimero bu jamp.'
             : 'En cas de danger immédiat ou de symptôme inquiétant, rends-toi dans la structure de santé la plus proche ou appelle un numéro d’urgence.'}
         </Text>
 
@@ -85,7 +85,7 @@ export default function EmergencyScreen() {
           <Feather name="alert-triangle" size={20} color={COLORS.red} />
           <Text style={styles.noticeText}>
             {wo
-              ? 'SaxalWér dafay jox xibaar ak jubluwaay. App bi du wuutu benn xayma ak doktoor.'
+              ? 'SaxalWér day xamle te jubbal. App bi du wuutu consultation.'
               : 'SaxalWér fournit une information éducative et une orientation. L’application ne remplace pas une consultation médicale.'}
           </Text>
         </View>
@@ -95,22 +95,22 @@ export default function EmergencyScreen() {
         ))}
 
         <View style={styles.infoCard}>
-          <Text style={styles.infoTitle} accessibilityRole="header">{wo ? 'Bu ngay woo, wax' : 'Quand tu appelles, dis'}</Text>
+          <Text style={styles.infoTitle} accessibilityRole="header">{wo ? 'Bu ngay woo, waxal' : 'Quand tu appelles, dis'}</Text>
           {(wo ? CALL_TIPS.wo : CALL_TIPS.fr).map((tip) => (
             <Text key={tip} style={styles.infoText}>• {tip}</Text>
           ))}
         </View>
 
         <View style={styles.infoCard}>
-          <Text style={styles.infoTitle} accessibilityRole="header">{wo ? 'Foo mën a dem' : 'Où consulter'}</Text>
+          <Text style={styles.infoTitle} accessibilityRole="header">{wo ? 'Fu ngay seeti doktoor' : 'Où consulter'}</Text>
           <Text style={styles.infoText}>
             {wo
-              ? 'Hôpital yi, centre de santé yi, poste de santé yi, maternité yi ak bérab gynécologie yi ci Senegaal.'
+              ? 'Opitaal yi, centre de santé yi, poste de santé yi, maternité yi ak service gynécologie yi ci Senegaal.'
               : 'Hôpitaux, centres de santé, postes de santé, maternités et services gynécologiques au Sénégal.'}
           </Text>
           <Pressable style={styles.secondaryButton} onPress={() => router.push('/carte' as never)} accessibilityRole="button">
             <Feather name="map-pin" size={16} color={COLORS.deepGreen} />
-            <Text style={styles.secondaryButtonText}>{wo ? 'Xool centres yi' : 'Voir les centres de santé'}</Text>
+            <Text style={styles.secondaryButtonText}>{wo ? 'Xool bérébi faju yi' : 'Voir les centres de santé'}</Text>
           </Pressable>
         </View>
       </ScrollView>

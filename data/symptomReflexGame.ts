@@ -24,16 +24,16 @@ export const SYMPTOM_REFLEX_CARDS: SymptomReflexCard[] = [
 		correct: 'normal',
 		explanationFr:
 			"Souvent lié à l'ovulation, sans gravité. Ça devient à surveiller seulement si ça se répète beaucoup ou dure plus longtemps.",
-		explanationWo: 'Bariwul jur solo, dafay bokk ci ovulation. Dafay wara xool su bare ko walla su yagg lool.',
+		explanationWo: 'Bariwul jur solo, dafay bokk ci ovulation. Dafay wara xool su bare ko walla su yàgg lool.',
 	},
 	{
 		id: 2,
 		situationFr: 'Tes règles trempent une protection en moins d’une heure, plusieurs heures de suite.',
-		situationWo: 'Sa fajar dafay fees benn protection ci suuf benn waxtu, ay waxtu yu bare.',
+		situationWo: 'Sa weer dafay fees benn protection ci suuf benn waxtu, ay waxtu yu bare.',
 		correct: 'urgent',
 		explanationFr:
 			"Un saignement aussi abondant peut entraîner une anémie rapide. Mieux vaut consulter rapidement plutôt que d'attendre que ça passe seul.",
-		explanationWo: 'Deret bu bari lii mën na jur anémie bu gaaw. Gën na dem gaaw ci dokteur bu dul xaar mu wéer boppam.',
+		explanationWo: 'Deret bu bari lii mën na jur anémie bu gaaw. Gën na dem gaaw ci doktoor bu dul xaar mu wér boppam.',
 	},
 	{
 		id: 3,
@@ -42,7 +42,7 @@ export const SYMPTOM_REFLEX_CARDS: SymptomReflexCard[] = [
 		correct: 'urgent',
 		explanationFr:
 			"La combinaison douleur intense + fièvre peut signaler une infection ou une urgence gynécologique. Ne pas attendre pour consulter.",
-		explanationWo: 'Metit bu tar ak tangoor, booloo bi mën na wone infection walla urgence gynécologique. Bul xaar, dem tabax.',
+		explanationWo: 'Metit bu tar ak tangoor, booloo bi mën na wone infection walla urgence gynécologique. Bul xaar, dem seetsi doktoor.',
 	},
 	{
 		id: 4,
@@ -51,12 +51,12 @@ export const SYMPTOM_REFLEX_CARDS: SymptomReflexCard[] = [
 		correct: 'surveiller',
 		explanationFr:
 			"Souvent une simple irritation liée au produit — arrête-le et observe. Si ça persiste plus de quelques jours ou s'aggrave, consulte.",
-		explanationWo: 'Ci lu bari, irritation bu produit la — bàyyi ko te seetlu. Su sax lool walla gën a metti, dem tabax.',
+		explanationWo: 'Ci lu bari, irritation bu produit la — bàyyi ko te seetlu. Su sax lool walla gën a metti, dem seetsi doktoor.',
 	},
 	{
 		id: 5,
 		situationFr: 'Tes règles ont 4 jours de retard après une période de stress intense.',
-		situationWo: 'Sa fajar am na 4 fan bu weesu ginnaaw jamono bu stress bu tar.',
+		situationWo: 'Sa weer am na 4 fan bu weesu ginnaaw jamono bu stress bu tar.',
 		correct: 'normal',
 		explanationFr:
 			"Le stress peut décaler l'ovulation et donc les règles. Ça devient à surveiller si le retard dépasse une à deux semaines, surtout en cas de rapports non protégés.",
@@ -69,12 +69,12 @@ export const SYMPTOM_REFLEX_CARDS: SymptomReflexCard[] = [
 		correct: 'surveiller',
 		explanationFr:
 			"Une douleur ponctuelle arrive, mais quand elle persiste plusieurs semaines, une cause à identifier (sécheresse, infection, endométriose...) mérite un avis professionnel.",
-		explanationWo: 'Metit bu benn yoon mën na am, waaye su sax ay ayu-bés, war nga wut sabab (sécheresse, infection, endométriose...) ak dokteur.',
+		explanationWo: 'Metit bu benn yoon mën na am, waaye su sax ay ayu-bés, war nga wut sabab (sécheresse, infection, endométriose...) ak doktoor.',
 	},
 	{
 		id: 7,
 		situationFr: 'Un saignement réapparaît alors que tu n’as plus eu tes règles depuis plus d’un an (ménopause).',
-		situationWo: 'Deret dellusi te sa fajar amatuloo dara ba mat benn at (ménopause).',
+		situationWo: 'Deret dellusi te sa weer amatuloo dara ba mat benn at (ménopause).',
 		correct: 'urgent',
 		explanationFr:
 			"Après la ménopause installée, tout saignement doit être vérifié rapidement par une professionnelle — ce n'est pas normal, même sans douleur.",
@@ -83,11 +83,11 @@ export const SYMPTOM_REFLEX_CARDS: SymptomReflexCard[] = [
 	{
 		id: 8,
 		situationFr: 'Nausées légères le matin, en tout début de grossesse.',
-		situationWo: 'Xel mu daw ci suuf ci subaak, ci njëkk gàtt.',
+		situationWo: 'Xel mu daw ci suuf ci subaak, ci njëkk ëmb.',
 		correct: 'normal',
 		explanationFr:
 			"Très fréquent en début de grossesse, lié aux changements hormonaux. À surveiller seulement si ça t'empêche de manger ou boire normalement.",
-		explanationWo: 'Bari na lool ci njëkk gàtt, dafay bokk ci hormones yi. Dafay wara xool rekk su tere nga lekk walla naan bu jub.',
+		explanationWo: 'Bari na lool ci njëkk ëmb, dafay bokk ci hormones yi. Dafay wara xool rekk su tere nga lekk walla naan bu jub.',
 	},
 	{
 		id: 9,
@@ -96,6 +96,6 @@ export const SYMPTOM_REFLEX_CARDS: SymptomReflexCard[] = [
 		correct: 'urgent',
 		explanationFr:
 			"Ça peut être une perte des eaux avant terme. Il faut se rendre à la maternité rapidement, même sans contraction ni douleur.",
-		explanationWo: 'Mën na doon ndox bu génn balaa waxtu. War naa dem tabax gaaw, doonte contraction walla metit amul.',
+		explanationWo: 'Mën na doon ndox bu génn balaa waxtu. War naa dem seetsi doktoor gaaw, doonte contraction walla metit amul.',
 	},
 ];

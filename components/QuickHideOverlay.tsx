@@ -63,7 +63,7 @@ export default function QuickHideOverlay() {
       resetPrompt();
     } else {
       setCode('');
-      setError(wo ? 'Code bi baaxul.' : 'Code incorrect.');
+      setError(wo ? 'Code bi jubul.' : 'Code incorrect.');
     }
   };
 
@@ -85,7 +85,7 @@ export default function QuickHideOverlay() {
                 <Feather name="lock" size={20} color={COLORS.deepGreen} />
               </View>
               <Text style={styles.promptTitle}>
-                {wo ? 'Dugal sa code ngir wone' : 'Entre ton code pour révéler'}
+                {wo ? 'Bindal sa code ngir wone' : 'Entre ton code pour révéler'}
               </Text>
               <PinPad
                 value={code}
@@ -103,7 +103,7 @@ export default function QuickHideOverlay() {
                   style={({ pressed }) => [styles.promptCancel, pressed && styles.pressed]}
                   accessibilityRole="button"
                 >
-                  <Text style={styles.promptCancelText}>{wo ? 'Bàyyi' : 'Annuler'}</Text>
+                  <Text style={styles.promptCancelText}>{wo ? 'Neenal' : 'Annuler'}</Text>
                 </Pressable>
               </View>
             </View>
@@ -112,7 +112,7 @@ export default function QuickHideOverlay() {
               <Feather name="eye-off" size={16} color={COLORS.cocoa} />
               <Text style={styles.hintText}>
                 {wo
-                  ? 'Mode discret bu gaaw wéy na. Bësal ci pòs bi ngir wone.'
+                  ? 'Xibaar yi nëbbu nañu. Bësal bët bi ngir wone leen.'
                   : "Contenu masqué. Appuie sur l'œil pour révéler."}
               </Text>
             </View>
@@ -127,10 +127,10 @@ export default function QuickHideOverlay() {
         accessibilityLabel={
           quickHideActive
             ? wo
-              ? 'Wone contenu bi'
+              ? 'Wone xibaar yi'
               : 'Révéler le contenu'
             : wo
-              ? 'Nëbb ci saa si'
+              ? 'Nëbb ko ci saa si'
               : 'Masquer instantanément'
         }
         onPress={quickHideActive ? handlePressReveal : () => setQuickHideActive(true)}

@@ -50,25 +50,25 @@ type QuickAccessDef = {
 };
 
 const QUICK_ACCESS_CATALOG: QuickAccessDef[] = [
-  { id: 'bibliotheque', fr: 'Bibliothèque', wo: 'Kàttan yi', route: '/bibliotheque', icon: 'bookshelf' },
+  { id: 'bibliotheque', fr: 'Bibliothèque', wo: 'Téere-dencukaay', route: '/bibliotheque', icon: 'bookshelf' },
   { id: 'suivi', fr: 'Mon cycle', wo: 'Topptoo', route: '/suivi', icon: 'clipboard-pulse-outline' },
-  { id: 'carte', fr: 'Carte locale', wo: 'Kàrt', route: '/carte', icon: 'map-marker-radius-outline' },
-  { id: 'about', fr: 'À propos', wo: 'Ci biir', route: '/about', icon: 'information-outline' },
-  { id: 'orientation', fr: 'Orientation', wo: 'Jubanti', route: '/orientation', icon: 'compass-outline' },
-  { id: 'mon-contexte', fr: 'Mon contexte', wo: 'Sama xaalis', route: '/mon-contexte', icon: 'account-question-outline' },
-  { id: 'orientation-sensible', fr: 'Orientation sensible', wo: 'Jubanti bu sell', route: '/orientation-sensible', icon: 'shield-outline' },
-  { id: 'chat', fr: 'Chat', wo: 'Wax ak AI', route: '/chat', icon: 'message-processing-outline' },
+  { id: 'carte', fr: 'Carte locale', wo: 'Kàrtu gox bi', route: '/carte', icon: 'map-marker-radius-outline' },
+  { id: 'about', fr: 'À propos', wo: 'Ci mbiru appli bi', route: '/about', icon: 'information-outline' },
+  { id: 'orientation', fr: 'Orientation', wo: 'Gindi', route: '/orientation', icon: 'compass-outline' },
+  { id: 'mon-contexte', fr: 'Mon contexte', wo: 'Sama nekkin', route: '/mon-contexte', icon: 'account-question-outline' },
+  { id: 'orientation-sensible', fr: 'Orientation sensible', wo: 'Gindi ci mbir yu ñu nëbb', route: '/orientation-sensible', icon: 'shield-outline' },
+  { id: 'chat', fr: 'Chat', wo: 'Waxtaan', route: '/chat', icon: 'message-processing-outline' },
   { id: 'medecins', fr: 'Médecins', wo: 'Doktoor', route: '/medecins', icon: 'stethoscope' },
-  { id: 'journal', fr: 'Journal', wo: 'Téere bés', route: '/journal', icon: 'book-edit-outline' },
-  { id: 'faq', fr: 'FAQ', wo: 'Laaj yu bari', route: '/faq', icon: 'help-circle-outline' },
-  { id: 'glossaire', fr: 'Glossaire', wo: 'Waxi-kàddu', route: '/glossaire', icon: 'alphabetical-variant' },
+  { id: 'journal', fr: 'Journal', wo: 'Téere-bés', route: '/journal', icon: 'book-edit-outline' },
+  { id: 'faq', fr: 'FAQ', wo: 'Laaj yi ñuy faral di laaj', route: '/faq', icon: 'help-circle-outline' },
+  { id: 'glossaire', fr: 'Glossaire', wo: 'Firi baat yi', route: '/glossaire', icon: 'alphabetical-variant' },
   { id: 'communaute', fr: 'Communauté', wo: 'Mbootaay', route: '/communaute', icon: 'account-group-outline' },
-  { id: 'urgence', fr: 'Urgence', wo: 'Gaaw', route: '/urgence', icon: 'alert-circle-outline' },
-  { id: 'stats-sante', fr: 'Statistiques', wo: 'Limu yaram', route: '/suivi', icon: 'chart-line' },
-  { id: 'calendrier', fr: 'Calendrier', wo: 'Kalendriye', route: '/calendrier', icon: 'calendar-month-outline' },
-  { id: 'premieres-regles', fr: 'Premières règles', wo: 'Règles yu jëkk', route: '/premieres-regles', icon: 'flower-outline' },
+  { id: 'urgence', fr: 'Urgence', wo: 'Jamp', route: '/urgence', icon: 'alert-circle-outline' },
+  { id: 'stats-sante', fr: 'Statistiques', wo: 'Lim yi', route: '/suivi', icon: 'chart-line' },
+  { id: 'calendrier', fr: 'Calendrier', wo: 'Arminaat', route: '/calendrier', icon: 'calendar-month-outline' },
+  { id: 'premieres-regles', fr: 'Premières règles', wo: 'Weer yu jëkk yi', route: '/premieres-regles', icon: 'flower-outline' },
   { id: 'parcours-menopause', fr: 'Ménopause', wo: 'Ménopause', route: '/parcours-menopause', icon: 'white-balance-sunny' },
-  { id: 'mes-parcours', fr: 'Mes parcours', wo: 'Sama yoon yi', route: '/mes-parcours', icon: 'map-marker-path' },
+  { id: 'mes-parcours', fr: 'Mes parcours', wo: 'Samay yoon (parcours)', route: '/mes-parcours', icon: 'map-marker-path' },
 ];
 
 // Raccourcis masqués à l'accueil, uniquement quand le mode discret est actif.
@@ -81,7 +81,7 @@ function resolveQuickAccessDisplay(item: QuickAccessDef, lifeSituation: string |
   if ((item.id === 'suivi' || item.id === 'stats-sante') && lifeSituation === 'pregnant') {
     return {
       route: '/grossesse',
-      label: item.id === 'suivi' ? (wo ? 'Wottu Gatt gi' : 'Suivi grossesse') : wo ? item.wo : item.fr,
+      label: item.id === 'suivi' ? (wo ? 'Wottu Ëmb bi' : 'Suivi grossesse') : wo ? item.wo : item.fr,
     };
   }
   return { route: item.route, label: wo ? item.wo : item.fr };
@@ -136,9 +136,9 @@ const FALLBACK_SUGGESTIONS: SuggestionItem[] = [
   {
     key: 'fallback-cycle',
     title: 'Comprendre mon cycle',
-    titleWo: 'Xam sama cycle',
+    titleWo: 'Xam sama weer (cycle)',
     subtitle: 'Un guide clair pour relier symptômes et périodes du cycle.',
-    subtitleWo: 'Ab guide bu leer ngir jokkoo say siin ak waxtu yu cycle bi.',
+    subtitleWo: 'Gindikaay bu leer ngir jokkale màndarga yi ak jamonoy weer wi.',
     route: '/bibliotheque/25',
     icon: 'moon-waning-crescent',
     tone: '#E9D4C5',
@@ -146,9 +146,9 @@ const FALLBACK_SUGGESTIONS: SuggestionItem[] = [
   {
     key: 'fallback-consultation',
     title: 'Parler sans gêne en consultation',
-    titleWo: 'Wax bu leer ci consultation',
+    titleWo: 'Wax te bañ a rus ci seetu doktoor',
     subtitle: 'Prépare tes mots-clés avant de voir un professionnel.',
-    subtitleWo: 'Waajal say baat yu am solo balaa nga gis doktoor bi.',
+    subtitleWo: 'Waajal baat yi nga bëgg a wax balaa ngay gis fajkat.',
     route: '/ressources?focus=consultation',
     icon: 'account-voice',
     tone: '#DCE8DF',
@@ -156,9 +156,9 @@ const FALLBACK_SUGGESTIONS: SuggestionItem[] = [
   {
     key: 'fallback-suivi',
     title: 'Suivi rapide aujourd’hui',
-    titleWo: 'Topptoo bu gaaw tey',
+    titleWo: 'Toppatoo bu gaaw tey',
     subtitle: 'Enregistre humeur, douleurs et énergie en moins d’une minute.',
-    subtitleWo: 'Bind sa xel, metit ak doole ci lu néew ci benn diggante.',
+    subtitleWo: 'Bind sa nekkin, sa metit ak sa doole ci lu yées benn simili.',
     route: '/suivi',
     icon: 'heart-pulse',
     tone: '#F0E8CB',
@@ -175,7 +175,7 @@ function buildRotatingSuggestionPool(profileIncomplete: boolean): SuggestionItem
       title: 'Prendre rendez-vous',
       titleWo: 'Jël rendez-vous',
       subtitle: 'Trouve un médecin ou une sage-femme près de toi et appelle directement.',
-      subtitleWo: 'Wut ab doktoor walla ab bajenu gox ci sa wet te woote ko direkt.',
+      subtitleWo: 'Wut ab doktoor walla ab fajkat bu jigéen (sage-femme) ci sa wet te woo ko ci saa si.',
       route: '/medecins',
       icon: 'calendar-check-outline',
       tone: '#DCE8DF',
@@ -183,9 +183,9 @@ function buildRotatingSuggestionPool(profileIncomplete: boolean): SuggestionItem
     {
       key: 'pool-myth',
       title: 'Mythe ou réalité ?',
-      titleWo: 'Mythe walla dëgg ?',
+      titleWo: 'Waxi nit walla dëgg ?',
       subtitle: 'Teste tes connaissances sur une idée reçue en santé.',
-      subtitleWo: 'Seetlu sa xam-xam ci ab xalaat bu ñu wax ci wér-gi-yaram.',
+      subtitleWo: 'Natt sa xam-xam ci benn ci waxi nit yi ci wér-gu-yaram.',
       route: '/mythe-ou-realite',
       icon: 'help-circle-outline',
       tone: '#F0E8CB',
@@ -193,9 +193,9 @@ function buildRotatingSuggestionPool(profileIncomplete: boolean): SuggestionItem
     {
       key: 'pool-glossaire',
       title: 'Comprendre les mots de santé',
-      titleWo: 'Xam baat yu wér-gi-yaram',
+      titleWo: 'Xam baati wér-gu-yaram yi',
       subtitle: 'Des définitions claires pour les termes médicaux courants.',
-      subtitleWo: 'Firi yu leer ngir baat yu doktoor yi gëna jëfandikoo.',
+      subtitleWo: 'Firi yu leer ci baati fajkat yi ñuy gën a jëfandikoo.',
       route: '/glossaire',
       icon: 'alphabetical-variant',
       tone: '#E9D4C5',
@@ -203,9 +203,9 @@ function buildRotatingSuggestionPool(profileIncomplete: boolean): SuggestionItem
     {
       key: 'pool-article',
       title: 'Lire un article',
-      titleWo: 'Jàng ab xibaar',
+      titleWo: 'Jàng ab bind',
       subtitle: 'Explore la bibliothèque, avec des fiches adaptées à ta situation.',
-      subtitleWo: 'Seetlu bibliothèque bi, ak fiche yu jëm ci say soxla.',
+      subtitleWo: 'Xoolal téere-dencukaay bi, ak ay fiche yu dëppoo ak sa nekkin.',
       route: '/bibliotheque',
       icon: 'book-open-page-variant-outline',
       tone: '#DCE8DF',
@@ -216,9 +216,9 @@ function buildRotatingSuggestionPool(profileIncomplete: boolean): SuggestionItem
     pool.push({
       key: 'pool-profile',
       title: 'Compléter mon profil',
-      titleWo: 'Feesal sama profil',
+      titleWo: 'Mottali sama profil',
       subtitle: 'Pour des suggestions encore plus adaptées à ta situation.',
-      subtitleWo: 'Ngir am njariñ yu gëna jëm ci yow.',
+      subtitleWo: 'Ngir am ay digal yu gën a dëppoo ak sa nekkin.',
       route: '/edit-profile',
       icon: 'account-edit-outline',
       tone: '#F0E8CB',
@@ -263,9 +263,9 @@ function getPersonalizedSuggestions(
     primary = {
       key: 'life-difficulty',
       title: 'Comprendre les causes et les examens',
-      titleWo: 'Xam lu ko waraale ak seetlu yi',
+      titleWo: 'Xam li ko waral ak seetu yi',
       subtitle: 'Après un certain temps, un bilan aide à y voir clair — pour toi et pour ton partenaire.',
-      subtitleWo: 'Su amee diirub yàggu, ab bilan dina la dimbali nga leer — yow ak sa jëkkër.',
+      subtitleWo: 'Su yàggee, ab bilaŋ dina la dimbali nga gën a gis lu leer — yaw ak sa jëkkër.',
       route: '/bibliotheque/9',
       icon: 'clipboard-search-outline',
       tone: '#DCE8DF',
@@ -274,9 +274,9 @@ function getPersonalizedSuggestions(
     primary = {
       key: 'goal-consult',
       title: 'Trouver un centre près de toi',
-      titleWo: 'Wut ab biir ci sa wet',
+      titleWo: 'Wut ab bérébu faju ci sa wet',
       subtitle: 'Localise les structures de santé les plus proches, avec filtres utiles.',
-      subtitleWo: 'Seetlu biir yu wér-gi-yaram yu gëna jege, ak filtre yu am njariñ.',
+      subtitleWo: 'Gis bérébi faju yi gën a jege, ak ay seetukaay yu am njariñ.',
       route: '/carte',
       icon: 'map-marker-radius-outline',
       tone: '#DCE8DF',
@@ -285,9 +285,9 @@ function getPersonalizedSuggestions(
     primary = {
       key: 'goal-prevent',
       title: 'Mieux te prémunir',
-      titleWo: 'Moytu bu gëna baax',
+      titleWo: 'Gën a aar sa bopp',
       subtitle: 'Dépistage, contraception et gestes de prévention essentiels.',
-      subtitleWo: 'Dépistage, contraception ak jëf yu moytu yu am solo.',
+      subtitleWo: 'Seetu (dépistage), fagaru ëmb (contraception) ak jëf yu am solo ngir moytu.',
       route: '/bibliotheque?tag=Prévention',
       icon: 'shield-check-outline',
       tone: '#E9D4C5',
@@ -296,9 +296,9 @@ function getPersonalizedSuggestions(
     primary = {
       key: 'life-trying',
       title: 'Optimiser tes chances de conception',
-      titleWo: 'Gëna sa chance conception',
+      titleWo: 'Yokk say jot ngir am ëmb',
       subtitle: 'Repères sur la fenêtre fertile et le suivi de l’ovulation.',
-      subtitleWo: 'Xam-xam ci waxtu bu gëna am chance ak topptoo ovulation bi.',
+      subtitleWo: 'Ay màndarga ci jamonoy jur (fenêtre fertile) ak toppatoo ovulation.',
       route: '/bibliotheque?tag=Fertilité',
       icon: 'creation',
       tone: '#E9D4C5',
@@ -307,9 +307,9 @@ function getPersonalizedSuggestions(
     primary = {
       key: 'life-pregnant',
       title: 'Suivre ma grossesse semaine après semaine',
-      titleWo: 'Topptoo sama gatt ci ayubés yépp',
+      titleWo: 'Toppatoo sama ëmb ayubés ak ayubés',
       subtitle: 'Étapes clés, rendez-vous à prévoir, signes à surveiller.',
-      subtitleWo: 'Étape yu am solo, rendez-vous yu war a def, siin yu war a xool.',
+      subtitleWo: 'Tappaati yu am solo, ndajeem yi ngay waajal, màndarga yi ngay xool.',
       route: lifeSituation === 'pregnant' ? '/grossesse' : '/bibliotheque?tag=Grossesse',
       icon: 'baby-face-outline',
       tone: '#E9D4C5',
@@ -318,9 +318,9 @@ function getPersonalizedSuggestions(
     primary = {
       key: 'life-menopause',
       title: 'Vivre sereinement la ménopause',
-      titleWo: 'Dund ménopause bi ak jàmm',
+      titleWo: 'Dund ménopause ci jàmm',
       subtitle: 'Bouffées de chaleur, sommeil, humeur : ce qui aide vraiment.',
-      subtitleWo: 'Tàng gu gaaw, nelaw, xel : lu ko dimbali dëgg-dëgg.',
+      subtitleWo: 'Tàngaay yu gaaw, nelaw, nekkin : li dimbali dëgg-dëgg.',
       route: '/bibliotheque?tag=Ménopause',
       icon: 'white-balance-sunny',
       tone: '#E9D4C5',
@@ -329,9 +329,9 @@ function getPersonalizedSuggestions(
     primary = {
       key: 'life-contraception',
       title: 'Comparer les méthodes de contraception',
-      titleWo: 'Comparé méthode contraception yi',
+      titleWo: 'Méngale doxalini fagaru ëmb yi',
       subtitle: 'Efficacité, effets secondaires, ce qui convient à ta situation.',
-      subtitleWo: 'Efficacité, effet segondeer, lu jëm ci say soxla.',
+      subtitleWo: 'Ni muy jariñe, li mu mën a indi, li dëppoo ak sa nekkin.',
       // Route direct vers le guide des méthodes plutôt qu'une recherche par tag :
       // "Contraception" en tag remonte aussi des fiches Foi & Santé (Islam,
       // Christianisme), hors-sujet pour qui veut comparer des méthodes.
@@ -362,12 +362,12 @@ function firstName(fullName: string) {
 // la santé intime — un frein culturel courant, distinct du simple ton
 // apaisant des messages d'origine.
 const SERENITY_MESSAGES: { fr: string; wo: string }[] = [
-  { fr: 'Le vent porte la sérénité', wo: 'Ngelaw li yóbbu jàmm' },
-  { fr: 'Un pas à la fois, à ton rythme', wo: 'Tàllibe bu nekk, ci sa rythme' },
-  { fr: 'Ton corps mérite douceur et écoute', wo: 'Sa yaram am na solo, deggluko' },
-  { fr: 'Parler de son corps n’est jamais une honte', wo: 'Wax ci sa yaram du kersa' },
-  { fr: 'Poser une question, c’est déjà prendre soin de soi', wo: 'Laaj mooy njëkk taxawaay ngir sa bopp' },
-  { fr: 'Aucun sujet n’est tabou quand il s’agit de ta santé', wo: 'Amul sujet bu war a nëbb ci wàllu sa wér-gu-yaram' },
+  { fr: 'Le vent porte la sérénité', wo: 'Ngelaw li dafay indi jàmm' },
+  { fr: 'Un pas à la fois, à ton rythme', wo: 'Benn tànk ci benn tànk, ci sa ndànk' },
+  { fr: 'Ton corps mérite douceur et écoute', wo: 'Sa yaram yeyoo na lewet ak déglu' },
+  { fr: 'Parler de son corps n’est jamais une honte', wo: 'Wax ci sa yaram du gàcce mukk' },
+  { fr: 'Poser une question, c’est déjà prendre soin de soi', wo: 'Laaj, moo di tàmbali toppatoo sa bopp' },
+  { fr: 'Aucun sujet n’est tabou quand il s’agit de ta santé', wo: 'Amul mbir mu ñu war a nëbb bu dee sa wér-gu-yaram' },
 ];
 
 function getSerenityMessage(): { fr: string; wo: string } {
@@ -429,21 +429,21 @@ function getNeedsShortcuts(lifeSituation: string | null, pregnancyStatus?: strin
       // Difficultés à concevoir : bilan et soutien plutôt que conseils d'optimisation.
       if (pregnancyStatus === 'difficulty') {
         return [
-          { key: 'infertilite', label: wo ? 'Xam lu waral jur gi tardé' : 'Comprendre l’infertilité', icon: 'clipboard-search-outline' as const, route: '/bibliotheque/9' },
-          { key: 'pma', label: wo ? 'PMA ak pexe yu doktoor' : 'PMA & options médicales', icon: 'hospital-box-outline' as const, route: '/bibliotheque/130' },
+          { key: 'infertilite', label: wo ? 'Xam lu tax ëmb bi yeex (infertilité)' : 'Comprendre l’infertilité', icon: 'clipboard-search-outline' as const, route: '/bibliotheque/9' },
+          { key: 'pma', label: wo ? 'PMA ak pexe yu fajkat yi' : 'PMA & options médicales', icon: 'hospital-box-outline' as const, route: '/bibliotheque/130' },
           { key: 'soutien', label: wo ? 'Gis ndimbal' : 'Trouver du soutien', icon: 'hand-heart-outline' as const, route: '/soutien' },
         ];
       }
       return [
-        { key: 'fertilite', label: wo ? 'Xam sama fertilité' : 'Comprendre ma fertilité', icon: 'creation' as const, route: '/bibliotheque/3' },
-        { key: 'ovulation', label: wo ? 'Topp sama ovulation' : 'Suivre mon ovulation', icon: 'moon-waning-crescent' as const, route: '/suivi' },
-        { key: 'pma', label: wo ? 'PMA ak pexe yu doktoor' : 'PMA & options médicales', icon: 'hospital-box-outline' as const, route: '/bibliotheque/130' },
+        { key: 'fertilite', label: wo ? 'Xam sama mën a am doom (fertilité)' : 'Comprendre ma fertilité', icon: 'creation' as const, route: '/bibliotheque/3' },
+        { key: 'ovulation', label: wo ? 'Toppatoo sama ovulation' : 'Suivre mon ovulation', icon: 'moon-waning-crescent' as const, route: '/suivi' },
+        { key: 'pma', label: wo ? 'PMA ak pexe yu fajkat yi' : 'PMA & options médicales', icon: 'hospital-box-outline' as const, route: '/bibliotheque/130' },
       ];
     case 'pregnant':
       return [
-        { key: 'grossesse', label: wo ? 'Topp sama ëmb' : 'Suivre ma grossesse', icon: 'baby-face-outline' as const, route: '/grossesse' },
+        { key: 'grossesse', label: wo ? 'Toppatoo sama ëmb' : 'Suivre ma grossesse', icon: 'baby-face-outline' as const, route: '/grossesse' },
         { key: 'journal-grossesse', label: wo ? 'Bind ci sama journal' : 'Écrire dans mon journal', icon: 'notebook-edit-outline' as const, route: '/grossesse?view=journal' },
-        { key: 'plan', label: wo ? 'Sama plan wasin' : 'Mon plan de naissance', icon: 'clipboard-text-outline' as const, route: '/bibliotheque/132' },
+        { key: 'plan', label: wo ? 'Sama pexem wasin' : 'Mon plan de naissance', icon: 'clipboard-text-outline' as const, route: '/bibliotheque/132' },
       ];
     case 'postpartum':
       return [
@@ -453,34 +453,34 @@ function getNeedsShortcuts(lifeSituation: string | null, pregnancyStatus?: strin
     case 'menopause':
       return [
         { key: 'menopause', label: wo ? 'Sama yoonu ménopause' : 'Mon parcours ménopause', icon: 'white-balance-sunny' as const, route: '/parcours-menopause' },
-        { key: 'sommeil', label: wo ? 'Nelaw ak xel' : 'Sommeil & humeur', icon: 'weather-night' as const, route: '/bibliotheque/21' },
+        { key: 'sommeil', label: wo ? 'Nelaw ak nekkin' : 'Sommeil & humeur', icon: 'weather-night' as const, route: '/bibliotheque/21' },
       ];
     case 'cycles':
       return [
-        { key: 'cycle', label: wo ? 'Xam sama cycle' : 'Comprendre mon cycle', icon: 'moon-waning-crescent' as const, route: '/bibliotheque/25' },
+        { key: 'cycle', label: wo ? 'Xam sama weer (cycle)' : 'Comprendre mon cycle', icon: 'moon-waning-crescent' as const, route: '/bibliotheque/25' },
         // « Cycle & Règles » ne dit rien de douleurs : suivi plutôt que
         // parcours douleur (proposé seulement si elle les a déclarées).
-        { key: 'suivi', label: wo ? 'Topp sama weer' : 'Suivre mon cycle', icon: 'calendar-heart' as const, route: '/suivi' },
+        { key: 'suivi', label: wo ? 'Toppatoo sama weer' : 'Suivre mon cycle', icon: 'calendar-heart' as const, route: '/suivi' },
       ];
     case 'contraception':
       return [
-        { key: 'methodes', label: wo ? 'Xool pexe yi' : 'Explorer les méthodes', icon: 'shield-outline' as const, route: '/bibliotheque/1' },
-        { key: 'urgence', label: wo ? 'Contraception bu jamp' : "Contraception d'urgence", icon: 'clock-alert-outline' as const, route: '/bibliotheque/17' },
+        { key: 'methodes', label: wo ? 'Xool doxalin yi' : 'Explorer les méthodes', icon: 'shield-outline' as const, route: '/bibliotheque/1' },
+        { key: 'urgence', label: wo ? 'Fagaru ëmb bu jamp (contraception d\'urgence)' : "Contraception d'urgence", icon: 'clock-alert-outline' as const, route: '/bibliotheque/17' },
       ];
     case 'curious':
       // Découverte : comprendre son corps et son cycle, se protéger — pas de
       // raccourci "Fertilité & ovulation", hors-sujet pour qui explore.
       return [
-        { key: 'cycle', label: wo ? 'Xam sama cycle' : 'Comprendre mon cycle', icon: 'moon-waning-crescent' as const, route: '/bibliotheque/25' },
+        { key: 'cycle', label: wo ? 'Xam sama weer (cycle)' : 'Comprendre mon cycle', icon: 'moon-waning-crescent' as const, route: '/bibliotheque/25' },
         { key: 'corps', label: wo ? 'Déglu sama yaram' : 'Écoute de mon corps', icon: 'heart-outline' as const, route: '/bibliotheque/135' },
         { key: 'prevention', label: wo ? 'Moytu ak IST' : 'Prévention & IST', icon: 'shield-outline' as const, route: '/bibliotheque/4' },
       ];
     default:
       return [
-        { key: 'methodes', label: wo ? 'Xool pexe yi' : 'Explorer les méthodes', icon: 'shield-outline' as const, route: '/bibliotheque/1' },
+        { key: 'methodes', label: wo ? 'Xool doxalin yi' : 'Explorer les méthodes', icon: 'shield-outline' as const, route: '/bibliotheque/1' },
         // Renvoie vers la fiche fertilité dédiée (3) plutôt qu'une recherche
         // par tag, cohérent avec les autres raccourcis ciblés.
-        { key: 'fertilite', label: wo ? 'Xam sama fertilité' : 'Comprendre ma fertilité', icon: 'creation' as const, route: '/bibliotheque/3' },
+        { key: 'fertilite', label: wo ? 'Xam sama mën a am doom (fertilité)' : 'Comprendre ma fertilité', icon: 'creation' as const, route: '/bibliotheque/3' },
       ];
   }
 }
@@ -635,7 +635,7 @@ export default function HomeMainScreen() {
         kind: 'glossary' as const,
         term,
         title: term,
-        theme: language === 'wo' ? 'Baat yu leer' : 'Glossaire',
+        theme: language === 'wo' ? 'Firi baat yi' : 'Glossaire',
       }));
 
     return [...articleMatches, ...glossaryMatches].slice(0, 5);
@@ -764,9 +764,9 @@ export default function HomeMainScreen() {
         id: 'app-lock',
         icon: 'lock-outline',
         title: 'Souhaites-tu mettre un code pour ouvrir ton application ?',
-        titleWo: 'Bëgg nga def ab code ngir ubbi sa application ?',
+        titleWo: 'Ndax bëgg nga def ab code ngir ubbi sa appli ?',
         subtitle: 'Personne d’autre ne pourra l’ouvrir sur ton téléphone. Optionnel.',
-        subtitleWo: 'Kenn du ko mana ubbi ci sa telefon. Du fardo.',
+        subtitleWo: 'Kenn du ko mën a ubbi ci sa telefon. Du lu war.',
         route: '/parametres?code=1',
       });
     }
@@ -778,9 +778,9 @@ export default function HomeMainScreen() {
         id: 'personnaliser-espace',
         icon: 'tune-variant',
         title: 'Personnalise ton espace',
-        titleWo: 'Méngale sa bérab',
+        titleWo: 'Méngale sa bérab ak yaw',
         subtitle: 'Quelques questions rapides pour adapter le ton, l’audio et la discrétion. Optionnel.',
-        subtitleWo: 'Ay laaj yu gaaw ngir méngale wax ji, baat bi ak sutura. Du fardo.',
+        subtitleWo: 'Ay laaj yu gaaw ngir méngale ni ñuy wax, baat bi ak sutura. Du lu war.',
         route: '/onboarding/personnalisation',
       });
     }
@@ -789,9 +789,9 @@ export default function HomeMainScreen() {
         id: 'fill-profile',
         icon: 'account-edit-outline',
         title: 'Souhaites-tu remplir ton profil ?',
-        titleWo: 'Bëgg nga feesal sa profil ?',
+        titleWo: 'Ndax bëgg nga mottali sa profil ?',
         subtitle: 'Pour des suggestions plus adaptées à ta situation. Optionnel.',
-        subtitleWo: 'Ngir am njariñ yu gëna jëm ci yow. Du fardo.',
+        subtitleWo: 'Ngir am ay digal yu gën a dëppoo ak sa nekkin. Du lu war.',
         route: '/edit-profile',
       });
     }
@@ -800,9 +800,9 @@ export default function HomeMainScreen() {
         id: 'orientation-sante',
         icon: 'compass-outline',
         title: "Souhaites-tu faire ton orientation santé ?",
-        titleWo: 'Bëgg nga def sa orientation wér ?',
+        titleWo: 'Ndax bëgg nga def sa gindi ci wér-gu-yaram ?',
         subtitle: '5 questions rapides pour un bilan personnalisé. Optionnel.',
-        subtitleWo: '5 laaj yu gaaw ngir am bilan bu jëm ci yow. Du fardo.',
+        subtitleWo: '5 laaj yu gaaw ngir am bilaŋ bu dëppoo ak yaw. Du lu war.',
         route: '/orientation',
       });
     }
@@ -811,9 +811,9 @@ export default function HomeMainScreen() {
         id: 'orientation-sensible',
         icon: 'shield-outline',
         title: 'Souhaites-tu compléter ton orientation sensible ?',
-        titleWo: 'Bëgg nga jeexal sa orientation bu sell ?',
+        titleWo: 'Ndax bëgg nga mottali sa gindi ci mbir yu ñu nëbb ?',
         subtitle: 'Pour des recommandations plus discrètes si besoin. Optionnel.',
-        subtitleWo: 'Ngir njëriñ yu gëna sutura su ko soxlaa. Du fardo.',
+        subtitleWo: 'Ngir am ay digal yu gën a sutura bu soxlaa. Du lu war.',
         route: '/orientation-sensible',
       });
     }
@@ -912,7 +912,7 @@ export default function HomeMainScreen() {
   const modeSwitch = (
     <View style={styles.modeSwitch} accessibilityRole="radiogroup">
       {([
-        { mode: 'complet', fr: 'Complet', wo: 'Mat' },
+        { mode: 'complet', fr: 'Complet', wo: 'Bu mat' },
         { mode: 'guide', fr: 'Simplifié', wo: 'Woyof' },
       ] as const).map((opt) => {
         const active = experienceMode === opt.mode;
@@ -923,7 +923,7 @@ export default function HomeMainScreen() {
             style={[styles.modeSwitchOption, active && styles.modeSwitchOptionActive]}
             accessibilityRole="radio"
             accessibilityState={{ selected: active }}
-            accessibilityLabel={language === 'wo' ? `Mode ${opt.wo}` : `Mode ${opt.fr.toLowerCase()}`}
+            accessibilityLabel={language === 'wo' ? `Anam ${opt.wo}` : `Mode ${opt.fr.toLowerCase()}`}
           >
             <Text style={[styles.modeSwitchText, active && styles.modeSwitchTextActive]}>
               {language === 'wo' ? opt.wo : opt.fr}
@@ -1083,7 +1083,7 @@ export default function HomeMainScreen() {
           <View style={styles.modeBanner}>
             <MaterialCommunityIcons name="volume-high" size={18} color={BASE.deepGreen} />
             <Text style={styles.modeBannerText}>
-              {language === 'wo' ? 'Mod oral aktife na.' : 'Mode oral activé pour une lecture guidée.'}
+              {language === 'wo' ? 'Anam baat (oral) dox na ngir jàng ak gindi.' : 'Mode oral activé pour une lecture guidée.'}
             </Text>
           </View>
         ) : null}
@@ -1093,7 +1093,7 @@ export default function HomeMainScreen() {
             <MaterialCommunityIcons name="shield-lock-outline" size={18} color={BASE.cocoa} />
             <Text style={[styles.modeBannerText, { color: BASE.cocoa }]}>
               {language === 'wo'
-                ? 'Mode discret aktife na: lim yi fees du leer.'
+                ? 'Anam sutura dox na : mbir yu ñu nëbb dañu leen wàññi.'
                 : 'Mode discret activé: les contenus sensibles sont atténués.'}
             </Text>
           </View>
@@ -1150,11 +1150,11 @@ export default function HomeMainScreen() {
           </View>
           <View style={{ flex: 1 }}>
             <Text style={styles.communityBannerTitle}>
-              {language === 'wo' ? 'Ci mbir SaxalWér' : 'À propos de SaxalWér'}
+              {language === 'wo' ? 'Ci mbiru SaxalWér' : 'À propos de SaxalWér'}
             </Text>
             <Text style={styles.communityBannerText}>
               {language === 'wo'
-                ? 'Ñu defar ko ak askan wi, ngir askan wi.'
+                ? 'Ñu defar ko ak sunu askan, ngir sunu askan.'
                 : 'Conçue avec et pour nos communautés.'}
             </Text>
           </View>
@@ -1205,7 +1205,7 @@ export default function HomeMainScreen() {
                     accessibilityRole="button"
                   >
                     <Text style={styles.hintCardCtaText}>
-                      {language === 'wo' ? 'Waaw, dem foofu' : 'Oui, allons-y'}
+                      {language === 'wo' ? 'Waaw, nan dem' : 'Oui, allons-y'}
                     </Text>
                     <MaterialCommunityIcons name="arrow-right" size={14} color={BASE.copper} />
                   </Pressable>
@@ -1229,7 +1229,7 @@ export default function HomeMainScreen() {
         {!guided ? (
           <>
             <Text style={styles.sectionTitle}>
-              {language === 'wo' ? 'Yeek sa soxla yi' : 'Adapté à tes besoins'}
+              {language === 'wo' ? 'Dëppoo na ak say soxla' : 'Adapté à tes besoins'}
             </Text>
             <View style={styles.needsPillRow}>
               {getNeedsShortcuts(effectiveLifeSituation, userProfile.pregnancyStatus, language === 'wo').map((item) => (
@@ -1257,7 +1257,7 @@ export default function HomeMainScreen() {
         {!guided ? (
           <>
             <Text style={styles.sectionTitle}>
-              {language === 'wo' ? 'Yebbi bu tey' : 'Suggestions pour aujourd’hui'}
+              {language === 'wo' ? 'Digal yu tey' : 'Suggestions pour aujourd’hui'}
             </Text>
             <HorizontalScroll itemMinWidth={270} gap={14}>
               {personalizedSuggestions.map((item) => (
@@ -1298,7 +1298,7 @@ export default function HomeMainScreen() {
                 accessibilityRole="button"
               >
                 <Text style={styles.dailyArticleEyebrow}>
-                  {language === 'wo' ? 'Jàngale bu tey' : 'Suggestion de lecture du jour'}
+                  {language === 'wo' ? 'Bind bu ñu lay digal tey' : 'Suggestion de lecture du jour'}
                 </Text>
                 <Text style={styles.dailyArticleTitle}>
                   {language === 'wo' ? dailyArticle.titleWo : dailyArticle.title}
@@ -1324,7 +1324,7 @@ export default function HomeMainScreen() {
               guided && styles.searchInputGuided,
               Platform.OS === 'web' && ({ outlineStyle: 'none' } as never),
             ]}
-            placeholder={language === 'wo' ? 'Ab xalaat, ab mbir…' : 'Un conseil, un sujet…'}
+            placeholder={language === 'wo' ? 'Ab digal, ab mbir…' : 'Un conseil, un sujet…'}
             placeholderTextColor="#8E766A"
             value={searchValue}
             onChangeText={setSearchValue}
@@ -1332,7 +1332,7 @@ export default function HomeMainScreen() {
             onFocus={() => setSearchFocused(true)}
             onBlur={handleSearchBlur}
             returnKeyType="search"
-            accessibilityLabel={language === 'wo' ? 'Barab bi seet ci mbir walla baat' : 'Champ de recherche de sujet ou terme'}
+            accessibilityLabel={language === 'wo' ? 'Barabu seet ci mbir walla baat' : 'Champ de recherche de sujet ou terme'}
           />
           {guided ? (
             <Pressable
@@ -1344,7 +1344,7 @@ export default function HomeMainScreen() {
                 language === 'wo'
                   ? voiceInput.isRecording
                     ? 'Jeexal wax bi'
-                    : 'Waxal ngir seet'
+                    : 'Wax ngir seet'
                   : voiceInput.isRecording
                     ? "Arrêter l'enregistrement"
                     : 'Chercher à la voix'
@@ -1366,7 +1366,7 @@ export default function HomeMainScreen() {
             style={styles.searchButton}
             hitSlop={5}
             accessibilityRole="button"
-            accessibilityLabel={language === 'wo' ? 'Konfirme seet bi' : 'Valider la recherche'}
+            accessibilityLabel={language === 'wo' ? 'Seet' : 'Valider la recherche'}
           >
             <MaterialCommunityIcons name="arrow-right" size={18} color="#FFFFFF" />
           </Pressable>
@@ -1404,13 +1404,13 @@ export default function HomeMainScreen() {
 
         <View style={styles.sectionTitleRow}>
           <Text style={[styles.sectionTitle, guided && styles.sectionTitleGuided]}>
-            {language === 'wo' ? 'Jotu gaaw' : 'Accès rapide'}
+            {language === 'wo' ? 'Jot gu gaaw' : 'Accès rapide'}
           </Text>
           <Pressable
             onPress={openQuickAccessSettings}
             style={({ pressed }) => [styles.customizeButton, pressed && styles.headerPressed]}
             accessibilityRole="button"
-            accessibilityLabel={language === 'wo' ? 'Soppi jotu gaaw yi' : 'Personnaliser les accès rapides'}
+            accessibilityLabel={language === 'wo' ? 'Méngale jot yu gaaw yi' : 'Personnaliser les accès rapides'}
           >
             <MaterialCommunityIcons name="pencil-outline" size={16} color={BASE.deepGreen} />
             <Text style={styles.customizeButtonText}>
@@ -1429,11 +1429,11 @@ export default function HomeMainScreen() {
             </View>
             <View style={{ flex: 1 }}>
               <Text style={styles.quickEmptyTitle}>
-                {language === 'wo' ? 'Tànnal sa jotu gaaw léegi' : 'Choisis tes raccourcis maintenant'}
+                {language === 'wo' ? 'Tànnal say jot yu gaaw léegi' : 'Choisis tes raccourcis maintenant'}
               </Text>
               <Text style={styles.quickEmptySubtitle}>
                 {language === 'wo'
-                  ? 'Yi la gëna jariñ, ngir am leen ci sa xët wu njëkk.'
+                  ? 'Xaaj yi la gën a jariñ, ci sa loxo ci sa xëtu njëlbéen.'
                   : 'Les rubriques qui te servent le plus, à portée de main sur ton accueil.'}
               </Text>
             </View>
@@ -1442,7 +1442,7 @@ export default function HomeMainScreen() {
         ) : (
           <Text style={styles.sectionHint}>
             {language === 'wo'
-              ? 'Bësal te yàgg ci benn carte ngir soppi sa dashboard.'
+              ? 'Bësal ab kàrt te yàgg ci ngir soppi sa tablo.'
               : 'Appui long sur une carte pour réorganiser ton tableau de bord.'}
           </Text>
         )}
@@ -1483,7 +1483,7 @@ export default function HomeMainScreen() {
         </View>
 
         <Text style={[styles.sectionTitle, guided && styles.sectionTitleGuided]}>
-          {language === 'wo' ? 'Yoon ak jumtukaay yi' : 'Parcours & ressources'}
+          {language === 'wo' ? 'Yoon ak gindikaay' : 'Parcours & ressources'}
         </Text>
         <HorizontalScroll itemMinWidth={guided ? 300 : 292} gap={14}>
           <Pressable
@@ -1492,7 +1492,7 @@ export default function HomeMainScreen() {
             accessibilityLabel={language === 'wo' ? 'Xam sama gëstu' : 'Découvrir mon rythme'}
           >
             <LifeStagePoster
-              title={language === 'wo' ? 'Xam sama gëstu' : 'Découvrir mon rythme'}
+              title={language === 'wo' ? 'Xam sama ndoxalin' : 'Découvrir mon rythme'}
               stage={lifeStage}
               height={guided ? 320 : 280}
             />
@@ -1505,9 +1505,9 @@ export default function HomeMainScreen() {
             }
           >
             <LifeStagePoster
-              title={language === 'wo' ? 'Waajal sama xayma' : 'Préparer ma consultation'}
+              title={language === 'wo' ? 'Waajal sama consultation' : 'Préparer ma consultation'}
               stage="young"
-              label={language === 'wo' ? 'Jumtukaay' : 'Ressource'}
+              label={language === 'wo' ? 'Gindikaay' : 'Ressource'}
               height={guided ? 320 : 280}
             />
           </Pressable>
@@ -1519,9 +1519,9 @@ export default function HomeMainScreen() {
             }
           >
             <LifeStagePoster
-              title={language === 'wo' ? 'Yaram, ngëm ak jàmm' : 'Corps, foi et équilibre'}
+              title={language === 'wo' ? 'Yaram, ngëm ak dëgërlaay' : 'Corps, foi et équilibre'}
               stage="mature"
-              label={language === 'wo' ? 'Jumtukaay' : 'Ressource'}
+              label={language === 'wo' ? 'Gindikaay' : 'Ressource'}
               height={guided ? 320 : 280}
             />
           </Pressable>
@@ -1536,11 +1536,11 @@ export default function HomeMainScreen() {
         <View style={styles.sheetBackdrop}>
           <View style={styles.sheet}>
             <Text style={styles.sheetTitle}>
-              {language === 'wo' ? 'Aaru dashboard bi' : 'Réglages du dashboard'}
+              {language === 'wo' ? 'Tëralinu tablo bi' : 'Réglages du dashboard'}
             </Text>
 
             <View style={styles.switchRow}>
-              <Text style={styles.switchLabel}>{language === 'wo' ? 'Mode wax' : 'Mode oral'}</Text>
+              <Text style={styles.switchLabel}>{language === 'wo' ? 'Anam baat (oral)' : 'Mode oral'}</Text>
               <Switch
                 value={oralMode}
                 onValueChange={toggleOralMode}
@@ -1560,11 +1560,11 @@ export default function HomeMainScreen() {
             </View>
 
             <Text style={styles.sheetSubTitle}>
-              {language === 'wo' ? 'Xël ci jotu gaaw yi' : 'Ordre des accès rapides'}
+              {language === 'wo' ? 'Toftalinu jot yu gaaw yi' : 'Ordre des accès rapides'}
             </Text>
             <Text style={styles.sheetSubHint}>
               {language === 'wo'
-                ? 'Fles yi soppi xël bi, croix bi wàddi.'
+                ? 'Fles yi dañuy soppi fu mu nekk, kurwaa bi dafay dindi kàrt bi.'
                 : 'Les flèches changent la position, la croix retire la carte.'}
             </Text>
             <ScrollView style={styles.quickEditList} contentContainerStyle={{ gap: 10 }}>
@@ -1594,7 +1594,7 @@ export default function HomeMainScreen() {
                             (pressed || index === 0) && styles.tinyActionDisabled,
                           ]}
                           accessibilityRole="button"
-                          accessibilityLabel={language === 'wo' ? 'Yóbbu ci kaw' : 'Déplacer vers le haut'}
+                          accessibilityLabel={language === 'wo' ? 'Yéekal' : 'Déplacer vers le haut'}
                         >
                           <MaterialCommunityIcons name="chevron-up" size={16} color={BASE.deepGreen} />
                         </Pressable>
@@ -1607,7 +1607,7 @@ export default function HomeMainScreen() {
                             (pressed || index === editingQuickAccess.length - 1) && styles.tinyActionDisabled,
                           ]}
                           accessibilityRole="button"
-                          accessibilityLabel={language === 'wo' ? 'Yóbbu ci suuf' : 'Déplacer vers le bas'}
+                          accessibilityLabel={language === 'wo' ? 'Wàccal' : 'Déplacer vers le bas'}
                         >
                           <MaterialCommunityIcons name="chevron-down" size={16} color={BASE.deepGreen} />
                         </Pressable>
@@ -1618,7 +1618,7 @@ export default function HomeMainScreen() {
                         accessibilityRole="button"
                         accessibilityLabel={
                           language === 'wo'
-                            ? `Wàddi ${item.wo}`
+                            ? `Dindi ${item.wo}`
                             : `Retirer ${item.fr}`
                         }
                       >
@@ -1634,7 +1634,7 @@ export default function HomeMainScreen() {
                   <View style={styles.availableTitleRow}>
                     <MaterialCommunityIcons name="plus-circle-outline" size={16} color={BASE.deepGreen} />
                     <Text style={styles.availableTitle}>
-                      {language === 'wo' ? 'Yokk benn jotu' : 'Ajouter un accès'}
+                      {language === 'wo' ? 'Yokk ab jot' : 'Ajouter un accès'}
                     </Text>
                   </View>
                   <View style={styles.availableWrap}>
@@ -1660,16 +1660,16 @@ export default function HomeMainScreen() {
                 style={styles.sheetSecondaryButton}
                 accessibilityRole="button"
               >
-                <Text style={styles.sheetSecondaryText}>{language === 'wo' ? 'Bàyyi' : 'Annuler'}</Text>
+                <Text style={styles.sheetSecondaryText}>{language === 'wo' ? 'Neenal' : 'Annuler'}</Text>
               </Pressable>
               <Pressable
                 onPress={saveQuickAccess}
                 style={styles.sheetPrimaryButton}
                 accessibilityRole="button"
-                accessibilityLabel={language === 'wo' ? 'Bind' : 'Enregistrer'}
+                accessibilityLabel={language === 'wo' ? 'Denc' : 'Enregistrer'}
               >
                 <MaterialCommunityIcons name="content-save-outline" size={18} color="#FFFFFF" />
-                <Text style={styles.sheetPrimaryText}>{language === 'wo' ? 'Bind' : 'Enregistrer'}</Text>
+                <Text style={styles.sheetPrimaryText}>{language === 'wo' ? 'Denc' : 'Enregistrer'}</Text>
               </Pressable>
             </View>
           </View>

@@ -201,7 +201,7 @@ export function SeedsProvider({ children }: { children: React.ReactNode }) {
           accessibilityLiveRegion="polite"
         >
           <Text style={styles.toastText}>
-            {wo ? `+${toast} jiwu` : `+${toast} graines`}
+            {wo ? `+${toast} doomi jiwu` : `+${toast} graines`}
           </Text>
         </Animated.View>
       ) : null}

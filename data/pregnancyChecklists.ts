@@ -41,7 +41,7 @@ export const PREGNANCY_CHECKLISTS: ChecklistDef[] = [
         titleFr: '1er mois',
         titleWo: 'Weer bu 1',
         items: [
-          { id: 'm1-suivi', fr: 'Choisir un professionnel de santé (médecin, sage-femme, gynécologue) pour ton suivi', wo: 'Tannal kenn ku am xam-xam wér-gu-yaram (doktoor, sage-femme, gynécologue) ngir topp sa gatt' },
+          { id: 'm1-suivi', fr: 'Choisir un professionnel de santé (médecin, sage-femme, gynécologue) pour ton suivi', wo: 'Tànnal kenn ku am xam-xam wér-gu-yaram (doktoor, sage-femme, gynécologue) ngir topp sa ëmb' },
           { id: 'm1-vitamines', fr: "Commencer l'acide folique et les vitamines prénatales conseillées", wo: 'Tàmbali acide folique ak vitamines yi ñu digal balaa juddu' },
           { id: 'm1-garde', fr: "Penser à une crèche ou une solution de garde si besoin", wo: 'Xalaat crèche walla kenn ku toppatoo doom bi su ko soxla' },
         ],
@@ -51,7 +51,7 @@ export const PREGNANCY_CHECKLISTS: ChecklistDef[] = [
         titleFr: '2ème mois',
         titleWo: 'Weer bu 2',
         items: [
-          { id: 'm2-employeur', fr: 'Informer ton employeur de ta grossesse si tu travailles', wo: 'Wax sa patron sa gatt su fekkee dangay liggéey' },
+          { id: 'm2-employeur', fr: 'Informer ton employeur de ta grossesse si tu travailles', wo: 'Wax sa patron sa ëmb su fekkee dangay liggéey' },
         ],
       },
       {
@@ -194,7 +194,7 @@ export const PREGNANCY_CHECKLISTS: ChecklistDef[] = [
   {
     id: 'appointments',
     titleFr: 'Suivi médical de la grossesse',
-    titleWo: 'Wottu doktoor ci gatt gi',
+    titleWo: 'Wottu doktoor ci ëmb bi',
     subtitleFr: "Les rendez-vous clés à prévoir, trimestre par trimestre.",
     subtitleWo: 'Rendez-vous yu am solo, trimestre ci trimestre.',
     icon: 'clipboard',
@@ -204,7 +204,7 @@ export const PREGNANCY_CHECKLISTS: ChecklistDef[] = [
         titleFr: '1er trimestre',
         titleWo: 'Njëkk trimestre',
         items: [
-          { id: 't1-confirmation', fr: 'Confirmer la grossesse (test ou prise de sang)', wo: 'Wóoral gatt gi (test walla prise de sang)' },
+          { id: 't1-confirmation', fr: 'Confirmer la grossesse (test ou prise de sang)', wo: 'Wóoral ëmb bi (test walla prise de sang)' },
           { id: 't1-rdv1', fr: 'Premier rendez-vous prénatal', wo: 'Njëkk rendez-vous prénatal' },
           { id: 't1-echo', fr: '1ère échographie (11 à 13 semaines)', wo: '1ère échographie (11 ba 13 semaine)' },
         ],
@@ -235,7 +235,7 @@ export const PREGNANCY_CHECKLISTS: ChecklistDef[] = [
         titleWo: 'Ginnaaw wasin bi',
         items: [
           { id: 'post-visite', fr: 'Visite postnatale dans les semaines suivant l’accouchement', wo: 'Visite ginnaaw wasin ci semaine yi ci topp' },
-          { id: 'post-nouveau-ne', fr: 'Suivi du nouveau-né (1ère semaine, puis 1 mois)', wo: 'Wottu doom bu bees (1ère semaine, gannaaw 1 weer)' },
+          { id: 'post-nouveau-ne', fr: 'Suivi du nouveau-né (1ère semaine, puis 1 mois)', wo: 'Wottu doom bu bees (1ère semaine, ginnaaw 1 weer)' },
         ],
       },
       {

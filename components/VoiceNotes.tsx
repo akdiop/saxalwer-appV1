@@ -83,7 +83,7 @@ export default function VoiceNotes({ wo, names, onChange, onTranscribed, max = 5
     return (
       <Text style={styles.hint}>
         {wo
-          ? 'Bind ci baat (note vocale) dafa dox ci application mobile bi rekk.'
+          ? 'Bataaxalu kàddu yi, ci app bu telefon bi rekk lañu am.'
           : 'Les notes vocales sont disponibles dans l’application mobile.'}
       </Text>
     );
@@ -93,7 +93,7 @@ export default function VoiceNotes({ wo, names, onChange, onTranscribed, max = 5
     try {
       const permission = await Audio.requestPermissionsAsync();
       if (!permission.granted) {
-        notify('Micro', wo ? 'Ñu bañ micro bi.' : 'Autorisation du micro refusée.');
+        notify('Micro', wo ? 'Bañ nañu ndigal ngir micro bi.' : 'Autorisation du micro refusée.');
         return;
       }
       await soundRef.current?.unloadAsync().catch(() => undefined);
@@ -109,7 +109,7 @@ export default function VoiceNotes({ wo, names, onChange, onTranscribed, max = 5
       recordingRef.current = rec;
       setRecording(rec);
     } catch {
-      notify('Audio', wo ? 'Mënuma denc baat bi.' : "Impossible d'enregistrer.");
+      notify('Audio', wo ? 'Mënuma ko dencal.' : "Impossible d'enregistrer.");
     }
   };
 
@@ -149,16 +149,16 @@ export default function VoiceNotes({ wo, names, onChange, onTranscribed, max = 5
       });
     } catch {
       setPlaying(null);
-      notify('Audio', wo ? 'Mënuma ko déglu.' : 'Lecture impossible.');
+      notify('Audio', wo ? 'Mënunu ko jàng.' : 'Lecture impossible.');
     }
   };
 
   const remove = async (name: string) => {
     const ok = await confirmAction({
-      title: wo ? 'Far baat bii ?' : 'Supprimer cette note vocale ?',
-      message: wo ? 'Dina far ba fàww.' : 'Elle sera effacée définitivement.',
+      title: wo ? 'Far bataaxalu kàddu bii ?' : 'Supprimer cette note vocale ?',
+      message: wo ? 'Dinañu ko far ba fàww.' : 'Elle sera effacée définitivement.',
       confirmLabel: wo ? 'Far' : 'Supprimer',
-      cancelLabel: wo ? 'Bàyyi' : 'Annuler',
+      cancelLabel: wo ? 'Neenal' : 'Annuler',
       destructive: true,
     });
     if (!ok) return;
@@ -173,12 +173,12 @@ export default function VoiceNotes({ wo, names, onChange, onTranscribed, max = 5
   const transcribe = async (name: string) => {
     if (!onTranscribed) return;
     const ok = await confirmAction({
-      title: wo ? 'Def ko ci mbind ?' : 'Mettre en texte ?',
+      title: wo ? 'Bind ko ?' : 'Mettre en texte ?',
       message: wo
-        ? 'Ngir def ko ci mbind, baat bi dinañu ko yónnee ci benn service bu koy tekki. Su la neexul, baat bi mën na des ci sa téléphone rekk.'
+        ? 'Ngir bind ko, dinañu yónne kàddu gi ab service buy bind kàddu. Soo ko gënalee, sa bataaxalu kàddu mën na des ci sa telefon rekk.'
         : "Pour l'écrire, l'audio est envoyé à un service de transcription. Si tu préfères, ta note vocale peut rester uniquement sur ton téléphone.",
-      confirmLabel: wo ? 'Waaw, def ko' : 'Oui, transcrire',
-      cancelLabel: wo ? 'Déet' : 'Non',
+      confirmLabel: wo ? 'Waaw, bind ko' : 'Oui, transcrire',
+      cancelLabel: wo ? 'Déedéet' : 'Non',
     });
     if (!ok) return;
     const uri = voiceNoteUri(name);
@@ -190,7 +190,7 @@ export default function VoiceNotes({ wo, names, onChange, onTranscribed, max = 5
     else
       notify(
         'Audio',
-        wo ? 'Mënuma ko tekki leegi. Baat bi des na.' : 'Transcription impossible pour le moment. La note vocale est gardée.',
+        wo ? 'Mënunu ko bind léegi. Bataaxalu kàddu bi des na.' : 'Transcription impossible pour le moment. La note vocale est gardée.',
       );
   };
 
@@ -201,7 +201,7 @@ export default function VoiceNotes({ wo, names, onChange, onTranscribed, max = 5
           <View key={name} style={[styles.note, styles.noteMissing]}>
             <Feather name="mic-off" size={16} color={colors.mutedText} />
             <Text style={styles.missingText}>
-              {wo ? `Baat ${i + 1} amul ci téléphone bii` : `Note vocale ${i + 1} non disponible sur ce téléphone`}
+              {wo ? `Bataaxalu kàddu ${i + 1} nekkul ci telefon bii` : `Note vocale ${i + 1} non disponible sur ce téléphone`}
             </Text>
             <Pressable
               onPress={() => onChange(names.filter((n) => n !== name))}
@@ -222,13 +222,13 @@ export default function VoiceNotes({ wo, names, onChange, onTranscribed, max = 5
             >
               <Feather name={playing === name ? 'pause' : 'play'} size={16} color={colors.white} />
             </Pressable>
-            <Text style={styles.noteLabel}>{wo ? `Baat ${i + 1}` : `Note vocale ${i + 1}`}</Text>
+            <Text style={styles.noteLabel}>{wo ? `Bataaxalu kàddu ${i + 1}` : `Note vocale ${i + 1}`}</Text>
             {onTranscribed ? (
               transcribing === name ? (
                 <ActivityIndicator size="small" color={colors.deepGreen} />
               ) : (
                 <Pressable onPress={() => transcribe(name)} hitSlop={6} accessibilityRole="button">
-                  <Text style={styles.small}>{wo ? 'Def ko mbind' : 'Mettre en texte'}</Text>
+                  <Text style={styles.small}>{wo ? 'Bind ko' : 'Mettre en texte'}</Text>
                 </Pressable>
               )
             ) : null}
@@ -251,7 +251,7 @@ export default function VoiceNotes({ wo, names, onChange, onTranscribed, max = 5
                 ? 'Taxawal te denc'
                 : 'Arrêter et garder'
               : wo
-                ? 'Wax te denc ci sa téléphone'
+                ? 'Wax : bataaxalu kàddu bi dina des ci sama telefon'
                 : 'Parler : note vocale gardée sur mon téléphone'}
           </Text>
         </Pressable>

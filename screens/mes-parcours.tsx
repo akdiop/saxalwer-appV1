@@ -28,12 +28,12 @@ export default function MesParcoursScreen() {
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content}>
         <ScreenHeader
-          title={wo ? 'Sama yoon yi' : 'Mes parcours'}
-          subtitle={wo ? 'Benn yoon ci jamono ju nekk' : 'Un chemin pour chaque étape'}
+          title={wo ? 'Samay yoon (parcours)' : 'Mes parcours'}
+          subtitle={wo ? 'Ab yoon ngir tappaat bu nekk' : 'Un chemin pour chaque étape'}
         />
         <SwIntro>
           {wo
-            ? 'Benn yoon ci benn jamono ci dund gi : li nga wara xam, ay digal ak kañ nga wara dem seetlu.'
+            ? 'Li gën a am solo, ay digal, ak kañ lay seetal doktoor. Mën nga dox ndànk-ndànk.'
             : 'L’essentiel, des conseils, et quand consulter. Tu peux avancer à petits pas.'}
         </SwIntro>
 
@@ -50,7 +50,7 @@ export default function MesParcoursScreen() {
           </Pressable>
         ) : null}
 
-        <SwSectionTitle>{wo ? 'Yoon yépp' : recommended ? 'Les autres parcours' : 'Tous les parcours'}</SwSectionTitle>
+        <SwSectionTitle>{wo ? 'Yoon yi yépp' : recommended ? 'Les autres parcours' : 'Tous les parcours'}</SwSectionTitle>
         {others.map((entry, index) => (
           <SwCard
             key={entry.id}

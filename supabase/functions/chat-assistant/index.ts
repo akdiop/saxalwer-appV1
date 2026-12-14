@@ -170,7 +170,7 @@ const DEFAULT_REPLY: ChatAssistantReply = {
     },
     {
       fr: 'Trouver un centre de santé',
-      wo: 'Seet ker wu jamm',
+      wo: 'Wut ab bérébu faju',
     },
   ],
 };

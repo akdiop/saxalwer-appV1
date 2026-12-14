@@ -29,7 +29,7 @@ export default function FichesEducativesScreen() {
 			}
 		} catch (error) {
 			console.error('Failed to export fiche as PDF', error);
-			notify('SaxalWér', wo ? "Manul a sos PDF bi léegi. Jéemaatal ci kanam." : "Impossible de générer le PDF pour le moment. Réessaie plus tard.");
+			notify('SaxalWér', wo ? "Mënunu sos PDF bi léegi. Jéemaatal ci kanam." : "Impossible de générer le PDF pour le moment. Réessaie plus tard.");
 		} finally {
 			setSharingId(null);
 		}
@@ -38,22 +38,22 @@ export default function FichesEducativesScreen() {
 	return (
 		<SafeAreaView style={styles.safeArea}>
 			<ScrollView contentContainerStyle={styles.content}>
-				<ScreenHeader title={wo ? 'Fiches jàng' : 'Fiches éducatives'} />
+				<ScreenHeader title={wo ? 'Fiche ngir jàng' : 'Fiches éducatives'} />
 				<Text style={styles.subtitle}>
 					{wo
-						? "Lu am solo ci benn sujet, ci benn xool : njariñ yi, lu war a topp, ak kañ nga wara wër doktoor. Fiches yu mën a séddoo, print walla denc, ci PDF."
+						? "Li gën a am solo ci ab mbir, ci benn xool : li war a des ci xel, li war a tax nga teey, ak kañ la war a seeti doktoor. Ay fiche yu nga man a séddoo, imprimer walla denc, ci PDF."
 						: "L'essentiel à retenir sur un sujet, en un coup d'œil : les repères, ce qu'il faut surveiller, et quand consulter. Des fiches à partager, à imprimer ou à garder pour toi, en PDF."}
 				</Text>
 
 				<View style={styles.scoreBanner}>
 					<Text style={styles.scoreBannerText}>
 						{wo
-							? `${fichesRead.length} / ${FICHE_HIGHLIGHTS.length} fiches jàng · ${knowledgeScore} point xam-xam`
+							? `${fichesRead.length} / ${FICHE_HIGHLIGHTS.length} fiche yu nga jàng · ${knowledgeScore} poñi xam-xam`
 							: `${fichesRead.length} / ${FICHE_HIGHLIGHTS.length} fiches lues · ${knowledgeScore} points de connaissance`}
 					</Text>
 					<Text style={styles.scoreBannerHint}>
 						{wo
-							? "Point yi dinañu la may cëslaay ci bant bu ñuy defe (tirage au sort) : kits d'hygiène, consultations yu amul njëg, invitations, ak yeneen."
+							? "Say poñ dañuy yokk sa wërsëg ci tegu bi (tirage au sort) : kits d'hygiène, consultations yu ñu may, invitations, ak yeneen."
 							: "Tes points te donnent des chances au tirage au sort : kits d'hygiène, consultations gratuites, invitations, etc."}
 					</Text>
 				</View>
@@ -79,7 +79,7 @@ export default function FichesEducativesScreen() {
 								{alreadyRead ? (
 									<View style={styles.readBadge}>
 										<Feather name="check" size={11} color={colors.deepGreen} />
-										<Text style={styles.readBadgeText}>{wo ? 'Jàng na' : 'Lue'}</Text>
+										<Text style={styles.readBadgeText}>{wo ? 'Jàng nga ko' : 'Lue'}</Text>
 									</View>
 								) : null}
 							</View>
@@ -111,7 +111,7 @@ export default function FichesEducativesScreen() {
 				})}
 
 				<Text style={styles.disclaimer}>
-					{wo ? 'Xibaar jàng. Waxul ne dafa wuutu benn consultation médical.' : 'Information à visée éducative. Ne remplace pas une consultation médicale.'}
+					{wo ? 'Xibaar ngir xamle la. Du wuutu consultation.' : 'Information à visée éducative. Ne remplace pas une consultation médicale.'}
 				</Text>
 			</ScrollView>
 		</SafeAreaView>

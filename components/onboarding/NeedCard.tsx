@@ -37,8 +37,8 @@ const TONES = {
 } as const;
 
 const BADGES = {
-  principal: { label: 'Principal', labelWo: 'Njëkk', background: '#1A3C34', color: '#FFFFFF' },
-  secondaire: { label: 'Secondaire', labelWo: 'Ci ëllëg', background: '#D39B83', color: '#FFFFFF' },
+  principal: { label: 'Principal', labelWo: 'Bu mag bi', background: '#1A3C34', color: '#FFFFFF' },
+  secondaire: { label: 'Secondaire', labelWo: 'Topp ci', background: '#D39B83', color: '#FFFFFF' },
 } as const;
 
 export default function NeedCard({
