@@ -63,6 +63,7 @@ const { act, create } = require('react-test-renderer') as {
 const SENSITIVE_KEY = 'samawer_sensitive_state';
 const STATE_KEY = 'samawer_state';
 const LOCK_KEY = 'saxalwer_app_lock_code';
+const LOCK_FLAG_KEY = 'saxalwer_app_lock_exists_v1';
 
 // Journal fictif.
 const FAKE_SLICE = {
@@ -250,6 +251,88 @@ describe('code de verrouillage', () => {
 
   it('pas de code enregistré : app ouverte', async () => {
     const renderer = await renderApp();
+    expect(ctx?.appLockEnabled).toBe(false);
+    expect(ctx?.isAppLocked).toBe(false);
+    act(() => renderer.unmount());
+  });
+});
+
+describe('drapeau « un code existe » et trousseau illisible', () => {
+  const FAKE_HASH = () => hashLockCode('2580', (n) => new Uint8Array(n).fill(7), 10);
+
+  it('drapeau false (jamais de code) : trousseau illisible mais app ouverte', async () => {
+    await AsyncStorage.setItem(LOCK_FLAG_KEY, 'false');
+    mockKeychain.failReadsFor = LOCK_KEY;
+
+    const renderer = await renderApp();
+    expect(ctx?.appLockReady).toBe(true);
+    expect(ctx?.appLockUnreadable).toBe(false);
+    expect(ctx?.appLockEnabled).toBe(false);
+    expect(ctx?.isAppLocked).toBe(false);
+    act(() => renderer.unmount());
+  });
+
+  it('drapeau true : trousseau illisible, app verrouillée', async () => {
+    await AsyncStorage.setItem(LOCK_FLAG_KEY, 'true');
+    await secureStorage.setItem(LOCK_KEY, FAKE_HASH());
+    mockKeychain.failReadsFor = LOCK_KEY;
+
+    const renderer = await renderApp();
+    expect(ctx?.appLockUnreadable).toBe(true);
+    expect(ctx?.appLockEnabled).toBe(true);
+    expect(ctx?.isAppLocked).toBe(true);
+    act(() => renderer.unmount());
+  });
+
+  it('drapeau inconnu (installation antérieure) : trousseau illisible, app verrouillée', async () => {
+    mockKeychain.failReadsFor = LOCK_KEY;
+
+    const renderer = await renderApp();
+    expect(await AsyncStorage.getItem(LOCK_FLAG_KEY)).toBeNull();
+    expect(ctx?.appLockUnreadable).toBe(true);
+    expect(ctx?.isAppLocked).toBe(true);
+    act(() => renderer.unmount());
+  });
+
+  it('initialisé à la première lecture réussie du trousseau', async () => {
+    let renderer = await renderApp();
+    expect(await AsyncStorage.getItem(LOCK_FLAG_KEY)).toBe('false');
+    act(() => renderer.unmount());
+
+    await AsyncStorage.removeItem(LOCK_FLAG_KEY);
+    await secureStorage.setItem(LOCK_KEY, FAKE_HASH());
+    renderer = await renderApp();
+    expect(await AsyncStorage.getItem(LOCK_FLAG_KEY)).toBe('true');
+    expect(ctx?.isAppLocked).toBe(true);
+    act(() => renderer.unmount());
+  });
+
+  it('mis à jour à la création et à la suppression du code', async () => {
+    const renderer = await renderApp();
+    await act(async () => {
+      await expect(ctx?.setAppLockCode('2580')).resolves.toBe(true);
+    });
+    expect(await AsyncStorage.getItem(LOCK_FLAG_KEY)).toBe('true');
+    await act(async () => {
+      await expect(ctx?.disableAppLock('2580')).resolves.toBe(true);
+    });
+    expect(await AsyncStorage.getItem(LOCK_FLAG_KEY)).toBe('false');
+    act(() => renderer.unmount());
+  });
+
+  it('effacement complet : code supprimé, drapeau false, app ouverte', async () => {
+    await AsyncStorage.setItem(LOCK_FLAG_KEY, 'true');
+    await secureStorage.setItem(LOCK_KEY, FAKE_HASH());
+    mockKeychain.failReadsFor = LOCK_KEY;
+
+    const renderer = await renderApp();
+    expect(ctx?.isAppLocked).toBe(true);
+    await act(async () => {
+      // Trousseau illisible : effacement mené malgré tout, signalé incomplet.
+      await expect(ctx?.resetAppState()).resolves.toBe(false);
+    });
+    expect(await AsyncStorage.getItem(LOCK_FLAG_KEY)).toBe('false');
+    expect(ctx?.appLockUnreadable).toBe(false);
     expect(ctx?.appLockEnabled).toBe(false);
     expect(ctx?.isAppLocked).toBe(false);
     act(() => renderer.unmount());

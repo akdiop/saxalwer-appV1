@@ -4,6 +4,8 @@ import React from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { colors } from '../constants/colors';
+import { useMinorProfile } from '../hooks/useMinorProfile';
+import { MINOR_TRANSCRIPTION_NOTICE } from '../utils/remoteAiPolicy';
 import { confirmAction, notify } from '../utils/confirm';
 import { transcribeAudio } from '../utils/transcribeAudio';
 import { deleteVoiceNote, discardRecording, keepRecording, voiceNoteExists, voiceNoteUri, voiceNotesSupported } from '../utils/voiceNotes';
@@ -58,6 +60,7 @@ export default function VoiceNotes({ wo, names, onChange, onTranscribed, max = 5
   const [transcribing, setTranscribing] = React.useState<string | null>(null);
   const soundRef = React.useRef<Audio.Sound | null>(null);
   const recordingRef = React.useRef<Audio.Recording | null>(null);
+  const minorProfile = useMinorProfile();
 
   // En quittant l'écran : couper le micro et jeter l'enregistrement en cours, jamais gardé.
   React.useEffect(
@@ -172,6 +175,11 @@ export default function VoiceNotes({ wo, names, onChange, onTranscribed, max = 5
 
   const transcribe = async (name: string) => {
     if (!onTranscribed) return;
+    // Mineure : la note vocale reste sur le téléphone, sans transcription distante.
+    if (minorProfile) {
+      notify('Audio', wo ? MINOR_TRANSCRIPTION_NOTICE.wo : MINOR_TRANSCRIPTION_NOTICE.fr);
+      return;
+    }
     const ok = await confirmAction({
       title: wo ? 'Bind ko ?' : 'Mettre en texte ?',
       message: wo
