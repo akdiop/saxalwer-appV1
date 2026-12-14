@@ -158,3 +158,19 @@ describe('fiche', () => {
     expect(whatsappUrl('a b', true)).toBe('whatsapp://send?text=a%20b');
   });
 });
+
+describe('début des dernières règles', () => {
+  it('prend le premier jour de l’épisode, même si lastPeriodDate est le dernier jour coché', () => {
+    const periodDates = [39, 38, 37, 36, 35].map(iso);
+    const points = buildWatchPoints({ cycle: { lastPeriodDate: iso(35), cycleLength: 28, periodDates }, now: NOW });
+    expect(points[0].id).toBe('late');
+    expect(points[0].fr).toMatch(/39 jours/);
+  });
+  it('garde lastPeriodDate quand elle est plus récente que les jours cochés', () => {
+    const points = buildWatchPoints({
+      cycle: { lastPeriodDate: iso(10), cycleLength: 28, periodDates: [iso(60), iso(59)] },
+      now: NOW,
+    });
+    expect(points.find((p) => p.id === 'late')).toBeUndefined();
+  });
+});

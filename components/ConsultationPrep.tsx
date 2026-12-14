@@ -117,8 +117,8 @@ export default function ConsultationPrep({ articleTitle, articleCategory, wo = f
       ...(questionTexts.length
         ? [wo ? 'Samay laaj :' : 'Mes questions :', ...questionTexts.map((q, i) => `${i + 1}. ${q}.`)]
         : [wo ? 'Amagul benn laaj bu ñu denc.' : "Aucune question enregistrée pour l'instant."]),
-      ...(watchPoints.length
-        ? [wo ? 'Li war a tax ñu teey :' : 'Points à surveiller :', ...watchPoints.map((p) => `${wo ? p.wo : p.fr}.`)]
+      ...(sheet.watchPoints.length
+        ? [wo ? 'Li war a tax ñu teey :' : 'Points à surveiller :', ...sheet.watchPoints.map((p) => `${wo ? p.wo : p.fr}.`)]
         : []),
       wo ? 'Kayit bii, ngir fàttali sa bopp la, du diagnostic.' : 'Ce document est un aide-mémoire personnel, pas un diagnostic.',
     ];

@@ -178,11 +178,13 @@ export function buildWatchPoints(input: WatchInputs): WatchPoint[] {
   if (cycle) {
     const cycleLength = cycle.cycleLength > 0 ? cycle.cycleLength : 28;
     const runs = periodRuns(cycle.periodDates || []);
-    const lastStartFromRuns = runs.length ? runs[runs.length - 1].start : null;
-    const lastStart = Math.max(
-      lastStartFromRuns ?? -Infinity,
-      cycle.lastPeriodDate ? parseDay(cycle.lastPeriodDate) ?? -Infinity : -Infinity
-    );
+    // Le suivi met lastPeriodDate au dernier jour coché, pas au premier :
+    // on prend le début de l'épisode qui le contient, sinon la date seule.
+    const lastRun = runs.length ? runs[runs.length - 1] : null;
+    const declared = cycle.lastPeriodDate ? parseDay(cycle.lastPeriodDate) : null;
+    const lastRunEnd = lastRun ? lastRun.start + lastRun.days * DAY_MS : -Infinity;
+    const lastStart =
+      declared !== null && declared > lastRunEnd + DAY_MS ? declared : lastRun?.start ?? declared ?? -Infinity;
 
     // Règles en retard : plus de 7 jours après la date attendue.
     if (!input.pregnant && Number.isFinite(lastStart)) {
