@@ -184,6 +184,15 @@ insert into public.community_rooms (id, audience) values
   ('ados-soutien', 'teen')
 on conflict (id) do update set audience = excluded.audience;
 
+-- Anciennes politiques client (noms exacts de la production) retirées dès
+-- maintenant, avant le changement de type de room_id. Remplacées en partie 3.
+drop policy if exists "community_messages_read_authenticated" on public.community_messages;
+drop policy if exists "community_messages_own_rows" on public.community_messages;
+drop policy if exists "community_profiles_own_rows" on public.community_profiles;
+drop policy if exists "community_room_memberships_read_authenticated" on public.community_room_memberships;
+drop policy if exists "community_room_memberships_own_rows" on public.community_room_memberships;
+drop policy if exists "community_message_reports_own_rows" on public.community_message_reports;
+
 -- room_id : type énuméré -> texte référencé par community_rooms (le type
 -- public.community_room_id est conservé, inutilisé, pour le retour arrière).
 do $$
@@ -214,6 +223,42 @@ alter table public.community_room_memberships drop constraint if exists communit
 alter table public.community_room_memberships
   add constraint community_room_memberships_room_id_fkey
   foreign key (room_id) references public.community_rooms (id) on delete cascade;
+
+-- La table de signalements existe déjà : on la réutilise. Les RPC font
+-- ON CONFLICT (message_id, reporter_key) et ON CONFLICT (user_id) sur les
+-- profils : on garantit les index uniques correspondants s'ils manquent.
+do $$
+declare
+  v_has boolean;
+begin
+  select exists (
+    select 1 from pg_index i
+    where i.indrelid = 'public.community_message_reports'::regclass
+      and i.indisunique and i.indpred is null
+      and (select array_agg(a.attname::text order by a.attname)
+             from pg_attribute a
+            where a.attrelid = i.indrelid and a.attnum = any (i.indkey))
+          = array['message_id', 'reporter_key']
+  ) into v_has;
+  if not v_has then
+    create unique index community_message_reports_message_reporter_uidx
+      on public.community_message_reports (message_id, reporter_key);
+  end if;
+
+  select exists (
+    select 1 from pg_index i
+    where i.indrelid = 'public.community_profiles'::regclass
+      and i.indisunique and i.indpred is null
+      and (select array_agg(a.attname::text order by a.attname)
+             from pg_attribute a
+            where a.attrelid = i.indrelid and a.attnum = any (i.indkey))
+          = array['user_id']
+  ) into v_has;
+  if not v_has then
+    create unique index community_profiles_user_id_uidx on public.community_profiles (user_id);
+  end if;
+end
+$$;
 
 -- ---------------------------------------------------------------------------
 -- 1 bis. Modération : statut des messages, modératrices, comptes bannis
@@ -324,17 +369,58 @@ $$;
 -- modifiables par leur propriétaire. Les lignes sont créées par le
 -- déclencheur handle_new_user et supprimées par delete_user_data.
 revoke insert, update, delete on public.user_preferences from anon, authenticated;
-grant update (
-  selected_age, selected_needs, selected_goals, life_situation, discrete_mode,
-  oral_mode, discrete_mode_manual, is_onboarded, has_consented,
-  has_completed_tutorial, has_seen_welcome, privacy_concern, language,
-  living_context, privacy_level, social_norms, context_education_level,
-  preferred_tone, audio_preference, needs_support, updated_at
-) on public.user_preferences to authenticated;
+-- Liste des colonnes lue dans le schéma réel (toutes sauf user_id,
+-- age_range, created_at) : la migration s'applique même si la production
+-- a des colonnes en plus ou en moins par rapport au dépôt.
+do $$
+declare
+  v_cols text;
+begin
+  select string_agg(quote_ident(c.column_name), ', ' order by c.ordinal_position)
+    into v_cols
+  from information_schema.columns c
+  where c.table_schema = 'public' and c.table_name = 'user_preferences'
+    and c.column_name not in ('user_id', 'age_range', 'created_at');
+  if v_cols is not null and exists (select 1 from pg_roles where rolname = 'authenticated') then
+    execute format('grant update (%s) on public.user_preferences to authenticated', v_cols);
+  end if;
+end
+$$;
 
 -- ---------------------------------------------------------------------------
 -- 3. Droits et politiques des tables de la communauté
 -- ---------------------------------------------------------------------------
+
+-- Remise à zéro explicite : en production, anon et authenticated ont des
+-- droits de table (INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER,
+-- voire SELECT) et des SELECT par colonne (participant_key, user_id,
+-- user_name, reporter_key) sur les tables community_*. On retire TOUT, table
+-- et colonnes, puis on n'accorde que le strict nécessaire ci-dessous.
+do $$
+declare
+  r record;
+begin
+  if not exists (select 1 from pg_roles where rolname = 'anon') then
+    return;
+  end if;
+  for r in
+    select c.relname
+    from pg_class c
+    join pg_namespace n on n.oid = c.relnamespace
+    where n.nspname = 'public' and c.relkind in ('r', 'v', 'm', 'p') and c.relname like 'community\_%'
+  loop
+    execute format('revoke all on table public.%I from anon, authenticated', r.relname);
+  end loop;
+  for r in
+    select distinct cp.table_name, cp.column_name, cp.grantee
+    from information_schema.column_privileges cp
+    where cp.table_schema = 'public' and cp.table_name like 'community\_%'
+      and cp.grantee in ('anon', 'authenticated')
+  loop
+    execute format('revoke all (%I) on table public.%I from %I', r.column_name, r.table_name, r.grantee);
+  end loop;
+end
+$$;
 
 -- Salons : chacune ne voit que ceux de sa tranche d'âge.
 revoke all on public.community_rooms from anon, authenticated;
