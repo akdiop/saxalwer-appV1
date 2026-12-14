@@ -4,7 +4,7 @@ import * as ImagePicker from 'expo-image-picker';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { speak as speakFluent, stopSpeech } from '../utils/speech';
 import { detectSmallTalk, smallTalkReply } from '../utils/smallTalk';
-import { detectWolofMessage } from '../supabase/functions/_shared/messageLanguage';
+import { resolveTurnWo } from '../supabase/functions/_shared/messageLanguage';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
     Animated,
@@ -221,9 +221,15 @@ function advanceSymptomFlow(
 const FLOW_CANCEL_PATTERN =
   /^\s*(stop|annuler?|laisse\s*tomber|non\s*merci|rien|c'est\s*bon|ça\s*va|autre\s*chose|bàyyi(\s*ko)?)\s*[.!]?\s*$/i;
 
-// Langue du message (true = wolof, false = français demandé, null = signal
-// trop faible) : supabase/functions/_shared/messageLanguage.
-const detectMessageLanguage = detectWolofMessage;
+// Langue du tour : celle du message, sinon celle de la conversation (dernière
+// réponse), sinon le réglage. Cf. supabase/functions/_shared/messageLanguage.
+function conversationLanguage(messages: Message[]): boolean | null {
+  for (let index = messages.length - 1; index >= 0; index -= 1) {
+    const lang = messages[index].lang;
+    if (messages[index].role === 'bot' && lang) return lang === 'wo';
+  }
+  return null;
+}
 
 /**
  * Les puces et cartes stockent les deux langues et sont résolues à
@@ -3441,8 +3447,9 @@ export default function ChatScreen() {
         text: text || (wo ? 'Nataal bi dem na' : 'Photo envoyee'),
         imageUri,
       };
-      // Langue du message, ou celle de l'application si le signal est trop faible.
-      const turnWo = detectMessageLanguage(text) ?? wo;
+      // Langue du message ; pour une réponse courte (« Cees »), celle de la
+      // conversation ; à défaut, celle de l'application.
+      const turnWo = resolveTurnWo(text, conversationLanguage(messagesRef.current), wo);
       const sentAt = Date.now();
 
       setMessages((prev) => [...prev, userMessage]);
@@ -3661,7 +3668,7 @@ export default function ChatScreen() {
               )
             );
 
-            const turnWo = detectMessageLanguage(transcription) ?? wo;
+            const turnWo = resolveTurnWo(transcription, conversationLanguage(messagesRef.current), wo);
             const rawBotMessage = await generateResponse(transcription, undefined, undefined, turnWo);
             const withSheetOption: Message = relabelMessageForLanguage(
               {
