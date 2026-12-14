@@ -12,12 +12,16 @@ const root = join(__dirname, '..', '..');
 const read = (path: string) => readFileSync(join(root, path), 'utf8');
 
 describe('cloisonnement par âge de la communauté', () => {
-  it('traite les 15-17 ans et l’âge inconnu comme mineures', () => {
+  it('réserve les salons ados aux 15-17 ans et ne donne aucun salon sans âge déclaré', () => {
     expect(communityAudienceForAge('15-17')).toBe('teen');
-    expect(communityAudienceForAge(null)).toBe('teen');
-    expect(communityAudienceForAge(undefined)).toBe('teen');
-    expect(communityAudienceForAge('')).toBe('teen');
-    expect(communityAudienceForAge('12-14')).toBe('teen');
+    expect(communityAudienceForAge(null)).toBe('none');
+    expect(communityAudienceForAge(undefined)).toBe('none');
+    expect(communityAudienceForAge('')).toBe('none');
+    expect(communityAudienceForAge('12-14')).toBe('none');
+    expect(roomsForAudience('none')).toEqual([]);
+    expect(roomsForAudience('banned')).toEqual([]);
+    expect(isRoomAllowed('ados-soutien', 'none')).toBe(false);
+    expect(isRoomAllowed('soutien', 'banned')).toBe(false);
   });
 
   it('reconnaît les tranches adultes', () => {

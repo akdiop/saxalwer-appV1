@@ -31,14 +31,15 @@
 --   message publié en attente.
 -- - Modératrices : table community_moderators (aucun accès client), RPC
 --   de file d'attente / approbation / refus / bannissement, sans jamais
---   exposer l'identité de l'autrice. Compte banni : audience 'none', aucun
---   salon accessible.
+--   exposer l'identité de l'autrice. Compte banni : audience 'banned',
+--   aucun salon accessible ; seuls le message visé et ses messages encore
+--   en attente sont retirés (ses autres messages publiés restent, pour ne
+--   pas relier un message anonyme à ses messages signés).
 --
--- Âge inconnu (age_range NULL) = traitée comme mineure (audience 'teen').
--- Choix de prudence : une personne dont on ignore l'âge ne doit pas pouvoir
--- échanger en texte libre avec des adultes. Conséquence : une adulte qui
--- n'a pas encore transmis sa tranche d'âge ne voit que les salons ados,
--- jusqu'à ce que l'application l'envoie (POST /community/age).
+-- Âge inconnu (age_range NULL) = audience 'none' : aucun salon lisible ni
+-- inscriptible (ni adulte, ni ados) tant que l'utilisatrice n'a pas déclaré
+-- sa tranche d'âge (POST /community/age ; l'application la demande à
+-- l'entrée de la communauté). Compte banni = audience 'banned' (aucun salon).
 -- =============================================================================
 
 -- ---------------------------------------------------------------------------
@@ -140,21 +141,41 @@ as $$
   ]::text[];
 $$;
 
+-- Normalisation avant filtrage (identique à contactFilter.ts) : NFKC
+-- (pleine chasse, ligatures… ramenées à l'ASCII), suppression des
+-- caractères de format invisibles (largeur nulle, marques de direction,
+-- trait d'union conditionnel), chiffres arabo-indiens ramenés à 0-9.
+create or replace function community_private.normalize_for_filter(p_text text)
+returns text
+language sql
+immutable
+set search_path = ''
+as $$
+  select translate(
+    regexp_replace(normalize(coalesce(p_text, ''), NFKC), '[\u00AD\u061C\u180E\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u206F\uFEFF]', '', 'g'),
+    '٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹',
+    '01234567890123456789'
+  );
+$$;
+
 -- Vrai si le texte propose un contact hors application ou une rencontre.
--- Téléphone : séparateurs retirés, puis 8 chiffres consécutifs ou plus
--- (+221 77 123 45 67, 77.123.45.67, 00221…, formats internationaux).
+-- Téléphone : séparateurs retirés (espace . ( ) - / _ , ;), puis 9 chiffres
+-- consécutifs ou plus (+221 77 123 45 67, 77/123/45/67, 00221…, formats
+-- internationaux ; une date jj/mm/aaaa, 8 chiffres, ne déclenche pas).
 create or replace function community_private.has_contact(p_text text)
 returns boolean
 language sql
 immutable
 set search_path = ''
 as $$
-  select regexp_replace(coalesce(p_text, ''), '[[:space:].()-]', '', 'g') ~ '[0-9]{8,}'
+  with t as (select community_private.normalize_for_filter(p_text) as v)
+  select regexp_replace(t.v, '[\s.()/_,;-]', '', 'g') ~ '[0-9]{9,}'
       or exists (
         select 1
         from unnest(community_private.contact_patterns()) as pattern
-        where coalesce(p_text, '') ~* pattern
-      );
+        where t.v ~* pattern
+      )
+  from t;
 $$;
 
 revoke all on all functions in schema community_private from public;
@@ -313,10 +334,11 @@ language sql
 immutable
 set search_path = ''
 as $$
-  -- NULL ou valeur inconnue -> 'teen' (prudence, voir l'en-tête).
+  -- NULL ou valeur inconnue -> 'none' : aucun salon (voir l'en-tête).
   select case
     when p_age_range in ('18-24', '25-34', '35-49', '50+') then 'adult'
-    else 'teen'
+    when p_age_range = '15-17' then 'teen'
+    else 'none'
   end;
 $$;
 
@@ -327,9 +349,9 @@ stable
 security definer
 set search_path = ''
 as $$
-  -- Compte banni : 'none', qui ne correspond à aucun salon.
+  -- Compte banni : 'banned', qui ne correspond à aucun salon.
   select case
-    when exists (select 1 from public.community_bans b where b.user_id = p_user_id) then 'none'
+    when exists (select 1 from public.community_bans b where b.user_id = p_user_id) then 'banned'
     else public.community_audience_for_age(
       (select up.age_range from public.user_preferences up where up.user_id = p_user_id)
     )
@@ -368,7 +390,7 @@ $$;
 -- community_set_age_range (fonction community). Les autres colonnes restent
 -- modifiables par leur propriétaire. Les lignes sont créées par le
 -- déclencheur handle_new_user et supprimées par delete_user_data.
-revoke insert, update, delete on public.user_preferences from anon, authenticated;
+revoke insert, update, delete, truncate, references, trigger on public.user_preferences from anon, authenticated;
 -- Liste des colonnes lue dans le schéma réel (toutes sauf user_id,
 -- age_range, created_at) : la migration s'applique même si la production
 -- a des colonnes en plus ou en moins par rapport au dépôt.
@@ -858,6 +880,12 @@ set search_path = ''
 as $$
 begin
   perform public.community_assert_moderator(p_moderator_id);
+  if exists (
+    select 1 from public.community_messages cm
+    where cm.id = p_message_id and cm.user_id = p_moderator_id
+  ) then
+    raise exception 'cannot approve own message' using errcode = 'PT400';
+  end if;
   update public.community_messages
   set status = 'approved', status_reason = null, moderated_at = now()
   where id = p_message_id and status = 'pending';
@@ -887,8 +915,11 @@ end;
 $$;
 
 -- Bannit le compte de l'autrice d'un message, sans que la modératrice
--- n'apprenne qui elle est (rien n'est renvoyé). Tous ses messages non
--- refusés sont retirés ('rejected', motif 'banned').
+-- n'apprenne qui elle est (rien n'est renvoyé). Sont retirés ('rejected',
+-- motif 'banned') : le message visé et ses messages encore en attente.
+-- Ses autres messages publiés restent : les retirer d'un coup révélerait
+-- quels messages (dont les anonymes) sont de la même personne. Le
+-- bannissement bloque ensuite toute lecture et écriture (audience 'banned').
 create or replace function public.community_ban_author(p_moderator_id uuid, p_message_id uuid, p_reason text default null)
 returns void
 language plpgsql
@@ -913,7 +944,8 @@ begin
 
   update public.community_messages
   set status = 'rejected', status_reason = 'banned', moderated_at = now()
-  where user_id = v_author and status <> 'rejected';
+  where (id = p_message_id and status <> 'rejected')
+     or (user_id = v_author and status = 'pending');
 end;
 $$;
 
@@ -943,6 +975,25 @@ begin
       execute format('grant execute on function %s to service_role', fn);
     end if;
   end loop;
+end
+$$;
+
+-- ---------------------------------------------------------------------------
+-- 6. Double verrou : rien de community_private n'est accessible aux rôles
+--    clients (les RPC SECURITY DEFINER s'exécutent avec le propriétaire).
+-- ---------------------------------------------------------------------------
+revoke all on schema community_private from public;
+revoke all on all tables in schema community_private from public;
+revoke all on all functions in schema community_private from public;
+revoke all on all sequences in schema community_private from public;
+do $$
+begin
+  if exists (select 1 from pg_roles where rolname = 'anon') then
+    execute 'revoke all on schema community_private from anon, authenticated';
+    execute 'revoke all on all tables in schema community_private from anon, authenticated';
+    execute 'revoke all on all functions in schema community_private from anon, authenticated';
+    execute 'revoke all on all sequences in schema community_private from anon, authenticated';
+  end if;
 end
 $$;
 

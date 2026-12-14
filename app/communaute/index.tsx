@@ -83,6 +83,13 @@ const TEXT = {
     localOnlyDesc:
       'Cette version conserve les échanges de communauté sur cet appareil.',
     suggestedForYou: 'Suggestions pour toi',
+    ageGateTitle: 'Quel âge as-tu ?',
+    ageGateDesc:
+      'Les salons sont séparés par âge pour protéger les plus jeunes. Indique ta tranche d’âge pour y accéder.',
+    ageGateTeen: '15-17 ans',
+    ageGateAdult: '18 ans ou plus',
+    bannedTitle: 'Accès suspendu',
+    bannedDesc: 'L’accès aux salons a été suspendu pour ce compte par la modération.',
     moderationLinkTitle: 'Modération des salons',
     moderationLinkDesc: 'Messages en attente de validation.',
     openRoom: 'Ouvrir',
@@ -140,6 +147,13 @@ const TEXT = {
       'Ci sumb bii, waxtaani mbootaay mi ci telefon bii lañuy des.',
     suggestedForYou: 'Li ñu la digal',
     // Wolof à valider.
+    ageGateTitle: 'Ñaata at nga am ?',
+    ageGateDesc:
+      'Salon yi dañu leen xaajale ci at ngir aar ñi gën a ndaw. Waxal sa at ngir dugg ci.',
+    ageGateTeen: '15 ba 17 at',
+    ageGateAdult: '18 at walla lu ko ëpp',
+    bannedTitle: 'Dugg gi dakk na',
+    bannedDesc: 'Ñiy saytu dakkal nañu dugg ci salon yi ci kont bii.',
     moderationLinkTitle: 'Saytu salon yi',
     moderationLinkDesc: 'Bataaxal yu ngi xaar ñu leen nangu.',
     openRoom: 'Ubbi',
@@ -179,7 +193,19 @@ export default function CommunityRoomsScreen() {
   const copy = TEXT[language];
   // Cloisonnement par âge (aussi appliqué par le serveur) : 15-17 ans ou âge
   // inconnu -> salons ados uniquement ; adultes -> salons adultes uniquement.
-  const audience = useCommunityAudience();
+  const { audience, declareAge } = useCommunityAudience();
+  const [declaringAge, setDeclaringAge] = useState(false);
+  const handleDeclareAge = async (range: '15-17' | '18-24') => {
+    if (declaringAge) {
+      return;
+    }
+    setDeclaringAge(true);
+    try {
+      await declareAge(range);
+    } finally {
+      setDeclaringAge(false);
+    }
+  };
   const visibleRooms = useMemo(() => roomsForAudience(audience), [audience]);
   // Accès à l'écran de modération : seulement si le serveur l'indique (les
   // RPC de modération revérifient le rôle de toute façon).
@@ -341,6 +367,11 @@ export default function CommunityRoomsScreen() {
       'people-outline'
     );
 
+    if (audience === 'none' || audience === 'banned') {
+      // Aucun salon accessible : aucune suggestion.
+      return [];
+    }
+
     if (audience === 'teen') {
       // Aucune suggestion de salon adulte pour une 15-17 ans.
       const teenRoom = visibleRooms.find((room) => room.id === 'ados-soutien') ?? visibleRooms[0];
@@ -443,6 +474,39 @@ export default function CommunityRoomsScreen() {
                 style={styles.syncNotice}
               />
             </Pressable>
+          ) : null}
+
+          {audience === 'none' ? (
+            <View style={styles.featurePanel}>
+              <Text style={styles.featureTitle}>{copy.ageGateTitle}</Text>
+              <Text style={styles.featureDesc}>{copy.ageGateDesc}</Text>
+              <Pressable
+                onPress={() => handleDeclareAge('15-17')}
+                disabled={declaringAge}
+                style={styles.saveButton}
+                accessibilityRole="button"
+              >
+                <Text style={styles.saveButtonText}>{copy.ageGateTeen}</Text>
+              </Pressable>
+              <Pressable
+                onPress={() => handleDeclareAge('18-24')}
+                disabled={declaringAge}
+                style={styles.saveButton}
+                accessibilityRole="button"
+              >
+                <Text style={styles.saveButtonText}>{copy.ageGateAdult}</Text>
+              </Pressable>
+            </View>
+          ) : null}
+
+          {audience === 'banned' ? (
+            <NoticeCard
+              title={copy.bannedTitle}
+              description={copy.bannedDesc}
+              iconName="lock-closed-outline"
+              accentColor={COMMUNITY_COLORS.terracotta}
+              style={styles.syncNotice}
+            />
           ) : null}
 
           <Text style={styles.thematicTitle}>{copy.thematic}</Text>

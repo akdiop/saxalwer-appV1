@@ -6,14 +6,19 @@
 -- Prouve :
 --   1. participant_key (et user_id, user_name) illisibles par anon et authenticated ;
 --   2. aucune écriture directe (INSERT/UPDATE/DELETE) sur les tables de la communauté ;
---   3. une mineure (ou âge inconnu) ne voit ni n'écrit dans un salon adulte, et inversement ;
+--   3. une mineure ne voit ni n'écrit dans un salon adulte, et inversement ;
+--      âge non déclaré : aucun salon (ni adulte, ni ados) ;
 --   4. les identifiants d'autrice renvoyés ne permettent de relier ni deux salons,
 --      ni un message anonyme à son autrice ;
 --   5. la tranche d'âge ne peut pas être relevée directement par la cliente ;
 --   6. modération : message en attente invisible des autres, visible de son
 --      autrice ; RPC de modération refusées à une non-modératrice ; file sans
 --      identité d'autrice ; 3 signalements masquent un message ; filtre
---      anti-contact ; bannissement depuis un message.
+--      anti-contact (y compris contournements) ; bannissement depuis un
+--      message sans retirer ses autres messages publiés ; une modératrice
+--      n'approuve pas son propre message ;
+--   7. aucune fonction community n'est exécutable par anon, authenticated ou
+--      public, sauf les deux accordées volontairement à authenticated.
 
 create or replace function pg_temp.expect_denied(sql text, label text) returns void language plpgsql as $$
 begin
@@ -81,6 +86,17 @@ select * from public.community_post_message('c0000000-0000-4000-8000-00000000000
 select pg_temp.expect_state($q$select public.community_post_message('c0000000-0000-4000-8000-00000000000c', 'soutien', 'x', false)$q$, 'PT403', 'mineure qui écrit dans un salon adulte');
 select pg_temp.expect_state($q$select public.community_post_message('a0000000-0000-4000-8000-00000000000a', 'ados-soutien', 'x', false)$q$, 'PT403', 'adulte qui écrit dans un salon ados');
 select pg_temp.expect_state($q$select public.community_post_message('d0000000-0000-4000-8000-00000000000d', 'soutien', 'x', false)$q$, 'PT403', 'âge inconnu qui écrit dans un salon adulte');
+select pg_temp.expect_state($q$select public.community_post_message('d0000000-0000-4000-8000-00000000000d', 'ados-soutien', 'x', false)$q$, 'PT403', 'âge inconnu qui écrit dans un salon ados');
+select pg_temp.expect_state($q$select * from public.community_list_messages('d0000000-0000-4000-8000-00000000000d', 'ados-soutien')$q$, 'PT403', 'âge inconnu qui lit un salon ados');
+do $$
+begin
+  if exists (
+    select 1 from public.community_session('d0000000-0000-4000-8000-00000000000d') s
+    where s.audience <> 'none' or cardinality(s.rooms) <> 0
+  ) then
+    raise exception 'âge inconnu : un salon est proposé';
+  end if;
+end $$;
 select pg_temp.expect_state($q$select * from public.community_list_messages('c0000000-0000-4000-8000-00000000000c', 'soutien')$q$, 'PT403', 'mineure qui lit un salon adulte');
 select pg_temp.expect_state($q$select * from public.community_list_messages('b0000000-0000-4000-8000-00000000000b', 'ados-soutien')$q$, 'PT403', 'adulte qui lit un salon ados');
 select pg_temp.expect_state($q$select * from public.community_room_identity('c0000000-0000-4000-8000-00000000000c', 'intimite')$q$, 'PT403', 'mineure qui rejoint un salon adulte');
@@ -208,7 +224,11 @@ begin
     '76.123.45.67', 'écris au (33) 821-00-00', '+33 6 12 34 56 78',
     'ajoute-moi sur WhatsApp', 'mon snap c''est awa', 'sur insta', 'Telegram ?', 'tik tok',
     'awa.fictive@exemple.sn', 'suis-moi @awa_dkr', 'https://exemple.sn', 'www.exemple.com', 'va sur exemple.com',
-    'on se voit demain ?', 'Rendez-vous samedi', 'viens chez moi', 'donne-moi ton numéro', 'écris-moi en privé'
+    'on se voit demain ?', 'Rendez-vous samedi', 'viens chez moi', 'donne-moi ton numéro', 'écris-moi en privé',
+    -- Contournements : séparateurs, pleine chasse, chiffres arabo-indiens,
+    -- caractères de largeur nulle.
+    '77/123/45/67', '77_123_45_67', '77,123,45,67', '７７１２３４５６７', '٧٧١٢٣٤٥٦٧',
+    'whats' || chr(8203) || 'app', 'ｗｈａｔｓａｐｐ', 'insta' || chr(8288) || 'gram'
   ] loop
     if not community_private.has_contact(t) then
       raise exception 'contact non détecté : %', t;
@@ -323,6 +343,27 @@ begin
   end if;
 end $$;
 
+-- Une modératrice ne valide pas son propre message.
+do $$
+declare
+  own uuid;
+begin
+  select message_id into own
+  from public.community_post_message('e0000000-0000-4000-8000-00000000000e', 'soutien', 'rdv au centre fictif', false);
+  begin
+    perform public.community_approve_message('e0000000-0000-4000-8000-00000000000e', own);
+    raise exception 'auto-approbation acceptée';
+  exception when sqlstate 'PT400' then
+    null;
+  end;
+end $$;
+
+-- Messages de a3 AVANT bannissement : un signé publié, un anonyme publié,
+-- un en attente (contact).
+select status from public.community_post_message('a3000000-0000-4000-8000-0000000000a3', 'contraception', 'conseil fictif signé', false);
+select status from public.community_post_message('a3000000-0000-4000-8000-0000000000a3', 'intimite', 'confidence fictive anonyme', true);
+select status from public.community_post_message('a3000000-0000-4000-8000-0000000000a3', 'maternite', 'rdv samedi au marché fictif', true);
+
 -- Refus avec motif, puis bannissement depuis un message.
 do $$
 declare
@@ -334,11 +375,21 @@ begin
     raise exception 'refus non enregistré';
   end if;
   perform public.community_ban_author('e0000000-0000-4000-8000-00000000000e', contact_msg, 'contact proposé');
-  if (select audience from public.community_session('a3000000-0000-4000-8000-0000000000a3')) <> 'none' then
+  if (select audience from public.community_session('a3000000-0000-4000-8000-0000000000a3')) <> 'banned' then
     raise exception 'compte banni encore autorisé';
   end if;
-  if exists (select 1 from public.community_messages where user_id = 'a3000000-0000-4000-8000-0000000000a3' and status <> 'rejected') then
-    raise exception 'messages du compte banni encore en ligne ou en attente';
+  if (select status from public.community_messages where id = contact_msg) <> 'rejected'
+     or exists (select 1 from public.community_messages
+                where user_id = 'a3000000-0000-4000-8000-0000000000a3' and status = 'pending') then
+    raise exception 'message visé ou message en attente du compte banni non retiré';
+  end if;
+  -- Ses autres messages publiés restent : les retirer relierait l'anonyme
+  -- aux messages signés de la même personne.
+  if not exists (select 1 from public.community_list_messages('b0000000-0000-4000-8000-00000000000b', 'contraception')
+                 where body = 'conseil fictif signé')
+     or not exists (select 1 from public.community_list_messages('b0000000-0000-4000-8000-00000000000b', 'intimite')
+                    where body = 'confidence fictive anonyme') then
+    raise exception 'bannissement : messages publiés d''un autre salon retirés';
   end if;
   if not (select is_moderator from public.community_session('e0000000-0000-4000-8000-00000000000e'))
      or (select is_moderator from public.community_session('b0000000-0000-4000-8000-00000000000b')) then
@@ -431,8 +482,8 @@ set role authenticated;
 set request.jwt.claim.sub = 'd0000000-0000-4000-8000-00000000000d';
 do $$
 begin
-  if exists (select 1 from public.community_messages where room_id not like 'ados-%') then
-    raise exception 'âge inconnu : lecture d''un salon adulte';
+  if exists (select 1 from public.community_messages) or exists (select 1 from public.community_rooms) then
+    raise exception 'âge inconnu : un salon ou un message est lisible';
   end if;
 end $$;
 
@@ -443,5 +494,44 @@ select pg_temp.expect_denied('select id from public.community_messages', 'lectur
 select pg_temp.expect_denied('select id from public.community_rooms', 'lecture anonyme des salons');
 select pg_temp.expect_denied($q$insert into public.community_messages (room_id, participant_key, user_name, text) values ('soutien', 'pk', 'X', 'x')$q$, 'insert anonyme');
 reset role;
+
+-- Droits d'exécution : aucune fonction community_* (public) ni
+-- community_private.* pour anon, authenticated ou public, sauf les deux
+-- accordées volontairement à authenticated (utilisées par la RLS).
+do $$
+declare
+  f record;
+  v_role text;
+begin
+  for f in
+    select p.oid, n.nspname || '.' || p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ')' as sig,
+           n.nspname, p.proname
+    from pg_proc p
+    join pg_namespace n on n.oid = p.pronamespace
+    where (n.nspname = 'public' and p.proname like 'community\_%')
+       or n.nspname = 'community_private'
+  loop
+    foreach v_role in array array['anon', 'authenticated', 'public'] loop
+      if has_function_privilege(v_role, f.oid, 'execute')
+         and not (v_role = 'authenticated' and f.nspname = 'public'
+                  and f.proname in ('community_audience_for_age', 'community_viewer_audience')) then
+        raise exception 'fonction exécutable par % : %', v_role, f.sig;
+      end if;
+    end loop;
+  end loop;
+  if not has_function_privilege('authenticated', 'public.community_viewer_audience()', 'execute') then
+    raise exception 'community_viewer_audience doit rester exécutable par authenticated (RLS)';
+  end if;
+  if has_schema_privilege('anon', 'community_private', 'usage')
+     or has_schema_privilege('authenticated', 'community_private', 'usage')
+     or has_schema_privilege('public', 'community_private', 'usage') then
+    raise exception 'schéma community_private accessible à un rôle client';
+  end if;
+  if has_table_privilege('authenticated', 'public.user_preferences', 'truncate')
+     or has_table_privilege('anon', 'public.user_preferences', 'trigger')
+     or has_table_privilege('authenticated', 'public.user_preferences', 'references') then
+    raise exception 'user_preferences : TRUNCATE/REFERENCES/TRIGGER encore accordés';
+  end if;
+end $$;
 
 \echo 'community_isolation : toutes les vérifications passent'

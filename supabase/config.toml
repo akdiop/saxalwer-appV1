@@ -1,0 +1,15 @@
+# Configuration Supabase CLI, limitée aux fonctions qui doivent la déclarer.
+# Seule la fonction community y figure : les autres gardent le comportement
+# par défaut de la CLI (verify_jwt = true) ou la configuration posée lors de
+# leur déploiement ; ne rien ajouter ici sans vérifier leur réglage en
+# production (certaines, appelées par des webhooks, ont verify_jwt désactivé).
+
+# Nom local de la CLI (conteneurs de développement) ; ce n'est PAS
+# l'identifiant du projet en ligne, fourni à part via --project-ref.
+project_id = "saxalwer"
+
+[functions.community]
+# Une session Supabase (même anonyme) est exigée par la passerelle ; la
+# fonction revérifie l'identité auprès de GoTrue (_shared/auth.ts).
+verify_jwt = true
+import_map = "./functions/deno.json"

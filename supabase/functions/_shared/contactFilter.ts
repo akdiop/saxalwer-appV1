@@ -33,22 +33,46 @@ export const CONTACT_PATTERNS: readonly string[] = [
   String.raw`(^|[^a-z])(en priv[eé]|inbox|dm|mp)([^a-z]|$)`,
 ];
 
-// Numéros de téléphone : séparateurs (espaces, points, tirets, parenthèses)
-// retirés, puis 8 chiffres consécutifs ou plus. Couvre +221 77 123 45 67,
-// 77.123.45.67, 00221771234567, (33) 821 00 00 et les formats internationaux.
-export const PHONE_SEPARATORS = String.raw`[[:space:].()-]`;
-export const PHONE_SEPARATORS_JS = /[\s.()-]/g;
-export const PHONE_DIGITS = '[0-9]{8,}';
+// Normalisation avant filtrage (identique à
+// community_private.normalize_for_filter) : NFKC (pleine chasse, ligatures…),
+// suppression des caractères de format invisibles (largeur nulle, marques
+// de direction, trait d'union conditionnel), chiffres arabo-indiens -> 0-9.
+// Les deux chaînes ci-dessous figurent à l'identique dans la migration.
+// Chaîne littérale aux barres obliques doublées (et non String.raw) : le
+// texte du motif reste lisible et identique à celui de la migration.
+export const INVISIBLE_FORMAT_CHARS =
+  '[\\u00AD\\u061C\\u180E\\u200B-\\u200F\\u202A-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF]';
+export const ARABIC_INDIC_DIGITS = '٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹';
+export const ASCII_DIGITS = '01234567890123456789';
 
+// Numéros de téléphone : séparateurs retirés (espace . ( ) - / _ , ;), puis
+// 9 chiffres consécutifs ou plus. Couvre +221 77 123 45 67, 77/123/45/67,
+// 77_123_45_67, 00221771234567, (33) 821 00 00 et les formats
+// internationaux ; une date jj/mm/aaaa (8 chiffres) ne déclenche pas.
+export const PHONE_SEPARATORS = String.raw`[\s.()/_,;-]`;
+export const PHONE_DIGITS = '[0-9]{9,}';
+
+const invisible = new RegExp(INVISIBLE_FORMAT_CHARS, 'g');
+const separators = new RegExp(PHONE_SEPARATORS, 'g');
 const compiled = CONTACT_PATTERNS.map((source) => new RegExp(source, 'i'));
 const phoneDigits = new RegExp(PHONE_DIGITS);
+
+export function normalizeForFilter(text: string): string {
+  return Array.from(text.normalize('NFKC').replace(invisible, ''))
+    .map((char) => {
+      const index = ARABIC_INDIC_DIGITS.indexOf(char);
+      return index >= 0 ? ASCII_DIGITS[index] : char;
+    })
+    .join('');
+}
 
 export type ContactFlag = 'phone' | 'pattern';
 
 /** Renvoie la raison de mise en attente, ou null si rien n'est détecté. */
 export function detectContact(text: string): ContactFlag | null {
-  if (phoneDigits.test(text.replace(PHONE_SEPARATORS_JS, ''))) {
+  const normalized = normalizeForFilter(text);
+  if (phoneDigits.test(normalized.replace(separators, ''))) {
     return 'phone';
   }
-  return compiled.some((pattern) => pattern.test(text)) ? 'pattern' : null;
+  return compiled.some((pattern) => pattern.test(normalized)) ? 'pattern' : null;
 }
