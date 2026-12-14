@@ -33,14 +33,25 @@ export type CommunityMessage = {
 /**
  * Public d'un salon. Les 15-17 ans n'accèdent qu'aux salons 'teen', les
  * adultes qu'aux salons 'adult' (même règle côté serveur, migration
- * 20261211090000). Âge inconnu = 'teen' (prudence).
+ * 20261211090000).
  */
 export type CommunityAudience = 'adult' | 'teen';
 
+/**
+ * Accès d'une utilisatrice : son public, ou 'none' (tranche d'âge non
+ * déclarée : aucun salon tant qu'elle ne l'a pas indiquée) ou 'banned'
+ * (compte banni par la modération : aucun salon).
+ */
+export type CommunityAccess = CommunityAudience | 'none' | 'banned';
+
 const ADULT_AGE_RANGES = new Set(['18-24', '25-34', '35-49', '50+']);
 
-export const communityAudienceForAge = (ageRange: string | null | undefined): CommunityAudience =>
-  ageRange && ADULT_AGE_RANGES.has(ageRange) ? 'adult' : 'teen';
+export const communityAudienceForAge = (ageRange: string | null | undefined): CommunityAccess => {
+  if (ageRange && ADULT_AGE_RANGES.has(ageRange)) {
+    return 'adult';
+  }
+  return ageRange === '15-17' ? 'teen' : 'none';
+};
 
 export type CommunityRoom = {
   id: string;
@@ -167,8 +178,8 @@ export const THEMATIC_ROOMS: CommunityRoom[] = [
   },
 ];
 
-export const roomsForAudience = (audience: CommunityAudience): CommunityRoom[] =>
+export const roomsForAudience = (audience: CommunityAccess): CommunityRoom[] =>
   THEMATIC_ROOMS.filter((room) => room.audience === audience);
 
-export const isRoomAllowed = (roomId: string, audience: CommunityAudience): boolean =>
+export const isRoomAllowed = (roomId: string, audience: CommunityAccess): boolean =>
   THEMATIC_ROOMS.some((room) => room.id === roomId && room.audience === audience);

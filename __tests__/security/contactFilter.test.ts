@@ -2,10 +2,14 @@ import { readFileSync } from 'fs';
 import { join } from 'path';
 
 import {
+  ARABIC_INDIC_DIGITS,
+  ASCII_DIGITS,
   CONTACT_PATTERNS,
+  INVISIBLE_FORMAT_CHARS,
   PHONE_DIGITS,
   PHONE_SEPARATORS,
   detectContact,
+  normalizeForFilter,
 } from '../../supabase/functions/_shared/contactFilter';
 
 const root = join(__dirname, '..', '..');
@@ -34,6 +38,15 @@ const HELD = [
   'viens chez moi',
   'donne-moi ton numéro',
   'écris-moi en privé',
+  // Contournements (normalisation).
+  '77/123/45/67',
+  '77_123_45_67',
+  '77,123,45,67',
+  '７７１２３４５６７',
+  '٧٧١٢٣٤٥٦٧',
+  'whats\u200bapp',
+  'ｗｈａｔｓａｐｐ',
+  'insta\u2060gram',
 ];
 
 const PUBLISHED = [
@@ -54,6 +67,12 @@ describe('filtre anti-contact des salons', () => {
     expect(detectContact(text)).toBeNull();
   });
 
+  it('normalise largeur nulle, pleine chasse et chiffres arabo-indiens', () => {
+    expect(normalizeForFilter('wh\u200Bats\uFEFFapp')).toBe('whatsapp');
+    expect(normalizeForFilter('７７')).toBe('77');
+    expect(normalizeForFilter('٧٧۷')).toBe('777');
+  });
+
   it('distingue les numéros de téléphone', () => {
     expect(detectContact('77 123 45 67')).toBe('phone');
     expect(detectContact('sur whatsapp')).toBe('pattern');
@@ -66,6 +85,10 @@ describe('filtre anti-contact des salons', () => {
     }
     expect(migration).toContain(`'${PHONE_SEPARATORS}'`);
     expect(migration).toContain(`'${PHONE_DIGITS}'`);
+    expect(migration).toContain(`'${INVISIBLE_FORMAT_CHARS}'`);
+    expect(migration).toContain(`'${ARABIC_INDIC_DIGITS}'`);
+    expect(migration).toContain(`'${ASCII_DIGITS}'`);
+    expect(migration).toContain('normalize(coalesce(p_text, \'\'), NFKC)');
     const sqlArray = migration.slice(
       migration.indexOf('community_private.contact_patterns()'),
       migration.indexOf(']::text[]')

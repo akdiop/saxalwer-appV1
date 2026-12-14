@@ -1,5 +1,5 @@
 import {
-  CommunityAudience,
+  CommunityAccess,
   CommunityMessage,
   CommunityProfile,
   DEFAULT_COMMUNITY_PROFILE,
@@ -317,15 +317,17 @@ export const getCommunityUserId = async (fallbackName: string) => {
 };
 
 /**
- * Audience (adultes / 15-17 ans) de l'utilisatrice. Transmet la tranche
- * d'âge connue localement au serveur, qui reste l'autorité (une 15-17 ans
- * ne peut pas repasser adulte). Par prudence, on retient 'teen' dès que
- * l'appareil OU le serveur l'indique ; âge inconnu = 'teen'.
+ * Accès communautaire (adultes / 15-17 ans / non déclaré / banni). Transmet
+ * la tranche d'âge connue localement au serveur (POST /age), qui reste
+ * l'autorité : une 15-17 ans ne peut pas repasser adulte. Sans tranche
+ * locale, lit la session (le serveur peut connaître une déclaration
+ * antérieure). Par prudence, 'teen' l'emporte dès que l'appareil ou le
+ * serveur l'indique ; sans aucune tranche : 'none' (aucun salon).
  */
 export const syncCommunityAudience = async (
   ageRange: string | null | undefined,
   options: CommunityApiOptions = {}
-): Promise<CommunityAudience> => {
+): Promise<CommunityAccess> => {
   const localAudience = communityAudienceForAge(ageRange);
 
   if (!communityHasRemoteApi || options.offline) {
@@ -348,6 +350,9 @@ export const syncCommunityAudience = async (
 
     if (response.ok) {
       const data = (await response.json()) as { audience?: string };
+      if (data.audience === 'banned') {
+        return 'banned';
+      }
       if (data.audience === 'teen' || localAudience === 'teen') {
         return 'teen';
       }
@@ -559,7 +564,7 @@ export const reportMessage = async (
 
 /** Session communautaire : audience et rôle de modératrice (serveur). */
 export const getCommunitySession = async (): Promise<{
-  audience: CommunityAudience | null;
+  audience: CommunityAccess | null;
   isModerator: boolean;
 } | null> => {
   if (!communityHasRemoteApi) {
@@ -576,7 +581,10 @@ export const getCommunitySession = async (): Promise<{
     }
     const data = (await response.json()) as { audience?: string; isModerator?: boolean };
     return {
-      audience: data.audience === 'adult' || data.audience === 'teen' ? data.audience : null,
+      audience:
+        data.audience === 'adult' || data.audience === 'teen' || data.audience === 'none' || data.audience === 'banned'
+          ? data.audience
+          : null,
       isModerator: data.isModerator === true,
     };
   } catch {

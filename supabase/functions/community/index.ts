@@ -4,7 +4,7 @@
 // salons. Elle résout l'identité de l'appelante (jamais un identifiant fourni
 // par le client), puis appelle les RPC community_* avec la clé service_role
 // (migration 20261211090000_secure_community_anonymity_and_age.sql). Ces RPC
-// vérifient la tranche d'âge (salons 'adult' / 'teen', âge inconnu = mineure)
+// vérifient la tranche d'âge (salons 'adult' / 'teen' ; âge non déclaré ou compte banni = aucun salon)
 // et ne renvoient jamais participant_key ni user_id : l'identifiant d'autrice
 // est dérivé par salon (ou par message s'il est anonyme).
 //
@@ -38,6 +38,8 @@ const MAX_REASON_LENGTH = 160;
 const TEN_MINUTES = 10 * 60 * 1000;
 const MESSAGE_RATE_LIMIT_USER = 30;
 const MESSAGE_RATE_LIMIT_IP = 120;
+const REPORT_RATE_LIMIT_USER = 20;
+const REPORT_RATE_LIMIT_IP = 60;
 
 const json = (body: Record<string, unknown>, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -51,15 +53,41 @@ class HttpError extends Error {
   }
 }
 
-// Corps JSON borné en taille, objet obligatoire.
+// Corps JSON borné en taille, objet obligatoire. Lecture par flux : on
+// s'arrête dès 4 Ko, même sans en-tête Content-Length (ou s'il ment).
 const readJsonBody = async (request: Request): Promise<Record<string, unknown>> => {
   const declared = Number(request.headers.get('content-length') ?? '0');
   if (declared > MAX_BODY_BYTES) {
     throw new HttpError(413, 'payload_too_large');
   }
-  const raw = await request.text();
-  if (new TextEncoder().encode(raw).length > MAX_BODY_BYTES) {
-    throw new HttpError(413, 'payload_too_large');
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  if (request.body) {
+    const reader = request.body.getReader();
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) {
+        break;
+      }
+      total += value.byteLength;
+      if (total > MAX_BODY_BYTES) {
+        await reader.cancel().catch(() => undefined);
+        throw new HttpError(413, 'payload_too_large');
+      }
+      chunks.push(value);
+    }
+  }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  let raw: string;
+  try {
+    raw = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+  } catch {
+    throw new HttpError(400, 'invalid_encoding');
   }
   if (!raw) {
     return {};
@@ -169,7 +197,8 @@ const getSession = async (userId: string) => {
     rooms: string[];
     is_moderator: boolean;
   }[];
-  const session = rows[0] ?? { audience: 'teen', rooms: [], is_moderator: false };
+  // 'none' : âge non déclaré ; 'banned' : compte banni. Aucun salon dans les deux cas.
+  const session = rows[0] ?? { audience: 'none', rooms: [], is_moderator: false };
   return json({
     audience: session.audience,
     rooms: session.rooms ?? [],
@@ -236,12 +265,20 @@ const joinRoom = async (request: Request, userId: string) => {
     audience: string;
     pseudonym: string;
   }[];
-  return json({ ok: true, audience: rows[0]?.audience ?? 'teen', pseudonym: rows[0]?.pseudonym ?? null });
+  return json({ ok: true, audience: rows[0]?.audience ?? 'none', pseudonym: rows[0]?.pseudonym ?? null });
 };
 
 const reportMessage = async (request: Request, userId: string, messageId: string) => {
   if (!UUID_PATTERN.test(messageId)) {
     return json({ error: 'invalid_message' }, 400);
+  }
+  // Débit : un signalement coûte peu mais 3 suffisent à masquer un message.
+  const userOk = await checkRateLimit(`community-report:user:${userId}`, REPORT_RATE_LIMIT_USER, TEN_MINUTES);
+  const ipOk = userOk
+    ? await checkRateLimit(await hashedIpKey('community-report:ip', request), REPORT_RATE_LIMIT_IP, TEN_MINUTES)
+    : false;
+  if (!userOk || !ipOk) {
+    return json({ error: 'rate_limited' }, 429);
   }
   const body = await readJsonBody(request);
   const reason =

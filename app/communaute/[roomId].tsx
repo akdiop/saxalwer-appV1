@@ -242,8 +242,9 @@ export default function CommunityRoomScreen() {
   const selectedRoomId = typeof roomId === 'string' ? roomId : '';
   const room = roomById(selectedRoomId);
   // Cloisonnement par âge (également appliqué par le serveur) : une 15-17 ans
-  // (ou d'âge inconnu) n'ouvre que les salons ados, une adulte que les autres.
-  const audience = useCommunityAudience();
+  // n'ouvre que les salons ados, une adulte que les autres ; âge non déclaré
+  // ou compte banni : aucun salon (écran « salon réservé »).
+  const { audience } = useCommunityAudience();
   const roomAllowed = room ? isRoomAllowed(room.id, audience) : false;
 
   const [messages, setMessages] = useState<CommunityMessage[]>([]);
