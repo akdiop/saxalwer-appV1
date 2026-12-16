@@ -43,6 +43,12 @@ describe('detectWolofMessage', () => {
     expect(detectWolofMessage('Dama bëgg nga wax ma ko en français')).toBe(false);
   });
 
+  it('ne prend pas « su » ni « bu » français pour du wolof', () => {
+    // null (indécis) ou false (français) : jamais true.
+    expect(detectWolofMessage("Je n'ai pas su quoi faire hier")).not.toBe(true);
+    expect(detectWolofMessage("J'ai bu beaucoup d'eau aujourd'hui")).not.toBe(true);
+  });
+
   it('ignore les messages trop courts ou vides', () => {
     expect(detectWolofMessage('')).toBeNull();
     expect(detectWolofMessage('ok')).toBeNull();

@@ -20,17 +20,20 @@ import {
     COMMUNITY_COLORS,
     CommunityProfile,
     DEFAULT_COMMUNITY_PROFILE,
-    THEMATIC_ROOMS,
+    isRoomAllowed,
+    roomsForAudience,
 } from '../../data/community';
 import {
   communityHasRemoteApi,
   ensureCommunityProfile,
   generateCommunityPseudonym,
+  getCommunitySession,
   loadRoomMessages,
   saveCommunityProfile,
 } from '../../utils/communityApi';
 import { useApp } from '../../context/appcontext';
 import { useSpeak } from '../../hooks/usespeak';
+import { useCommunityAudience } from '../../hooks/useCommunityAudience';
 
 const TEXT = {
   fr: {
@@ -45,7 +48,7 @@ const TEXT = {
     pseudoLabel: 'Pseudonyme (optionnel)',
     pseudoPlaceholder: 'Ex: BaobabCalme247',
     pseudoHint:
-      'Si tu laisses ce champ vide, un pseudonyme local sera généré automatiquement. Tu peux le modifier à tout moment.',
+      'Si tu laisses ce champ vide, un pseudonyme local sera généré automatiquement. Tu peux le modifier à tout moment. Dans les salons en ligne, un pseudonyme différent t’est attribué dans chaque salon pour protéger ton anonymat.',
     visibleInfo: 'Informations visibles',
     showAge: 'Afficher mon âge',
     showSituation: 'Afficher ma situation',
@@ -70,6 +73,9 @@ const TEXT = {
     sixRoomsTitle: '6 salons thématiques',
     sixRoomsDesc:
       'Endométriose, contraception, maternité, ménopause, intimité et soutien émotionnel.',
+    teenRoomsTitle: '3 salons pour les 15-17 ans',
+    teenRoomsDesc:
+      'Règles et corps, questions santé, écoute et entraide : des salons réservés aux filles de ton âge.',
     offlineTitle: 'Mode hors ligne',
     offlineDesc:
       'Tu peux continuer à lire les salons. Les nouveaux messages partiront dès le retour de la connexion.',
@@ -77,6 +83,15 @@ const TEXT = {
     localOnlyDesc:
       'Cette version conserve les échanges de communauté sur cet appareil.',
     suggestedForYou: 'Suggestions pour toi',
+    ageGateTitle: 'Quel âge as-tu ?',
+    ageGateDesc:
+      'Les salons sont séparés par âge pour protéger les plus jeunes. Indique ta tranche d’âge pour y accéder.',
+    ageGateTeen: '15-17 ans',
+    ageGateAdult: '18 ans ou plus',
+    bannedTitle: 'Accès suspendu',
+    bannedDesc: 'L’accès aux salons a été suspendu pour ce compte par la modération.',
+    moderationLinkTitle: 'Modération des salons',
+    moderationLinkDesc: 'Messages en attente de validation.',
     openRoom: 'Ouvrir',
     similarProfiles: 'Profils similaires',
     ageLabel: 'Âge',
@@ -93,8 +108,9 @@ const TEXT = {
     profileDesc: 'Tànnal li ngay séddoo ak mbootaay mi',
     pseudoLabel: 'Tur bu nëbbu (pseudonyme, su la neexee)',
     pseudoPlaceholder: 'Misaal: BaobabCalme247',
+    // Phrase ajoutée en wolof : à valider.
     pseudoHint:
-      'Soo bindul dara fii, app bi dina la sosal ab tur bu nëbbu. Mën nga ko soppi saa su la neexee.',
+      'Soo bindul dara fii, app bi dina la sosal ab tur bu nëbbu. Mën nga ko soppi saa su la neexee. Ci salons yi ci internet, salon bu nekk dañu la ciy jox pseudonyme bu wuute ngir aar sa sutura.',
     visibleInfo: 'Xibaar yi ñuy gis',
     showAge: 'Wone sama at',
     showSituation: 'Wone sama mbir',
@@ -119,6 +135,10 @@ const TEXT = {
     sixRoomsTitle: '6 salons thématiques',
     sixRoomsDesc:
       'Endométriose, contraception, nekk yaay, ménopause, dund gu nëbbu ak ndimbal ci xel.',
+    // Wolof à valider.
+    teenRoomsTitle: '3 salons ngir ñi am 15 ba 17 at',
+    teenRoomsDesc:
+      'Règles ak yaram, laaj yu wér-gu-yaram, déglu ak jappale : salons yu ñu jagleel janq yu am sa at.',
     offlineTitle: 'Mode hors ligne',
     offlineDesc:
       'Mën nga wéy di jàng salon yi. Bataaxal yu bees yi dinañu dem bu internet bi dellusee.',
@@ -126,6 +146,16 @@ const TEXT = {
     localOnlyDesc:
       'Ci sumb bii, waxtaani mbootaay mi ci telefon bii lañuy des.',
     suggestedForYou: 'Li ñu la digal',
+    // Wolof à valider.
+    ageGateTitle: 'Ñaata at nga am ?',
+    ageGateDesc:
+      'Salon yi dañu leen xaajale ci at ngir aar ñi gën a ndaw. Waxal sa at ngir dugg ci.',
+    ageGateTeen: '15 ba 17 at',
+    ageGateAdult: '18 at walla lu ko ëpp',
+    bannedTitle: 'Dugg gi dakk na',
+    bannedDesc: 'Ñiy saytu dakkal nañu dugg ci salon yi ci kont bii.',
+    moderationLinkTitle: 'Saytu salon yi',
+    moderationLinkDesc: 'Bataaxal yu ngi xaar ñu leen nangu.',
     openRoom: 'Ubbi',
     similarProfiles: 'Profil yu mel ni yaw',
     ageLabel: 'At',
@@ -161,6 +191,45 @@ export default function CommunityRoomsScreen() {
   const { speak } = useSpeak();
 
   const copy = TEXT[language];
+  // Cloisonnement par âge (aussi appliqué par le serveur) : 15-17 ans ou âge
+  // inconnu -> salons ados uniquement ; adultes -> salons adultes uniquement.
+  const { audience, declareAge } = useCommunityAudience();
+  const [declaringAge, setDeclaringAge] = useState(false);
+  const handleDeclareAge = async (range: '15-17' | '18-24') => {
+    if (declaringAge) {
+      return;
+    }
+    setDeclaringAge(true);
+    try {
+      await declareAge(range);
+    } finally {
+      setDeclaringAge(false);
+    }
+  };
+  const visibleRooms = useMemo(() => roomsForAudience(audience), [audience]);
+  // Accès à l'écran de modération : seulement si le serveur l'indique (les
+  // RPC de modération revérifient le rôle de toute façon).
+  const [isModerator, setIsModerator] = useState(false);
+  useEffect(() => {
+    let active = true;
+    if (isOffline) {
+      return undefined;
+    }
+    getCommunitySession()
+      .then((session) => {
+        if (active) {
+          setIsModerator(session?.isModerator === true);
+        }
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, [isOffline]);
+  const visibleFollowedRooms = useMemo(
+    () => followedRooms.filter((roomId) => isRoomAllowed(roomId, audience)),
+    [audience, followedRooms]
+  );
   const [showProfileSettings, setShowProfileSettings] = useState(false);
   const [communityProfile, setCommunityProfile] = useState<CommunityProfile>(DEFAULT_COMMUNITY_PROFILE);
   const [unreadByRoom, setUnreadByRoom] = useState<Record<string, number>>({});
@@ -180,7 +249,7 @@ export default function CommunityRoomsScreen() {
 
     const checkFollowedRooms = async () => {
       const entries = await Promise.all(
-        followedRooms.map(async (roomId) => {
+        visibleFollowedRooms.map(async (roomId) => {
           try {
             const messages = await loadRoomMessages(roomId, { offline: isOffline });
             const lastSeen = roomLastSeen[roomId] ?? 0;
@@ -197,7 +266,7 @@ export default function CommunityRoomsScreen() {
       }
     };
 
-    if (followedRooms.length > 0) {
+    if (visibleFollowedRooms.length > 0) {
       checkFollowedRooms();
     } else {
       setUnreadByRoom({});
@@ -206,7 +275,7 @@ export default function CommunityRoomsScreen() {
     return () => {
       active = false;
     };
-  }, [followedRooms, isOffline, roomLastSeen]);
+  }, [visibleFollowedRooms, isOffline, roomLastSeen]);
 
   const needsSummary = useMemo(() => {
     if (!selectedNeeds || selectedNeeds.length === 0) {
@@ -298,8 +367,30 @@ export default function CommunityRoomsScreen() {
       'people-outline'
     );
 
+    if (audience === 'none' || audience === 'banned') {
+      // Aucun salon accessible : aucune suggestion.
+      return [];
+    }
+
+    if (audience === 'teen') {
+      // Aucune suggestion de salon adulte pour une 15-17 ans.
+      const teenRoom = visibleRooms.find((room) => room.id === 'ados-soutien') ?? visibleRooms[0];
+      return teenRoom
+        ? [{
+            id: `${teenRoom.id}-0`,
+            roomId: teenRoom.id,
+            title: language === 'fr' ? teenRoom.titleFr : teenRoom.titleWo,
+            subtitle: language === 'fr' ? teenRoom.descFr : teenRoom.descWo,
+            // Wolof à valider.
+            reason: language === 'fr' ? 'Un salon réservé aux filles de ton âge.' : 'Salon bu ñu jagleel janq yu am sa at.',
+            color: teenRoom.color,
+            iconName: 'people-outline' as const,
+          }]
+        : [];
+    }
+
     return matches.slice(0, 3);
-  }, [language, lifeSituation, selectedAge, selectedNeeds, userProfile.healthConditions]);
+  }, [audience, language, lifeSituation, selectedAge, selectedNeeds, userProfile.healthConditions, visibleRooms]);
 
   const visibleProfileSignals = useMemo(() => {
     return [
@@ -369,10 +460,59 @@ export default function CommunityRoomsScreen() {
             />
           ) : null}
 
+          {isModerator ? (
+            <Pressable
+              onPress={() => router.push('/communaute/moderation' as never)}
+              accessibilityRole="button"
+              accessibilityLabel={copy.moderationLinkTitle}
+            >
+              <NoticeCard
+                title={copy.moderationLinkTitle}
+                description={copy.moderationLinkDesc}
+                iconName="shield-checkmark-outline"
+                accentColor={COMMUNITY_COLORS.deepGreen}
+                style={styles.syncNotice}
+              />
+            </Pressable>
+          ) : null}
+
+          {audience === 'none' ? (
+            <View style={styles.featurePanel}>
+              <Text style={styles.featureTitle}>{copy.ageGateTitle}</Text>
+              <Text style={styles.featureDesc}>{copy.ageGateDesc}</Text>
+              <Pressable
+                onPress={() => handleDeclareAge('15-17')}
+                disabled={declaringAge}
+                style={styles.saveButton}
+                accessibilityRole="button"
+              >
+                <Text style={styles.saveButtonText}>{copy.ageGateTeen}</Text>
+              </Pressable>
+              <Pressable
+                onPress={() => handleDeclareAge('18-24')}
+                disabled={declaringAge}
+                style={styles.saveButton}
+                accessibilityRole="button"
+              >
+                <Text style={styles.saveButtonText}>{copy.ageGateAdult}</Text>
+              </Pressable>
+            </View>
+          ) : null}
+
+          {audience === 'banned' ? (
+            <NoticeCard
+              title={copy.bannedTitle}
+              description={copy.bannedDesc}
+              iconName="lock-closed-outline"
+              accentColor={COMMUNITY_COLORS.terracotta}
+              style={styles.syncNotice}
+            />
+          ) : null}
+
           <Text style={styles.thematicTitle}>{copy.thematic}</Text>
 
           <View style={styles.roomsWrap}>
-            {THEMATIC_ROOMS.map((room) => (
+            {visibleRooms.map((room) => (
               <Pressable
                 key={room.id}
                 onPress={() => {
@@ -433,8 +573,12 @@ export default function CommunityRoomsScreen() {
                 <Ionicons name="grid-outline" size={18} color={COMMUNITY_COLORS.deepGreen} />
               </View>
               <View style={styles.featureTextWrap}>
-                <Text style={styles.featureTitle}>{copy.sixRoomsTitle}</Text>
-                <Text style={styles.featureDesc}>{copy.sixRoomsDesc}</Text>
+                <Text style={styles.featureTitle}>
+                  {audience === 'teen' ? copy.teenRoomsTitle : copy.sixRoomsTitle}
+                </Text>
+                <Text style={styles.featureDesc}>
+                  {audience === 'teen' ? copy.teenRoomsDesc : copy.sixRoomsDesc}
+                </Text>
               </View>
             </View>
           </View>

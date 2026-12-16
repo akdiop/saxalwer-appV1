@@ -4,7 +4,11 @@
  * l'analyse des symptômes et ses conseils ; les autres sont enregistrées
  * telles quelles dans `DailyLog.tags` (identifiant « catégorie:option »).
  *
- * Wolof non relu par une locutrice native : à valider.
+ * Wolof non relu par une locutrice native : à valider (relecture du 5 nov. 2026 :
+ * mots manifestement faux corrigés, propositions encore à confirmer).
+ *
+ * Repères santé : textes revus d'après l'OMS et le NHS, en attente de
+ * relecture par un professionnel de santé.
  */
 import type { MaterialCommunityIcons } from '@expo/vector-icons';
 
@@ -50,8 +54,8 @@ export interface DayLogSection {
 }
 
 const INFECTION_HINT = {
-  fr: 'Des pertes inhabituelles, surtout avec odeur, démangeaisons ou brûlures, peuvent signaler une infection : mieux vaut consulter.',
-  wo: 'Ndox yu wuute, rawatina bu am xet, xaw walla tàng, mën nañu wone benn feebar : baax na nga seetlu ci doktoor.',
+  fr: 'Des pertes inhabituelles, surtout avec odeur, démangeaisons ou brûlures, peuvent signaler une infection : consulte une sage-femme ou un médecin. Avec fièvre, douleur du bas-ventre ou saignement en dehors des règles : consulte rapidement.',
+  wo: 'Ndox yu wuute, rawatina bu am xet, xaw walla lakk, mën nañu wone ab jàngoro : dem ci sage-femme walla doktoor. Su ànd ak yaram wu tàng, metit ci suufu biir walla deret bu génnee ci biti weer gi : demal gaaw.',
   articleId: 20,
 };
 
@@ -59,7 +63,7 @@ export const DAY_LOG_SECTIONS: DayLogSection[] = [
   {
     id: 'flow',
     titleFr: 'Flux menstruel',
-    titleWo: 'Sang bi',
+    titleWo: 'Deretu weer gi',
     subtitleFr: 'Estime ton flux moyen de la journée',
     subtitleWo: 'Natt naka la sang bi tollu tey',
     single: true,
@@ -83,10 +87,10 @@ export const DAY_LOG_SECTIONS: DayLogSection[] = [
       { id: 'mood:irritable', labelFr: 'Irritable', labelWo: 'Mer bu gaaw', icon: 'emoticon-angry-outline', symptomId: 'irritability' },
       { id: 'mood:sad', labelFr: 'Triste', labelWo: 'Naqarlu', icon: 'emoticon-sad-outline' },
       { id: 'mood:anxious', labelFr: 'Angoissée', labelWo: 'Am njàqare', icon: 'emoticon-confused-outline' },
-      { id: 'mood:low', labelFr: 'Déprimée', labelWo: 'Xol bu tàyyi', icon: 'emoticon-frown-outline' },
-      { id: 'mood:guilt', labelFr: 'Culpabilité', labelWo: 'Yaru', icon: 'emoticon-cry-outline' },
+      { id: 'mood:low', labelFr: 'Moral bas', labelWo: 'Xol bu tiis', icon: 'emoticon-frown-outline' },
+      { id: 'mood:guilt', labelFr: 'Coupable', labelWo: 'Xol bu diis', icon: 'emoticon-cry-outline' },
       { id: 'mood:no-energy', labelFr: 'Manque d’énergie', labelWo: 'Amul doole', icon: 'battery-low' },
-      { id: 'mood:lost', labelFr: 'Perdue', labelWo: 'Réer', icon: 'help-circle-outline' },
+      { id: 'mood:lost', labelFr: 'Perdue', labelWo: 'Dama jaaxle', icon: 'help-circle-outline' },
     ],
   },
   {
@@ -111,7 +115,7 @@ export const DAY_LOG_SECTIONS: DayLogSection[] = [
   {
     id: 'discharge',
     titleFr: 'Pertes vaginales',
-    titleWo: 'Ndox yi',
+    titleWo: 'Ndox yiy génn (pertes)',
     color: '#7B5EA7',
     options: [
       { id: 'discharge:none', labelFr: 'Pas de pertes', labelWo: 'Amul', icon: 'water-off-outline' },
@@ -119,9 +123,9 @@ export const DAY_LOG_SECTIONS: DayLogSection[] = [
       { id: 'discharge:watery', labelFr: 'Aqueuses', labelWo: 'Niru ndox', icon: 'water-outline' },
       { id: 'discharge:sticky', labelFr: 'Collantes', labelWo: 'Taqoo', icon: 'water-opacity' },
       { id: 'discharge:egg-white', labelFr: 'Blanc d’œuf', labelWo: 'Niru weexu nen', icon: 'egg-outline' },
-      { id: 'discharge:spotting', labelFr: 'Spotting', labelWo: 'Tuuti deret', icon: 'water-alert-outline' },
+      { id: 'discharge:spotting', labelFr: 'Petites taches de sang', labelWo: 'Tuuti deret', icon: 'water-alert-outline' },
       { id: 'discharge:unusual', labelFr: 'Inhabituelles', labelWo: 'Wuute', icon: 'alert-circle-outline', hint: INFECTION_HINT },
-      { id: 'discharge:clumpy', labelFr: 'Blanches grumeleuses', labelWo: 'Weex te dëgër', icon: 'dots-hexagon', hint: { ...INFECTION_HINT, articleId: 122 } },
+      { id: 'discharge:clumpy', labelFr: 'Blanches grumeleuses', labelWo: 'Weex, niru soow', icon: 'dots-hexagon', hint: { ...INFECTION_HINT, articleId: 122 } },
       { id: 'discharge:grey', labelFr: 'Grises', labelWo: 'Niru suux', icon: 'water-minus-outline', hint: INFECTION_HINT },
     ],
   },
@@ -145,9 +149,9 @@ export const DAY_LOG_SECTIONS: DayLogSection[] = [
     color: '#C26A3D',
     options: [
       { id: 'pregnancy-test:none', labelFr: 'Aucun test', labelWo: 'Amul test', icon: 'minus-circle-outline' },
-      { id: 'pregnancy-test:positive', labelFr: 'Positif', labelWo: 'Positif', icon: 'plus-circle-outline', hint: { fr: 'Un test positif mérite une consultation pour confirmer la grossesse et commencer le suivi.', wo: 'Test bu positif, baax na nga dem ci doktoor ngir wóor ko te tàmbali topp gi.', articleId: 18 } },
+      { id: 'pregnancy-test:positive', labelFr: 'Positif', labelWo: 'Positif', icon: 'plus-circle-outline', hint: { fr: 'Un test positif mérite une consultation pour confirmer la grossesse et commencer le suivi. Avec saignement, douleur d’un côté du ventre, douleur à l’épaule ou malaise : va tout de suite au centre de santé ou appelle le 1515.', wo: 'Test bu positif, baax na nga dem ci doktoor ngir wóor ko te tàmbali topp gi. Su ànd ak deret, metit ci benn wetu biir, metit ci mbagg walla xiif-xiif : demal léegi ci poste de santé walla woo 1515.', articleId: 18 } },
       { id: 'pregnancy-test:negative', labelFr: 'Négatif', labelWo: 'Négatif', icon: 'close-circle-outline' },
-      { id: 'pregnancy-test:faint', labelFr: 'Ligne pâle', labelWo: 'Rëdd bu leeral', icon: 'circle-half-full', hint: { fr: 'Une ligne pâle peut être un début de grossesse : refais un test dans 2 à 3 jours, de préférence le matin.', wo: 'Rëdd bu leeral mën na nekk ndoortel biir : defaatal test ci 2 ba 3 fan, ci suba.', articleId: 18 } },
+      { id: 'pregnancy-test:faint', labelFr: 'Ligne pâle', labelWo: 'Rëdd bu néew', icon: 'circle-half-full', hint: { fr: 'Une ligne pâle peut être un début de grossesse : refais un test dans 2 à 3 jours, avec les premières urines du matin. Avec saignement, douleur d’un côté du ventre, douleur à l’épaule ou malaise : va tout de suite au centre de santé ou appelle le 1515.', wo: 'Rëdd bu néew mën na nekk ndoortel ëmb : defaatal test ci 2 ba 3 fan, ak saw bu njëkk ci suba. Su ànd ak deret, metit ci benn wetu biir, metit ci mbagg walla xiif-xiif : demal léegi ci poste de santé walla woo 1515.', articleId: 18 } },
     ],
   },
   {
@@ -172,7 +176,7 @@ export const DAY_LOG_SECTIONS: DayLogSection[] = [
     options: [
       { id: 'intimacy:none', labelFr: 'Pas de rapport', labelWo: 'Amul', icon: 'heart-off-outline' },
       { id: 'intimacy:protected', labelFr: 'Rapport protégé', labelWo: 'Ak préservatif', icon: 'shield-check-outline' },
-      { id: 'intimacy:unprotected', labelFr: 'Rapport non protégé', labelWo: 'Amul préservatif', icon: 'shield-off-outline', hint: { fr: 'Sans contraception et sans souhait de grossesse, la contraception d’urgence existe (à prendre au plus vite). Un dépistage des IST peut aussi être utile.', wo: 'Su amul contraception te bëggoo biir, contraception d’urgence am na (jël ko ci gaaw gaaw). Dépistage IST mën na am solo itam.', articleId: 219 } },
+      { id: 'intimacy:unprotected', labelFr: 'Rapport non protégé', labelWo: 'Amul préservatif', icon: 'shield-off-outline', hint: { fr: 'Sans contraception et sans souhait de grossesse, la contraception d’urgence existe : au mieux dans les 3 jours, et jusqu’à 5 jours. Un dépistage des IST peut aussi être utile. Si le rapport t’a été imposé, va dans un centre de santé dans les 72 heures : un traitement peut aussi prévenir le VIH.', wo: 'Su amul contraception te bëggoo ëmb, contraception d’urgence am na : li gën mooy ci 3 fan yi, te mën na ba 5 fan. Dépistage IST mën na am solo itam. Su ñu la ko def ci doole, demal ci poste de santé ci 72 waxtu yi : am na garab buy aar VIH.', articleId: 219 } },
     ],
   },
   {
@@ -194,11 +198,11 @@ export const DAY_LOG_SECTIONS: DayLogSection[] = [
 export const FLOW_CLOTS_OPTION: DayLogOption = {
   id: 'flow:clots',
   labelFr: 'Caillots',
-  labelWo: 'Deret bu dëgër',
+  labelWo: 'Deret bu bëccoo',
   icon: 'blur',
   hint: {
-    fr: 'De petits caillots sont fréquents. Des caillots plus gros qu’une pièce, souvent, avec un flux très abondant : parles-en à un professionnel.',
-    wo: 'Deret bu dëgër bu ndaw dafay faral di am. Su ñu gën a mag ab xaalis, te sang bi bari lool : waxal ko ak doktoor.',
+    fr: 'De petits caillots sont fréquents. Des caillots de plus de 2,5 cm, ou une protection trempée en 1 à 2 heures : consulte. Avec vertiges ou malaise : consulte tout de suite.',
+    wo: 'Deret bu bëccoo bu ndaw dafay faral di am. Su ñu ëppee 2,5 cm, walla nga soppi sa protection ci 1 ba 2 waxtu : dem ci doktoor. Su ànd ak bopp buy wëndéelu walla xiif-xiif : demal léegi.',
     articleId: 25,
   },
 };

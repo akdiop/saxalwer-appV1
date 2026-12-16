@@ -65,10 +65,15 @@ export function SwHero({ label, title, text, titleSize = 22, children, style }: 
   );
 }
 
-export function SwProgress({ value }: { value: number }) {
+export function SwProgress({ value, accessibilityLabel }: { value: number; accessibilityLabel?: string }) {
   const pct = Math.max(0, Math.min(100, value));
   return (
-    <View style={styles.track}>
+    <View
+      style={styles.track}
+      accessibilityRole="progressbar"
+      accessibilityLabel={accessibilityLabel}
+      accessibilityValue={{ min: 0, max: 100, now: Math.round(pct) }}
+    >
       <View style={[styles.fill, { width: `${pct}%` }]} />
     </View>
   );
@@ -88,7 +93,13 @@ export function SwButton({ label, onPress, style }: { label: string; onPress?: (
 
 export function SwIcon({ name, warm = false }: { name: IconName; warm?: boolean }) {
   return (
-    <View style={[styles.icon, { backgroundColor: warm ? SW.iconWarmBg : SW.iconBg }]}>
+    // Icône décorative : le titre voisin porte le sens, on la masque au lecteur d'écran.
+    <View
+      style={[styles.icon, { backgroundColor: warm ? SW.iconWarmBg : SW.iconBg }]}
+      accessible={false}
+      importantForAccessibility="no-hide-descendants"
+      accessibilityElementsHidden
+    >
       <MaterialCommunityIcons name={name} size={22} color={warm ? SW.copper : SW.cocoa} />
     </View>
   );
@@ -147,6 +158,8 @@ export function SwChip({ label, active, onPress, small }: ChipProps) {
         active ? styles.chipActive : small ? styles.chipOutline : styles.chipIdle,
         pressed && styles.pressed,
       ]}
+      // Zone tactile portée à environ 44 pt sans changer la taille visible.
+      hitSlop={small ? CHIP_SMALL_HIT_SLOP : CHIP_HIT_SLOP}
       accessibilityRole="button"
       accessibilityState={{ selected: !!active }}
     >
@@ -154,6 +167,9 @@ export function SwChip({ label, active, onPress, small }: ChipProps) {
     </Pressable>
   );
 }
+
+const CHIP_HIT_SLOP = { top: 3, bottom: 3 };
+const CHIP_SMALL_HIT_SLOP = { top: 8, bottom: 8, left: 4, right: 4 };
 
 const styles = StyleSheet.create({
   intro: { fontSize: 16, lineHeight: 24, color: SW.intro },

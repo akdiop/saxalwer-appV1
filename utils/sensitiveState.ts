@@ -36,3 +36,15 @@ export const pickClearSlice = (state: AppState): Omit<AppState, SensitiveField> 
 	for (const field of SENSITIVE_STATE_FIELDS) delete clear[field];
 	return clear as Omit<AppState, SensitiveField>;
 };
+
+/**
+ * Champs sensibles réellement présents dans un blob en clair lu sur le disque
+ * (ancienne installation pas encore migrée), sans valeurs par défaut.
+ */
+export const pickStoredSensitiveFields = (stored: Partial<AppState>): Partial<SensitiveStateSlice> => {
+	const slice: Record<string, unknown> = {};
+	for (const field of SENSITIVE_STATE_FIELDS) {
+		if (Object.prototype.hasOwnProperty.call(stored, field)) slice[field] = stored[field];
+	}
+	return slice as Partial<SensitiveStateSlice>;
+};

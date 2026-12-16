@@ -13,7 +13,7 @@
  *
  * Volontairement exclus car ambigus avec le français ou l'anglais : sa, ma, la,
  * lu, te, mi, bi, fi, wi, nu, na, fan, kan, man, salam (dit aussi en français),
- * am et men (anglais). Les mots reliés par un trait d'union restent entiers :
+ * bu (« j'ai bu »), su (« je n'ai pas su »), am et men (anglais). Les mots reliés par un trait d'union restent entiers :
  * « ci-dessous » n'est pas le « ci » wolof.
  * Les formes sans accent sont listées une à une : retirer les accents de tout
  * le message créerait des collisions (« ñu » → « nu », « kañ » → « kan »).
@@ -25,7 +25,7 @@ const WOLOF_WORDS = new Set(
     'nga', 'ngay', 'ngeen', 'nañu', 'nanu', 'naa', 'laa', 'lay', 'moo', 'mooy', 'maa', 'ñu', 'ñoo',
     'yaw', 'yow', 'moom', 'ngi', 'mangi', 'maangi', 'dinaa', 'dinga', 'dina', 'dinañu', 'dinay', 'koo',
     // Questions, liaison, particules
-    'naka', 'nanga', 'ndax', 'lan', 'kañ', 'tax', 'ci', 'ak', 'bu', 'su', 'walla', 'waaye', 'itam',
+    'naka', 'nanga', 'ndax', 'lan', 'kañ', 'tax', 'ci', 'ak', 'walla', 'waaye', 'itam',
     'rekk', 'sax', 'lool', 'loolu', 'lii', 'yi', 'amul', 'war', 'waaw', 'déedéet', 'deedeet',
     'beneen', 'leegi', 'léegi', 'lépp', 'lepp', 'kenn', 'sama', 'samay', 'seen',
     // Verbes courants

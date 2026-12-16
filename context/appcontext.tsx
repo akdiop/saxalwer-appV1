@@ -5,9 +5,15 @@ import { Platform, AppState as RNAppState } from 'react-native';
 import { clearAllConsents, endOnboardingAttempt, purgeDataLab, setDataLabLanguage, trackEvent } from '@/lib/datalab';
 import { deleteMyAccount } from '@/lib/supabase';
 import { clearConsentRecord } from '@/utils/consentRecord';
-import { pickClearSlice, pickSensitiveSlice, type SensitiveStateSlice } from '@/utils/sensitiveState';
+import {
+	pickClearSlice,
+	pickSensitiveSlice,
+	pickStoredSensitiveFields,
+	type SensitiveStateSlice,
+} from '@/utils/sensitiveState';
 import { notify } from '@/utils/confirm';
 import type { BackupData } from '@/utils/dataBackup';
+import { CHAT_HISTORY_KEY } from '@/constants/storageKeys';
 import { mapPersonalizationToProfile } from '@/utils/personalizationMapper';
 import { clearAllNotifications, scheduleAllNotifications } from '@/utils/pushNotifications';
 import { clearUsageData } from '@/utils/usagePing';
@@ -25,6 +31,8 @@ import {
 	NO_ATTEMPTS,
 	hashLockCode,
 	isLockHash,
+	APP_LOCK_EXISTS_KEY,
+	appLockStateOnReadError,
 	isThrottled,
 	parseAttemptState,
 	registerFailure,
@@ -382,11 +390,16 @@ export interface AppContextType extends AppState {
 	updateCycleData: (data: Partial<CycleData>) => void;
 	updatePregnancyData: (data: Partial<PregnancyData>) => void;
 	setPersonalization: (context: PersonalizationContext) => void;
-	resetAppState: () => Promise<void>;
+	/** false si une partie du stockage sécurisé n'a pas pu être effacée. */
+	resetAppState: () => Promise<boolean>;
 	restoreFromBackup: (data: BackupData) => void;
 	appLockEnabled: boolean;
 	appLockReady: boolean;
 	isAppLocked: boolean;
+	/** Le code n'a pas pu être lu (erreur, pas absence) : l'app reste verrouillée. */
+	appLockUnreadable: boolean;
+	/** Relit le code de verrouillage ; true si la lecture a abouti. */
+	retryAppLockLoad: () => Promise<boolean>;
 	lockApp: () => Promise<boolean>;
 	unlockApp: (code: string) => Promise<boolean>;
 	/** Heure (ms) avant laquelle aucun essai de code n'est accepté, ou null. */
@@ -400,10 +413,29 @@ export interface AppContextType extends AppState {
 const STORAGE_KEY = 'samawer_state';
 const APP_LOCK_CODE_KEY = 'saxalwer_app_lock_code';
 const APP_LOCK_ATTEMPTS_KEY = 'saxalwer_app_lock_attempts_v1';
+const readLockExistsFlag = async (): Promise<boolean | null> => {
+	try {
+		const raw = await AsyncStorage.getItem(APP_LOCK_EXISTS_KEY);
+		return raw === 'true' ? true : raw === 'false' ? false : null;
+	} catch (error) {
+		console.error('Failed to read app lock flag', error);
+		return null;
+	}
+};
+
+const writeLockExistsFlag = async (exists: boolean) => {
+	try {
+		await AsyncStorage.setItem(APP_LOCK_EXISTS_KEY, exists ? 'true' : 'false');
+	} catch (error) {
+		console.error('Failed to save app lock flag', error);
+	}
+};
 const lockRandomBytes = (n: number) => ExpoCrypto.getRandomBytes(n);
 // Données de santé et de situation (liste : utils/sensitiveState.ts) : stockées
 // chiffrées via secureStorage, jamais dans le blob AsyncStorage en clair.
 const SENSITIVE_STORAGE_KEY = 'samawer_sensitive_state';
+// Délai avant l'unique nouvel essai de lecture de la tranche chiffrée.
+const SENSITIVE_READ_RETRY_DELAY_MS = 500;
 
 const defaultState: AppState = {
 	selectedAge: null,
@@ -573,6 +605,27 @@ const probeNetworkStatus = async (): Promise<NetworkStatus> => {
 	}
 };
 
+// Journal du jour : `tags` ne garde que des chaînes (un fichier de sauvegarde
+// modifié ou un état ancien ne doit pas faire planter l'affichage du journal).
+const sanitizeDailyLogTags = <T extends { dailyLogs?: unknown }>(data: T): T => {
+	const logs = data.dailyLogs;
+	if (!logs || typeof logs !== 'object' || Array.isArray(logs)) {
+		return data;
+	}
+	const cleaned: Record<string, unknown> = {};
+	for (const [date, log] of Object.entries(logs as Record<string, unknown>)) {
+		if (log && typeof log === 'object' && 'tags' in log) {
+			const { tags, ...rest } = log as DailyLog & { tags?: unknown };
+			cleaned[date] = Array.isArray(tags)
+				? { ...rest, tags: tags.filter((tag): tag is string => typeof tag === 'string') }
+				: rest;
+		} else {
+			cleaned[date] = log;
+		}
+	}
+	return { ...data, dailyLogs: cleaned };
+};
+
 const mergeLoadedState = (loadedState: Partial<AppState>): AppState => {
 	const loadedNotificationPreferences = loadedState.notificationPreferences;
 	const loadedCycleData = loadedState.cycleData;
@@ -608,14 +661,14 @@ const mergeLoadedState = (loadedState: Partial<AppState>): AppState => {
 				...(loadedNotificationPreferences?.lastSent || {}),
 			},
 		},
-		cycleData: {
+		cycleData: sanitizeDailyLogTags({
 			...defaultState.cycleData,
 			...(loadedCycleData || {}),
-		},
-		pregnancyData: {
+		}),
+		pregnancyData: sanitizeDailyLogTags({
 			...defaultState.pregnancyData,
 			...(loadedPregnancyData || {}),
-		},
+		}),
 		userProfile: {
 			...defaultState.userProfile,
 			...(loadedUserProfile || {}),
@@ -635,13 +688,24 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 	// sécurisée réussie : si le trousseau ou le chiffrement échoue pendant la
 	// migration, la copie existante n'est pas perdue.
 	const [secureSliceSaved, setSecureSliceSaved] = React.useState(false);
+	// 'ready' seulement quand la tranche chiffrée a été lue ou confirmée
+	// absente : avant (ou si elle est illisible), on ne l'écrit JAMAIS, sinon
+	// les valeurs par défaut écraseraient journal, cycle, grossesse et profil.
+	const [sensitiveLoad, setSensitiveLoad] = React.useState<'pending' | 'ready' | 'unreadable'>('pending');
+	// Champs sensibles encore présents dans le blob en clair (installation pas
+	// encore migrée) : conservés tels quels tant que la tranche chiffrée n'est
+	// pas enregistrée, pour ne rien perdre si la migration échoue.
+	const legacyBlobSensitiveRef = React.useRef<Partial<SensitiveStateSlice>>({});
 	const [networkStatus, setNetworkStatus] = React.useState<NetworkStatus>('unknown');
 	// Empreinte du code (utils/lockCode.ts), jamais le code lui-même.
 	const [appLockCode, setAppLockCodeState] = React.useState<string | null>(null);
 	const [lockAttempts, setLockAttempts] = React.useState<AttemptState>(NO_ATTEMPTS);
 	const [isAppLocked, setIsAppLocked] = React.useState(false);
 	const [appLockReady, setAppLockReady] = React.useState(false);
-	const appLockEnabled = appLockCode !== null;
+	// Lecture du code en échec : on ne sait pas si un code existe, donc on
+	// reste verrouillé (fail-closed) au lieu d'ouvrir l'app sans code.
+	const [appLockUnreadable, setAppLockUnreadable] = React.useState(false);
+	const appLockEnabled = appLockCode !== null || appLockUnreadable;
 
 	const refreshNetworkStatus = React.useCallback(async () => {
 		try {
@@ -696,47 +760,80 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 	}, []);
 
 	// Le code de verrouillage est un secret : secureStorage, pas AsyncStorage.
+	const loadAppLock = React.useCallback(async (isActive: () => boolean = () => true) => {
+		const lockExists = await readLockExistsFlag();
+		const codeResult = await secureStorage.getItemResult(APP_LOCK_CODE_KEY);
+		const savedAttempts = await secureStorage.getItem(APP_LOCK_ATTEMPTS_KEY);
+
+		if (!isActive()) {
+			return false;
+		}
+
+		setLockAttempts(parseAttemptState(savedAttempts));
+
+		if (codeResult.status === 'error') {
+			if (appLockStateOnReadError(lockExists) === 'open') {
+				// Aucun code n'a jamais été créé : rien à protéger, l'app s'ouvre.
+				setAppLockUnreadable(false);
+				setAppLockCodeState(null);
+				setIsAppLocked(false);
+				return false;
+			}
+			setAppLockUnreadable(true);
+			setIsAppLocked(true);
+			return false;
+		}
+
+		let savedCode = codeResult.value;
+
+		// Ancien code stocké en clair : converti en empreinte au premier lancement.
+		if (savedCode && !isLockHash(savedCode)) {
+			const hashed = hashLockCode(savedCode, lockRandomBytes);
+			try {
+				await secureStorage.setItem(APP_LOCK_CODE_KEY, hashed);
+				savedCode = hashed;
+			} catch (error) {
+				console.error('Failed to migrate app lock code', error);
+			}
+		}
+
+		if (!isActive()) {
+			return false;
+		}
+
+		// Installation antérieure au drapeau, ou drapeau désynchronisé :
+		// initialisé (ou corrigé) à chaque lecture réussie du trousseau.
+		if (lockExists !== Boolean(savedCode)) {
+			await writeLockExistsFlag(Boolean(savedCode));
+		}
+
+		setAppLockUnreadable(false);
+		setAppLockCodeState(savedCode || null);
+		setIsAppLocked(Boolean(savedCode));
+		return true;
+	}, []);
+
 	React.useEffect(() => {
 		let active = true;
 
-		(async () => {
-			try {
-				let savedCode = await secureStorage.getItem(APP_LOCK_CODE_KEY);
-				const savedAttempts = await secureStorage.getItem(APP_LOCK_ATTEMPTS_KEY);
-
-				if (!active) {
-					return;
-				}
-
-				// Ancien code stocké en clair : converti en empreinte au premier lancement.
-				if (savedCode && !isLockHash(savedCode)) {
-					const hashed = hashLockCode(savedCode, lockRandomBytes);
-					try {
-						await secureStorage.setItem(APP_LOCK_CODE_KEY, hashed);
-						savedCode = hashed;
-					} catch (error) {
-						console.error('Failed to migrate app lock code', error);
-					}
-				}
-
-				setLockAttempts(parseAttemptState(savedAttempts));
-				if (savedCode) {
-					setAppLockCodeState(savedCode);
+		loadAppLock(() => active)
+			.catch((error) => {
+				console.error('Failed to load app lock code', error);
+				if (active) {
+					setAppLockUnreadable(true);
 					setIsAppLocked(true);
 				}
-			} catch (error) {
-				console.error('Failed to load app lock code', error);
-			} finally {
+			})
+			.finally(() => {
 				if (active) {
 					setAppLockReady(true);
 				}
-			}
-		})();
+			});
 
 		return () => {
 			active = false;
 		};
-	}, []);
+	}, [loadAppLock]);
 
 	// Un code d'application n'a de valeur que si quitter l'app la reverrouille
 	// vraiment : sans ça, appLockEnabled/isAppLocked ne faisaient que changer
@@ -773,14 +870,42 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
 	React.useEffect(() => {
 		const loadState = async () => {
+			let parsed: Partial<AppState> | null = null;
+			let clearBlobReadable = true;
 			try {
 				const saved = await AsyncStorage.getItem(STORAGE_KEY);
-				// Repli sur le blob principal pour les installations pas encore migrées.
-				const sensitiveSlice = await secureStorage.getJSON<Partial<SensitiveStateSlice>>(
-					SENSITIVE_STORAGE_KEY
-				);
-				if (saved) {
-					const parsed = JSON.parse(saved) as Partial<AppState>;
+				parsed = saved ? (JSON.parse(saved) as Partial<AppState>) : null;
+			} catch (error) {
+				clearBlobReadable = false;
+				console.error('Failed to load state', error);
+			}
+
+			// « Absente » (première installation, ou pas encore migrée : repli sur
+			// le blob principal) n'est pas « illisible » (trousseau, déchiffrement,
+			// tranche manquante, JSON corrompu). Un seul nouvel essai, rien n'est
+			// supprimé.
+			const readSensitive = () =>
+				secureStorage.getJSONResult<Partial<SensitiveStateSlice>>(SENSITIVE_STORAGE_KEY);
+			let sensitive = await readSensitive();
+			if (sensitive.status === 'error') {
+				await new Promise((resolve) => setTimeout(resolve, SENSITIVE_READ_RETRY_DELAY_MS));
+				sensitive = await readSensitive();
+			}
+			const sensitiveSlice =
+				sensitive.status === 'ok' && sensitive.value && typeof sensitive.value === 'object' && !Array.isArray(sensitive.value)
+					? sensitive.value
+					: null;
+			// Blob illisible sans tranche chiffrée : impossible de savoir si une
+			// ancienne installation y gardait encore les données, donc illisible.
+			let unreadable =
+				(sensitive.status === 'ok' && !sensitiveSlice) ||
+				sensitive.status === 'error' ||
+				(sensitive.status === 'absent' && !clearBlobReadable);
+
+			legacyBlobSensitiveRef.current = parsed ? pickStoredSensitiveFields(parsed) : {};
+
+			try {
+				if (parsed) {
 					const merged = mergeLoadedState({ ...parsed, ...(sensitiveSlice ?? {}) });
 					setState({ ...merged, appOpenCount: merged.appOpenCount + 1 });
 				} else if (sensitiveSlice) {
@@ -791,8 +916,20 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 				}
 			} catch (error) {
 				console.error('Failed to load state', error);
-			} finally {
-				setIsLoaded(true);
+				unreadable = true;
+			}
+
+			setSensitiveLoad(unreadable ? 'unreadable' : 'ready');
+			setIsLoaded(true);
+
+			if (unreadable) {
+				notify(
+					'SaxalWér',
+					parsed?.language === 'wo'
+						? // Wolof à valider.
+							"Mënuma jàng say xibaar (journal, cycle, ëmb, profil) léegi. Ñu ngi ci sa telefon. Tëjal SaxalWér te ubbiwaat ko ngir jéemaat. Li nga soppi ba noppi duñu ko denc."
+						: "Tes données (journal, cycle, grossesse, profil) n'ont pas pu être lues pour le moment. Elles restent sur ton téléphone et n'ont pas été effacées. Ferme puis rouvre SaxalWér pour réessayer. Les modifications faites d'ici là ne seront pas enregistrées."
+				);
 			}
 		};
 
@@ -807,12 +944,17 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		const persistState = async () => {
 			try {
 				// Les champs sensibles sont enregistrés chiffrés par l'effet ci-dessous.
-				// Avant la première écriture chiffrée, le blob garde les champs migrés
-				// comme repli (sauf journal, cycle, grossesse et orientation sensible).
-				const { journalEntries, cycleData, pregnancyData, sensitiveOrientation, ...legacy } = state;
+				// Avant la première écriture chiffrée réussie (ou si la tranche chiffrée
+				// est illisible), le blob garde tels quels les champs sensibles qu'il
+				// contenait déjà (ancienne installation) : rien n'est perdu si la
+				// migration échoue, et aucune nouvelle donnée sensible n'y est écrite.
 				await AsyncStorage.setItem(
 					STORAGE_KEY,
-					JSON.stringify(secureSliceSaved ? pickClearSlice(state) : legacy)
+					JSON.stringify(
+						secureSliceSaved
+							? pickClearSlice(state)
+							: { ...pickClearSlice(state), ...legacyBlobSensitiveRef.current }
+					)
 				);
 				hasWarnedPersistFailure.current = false;
 			} catch (error) {
@@ -861,7 +1003,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 	]);
 
 	React.useEffect(() => {
-		if (!isLoaded) {
+		// Jamais avant d'avoir lu la tranche chiffrée (ou confirmé son absence).
+		if (!isLoaded || sensitiveLoad !== 'ready') {
 			return;
 		}
 
@@ -872,6 +1015,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			.catch((error) => console.error('Failed to save sensitive state', error));
 	}, [
 		isLoaded,
+		sensitiveLoad,
 		state.journalEntries,
 		state.cycleData,
 		state.pregnancyData,
@@ -1519,7 +1663,18 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		});
 	};
 
+	// Renvoie false si une clé du stockage sécurisé n'a pas pu être effacée
+	// (trousseau indisponible) : le reste de l'effacement est mené quand même.
 	const resetAppState = React.useCallback(async () => {
+		let complete = true;
+		const removeSecure = async (key: string) => {
+			try {
+				await secureStorage.removeItem(key);
+			} catch (error) {
+				complete = false;
+				console.error('Failed to remove secure item during reset', error);
+			}
+		};
 		// "Effacer mes données" doit couvrir toutes les traces locales, pas
 		// seulement l'état principal : suivi d'actions ("Votre prochain pas"),
 		// questions enregistrées, files d'attente et compteurs locaux.
@@ -1538,9 +1693,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			'saxalwer_community_message_queue',
 			POLICY_CONSENT_KEY,
 		]);
-		await secureStorage.removeItem(APP_LOCK_CODE_KEY);
-		await secureStorage.removeItem(APP_LOCK_ATTEMPTS_KEY);
-		await secureStorage.removeItem(SENSITIVE_STORAGE_KEY);
+		await removeSecure(APP_LOCK_CODE_KEY);
+		await removeSecure(APP_LOCK_ATTEMPTS_KEY);
+		await removeSecure(SENSITIVE_STORAGE_KEY);
+		// Plus de code : un trousseau illisible au prochain démarrage n'a plus
+		// rien à protéger.
+		await writeLockExistsFlag(false);
 		// Historique d'actions, questions, symptômes déclarés et file de
 		// suggestions vivent dans le stockage sécurisé (trousseau natif), que
 		// multiRemove ci-dessus n'atteint pas.
@@ -1561,7 +1719,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			'saxalwer_community_messages',
 			'saxalwer_community_message_queue',
 		]) {
-			await secureStorage.removeItem(key);
+			await removeSecure(key);
 		}
 		// Avant les appels réseau ci-dessous : un échec ne doit pas laisser
 		// l'ancien solde de graines en mémoire.
@@ -1580,14 +1738,20 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		// L'historique de conversation avec l'Assistant IA (app/chat.tsx) est
 		// aussi une trace personnelle : sans ce removeItem, "Effacer mes
 		// données" laissait les échanges du chat intacts.
-		await secureStorage.removeItem('saxalwer_chat_history');
+		await removeSecure(CHAT_HISTORY_KEY);
 		setAppLockCodeState(null);
+		setAppLockUnreadable(false);
 		setLockAttempts(NO_ATTEMPTS);
 		setIsAppLocked(false);
 		setState(defaultState);
+		// Effacement voulu : les nouvelles données peuvent de nouveau être
+		// enregistrées (même rendu que defaultState, donc rien d'ancien n'est réécrit).
+		legacyBlobSensitiveRef.current = {};
+		setSensitiveLoad('ready');
 		setAppLockCodeState(null);
 		setIsAppLocked(false);
 		setAppLockReady(true);
+		return complete;
 	}, []);
 
 	// Fusionne les champs autorisés par parseBackupPayload dans l'état courant,
@@ -1595,7 +1759,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 	const restoreFromBackup = React.useCallback((data: BackupData) => {
 		// Clés déjà filtrées par parseBackupPayload ; pas de validation profonde
 		// des valeurs (lues avec garde partout).
-		setState((prev) => ({ ...prev, ...data }) as AppState);
+		const safe = { ...data };
+		for (const key of ['cycleData', 'pregnancyData'] as const) {
+			const value = safe[key];
+			if (value && typeof value === 'object' && !Array.isArray(value)) {
+				safe[key] = sanitizeDailyLogTags(value as { dailyLogs?: unknown });
+			}
+		}
+		setState((prev) => ({ ...prev, ...safe }) as AppState);
 	}, []);
 
 	const saveLockAttempts = React.useCallback(async (next: AttemptState) => {
@@ -1677,6 +1848,15 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			appLockEnabled,
 			appLockReady,
 			isAppLocked,
+			appLockUnreadable,
+			retryAppLockLoad: async () => {
+				try {
+					return await loadAppLock();
+				} catch (error) {
+					console.error('Failed to load app lock code', error);
+					return false;
+				}
+			},
 			lockApp: async () => {
 				setIsAppLocked(true);
 				return true;
@@ -1694,6 +1874,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			},
 			setAppLockCode: async (code: string) => {
 				const hashed = hashLockCode(code, lockRandomBytes);
+				// Drapeau posé avant le code : en cas d'échec entre les deux, on
+				// reste du côté prudent (corrigé à la prochaine lecture réussie).
+				await writeLockExistsFlag(true);
 				try {
 					await secureStorage.setItem(APP_LOCK_CODE_KEY, hashed);
 				} catch (error) {
@@ -1708,6 +1891,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 				if (await checkLockCode(code)) {
 					try {
 						await secureStorage.removeItem(APP_LOCK_CODE_KEY);
+						await writeLockExistsFlag(false);
 					} catch (error) {
 						console.error('Failed to remove app lock code', error);
 					}
@@ -1736,7 +1920,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			blockCommunityUser,
 			unblockCommunityUser,
 		}),
-		[state, isLoaded, toggleDiscreteMode, discreteGate, closeDiscreteGate, setDiscreteModeDirect, markRoomSeen, unreadCount, isFavorite, resetAppState, restoreFromBackup, networkStatus, refreshNetworkStatus, appLockEnabled, appLockReady, isAppLocked, lockAttempts, checkLockCode, saveLockAttempts, knowledgeScore]
+		[state, isLoaded, toggleDiscreteMode, discreteGate, closeDiscreteGate, setDiscreteModeDirect, markRoomSeen, unreadCount, isFavorite, resetAppState, restoreFromBackup, networkStatus, refreshNetworkStatus, appLockEnabled, appLockReady, isAppLocked, appLockUnreadable, loadAppLock, lockAttempts, checkLockCode, saveLockAttempts, knowledgeScore]
 	);
 
 	return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

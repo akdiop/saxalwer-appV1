@@ -5,6 +5,8 @@
 
 export type UrgencyLevel = 'information' | 'prevention' | 'consultation' | 'prioritaire' | 'urgence';
 
+// Libellés wolof réécrits (MED-02 : « Urgence bu ndaw » signifiait « petite
+// urgence ») : wolof À VALIDER par une locutrice avant production.
 export const URGENCY_CONFIG: Record<UrgencyLevel, {
   label: string;
   labelFr: string;
@@ -71,7 +73,7 @@ export const URGENCY_CONFIG: Record<UrgencyLevel, {
     labelWo: 'Consultation bu gaaw',
     description: 'Quick consultation recommended',
     descriptionFr: 'Consultation rapide recommandée',
-    descriptionWo: 'Digal nañu la nga gaaw a seeti doktoor',
+    descriptionWo: 'Digal nañu la nga gaaw a seeti doktoor, tey walla ëllëg',
     color: '#A65D40',
     backgroundColor: '#F5E6D3',
     borderColor: '#A65D40',
@@ -86,7 +88,7 @@ export const URGENCY_CONFIG: Record<UrgencyLevel, {
     labelWo: 'Lu jamp (urgence)',
     description: 'Immediate medical care needed',
     descriptionFr: 'Prise en charge immédiate nécessaire',
-    descriptionWo: 'Soxla nga faju ci saa si',
+    descriptionWo: 'Soxla nga faju ci saa si : demal léegi ci urgences walla woo 1515',
     color: '#8B1538',
     backgroundColor: '#FFE4E1',
     borderColor: '#8B1538',

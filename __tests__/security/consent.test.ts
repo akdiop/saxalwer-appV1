@@ -57,7 +57,7 @@ describe('consentements à quatre niveaux', () => {
     const seen: boolean[] = [];
     const unsubscribe = runtime.subscribeConsent((s) => seen.push(s.analytics));
     await runtime.setAnalyticsConsent(true);
-    expect(await AsyncStorage.getItem(runtime.ANALYTICS_CONSENT_KEY)).toBe('true');
+    expect(await AsyncStorage.getItem(runtime.ANALYTICS_CONSENT_KEY)).toBe(runtime.ANALYTICS_CONSENT_VERSION);
     await runtime.setAnalyticsConsent(false);
     expect(await AsyncStorage.getItem(runtime.ANALYTICS_CONSENT_KEY)).toBeNull();
     expect(seen).toEqual([true, false]);
@@ -74,6 +74,19 @@ describe('consentements à quatre niveaux', () => {
       chatbot: true,
       research: false,
     });
+  });
+
+  it("repose la question statistiques si l'accord est sans version ou d'une version plus ancienne", async () => {
+    await AsyncStorage.setItem('saxalwer_analytics_consent_v1', 'true');
+    await expect(freshRuntime().hasAnalyticsConsent()).resolves.toBe(false);
+    await AsyncStorage.setItem('saxalwer_analytics_consent_v1', '2026-01');
+    await expect(freshRuntime().hasAnalyticsConsent()).resolves.toBe(false);
+  });
+
+  it("ne reprend pas l'accord chatbot donné sur une ancienne notice", async () => {
+    mockSecure.set('saxalwer_ai_consent_v2', 'true');
+    mockSecure.set('saxalwer_ai_consent_v1', 'true');
+    await expect(freshRuntime().getConsentState()).resolves.toMatchObject({ chatbot: false });
   });
 
   it("conserve l'accord chatbot dans le stockage sécurisé et permet de le retirer", async () => {

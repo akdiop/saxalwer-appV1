@@ -19,6 +19,7 @@ import type { SymptomEntry } from '../context/appcontext';
 import { useApp } from '../context/appcontext';
 import { ARTICLES } from '../data/articles';
 import { MYTHS_REALITIES } from '../data/mythsRealities';
+import { PHASE_ARTICLE_IDS } from '../data/phaseReadings';
 import { usePredictiveNotifications } from '../hooks/usepredictivenotification';
 import { getNextPeriodDate, getPredictedOvulationDate, isOvulationDay as isOvulationDayShared } from '../utils/cyclePredictions';
 import ScreenHeader from '../components/ScreenHeader';
@@ -44,7 +45,7 @@ const MOODS = [
 
 const FLOW = [
   { value: 0, fr: 'Aucun', wo: 'Amul' },
-  { value: 1, fr: 'Leger', wo: 'Tuuti' },
+  { value: 1, fr: 'Léger', wo: 'Tuuti' },
   { value: 2, fr: 'Moyen', wo: 'Diggante' },
   { value: 3, fr: 'Abondant', wo: 'Bare' },
 ];
@@ -109,6 +110,12 @@ function formatShortDate(date: Date): string {
     day: 'numeric',
     month: 'long',
   }).format(date);
+}
+
+// Date complète pour les lecteurs d'écran (les cases n'affichent qu'une
+// lettre et un numéro).
+function formatDateKeyForA11y(key: string): string {
+  return formatShortDate(new Date(`${key}T00:00:00`));
 }
 
 const WEEKDAY_LETTERS_MONDAY_FIRST = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
@@ -220,17 +227,6 @@ const PHASE_SUGGESTIONS: Record<string, { articleId: number; tipFr: string; tipW
     tipFr: 'Ballonnements, sensibilité ou fatigue sont fréquents avant les règles. Le magnésium (banane, chocolat noir, oléagineux) peut aider, avec du repos.',
     tipWo: 'Biir buy fuuf, yaram bu yomb a metti walla sonn bare nañu balaa weer wi. Magnésium (banaana, sokolaa bu ñuul, gerte ak yeneen doom) mën na dimbali, ak noflaay.',
   },
-};
-
-// « En fonction de ton cycle actuel » : lectures de la bibliothèque choisies
-// pour chaque phase (après les règles : autopalpation, dépistage ; autour de
-// l'ovulation : fertilité, pertes, contraception ; avant les règles :
-// symptômes prémenstruels, émotions, douleurs, bien-être).
-const PHASE_ARTICLE_IDS: Record<string, number[]> = {
-  menstruation: [25, 101, 125, 19, 129],
-  folliculaire: [245, 102, 236, 108],
-  ovulation: [3, 102, 1, 218],
-  luteale: [25, 135, 101, 108],
 };
 
 const CATEGORY_ICONS: Record<string, keyof typeof MaterialCommunityIcons.glyphMap> = {
@@ -437,7 +433,7 @@ export default function TrackerScreen() {
       default:
         return null;
     }
-  }, [currentPhase, wo]);
+  }, [currentPhase, wo, soft]);
 
   // Prévision des prochaines règles et de la fenêtre fertile : logique
   // partagée avec screens/calendrier.tsx (utils/cyclePredictions.ts) pour
@@ -695,7 +691,7 @@ export default function TrackerScreen() {
     }
 
     return null;
-  }, [lifeSituation, currentPhase, isCycleConfigured, wo]);
+  }, [lifeSituation, currentPhase, isCycleConfigured, wo, soft]);
 
   if (lifeSituation === 'pregnant') {
     return (
@@ -718,6 +714,7 @@ export default function TrackerScreen() {
           />
           <Pressable
             style={styles.settingsBtn}
+            hitSlop={4}
             onPress={() => router.push('/calendrier' as never)}
             accessibilityRole="button"
             accessibilityLabel={wo ? 'Toppatoo doktoor, ndajeem' : 'Suivi médical, rendez-vous'}
@@ -726,6 +723,7 @@ export default function TrackerScreen() {
           </Pressable>
           <Pressable
             style={styles.settingsBtn}
+            hitSlop={4}
             onPress={() => {
               setPeriodPickerMonth(new Date(today.getFullYear(), today.getMonth(), 1));
               setPeriodSelectedDateKey(cd.lastPeriodDate ?? toDateKey(today));
@@ -738,12 +736,14 @@ export default function TrackerScreen() {
           </Pressable>
         </View>
 
-        <View style={styles.segment}>
+        <View style={styles.segment} accessibilityRole="tablist">
           {views.map((v) => (
             <Pressable
               key={v}
               onPress={() => setView(v)}
               style={[styles.segmentBtn, view === v && styles.segmentBtnActive]}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: view === v }}
             >
               <Text style={[styles.segmentText, view === v && styles.segmentTextActive]}>
                 {v === 'cycle'
@@ -915,6 +915,7 @@ export default function TrackerScreen() {
                 <View style={styles.monthNavRow}>
                   <Pressable
                     style={styles.monthNavBtn}
+                    hitSlop={5}
                     onPress={() => setViewMonth((prev) => new Date(prev.getFullYear(), prev.getMonth() - 1, 1))}
                     accessibilityRole="button"
                     accessibilityLabel={wo ? 'Weer wi weesu' : 'Mois précédent'}
@@ -923,6 +924,7 @@ export default function TrackerScreen() {
                   </Pressable>
                   <Pressable
                     style={styles.monthNavBtn}
+                    hitSlop={5}
                     onPress={() => setViewMonth((prev) => new Date(prev.getFullYear(), prev.getMonth() + 1, 1))}
                     accessibilityRole="button"
                     accessibilityLabel={wo ? 'Weer wi ci topp' : 'Mois suivant'}
@@ -966,14 +968,31 @@ export default function TrackerScreen() {
                             isPeriodDay && styles.periodDayCellPeriod,
                           ]}
                           accessibilityRole="button"
+                          accessibilityState={{ selected: isPeriodDay }}
                           accessibilityLabel={
-                            isPeriodDay
-                              ? soft(`Retirer le ${day.getDate()} des jours de règles`)
-                              : isPredictedOvulation
-                                ? `${day.getDate()} : prévision du jour de l'ovulation`
-                                : isFertileDay
-                                  ? `${day.getDate()} : jour prévu dans la fenêtre fertile`
-                                  : soft(`Marquer le ${day.getDate()} comme jour de règles`)
+                            // Mode discret : libellé neutre, rien sur les règles ni la fertilité.
+                            // Chaînes wolof ci-dessous : à valider (localization-cultural-reviewer).
+                            discreteMode
+                              ? isPeriodDay || isPredictedOvulation || isFertileDay
+                                ? wo
+                                  ? `${day.getDate()}, bés bu ñu bind`
+                                  : `${day.getDate()}, jour noté`
+                                : String(day.getDate())
+                              : isPeriodDay
+                                ? wo
+                                  ? `Dindi ${day.getDate()} ci bési règles yi`
+                                  : soft(`Retirer le ${day.getDate()} des jours de règles`)
+                                : isPredictedOvulation
+                                  ? wo
+                                    ? `${day.getDate()} : bés bi ovulation di am, ci prévision`
+                                    : `${day.getDate()} : prévision du jour de l'ovulation`
+                                  : isFertileDay
+                                    ? wo
+                                      ? `${day.getDate()} : bés ci fenêtre fertile bi, ci prévision`
+                                      : `${day.getDate()} : jour prévu dans la fenêtre fertile`
+                                    : wo
+                                      ? `Bind ${day.getDate()} niki bésu règles`
+                                      : soft(`Marquer le ${day.getDate()} comme jour de règles`)
                           }
                         >
                           <Text
@@ -1169,6 +1188,13 @@ export default function TrackerScreen() {
                     key={d.key}
                     onPress={() => handleSelectJournalDate(d.key)}
                     style={[styles.journalDayCell, isSelected && styles.journalDayCellActive]}
+                    accessibilityRole="button"
+                    accessibilityState={{ selected: isSelected }}
+                    accessibilityLabel={
+                      hasLog
+                        ? `${formatDateKeyForA11y(d.key)}, ${wo ? 'am na lu ñu bind' : 'journal rempli'}` // wo : à valider
+                        : formatDateKeyForA11y(d.key)
+                    }
                   >
                     <Text style={[styles.journalDayLabel, isSelected && styles.journalDayLabelActive]}>{d.label}</Text>
                     <Text style={[styles.journalDayNum, isSelected && styles.journalDayNumActive]}>{d.day}</Text>
@@ -1180,14 +1206,14 @@ export default function TrackerScreen() {
             <Text style={styles.dateLabel}>{selectedDateKey}</Text>
 
             <Text style={styles.sectionTitle}>{wo ? 'Sa nekkin' : 'Humeur'}</Text>
-            <View style={styles.moodRow}>
+            <View style={styles.moodRow} accessibilityRole="radiogroup">
               {MOODS.map((m) => (
                 <Pressable
                   key={m.id}
                   onPress={() => setSelectedMood(m.id)}
                   style={[styles.moodBtn, selectedMood === m.id && { borderColor: m.color, backgroundColor: `${m.color}22` }]}
-                  accessibilityRole="button"
-                  accessibilityState={{ selected: selectedMood === m.id }}
+                  accessibilityRole="radio"
+                  accessibilityState={{ checked: selectedMood === m.id }}
                 >
                   <Feather name={m.icon as never} size={16} color={selectedMood === m.id ? m.color : BASE.cocoa} />
                   <Text style={[styles.moodText, selectedMood === m.id && { color: m.color }]}>{wo ? m.labelWo : m.label}</Text>
@@ -1196,12 +1222,14 @@ export default function TrackerScreen() {
             </View>
 
             <Text style={styles.sectionTitle}>{wo ? 'Deret bi' : 'Flux'}</Text>
-            <View style={styles.flowRow}>
+            <View style={styles.flowRow} accessibilityRole="radiogroup">
               {FLOW.map((f) => (
                 <Pressable
                   key={f.value}
                   onPress={() => setSelectedFlow(f.value)}
                   style={[styles.flowBtn, selectedFlow === f.value && styles.flowBtnActive]}
+                  accessibilityRole="radio"
+                  accessibilityState={{ checked: selectedFlow === f.value }}
                 >
                   <Text style={[styles.flowText, selectedFlow === f.value && styles.flowTextActive]}>{wo ? f.wo : f.fr}</Text>
                 </Pressable>
@@ -1284,13 +1312,13 @@ export default function TrackerScreen() {
                 <Text style={styles.changeMethodText}>{wo ? 'Soppi' : 'Changer'}</Text>
               </Pressable>
             </View>
-            <Text style={styles.cardLine}>{wo ? 'Fan yi toppante léegi' : 'Serie actuelle'}: {pillStreak}</Text>
+            <Text style={styles.cardLine}>{wo ? 'Fan yi toppante léegi' : 'Série actuelle'}: {pillStreak}</Text>
 
             <Pressable
               style={styles.todayPill}
               onPress={() => togglePill(toDateKey(today))}
-              accessibilityRole="button"
-              accessibilityState={{ selected: !!cd.pillLogs?.[toDateKey(today)]?.taken }}
+              accessibilityRole="checkbox"
+              accessibilityState={{ checked: !!cd.pillLogs?.[toDateKey(today)]?.taken }}
             >
               <Feather name={cd.pillLogs?.[toDateKey(today)]?.taken ? 'check-circle' : 'circle'} size={20} color={BASE.deepGreen} />
               <Text style={styles.todayPillText}>
@@ -1304,7 +1332,14 @@ export default function TrackerScreen() {
               {weekPills.map((d) => {
                 const taken = cd.pillLogs?.[d.key]?.taken;
                 return (
-                  <Pressable key={d.key} style={styles.weekDay} onPress={() => togglePill(d.key)}>
+                  <Pressable
+                    key={d.key}
+                    style={styles.weekDay}
+                    onPress={() => togglePill(d.key)}
+                    accessibilityRole="checkbox"
+                    accessibilityState={{ checked: !!taken }}
+                    accessibilityLabel={`${formatDateKeyForA11y(d.key)}, ${wo ? 'pilule' : 'pilule prise'}`} // wo : à valider
+                  >
                     <Text style={styles.weekLabel}>{d.label}</Text>
                     <View style={[styles.weekDot, taken && styles.weekDotOn]} />
                     <Text style={styles.weekNum}>{d.day}</Text>
@@ -1415,6 +1450,7 @@ export default function TrackerScreen() {
             <View style={styles.monthPickerHeader}>
               <Pressable
                 style={styles.monthNavBtn}
+                hitSlop={5}
                 onPress={() =>
                   setPeriodPickerMonth(
                     (prev) => new Date(prev.getFullYear(), prev.getMonth() - 1, 1)
@@ -1428,6 +1464,7 @@ export default function TrackerScreen() {
               <Text style={styles.monthPickerTitle}>{formatMonthYear(periodPickerMonth)}</Text>
               <Pressable
                 style={styles.monthNavBtn}
+                hitSlop={5}
                 onPress={() =>
                   setPeriodPickerMonth(
                     (prev) => new Date(prev.getFullYear(), prev.getMonth() + 1, 1)
@@ -1462,6 +1499,9 @@ export default function TrackerScreen() {
                         key={key}
                         style={[styles.periodDayCell, isSelected && styles.periodDayCellSelected]}
                         onPress={() => setPeriodSelectedDateKey(key)}
+                        accessibilityRole="button"
+                        accessibilityState={{ selected: isSelected }}
+                        accessibilityLabel={formatDateKeyForA11y(key)}
                       >
                         <Text style={[styles.periodDayText, isSelected && styles.periodDayTextSelected]}>
                           {day.getDate()}

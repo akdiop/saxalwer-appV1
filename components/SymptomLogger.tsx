@@ -165,9 +165,9 @@ export function SymptomLogger({
             </Text>
             <View style={styles.intensityRow}>
               {([
-                [1, "Léger", "Ndaw"],
-                [2, "Modéré", "Taxaw"],
-                [3, "Intense", "Gatt"],
+                [1, "Léger", "Tuuti"],
+                [2, "Modéré", "Diggante"],
+                [3, "Intense", "Bari lool"],
               ] as const).map(([level, fr, w]) => {
                 const active = intensity === level;
                 return (
@@ -206,7 +206,7 @@ export function SymptomLogger({
         <View style={styles.headerText}>
           <Text style={styles.title}>{dateLabel}</Text>
           {cycleDay ? (
-            <Text style={styles.subtitle}>{wo ? `Fan ${cycleDay} ci cycle bi` : `Jour ${cycleDay} du cycle`}</Text>
+            <Text style={styles.subtitle}>{wo ? `Bés ${cycleDay} ci cycle bi` : `Jour ${cycleDay} du cycle`}</Text>
           ) : null}
         </View>
         <View style={styles.headerSpacer} />

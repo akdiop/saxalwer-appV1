@@ -131,7 +131,15 @@ export default function HamburgerMenu({
 
   return (
     <View style={styles.overlay} pointerEvents="box-none">
-      <Pressable style={styles.backdrop} onPress={onClose} />
+      {/* Fond cliquable pour fermer : hors du parcours du lecteur d'écran
+          (le bouton « Fermer le menu » reste accessible). */}
+      <Pressable
+        style={styles.backdrop}
+        onPress={onClose}
+        accessible={false}
+        importantForAccessibility="no"
+        accessibilityElementsHidden
+      />
       <View style={styles.panel}>
         <View style={styles.menuHeader}>
           <Image
@@ -187,7 +195,9 @@ export default function HamburgerMenu({
 
           {visibleSections.map((section) => (
             <View key={section.title} style={styles.menuSection}>
-              <Text style={styles.menuSectionTitle}>{section.title}</Text>
+              <Text style={styles.menuSectionTitle} accessibilityRole="header">
+                {section.title}
+              </Text>
               <View style={styles.menuCard}>
                 {section.items.map((item, index) => {
                   // Icônes harmonisées (cacao / cuivre en alternance), sauf
@@ -208,6 +218,7 @@ export default function HamburgerMenu({
                       onClose?.();
                       onNavigate?.(item.route);
                     }}
+                    accessibilityRole="button"
                   >
                     <View style={[styles.menuIconWrap, { backgroundColor: isUrgent ? '#FBE9E7' : warm ? SW.iconWarmBg : SW.iconBg }]}>
                       {icon}

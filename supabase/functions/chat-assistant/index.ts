@@ -523,7 +523,10 @@ Deno.serve(async (request) => {
                 }
               }
             }
-            const { reply, outcome } = replyFromModelContent(content, articleIds, replyLanguage(payload));
+            const { reply: modelReply, outcome } = replyFromModelContent(content, articleIds, replyLanguage(payload));
+            // fallback: true signale au client une réponse de repli (JSON du
+            // modèle inexploitable) : il bascule alors sur son triage local.
+            const reply = outcome === 'parsed' ? modelReply : { ...modelReply, fallback: true };
             send({ type: 'done', reply });
             logEvent({
               evt: 'ok_stream',
@@ -565,7 +568,10 @@ Deno.serve(async (request) => {
       choices?: { message?: { content?: unknown } }[];
     };
     const content = result.choices?.[0]?.message?.content;
-    const { reply, outcome } = replyFromModelContent(content, articleIds, replyLanguage(payload));
+    const { reply: modelReply, outcome } = replyFromModelContent(content, articleIds, replyLanguage(payload));
+    // fallback: true signale au client une réponse de repli (JSON du
+    // modèle inexploitable) : il bascule alors sur son triage local.
+    const reply = outcome === 'parsed' ? modelReply : { ...modelReply, fallback: true };
 
     logEvent({
       evt: 'ok',

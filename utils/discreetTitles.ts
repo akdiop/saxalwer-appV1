@@ -1,3 +1,12 @@
+// Libellés sans sujet de santé, affichés tels quels en mode discret.
+const NEUTRAL_TITLES = new Set(['Toutes', 'Tous', 'Yépp', 'Bien-être', 'Savoirs traditionnels']);
+
+function stableHash(text: string): number {
+  let h = 0;
+  for (let i = 0; i < text.length; i += 1) h = (h * 31 + text.charCodeAt(i)) >>> 0;
+  return h;
+}
+
 export function getDiscreetTitle(title: string, discreteMode?: boolean): string {
   if (discreteMode) {
     const discreteTitles: Record<string, string> = {
@@ -14,7 +23,12 @@ export function getDiscreetTitle(title: string, discreteMode?: boolean): string 
       'Ngir yaw': 'Guide personnel',
       'Yépp': 'Tous les guides',
     };
-    return discreteTitles[title] || title;
+    if (discreteTitles[title]) return discreteTitles[title];
+    // Titres neutres gardés tels quels ; tout autre libellé (catégories,
+    // situations de vie, en FR comme en WO) devient un « Guide n » stable,
+    // pour qu'aucun sujet de santé intime ne se lise par-dessus l'épaule.
+    if (NEUTRAL_TITLES.has(title)) return title;
+    return `Guide ${10 + (stableHash(title) % 990)}`;
   }
   return title;
 }

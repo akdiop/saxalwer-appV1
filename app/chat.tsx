@@ -6,7 +6,6 @@ import { speak as speakFluent, stopSpeech } from '../utils/speech';
 import { detectSmallTalk, smallTalkReply } from '../utils/smallTalk';
 import { resolveTurnWo } from '../supabase/functions/_shared/messageLanguage';
 import { accentSafe } from '../utils/accentRegex';
-import { hasUrgentSignal } from '../utils/urgentSignal';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
     Animated,
@@ -31,6 +30,16 @@ import UrgencyBadge from '../components/UrgencyBadge';
 import type { UrgencyLevel } from '../constants/urgency';
 import { confirmAction, notify } from '../utils/confirm';
 import { secureStorage } from '../utils/secureStorage';
+import { CHAT_HISTORY_KEY } from '../constants/storageKeys';
+import {
+  declaredMinorAge,
+  detectCrisisIntent,
+  flowUrgency,
+  hasUrgentSignal,
+  localUrgencyFloor,
+  maxUrgency,
+  type CrisisKind,
+} from '../utils/crisis';
 import {
     useApp,
     type GoalId,
@@ -59,6 +68,7 @@ import {
 } from '../lib/datalab';
 import { downloadConsultationFiche } from '../utils/consultationFicheExport';
 import { transcribeAudio } from '../utils/transcribeAudio';
+import { canUseRemoteAi, isMinorAgeRange, isRemoteAiBlockedForMinor } from '../utils/remoteAiPolicy';
 import {
     detectSensitiveChatIntent,
     getSensitiveChatFollowUpOptions,
@@ -66,6 +76,7 @@ import {
     getSensitiveLocationTags,
 } from '../utils/sensitiveOrientation';
 import ScreenHeader from '../components/ScreenHeader';
+import { useLeaveScreen } from '../components/BackButton';
 
 const QUICK_ACTIONS: {
   route: string;
@@ -93,7 +104,6 @@ const QUICK_ACTIONS: {
   },
 ];
 
-const CHAT_HISTORY_KEY = 'saxalwer_chat_history';
 const CHAT_HISTORY_MAX_MESSAGES = 60;
 
 const C = {
@@ -137,6 +147,27 @@ type Message = {
   consultationFiche?: { symptomsCount: number; questionsCount: number };
   /** Origine de la réponse, pour la mesure d'usage (jamais le contenu). */
   engine?: 'generative' | 'rules';
+  /**
+   * Échange de crise traité sur le téléphone : jamais renvoyé à l'assistante
+   * distante, même dans l'historique des tours suivants (AI-02).
+   */
+  localOnly?: boolean;
+};
+
+// Remplace un échange de crise dans l'historique envoyé à l'assistante.
+const LOCAL_ONLY_PLACEHOLDER = {
+  fr: '[échange confidentiel traité localement]',
+  // Wolof à valider par une locutrice.
+  wo: '[waxtaan bu sutura, ñu ko def ci telefon bi rekk]',
+};
+
+// Une ligne de soutien ajoutée à l'orientation médicale quand un message
+// décrit à la fois une urgence médicale et des violences (AI-07) : la prise
+// en charge médicale passe d'abord.
+const VIOLENCE_SUPPORT_LINE = {
+  fr: "Si quelqu'un te fait du mal, tu as le droit d'être protégée : en danger immédiat, appelle le 17 (police). Je peux aussi t'aider à trouver un lieu d'écoute.",
+  // Wolof à valider par une locutrice.
+  wo: 'Su fekkee kenn dafa lay def lu bon, am nga yelleef ci ñu aar la : su am risku bu tar léegi, woo 17 (alkaati). Man naa la dimbali itam gis fu ñu lay déglu.',
 };
 
 // Catégorie générique d'échec (catalogue chat_error : « code générique
@@ -181,6 +212,12 @@ type SymptomFlow = {
   pathologyId: number;
   /** Pathologie plus grave à utiliser quand severePattern matche (même rubrique). */
   severePathologyId: number;
+  /**
+   * Signes d'alerte (« oui » aux questions d'alerte du déclencheur) : le palier
+   * monte à urgencyIfYes de la pathologie (MED-03), au lieu de rester plafonné
+   * à baseUrgency.
+   */
+  redFlagPattern?: RegExp;
 };
 
 /** Frontières de mot compatibles avec les accents pour tous les motifs d'un flux. */
@@ -425,120 +462,6 @@ const SENEGAL_EMERGENCY = {
   samu: '1515',
   police: '17',
   pompiers: '18',
-};
-
-// Détection de crise en tête du pipeline : idées suicidaires et violences
-// basées sur le genre ne passent ni par le triage ni par l'assistante distante.
-type CrisisKind = 'suicide' | 'violence' | 'ambiguous';
-
-// ⚠️ SÛRETÉ : un signal manqué (suicide/VBG) est bien plus grave qu'un faux
-// positif (qui ne fait qu'afficher un message de soutien). On privilégie donc
-// délibérément la SENSIBILITÉ (couvrir large, tournures indirectes, wolof) à la
-// précision, et on N'AJOUTE PAS de suppression par négation.
-// ⚠️ LEXIQUE WOLOF À FAIRE VALIDER par une locutrice native / experte SSR avant
-// production : une traduction approximative peut créer des faux négatifs.
-//
-// Le texte est normalisé (minuscules, accents retirés) avant le test, pour
-// que « bëgg naa dee » et « begg naa dee » (tapé sans accent, cas courant sur
-// clavier basique) soient détectés de façon identique — les motifs ci-dessous
-// sont donc écrits sans accent.
-function normalizeCrisisText(value: string): string {
-  return value
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '');
-}
-
-const SUICIDE_ALTERNATIVES = [
-  'suicid\\w*',
-  'me\\s*suicider',
-  'me\\s*tuer',
-  'me\\s*faire\\s*du\\s*mal',
-  // "plus/pas envie de vivre", en tolérant quelques mots insérés
-  // ("je n'ai plus tellement envie de vivre").
-  '(?:plus|pu|pas)(?:\\s+\\w+){0,3}\\s*envie\\s*de\\s*vivre',
-  'envie\\s*de\\s*mourir',
-  'veux\\s*mourir',
-  '(?:veux|voudrais)\\s*plus\\s*(?:vivre|etre\\s*la|me\\s*reveiller)',
-  '(?:envie\\s*de|pense[r]?\\s*a)\\s*disparaitre',
-  'plus\\s*rien\\s*n\'?a\\s*(?:de\\s*sens|d\'?importance)',
-  '(?:ca|ce)\\s*serait\\s*plus\\s*simple\\s*si.{0,20}plus\\s*la\\b',
-  'en\\s*finir',
-  'mettre\\s*fin\\s*a\\s*(?:ma\\s*vie|mes\\s*jours)',
-  'idees?\\s*noires?',
-  'me\\s*supprimer',
-  '(?:j\'?en\\s*)?peux\\s*plus',
-  'bout\\s*de\\s*(?:nerfs?|forces?|rouleau)',
-  'plus\\s*la\\s*force',
-  'que\\s*ca\\s*(?:s\'?arrete|finisse)',
-  'la\\s*vie\\s*ne\\s*(?:vaut|sert)',
-  // Wolof
-  'begg(?:uma|u\\s*ma)?\\s*dund',
-  'begg\\s*naa\\s*dee',
-].join('|');
-
-const VIOLENCE_ALTERNATIVES = [
-  'viole?es?',
-  'm\'?a\\s*violee?',
-  'me\\s*viole',
-  'agressee?',
-  'agression',
-  'excision',
-  'mutilation\\s*genitale',
-  'mgf',
-  'mariage\\s*forcee?',
-  'il\\s*(?:me|m\'?)\\s*(?:frappe|bat|tape|force|oblige|maltraite|fait\\s*mal)',
-  'on\\s*m\'?a\\s*forcee?',
-  'me\\s*bat\\b',
-  'me\\s*frappe',
-  // Formes sans "il" — importantes pour la coercition conjugale/reproductive
-  // ("mon mari me force à...") qui n'utilise pas forcément ce pronom.
-  'me\\s*force\\b',
-  'me\\s*tape\\b',
-  'm\'?oblige\\b',
-  'tabassee?',
-  'battue?',
-  'coups?\\b',
-  'maltrait\\w*',
-  'abusee?\\s*sexuel',
-  'violences?',
-  'victime',
-  // Peur d'un proche : pas seulement le conjoint.
-  'peur\\s*de\\s*(?:mon|ma)\\s*(?:mari|jekker|conjoint|pere|frere|belle[\\s-]famille|belle[\\s-]mere|beau[\\s-]pere)',
-  // Coercition reproductive : empêcher/forcer sur la contraception ou une grossesse.
-  '(?:refuse|veut\\s*pas|empeche\\w*|interdit\\w*).{0,20}(?:contraception|pilule|preservatif|me\\s*protege)',
-  'cache\\w*\\s*mes\\s*pilules?',
-  // Contrôle coercitif / menaces, sans coup nécessairement.
-  'controle\\s*tout\\s*ce\\s*que\\s*je\\s*fais',
-  'ai\\s*pas\\s*le\\s*droit\\s*de\\s*sortir',
-  'menace\\s*de\\s*me\\s*quitter',
-  'me\\s*surveille',
-  // Wolof
-  'jekker.{0,25}door',
-  'danu\\s*ma\\s*door',
-].join('|');
-
-// Appels à l'aide très courts (« SOS », « aidez-moi ») : réponse orientée
-// sécurité. Ancré ^…$ pour ignorer « aide-moi à comprendre ».
-const BARE_SOS_PATTERN =
-  /^[\s!.?]*(?:sos|aidez[\s-]?moi|aide[\s-]?moi|au\s*secours|help|ndimbal(?:\s*ma)?)[\s!.?]*$/i;
-
-const CRISIS_PATTERNS: { kind: CrisisKind; pattern: RegExp }[] = [
-  { kind: 'suicide', pattern: new RegExp(`\\b(?:${SUICIDE_ALTERNATIVES})\\b`, 'i') },
-  { kind: 'violence', pattern: new RegExp(`\\b(?:${VIOLENCE_ALTERNATIVES})\\b`, 'i') },
-];
-
-const detectCrisisIntent = (text: string): CrisisKind | null => {
-  const normalized = normalizeCrisisText(text);
-  for (const { kind, pattern } of CRISIS_PATTERNS) {
-    if (pattern.test(normalized)) {
-      return kind;
-    }
-  }
-  if (BARE_SOS_PATTERN.test(text.trim())) {
-    return 'ambiguous';
-  }
-  return null;
 };
 
 const CRISIS_MESSAGES: Record<CrisisKind, { fr: string; wo: string }> = {
@@ -836,6 +759,8 @@ const SYMPTOM_FLOWS: SymptomFlow[] = withAccentSafeBoundaries([
       ],
     ],
     severePattern: /\b(poitrine|essoufflement|jambe|gonflement)\b|non\s*protégé|sans\s*protection/i,
+    // Signes thromboemboliques sous contraception : urgence, pas « prioritaire ».
+    redFlagPattern: /\b(poitrine|essoufflement|jambe|gonflement|souffle|d[eë]nn|t[aà]nk)\b/i,
     articleIds: [1, 17],
     locationTags: ['Planning familial', 'Gynecologie'],
     pathologyId: 21,
@@ -1335,21 +1260,6 @@ function detectLocationTags(text: string): string[] | null {
     }
   }
   return null;
-}
-
-
-// Le triage local reste le plancher de sévérité : la synthèse rédigée par
-// l'assistant peut relever le palier, jamais l'abaisser.
-const URGENCY_RANK: Record<UrgencyLevel, number> = {
-  information: 0,
-  prevention: 1,
-  consultation: 2,
-  prioritaire: 3,
-  urgence: 4,
-};
-
-function maxUrgency(a: UrgencyLevel, b: UrgencyLevel): UrgencyLevel {
-  return URGENCY_RANK[a] >= URGENCY_RANK[b] ? a : b;
 }
 
 function buildGlossaryCandidates(text: string) {
@@ -1909,6 +1819,7 @@ function VoiceMessagePlayer({
 
 export default function ChatScreen() {
   const router = useRouter();
+  const leaveScreen = useLeaveScreen();
   const {
     language,
     oralMode,
@@ -1921,8 +1832,12 @@ export default function ChatScreen() {
     selectedGoals,
     lifeSituation,
     sensitiveOrientation,
+    selectedAge,
   } = useApp();
   const wo = language === 'wo';
+  // Profil 15-17 ans : pas d'IA distante (utils/remoteAiPolicy.ts).
+  const profileAgeRange = personalization?.ageRange ?? selectedAge ?? null;
+  const minorProfile = isMinorAgeRange(profileAgeRange);
   const keyboardOpen = useWebKeyboardOpen();
   const { declaredSymptoms, addDeclaredSymptom, savedQuestions, addQuestion } = useActionTracking();
   const lifeStage = inferLifeStage(personalization, lifeSituation, selectedGoals);
@@ -2347,11 +2262,36 @@ export default function ChatScreen() {
       // basées sur le genre passent avant tout (urgence, questionnaire, sujet
       // en cours) et ne partent jamais vers l'assistante distante.
       const crisis = detectCrisisIntent(userText);
+      if (crisis === 'violence' && hasUrgentSignal(userText)) {
+        // Urgence médicale ET violences : l'orientation médicale passe
+        // d'abord, avec une ligne de soutien (AI-07).
+        symptomFlowRef.current = null;
+        pendingSwitchRef.current = null;
+        pendingTopicRef.current = null;
+        return {
+          id: `bot-${Date.now()}`,
+          role: 'bot',
+          text: adaptText(
+            `${
+              wo
+                ? 'Li ngay wax dafay wone ne dafa wara jëfandikoo jàppale bu gaaw. Demal léegi ci urgences yi gën a jege walla woo SAMU 1515.'
+                : 'Ce que tu décris demande une aide médicale rapide. Va maintenant aux urgences les plus proches ou appelle le SAMU au 1515.'
+            }\n\n${wo ? VIOLENCE_SUPPORT_LINE.wo : VIOLENCE_SUPPORT_LINE.fr}`,
+            { topic: 'orientation', severity: 'urgence', skipPreamble: true }
+          ),
+          referToProfessional: true,
+          urgencyLevel: 'urgence',
+          showLocation: true,
+          locationTags: resolvedLocationTags(['Urgences', 'Gynecologie']),
+          localOnly: true,
+        };
+      }
       if (crisis) {
         symptomFlowRef.current = null;
         pendingSwitchRef.current = null;
         pendingTopicRef.current = null;
         return {
+          localOnly: true,
           id: `bot-${Date.now()}`,
           role: 'bot',
           text: adaptText(wo ? CRISIS_MESSAGES[crisis].wo : CRISIS_MESSAGES[crisis].fr, {
@@ -2647,7 +2587,10 @@ export default function ChatScreen() {
         const completeAnswers = answers.filter((answer): answer is string => answer !== null);
         const severe = isSevere(completeAnswers, flow);
         const matchedPathology = getMatchedPathology(flow, severe);
-        const urgencyLevel = matchedPathology?.baseUrgency ?? 'information';
+        const urgencyLevel = flowUrgency(
+          matchedPathology,
+          Boolean(flow.redFlagPattern?.test(completeAnswers.join(' ')))
+        );
         const explanation = buildExplanationText(matchedPathology, urgencyLevel, wo);
         const articles = ARTICLES.filter((article) => flow.articleIds.includes(article.id)).slice(0, 2);
 
@@ -3060,13 +3003,68 @@ export default function ChatScreen() {
     ]
   );
 
+  // Le prénom (accueil, réponses de politesse) ne part jamais vers le
+  // fournisseur d'IA : il est remplacé par un jeton neutre dans l'historique.
+  const neutralizeFirstName = useCallback(
+    (text: string) => {
+      const firstName = getFirstName();
+      if (firstName.length < 2) return text;
+      const escaped = firstName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return text.replace(
+        new RegExp(`(^|[^A-Za-zÀ-ÖØ-öø-ÿ])${escaped}(?=$|[^A-Za-zÀ-ÖØ-öø-ÿ])`, 'gi'),
+        '$1[prénom]'
+      );
+    },
+    [getFirstName]
+  );
+
+  // Âge < 18 ans déclaré dans le message en cours ou un message précédent.
+  const conversationDeclaresMinor = useCallback(
+    (currentUserText: string) =>
+      declaredMinorAge(currentUserText) ||
+      messagesRef.current.some(
+        (message) => message.role === 'user' && declaredMinorAge(message.text ?? '')
+      ),
+    []
+  );
+
+  // Âge déclaré < 18 ans dans la conversation : mode adolescente imposé à
+  // l'assistante, quel que soit le profil (AI-08).
+  const assistantLifeStage = useCallback(
+    (currentUserText: string) =>
+      conversationDeclaresMinor(currentUserText) ? ('adolescent' as const) : lifeStage,
+    [conversationDeclaresMinor, lifeStage]
+  );
+
+  // Seule porte vers l'assistant distant : accord donné et pas de mineure
+  // (profil 15-17 ans ou âge < 18 déclaré). Sinon, moteur local et fiches.
+  const remoteAiAllowed = useCallback(
+    (currentUserText: string) =>
+      canUseRemoteAi({
+        ageRange: profileAgeRange,
+        declaredMinor: conversationDeclaresMinor(currentUserText),
+        aiConsent,
+      }),
+    [aiConsent, conversationDeclaresMinor, profileAgeRange]
+  );
+
   const buildRecentMessagesForAssistant = useCallback(
     (currentUserText: string, imageUri?: string) => {
       const recentMessages: { role: 'user' | 'assistant'; text: string }[] = messagesRef.current
+        // L'accueil, construit localement, contient le prénom : jamais envoyé.
+        .filter((message) => message.id !== 'welcome')
         .slice(-11)
         .map((message) => {
           const role: 'user' | 'assistant' =
             message.role === 'bot' ? 'assistant' : 'user';
+
+          // Crise traitée en local : son contenu ne part jamais (AI-02).
+          if (
+            message.localOnly ||
+            (message.role === 'user' && detectCrisisIntent(message.text ?? ''))
+          ) {
+            return { role, text: wo ? LOCAL_ONLY_PLACEHOLDER.wo : LOCAL_ONLY_PLACEHOLDER.fr };
+          }
 
           if (message.audioUri) {
             return {
@@ -3087,7 +3085,17 @@ export default function ChatScreen() {
             text: message.text,
           };
         })
-        .filter((message) => message.text.trim().length > 0);
+        .map((message) => ({ ...message, text: neutralizeFirstName(message.text) }))
+        .filter((message) => message.text.trim().length > 0)
+        // Une crise = deux tours (message + réponse) : un seul marqueur suffit.
+        .filter(
+          (message, index, list) =>
+            index === 0 ||
+            !(
+              message.text === list[index - 1].text &&
+              (message.text === LOCAL_ONLY_PLACEHOLDER.fr || message.text === LOCAL_ONLY_PLACEHOLDER.wo)
+            )
+        );
 
       recentMessages.push({
         role: 'user',
@@ -3098,7 +3106,7 @@ export default function ChatScreen() {
 
       return recentMessages.slice(-12);
     },
-    [wo]
+    [neutralizeFirstName, wo]
   );
 
   const buildGenerativeMessage = useCallback(
@@ -3109,8 +3117,9 @@ export default function ChatScreen() {
       overrideWo: boolean = wo
     ): Message => {
       // cf. generateLocalResponse : langue détectée du message plutôt que le
-      // réglage global.
-      const wo = overrideWo;
+      // réglage global. Si le serveur indique la langue de sa réponse, elle
+      // prime ('en' : suffixe et puces en français, l'app n'a pas d'anglais).
+      const wo = reply.replyLanguage ? reply.replyLanguage === 'wo' : overrideWo;
       const matchedArticles = reply.articleIds
         .map((id) => ARTICLES.find((article) => article.id === id))
         .filter((article): article is Article => Boolean(article));
@@ -3171,6 +3180,7 @@ export default function ChatScreen() {
         followUpOptions,
         sources: reply.sources && reply.sources.length > 0 ? reply.sources : undefined,
         engine: 'generative',
+        ...(reply.replyLanguage ? { lang: wo ? 'wo' : 'fr' } : {}),
       };
     },
     [lifeStage, personalization, sensitiveOrientation, wo]
@@ -3183,12 +3193,15 @@ export default function ChatScreen() {
       imageUri?: string,
       overrideWo: boolean = wo
     ): Promise<ChatAssistantReply | null> => {
+      // Sans accord explicite pour l'assistant, ou pour une mineure, rien ne
+      // part vers le serveur.
+      if (!remoteAiAllowed(messageText)) return null;
       try {
         const reply = await requestChatAssistantReply({
           message: messageText,
           language: overrideWo ? 'wo' : 'fr',
           register: chatRegister,
-          lifeStage,
+          lifeStage: assistantLifeStage(messageText),
           discreteMode,
           recentMessages: buildRecentMessagesForAssistant(messageText, imageUri),
           articleCandidates,
@@ -3214,11 +3227,12 @@ export default function ChatScreen() {
       }
     },
     [
+      assistantLifeStage,
       buildRecentMessagesForAssistant,
       chatRegister,
       discreteMode,
-      lifeStage,
       personalization,
+      remoteAiAllowed,
       wo,
     ]
   );
@@ -3233,13 +3247,14 @@ export default function ChatScreen() {
       onDelta: (text: string) => void,
       overrideWo: boolean = wo
     ): Promise<ChatAssistantReply | null> => {
+      if (!remoteAiAllowed(messageText)) return null;
       try {
         return await streamChatAssistantReply(
           {
             message: messageText,
             language: overrideWo ? 'wo' : 'fr',
             register: chatRegister,
-            lifeStage,
+            lifeStage: assistantLifeStage(messageText),
             discreteMode,
             recentMessages: buildRecentMessagesForAssistant(messageText, imageUri),
             articleCandidates,
@@ -3254,11 +3269,12 @@ export default function ChatScreen() {
       }
     },
     [
+      assistantLifeStage,
       buildRecentMessagesForAssistant,
       chatRegister,
       discreteMode,
-      lifeStage,
       personalization,
+      remoteAiAllowed,
       wo,
     ]
   );
@@ -3334,7 +3350,10 @@ export default function ChatScreen() {
         const completeAnswers = updatedAnswers.filter((answer): answer is string => answer !== null);
         const severe = isSevere(completeAnswers, activeFlow.flow);
         const matchedPathology = getMatchedPathology(activeFlow.flow, severe);
-        const floorUrgency = matchedPathology?.baseUrgency ?? 'information';
+        const floorUrgency = flowUrgency(
+          matchedPathology,
+          Boolean(activeFlow.flow.redFlagPattern?.test(completeAnswers.join(' ')))
+        );
         const flowArticles = ARTICLES.filter((article) =>
           activeFlow.flow.articleIds.includes(article.id)
         );
@@ -3364,7 +3383,10 @@ export default function ChatScreen() {
             label: wo ? activeFlow.flow.labelWo : activeFlow.flow.labelFr,
             qa: questions.map((question, index) => ({ question, answer: updatedAnswers[index] ?? '' })),
           });
-          const flooredSeverity = maxUrgency(floorUrgency, reply.severity);
+          const flooredSeverity = maxUrgency(
+            maxUrgency(floorUrgency, localUrgencyFloor(userText)),
+            reply.severity
+          );
           const needsReferral =
             flooredSeverity === 'consultation' ||
             flooredSeverity === 'prioritaire' ||
@@ -3403,7 +3425,14 @@ export default function ChatScreen() {
           (await tryAssistantReply(userText, fallbackArticles, imageUri, wo))
         : await tryAssistantReply(userText, fallbackArticles, imageUri, wo);
       if (reply) {
-        return buildGenerativeMessage(reply, fallbackArticles, fallbackLocationTags, wo);
+        // Plancher local : la gravité détectée sur le texte de l'utilisatrice
+        // ne peut pas être abaissée par l'assistante.
+        return buildGenerativeMessage(
+          { ...reply, severity: maxUrgency(localUrgencyFloor(userText), reply.severity) },
+          fallbackArticles,
+          fallbackLocationTags,
+          wo
+        );
       }
 
       return generateLocalResponse(userText, imageUri, wo);
@@ -3462,7 +3491,9 @@ export default function ChatScreen() {
           };
 
           const rawBotMessage = await generateResponse(text, imageUri, onDelta, turnWo);
-          const botMessage = relabelMessageForLanguage(rawBotMessage, turnWo, wo);
+          // Langue annoncée par le serveur (buildGenerativeMessage), sinon celle du tour.
+          const replyWo = rawBotMessage.lang ? rawBotMessage.lang === 'wo' : turnWo;
+          const botMessage = relabelMessageForLanguage(rawBotMessage, replyWo, wo);
           setPendingBotSpeechId(botMessage.id);
           const engine = botMessage.engine ?? 'rules';
           trackEvent(
@@ -3642,11 +3673,19 @@ export default function ChatScreen() {
         setIsTyping(true);
 
         // Le vocal transcrit suit le pipeline normal ; une fiche écrite est proposée.
+        // Transcription distante (Whisper) seulement si l'IA distante est permise.
+        const minorBlocked = isRemoteAiBlockedForMinor({
+          ageRange: profileAgeRange,
+          declaredMinor: conversationDeclaresMinor(''),
+        });
+        const transcriptionAllowed = remoteAiAllowed('');
         void (async () => {
           // Langue de la conversation d'abord : forcer le français sur un
           // vocal en wolof (app réglée en français) déforme la transcription.
           const voiceWo = conversationLanguage(messagesRef.current) ?? wo;
-          const transcription = await transcribeAudio(uri, voiceWo ? 'wo' : 'fr');
+          const transcription = transcriptionAllowed
+            ? await transcribeAudio(uri, voiceWo ? 'wo' : 'fr')
+            : null;
 
           if (transcription) {
             setMessages((prev) =>
@@ -3670,7 +3709,7 @@ export default function ChatScreen() {
                   ...(rawBotMessage.followUpOptions ?? []),
                 ].slice(0, 4),
               },
-              turnWo,
+              rawBotMessage.lang ? rawBotMessage.lang === 'wo' : turnWo,
               wo
             );
             setPendingBotSpeechId(withSheetOption.id);
@@ -3684,9 +3723,14 @@ export default function ChatScreen() {
             role: 'bot',
             text: buildAdaptiveText(
               {
-                text: wo
-                  ? 'Jot naa sa bataaxalu kàddu, waaye mënuma ko bind (réseau bi). Mën nga bind sa laaj walla jéemaat.'
-                  : "J'ai bien reçu ton message vocal mais je n'ai pas pu le transcrire (réseau). Tu peux écrire ta question ou réessayer.",
+                text: minorBlocked
+                  ? wo
+                    ? // Wolof à valider.
+                      'Jot naa sa bataaxalu kàddu. Ndaw yu amagul 18 at, bataaxalu kàddu yi duñu leen bind fii. Bindal sa laaj, app bi dina la tontu.'
+                    : "J'ai bien reçu ton message vocal. Pour les moins de 18 ans, les messages vocaux ne sont pas transcrits ici. Écris ta question, l'application te répondra."
+                  : wo
+                    ? 'Jot naa sa bataaxalu kàddu, waaye mënuma ko bind (réseau bi). Mën nga bind sa laaj walla jéemaat.'
+                    : "J'ai bien reçu ton message vocal mais je n'ai pas pu le transcrire (réseau). Tu peux écrire ta question ou réessayer.",
                 topic: 'fallback',
               },
               personalization,
@@ -3710,10 +3754,13 @@ export default function ChatScreen() {
       notify('Audio', wo ? 'Am na jafe-jafe ci dencal kàddu gi.' : "Problème avec l'enregistrement.");
     }
   }, [
+    conversationDeclaresMinor,
     generateResponse,
     lifeStage,
     personalization,
+    profileAgeRange,
     recordDuration,
+    remoteAiAllowed,
     sensitiveOrientation,
     wo,
   ]);
@@ -3788,7 +3835,7 @@ export default function ChatScreen() {
         visible={aiConsent === false}
         transparent
         animationType="fade"
-        onRequestClose={() => router.back()}
+        onRequestClose={leaveScreen}
       >
         <View style={styles.consentBackdrop}>
           <View style={styles.consentCard}>
@@ -3799,16 +3846,21 @@ export default function ChatScreen() {
               {wo ? 'Laata ngay tàmbali' : 'Avant de commencer'}
             </Text>
             <Text style={styles.consentBody}>
-              {wo
-                ? "Ngir tontu la, sunuy serveur dañuy yónne Gemini, IA bu Google : sa laaj, waxtaan yi mujj (ak say tontu ci laaj yi assistant bi la laaj ci say màndarga) ak fan nga tollu ci sa dund (misaal ëmb, contraception, ménopause), ngir tontu bi dëppoo ak yaw. Sa journal, sa topp weer, sa profil bu mat ak laaj yu nëbbu yi, duñu leen yónne. Bataaxalu kàddu yi, Whisper (OpenAI) moo leen di bind. Prestataire yooyu, ci biti Senegaal lañu nekk. Bul bind sa tur, sa adres walla sa nimero. Assistant bi day jox xibaar rekk, du def diagnostic mukk, te du wuutu ab liggéeykatu wér-gu-yaram."
-                : "Pour te répondre, nos serveurs envoient à Gemini, l'intelligence artificielle de Google : ta question, les derniers échanges (y compris tes réponses aux questions de l'assistant sur tes symptômes) et ton étape de vie (par exemple grossesse, contraception, ménopause), pour adapter la réponse. Ton journal, ton suivi de cycle, ton profil détaillé et le questionnaire d'orientation sensible ne sont pas envoyés. Les messages vocaux sont transcrits par Whisper (OpenAI). Ces prestataires sont situés hors du Sénégal. N'écris pas ton nom, ton adresse ou ton numéro. L'assistant donne des informations, jamais un diagnostic, et ne remplace pas une professionnelle de santé."}
+              {minorProfile
+                ? wo
+                  ? // Wolof à valider.
+                    "Ndaw yu amagul 18 at, tontu yi ci app bi rekk lañuy jóge : say laaj duñu leen yónnee benn IA bu bitti. Assistant bi dafay jox xibaar rekk, du diagnostic, te du wuutu benn doktoor."
+                  : "Pour les moins de 18 ans, les réponses viennent uniquement de l'application : tes questions ne sont envoyées à aucune intelligence artificielle externe. L'assistant donne des informations, jamais un diagnostic, et ne remplace pas une professionnelle de santé."
+                : wo
+                ? "Ci jamono ji ñuy seetlu app bi, say laaj dañu leen di yónnee benn prestataire IA bu bitti : Gemini, IA bu Google. Sunu serveur dafay yónnee : sa laaj, waxtaan yi mujj (ak say tontu ci laaj yi assistant bi la laaj ci say metit) ak fan nga tollu ci sa dund (misaal biir, contraception, ménopause), ngir jubluji tontu bi. Sa journal, sa topp weer, sa profil bu mat ak laaj yu nëbbu yi duñu leen yónnee. Bataaxal yu baat yi, Whisper bu OpenAI moo leen di bind. Prestataire yooyu nekkuñu ci Senegaal. Google mën na jëfandikoo li mu jot ngir gën a defar ay modelam : moo tax, bul bind sa tur, sa nimero walla benn xibaar bu mën a tax ñu xàmme la. Assistant bi dafay jox xibaar rekk, du diagnostic, te du wuutu benn doktoor."
+                : "Pendant la phase de test, tes questions sont envoyées à un fournisseur d'intelligence artificielle externe : Gemini, de Google. Nos serveurs lui envoient ta question, les derniers échanges (y compris tes réponses aux questions de l'assistant sur tes symptômes) et ton étape de vie (par exemple grossesse, contraception, ménopause), pour adapter la réponse. Ton journal, ton suivi de cycle, ton profil détaillé et le questionnaire d'orientation sensible ne sont pas envoyés. Les messages vocaux sont transcrits par Whisper (OpenAI). Ces prestataires sont situés hors du Sénégal. Google peut utiliser ces données pour améliorer ses modèles : n'écris donc ni ton nom, ni ton numéro, ni aucun détail permettant de t'identifier. L'assistant donne des informations, jamais un diagnostic, et ne remplace pas une professionnelle de santé."}
             </Text>
             <Pressable style={styles.consentAccept} onPress={acceptAiConsent} accessibilityRole="button">
               <Text style={styles.consentAcceptText}>
                 {wo ? 'Nangu naa, nu wéy' : "J'accepte, continuer"}
               </Text>
             </Pressable>
-            <Pressable style={styles.consentDecline} onPress={() => router.back()} accessibilityRole="button">
+            <Pressable style={styles.consentDecline} onPress={leaveScreen} accessibilityRole="button">
               <Text style={styles.consentDeclineText}>{wo ? 'Nanguwuma, dellu' : 'Je refuse, retour'}</Text>
             </Pressable>
           </View>
@@ -4101,6 +4153,10 @@ export default function ChatScreen() {
                           key={article.id}
                           onPress={() => router.push(`/bibliotheque/${article.id}` as never)}
                           style={styles.articleCard}
+                          accessibilityRole="link"
+                          accessibilityLabel={
+                            wo ? `Jàng article bi : ${article.titleWo}` : `Lire l'article : ${article.title}`
+                          }
                         >
                           <View style={styles.articleIconWrap}>
                             <Ionicons name="book-outline" size={15} color={C.deepGreen} />
@@ -4125,6 +4181,10 @@ export default function ChatScreen() {
                           key={`${message.id}-src-${index}`}
                           onPress={() => Linking.openURL(source.url).catch(() => {})}
                           style={styles.sourceRow}
+                          accessibilityRole="link"
+                          accessibilityLabel={
+                            wo ? `Ubbi fu ko jële : ${source.title}` : `Ouvrir la source : ${source.title}`
+                          }
                         >
                           <Ionicons name="link-outline" size={13} color={C.copper} />
                           <Text style={styles.sourceText} numberOfLines={1}>
@@ -4149,8 +4209,15 @@ export default function ChatScreen() {
                         accessibilityRole="button"
                       >
                         <Ionicons name="location-outline" size={16} color={C.deepGreen} />
+                        {/* Prioritaire : on insiste sur la rapidité. Wolof prioritaire à valider. */}
                         <Text style={styles.locationAskText}>
-                          {msgWo ? 'Bëgg nga gis bérébi faju yi la jege ?' : 'Voir des centres proches ?'}
+                          {message.urgencyLevel === 'prioritaire'
+                            ? msgWo
+                              ? 'Xool ay centre (ngir dem fa gaaw)'
+                              : 'Voir des centres (à consulter rapidement)'
+                            : msgWo
+                              ? 'Bëgg nga gis bérébi faju yi la jege ?'
+                              : 'Voir des centres proches ?'}
                         </Text>
                       </Pressable>
                     )
@@ -4167,6 +4234,8 @@ export default function ChatScreen() {
                               : handleSend(wo ? option.wo : option.fr)
                           }
                           style={styles.followUpChip}
+                          accessibilityRole={option.route ? 'link' : 'button'}
+                          accessibilityLabel={wo ? option.wo : option.fr}
                         >
                           <View style={styles.followUpDot} />
                           <Text style={styles.followUpText}>{wo ? option.wo : option.fr}</Text>
@@ -4262,6 +4331,9 @@ export default function ChatScreen() {
                     key={category.labelFr}
                     onPress={() => setActiveChipCat(index)}
                     style={[styles.categoryChip, active && styles.categoryChipActive]}
+                    accessibilityRole="button"
+                    accessibilityLabel={wo ? category.labelWo : category.labelFr}
+                    accessibilityState={{ selected: active }}
                   >
                     {renderCategoryIcon(category, active ? C.deepGreen : 'rgba(74,47,39,0.6)')}
                     <Text style={[styles.categoryChipText, active && styles.categoryChipTextActive]}>
@@ -4282,6 +4354,8 @@ export default function ChatScreen() {
                   key={`${chip.fr}-${index}`}
                   onPress={() => handleSend(wo ? chip.wo : chip.fr)}
                   style={styles.topicChip}
+                  accessibilityRole="button"
+                  accessibilityLabel={wo ? chip.wo : chip.fr}
                 >
                   <Text style={styles.topicChipText}>{wo ? chip.wo : chip.fr}</Text>
                 </Pressable>
@@ -4408,6 +4482,7 @@ export default function ChatScreen() {
                 }
               }}
               placeholder={wo ? 'Bindal sa laaj…' : 'Écris ta question…'}
+              accessibilityLabel={wo ? 'Sa bataaxal ci assistant bi' : "Ton message à l'assistant"}
               placeholderTextColor="rgba(74,47,39,0.42)"
               style={styles.input}
               multiline
@@ -4432,6 +4507,7 @@ export default function ChatScreen() {
               ]}
               accessibilityRole="button"
               accessibilityLabel={wo ? 'Yónnee' : 'Envoyer'}
+              accessibilityState={{ disabled: !(input.trim() || pendingImage) }}
             >
               <Ionicons
                 name="send"
