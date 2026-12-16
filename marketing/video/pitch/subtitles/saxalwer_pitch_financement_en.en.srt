@@ -1,0 +1,55 @@
+1
+00:00:00,200 --> 00:00:05,700
+SaxalWér. Your body, your rhythm, your peace.
+
+2
+00:00:06,200 --> 00:00:18,700
+In Senegal, sexual and reproductive health is still often taboo. Information is scarce, overly clinical or imported, and rarely in Wolof. Modesty, cost, distance and fear delay care.
+
+3
+00:00:19,200 --> 00:00:27,700
+SaxalWér is a platform for information, guidance and autonomy, in French and Wolof: to get informed, find care, and take care of yourself.
+
+4
+00:00:28,200 --> 00:00:35,700
+The assistant answers in plain words, in French or Wolof. It never diagnoses, and flags emergencies first.
+
+5
+00:00:36,200 --> 00:00:43,700
+A health library to read or listen to, and journeys for every life stage, from first periods to menopause.
+
+6
+00:00:44,200 --> 00:00:51,700
+SaxalWér walks with women from doubt to consultation: understanding what holds them back, preparing their questions, and finding a nearby facility.
+
+7
+00:00:52,200 --> 00:00:58,700
+Each woman can track her cycle or pregnancy, and keep a private journal, written or spoken.
+
+8
+00:00:59,200 --> 00:01:06,700
+In an emergency, official numbers are one tap away. And SaxalWér connects women with the Bajenu Gox, the neighbourhood godmothers.
+
+9
+00:01:07,200 --> 00:01:14,700
+A simplified mode with large tiles, a listening mode, and a full Wolof interface: SaxalWér also serves women who read little.
+
+10
+00:01:15,200 --> 00:01:22,700
+No account, no e-mail: health data stays encrypted on the phone, and is never sold.
+
+11
+00:01:23,200 --> 00:01:32,700
+Over time, with users’ explicit consent and after ethics approval, aggregated and anonymous statistics will help researchers and policymakers respond to women’s needs.
+
+12
+00:01:33,200 --> 00:01:40,700
+The app already works: it is being tested by its first users, and the iOS and Android versions are in preparation.
+
+13
+00:01:41,200 --> 00:01:50,700
+We are looking for financial and institutional partners to validate our content, launch on mobile, prepare the data lab, and reach more women.
+
+14
+00:01:51,200 --> 00:01:58,700
+SaxalWér. Let’s build it together.

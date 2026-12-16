@@ -1,0 +1,55 @@
+1
+00:00:00,200 --> 00:00:05,700
+SaxalWér. Ton corps, ton rythme, ta paix.
+
+2
+00:00:06,200 --> 00:00:18,700
+Au Sénégal, parler de santé sexuelle et reproductive reste souvent tabou. L’information disponible est rare, très médicale ou importée, et rarement en wolof. Pudeur, coût, distance, peur : autant de freins qui retardent la consultation.
+
+3
+00:00:19,200 --> 00:00:27,700
+SaxalWér est une plateforme d’information, d’orientation et d’autonomie, en français et en wolof : pour s’informer, s’orienter et prendre soin de soi.
+
+4
+00:00:28,200 --> 00:00:35,700
+L’assistante répond simplement, en français ou en wolof. Jamais de diagnostic, et les urgences passent en premier.
+
+5
+00:00:36,200 --> 00:00:43,700
+Des contenus à lire ou à écouter, et des parcours pour chaque étape de vie, des premières règles à la ménopause.
+
+6
+00:00:44,200 --> 00:00:51,700
+SaxalWér accompagne du doute jusqu’à la consultation : comprendre ses freins, préparer ses questions, et trouver une structure de santé proche.
+
+7
+00:00:52,200 --> 00:00:58,700
+Chacune suit son cycle ou sa grossesse, et tient un journal intime, par écrit ou à voix haute.
+
+8
+00:00:59,200 --> 00:01:06,700
+En urgence, les numéros officiels sont à un geste. Et les Bajenu Gox, marraines de quartier, sont proches.
+
+9
+00:01:07,200 --> 00:01:14,700
+Mode simplifié, mode écoute, interface en wolof : SaxalWér s’adresse aussi à celles qui lisent peu.
+
+10
+00:01:15,200 --> 00:01:22,700
+Pas de compte, pas d’e-mail : les données de santé restent chiffrées sur le téléphone, et ne sont jamais vendues.
+
+11
+00:01:23,200 --> 00:01:32,700
+Avec leur accord et après validation éthique, des statistiques anonymes aideront la recherche et les décideurs à mieux répondre aux besoins des femmes.
+
+12
+00:01:33,200 --> 00:01:40,700
+L’application fonctionne déjà : elle est en test avec ses premières utilisatrices, et les versions iOS et Android sont en préparation.
+
+13
+00:01:41,200 --> 00:01:50,700
+Nous recherchons des partenaires financiers et institutionnels pour valider les contenus, lancer l’application sur mobile, préparer le laboratoire de données et la faire connaître.
+
+14
+00:01:51,200 --> 00:01:58,700
+SaxalWér. Construisons-la ensemble.
