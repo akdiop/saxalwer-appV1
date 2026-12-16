@@ -147,3 +147,27 @@ export async function downloadConsultationFiche(
     await Print.printAsync({ uri });
   }
 }
+
+/**
+ * Imprime ou partage en PDF une page HTML déjà construite (fiche de
+ * consultation de l'article, utils/consultationSheet.ts).
+ */
+export async function printOrShareHtml(html: string, title: string): Promise<void> {
+  if (Platform.OS === 'web') {
+    if (typeof window === 'undefined') return;
+    const printWindow = window.open('', '_blank');
+    if (!printWindow) return;
+    printWindow.document.open();
+    printWindow.document.write(html);
+    printWindow.document.close();
+    printWindow.focus();
+    setTimeout(() => printWindow.print(), 300);
+    return;
+  }
+  const { uri } = await Print.printToFileAsync({ html });
+  if (await Sharing.isAvailableAsync()) {
+    await Sharing.shareAsync(uri, { mimeType: 'application/pdf', dialogTitle: title, UTI: 'com.adobe.pdf' });
+  } else {
+    await Print.printAsync({ uri });
+  }
+}

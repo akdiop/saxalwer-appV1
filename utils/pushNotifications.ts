@@ -3,7 +3,7 @@ import { Platform } from 'react-native';
 import type { CycleData, LifeSituation, NotificationPreferences, NotifFrequency, PregnancyData } from '../context/appcontext';
 import { dayInCycle, getNextPeriodDate, getPredictedOvulationDate } from './cyclePredictions';
 import { getCycleDayHint } from './cycleDayHint';
-import { sensitiveNotificationBody, shouldShowNotificationDetails } from './notificationText';
+import { NEUTRAL_NOTIFICATION_BODY, sensitiveNotificationBody, shouldShowNotificationDetails } from './notificationText';
 import { disableWebPush, saveDailyPlan } from './webPush';
 import { buildDailyPlan } from './webPushPlan';
 
@@ -310,4 +310,32 @@ export async function scheduleGoalReminders(
 			}).catch(() => undefined)
 		)
 	);
+}
+
+const CONSULTATION_FOLLOW_UP_ID = 'saxalwer-consultation-follow-up';
+
+/**
+ * Rappel ponctuel après une consultation (suivi, résultats, prochain
+ * rendez-vous). Texte toujours neutre : l'écran verrouillé ne dit rien de la
+ * consultation. Remplace le rappel précédent. Renvoie false si impossible
+ * (web, permission refusée, date passée).
+ */
+export async function scheduleConsultationFollowUp(date: Date, wo: boolean): Promise<boolean> {
+	if (Platform.OS === 'web' || date.getTime() <= Date.now()) return false;
+	if (!(await ensureNotificationPermission())) return false;
+	await Notifications.cancelScheduledNotificationAsync(CONSULTATION_FOLLOW_UP_ID).catch(() => undefined);
+	try {
+		await Notifications.scheduleNotificationAsync({
+			identifier: CONSULTATION_FOLLOW_UP_ID,
+			content: { title: 'SaxalWér', body: NEUTRAL_NOTIFICATION_BODY[wo ? 'wo' : 'fr'] },
+			trigger: {
+				type: Notifications.SchedulableTriggerInputTypes.DATE,
+				date,
+				channelId: CHANNEL_PRIVATE,
+			} as Notifications.NotificationTriggerInput,
+		});
+		return true;
+	} catch {
+		return false;
+	}
 }

@@ -8,6 +8,8 @@ interface UrgencyBadgeProps {
   size?: 'small' | 'medium' | 'large';
   style?: any;
   showLabel?: boolean;
+  /** Langue du message (réponse en wolof dans une app réglée en français, etc.). */
+  language?: 'fr' | 'wo';
 }
 
 export default function UrgencyBadge({
@@ -15,9 +17,11 @@ export default function UrgencyBadge({
   size = 'small',
   style,
   showLabel = true,
+  language: languageOverride,
 }: UrgencyBadgeProps) {
   const config = URGENCY_CONFIG[urgencyLevel];
-  const { language } = useApp();
+  const { language: appLanguage } = useApp();
+  const language = languageOverride ?? appLanguage;
 
   const sizes = {
     small: { icon: 14, text: 10, padding: 6, gap: 4 },

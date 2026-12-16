@@ -5366,8 +5366,8 @@ const BASE_ARTICLES: Article[] = [
 			},
 			{
 				type: 'text',
-				fr: "Tu as le droit d'être informée de manière claire et complète avant tout soin ou examen. Tu as le droit de consentir ou de refuser un acte médical, de choisir ta méthode de contraception sans pression (ni du soignant, ni du conjoint, ni de la famille), et à la confidentialité : ce que tu confies à un soignant ne regarde que toi. Tu as aussi le droit d'être traitée avec respect, sans jugement sur ta situation matrimoniale, ton âge ou tes choix. Si un de ces droits n'est pas respecté, tu peux demander un autre soignant ou une autre structure.",
-				wo: "Am nga droit ñu xibaar la bu leer te bu mat balaa benn soin walla seetukaay. Am nga droit nangu walla bañ jëf médical, tànn sa méthode contraception bu ñàkk pression (du ci soignant bi, du ci jëkkër bi, du ci njaboot gi), ak sutura : li nga wax soignant, yaw rekk la aju. Am nga itam droit ñu teral la, bu ñàkk atte ci sa takk, sa at walla say tànn. Su benn ci droits yii weddiku, mën nga laaj beneen soignant walla beneen structure.",
+				fr: "Tu as le droit d'être informée de manière claire et complète avant tout soin ou examen. Tu as le droit de consentir ou de refuser un acte médical, de choisir ta méthode de contraception sans pression (ni du soignant, ni du conjoint, ni de la famille), et à la confidentialité : ce que tu confies à un soignant ne regarde que toi. Tu as aussi le droit d'être traitée avec respect, sans jugement sur ta situation matrimoniale, ton âge ou tes choix. Si un de ces droits n'est pas respecté, tu peux demander un autre soignant ou une autre structure. Pour savoir ce que dit la loi sénégalaise, lis l'article « Tes droits en santé de la reproduction : ce que dit la loi ».",
+				wo: "Am nga droit ñu xibaar la bu leer te bu mat balaa benn soin walla seetukaay. Am nga droit nangu walla bañ jëf médical, tànn sa méthode contraception bu ñàkk pression (du ci soignant bi, du ci jëkkër bi, du ci njaboot gi), ak sutura : li nga wax soignant, yaw rekk la aju. Am nga itam droit ñu teral la, bu ñàkk atte ci sa takk, sa at walla say tànn. Su benn ci droits yii weddiku, mën nga laaj beneen soignant walla beneen structure. Ngir xam li yoonu Senegaal wax, jàngal article « Say sañ-sañ ci wér-gu-yaram ci wàllu am doom : li yoon wi wax ».",
 			},
 			{
 				type: 'heading',
@@ -14654,6 +14654,117 @@ const BASE_ARTICLES: Article[] = [
         type: 'text',
         fr: "Une sage-femme ou un médecin peut examiner tes seins lors d'une consultation : n'hésite pas à le demander, surtout si une proche a eu un cancer du sein. L'OMS recommande une mammographie de dépistage pour les femmes de 50 à 69 ans sans symptômes ; en cas d'antécédents familiaux, un suivi peut commencer plus tôt. Les femmes noires ont plus souvent des cancers du sein jeunes et agressifs : connaître ses seins dès 25 ans est d'autant plus utile.",
         wo: "Sage-femme walla doktoor mën na seet say sein ci consultation : bul ragal a ko laaj, rawatina su benn mbokk amoon cancer sein. OMS dafa digal mammographie dépistage ngir jigéen ñu am 50 ba 69 at yu amul benn màndarga ; su am lu jóge ci njaboot, topp mën na tàmbali ci teel. Jigéen ñu ñuul dañuy gën a faral am cancer sein bu ndaw te tar : xam say sein dale 25 at dafa gën a am njariñ.",
+      },
+    ],
+  },
+  {
+    id: 246,
+    addedAt: '2026-12-14',
+    category: 'SSR',
+    categoryWo: 'Wér Sexuelle',
+    lifeStage: 'Toutes',
+    lifeStageWo: 'Yépp',
+    lifeSituations: ['general', 'curious', 'contraception'],
+    ageRange: 'all',
+    title: "Tes droits en santé de la reproduction : ce que dit la loi",
+    titleWo: "Say sañ-sañ ci wér-gu-yaram ci wàllu am doom : li yoon wi wax",
+    description:
+      "La loi sénégalaise de 2005 te garantit de choisir, d'être soignée sans discrimination, la confidentialité et la protection contre les violences.",
+    descriptionWo:
+      "Yoonu Senegaal bu 2005 wóoral na la nga tànn, ñu faj la te kenn du la boddekoo, sutura ak aar ci tooñ.",
+    stage: 'young',
+    audio: true,
+    readTime: '7 min',
+    author: 'Équipe SaxalWér',
+    authorWo: 'Ekib SaxalWér',
+    rating: 4.8,
+    readers: 0,
+    featured: false,
+    tags: ['SSR', 'Droits', 'Loi', 'Contraception', 'Confidentialité', 'Violences'],
+    tagsWo: ['SSR', 'Sañ-sañ', 'Yoon', 'Contraception', 'Sutura', 'Tooñ'],
+    sources: [
+      { title: "Loi n° 2005-18 du 5 août 2005 relative à la santé de la reproduction (Sénégal)", url: "https://www.prb.org/app/uploads/2018/05/Loi-n%C2%B0-2005-18-du-5-Aou%CC%82t-2005-Relative-a%CC%80-la-Sante%CC%81-de-la-Reproduction.-Se%CC%81ne%CC%81gal.pdf" },
+    ],
+    content: [
+      {
+        type: 'heading',
+        fr: "Une loi qui te protège",
+        wo: "Am na yoon buy la aar",
+      },
+      {
+        type: 'text',
+        fr: "Au Sénégal, la loi n° 2005-18 du 5 août 2005 relative à la santé de la reproduction dit que ce droit est « un droit fondamental et universel garanti à tout être humain sans discrimination » (article 3). Il ne dépend ni de ton âge, ni de ta situation matrimoniale, ni de ta religion, ni de ta fortune, ni de ton ethnie. Mariée ou non, jeune ou plus âgée : tu es concernée.",
+        wo: "Ci Senegaal, loi n° 2005-18 bu 5 ut 2005, bu jëm ci wér-gu-yaram ci wàllu am doom, wax na ne sañ-sañ bii, sañ-sañ bu njëkk la te bu daj, ñu wóoral ko ci bépp doomu aadama, te kenn du ko ñàkk ndax boddekoo (article 3). Aju wul ci sa at, ci ndax séy nga walla déet, ci sa diine, ci sa alal walla ci sa xeet. Séy nga walla déet, ndaw nga walla mag : yaw itam la laal.",
+      },
+      {
+        type: 'heading',
+        fr: "Choisir librement",
+        wo: "Tànn ci sa coobare",
+      },
+      {
+        type: 'text',
+        fr: "« Toute personne a le droit de décider librement des questions relatives à la santé de la reproduction la concernant » (article 9). Les couples et chaque personne décident librement d'avoir des enfants et de l'espacement des naissances. La loi reconnaît aussi le droit d'être informée sur les méthodes de contraception et d'utiliser celle de ton choix, si elle est autorisée (articles 1 et 5). Le texte ne prévoit aucune autorisation du mari ou de la famille.",
+        wo: "Bépp nit am na sañ-sañ dogal ci coobareem mbir yi jëm ci wér-gu-yaramam ci wàllu am doom (article 9). Ñaari séy yi ak nit ku nekk dañuy dogal ci seen coobare ndax dañuy am doom ak naka lañuy xaajale juddu yi. Yoon wi may na la itam nga xam xeeti contraception yi te nga tànn bi la neex, su yoon nangoo ko (article 1 ak 5). Bind bi laajul ndigalu jëkkër walla njaboot.",
+      },
+      {
+        type: 'heading',
+        fr: "Être soignée sans discrimination",
+        wo: "Ñu faj la te kenn du la boddekoo",
+      },
+      {
+        type: 'text',
+        fr: "« Toute personne est en droit de recevoir tous les soins de santé de la reproduction sans discrimination » (article 10). L'article 4 cite ces services : planification familiale, grossesse et accouchement à moindre risque, soins après avortement (y compris après une fausse couche), prévention et soin des IST et du VIH, prise en charge des cancers génitaux, lutte contre l'infertilité, santé des adolescentes. La loi reconnaît aussi le droit de mener ta grossesse à terme sans mettre ta vie en danger (article 1).",
+        wo: "Bépp nit am na sañ-sañ jot bépp faju ci wér-gu-yaram ci wàllu am doom, te kenn du ko boddekoo (article 10). Article 4 lim na faju yooyu : planning familial, ëmb ak wasin bu aar, faju ginnaaw avortement (ba ci wadd doom), wattu ak faj IST ak VIH, topptoo cancer yu wàllu jigéen, xeex ñàkk doom, ak wér-gu-yaramu janq yi. Yoon wi may na la itam nga ëmb ba wasin te sa bakkan du nekk ci loraange (article 1).",
+      },
+      {
+        type: 'heading',
+        fr: "La confidentialité",
+        wo: "Sutura",
+      },
+      {
+        type: 'text',
+        fr: "Ce que tu confies à un soignant reste entre vous : « Aucune information la concernant ne peut être divulguée sans son autorisation expresse » (article 11). Tu as aussi le droit d'accéder aux informations sur ta santé que détient le soignant. Les personnes vivant avec le VIH ont droit à une assistance particulière et à la confidentialité (article 7).",
+        wo: "Li nga wax doktoor walla fajkat, ci seen diggante lay des : benn xibaar bu la jëm mënul siiw te nangu ngoo ko bu leer (article 11). Am nga itam sañ-sañ gis xibaar yi doktoor bi denc ci sa wér. Ñiy dund ak VIH am nañu sañ-sañ ndimbal bu wuute ak sutura (article 7).",
+      },
+      {
+        type: 'heading',
+        fr: "Être informée",
+        wo: "Am xibaar",
+      },
+      {
+        type: 'text',
+        fr: "« Toute personne a droit à l'information et à l'éducation appropriée en matière de santé de la reproduction » (article 12). Poser des questions, demander qu'on t'explique un traitement ou une méthode avant de dire oui : c'est ton droit.",
+        wo: "Bépp nit am na sañ-sañ am xibaar ak jàng bu méngoo ci wér-gu-yaram ci wàllu am doom (article 12). Laaj, sàkku ñu leeral la ab garab walla ab xeetu contraception balaa ngay nangu : sa sañ-sañ la.",
+      },
+      {
+        type: 'heading',
+        fr: "Protégée contre les violences",
+        wo: "Aar ci tooñ",
+      },
+      {
+        type: 'text',
+        fr: "« Toutes les formes de violences, de sévices sexuels ou de traitements inhumains ou dégradants sont sanctionnées » (article 13). La loi protège toute personne contre le viol, les agressions et le harcèlement sexuels, et l'enfant contre l'exploitation et les abus sexuels. La lutte contre l'excision et les violences sexuelles fait partie des services de santé de la reproduction (article 4). L'excision est aussi interdite par la loi n° 99-05 de 1999, et le viol est un crime depuis la loi n° 2020-05.",
+        wo: "Yoon wi dina mbugal bépp xeetu tooñ, bépp jëf bu bon ci wàllu séy ak bépp jëf buy toroxal nit (article 13). Dafay aar bépp nit ci viol (séy ci doole), ci song ak ci harcèlement ci wàllu séy, te dafay aar xale yi ci ñuy def seen yaram lu bon. Xeex xaraf ak tooñ ci wàllu séy bokk na ci faju wér-gu-yaram ci wàllu am doom (article 4). Yoon tere na itam xaraf li dale 1999 (loi n° 99-05), te viol ab crime la li dale loi n° 2020-05.",
+      },
+      {
+        type: 'warning',
+        fr: "La loi interdit l'interruption volontaire de grossesse, sauf lorsqu'elle est autorisée par la loi, et précise qu'elle ne peut jamais être une méthode de contraception (article 15). Mais les soins après avortement font partie des services garantis (article 4) : saignements abondants, fièvre ou fortes douleurs pendant ou après une grossesse, va immédiatement dans un centre de santé. Tu as le droit d'être soignée.",
+        wo: "Yoon wi tere na génne ëmb ci coobare, lu dul su yoon may ko, te wax na ne mënul doon xeetu contraception (article 15). Waaye faju ginnaaw avortement bokk na ci faju yi yoon wóoral (article 4) : su deret bu bare génnee, su la tàngoor jàppee walla nga am metit bu tar diggante ëmb walla ginnaaw ëmb, demal ci saa si ci bérébu faju. Am nga sañ-sañ ñu faj la.",
+      },
+      {
+        type: 'heading',
+        fr: "Idées reçues : mythe ou réalité ?",
+        wo: "Xalaat yu bawoo fen : fen walla dëgg ?",
+      },
+      {
+        type: 'text',
+        fr: "❌ Idée reçue : « Il me faut l'accord de mon mari pour prendre une contraception. »\n✅ Réalité : Chaque personne décide librement (article 9) et la loi ne prévoit aucune autorisation du conjoint. En parler à deux peut aider, mais la décision t'appartient.\n\n❌ Idée reçue : « Si je ne suis pas mariée, le centre de santé peut refuser de me recevoir. »\n✅ Réalité : Le droit est garanti sans discrimination, y compris liée à la situation matrimoniale (articles 3 et 10).\n\n❌ Idée reçue : « La sage-femme va tout raconter à ma mère. »\n✅ Réalité : Aucune information ne peut être divulguée sans ton autorisation expresse (article 11).",
+        wo: "❌ Xalaat bu bawoo fen : « Fàww sama jëkkër nangu ba ma mën a jël contraception. »\n✅ Dëgg : Nit ku nekk dafay dogal ci coobareem (article 9), te yoon wi laajul ndigalu jëkkër. Waxtaan ci ñaari séy yi mën na dimbali, waaye yaw yaay dogal.\n\n❌ Xalaat bu bawoo fen : « Su ma séyul, bérébu faju bi mën na bañ a faj ma. »\n✅ Dëgg : Sañ-sañ bii, kenn du ko ñàkk ndax boddekoo, ba ci ndax séy nga walla déet (article 3 ak 10).\n\n❌ Xalaat bu bawoo fen : « Fajkat bu jigéen bi dina wax sama yaay lépp. »\n✅ Dëgg : Benn xibaar bu la jëm mënul siiw te nangu ngoo ko bu leer (article 11).",
+      },
+      {
+        type: 'tip',
+        fr: "Si un de tes droits n'est pas respecté, tu peux demander calmement des explications en citant l'article de la loi, demander à parler au responsable du centre, ou aller dans un autre centre de santé. Les boutiques de droit de l'Association des Juristes Sénégalaises (AJS) conseillent gratuitement les femmes. En cas de violence, l'espace Soutien & écoute de l'application recense des contacts utiles.",
+        wo: "Su ñu sàmmonul benn ci say sañ-sañ, mën nga laaj ci teey lu tax, wax article bi, laaj waxtaan ak njiitu bérébu faju bi, walla dem ci beneen bérébu faju. Boutiques de droit yu Association des Juristes Sénégalaises (AJS) dañuy digal jigéen ñi ci wàllu yoon te du ñu fey. Su amee tooñ, béréb Soutien & écoute bu app bi lim na ay contacts yu jariñ.",
       },
     ],
   },

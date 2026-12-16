@@ -3,7 +3,9 @@
 //
 // Toutes les 15 minutes (tâche pg_cron `airtable-sync`), la fonction :
 //  1. lit les candidatures du formulaire Airtable « Devenir testeuse » ;
-//  2. donne un identifiant SW-P-0001, SW-P-0002… à celles qui n'en ont pas (champ « Participant ID ») ;
+//  2. donne un identifiant aléatoire (SW-P-7K3Q) à celles qui n'en ont pas (champ « Participant ID »).
+//     Les anciens identifiants séquentiels (SW-P-0001…) sont remplacés, dans Airtable et dans
+//     l'attribut Brevo PARTICIPANT_ID des contacts déjà envoyés ;
 //  3. envoie chaque nouvelle candidate vers Brevo, avec PRENOM et PARTICIPANT_ID :
 //     - 18 ans et plus  -> liste « Futures testeuses » (déclenche l'email de bienvenue) ;
 //     - 13-17 ans       -> liste à part « Futures testeuses 13-17 ans », sans automatisation.
@@ -22,6 +24,7 @@
 // BREVO_API_KEY, RESEND_API_KEY (accusé de réception des partenaires).
 
 import { sendEmail, SITE } from '../_shared/emailLayout.ts';
+import { isParticipantId, newParticipantId } from '../_shared/participantId.ts';
 
 /** Numéro sénégalais au format international, ou null (même règle que brevo-sync). */
 const toPhone = (raw) => {
@@ -52,11 +55,6 @@ const text = (status, body) => new Response(typeof body === 'string' ? body : JS
 const log = (evt, extra = {}) => console.log(JSON.stringify({ fn: 'airtable-sync', evt, ...extra }));
 
 const isMinor = (age) => /^13/.test(String(age?.name ?? age ?? ''));
-const idNumber = (v) => {
-  const m = /^SW-P-(\d+)$/.exec(String(v ?? '').trim());
-  return m ? Number(m[1]) : 0;
-};
-const formatId = (n) => `SW-P-${String(n).padStart(4, '0')}`;
 
 Deno.serve(async (request) => {
   if (request.method !== 'POST') return text(405, 'method_not_allowed');
@@ -113,7 +111,8 @@ Deno.serve(async (request) => {
 
     const stats = {
       total: records.length,
-      with_id: records.filter((r) => idNumber(r.fields[idField.id])).length,
+      with_id: records.filter((r) => isParticipantId(r.fields[idField.id])).length,
+      to_replace: records.filter((r) => String(r.fields[idField.id] ?? '').trim() && !isParticipantId(r.fields[idField.id])).length,
       already_synced: records.filter((r) => synced.has(r.id)).length,
       minors: records.filter((r) => isMinor(r.fields[F.age])).length,
       no_consent: records.filter((r) => r.fields[F.consent] !== true).length,
@@ -122,12 +121,14 @@ Deno.serve(async (request) => {
     };
     if (mode === 'inspect') return text(200, stats);
 
-    // 3. Identifiants manquants
-    let next = Math.max(0, ...records.map((r) => idNumber(r.fields[idField.id]))) + 1;
-    const toNumber = records.filter((r) => !idNumber(r.fields[idField.id]));
+    // 3. Identifiants manquants ou à l'ancien format : nouveau code aléatoire, unique dans la table.
+    const taken = new Set(records.map((r) => String(r.fields[idField.id] ?? '').trim().toUpperCase()).filter(isParticipantId));
+    const toNumber = records.filter((r) => !isParticipantId(r.fields[idField.id]));
+    const replaced = []; // lignes qui avaient déjà un identifiant, peut-être déjà envoyé à Brevo
     for (let i = 0; i < toNumber.length; i += 10) {
       const batch = toNumber.slice(i, i + 10).map((r) => {
-        r.fields[idField.id] = formatId(next++);
+        if (String(r.fields[idField.id] ?? '').trim()) replaced.push(r);
+        r.fields[idField.id] = newParticipantId(taken);
         return { id: r.id, fields: { [idField.id]: r.fields[idField.id] } };
       });
       const res = await fetch(`https://api.airtable.com/v0/${BASE}/${TABLE}`, {
@@ -195,7 +196,36 @@ Deno.serve(async (request) => {
       return put.ok;
     };
 
-    const result = { numbered: toNumber.length, sent: 0, skipped: 0, failed: 0 };
+    // Contact Brevo d'une candidature : email, sinon numéro sénégalais, sinon rien.
+    const contactOf = (f) => {
+      const email = String(f[F.email] ?? '').trim().toLowerCase();
+      const phone = toPhone(f[F.phone]);
+      return EMAIL.test(email) ? { email } : phone ? { attributes: { SMS: phone } } : null;
+    };
+
+    const result = { numbered: toNumber.length, replaced: replaced.length, brevo_ids_updated: 0, sent: 0, skipped: 0, failed: 0 };
+
+    // Identifiant remplacé d'une candidate déjà envoyée : mettre à jour PARTICIPANT_ID dans Brevo.
+    // Contact absent de Brevo (404) : rien à faire.
+    for (const r of replaced) {
+      if (!synced.has(r.id) || r.fields[F.consent] !== true) continue;
+      const contact = contactOf(r.fields);
+      if (!contact) continue;
+      const ident = contact.email
+        ? `${encodeURIComponent(contact.email)}?identifierType=email_id`
+        : `${encodeURIComponent(contact.attributes.SMS)}?identifierType=phone_id`;
+      const res = await fetch(`https://api.brevo.com/v3/contacts/${ident}`, {
+        method: 'PUT',
+        headers: brevoHeaders,
+        body: JSON.stringify({ attributes: { PARTICIPANT_ID: r.fields[idField.id] } }),
+      }).catch(() => null);
+      if (res?.ok) result.brevo_ids_updated++;
+      else if (res?.status !== 404) {
+        log('brevo_id_update_failed', { status: res?.status ?? 0 });
+        result.failed++;
+      }
+    }
+
     for (const r of pending) {
       const f = r.fields;
       if (f[F.consent] !== true) {
@@ -204,9 +234,7 @@ Deno.serve(async (request) => {
       }
       const attributes = { PARTICIPANT_ID: f[idField.id] };
       if (f[F.pseudo]) attributes.PRENOM = String(f[F.pseudo]).trim().slice(0, 100);
-      const email = String(f[F.email] ?? '').trim().toLowerCase();
-      const phone = toPhone(f[F.phone]);
-      const contact = EMAIL.test(email) ? { email } : phone ? { attributes: { SMS: phone } } : null;
+      const contact = contactOf(f);
       if (!contact) {
         await mark(r.id); // ni email ni numéro utilisable : rien à envoyer, ne pas réessayer
         result.skipped++;

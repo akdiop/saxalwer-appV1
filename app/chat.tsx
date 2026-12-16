@@ -4,7 +4,8 @@ import * as ImagePicker from 'expo-image-picker';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { speak as speakFluent, stopSpeech } from '../utils/speech';
 import { detectSmallTalk, smallTalkReply } from '../utils/smallTalk';
-import { detectWolofMessage } from '../supabase/functions/_shared/messageLanguage';
+import { resolveTurnWo } from '../supabase/functions/_shared/messageLanguage';
+import { accentSafe } from '../utils/accentRegex';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
     Animated,
@@ -219,6 +220,23 @@ type SymptomFlow = {
   redFlagPattern?: RegExp;
 };
 
+/** Frontières de mot compatibles avec les accents pour tous les motifs d'un flux. */
+function withAccentSafeBoundaries(flows: SymptomFlow[]): SymptomFlow[] {
+  return flows.map((flow) => ({
+    ...flow,
+    trigger: accentSafe(flow.trigger),
+    detectors: flow.detectors.map(accentSafe),
+    severePattern: accentSafe(flow.severePattern),
+    informationalGuard: flow.informationalGuard ? accentSafe(flow.informationalGuard) : undefined,
+    problemSignal: flow.problemSignal ? accentSafe(flow.problemSignal) : undefined,
+  }));
+}
+
+/** Demande explicite de centre ou de soignant (« centre de santé », « seet tabax »). */
+const DIRECT_LOCATION_REQUEST = accentSafe(
+  /\b(trouver.*professionnel|centre.*santé|tabax|médecin|gynéco|hôpital|seet.*kër|seet.*tabax)\b/i
+);
+
 /** Index de la première question sans réponse connue, ou -1 si tout est déjà couvert. */
 function nextPendingQuestionIndex(answers: (string | null)[]): number {
   return answers.findIndex((answer) => answer === null);
@@ -259,9 +277,15 @@ function advanceSymptomFlow(
 const FLOW_CANCEL_PATTERN =
   /^\s*(stop|annuler?|laisse\s*tomber|non\s*merci|rien|c'est\s*bon|ça\s*va|autre\s*chose|bàyyi(\s*ko)?)\s*[.!]?\s*$/i;
 
-// Langue du message (true = wolof, false = français demandé, null = signal
-// trop faible) : supabase/functions/_shared/messageLanguage.
-const detectMessageLanguage = detectWolofMessage;
+// Langue du tour : celle du message, sinon celle de la conversation (dernière
+// réponse), sinon le réglage. Cf. supabase/functions/_shared/messageLanguage.
+function conversationLanguage(messages: Message[]): boolean | null {
+  for (let index = messages.length - 1; index >= 0; index -= 1) {
+    const lang = messages[index].lang;
+    if (messages[index].role === 'bot' && lang) return lang === 'wo';
+  }
+  return null;
+}
 
 /**
  * Les puces et cartes stockent les deux langues et sont résolues à
@@ -305,8 +329,9 @@ const FICHE_QUESTION_TOPIC = 'Fiche de consultation';
  * Vécu à la première personne (« j'ai des bouffées de chaleur ») par opposition
  * à une question qui mentionne seulement le symptôme. Sert de problemSignal.
  */
-const FIRST_PERSON_SYMPTOM =
-  /\b(j'ai|j'en\s+ai|je\s+ressens|je\s+souffre|je\s+n'?arrive\s+pas|ça\s+me|ca\s+me|depuis\s+que\s+j'ai|dama|am\s+naa|damay)\b/i;
+const FIRST_PERSON_SYMPTOM = accentSafe(
+  /\b(j'ai|j'en\s+ai|je\s+ressens|je\s+souffre|je\s+n'?arrive\s+pas|ça\s+me|ca\s+me|depuis\s+que\s+j'ai|dama|am\s+naa|damay)\b/i
+);
 
 /** Tournures informatives communes à tous les flux (voir buildInfoGuard). */
 const GENERIC_INFO_PATTERNS =
@@ -604,7 +629,7 @@ const BRIEF_RESPONSES: Record<number, { fr: string; wo: string }> = {
   },
 };
 
-const SYMPTOM_FLOWS: SymptomFlow[] = [
+const SYMPTOM_FLOWS: SymptomFlow[] = withAccentSafeBoundaries([
   // Ordre significatif : find() retient le premier flux qui matche, les flux
   // spécifiques (ex. dyspareunie) passent avant le flux générique « douleur ».
   {
@@ -1033,7 +1058,7 @@ const SYMPTOM_FLOWS: SymptomFlow[] = [
     pathologyId: 34,
     severePathologyId: 35,
   },
-];
+]);
 
 const LOCATION_KEYWORDS: { keywords: string[]; tags: string[] }[] = [
   { keywords: ['cancer', 'tumeur', 'mammographie', 'frottis', 'hpv'], tags: ['Oncologie', 'Depistage cancer'] },
@@ -2717,7 +2742,7 @@ export default function ChatScreen() {
         return finalizeSymptomFlowWithFicheResume(flow, updatedAnswers);
       }
 
-      if (/\b(trouver.*professionnel|centre.*santé|tabax|médecin|gynéco|hôpital|seet.*kër|seet.*tabax)\b/i.test(userText)) {
+      if (DIRECT_LOCATION_REQUEST.test(userText)) {
         return {
           id: `bot-${Date.now()}`,
           role: 'bot',
@@ -3286,9 +3311,7 @@ export default function ChatScreen() {
       const matchedFlow = matchSymptomFlow(userText);
       const definition = findDefinition(userText);
       const isDirectLocationRequest =
-        /\b(trouver.*professionnel|centre.*santé|tabax|médecin|gynéco|hôpital|seet.*kër|seet.*tabax)\b/i.test(
-          userText
-        );
+        DIRECT_LOCATION_REQUEST.test(userText);
 
       if (
         imageUri ||
@@ -3439,8 +3462,9 @@ export default function ChatScreen() {
         text: text || (wo ? 'Nataal bi dem na' : 'Photo envoyee'),
         imageUri,
       };
-      // Langue du message, ou celle de l'application si le signal est trop faible.
-      const turnWo = detectMessageLanguage(text) ?? wo;
+      // Langue du message ; pour une réponse courte (« Cees »), celle de la
+      // conversation ; à défaut, celle de l'application.
+      const turnWo = resolveTurnWo(text, conversationLanguage(messagesRef.current), wo);
       const sentAt = Date.now();
 
       setMessages((prev) => [...prev, userMessage]);
@@ -3656,8 +3680,11 @@ export default function ChatScreen() {
         });
         const transcriptionAllowed = remoteAiAllowed('');
         void (async () => {
+          // Langue de la conversation d'abord : forcer le français sur un
+          // vocal en wolof (app réglée en français) déforme la transcription.
+          const voiceWo = conversationLanguage(messagesRef.current) ?? wo;
           const transcription = transcriptionAllowed
-            ? await transcribeAudio(uri, wo ? 'wo' : 'fr')
+            ? await transcribeAudio(uri, voiceWo ? 'wo' : 'fr')
             : null;
 
           if (transcription) {
@@ -3669,7 +3696,7 @@ export default function ChatScreen() {
               )
             );
 
-            const turnWo = detectMessageLanguage(transcription) ?? wo;
+            const turnWo = resolveTurnWo(transcription, conversationLanguage(messagesRef.current), wo);
             const rawBotMessage = await generateResponse(transcription, undefined, undefined, turnWo);
             const withSheetOption: Message = relabelMessageForLanguage(
               {
@@ -4005,6 +4032,10 @@ export default function ChatScreen() {
           >
             {messages.map((message) => {
               const isUser = message.role === 'user';
+              // Langue de ce message (cf. relabelMessageForLanguage) pour les
+              // libellés fixes. Les puces et articles sont déjà permutés : ils
+              // restent résolus avec `wo`.
+              const msgWo = message.lang ? message.lang === 'wo' : wo;
               return (
                 <View
                   key={message.id}
@@ -4077,13 +4108,18 @@ export default function ChatScreen() {
                   </View>
 
                   {message.urgencyLevel ? (
-                    <UrgencyBadge urgencyLevel={message.urgencyLevel} size="small" style={{ marginBottom: 6 }} />
+                    <UrgencyBadge
+                      urgencyLevel={message.urgencyLevel}
+                      size="small"
+                      style={{ marginBottom: 6 }}
+                      language={msgWo ? 'wo' : 'fr'}
+                    />
                   ) : null}
 
                   {message.referToProfessional ? (
                     <View style={styles.referralCard}>
                       <MaterialCommunityIcons name="stethoscope" size={14} color={C.terracotta} />
-                      <Text style={styles.referralText}>{wo ? 'Seetil ab liggéeykatu wér-gu-yaram' : 'Consultation médicale recommandée'}</Text>
+                      <Text style={styles.referralText}>{msgWo ? 'Seetil ab liggéeykatu wér-gu-yaram' : 'Consultation médicale recommandée'}</Text>
                     </View>
                   ) : null}
 
@@ -4139,7 +4175,7 @@ export default function ChatScreen() {
 
                   {message.sources?.length ? (
                     <View style={styles.sourcesWrap}>
-                      <Text style={styles.sourcesLabel}>{wo ? 'Fu ko jële' : 'Sources'}</Text>
+                      <Text style={styles.sourcesLabel}>{msgWo ? 'Fu ko jële' : 'Sources'}</Text>
                       {message.sources.map((source, index) => (
                         <Pressable
                           key={`${message.id}-src-${index}`}
@@ -4164,7 +4200,7 @@ export default function ChatScreen() {
                   {message.showLocation && message.locationTags ? (
                     message.urgencyLevel === 'urgence' || message.locationRequested || revealedLocations.includes(message.id) ? (
                       <View style={styles.locationWrap}>
-                        <LocationFinder language={language} filterTags={message.locationTags} compact />
+                        <LocationFinder language={msgWo ? 'wo' : 'fr'} filterTags={message.locationTags} compact />
                       </View>
                     ) : (
                       <Pressable
@@ -4176,10 +4212,10 @@ export default function ChatScreen() {
                         {/* Prioritaire : on insiste sur la rapidité. Wolof prioritaire à valider. */}
                         <Text style={styles.locationAskText}>
                           {message.urgencyLevel === 'prioritaire'
-                            ? wo
+                            ? msgWo
                               ? 'Xool ay centre (ngir dem fa gaaw)'
                               : 'Voir des centres (à consulter rapidement)'
-                            : wo
+                            : msgWo
                               ? 'Bëgg nga gis bérébi faju yi la jege ?'
                               : 'Voir des centres proches ?'}
                         </Text>

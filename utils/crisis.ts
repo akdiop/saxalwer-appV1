@@ -1,6 +1,7 @@
 // Triage local de l'assistante : règles pures (sans React ni stockage),
 // partagées par app/chat.tsx et testables isolément.
 import type { UrgencyLevel } from '../constants/urgency';
+import { hasUrgentSignal as hasBasicUrgentSignal } from './urgentSignal';
 
 // Détection de crise en tête du pipeline : idées suicidaires et violences
 // basées sur le genre ne passent ni par le triage ni par l'assistante distante.
@@ -247,11 +248,14 @@ const URGENT_PATTERNS: RegExp[] = [
   /\b(?:pregnant.{0,40}bleed\w*|bleed\w*.{0,40}pregnant|heavy\s*bleeding|can'?t\s*breathe|fainted|seizure)\b/,
 ];
 
+// Union avec utils/urgentSignal.ts (mots-clés et motifs wolof de main) :
+// un signal détecté par l'un OU l'autre déclenche l'urgence.
 export function hasUrgentSignal(text: string) {
   const normalized = normalizeCrisisText(text);
   return (
     NORMALIZED_URGENT_KEYWORDS.some((keyword) => normalized.includes(keyword)) ||
-    URGENT_PATTERNS.some((pattern) => pattern.test(normalized))
+    URGENT_PATTERNS.some((pattern) => pattern.test(normalized)) ||
+    hasBasicUrgentSignal(text)
   );
 }
 
