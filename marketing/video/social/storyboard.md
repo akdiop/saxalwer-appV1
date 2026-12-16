@@ -417,3 +417,43 @@ Des pertes qui changent d’odeur ou de couleur, avec des démangeaisons, mérit
 | 4 | 0:14.0–0:19.5 | Explication | Des pertes claires ou blanchâtres sans odeur forte sont normales. | Des pertes claires ou blanchâtres sans odeur forte sont normales. |
 | 5 | 0:19.5–0:29.0 | Explication | Un changement net d'odeur, de couleur ou de texture, avec démangeaisons ou brûlures, peut signaler une infection facile à traiter. | Un changement net d'odeur, de couleur ou de texture, avec démangeaisons ou brûlures, peut signaler une infection facile à traiter. |
 | 6 | 0:29.0–0:33.0 | Signature et appel à l’action | Fiche complète dans l’app SaxalWér | Fiche complète dans l’app SaxalWér. SaxalWér t’accompagne, à ton rythme. |
+
+## C01_grossesse_signes_maternite_tiktok.mp4 — 42 s
+
+Enceinte : les signes qui ne doivent jamais attendre. Source du contenu : Écran Grossesse « Quand aller à la maternité » et carte n°14 de l’app.
+
+| # | Temps | Scène | Texte à l’écran | Voix off FR |
+| --- | --- | --- | --- | --- |
+| 1 | 0:00.0–0:04.0 | Question (accroche) | Grossesse / Enceinte ? Ces signes ne doivent jamais attendre. | Tu es enceinte ? Certains signes ne doivent jamais attendre. |
+| 2 | 0:04.0–0:14.0 | undefined | Va à la maternité sans attendre / Si tu remarques : | Saignements abondants. Perte des eaux. Douleurs au ventre intenses et continues. Mouvements du bébé nettement diminués ou absents. |
+| 3 | 0:14.0–0:24.0 | undefined | Va à la maternité sans attendre / Et aussi : | Maux de tête violents ou troubles de la vision. Fièvre élevée. Gonflement soudain du visage ou des mains. Contractions régulières avant trente sept semaines. |
+| 4 | 0:24.0–0:28.0 | Carte texte | Urgence : SAMU 1515 / Ou rends toi à la maternité la plus proche. | En urgence, appelle le SAMU au quinze quinze. |
+| 5 | 0:28.0–0:37.0 | Explication | Même quand tout va bien / Beaucoup de problèmes de grossesse (anémie, tension trop haute, infections) ne donnent pas de signes au début. Les consultations prénatales permettent de les repérer tôt. | Et même quand tout va bien, va à tes consultations prénatales : beaucoup de problèmes ne donnent pas de signes au début. |
+| 6 | 0:37.0–0:41.5 | Signature et appel à l’action | Suivi de grossesse dans l’app SaxalWér | Ton suivi de grossesse est dans l’app SaxalWér. SaxalWér t’accompagne, à ton rythme. |
+
+## C02_postpartum_et_moi_tiktok.mp4 — 44 s
+
+Après l’accouchement : et moi ?. Source du contenu : Parcours post-partum de l’app (data/parcours.ts).
+
+| # | Temps | Scène | Texte à l’écran | Voix off FR |
+| --- | --- | --- | --- | --- |
+| 1 | 0:00.0–0:04.0 | Question (accroche) | Post partum / Après l’accouchement, on parle du bébé. Et toi ? | Après l’accouchement, tout le monde parle du bébé. Et toi ? |
+| 2 | 0:04.0–0:12.0 | Explication | Ton corps / Des saignements (les lochies) durent en général de 4 à 6 semaines. D’abord rouges et abondants, ils deviennent plus clairs et plus légers. | Les saignements durent en général quatre à six semaines, et deviennent peu à peu plus clairs et plus légers. |
+| 3 | 0:12.0–0:19.0 | Explication | Ton moral / Pleurer facilement les premiers jours, c’est le baby blues. Il passe en général en moins de 2 semaines. | Pleurer facilement les premiers jours, c’est le baby blues. Il passe en général en moins de deux semaines. |
+| 4 | 0:19.0–0:27.0 | Explication | Ton moral / Si la tristesse ou l’angoisse durent plus de 2 semaines, ce peut être une dépression du post partum. Elle se soigne : parles en. | Si la tristesse ou l’angoisse durent plus de deux semaines, ce peut être une dépression du post-partum. Elle se soigne : parles-en. |
+| 5 | 0:27.0–0:39.0 | undefined | Signes d’alerte : consulte vite / Après l’accouchement : | Consulte vite en cas de saignement très abondant, de fièvre, de maux de tête violents, de douleur à une jambe ou d’essoufflement, ou si ta cicatrice est rouge et coule. |
+| 6 | 0:39.0–0:43.5 | Signature et appel à l’action | Parcours post partum dans l’app | Tout le parcours post-partum est dans l’app SaxalWér. SaxalWér t’accompagne, à ton rythme. |
+
+## C03_mycose_vaginale_tiktok.mp4 — 40 s
+
+Mycose vaginale : ce qu’il faut savoir. Source du contenu : Article « Pertes vaginales » de la bibliothèque de l’app (data/articles.ts) et carte n°4.
+
+| # | Temps | Scène | Texte à l’écran | Voix off FR |
+| --- | --- | --- | --- | --- |
+| 1 | 0:00.0–0:03.5 | Question (accroche) | Mycose vaginale / Une mycose, c’est une IST ? | Une mycose vaginale, c’est une infection sexuellement transmissible ? |
+| 2 | 0:03.5–0:07.0 | Tampon du verdict | NON / Ce n’est pas une IST | Non. Ce n’est pas une IST. |
+| 3 | 0:07.0–0:15.0 | Explication | D’où elle vient / Elle vient d’un déséquilibre de la flore vaginale, favorisé par les antibiotiques, l’humidité, les vêtements serrés ou les toilettes intimes agressives. | Elle vient d’un déséquilibre de la flore vaginale : antibiotiques, humidité, vêtements serrés ou toilettes intimes trop agressives. |
+| 4 | 0:15.0–0:21.0 | Explication | Aucune honte / Elle est très courante, n’a rien à voir avec la propreté, et se soigne facilement. | Elle est très courante, n’a rien à voir avec la propreté, et se soigne facilement. |
+| 5 | 0:21.0–0:28.0 | Explication | À éviter / Citron, plantes, produits maison : ces pratiques aggravent presque toujours l’irritation. | Évite le citron, les plantes et les produits maison : ils aggravent presque toujours l’irritation. |
+| 6 | 0:28.0–0:35.0 | Explication | Le bon réflexe / Des pertes inhabituelles ? Consulte plutôt que de deviner : les traitements sont différents. | Des pertes inhabituelles ? Consulte plutôt que de deviner : les traitements ne sont pas les mêmes. |
+| 7 | 0:35.0–0:39.5 | Signature et appel à l’action | Article complet dans l’app SaxalWér | L’article complet est dans l’app SaxalWér. SaxalWér t’accompagne, à ton rythme. |

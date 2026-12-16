@@ -139,3 +139,124 @@ Fichier vidéo : `brand/exports/saxalwer_social_15s_9x16.mp4`
 
 **0:11**  Découvrez SaxalWér sur www.saxalwer.com.
 
+
+---
+
+## TikTok : Enceinte : les signes qui ne doivent jamais attendre (42 s)
+
+Fichier vidéo : `social/exports/C01_grossesse_signes_maternite_tiktok.mp4`
+
+**0:00**  Tu es enceinte ? Certains signes ne doivent jamais attendre.
+
+**0:04**  Saignements abondants. Perte des eaux. Douleurs au ventre intenses et continues. Mouvements du bébé nettement diminués ou absents.
+
+**0:14**  Maux de tête violents ou troubles de la vision. Fièvre élevée. Gonflement soudain du visage ou des mains. Contractions régulières avant trente sept semaines.
+
+**0:24**  En urgence, appelle le SAMU au quinze quinze.
+
+**0:28**  Et même quand tout va bien, va à tes consultations prénatales : beaucoup de problèmes ne donnent pas de signes au début.
+
+**0:37**  Ton suivi de grossesse est dans l’app SaxalWér. SaxalWér t’accompagne, à ton rythme.
+
+
+---
+
+## TikTok : Après l’accouchement : et moi ? (44 s)
+
+Fichier vidéo : `social/exports/C02_postpartum_et_moi_tiktok.mp4`
+
+**0:00**  Après l’accouchement, tout le monde parle du bébé. Et toi ?
+
+**0:04**  Les saignements durent en général quatre à six semaines, et deviennent peu à peu plus clairs et plus légers.
+
+**0:12**  Pleurer facilement les premiers jours, c’est le baby blues. Il passe en général en moins de deux semaines.
+
+**0:19**  Si la tristesse ou l’angoisse durent plus de deux semaines, ce peut être une dépression du post-partum. Elle se soigne : parles-en.
+
+**0:27**  Consulte vite en cas de saignement très abondant, de fièvre, de maux de tête violents, de douleur à une jambe ou d’essoufflement, ou si ta cicatrice est rouge et coule.
+
+**0:39**  Tout le parcours post-partum est dans l’app SaxalWér. SaxalWér t’accompagne, à ton rythme.
+
+
+---
+
+## TikTok : Mycose vaginale : ce qu’il faut savoir (40 s)
+
+Fichier vidéo : `social/exports/C03_mycose_vaginale_tiktok.mp4`
+
+**0:00**  Une mycose vaginale, c’est une infection sexuellement transmissible ?
+
+**0:03**  Non. Ce n’est pas une IST.
+
+**0:07**  Elle vient d’un déséquilibre de la flore vaginale : antibiotiques, humidité, vêtements serrés ou toilettes intimes trop agressives.
+
+**0:15**  Elle est très courante, n’a rien à voir avec la propreté, et se soigne facilement.
+
+**0:21**  Évite le citron, les plantes et les produits maison : ils aggravent presque toujours l’irritation.
+
+**0:28**  Des pertes inhabituelles ? Consulte plutôt que de deviner : les traitements ne sont pas les mêmes.
+
+**0:35**  L’article complet est dans l’app SaxalWér. SaxalWér t’accompagne, à ton rythme.
+
+
+---
+
+## Tutoriel TikTok : Remplir mon orientation (48 s)
+
+Fichier vidéo : `tutorials/exports/T08_orientation.mp4`
+
+**0:00**  Remplir ton orientation : cinq questions, une minute.
+
+**0:04**  Certaines réponses sont déjà remplies depuis ton profil.
+
+**0:08**  Vérifie ta tranche d’âge, puis continue.
+
+**0:11**  Choisis ton besoin du moment.
+
+**0:15**  Continue.
+
+**0:17**  Choisis ton format : court, détaillé ou audio.
+
+**0:21**  Continue.
+
+**0:23**  Dis comment tu veux être accompagnée, même très discrètement.
+
+**0:27**  Continue.
+
+**0:29**  Choisis ton objectif pour les trente prochains jours.
+
+**0:33**  Et termine.
+
+**0:35**  Voici le résumé de tes réponses.
+
+**0:40**  Découvre ton espace, adapté à toi.
+
+**0:43**  Tes réponses restent modifiables à tout moment.
+
+
+---
+
+## Tutoriel TikTok : Apprendre en jouant (42.5 s)
+
+Fichier vidéo : `tutorials/exports/T09_jeux.mp4`
+
+**0:00**  Quatre jeux pour mieux connaître ton corps.
+
+**0:04**  Dans Jeux, quatre façons d’apprendre, à ton rythme.
+
+**0:08**  Ouvre Mythe ou réalité.
+
+**0:11**  Devine, puis découvre la réponse.
+
+**0:15**  Chaque réponse est expliquée simplement.
+
+**0:20**  Devine le mot : choisis la bonne définition.
+
+**0:24**  Que ferais-tu ? Des situations réelles, sans jugement.
+
+**0:29**  Le bon réflexe : normal, à surveiller, ou urgent ?
+
+**0:33**  Ta réponse est expliquée, et tu gagnes des graines.
+
+**0:37**  Chaque bonne réponse te rapporte des points.
+

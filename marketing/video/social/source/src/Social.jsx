@@ -82,7 +82,7 @@ const Card = ({ s, f, dark = true }) => (
 
 const Explain = ({ s, f }) => (
   <AbsoluteFill style={{ background: C.deepGreen, padding: '0 80px', justifyContent: 'center' }}>
-    <div style={{ marginBottom: 40 }}><Kicker color={C.gold}>La réponse</Kicker></div>
+    <div style={{ marginBottom: 40 }}><Kicker color={C.gold}>{s.kicker || 'La réponse'}</Kicker></div>
     <div style={{ fontFamily: sans, fontWeight: 500, fontSize: s.text.length > 170 ? 58 : 68, lineHeight: 1.3, color: BEIGE, opacity: rise(f, 2), transform: `translateY(${(1 - rise(f, 2)) * 24}px)` }}>{s.text}</div>
     <LogoMark dark />
   </AbsoluteFill>
@@ -179,7 +179,27 @@ const Cta = ({ s, f }) => (
   </AbsoluteFill>
 );
 
-const VIEWS = { question: Question, pause: Pause, stamp: Stamp, card: Card, explain: Explain, rename: Rename, chips: Chips, calendar: Calendar, cta: Cta };
+// Liste de signes ou de points (contenus santé repris de l'app).
+const List = ({ s, f }) => (
+  <AbsoluteFill style={{ background: s.light ? BEIGE : C.deepGreen, padding: '0 80px', justifyContent: 'center' }}>
+    <Kicker color={s.light ? C.terracotta : C.gold}>{s.kicker}</Kicker>
+    <div style={{ fontFamily: serif, fontWeight: 700, fontSize: 76, lineHeight: 1.05, color: s.light ? C.deepGreen : BEIGE, marginTop: 24, opacity: rise(f) }}>{s.text}</div>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 30, marginTop: 56 }}>
+      {s.items.map((it, i) => {
+        const a = rise(f, 10 + i * 12);
+        return (
+          <div key={i} style={{ display: 'flex', gap: 24, alignItems: 'flex-start', opacity: a, transform: `translateX(${(1 - a) * -30}px)` }}>
+            <div style={{ width: 22, height: 22, borderRadius: 11, background: s.light ? C.terracotta : C.gold, marginTop: 20, flexShrink: 0 }} />
+            <div style={{ fontFamily: sans, fontWeight: 500, fontSize: 50, lineHeight: 1.25, color: s.light ? C.cocoa : BEIGE }}>{it}</div>
+          </div>
+        );
+      })}
+    </div>
+    <LogoMark dark={!s.light} />
+  </AbsoluteFill>
+);
+
+const VIEWS = { list: List,  question: Question, pause: Pause, stamp: Stamp, card: Card, explain: Explain, rename: Rename, chips: Chips, calendar: Calendar, cta: Cta };
 
 export const Social = ({ video }) => {
   const frame = useCurrentFrame();

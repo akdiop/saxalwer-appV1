@@ -12,9 +12,9 @@ const browserExecutable = process.env.REMOTION_CHROME || '/opt/pw-browsers/chrom
 (async () => {
   fs.mkdirSync(THUMBS, { recursive: true });
   const serveUrl = await bundle({ entryPoint: path.join(__dirname, 'src', 'index.js') });
-  const ids = ['T01', 'T02', 'T03', 'T04', 'T05', 'T06', 'T07'];
+  const ids = ['T01', 'T02', 'T03', 'T04', 'T05', 'T06', 'T07', 'T08', 'T09'];
   const only = process.argv.slice(2);
-  const names = { T01: 'bienvenue', T02: 'assistante', T03: 'suivi-cycle', T04: 'centres-de-sante', T05: 'bibliotheque', T06: 'journal', T07: 'confidentialite' };
+  const names = { T01: 'bienvenue', T02: 'assistante', T03: 'suivi-cycle', T04: 'centres-de-sante', T05: 'bibliotheque', T06: 'journal', T07: 'confidentialite', T08: 'orientation', T09: 'jeux' };
   for (const id of ids.filter((i) => !only.length || only.includes(i))) {
     const compId = `${id}-${names[id]}`;
     const composition = await selectComposition({ serveUrl, id: compId, browserExecutable });

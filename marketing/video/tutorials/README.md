@@ -1,4 +1,6 @@
-# Tutoriels vidéo SaxalWér (T01 à T07)
+# Tutoriels vidéo SaxalWér (T01 à T09)
+
+T08 « Remplir mon orientation » et T09 « Apprendre en jouant » ont été ajoutés pour TikTok le 16 décembre 2026, à partir de la dernière version de l'app.
 
 Sept tutoriels verticaux (1080×1920, 30 i/s) **sans son**, construits uniquement à partir de **vraies captures** de l'application actuelle, avec des données fictives. La voix off, la musique et les sous-titres définitifs se font ensuite dans ElevenLabs (voir `elevenlabs_handoff.md`).
 

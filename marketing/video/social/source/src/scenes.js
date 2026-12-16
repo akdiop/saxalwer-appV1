@@ -89,7 +89,61 @@ function mythVideo({ id, character }, n) {
   };
 }
 
-const VIDEOS = [S01, S02, ...PICK.map(mythVideo)].map((v) => ({ ...v, width: 1080, height: 1920 }));
+
+// ---------------------------------------------------------------- Contenus santé TikTok
+// Textes repris de l'app : signes « Quand aller à la maternité »
+// (screens/grossesse.tsx), carte « Mythe ou réalité » n°14, parcours
+// post-partum (data/parcours.ts), article pertes et mycose (data/articles.ts).
+const C01 = {
+  id: 'C01_grossesse_signes_maternite_tiktok',
+  title: 'Enceinte : les signes qui ne doivent jamais attendre',
+  cover: { title: 'Enceinte : ces signes ne doivent jamais attendre', kicker: 'Grossesse', character: 'kit/medecin.png' },
+  source: 'Écran Grossesse « Quand aller à la maternité » et carte n°14 de l’app',
+  scenes: [
+    { type: 'question', dur: 4, kicker: 'Grossesse', text: noHyphen('Enceinte ? Ces signes ne doivent jamais attendre.'), character: 'kit/medecin.png', vo: 'Tu es enceinte ? Certains signes ne doivent jamais attendre.', wo: WO_TODO },
+    { type: 'list', dur: 10, kicker: 'Va à la maternité sans attendre', text: 'Si tu remarques :', items: ['Saignements abondants', 'Perte des eaux (liquide qui s’écoule)', 'Douleurs abdominales intenses et continues', 'Mouvements du bébé nettement diminués ou absents'], vo: 'Saignements abondants. Perte des eaux. Douleurs au ventre intenses et continues. Mouvements du bébé nettement diminués ou absents.', wo: WO_TODO },
+    { type: 'list', dur: 10, kicker: 'Va à la maternité sans attendre', text: 'Et aussi :', items: ['Maux de tête violents, troubles de la vision', 'Fièvre élevée', 'Gonflement soudain du visage ou des mains', 'Contractions régulières avant 37 semaines'], vo: 'Maux de tête violents ou troubles de la vision. Fièvre élevée. Gonflement soudain du visage ou des mains. Contractions régulières avant trente sept semaines.', wo: WO_TODO },
+    { type: 'card', dur: 4, text: 'Urgence\u00A0: SAMU\u00A01515', small: 'Ou rends toi à la maternité la plus proche.', vo: 'En urgence, appelle le SAMU au quinze quinze.', wo: WO_TODO },
+    { type: 'explain', dur: 9, kicker: 'Même quand tout va bien', text: noHyphen('Beaucoup de problèmes de grossesse (anémie, tension trop haute, infections) ne donnent pas de signes au début. Les consultations prénatales permettent de les repérer tôt.'), vo: 'Et même quand tout va bien, va à tes consultations prénatales : beaucoup de problèmes ne donnent pas de signes au début.', wo: WO_TODO },
+    { type: 'cta', dur: 4.5, text: 'Suivi de grossesse dans l’app SaxalWér', vo: `Ton suivi de grossesse est dans l’app SaxalWér. ${SIGN_OFF}`, wo: WO_TODO },
+    { type: 'loop', dur: 0.5, of: 0 },
+  ],
+};
+
+const C02 = {
+  id: 'C02_postpartum_et_moi_tiktok',
+  title: 'Après l’accouchement : et moi ?',
+  cover: { title: 'Après l’accouchement : et moi ?', kicker: 'Post partum', character: 'kit/pensive_carnet.png' },
+  source: 'Parcours post-partum de l’app (data/parcours.ts)',
+  scenes: [
+    { type: 'question', dur: 4, kicker: 'Post partum', text: noHyphen('Après l’accouchement, on parle du bébé. Et toi ?'), character: 'kit/pensive_carnet.png', vo: 'Après l’accouchement, tout le monde parle du bébé. Et toi ?', wo: WO_TODO },
+    { type: 'explain', dur: 8, kicker: 'Ton corps', text: noHyphen('Des saignements (les lochies) durent en général de 4 à 6 semaines. D’abord rouges et abondants, ils deviennent plus clairs et plus légers.'), vo: 'Les saignements durent en général quatre à six semaines, et deviennent peu à peu plus clairs et plus légers.', wo: WO_TODO },
+    { type: 'explain', dur: 7, kicker: 'Ton moral', text: noHyphen('Pleurer facilement les premiers jours, c’est le baby blues. Il passe en général en moins de 2 semaines.'), vo: 'Pleurer facilement les premiers jours, c’est le baby blues. Il passe en général en moins de deux semaines.', wo: WO_TODO },
+    { type: 'explain', dur: 8, kicker: 'Ton moral', text: noHyphen('Si la tristesse ou l’angoisse durent plus de 2 semaines, ce peut être une dépression du post partum. Elle se soigne : parles en.'), vo: 'Si la tristesse ou l’angoisse durent plus de deux semaines, ce peut être une dépression du post-partum. Elle se soigne : parles-en.', wo: WO_TODO },
+    { type: 'list', dur: 12, kicker: 'Signes d’alerte : consulte vite', text: 'Après l’accouchement :', items: ['Saignement très abondant ou gros caillots', 'Fièvre, frissons, pertes qui sentent mauvais', 'Maux de tête violents, vision trouble', 'Douleur ou gonflement d’une jambe, essoufflement', 'Cicatrice rouge, chaude, qui coule'], vo: 'Consulte vite en cas de saignement très abondant, de fièvre, de maux de tête violents, de douleur à une jambe ou d’essoufflement, ou si ta cicatrice est rouge et coule.', wo: WO_TODO },
+    { type: 'cta', dur: 4.5, text: 'Parcours post partum dans l’app', vo: `Tout le parcours post-partum est dans l’app SaxalWér. ${SIGN_OFF}`, wo: WO_TODO },
+    { type: 'loop', dur: 0.5, of: 0 },
+  ],
+};
+
+const C03 = {
+  id: 'C03_mycose_vaginale_tiktok',
+  title: 'Mycose vaginale : ce qu’il faut savoir',
+  cover: { title: 'Une mycose, c’est une IST ?', kicker: 'Mycose vaginale', character: 'kit/conversation.png' },
+  source: 'Article « Pertes vaginales » de la bibliothèque de l’app (data/articles.ts) et carte n°4',
+  scenes: [
+    { type: 'question', dur: 3.5, kicker: 'Mycose vaginale', text: noHyphen('Une mycose, c’est une IST ?'), character: 'kit/conversation.png', vo: 'Une mycose vaginale, c’est une infection sexuellement transmissible ?', wo: WO_TODO },
+    { type: 'stamp', dur: 3.5, verdict: 'mythe', label: 'NON', text: 'Ce n’est pas une IST', vo: 'Non. Ce n’est pas une IST.', wo: WO_TODO },
+    { type: 'explain', dur: 8, kicker: 'D’où elle vient', text: 'Elle vient d’un déséquilibre de la flore vaginale, favorisé par les antibiotiques, l’humidité, les vêtements serrés ou les toilettes intimes agressives.', vo: 'Elle vient d’un déséquilibre de la flore vaginale : antibiotiques, humidité, vêtements serrés ou toilettes intimes trop agressives.', wo: WO_TODO },
+    { type: 'explain', dur: 6, kicker: 'Aucune honte', text: 'Elle est très courante, n’a rien à voir avec la propreté, et se soigne facilement.', vo: 'Elle est très courante, n’a rien à voir avec la propreté, et se soigne facilement.', wo: WO_TODO },
+    { type: 'explain', dur: 7, kicker: 'À éviter', text: 'Citron, plantes, produits maison : ces pratiques aggravent presque toujours l’irritation.', vo: 'Évite le citron, les plantes et les produits maison : ils aggravent presque toujours l’irritation.', wo: WO_TODO },
+    { type: 'explain', dur: 7, kicker: 'Le bon réflexe', text: 'Des pertes inhabituelles ? Consulte plutôt que de deviner : les traitements sont différents.', vo: 'Des pertes inhabituelles ? Consulte plutôt que de deviner : les traitements ne sont pas les mêmes.', wo: WO_TODO },
+    { type: 'cta', dur: 4.5, text: 'Article complet dans l’app SaxalWér', vo: `L’article complet est dans l’app SaxalWér. ${SIGN_OFF}`, wo: WO_TODO },
+    { type: 'loop', dur: 0.5, of: 0 },
+  ],
+};
+
+const VIDEOS = [S01, S02, ...PICK.map(mythVideo), C01, C02, C03].map((v) => ({ ...v, width: 1080, height: 1920 }));
 
 function timeline(v) {
   let t = 0;

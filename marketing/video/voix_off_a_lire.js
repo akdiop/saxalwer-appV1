@@ -6,6 +6,9 @@ const fs = require('fs');
 const path = require('path');
 const P = require('./pitch/source/src/scenes');
 const B = require('./brand/source/src/scenes');
+const SO = require('./social/source/src/scenes');
+const TL = require('./tutorials/source/src/timeline');
+const NAR = require('./tutorials/source/narration');
 const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 let md = `# Voix off SaxalWér : textes à lire
 
@@ -31,6 +34,20 @@ for (const v of B.VIDEOS) {
   const tl = B.timeline(v);
   md += `\n---\n\n## Vidéo de marque ${tl.total} s (${v.width}×${v.height})\n\nFichier vidéo : \`brand/exports/${v.id}.mp4\`\n\n`;
   tl.scenes.forEach((s) => { md += `**${mmss(s.start)}**  ${s.vo}\n\n`; });
+}
+for (const v of SO.VIDEOS.filter((x) => x.id.startsWith('C'))) {
+  const tl = SO.timeline(v);
+  md += `\n---\n\n## TikTok : ${v.title} (${tl.total} s)\n\nFichier vidéo : \`social/exports/${v.id}.mp4\`\n\n`;
+  tl.scenes.filter((s) => s.type !== 'loop').forEach((s) => { md += `**${mmss(s.start)}**  ${s.vo}\n\n`; });
+}
+for (const id of ['T08', 'T09']) {
+  const data = JSON.parse(fs.readFileSync(path.join(__dirname, 'tutorials/source/src/data', `${id}.json`), 'utf8'));
+  const tl = TL.timeline(data);
+  const vo = NAR[id];
+  md += `\n---\n\n## Tutoriel TikTok : ${data.title} (${tl.total} s)\n\nFichier vidéo : \`tutorials/exports/${id}_${data.slug}.mp4\`\n\n`;
+  md += `**0:00**  ${vo.intro}\n\n`;
+  tl.beats.forEach((b, i) => { md += `**${mmss(b.start)}**  ${vo.beats[i]}\n\n`; });
+  md += `**${mmss(tl.outroStart)}**  ${vo.outro}\n\n`;
 }
 fs.writeFileSync(path.join(__dirname, 'voix_off_a_lire.md'), md);
 console.log('ok');

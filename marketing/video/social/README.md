@@ -46,6 +46,16 @@ Les M01 à M06 couvrent les sujets cités en priorité par le playbook. Les M07 
 | `exports/M29_douleur_rapports_short.mp4` | La douleur pendant les rapports est normale, il faut la supporter. | 33,5 s | Carte n°29 |
 | `exports/M30_pertes_changent_short.mp4` | Des pertes qui changent d’odeur ou de couleur, avec des démangeaisons, méritent une consultation. | 33,5 s | Carte n°30 |
 
+### Contenus santé TikTok
+
+| Fichier | Sujet | Durée | Source du contenu |
+| --- | --- | --- | --- |
+| `exports/C01_grossesse_signes_maternite_tiktok.mp4` | Grossesse : les signes qui ne doivent jamais attendre | 42 s | Écran Grossesse « Quand aller à la maternité » et carte n°14 |
+| `exports/C02_postpartum_et_moi_tiktok.mp4` | Après l'accouchement : et moi ? | 44 s | Parcours post-partum (`data/parcours.ts`) |
+| `exports/C03_mycose_vaginale_tiktok.mp4` | Mycose vaginale : ce n'est pas une IST | 40 s | Article « Pertes vaginales » (`data/articles.ts`) et carte n°4 |
+
+Les textes reprennent ceux de l'app, raccourcis pour la vidéo, sans aucun ajout médical. Les tutoriels TikTok « Remplir mon orientation » (T08) et « Apprendre en jouant » (T09) se trouvent dans `../tutorials/exports/`.
+
 Les autres livrables :
 - `exports/covers/` : la couverture de chaque vidéo (fond beige, titre en Cormorant Garamond, logo toujours en bas à gauche) ;
 - `scripts/` : la voix off française et la voix off wolof de chaque vidéo, minutées ;

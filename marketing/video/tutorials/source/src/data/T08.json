@@ -1,0 +1,177 @@
+{
+  "id": "T08",
+  "slug": "orientation",
+  "title": "Remplir mon orientation",
+  "subtitle": "5 questions pour des conseils adaptés",
+  "intro": {
+    "character": "kit/reflechissant.png"
+  },
+  "outro": {
+    "character": "kit/connectee.png",
+    "line": "Tes réponses restent modifiables à tout moment."
+  },
+  "beats": [
+    {
+      "img": "captures/T08/01.jpg",
+      "label": "Ton orientation",
+      "sub": "Certaines réponses sont déjà remplies",
+      "dur": 4,
+      "url": "/orientation",
+      "box": {
+        "x": 55,
+        "y": 114,
+        "w": 305,
+        "h": 54
+      }
+    },
+    {
+      "img": "captures/T08/02.jpg",
+      "label": "Vérifie ta tranche d’âge",
+      "sub": "Puis continue",
+      "dur": 3.5,
+      "url": "/orientation",
+      "tap": {
+        "x": 139,
+        "y": 700,
+        "w": 90,
+        "h": 32
+      }
+    },
+    {
+      "img": "captures/T08/03.jpg",
+      "label": "Ton besoin du moment",
+      "sub": "Cycle, grossesse, prévention…",
+      "dur": 3.5,
+      "url": "/orientation",
+      "tap": {
+        "x": 32,
+        "y": 525,
+        "w": 94,
+        "h": 32
+      }
+    },
+    {
+      "img": "captures/T08/04.jpg",
+      "label": "Continue",
+      "sub": null,
+      "dur": 2.5,
+      "url": "/orientation",
+      "tap": {
+        "x": 139,
+        "y": 700,
+        "w": 90,
+        "h": 32
+      }
+    },
+    {
+      "img": "captures/T08/05.jpg",
+      "label": "Le format que tu préfères",
+      "sub": "Court, détaillé, audio ou mixte",
+      "dur": 3.5,
+      "url": "/orientation",
+      "tap": {
+        "x": 32,
+        "y": 499,
+        "w": 57,
+        "h": 32
+      }
+    },
+    {
+      "img": "captures/T08/06.jpg",
+      "label": "Continue",
+      "sub": null,
+      "dur": 2.5,
+      "url": "/orientation",
+      "tap": {
+        "x": 139,
+        "y": 621,
+        "w": 90,
+        "h": 32
+      }
+    },
+    {
+      "img": "captures/T08/07.jpg",
+      "label": "Comment être accompagnée",
+      "sub": "Même très discrètement",
+      "dur": 3.5,
+      "url": "/orientation",
+      "tap": {
+        "x": 32,
+        "y": 419,
+        "w": 103,
+        "h": 32
+      }
+    },
+    {
+      "img": "captures/T08/08.jpg",
+      "label": "Continue",
+      "sub": null,
+      "dur": 2.5,
+      "url": "/orientation",
+      "tap": {
+        "x": 139,
+        "y": 647,
+        "w": 90,
+        "h": 32
+      }
+    },
+    {
+      "img": "captures/T08/09.jpg",
+      "label": "Ton objectif à 30 jours",
+      "sub": null,
+      "dur": 3.5,
+      "url": "/orientation",
+      "tap": {
+        "x": 32,
+        "y": 499,
+        "w": 149,
+        "h": 32
+      }
+    },
+    {
+      "img": "captures/T08/10.jpg",
+      "label": "Termine",
+      "sub": null,
+      "dur": 2.5,
+      "url": "/orientation",
+      "tap": {
+        "x": 143,
+        "y": 623,
+        "w": 83,
+        "h": 32
+      }
+    },
+    {
+      "img": "captures/T08/11.jpg",
+      "label": "Le résumé de tes réponses",
+      "sub": "Pour adapter tes suggestions",
+      "dur": 4.5,
+      "url": "/orientation",
+      "box": {
+        "x": 37,
+        "y": 95,
+        "w": 316,
+        "h": 62
+      }
+    },
+    {
+      "img": "captures/T08/12.jpg",
+      "label": "Découvre ton espace",
+      "sub": null,
+      "dur": 3,
+      "url": "/orientation",
+      "tap": {
+        "x": 90,
+        "y": 478,
+        "w": 188,
+        "h": 32
+      }
+    }
+  ],
+  "capturedAt": "2026-12-16T16:30:48.146Z",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "dpr": 3
+}
