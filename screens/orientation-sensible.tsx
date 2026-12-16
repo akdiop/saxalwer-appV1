@@ -319,7 +319,7 @@ export default function OrientationSensiblePage() {
   React.useEffect(() => {
     trackEvent('orientation_started', {}, { instanceId: orientationInstanceId });
   }, [orientationInstanceId]);
-  const { language, saveSensitiveOrientation, discreteMode } = useApp();
+  const { language, saveSensitiveOrientation } = useApp();
   const wo = language === 'wo';
 
   const [step, setStep] = React.useState<Step>(1);
@@ -404,7 +404,7 @@ export default function OrientationSensiblePage() {
           ))}
         </View>
 
-        <View style={[styles.infoCard, discreteMode && styles.blurred]}>
+        <View style={styles.infoCard}>
           <Text style={styles.infoTitle}>
             {wo ? 'Yoon wii dafay xool itam li nga mën a war a waxtaane balaa ngay seetal doktoor' : 'Ce parcours regarde aussi ce qu’il faut parfois négocier avant une consultation'}
           </Text>
@@ -418,7 +418,7 @@ export default function OrientationSensiblePage() {
         ) : null}
 
         {step === 1 ? (
-          <View style={[styles.section, discreteMode && styles.blurred]}>
+          <View style={styles.section}>
             <Text style={styles.sectionTitle}>
               {wo ? 'Naka ngay yëge sa bopp ci mbir yii ?' : 'Comment te sens-tu face à ces sujets ?'}
             </Text>
@@ -444,7 +444,7 @@ export default function OrientationSensiblePage() {
         ) : null}
 
         {step === 2 ? (
-          <View style={[styles.section, discreteMode && styles.blurred]}>
+          <View style={styles.section}>
             <Text style={styles.sectionTitle}>
               {wo ? 'Ci sa wet, naka lañu xoole mbir yii dëgg-dëgg ?' : 'Autour de toi, comment ces sujets sont-ils réellement perçus ?'}
             </Text>
@@ -499,7 +499,7 @@ export default function OrientationSensiblePage() {
         ) : null}
 
         {step === 3 ? (
-          <View style={[styles.section, discreteMode && styles.blurred]}>
+          <View style={styles.section}>
             <Text style={styles.sectionTitle}>
               {wo ? 'Ci sa kër, naka lañuy dogale dëgg-dëgg ci mbiri faju ?' : 'Dans ton foyer, comment se gèrent réellement les décisions liées aux soins ?'}
             </Text>
@@ -564,7 +564,7 @@ export default function OrientationSensiblePage() {
         ) : null}
 
         {step === 4 ? (
-          <View style={[styles.section, discreteMode && styles.blurred]}>
+          <View style={styles.section}>
             <Text style={styles.sectionTitle}>
               {wo ? 'Bu seetu doktoor mënee am, ci ban anam nga ciy mën a dem dëgg-dëgg ?' : 'Quand une consultation devient possible, dans quelles conditions peux-tu vraiment y accéder ?'}
             </Text>
@@ -611,7 +611,7 @@ export default function OrientationSensiblePage() {
         ) : null}
 
         {step === 5 ? (
-          <View style={[styles.section, discreteMode && styles.blurred]}>
+          <View style={styles.section}>
             <View style={styles.resultCard}>
               <View style={styles.resultIconWrap}>
                 <Feather name="heart" size={22} color={COLORS.deepGreen} />
@@ -799,5 +799,4 @@ const styles = StyleSheet.create({
   },
   nextBtnDisabled: { opacity: 0.45 },
   nextText: { color: '#fff', fontSize: 14, fontWeight: '700' },
-  blurred: { opacity: 0.06 },
 });

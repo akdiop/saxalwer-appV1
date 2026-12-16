@@ -1,6 +1,6 @@
 # T10 — Mon orientation sensible
 
-Durée : 64.5 s · Format 1080×1920 · 30 i/s · Vidéo sans son
+Durée : 68.5 s · Format 1080×1920 · 30 i/s · Vidéo sans son
 
 Voix : française, féminine, calme et chaleureuse, tutoiement. Lire « SaxalWér » : **sa-khal-wèr**.
 
@@ -22,8 +22,9 @@ Voix : française, féminine, calme et chaleureuse, tutoiement. Lire « SaxalWé
 | 14 | 0:44.5 | 0:48.5 | Choisis ce qui t’aiderait le plus. | 6 | 1.7 mots/s |
 | 15 | 0:48.5 | 0:51.0 | Et termine. | 2 | 1.0 mots/s |
 | 16 | 0:51.0 | 0:55.0 | L’écran se masque tout seul, pour te protéger. | 8 | 2.2 mots/s |
-| 17 | 0:55.0 | 0:59.5 | Touche Afficher pour revoir. SaxalWér adapte ses conseils, avec plus de discrétion. | 12 | 2.9 mots/s |
-| 18 | 0:59.5 | 1:04.5 | Tes réponses restent sur ton téléphone. | 6 | 1.3 mots/s |
+| 17 | 0:55.0 | 0:58.0 | Touche Afficher pour revoir. | 4 | 1.5 mots/s |
+| 18 | 0:58.0 | 1:03.5 | SaxalWér adapte ses conseils, avec plus de discrétion. | 8 | 1.6 mots/s |
+| 19 | 1:03.5 | 1:08.5 | Tes réponses restent sur ton téléphone. | 6 | 1.3 mots/s |
 
 Texte continu (transcription) :
 

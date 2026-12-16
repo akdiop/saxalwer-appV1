@@ -32,7 +32,7 @@
 15. Tutoriel T07 : Confidentialité et contrôle (44 s)
 16. Tutoriel T08 : Remplir mon orientation (48 s)
 17. Tutoriel T09 : Apprendre en jouant (42.5 s)
-18. Tutoriel T10 : Mon orientation sensible (64.5 s)
+18. Tutoriel T10 : Mon orientation sensible (68.5 s)
 19. Réseaux : Enceinte pendant les règles : mythe ou réalité ? (40 s)
 20. Réseaux : Le SOPK change de nom (33.5 s)
 21. Mythe ou réalité : La contraception hormonale rend stérile : mythe ou réalité ? (31.5 s)
@@ -501,7 +501,7 @@ Fichier vidéo : `tutorials/exports/T09_jeux.mp4`
 
 ---
 
-## Tutoriel T10 : Mon orientation sensible (64.5 s)
+## Tutoriel T10 : Mon orientation sensible (68.5 s)
 
 Fichier vidéo : `tutorials/exports/T10_orientation-sensible.mp4`
 
@@ -537,9 +537,11 @@ Fichier vidéo : `tutorials/exports/T10_orientation-sensible.mp4`
 
 **0:51**  L’écran se masque tout seul, pour te protéger.
 
-**0:55**  Touche Afficher pour revoir. SaxalWér adapte ses conseils, avec plus de discrétion.
+**0:55**  Touche Afficher pour revoir.
 
-**0:59**  Tes réponses restent sur ton téléphone.
+**0:58**  SaxalWér adapte ses conseils, avec plus de discrétion.
+
+**1:03**  Tes réponses restent sur ton téléphone.
 
 
 

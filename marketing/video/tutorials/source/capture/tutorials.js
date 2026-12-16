@@ -214,7 +214,8 @@ const TUTORIALS = [
       { label: 'Ce qui t’aiderait le plus', sub: 'Plusieurs choix possibles', pre: [{ click: { t: 'Des mots neutres, moins frontaux', exact: true }, wait: 500 }], tap: { t: 'Préparer ce que je peux dire en consultation', exact: true }, wait: 600, dur: 4 },
       { label: 'Termine', tap: { t: 'Terminer', exact: true }, wait: 3500, dur: 2.5 },
       { label: 'L’écran se masque tout seul', sub: 'Le mode discret te protège', box: 'Mode discret actif', dur: 4 },
-      { label: 'Touche « Afficher » pour revoir', sub: 'Tes conseils deviennent plus discrets', tap: { t: 'Afficher', exact: true }, wait: 4500, dur: 4.5 },
+      { label: 'Touche « Afficher » pour revoir', tap: { t: 'Afficher', exact: true }, wait: 2500, dur: 3 },
+      { label: 'Ce qu’on retient pour toi', sub: 'Des options plus discrètes, sur la carte et dans l’assistante', box: 'On sera particulièrement attentifs', dur: 5.5 },
     ],
   },
 ];

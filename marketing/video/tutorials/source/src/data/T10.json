@@ -209,8 +209,8 @@
     {
       "img": "captures/T10/16.jpg",
       "label": "Touche « Afficher » pour revoir",
-      "sub": "Tes conseils deviennent plus discrets",
-      "dur": 4.5,
+      "sub": null,
+      "dur": 3,
       "url": "/orientation-sensible",
       "tap": {
         "x": 159,
@@ -218,9 +218,22 @@
         "w": 72,
         "h": 31
       }
+    },
+    {
+      "img": "captures/T10/17.jpg",
+      "label": "Ce qu’on retient pour toi",
+      "sub": "Des options plus discrètes, sur la carte et dans l’assistante",
+      "dur": 5.5,
+      "url": "/orientation-sensible",
+      "box": {
+        "x": 54,
+        "y": 285,
+        "w": 282,
+        "h": 28
+      }
     }
   ],
-  "capturedAt": "2026-12-16T16:42:52.052Z",
+  "capturedAt": "2026-12-16T16:56:28.749Z",
   "viewport": {
     "width": 390,
     "height": 844
