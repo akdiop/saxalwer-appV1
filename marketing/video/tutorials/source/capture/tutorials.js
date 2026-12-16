@@ -190,6 +190,33 @@ const TUTORIALS = [
       { label: 'Ta réponse est expliquée', dur: 4.5 },
     ],
   },
+  {
+    id: 'T10',
+    slug: 'orientation-sensible',
+    title: 'Mon orientation sensible',
+    subtitle: 'Pour ce qu’on n’ose pas toujours dire',
+    intro: { character: 'kit/securite.png' },
+    outro: { character: 'kit/securite.png', line: 'Tes réponses restent sur ton téléphone.' },
+    setup: [{ goto: '/orientation-sensible', wait: 4500 }],
+    beats: [
+      { label: 'Ce qu’on n’ose pas toujours dire', sub: 'Tabous, foyer, argent, déplacement', box: 'Ce parcours regarde aussi', dur: 4.5 },
+      { label: 'Comment te sens-tu ?', sub: 'Choisis ce qui te correspond', tap: { t: 'Prête à avancer', exact: true }, wait: 700, dur: 3.5 },
+      { label: 'Continue', tap: { t: 'Continuer', exact: true }, wait: 2000, dur: 2.5 },
+      { label: 'Le sujet est-il tabou autour de toi ?', tap: { t: 'Le sujet est sensible, on en parle peu', exact: true }, wait: 600, dur: 3.5 },
+      { label: 'D’où viendrait le jugement ?', tap: { t: 'Je crains surtout les réactions du foyer ou de la famille', exact: true }, wait: 600, dur: 3.5 },
+      { label: 'Comment tu en parles', sub: 'Avec des mots directs ou détournés', pre: [{ click: { t: 'Je dois tenir compte des attentes du foyer avant d’agir', exact: true }, wait: 600 }], tap: { t: 'Je préfère employer des mots neutres ou indirects', exact: true }, wait: 600, dur: 3.5 },
+      { label: 'Continue', tap: { t: 'Continuer', exact: true }, wait: 2000, dur: 2.5 },
+      { label: 'Qui décide dans ton foyer ?', tap: { t: 'Je peux décider, mais j’en parle souvent avec quelqu’un du foyer', exact: true }, wait: 600, dur: 3.5 },
+      { label: 'L’argent pour te soigner', pre: [{ click: { t: 'Je préfère prévenir quelqu’un, sans permission formelle', exact: true }, wait: 500 }, { click: { t: 'Je donne parfois une explication rapide', exact: true }, wait: 500 }], tap: { t: 'L’argent pour les soins dépend souvent d’une autre personne', exact: true }, wait: 600, dur: 3.5 },
+      { label: 'Et le déplacement', tap: { t: 'J’ai parfois besoin d’être aidée pour m’organiser ou me déplacer', exact: true }, wait: 600, dur: 3.5 },
+      { label: 'Continue', tap: { t: 'Continuer', exact: true }, wait: 2000, dur: 2.5 },
+      { label: 'Peux-tu parler librement en consultation ?', pre: [{ click: { t: 'Je peux consulter, mais il faut trouver le bon moment ou un prétexte discret', exact: true }, wait: 500 }], tap: { t: 'Même en consultation, je n’ose pas toujours dire le fond du sujet', exact: true }, wait: 600, dur: 4 },
+      { label: 'Ce qui t’aiderait le plus', sub: 'Plusieurs choix possibles', pre: [{ click: { t: 'Des mots neutres, moins frontaux', exact: true }, wait: 500 }], tap: { t: 'Préparer ce que je peux dire en consultation', exact: true }, wait: 600, dur: 4 },
+      { label: 'Termine', tap: { t: 'Terminer', exact: true }, wait: 3500, dur: 2.5 },
+      { label: 'L’écran se masque tout seul', sub: 'Le mode discret te protège', box: 'Mode discret actif', dur: 4 },
+      { label: 'Touche « Afficher » pour revoir', sub: 'Tes conseils deviennent plus discrets', tap: { t: 'Afficher', exact: true }, wait: 4500, dur: 4.5 },
+    ],
+  },
 ];
 
 module.exports = { TUTORIALS, BASE_SETUP };

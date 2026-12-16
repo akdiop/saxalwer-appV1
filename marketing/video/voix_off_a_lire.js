@@ -35,19 +35,32 @@ for (const v of B.VIDEOS) {
   md += `\n---\n\n## Vidéo de marque ${tl.total} s (${v.width}×${v.height})\n\nFichier vidéo : \`brand/exports/${v.id}.mp4\`\n\n`;
   tl.scenes.forEach((s) => { md += `**${mmss(s.start)}**  ${s.vo}\n\n`; });
 }
-for (const v of SO.VIDEOS.filter((x) => x.id.startsWith('C'))) {
-  const tl = SO.timeline(v);
-  md += `\n---\n\n## TikTok : ${v.title} (${tl.total} s)\n\nFichier vidéo : \`social/exports/${v.id}.mp4\`\n\n`;
-  tl.scenes.filter((s) => s.type !== 'loop').forEach((s) => { md += `**${mmss(s.start)}**  ${s.vo}\n\n`; });
-}
-for (const id of ['T08', 'T09']) {
+const social = (prefix, label) => {
+  for (const v of SO.VIDEOS.filter((x) => x.id.startsWith(prefix))) {
+    const tl = SO.timeline(v);
+    md += `\n---\n\n## ${label} : ${v.title.replace(/\u00A0/g, ' ')} (${tl.total} s)\n\nFichier vidéo : \`social/exports/${v.id}.mp4\`\n\n`;
+    tl.scenes.filter((s) => s.type !== 'loop').forEach((s) => { md += `**${mmss(s.start)}**  ${s.vo}\n\n`; });
+  }
+};
+md += '\n\n# Contenus santé TikTok\n';
+social('C', 'TikTok');
+md += '\n\n# Tutoriels (T01 à T10)\n';
+for (const id of ['T01', 'T02', 'T03', 'T04', 'T05', 'T06', 'T07', 'T08', 'T09', 'T10']) {
   const data = JSON.parse(fs.readFileSync(path.join(__dirname, 'tutorials/source/src/data', `${id}.json`), 'utf8'));
   const tl = TL.timeline(data);
   const vo = NAR[id];
-  md += `\n---\n\n## Tutoriel TikTok : ${data.title} (${tl.total} s)\n\nFichier vidéo : \`tutorials/exports/${id}_${data.slug}.mp4\`\n\n`;
+  md += `\n---\n\n## Tutoriel ${id} : ${data.title} (${tl.total} s)\n\nFichier vidéo : \`tutorials/exports/${id}_${data.slug}.mp4\`\n\n`;
   md += `**0:00**  ${vo.intro}\n\n`;
   tl.beats.forEach((b, i) => { md += `**${mmss(b.start)}**  ${vo.beats[i]}\n\n`; });
   md += `**${mmss(tl.outroStart)}**  ${vo.outro}\n\n`;
 }
+md += '\n\n# Vidéos réseaux du playbook\n';
+social('S', 'Réseaux');
+md += '\n\n# Série « Mythe ou réalité » (M01 à M30)\n';
+social('M', 'Mythe ou réalité');
+// Sommaire : liste des vidéos, inséré avant la première vidéo.
+const titles = [...md.matchAll(/^## (.+)$/gm)].map((m) => m[1]);
+const toc = `\n## Sommaire (${titles.length} vidéos)\n\n${titles.map((t, i) => `${i + 1}. ${t}`).join('\n')}\n`;
+md = md.replace('\n---\n', `${toc}\n---\n`);
 fs.writeFileSync(path.join(__dirname, 'voix_off_a_lire.md'), md);
 console.log('ok');
