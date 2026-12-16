@@ -29,7 +29,7 @@ const SITUATION_THEMES: Partial<Record<LifeSituation, SituationTheme>> = {
   },
   trying: {
     accent: BASE_ACCENTS.terracotta,
-    greeting: { fr: 'Bonjour,', wo: 'Asalaa maalekum,' },
+    greeting: { fr: 'Bonjour,', wo: 'Salam aleykoum,' },
     subgreeting: {
       fr: 'Chaque cycle est une nouvelle chance. Prenons soin de toi.',
       wo: 'Weer wu nekk ab jot bu bees la. Nan toppatoo sa bopp.',
@@ -38,7 +38,7 @@ const SITUATION_THEMES: Partial<Record<LifeSituation, SituationTheme>> = {
   },
   postpartum: {
     accent: BASE_ACCENTS.gold,
-    greeting: { fr: 'Bonjour,', wo: 'Asalaa maalekum,' },
+    greeting: { fr: 'Bonjour,', wo: 'Salam aleykoum,' },
     subgreeting: {
       fr: 'Le post-partum est une renaissance. Douceur avant tout.',
       wo: 'Ginnaaw wasin, mel na ni juddu bu bees. Lewet moo jiitu.',
@@ -47,7 +47,7 @@ const SITUATION_THEMES: Partial<Record<LifeSituation, SituationTheme>> = {
   },
   menopause: {
     accent: BASE_ACCENTS.cocoa,
-    greeting: { fr: 'Bonjour,', wo: 'Asalaa maalekum,' },
+    greeting: { fr: 'Bonjour,', wo: 'Salam aleykoum,' },
     subgreeting: {
       fr: 'Cette transition est une sagesse. Honorons-la ensemble.',
       wo: 'Jàll bii xam-xam la. Nan ko teral ànd.',
@@ -56,7 +56,7 @@ const SITUATION_THEMES: Partial<Record<LifeSituation, SituationTheme>> = {
   },
   cycles: {
     accent: BASE_ACCENTS.deepGreen,
-    greeting: { fr: 'Bonjour,', wo: 'Asalaa maalekum,' },
+    greeting: { fr: 'Bonjour,', wo: 'Salam aleykoum,' },
     subgreeting: {
       fr: 'Écoute ton corps. Chaque cycle te parle.',
       wo: 'Déglul sa yaram. Weer wu nekk am na lu mu lay wax.',
@@ -65,7 +65,7 @@ const SITUATION_THEMES: Partial<Record<LifeSituation, SituationTheme>> = {
   },
   contraception: {
     accent: BASE_ACCENTS.green2,
-    greeting: { fr: 'Bonjour,', wo: 'Asalaa maalekum,' },
+    greeting: { fr: 'Bonjour,', wo: 'Salam aleykoum,' },
     subgreeting: {
       fr: 'Ton corps, tes choix. On t\'accompagne à chaque étape.',
       wo: 'Sa yaram, sa tànn. Nu ngi ànd ak yaw ci tappaat bu nekk.',
@@ -83,7 +83,7 @@ const SITUATION_THEMES: Partial<Record<LifeSituation, SituationTheme>> = {
   },
   general: {
     accent: BASE_ACCENTS.deepGreen,
-    greeting: { fr: 'Bonjour,', wo: 'Asalaa maalekum,' },
+    greeting: { fr: 'Bonjour,', wo: 'Salam aleykoum,' },
     subgreeting: {
       fr: 'Cet espace est tien. Explore à ton rythme.',
       wo: 'Bérab bii sa bos la. Xoolal ci sa ndànk.',

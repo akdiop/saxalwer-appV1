@@ -13,7 +13,7 @@ Toutes les images d’application sont de vraies captures (export web de l’app
 | 5 | 0:28.0–0:34.0 | Fonction | capture réelle `captures/T05_04.jpg` ; illustration `kit/conversation.png` | Comprendre · Des lectures claires · À lire ou à écouter, en français et en wolof. | Lis ou écoute des contenus clairs, en français et en wolof. |
 | 6 | 0:34.0–0:40.0 | Fonction | capture réelle `captures/T04_liste.jpg` ; illustration `kit/guide_centre.png` | S’orienter · Trouver un centre de santé · Les structures proches de toi, pour appeler ou t’y rendre. | Et trouve un centre de santé près de chez toi. |
 | 7 | 0:40.0–0:52.0 | Confidentialité et accessibilité | captures réelles `captures/T07_04.jpg`, `captures/T07_01.jpg`, `captures/T07_03.jpg` (accueil → écran masqué par le bouton œil) | Discrète et accessible · Sans compte ni e-mail, Code d’ouverture, Mode discret, Masquage en un geste, Mode simplifié, Français et wolof | Pas de compte, pas d’e-mail. Un code d’ouverture, un mode discret, un mode simplifié : c’est toi qui décides. |
-| 8 | 0:52.0–1:00.0 | Appel à l’action | illustration `kit/presentatrice.png` ; logo officiel | Découvrez SaxalWér · saxalwer.com · mention éducative | SaxalWér. Ton corps, ton rythme, ta paix. Découvrez-la sur saxalwer.com. |
+| 8 | 0:52.0–1:00.0 | Appel à l’action | illustration `kit/presentatrice.png` ; logo officiel | Découvrez SaxalWér · www.saxalwer.com · mention éducative | SaxalWér. Ton corps, ton rythme, ta paix. Découvrez-la sur www.saxalwer.com. |
 
 ## saxalwer_social_30s_9x16.mp4 — 1080×1920, 30 s
 
@@ -24,7 +24,7 @@ Toutes les images d’application sont de vraies captures (export web de l’app
 | 3 | 0:07.0–0:14.0 | Fonction | capture réelle `captures/T02_07.jpg` ; illustration `kit/bulles_dialogue.png` | Poser ses questions · Une assistante qui informe · Des réponses simples, sans jugement. Une information, jamais un diagnostic. | Pose tes questions à l’assistante. Elle informe, sans jamais poser de diagnostic. |
 | 4 | 0:14.0–0:21.0 | Fonction | capture réelle `captures/T03_04.jpg` ; illustration `kit/smartphone.png` | Suivre son cycle · Ton cycle, à ton rythme · Repères, phases et conseils, gardés sur ton téléphone. | Suis ton cycle à ton rythme, avec des repères simples. |
 | 5 | 0:21.0–0:25.5 | Confidentialité et accessibilité | captures réelles `captures/T07_04.jpg`, `captures/T07_01.jpg`, `captures/T07_03.jpg` (accueil → écran masqué par le bouton œil) | Discrète et accessible · Sans compte ni e-mail, Mode discret, Français et wolof | Sans compte, discrète, en français et en wolof. |
-| 6 | 0:25.5–0:30.0 | Appel à l’action | illustration `kit/presentatrice.png` ; logo officiel | Découvrez SaxalWér · saxalwer.com · mention éducative | Découvrez SaxalWér sur saxalwer.com. |
+| 6 | 0:25.5–0:30.0 | Appel à l’action | illustration `kit/presentatrice.png` ; logo officiel | Découvrez SaxalWér · www.saxalwer.com · mention éducative | Découvrez SaxalWér sur www.saxalwer.com. |
 
 ## saxalwer_social_15s_9x16.mp4 — 1080×1920, 15 s
 
@@ -33,7 +33,7 @@ Toutes les images d’application sont de vraies captures (export web de l’app
 | 1 | 0:00.0–0:03.5 | Révélation de la marque | illustration `kit/trois_femmes.png` ; logo officiel | SAXALWÉR · Ton corps, ton rythme, ta paix. · Une application de santé féminine pensée depuis le Sénégal, en français et en wolof. | SaxalWér : ta santé, en toute discrétion. |
 | 2 | 0:03.5–0:07.5 | Fonction | capture réelle `captures/T02_07.jpg` ; illustration `kit/bulles_dialogue.png` | Poser ses questions · Une assistante qui informe · Des réponses simples, sans jugement. Une information, jamais un diagnostic. | Une assistante qui informe. |
 | 3 | 0:07.5–0:11.0 | Fonction | capture réelle `captures/T03_04.jpg` ; illustration `kit/smartphone.png` | Suivre son cycle · Ton cycle, à ton rythme · Repères, phases et conseils, gardés sur ton téléphone. | Ton cycle, à ton rythme. |
-| 4 | 0:11.0–0:15.0 | Appel à l’action | illustration `kit/presentatrice.png` ; logo officiel | Découvrez SaxalWér · saxalwer.com · mention éducative | Découvrez SaxalWér sur saxalwer.com. |
+| 4 | 0:11.0–0:15.0 | Appel à l’action | illustration `kit/presentatrice.png` ; logo officiel | Découvrez SaxalWér · www.saxalwer.com · mention éducative | Découvrez SaxalWér sur www.saxalwer.com. |
 
 ## Notes de réalisation
 

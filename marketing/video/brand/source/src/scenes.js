@@ -24,7 +24,7 @@ const PRIVACY = {
   chips: ['Sans compte ni e-mail', 'Code d’ouverture', 'Mode discret', 'Masquage en un geste', 'Mode simplifié', 'Français et wolof'],
   imgs: ['captures/T07_04.jpg', 'captures/T07_01.jpg', 'captures/T07_03.jpg'],
 };
-const CTA = { type: 'cta', title: 'Découvrez SaxalWér', url: 'saxalwer.com', character: 'kit/presentatrice.png' };
+const CTA = { type: 'cta', title: 'Découvrez SaxalWér', url: 'www.saxalwer.com', character: 'kit/presentatrice.png' };
 
 const VIDEOS = [
   {
@@ -37,7 +37,7 @@ const VIDEOS = [
       { ...F_LIB, dur: 6, vo: 'Lis ou écoute des contenus clairs, en français et en wolof.' },
       { ...F_MAP, dur: 6, vo: 'Et trouve un centre de santé près de chez toi.' },
       { ...PRIVACY, dur: 12, vo: 'Pas de compte, pas d’e-mail. Un code d’ouverture, un mode discret, un mode simplifié : c’est toi qui décides.' },
-      { ...CTA, dur: 8, vo: 'SaxalWér. Ton corps, ton rythme, ta paix. Découvrez-la sur saxalwer.com.' },
+      { ...CTA, dur: 8, vo: 'SaxalWér. Ton corps, ton rythme, ta paix. Découvrez-la sur www.saxalwer.com.' },
     ],
   },
   {
@@ -48,7 +48,7 @@ const VIDEOS = [
       { ...F_AI, dur: 7, vo: 'Pose tes questions à l’assistante. Elle informe, sans jamais poser de diagnostic.' },
       { ...F_CYCLE, dur: 7, vo: 'Suis ton cycle à ton rythme, avec des repères simples.' },
       { ...PRIVACY, chips: ['Sans compte ni e-mail', 'Mode discret', 'Français et wolof'], dur: 4.5, vo: 'Sans compte, discrète, en français et en wolof.' },
-      { ...CTA, dur: 4.5, vo: 'Découvrez SaxalWér sur saxalwer.com.' },
+      { ...CTA, dur: 4.5, vo: 'Découvrez SaxalWér sur www.saxalwer.com.' },
     ],
   },
   {
@@ -57,7 +57,7 @@ const VIDEOS = [
       { ...REVEAL, dur: 3.5, vo: 'SaxalWér : ta santé, en toute discrétion.' },
       { ...F_AI, dur: 4, vo: 'Une assistante qui informe.' },
       { ...F_CYCLE, dur: 3.5, vo: 'Ton cycle, à ton rythme.' },
-      { ...CTA, dur: 4, vo: 'Découvrez SaxalWér sur saxalwer.com.' },
+      { ...CTA, dur: 4, vo: 'Découvrez SaxalWér sur www.saxalwer.com.' },
     ],
   },
 ];

@@ -31,7 +31,7 @@ Les autres livrables :
 | 1:23 | Impact : laboratoire de données (en préparation) |
 | 1:33 | Où nous en sommes |
 | 1:41 | Ce que nous recherchons |
-| 1:51 | Contact |
+| 1:51 | Contact : www.saxalwer.com et contact@saxalwer.com |
 
 ## Sources des affirmations
 

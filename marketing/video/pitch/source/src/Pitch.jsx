@@ -133,9 +133,8 @@ const Cta = ({ s, f, L }) => (
     <div style={{ position: 'absolute', left: 720, right: 120, top: 0, bottom: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
       <Logo size={120} f={f} />
       <div style={{ fontFamily: serif, fontWeight: 700, fontSize: 96, lineHeight: 1.05, color: C.deepGreen, marginTop: 44, opacity: rise(f, 8) }}>{s.title[L]}</div>
-      <div style={{ fontFamily: sans, fontWeight: 600, fontSize: 40, color: C.cocoa, marginTop: 44, opacity: rise(f, 18) }}>Aïdalaye Diop · {L === 'fr' ? 'Fondatrice' : 'Founder'}</div>
-      <div style={{ display: 'flex', gap: 20, marginTop: 26, opacity: rise(f, 26) }}>
-        <div style={{ fontFamily: sans, fontWeight: 700, fontSize: 36, color: BEIGE, background: C.terracotta, borderRadius: 50, padding: '14px 36px' }}>saxalwer.com</div>
+      <div style={{ display: 'flex', gap: 20, marginTop: 50, opacity: rise(f, 20) }}>
+        <div style={{ fontFamily: sans, fontWeight: 700, fontSize: 36, color: BEIGE, background: C.terracotta, borderRadius: 50, padding: '14px 36px' }}>www.saxalwer.com</div>
         <div style={{ fontFamily: sans, fontWeight: 700, fontSize: 36, color: BEIGE, background: C.deepGreen, borderRadius: 50, padding: '14px 36px' }}>contact@saxalwer.com</div>
       </div>
       <div style={{ fontFamily: sans, fontSize: 24, color: C.muted, marginTop: 40, opacity: rise(f, 34) }}>

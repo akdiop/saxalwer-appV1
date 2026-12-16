@@ -176,8 +176,8 @@ const SCENES = [
     type: 'cta', dur: 8, character: 'kit/presentatrice.png',
     title: { fr: 'Construisons-la ensemble', en: 'Let’s build it together' },
     vo: {
-      fr: 'SaxalWér. Construisons-la ensemble.',
-      en: 'SaxalWér. Let’s build it together.',
+      fr: 'SaxalWér. Construisons-la ensemble, sur www.saxalwer.com.',
+      en: 'SaxalWér. Let’s build it together, at www.saxalwer.com.',
     },
   },
 ];

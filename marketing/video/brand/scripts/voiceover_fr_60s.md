@@ -11,8 +11,8 @@ Voix : femme adulte, chaleureuse, posée, confiante ; tutoiement dans les scène
 | 5 | 0:28.0 | 0:34.0 | Lis ou écoute des contenus clairs, en français et en wolof. | 11 | 2.0 mots/s |
 | 6 | 0:34.0 | 0:40.0 | Et trouve un centre de santé près de chez toi. | 10 | 1.8 mots/s |
 | 7 | 0:40.0 | 0:52.0 | Pas de compte, pas d’e-mail. Un code d’ouverture, un mode discret, un mode simplifié : c’est toi qui décides. | 19 | 1.7 mots/s |
-| 8 | 0:52.0 | 1:00.0 | SaxalWér. Ton corps, ton rythme, ta paix. Découvrez-la sur saxalwer.com. | 10 | 1.3 mots/s |
+| 8 | 0:52.0 | 1:00.0 | SaxalWér. Ton corps, ton rythme, ta paix. Découvrez-la sur www.saxalwer.com. | 10 | 1.3 mots/s |
 
 Texte continu :
 
-> Une question sur ton corps, ton cycle, ta contraception… Où trouver une information claire, fiable et discrète ? Voici SaxalWér. Une application de santé féminine pensée depuis le Sénégal, en français et en wolof. Pose tes questions à l’assistante : elle informe, sans jamais poser de diagnostic. Suis ton cycle à ton rythme, avec des repères simples. Lis ou écoute des contenus clairs, en français et en wolof. Et trouve un centre de santé près de chez toi. Pas de compte, pas d’e-mail. Un code d’ouverture, un mode discret, un mode simplifié : c’est toi qui décides. SaxalWér. Ton corps, ton rythme, ta paix. Découvrez-la sur saxalwer.com.
+> Une question sur ton corps, ton cycle, ta contraception… Où trouver une information claire, fiable et discrète ? Voici SaxalWér. Une application de santé féminine pensée depuis le Sénégal, en français et en wolof. Pose tes questions à l’assistante : elle informe, sans jamais poser de diagnostic. Suis ton cycle à ton rythme, avec des repères simples. Lis ou écoute des contenus clairs, en français et en wolof. Et trouve un centre de santé près de chez toi. Pas de compte, pas d’e-mail. Un code d’ouverture, un mode discret, un mode simplifié : c’est toi qui décides. SaxalWér. Ton corps, ton rythme, ta paix. Découvrez-la sur www.saxalwer.com.
