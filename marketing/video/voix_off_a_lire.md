@@ -13,58 +13,61 @@
 - une prise par vidéo, avec une petite pause entre les phrases ;
 - importez ensuite le fichier audio dans ElevenLabs, ou envoyez-le-moi pour que je le cale sur la vidéo.
 
-## Sommaire (50 vidéos)
+## Sommaire (53 vidéos)
 
 1. Pitch financement, version française (1:59)
 2. Pitch financement, English version (1:59)
 3. Vidéo de marque 60 s (1920×1080)
 4. Vidéo de marque 30 s (1080×1920)
 5. Vidéo de marque 15 s (1080×1920)
-6. TikTok : Enceinte : les signes qui ne doivent jamais attendre (42 s)
-7. TikTok : Après l’accouchement : et moi ? (44 s)
-8. TikTok : Mycose vaginale : ce qu’il faut savoir (40 s)
-9. Tutoriel T01 : Bienvenue dans SaxalWér (45 s)
-10. Tutoriel T02 : Poser une question à l’assistante (42.5 s)
-11. Tutoriel T03 : Suivre mon cycle (37.5 s)
-12. Tutoriel T04 : Trouver un centre de santé (31.5 s)
-13. Tutoriel T05 : Explorer la bibliothèque santé (27.5 s)
-14. Tutoriel T06 : Mon journal intime (31.5 s)
-15. Tutoriel T07 : Confidentialité et contrôle (44 s)
-16. Tutoriel T08 : Remplir mon orientation (48 s)
-17. Tutoriel T09 : Apprendre en jouant (42.5 s)
-18. Tutoriel T10 : Mon orientation sensible (68.5 s)
-19. Réseaux : Enceinte pendant les règles : mythe ou réalité ? (40 s)
-20. Réseaux : Le SOPK change de nom (33.5 s)
-21. Mythe ou réalité : La contraception hormonale rend stérile : mythe ou réalité ? (31.5 s)
-22. Mythe ou réalité : Des règles très douloureuses ne sont pas toujours « normales » : mythe ou réalité ? (30.5 s)
-23. Mythe ou réalité : Pendant les règles, on peut se laver et bouger normalement : mythe ou réalité ? (34 s)
-24. Mythe ou réalité : La ménopause arrive brutalement, du jour au lendemain : mythe ou réalité ? (27 s)
-25. Mythe ou réalité : Les douches vaginales et les produits pour « resserrer » le vagin sont bons pour la santé : mythe ou réalité ? (37.5 s)
-26. Mythe ou réalité : Un cycle normal dure toujours exactement 28 jours : mythe ou réalité ? (34.5 s)
-27. Mythe ou réalité : On ne peut pas tomber enceinte pendant les règles : mythe ou réalité ? (30.5 s)
-28. Mythe ou réalité : La pilule du lendemain est un contraceptif comme un autre, on peut la prendre après chaque rapport : mythe ou réalité ? (37 s)
-29. Mythe ou réalité : Une mycose vaginale, c'est forcément un manque d'hygiène : mythe ou réalité ? (34.5 s)
-30. Mythe ou réalité : Le stérilet (DIU) est réservé aux femmes qui ont déjà eu des enfants : mythe ou réalité ? (34 s)
-31. Mythe ou réalité : Des pertes blanches, sans odeur forte, tout au long du cycle, c'est normal : mythe ou réalité ? (32.5 s)
-32. Mythe ou réalité : On peut tomber enceinte dès le tout premier rapport sexuel : mythe ou réalité ? (26.5 s)
-33. Mythe ou réalité : Se laver l'intérieur du vagin avec des produits parfumés, c'est recommandé pour l'hygiène : mythe ou réalité ? (34.5 s)
-34. Mythe ou réalité : L'endométriose ne concerne que les femmes qui n'ont jamais eu d'enfant : mythe ou réalité ? (32 s)
-35. Mythe ou réalité : On ne peut pas attraper une infection sexuellement transmissible sans pénétration complète : mythe ou réalité ? (32.5 s)
-36. Mythe ou réalité : Sauter ses règles grâce à la pilule est dangereux pour la santé : mythe ou réalité ? (36.5 s)
-37. Mythe ou réalité : Une femme enceinte doit manger pour deux : mythe ou réalité ? (33.5 s)
-38. Mythe ou réalité : Les consultations prénatales sont utiles même quand tout va bien : mythe ou réalité ? (31.5 s)
-39. Mythe ou réalité : Pendant la grossesse, il faut éviter toute activité physique : mythe ou réalité ? (36 s)
-40. Mythe ou réalité : Tant qu'on allaite, on ne peut pas retomber enceinte : mythe ou réalité ? (37.5 s)
-41. Mythe ou réalité : Se sentir triste après l'accouchement montre qu'on est une mauvaise mère : mythe ou réalité ? (40.5 s)
-42. Mythe ou réalité : Le dépistage du cancer du col n'est utile que si l'on a des symptômes : mythe ou réalité ? (36.5 s)
-43. Mythe ou réalité : Le vaccin contre le HPV aide à prévenir le cancer du col de l’utérus : mythe ou réalité ? (38 s)
-44. Mythe ou réalité : Une boule dans le sein, c’est forcément un cancer : mythe ou réalité ? (35.5 s)
-45. Mythe ou réalité : Le préservatif est la seule contraception qui protège aussi des IST : mythe ou réalité ? (34 s)
-46. Mythe ou réalité : On peut avoir une IST sans aucun symptôme : mythe ou réalité ? (33 s)
-47. Mythe ou réalité : Après la ménopause, des saignements ne sont pas inquiétants : mythe ou réalité ? (31 s)
-48. Mythe ou réalité : Si un couple n'arrive pas à avoir d'enfant, c'est forcément à cause de la femme : mythe ou réalité ? (32.5 s)
-49. Mythe ou réalité : La douleur pendant les rapports est normale, il faut la supporter : mythe ou réalité ? (33.5 s)
-50. Mythe ou réalité : Des pertes qui changent d’odeur ou de couleur, avec des démangeaisons, méritent une consultation : mythe ou réalité ? (33.5 s)
+6. Construisons SaxalWér ensemble (communauté, 1920×1080, 2:25)
+7. Construisons SaxalWér ensemble (communauté, 1080×1920, 1:23)
+8. Construisons SaxalWér ensemble (communauté, 1080×1080, 1:23)
+9. TikTok : Enceinte : les signes qui ne doivent jamais attendre (42 s)
+10. TikTok : Après l’accouchement : et moi ? (44 s)
+11. TikTok : Mycose vaginale : ce qu’il faut savoir (40 s)
+12. Tutoriel T01 : Bienvenue dans SaxalWér (45 s)
+13. Tutoriel T02 : Poser une question à l’assistante (42.5 s)
+14. Tutoriel T03 : Suivre mon cycle (37.5 s)
+15. Tutoriel T04 : Trouver un centre de santé (31.5 s)
+16. Tutoriel T05 : Explorer la bibliothèque santé (27.5 s)
+17. Tutoriel T06 : Mon journal intime (31.5 s)
+18. Tutoriel T07 : Confidentialité et contrôle (44 s)
+19. Tutoriel T08 : Remplir mon orientation (48 s)
+20. Tutoriel T09 : Apprendre en jouant (42.5 s)
+21. Tutoriel T10 : Mon orientation sensible (68.5 s)
+22. Réseaux : Enceinte pendant les règles : mythe ou réalité ? (40 s)
+23. Réseaux : Le SOPK change de nom (33.5 s)
+24. Mythe ou réalité : La contraception hormonale rend stérile : mythe ou réalité ? (31.5 s)
+25. Mythe ou réalité : Des règles très douloureuses ne sont pas toujours « normales » : mythe ou réalité ? (30.5 s)
+26. Mythe ou réalité : Pendant les règles, on peut se laver et bouger normalement : mythe ou réalité ? (34 s)
+27. Mythe ou réalité : La ménopause arrive brutalement, du jour au lendemain : mythe ou réalité ? (27 s)
+28. Mythe ou réalité : Les douches vaginales et les produits pour « resserrer » le vagin sont bons pour la santé : mythe ou réalité ? (37.5 s)
+29. Mythe ou réalité : Un cycle normal dure toujours exactement 28 jours : mythe ou réalité ? (34.5 s)
+30. Mythe ou réalité : On ne peut pas tomber enceinte pendant les règles : mythe ou réalité ? (30.5 s)
+31. Mythe ou réalité : La pilule du lendemain est un contraceptif comme un autre, on peut la prendre après chaque rapport : mythe ou réalité ? (37 s)
+32. Mythe ou réalité : Une mycose vaginale, c'est forcément un manque d'hygiène : mythe ou réalité ? (34.5 s)
+33. Mythe ou réalité : Le stérilet (DIU) est réservé aux femmes qui ont déjà eu des enfants : mythe ou réalité ? (34 s)
+34. Mythe ou réalité : Des pertes blanches, sans odeur forte, tout au long du cycle, c'est normal : mythe ou réalité ? (32.5 s)
+35. Mythe ou réalité : On peut tomber enceinte dès le tout premier rapport sexuel : mythe ou réalité ? (26.5 s)
+36. Mythe ou réalité : Se laver l'intérieur du vagin avec des produits parfumés, c'est recommandé pour l'hygiène : mythe ou réalité ? (34.5 s)
+37. Mythe ou réalité : L'endométriose ne concerne que les femmes qui n'ont jamais eu d'enfant : mythe ou réalité ? (32 s)
+38. Mythe ou réalité : On ne peut pas attraper une infection sexuellement transmissible sans pénétration complète : mythe ou réalité ? (32.5 s)
+39. Mythe ou réalité : Sauter ses règles grâce à la pilule est dangereux pour la santé : mythe ou réalité ? (36.5 s)
+40. Mythe ou réalité : Une femme enceinte doit manger pour deux : mythe ou réalité ? (33.5 s)
+41. Mythe ou réalité : Les consultations prénatales sont utiles même quand tout va bien : mythe ou réalité ? (31.5 s)
+42. Mythe ou réalité : Pendant la grossesse, il faut éviter toute activité physique : mythe ou réalité ? (36 s)
+43. Mythe ou réalité : Tant qu'on allaite, on ne peut pas retomber enceinte : mythe ou réalité ? (37.5 s)
+44. Mythe ou réalité : Se sentir triste après l'accouchement montre qu'on est une mauvaise mère : mythe ou réalité ? (40.5 s)
+45. Mythe ou réalité : Le dépistage du cancer du col n'est utile que si l'on a des symptômes : mythe ou réalité ? (36.5 s)
+46. Mythe ou réalité : Le vaccin contre le HPV aide à prévenir le cancer du col de l’utérus : mythe ou réalité ? (38 s)
+47. Mythe ou réalité : Une boule dans le sein, c’est forcément un cancer : mythe ou réalité ? (35.5 s)
+48. Mythe ou réalité : Le préservatif est la seule contraception qui protège aussi des IST : mythe ou réalité ? (34 s)
+49. Mythe ou réalité : On peut avoir une IST sans aucun symptôme : mythe ou réalité ? (33 s)
+50. Mythe ou réalité : Après la ménopause, des saignements ne sont pas inquiétants : mythe ou réalité ? (31 s)
+51. Mythe ou réalité : Si un couple n'arrive pas à avoir d'enfant, c'est forcément à cause de la femme : mythe ou réalité ? (32.5 s)
+52. Mythe ou réalité : La douleur pendant les rapports est normale, il faut la supporter : mythe ou réalité ? (33.5 s)
+53. Mythe ou réalité : Des pertes qui changent d’odeur ou de couleur, avec des démangeaisons, méritent une consultation : mythe ou réalité ? (33.5 s)
 
 ---
 
@@ -191,6 +194,97 @@ Fichier vidéo : `brand/exports/saxalwer_social_15s_9x16.mp4`
 **0:07**  Ton cycle, à ton rythme.
 
 **0:11**  Découvrez SaxalWér sur www.saxalwer.com.
+
+
+---
+
+## Construisons SaxalWér ensemble (communauté, 1920×1080, 2:25)
+
+Fichier vidéo : `communaute/exports/saxalwer_communaute_16x9.mp4`
+
+**0:00**  SaxalWér ne se construit pas pour vous. Elle se construit avec vous.
+
+**0:06**  Silences, tabous, normes sociales, langues, contraintes d’accès aux soins : une application utile doit partir des réalités vécues par les femmes.
+
+**0:15**  L’application fonctionne déjà : assistante en français et en wolof, bibliothèque à écouter, consultation, suivi du cycle, urgences.
+
+**0:25**  Et aussi : une orientation attentive aux tabous, des jeux, un mode simplifié et les Bajenu Gox.
+
+**0:34**  Dans l’app, chacune peut donner son avis : une idée, un problème, un témoignage. Chaque retour est pris au sérieux.
+
+**0:43**  SaxalWér se construit avec les Bajenu Gox, les sages-femmes communautaires, les associations de femmes, et les jeunes ambassadrices.
+
+**0:53**  Un espace de discussion entre femmes, avec des salons thématiques, des échanges privés et l’anonymat possible.
+
+**1:01**  Aujourd’hui, nous recherchons notre première cohorte : des testeuses, des ambassadrices et des partenaires.
+
+**1:08**  Testeuses : toutes les femmes du Sénégal, de toutes les régions, qu’elles parlent français, wolof, pulaar ou sérère, quel que soit leur niveau en numérique.
+
+**1:19**  Trente à soixante minutes pour tester un prototype, ou un groupe de discussion d’environ une heure et demie. Volontaire, anonymisé, et vous pouvez arrêter à tout moment.
+
+**1:30**  Ambassadrices : portez la voix des adolescentes et des jeunes femmes, et faites connaître SaxalWér autour de vous.
+
+**1:40**  Partenaires : structures de santé, organisations communautaires, associations, universités, spécialistes tech, linguistes, institutions, fondations et médias. Construisons ensemble.
+
+**1:53**  Professionnelles et professionnels de santé : rejoignez l’annuaire, et aidez-nous à valider les contenus.
+
+**2:02**  Ensemble, nous construisons une plateforme pensée depuis le Sénégal, dans les langues locales, utile à la recherche et aux politiques de santé, avec un potentiel pour toute l’Afrique de l’Ouest.
+
+**2:15**  Testeuse, ambassadrice ou partenaire : rejoignez la première cohorte sur www.saxalwer.com.
+
+
+---
+
+## Construisons SaxalWér ensemble (communauté, 1080×1920, 1:23)
+
+Fichier vidéo : `communaute/exports/saxalwer_communaute_9x16.mp4`
+
+**0:00**  SaxalWér ne se construit pas pour vous. Elle se construit avec vous.
+
+**0:05**  Silences, tabous, normes sociales, langues, contraintes d’accès aux soins : une application utile doit partir des réalités vécues par les femmes.
+
+**0:13**  L’application fonctionne déjà : assistante en français et en wolof, bibliothèque à écouter, consultation, suivi du cycle, urgences.
+
+**0:21**  Dans l’app, chacune peut donner son avis : une idée, un problème, un témoignage. Chaque retour est pris au sérieux.
+
+**0:29**  SaxalWér se construit avec les Bajenu Gox, les sages-femmes communautaires, les associations de femmes, et les jeunes ambassadrices.
+
+**0:38**  Aujourd’hui, nous recherchons notre première cohorte : des testeuses, des ambassadrices et des partenaires.
+
+**0:44**  Testeuses : toutes les femmes du Sénégal, de toutes les régions, qu’elles parlent français, wolof, pulaar ou sérère, quel que soit leur niveau en numérique.
+
+**0:54**  Ambassadrices : portez la voix des adolescentes et des jeunes femmes, et faites connaître SaxalWér autour de vous.
+
+**1:03**  Partenaires : structures de santé, organisations communautaires, associations, universités, spécialistes tech, linguistes, institutions, fondations et médias. Construisons ensemble.
+
+**1:14**  Testeuse, ambassadrice ou partenaire : rejoignez la première cohorte sur www.saxalwer.com.
+
+
+---
+
+## Construisons SaxalWér ensemble (communauté, 1080×1080, 1:23)
+
+Fichier vidéo : `communaute/exports/saxalwer_communaute_1x1.mp4`
+
+**0:00**  SaxalWér ne se construit pas pour vous. Elle se construit avec vous.
+
+**0:05**  Silences, tabous, normes sociales, langues, contraintes d’accès aux soins : une application utile doit partir des réalités vécues par les femmes.
+
+**0:13**  L’application fonctionne déjà : assistante en français et en wolof, bibliothèque à écouter, consultation, suivi du cycle, urgences.
+
+**0:21**  Dans l’app, chacune peut donner son avis : une idée, un problème, un témoignage. Chaque retour est pris au sérieux.
+
+**0:29**  SaxalWér se construit avec les Bajenu Gox, les sages-femmes communautaires, les associations de femmes, et les jeunes ambassadrices.
+
+**0:38**  Aujourd’hui, nous recherchons notre première cohorte : des testeuses, des ambassadrices et des partenaires.
+
+**0:44**  Testeuses : toutes les femmes du Sénégal, de toutes les régions, qu’elles parlent français, wolof, pulaar ou sérère, quel que soit leur niveau en numérique.
+
+**0:54**  Ambassadrices : portez la voix des adolescentes et des jeunes femmes, et faites connaître SaxalWér autour de vous.
+
+**1:03**  Partenaires : structures de santé, organisations communautaires, associations, universités, spécialistes tech, linguistes, institutions, fondations et médias. Construisons ensemble.
+
+**1:14**  Testeuse, ambassadrice ou partenaire : rejoignez la première cohorte sur www.saxalwer.com.
 
 
 

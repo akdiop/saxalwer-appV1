@@ -7,6 +7,7 @@ const path = require('path');
 const P = require('./pitch/source/src/scenes');
 const B = require('./brand/source/src/scenes');
 const SO = require('./social/source/src/scenes');
+const CO = require('./communaute/source/src/scenes');
 const TL = require('./tutorials/source/src/timeline');
 const NAR = require('./tutorials/source/narration');
 const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
@@ -33,6 +34,11 @@ for (const v of P.VIDEOS) {
 for (const v of B.VIDEOS) {
   const tl = B.timeline(v);
   md += `\n---\n\n## Vidéo de marque ${tl.total} s (${v.width}×${v.height})\n\nFichier vidéo : \`brand/exports/${v.id}.mp4\`\n\n`;
+  tl.scenes.forEach((s) => { md += `**${mmss(s.start)}**  ${s.vo}\n\n`; });
+}
+for (const v of CO.VIDEOS) {
+  const tl = CO.timeline(v);
+  md += `\n---\n\n## Construisons SaxalWér ensemble (communauté, ${v.width}×${v.height}, ${mmss(tl.total)})\n\nFichier vidéo : \`communaute/exports/${v.id}.mp4\`\n\n`;
   tl.scenes.forEach((s) => { md += `**${mmss(s.start)}**  ${s.vo}\n\n`; });
 }
 const social = (prefix, label) => {
