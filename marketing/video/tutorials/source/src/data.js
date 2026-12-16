@@ -5,7 +5,10 @@ import T04 from "./data/T04.json";
 import T05 from "./data/T05.json";
 import T06 from "./data/T06.json";
 import T07 from "./data/T07.json";
-const DATA = [T01, T02, T03, T04, T05, T06, T07];
+import T08 from "./data/T08.json";
+import T09 from "./data/T09.json";
+import T10 from "./data/T10.json";
+const DATA = [T01, T02, T03, T04, T05, T06, T07, T08, T09, T10];
 export {
   DATA
 };

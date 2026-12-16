@@ -49,7 +49,7 @@ const langConfig: Record<Lang, {
     wolofVoiceNote: 'Kàddu gi : baatu faranse (wolof amagul)',
     quickReplies: ['Xayma sama weer (cycle)', 'Màndargay ovulation', 'Contraception gu aada (naturelle)', 'Metit ci suufu biir'],
     conv: [
-      { id: 'a1', role: 'assistant', time: '09:41', text: 'Salaamaalekum. Maa ngi fi ngir yaw.\nLaajal ma lépp lu la neex : bérab bii nëbbu na, ci yërmande la, te yaw lañu ko defaral.' },
+      { id: 'a1', role: 'assistant', time: '09:41', text: 'Salam aleykoum. Maa ngi fi ngir yaw.\nLaajal ma lépp lu la neex : bérab bii nëbbu na, ci yërmande la, te yaw lañu ko defaral.' },
       { id: 'u1', role: 'user', time: '09:42', text: 'Sama weer jubul ñaari weer a ngii. Ndax normal la ?' },
       { id: 'a2', role: 'assistant', time: '09:43', text: 'Dégg naa li la jaaxal, te fit la nga laaj ko. 💚\n\nWeer wi mën na soppiku ndax :\n• Stress walla sonn\n• Coppite ci sa lekk\n• Hormone yi di soppiku ci seen bopp\n\nSu ëppee 3 weer walla mu ànd ak metit, seetil ab liggéeykatu wér-gu-yaram. Yaw kese nekkoo ci.' },
       { id: 'u2', role: 'user', time: '09:44', text: 'Jërëjëf. Naka laa man a xame ndax sama ovulation dafay dox ni mu ware ?' },

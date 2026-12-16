@@ -2458,7 +2458,7 @@ export default function ChatScreen() {
             role: 'bot',
             text: adaptText(
               wo
-                ? 'Mën nga tàmbalee ci baat yu gàtt yii : « Salaamaalekum, soxla naa ab digal ci ab mbir bu nëbbu. Am naa [màndarga] lu ko dale ci [diir]. » Soo bëggee, mën naa la dimbali nga soppi ko ci say baat.'
+                ? 'Mën nga tàmbalee ci baat yu gàtt yii : « Salam aleykoum, soxla naa ab digal ci ab mbir bu nëbbu. Am naa [màndarga] lu ko dale ci [diir]. » Soo bëggee, mën naa la dimbali nga soppi ko ci say baat.'
                 : "Tu peux partir de cette phrase courte : \"Bonjour, j'ai besoin d'un conseil pour un souci intime. J'ai [symptôme] depuis [durée].\" Si tu veux, je peux t'aider à la reformuler avec tes mots.",
               { topic: 'orientation' }
             ),

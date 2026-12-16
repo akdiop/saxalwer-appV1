@@ -1,0 +1,242 @@
+{
+  "id": "T10",
+  "slug": "orientation-sensible",
+  "title": "Mon orientation sensible",
+  "subtitle": "Pour ce qu’on n’ose pas toujours dire",
+  "intro": {
+    "character": "kit/securite.png"
+  },
+  "outro": {
+    "character": "kit/securite.png",
+    "line": "Tes réponses restent sur ton téléphone."
+  },
+  "beats": [
+    {
+      "img": "captures/T10/01.jpg",
+      "label": "Ce qu’on n’ose pas toujours dire",
+      "sub": "Tabous, foyer, argent, déplacement",
+      "dur": 4.5,
+      "url": "/orientation-sensible",
+      "box": {
+        "x": 31,
+        "y": 149,
+        "w": 328,
+        "h": 46
+      }
+    },
+    {
+      "img": "captures/T10/02.jpg",
+      "label": "Comment te sens-tu ?",
+      "sub": "Choisis ce qui te correspond",
+      "dur": 3.5,
+      "url": "/orientation-sensible",
+      "tap": {
+        "x": 71,
+        "y": 594,
+        "w": 273,
+        "h": 32
+      }
+    },
+    {
+      "img": "captures/T10/03.jpg",
+      "label": "Continue",
+      "sub": null,
+      "dur": 2.5,
+      "url": "/orientation-sensible",
+      "tap": {
+        "x": 144,
+        "y": 655,
+        "w": 80,
+        "h": 29
+      }
+    },
+    {
+      "img": "captures/T10/04.jpg",
+      "label": "Le sujet est-il tabou autour de toi ?",
+      "sub": null,
+      "dur": 3.5,
+      "url": "/orientation-sensible",
+      "tap": {
+        "x": 71,
+        "y": 612,
+        "w": 273,
+        "h": 32
+      }
+    },
+    {
+      "img": "captures/T10/05.jpg",
+      "label": "D’où viendrait le jugement ?",
+      "sub": null,
+      "dur": 3.5,
+      "url": "/orientation-sensible",
+      "tap": {
+        "x": 71,
+        "y": 363,
+        "w": 273,
+        "h": 52
+      }
+    },
+    {
+      "img": "captures/T10/06.jpg",
+      "label": "Comment tu en parles",
+      "sub": "Avec des mots directs ou détournés",
+      "dur": 3.5,
+      "url": "/orientation-sensible",
+      "tap": {
+        "x": 71,
+        "y": 733,
+        "w": 273,
+        "h": 52
+      }
+    },
+    {
+      "img": "captures/T10/07.jpg",
+      "label": "Continue",
+      "sub": null,
+      "dur": 2.5,
+      "url": "/orientation-sensible",
+      "tap": {
+        "x": 144,
+        "y": 617,
+        "w": 80,
+        "h": 29
+      }
+    },
+    {
+      "img": "captures/T10/08.jpg",
+      "label": "Qui décide dans ton foyer ?",
+      "sub": null,
+      "dur": 3.5,
+      "url": "/orientation-sensible",
+      "tap": {
+        "x": 71,
+        "y": 612,
+        "w": 273,
+        "h": 52
+      }
+    },
+    {
+      "img": "captures/T10/09.jpg",
+      "label": "L’argent pour te soigner",
+      "sub": null,
+      "dur": 3.5,
+      "url": "/orientation-sensible",
+      "tap": {
+        "x": 71,
+        "y": 363,
+        "w": 273,
+        "h": 52
+      }
+    },
+    {
+      "img": "captures/T10/10.jpg",
+      "label": "Et le déplacement",
+      "sub": null,
+      "dur": 3.5,
+      "url": "/orientation-sensible",
+      "tap": {
+        "x": 71,
+        "y": 733,
+        "w": 273,
+        "h": 52
+      }
+    },
+    {
+      "img": "captures/T10/11.jpg",
+      "label": "Continue",
+      "sub": null,
+      "dur": 2.5,
+      "url": "/orientation-sensible",
+      "tap": {
+        "x": 144,
+        "y": 617,
+        "w": 80,
+        "h": 29
+      }
+    },
+    {
+      "img": "captures/T10/12.jpg",
+      "label": "Peux-tu parler librement en consultation ?",
+      "sub": null,
+      "dur": 4,
+      "url": "/orientation-sensible",
+      "tap": {
+        "x": 71,
+        "y": 363,
+        "w": 273,
+        "h": 52
+      }
+    },
+    {
+      "img": "captures/T10/13.jpg",
+      "label": "Ce qui t’aiderait le plus",
+      "sub": "Plusieurs choix possibles",
+      "dur": 4,
+      "url": "/orientation-sensible",
+      "tap": {
+        "x": 71,
+        "y": 363,
+        "w": 273,
+        "h": 52
+      }
+    },
+    {
+      "img": "captures/T10/14.jpg",
+      "label": "Termine",
+      "sub": null,
+      "dur": 2.5,
+      "url": "/orientation-sensible",
+      "tap": {
+        "x": 147,
+        "y": 666,
+        "w": 74,
+        "h": 29
+      }
+    },
+    {
+      "img": "captures/T10/15.jpg",
+      "label": "L’écran se masque tout seul",
+      "sub": "Le mode discret te protège",
+      "dur": 4,
+      "url": "/orientation-sensible",
+      "box": {
+        "x": 118,
+        "y": 390,
+        "w": 154,
+        "h": 32
+      }
+    },
+    {
+      "img": "captures/T10/16.jpg",
+      "label": "Touche « Afficher » pour revoir",
+      "sub": null,
+      "dur": 3,
+      "url": "/orientation-sensible",
+      "tap": {
+        "x": 159,
+        "y": 468,
+        "w": 72,
+        "h": 31
+      }
+    },
+    {
+      "img": "captures/T10/17.jpg",
+      "label": "Ce qu’on retient pour toi",
+      "sub": "Des options plus discrètes, sur la carte et dans l’assistante",
+      "dur": 5.5,
+      "url": "/orientation-sensible",
+      "box": {
+        "x": 54,
+        "y": 285,
+        "w": 282,
+        "h": 28
+      }
+    }
+  ],
+  "capturedAt": "2026-12-16T16:56:28.749Z",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "dpr": 3
+}

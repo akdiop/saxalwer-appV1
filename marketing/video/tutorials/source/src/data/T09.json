@@ -1,0 +1,119 @@
+{
+  "id": "T09",
+  "slug": "jeux",
+  "title": "Apprendre en jouant",
+  "subtitle": "4 jeux pour mieux connaître ton corps",
+  "intro": {
+    "character": "kit/conversation.png"
+  },
+  "outro": {
+    "character": "kit/trois_femmes.png",
+    "line": "Chaque bonne réponse te rapporte des points."
+  },
+  "beats": [
+    {
+      "img": "captures/T09/01.jpg",
+      "label": "4 jeux pour apprendre",
+      "sub": "À ton rythme",
+      "dur": 4,
+      "url": "/jeux",
+      "box": {
+        "x": 14,
+        "y": 46,
+        "w": 362,
+        "h": 32
+      }
+    },
+    {
+      "img": "captures/T09/02.jpg",
+      "label": "Mythe ou réalité ?",
+      "sub": null,
+      "dur": 3,
+      "url": "/jeux",
+      "tap": {
+        "x": 91,
+        "y": 181,
+        "w": 236,
+        "h": 31
+      }
+    },
+    {
+      "img": "captures/T09/03.jpg",
+      "label": "Devine, puis découvre",
+      "sub": "Mythe ou réalité ?",
+      "dur": 4,
+      "url": "/mythe-ou-realite",
+      "tap": {
+        "x": 100,
+        "y": 645,
+        "w": 59,
+        "h": 31
+      }
+    },
+    {
+      "img": "captures/T09/04.jpg",
+      "label": "La réponse, expliquée",
+      "sub": null,
+      "dur": 5,
+      "url": "/mythe-ou-realite",
+      "box": {
+        "x": 39,
+        "y": 694,
+        "w": 312,
+        "h": 26
+      }
+    },
+    {
+      "img": "captures/T09/05.jpg",
+      "label": "Devine le mot",
+      "sub": "Choisis la bonne définition",
+      "dur": 4.5,
+      "url": "/jeu-glossaire",
+      "box": {
+        "x": 35,
+        "y": 218,
+        "w": 320,
+        "h": 26
+      }
+    },
+    {
+      "img": "captures/T09/06.jpg",
+      "label": "Que ferais-tu ?",
+      "sub": "Des situations réelles, sans jugement",
+      "dur": 4.5,
+      "url": "/jeu-scenarios",
+      "box": {
+        "x": 14,
+        "y": 46,
+        "w": 362,
+        "h": 72
+      }
+    },
+    {
+      "img": "captures/T09/07.jpg",
+      "label": "Le bon réflexe",
+      "sub": "Normal, à surveiller ou consulter vite ?",
+      "dur": 4,
+      "url": "/jeu-reflexe",
+      "tap": {
+        "x": 76,
+        "y": 315,
+        "w": 89,
+        "h": 29
+      }
+    },
+    {
+      "img": "captures/T09/08.jpg",
+      "label": "Ta réponse est expliquée",
+      "sub": null,
+      "dur": 4.5,
+      "url": "/jeu-reflexe"
+    }
+  ],
+  "capturedAt": "2026-12-16T16:32:40.658Z",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "dpr": 3
+}
