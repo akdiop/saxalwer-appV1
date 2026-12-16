@@ -10,9 +10,9 @@ import { colors } from '../constants/colors';
 import { useApp, type GoalId, type LifeSituation } from '../context/appcontext';
 
 const GOALS: { id: GoalId; fr: string; wo: string }[] = [
-  { id: 'cycle', fr: 'Cycle & Règles', wo: 'Weer & Fajar' },
+  { id: 'cycle', fr: 'Cycle & Règles', wo: 'Weer wi (cycle & règles)' },
   { id: 'contraception', fr: 'Contraception', wo: 'Contraception' },
-  { id: 'grossesse', fr: 'Grossesse & Fertilité', wo: 'Gatt & Am doom' },
+  { id: 'grossesse', fr: 'Grossesse & Fertilité', wo: 'Ëmb & man a am doom' },
   { id: 'menopause', fr: 'Ménopause & Transitions', wo: 'Ménopause & coppite' },
   { id: 'bienetre', fr: 'Bien-être général', wo: 'Jàmm ci yaram' },
 ];

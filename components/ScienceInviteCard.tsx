@@ -38,18 +38,18 @@ export default function ScienceInviteCard({ wo }: { wo: boolean }) {
     <View style={styles.card}>
       <MaterialCommunityIcons name="flask-outline" size={22} color={colors.deepGreen} />
       <View style={styles.body}>
-        <Text style={styles.title}>{wo ? 'Bokk ci gëstu, ci sa tànn' : 'Faire avancer la santé des femmes, si tu le veux'}</Text>
+        <Text style={styles.title}>{wo ? 'Jàppale ci yokk wér-gu-yaramu jigéen ñi, soo ko bëggee' : 'Faire avancer la santé des femmes, si tu le veux'}</Text>
         <Text style={styles.text}>
           {wo
-            ? 'Ak lim yu boole te nëbbu, SaxalWér mën na dimbali politig wér-gu-yaram yi. Yaw yaay tànn.'
+            ? 'Ak ay lim yu ñu boole te tur yi nëbbu, SaxalWér mën na dimbali ngir gën a baaxal politigu wér-gu-yaram. Yaw yaay tànn.'
             : 'Avec des statistiques agrégées et anonymes, SaxalWér peut aider à améliorer les politiques de santé. C’est toi qui choisis.'}
         </Text>
         <View style={styles.actions}>
           <Pressable onPress={() => router.push('/about' as never)} accessibilityRole="button">
-            <Text style={styles.link}>{wo ? 'Xam ci lu ëpp' : 'En savoir plus'}</Text>
+            <Text style={styles.link}>{wo ? 'Gën a xam' : 'En savoir plus'}</Text>
           </Pressable>
           <Pressable onPress={() => router.push('/mes-choix' as never)} accessibilityRole="button">
-            <Text style={styles.link}>{wo ? 'Sama tànn' : 'Faire mon choix'}</Text>
+            <Text style={styles.link}>{wo ? 'Tànn' : 'Faire mon choix'}</Text>
           </Pressable>
         </View>
       </View>

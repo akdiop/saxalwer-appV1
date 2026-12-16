@@ -22,14 +22,14 @@ export default function CommunityTestimonials() {
 
   return (
     <View style={styles.wrap}>
-      <Text style={styles.title}>{wo ? 'Baatu mbootaay gi' : 'Voix de la communauté'}</Text>
+      <Text style={styles.title}>{wo ? 'Baati mbootaay mi' : 'Voix de la communauté'}</Text>
       <Text style={styles.subtitle}>
         {items.length === 0
           ? wo
-            ? 'Seede yu njëkk yi dinañu leen fi wone, te kenn du xam ki ko wax.'
+            ? 'Seede yu njëkk yi, dinañu leen wone fii te turi ñi ko wax du feeñ. Li nga jaar mën na dimbali beneen jigéen.'
             : 'Les premiers témoignages, anonymisés, s’afficheront ici. Ton vécu peut aider une autre femme.'
           : wo
-            ? 'Seede yu ñu nëbb tur yi.'
+            ? 'Seede yu ñu nëbb turi ñi ko wax.'
             : 'Des témoignages anonymisés.'}
       </Text>
       {items.length > 0 ? (
@@ -74,7 +74,7 @@ export default function CommunityTestimonials() {
         accessibilityRole="button"
       >
         <MaterialCommunityIcons name="comment-quote-outline" size={18} color={colors.deepGreen} />
-        <Text style={styles.shareText}>{wo ? 'Séddoo sa seede' : 'Partager mon témoignage'}</Text>
+        <Text style={styles.shareText}>{wo ? 'Séddoo sama seede' : 'Partager mon témoignage'}</Text>
       </Pressable>
     </View>
   );

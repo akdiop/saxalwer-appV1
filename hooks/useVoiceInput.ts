@@ -33,7 +33,7 @@ export function useVoiceInput(wo: boolean) {
 			recordingRef.current = recording;
 			setIsRecording(true);
 		} catch {
-			notify('Audio', wo ? 'Mënuma denc ko.' : "Impossible d'enregistrer.");
+			notify('Audio', wo ? 'Mënuma ko dencal.' : "Impossible d'enregistrer.");
 		}
 	}, [wo]);
 

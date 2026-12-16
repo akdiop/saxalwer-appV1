@@ -33,16 +33,16 @@ export interface GoalSuggestion {
 const COMMON: GoalSuggestion[] = [
   { fr: 'Boire assez d’eau', wo: 'Naan ndox mu doy', rhythm: 'daily', target: 7 },
   { fr: 'Marcher 20 minutes', wo: 'Dox 20 simili', rhythm: 'weekly', target: 3 },
-  { fr: 'Dormir à heure régulière', wo: 'Nelaw ci waxtu wu nekk', rhythm: 'daily', target: 5 },
+  { fr: 'Dormir à heure régulière', wo: 'Nelaw ci benn waxtu bés bu nekk', rhythm: 'daily', target: 5 },
   { fr: 'Prendre un moment pour moi', wo: 'Jël ab diir ngir sama bopp', rhythm: 'weekly', target: 2 },
 ];
 
 const BY_SITUATION: Partial<Record<LifeSituation, GoalSuggestion[]>> = {
-  cycles: [{ fr: 'Noter mes règles et mes symptômes', wo: 'Bind sama règles ak sama màndarga', rhythm: 'weekly', target: 1 }],
-  contraception: [{ fr: 'Prendre ma contraception à heure fixe', wo: 'Jël sama contraception ci waxtu wu nekk', rhythm: 'daily', target: 7 }],
+  cycles: [{ fr: 'Noter mes règles et mes symptômes', wo: 'Bind sama weer ak sama màndarga', rhythm: 'weekly', target: 1 }],
+  contraception: [{ fr: 'Prendre ma contraception à heure fixe', wo: 'Jël sama fagaru ëmb ci waxtu wu tëru', rhythm: 'daily', target: 7 }],
   trying: [{ fr: 'Prendre l’acide folique conseillé', wo: 'Jël acide folique bi ñu ma digal', rhythm: 'daily', target: 7 }],
-  pregnant: [{ fr: 'Aller à mes consultations prénatales', wo: 'Dem sama consultations prénatales', rhythm: 'weekly', target: 1 }],
-  postpartum: [{ fr: 'Me reposer quand bébé dort', wo: 'Noppalu bu xale bi nelawee', rhythm: 'daily', target: 4 }],
+  pregnant: [{ fr: 'Aller à mes consultations prénatales', wo: 'Dem ci sama seetu ëmb yi (CPN)', rhythm: 'weekly', target: 1 }],
+  postpartum: [{ fr: 'Me reposer quand bébé dort', wo: 'Noflaay bu sama doom nelawee', rhythm: 'daily', target: 4 }],
   menopause: [{ fr: 'Bouger un peu chaque jour', wo: 'Yëngu tuuti bés bu nekk', rhythm: 'daily', target: 5 }],
 };
 

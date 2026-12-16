@@ -35,11 +35,11 @@ const COLORS = {
 };
 
 const MOODS = [
-  { id: 'joyful', icon: 'sun', fr: 'Joyeuse', wo: 'Neex' },
+  { id: 'joyful', icon: 'sun', fr: 'Joyeuse', wo: 'Mbég' },
   { id: 'calm', icon: 'moon', fr: 'Calme', wo: 'Dal' },
   { id: 'neutral', icon: 'minus-circle', fr: 'Neutre', wo: 'Normal' },
-  { id: 'tired', icon: 'cloud', fr: 'Fatiguée', wo: 'Sonn' },
-  { id: 'difficult', icon: 'cloud-rain', fr: 'Difficile', wo: 'Metti' },
+  { id: 'tired', icon: 'cloud', fr: 'Fatiguée', wo: 'Sonn naa' },
+  { id: 'difficult', icon: 'cloud-rain', fr: 'Difficile', wo: 'Metti na' },
 ] as const;
 
 function formatEntryDate(timestamp: number, wo: boolean) {
@@ -93,7 +93,7 @@ export default function JournalScreen() {
           <Feather name="lock" size={32} color={COLORS.deepGreen} />
           <Text style={styles.title}>{wo ? 'Sama journal' : 'Journal intime'}</Text>
           <Text style={styles.subtitle}>{wo ? 'Bindal sa code ngir ubbi ko.' : 'Entre ton code pour l’ouvrir.'}</Text>
-          {error ? <Text style={styles.lockError}>{wo ? 'Code bi baaxul.' : 'Code incorrect.'}</Text> : null}
+          {error ? <Text style={styles.lockError}>{wo ? 'Code bi jubul.' : 'Code incorrect.'}</Text> : null}
           <PinPad
             value={code}
             onChange={(v) => {
@@ -114,11 +114,11 @@ export default function JournalScreen() {
         <View style={styles.protectRow}>
           <Feather name="lock" size={16} color={COLORS.deepGreen} />
           <View style={{ flex: 1 }}>
-            <Text style={styles.protectTitle}>{wo ? 'Aar sama journal ak sama code' : 'Protéger mon carnet par mon code'}</Text>
+            <Text style={styles.protectTitle}>{wo ? 'Aar sama téere-bés ak sama code' : 'Protéger mon carnet par mon code'}</Text>
             {!appLockEnabled ? (
               <Text style={styles.protectHint}>
                 {wo
-                  ? 'Defaral benn code ci SamaWér › Mon parcours › Paramètres yu xóot.'
+                  ? 'Defal ab code ba noppi ci SamaWér › Sama yoon › Tëralin yu xóot.'
                   : 'Crée d’abord un code dans SamaWér › Mon parcours › Paramètres avancés.'}
               </Text>
             ) : null}
@@ -182,10 +182,10 @@ function JournalContent({ protection }: { protection: React.ReactNode }) {
 
   const handleDelete = async (entry: JournalEntry) => {
     const confirmed = await confirmAction({
-      title: wo ? 'Far bind bii ?' : 'Supprimer cette entrée ?',
-      message: wo ? 'Duñu ko delusi.' : 'Cette action est définitive.',
+      title: wo ? 'Ndax dindi bind bii ?' : 'Supprimer cette entrée ?',
+      message: wo ? 'Jëf jii dootul dellu.' : 'Cette action est définitive.',
       confirmLabel: wo ? 'Far' : 'Supprimer',
-      cancelLabel: wo ? 'Bàyyi' : 'Annuler',
+      cancelLabel: wo ? 'Neenal' : 'Annuler',
       destructive: true,
     });
     if (confirmed) {
@@ -208,7 +208,7 @@ function JournalContent({ protection }: { protection: React.ReactNode }) {
         <ScreenHeader title={wo ? 'Sama journal' : 'Journal intime'} subtitle={wo ? 'Sama bérab' : 'Mon espace'} />
         <Text style={styles.subtitle}>
           {wo
-            ? 'Wax say xalaat ci kaaraange. Kenn du ko gis — mu ngi denc ci sa appareil rekk.'
+            ? 'Waxal li nekk ci sa xol te bañ a tiit. Kenn du ko gis — lépp ci sa telefon lay des.'
             : "Exprime-toi en toute sécurité. Personne d'autre ne le voit — tout reste sur ton appareil."}
         </Text>
 
@@ -216,7 +216,7 @@ function JournalContent({ protection }: { protection: React.ReactNode }) {
 
         <View style={[styles.composerCard, discreteMode && styles.blurred]}>
           <Text style={styles.composerLabel}>
-            {editingId ? (wo ? 'Soppi bind bi' : "Modifier l'entrée") : (wo ? "Nan nga fees tey ?" : "Comment te sens-tu aujourd'hui ?")}
+            {editingId ? (wo ? 'Soppi bind bi' : "Modifier l'entrée") : (wo ? "Naka nga def tey ?" : "Comment te sens-tu aujourd'hui ?")}
           </Text>
           <View style={styles.moodRow}>
             {MOODS.map((mood) => {
@@ -240,7 +240,7 @@ function JournalContent({ protection }: { protection: React.ReactNode }) {
             style={styles.textInput}
             value={text}
             onChangeText={setText}
-            placeholder={wo ? 'Bind say xalaat fii...' : "Écris ce que tu ressens aujourd'hui..."}
+            placeholder={wo ? 'Bindal li ngay yëg tey...' : "Écris ce que tu ressens aujourd'hui..."}
             placeholderTextColor="rgba(74,47,39,0.4)"
             multiline
             textAlignVertical="top"
@@ -257,7 +257,7 @@ function JournalContent({ protection }: { protection: React.ReactNode }) {
           <View style={styles.composerActions}>
             {editingId ? (
               <Pressable onPress={cancelEdit} style={styles.cancelButton}>
-                <Text style={styles.cancelButtonText}>{wo ? 'Bàyyi' : 'Annuler'}</Text>
+                <Text style={styles.cancelButtonText}>{wo ? 'Neenal' : 'Annuler'}</Text>
               </Pressable>
             ) : null}
             <Pressable
@@ -267,21 +267,21 @@ function JournalContent({ protection }: { protection: React.ReactNode }) {
             >
               <Feather name="check" size={16} color={COLORS.white} />
               <Text style={styles.saveButtonText}>
-                {editingId ? (wo ? 'Sàkku soppi' : 'Enregistrer les modifications') : (wo ? "Bind tey" : "Écrire aujourd'hui")}
+                {editingId ? (wo ? 'Denc coppite yi' : 'Enregistrer les modifications') : (wo ? "Bind tey" : "Écrire aujourd'hui")}
               </Text>
             </Pressable>
           </View>
         </View>
 
         <Text style={styles.sectionLabel}>
-          {wo ? `Say bind yu jëkk (${journalEntries.length})` : `Tes entrées précédentes (${journalEntries.length})`}
+          {wo ? `Say bind yu weesu (${journalEntries.length})` : `Tes entrées précédentes (${journalEntries.length})`}
         </Text>
 
         {journalEntries.length === 0 ? (
           <View style={styles.emptyCard}>
             <Feather name="edit-3" size={28} color={COLORS.copper} />
             <Text style={styles.emptyText}>
-              {wo ? 'Amul benn bind fii léegi. Tàmbalil ci kaw bi.' : "Aucune entrée pour l'instant. Commence ci-dessus."}
+              {wo ? 'Amagul benn bind. Tàmbaleel ci kaw.' : "Aucune entrée pour l'instant. Commence ci-dessus."}
             </Text>
           </View>
         ) : (
@@ -305,7 +305,7 @@ function JournalContent({ protection }: { protection: React.ReactNode }) {
                       <View style={styles.entryVoiceRow}>
                         <Feather name="mic" size={13} color={COLORS.copper} />
                         <Text style={styles.entryVoiceHint}>
-                          {wo ? `${entry.voiceNotes.length} baat` : `${entry.voiceNotes.length} note${entry.voiceNotes.length > 1 ? 's' : ''} vocale${entry.voiceNotes.length > 1 ? 's' : ''}`}
+                          {wo ? `${entry.voiceNotes.length} kàddu yu ñu denc` : `${entry.voiceNotes.length} note${entry.voiceNotes.length > 1 ? 's' : ''} vocale${entry.voiceNotes.length > 1 ? 's' : ''}`}
                         </Text>
                       </View>
                     ) : null}

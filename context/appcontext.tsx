@@ -825,7 +825,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 					notify(
 						'SaxalWér',
 						state.language === 'wo'
-							? "Mënuma denc say coppite léegi. Xool ndax sa telefon am na bérab."
+							? "Mënunu denc say coppite léegi. Xoolal ndax am na bérab ci sa telefon."
 							: "Impossible d'enregistrer tes modifications pour le moment. Vérifie l'espace de stockage disponible sur ton appareil."
 					);
 				}
@@ -1000,10 +1000,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
 		if (prefs.cycles && isDue('cycles') && isCategoryRelevant('cycles')) {
 			const cyclePool = [
-				{ msg: "Ton cycle approche d'un nouveau chapitre", metaphor: 'La lune change de visage', msgWo: "Sa weer wi dafa jege benn xët wu bees", metaphorWo: "Weer wi dafay soppi kanam" },
-				{ msg: 'Écoute les signes de ton corps', metaphor: 'Le baobab murmure au vent', msgWo: "Déglul màndargay sa yaram", metaphorWo: "Guy gi dafay déey ngelaw li" },
+				{ msg: "Ton cycle approche d'un nouveau chapitre", metaphor: 'La lune change de visage', msgWo: "Sa weer mu ngi jege ab tappu bu bees", metaphorWo: "Weer wi mu ngi soppi kanamam" },
+				{ msg: 'Écoute les signes de ton corps', metaphor: 'Le baobab murmure au vent', msgWo: "Déglul màndargay sa yaram", metaphorWo: "Guy gi mu ngi déey ngelaw li" },
 				{ msg: 'Prends un moment pour toi', metaphor: "La terre se repose avant l'aube", msgWo: "Jëlal tuuti jot ngir sa bopp", metaphorWo: "Suuf si dafay noppalu laata fajar" },
-				{ msg: 'Ta sagesse intérieure grandit', metaphor: 'Les étoiles guident en silence', msgWo: "Sa xel mu xóot mu ngi màgg", metaphorWo: "Biddiiw yi dañuy jiite ci ndànk" },
+				{ msg: 'Ta sagesse intérieure grandit', metaphor: 'Les étoiles guident en silence', msgWo: "Sa xel mu xóot mu ngi màgg", metaphorWo: "Biddiiw yi dañuy jiite ci ndëkkiral" },
 			];
 			const pick = cyclePool[Math.floor(Math.random() * cyclePool.length)];
 			newNotifs.push({
@@ -1023,7 +1023,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 				{
 					msg: 'As-tu pensé à ton rendez-vous contraception ?',
 					metaphor: 'Le fleuve suit son cours', msgWo: "Ndax fàttaliku nga sa rendez-vous contraception ?", metaphorWo: "Dex gi dafay topp yoonam" },
-				{ msg: 'Ta méthode te convient-elle toujours ?', metaphor: 'Chaque saison porte ses choix', msgWo: "Ndax sa pexe mu ngi la jekk ba léegi ?", metaphorWo: "Jamono ju nekk am na ay tànnam" },
+				{ msg: 'Ta méthode te convient-elle toujours ?', metaphor: 'Chaque saison porte ses choix', msgWo: "Ndax sa méthode mu ngi la jekk ba léegi ?", metaphorWo: "Jamono ju nekk am na ay tànnam" },
 			];
 			const pick = contraPool[Math.floor(Math.random() * contraPool.length)];
 			newNotifs.push({
@@ -1042,8 +1042,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			const articlePool = [
 				{
 					msg: "Un article t'attend dans la bibliothèque",
-					metaphor: "Le savoir nourrit l'esprit", msgWo: "Benn xibaar mu ngi la xaar ci bibliothèque bi", metaphorWo: "Xam-xam dafay dundal xel mi" },
-				{ msg: 'Découvre la lecture du jour', metaphor: 'Chaque page ouvre un chemin', msgWo: "Xoolal jàng bu tey", metaphorWo: "Xët wu nekk dafay ubbi benn yoon" },
+					metaphor: "Le savoir nourrit l'esprit", msgWo: "Ab article mu ngi la xaar ci bibliotek bi", metaphorWo: "Xam-xam dafay dundal xel mi" },
+				{ msg: 'Découvre la lecture du jour', metaphor: 'Chaque page ouvre un chemin', msgWo: "Xoolal jàng bu tey", metaphorWo: "Bépp xët day ubbi ab yoon" },
 			];
 			const pick = articlePool[Math.floor(Math.random() * articlePool.length)];
 			newNotifs.push({
@@ -1062,7 +1062,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			const tipPool = [
 				{
 					msg: "Boire de l'eau tiède le matin aide ton corps à s'éveiller",
-					metaphor: 'La rosée nourrit la terre', msgWo: "Naan ndox mu tàng-tàngal ci suba dafay dimbali sa yaram mu yewwu", metaphorWo: "Ndoxum suba si dafay dundal suuf si" },
+					metaphor: 'La rosée nourrit la terre', msgWo: "Naan ndox mu tàng-tàngal ci suba dafay dimbali sa yaram mu yewwu", metaphorWo: "Mbeef mi (ndoxum suba si) dafay dundal suuf si" },
 				{ msg: 'Respire profondément, ton corps te remercie', metaphor: 'Le vent porte la sérénité', msgWo: "Noyyil bu xóot, sa yaram dina la gërëm", metaphorWo: "Ngelaw li dafay indi jàmm" },
 				{
 					msg: "Prends 5 minutes pour toi aujourd'hui",
@@ -1085,10 +1085,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			const logPool = [
 				{
 					msg: "Comment te sens-tu aujourd'hui ? Note-le dans ton journal",
-					metaphor: 'Les mots libèrent le cœur', msgWo: "Naka nga def tey ? Bindal ko ci sa journal", metaphorWo: "Baat yi dañuy wallu xol bi" },
+					metaphor: 'Les mots libèrent le cœur', msgWo: "Naka nga def tey ? Bindal ko ci sa journal", metaphorWo: "Baat yi dañuy yolomal xol bi" },
 				{
 					msg: 'Enregistrer tes symptômes aide à mieux te connaître',
-					metaphor: 'La mémoire du corps est précieuse', msgWo: "Bind say symptômes dafay tax nga gëna xam sa bopp", metaphorWo: "Xelu yaram bi am na solo" },
+					metaphor: 'La mémoire du corps est précieuse', msgWo: "Bind say màndarga day tax nga gën a xam sa bopp", metaphorWo: "Fàttaliku gu yaram wi am na solo" },
 			];
 			const pick = logPool[Math.floor(Math.random() * logPool.length)];
 			newNotifs.push({
@@ -1107,10 +1107,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 			const oriPool = [
 				{
 					msg: 'Pense à réévaluer ton orientation santé',
-					metaphor: 'Le chemin se redessine à chaque pas', msgWo: "Xalaatal ci seetaat sa jubluwaay wér-gu-yaram", metaphorWo: "Yoon wi dafay soppiku ci pas bu nekk" },
+					metaphor: 'Le chemin se redessine à chaque pas', msgWo: "Xalaatal ci defaraat sa jubbal ci wér-gu-yaram", metaphorWo: "Yoon wi day soppiku ci bépp jéego" },
 				{
 					msg: 'Ton bien-être évolue, ton orientation aussi',
-					metaphor: 'Les saisons changent, toi aussi', msgWo: "Sa jàmm dafay soppiku, sa jubluwaay itam", metaphorWo: "Jamono yi dañuy soppiku, yaw itam" },
+					metaphor: 'Les saisons changent, toi aussi', msgWo: "Sa jàmm ci yaram day soppiku, sa jubbal itam", metaphorWo: "Jamono yi dañuy soppiku, yaw itam" },
 			];
 			const pick = oriPool[Math.floor(Math.random() * oriPool.length)];
 			newNotifs.push({

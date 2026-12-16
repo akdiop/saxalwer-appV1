@@ -51,7 +51,7 @@ export default function MesFichesScreen() {
     try {
       await Share.share({ message: ficheToText(fiche), title: fiche.title });
     } catch {
-      notify(wo ? 'Séddoo' : 'Partage', wo ? 'Manul a séddoo ci appareil bii.' : 'Impossible de partager sur cet appareil.');
+      notify(wo ? 'Séddoo' : 'Partage', wo ? 'Mënuñu séddoo ci telefon bii.' : 'Impossible de partager sur cet appareil.');
     }
   };
 
@@ -71,10 +71,10 @@ export default function MesFichesScreen() {
 
   const handleDelete = async (fiche: MyFiche) => {
     const confirmed = await confirmAction({
-      title: wo ? 'Far fiche bii ?' : 'Supprimer cette fiche ?',
+      title: wo ? 'Ndax dindi fiche bii ?' : 'Supprimer cette fiche ?',
       message: fiche.title,
       confirmLabel: wo ? 'Far' : 'Supprimer',
-      cancelLabel: wo ? 'Bàyyi' : 'Annuler',
+      cancelLabel: wo ? 'Neenal' : 'Annuler',
       destructive: true,
     });
     if (confirmed) {
@@ -86,27 +86,27 @@ export default function MesFichesScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <ScreenHeader title={wo ? 'Sama fiches' : 'Mes fiches'} subtitle={wo ? 'Sama bérab' : 'Mon espace'} />
+        <ScreenHeader title={wo ? 'Sama fiche yi' : 'Mes fiches'} subtitle={wo ? 'Sama bérab' : 'Mon espace'} />
         <Text style={styles.subtitle}>
           {wo
-            ? 'Fiches yu woyof yi nga sos jóge ci artikal yi — ngir jàngaat, séddoo walla print bala benn consultation.'
+            ? 'Fiche yu gàtt yi nga defar ci bind yi — ngir jàngaat, séddoo walla imprime balaa seetu doktoor.'
             : 'Les fiches synthétiques que tu as créées depuis les articles — à relire, partager ou imprimer avant une consultation.'}
         </Text>
 
         {fiches.length === 0 ? (
           <View style={styles.emptyCard}>
             <MaterialCommunityIcons name="file-star-outline" size={34} color={COLORS.copper} />
-            <Text style={styles.emptyTitle}>{wo ? 'Amul benn fiche fii léegi' : 'Aucune fiche pour l’instant'}</Text>
+            <Text style={styles.emptyTitle}>{wo ? 'Amagul benn fiche' : 'Aucune fiche pour l’instant'}</Text>
             <Text style={styles.emptyText}>
               {wo
-                ? 'Ubbi benn artikal ci bibliotheque bi te bësal « Sos sama fiche bu woyof » : dina feeñ fii.'
+                ? 'Ubbil ab bind ci téere-dencukaay bi te bës ci « Defar sama fiche bu gàtt » : dina feeñ fii.'
                 : 'Ouvre un article de la bibliothèque et appuie sur « Créer ma fiche synthétique » : elle apparaîtra ici.'}
             </Text>
             <Pressable
               onPress={() => router.push('/bibliotheque' as never)}
               style={({ pressed }) => [styles.emptyButton, pressed && styles.pressed]}
             >
-              <Text style={styles.emptyButtonText}>{wo ? 'Seetlu bibliotheque bi' : 'Explorer la bibliothèque'}</Text>
+              <Text style={styles.emptyButtonText}>{wo ? 'Xool téere-dencukaay bi' : 'Explorer la bibliothèque'}</Text>
             </Pressable>
           </View>
         ) : (
@@ -135,7 +135,7 @@ export default function MesFichesScreen() {
                 {expanded ? (
                   <View style={styles.ficheBody}>
                     <Text style={styles.ficheIntro}>{fiche.intro}</Text>
-                    <Text style={styles.ficheSection}>{wo ? 'LU AM SOLO' : 'L’ESSENTIEL'}</Text>
+                    <Text style={styles.ficheSection}>{wo ? 'LI GËN A AM SOLO' : 'L’ESSENTIEL'}</Text>
                     {fiche.points.map((point, index) => (
                       <View key={index} style={styles.pointRow}>
                         <Text style={styles.pointBullet}>•</Text>
@@ -144,13 +144,13 @@ export default function MesFichesScreen() {
                     ))}
                     {fiche.retain ? (
                       <View style={styles.retainBox}>
-                        <Text style={styles.retainLabel}>{wo ? 'Bàyyi ci xol' : 'À retenir'}</Text>
+                        <Text style={styles.retainLabel}>{wo ? 'Li ngay fàttaliku' : 'À retenir'}</Text>
                         <Text style={styles.retainText}>{fiche.retain}</Text>
                       </View>
                     ) : null}
                     {fiche.consult ? (
                       <View style={styles.consultBox}>
-                        <Text style={styles.consultLabel}>{wo ? 'Kañ nga wara wër doktoor ?' : 'Quand consulter ?'}</Text>
+                        <Text style={styles.consultLabel}>{wo ? 'Kañ lay seetal doktoor ?' : 'Quand consulter ?'}</Text>
                         <Text style={styles.consultText}>{fiche.consult}</Text>
                       </View>
                     ) : null}
@@ -171,7 +171,7 @@ export default function MesFichesScreen() {
                   >
                     <Feather name="printer" size={14} color={COLORS.deepGreen} />
                     <Text style={styles.actionText}>
-                      {Platform.OS === 'web' ? 'PDF / Imprimer' : (wo ? 'Yebal' : 'Exporter')}
+                      {Platform.OS === 'web' ? 'PDF / Imprimer' : (wo ? 'Génne (exporter)' : 'Exporter')}
                     </Text>
                   </Pressable>
                   <Pressable
@@ -179,13 +179,13 @@ export default function MesFichesScreen() {
                     style={({ pressed }) => [styles.actionButton, pressed && styles.pressed]}
                   >
                     <Feather name="book-open" size={14} color={COLORS.deepGreen} />
-                    <Text style={styles.actionText}>{wo ? 'Artikal' : 'Article'}</Text>
+                    <Text style={styles.actionText}>{wo ? 'Bind' : 'Article'}</Text>
                   </Pressable>
                   <Pressable
                     onPress={() => handleDelete(fiche)}
                     style={({ pressed }) => [styles.actionButton, pressed && styles.pressed]}
                     accessibilityRole="button"
-                    accessibilityLabel={wo ? 'Dindi fiche bi' : 'Supprimer cette fiche'}
+                    accessibilityLabel={wo ? 'Dindi fiche bii' : 'Supprimer cette fiche'}
                   >
                     <Feather name="trash-2" size={14} color={COLORS.terracotta} />
                   </Pressable>

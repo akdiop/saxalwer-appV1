@@ -54,7 +54,7 @@ export function LocationFinder({
   return (
     <View style={styles.wrap}>
       <Text style={styles.title}>
-        {headline || (wo ? 'Centre yi ci sa wet' : 'Centres proches de vous')}
+        {headline || (wo ? 'Bérébi faju yi la jege' : 'Centres proches de vous')}
       </Text>
 
       <View style={styles.list}>
@@ -100,7 +100,7 @@ export function LocationFinder({
               <View style={styles.metaItem}>
                 <Ionicons name="chevron-forward" size={12} color="#B5622A" />
                 <Text style={styles.linkText}>
-                  {wo ? 'Gis centre bi' : 'Voir le centre'}
+                  {wo ? 'Xool bérab bi' : 'Voir le centre'}
                 </Text>
               </View>
             </View>

@@ -85,10 +85,10 @@ export function buildDailyPlan(params: PlanParams, from: Date = new Date(), days
 			body = wo ? '5 laaj yu gaaw ngir am benn bilan jubluji.' : '5 questions rapides pour un bilan personnalisé.';
 		}
 		if (!body && prefs.articleOfDay && dueOn(freqs.articleOfDay, day)) {
-			body = wo ? 'Benn artikel bees mungi la xaar ci bibliothèque bi.' : "Un nouvel article t'attend dans la bibliothèque.";
+			body = wo ? 'Ab bind bu bees mi ngi lay xaar ci téere-dencukaay bi.' : "Un nouvel article t'attend dans la bibliothèque.";
 		}
 		if (!body && prefs.dailyTip && dueOn(freqs.dailyTip, day)) {
-			body = wo ? 'Sa jamono ci wér-gu-yaram bés bii.' : "Ton petit conseil bien-être du jour t'attend.";
+			body = wo ? 'Sa digal bu ndaw ci dund gu dal bu tey mi ngi lay xaar.' : "Ton petit conseil bien-être du jour t'attend.";
 		}
 		if (body) plan[dateKey(day)] = { title, body };
 	}

@@ -74,15 +74,15 @@ export type Doctor = {
 };
 
 const SPECIALTIES: SpecialtyOption[] = [
-  { fr: 'Tous', wo: 'Yepp' },
-  { fr: 'Gynécologie', wo: 'Gynecologie' },
-  { fr: 'Sage-femme', wo: 'Bajenu gox' },
-  { fr: 'Médecine générale', wo: 'Tabax bu wer' },
+  { fr: 'Tous', wo: 'Yépp' },
+  { fr: 'Gynécologie', wo: 'Fajug jigéen (gynécologie)' },
+  { fr: 'Sage-femme', wo: 'Fajkat bu jigéen (sage-femme)' },
+  { fr: 'Médecine générale', wo: 'Doktoor bu mag (médecine générale)' },
   // Fusionnées : dans le tableau de l'Ordre des Médecins, il n'existe pas
   // de spécialité "Nutrition" isolée — c'est toujours une endocrinologie
   // à volet nutrition/métabolisme (ex. "Endocrinologie-Métabolisme-Nutrition").
-  { fr: 'Endocrinologie / Nutrition', wo: 'Endocrinologie / Lekk bu wer' },
-  { fr: 'Psychologie', wo: 'Weeru xel' },
+  { fr: 'Endocrinologie / Nutrition', wo: 'Endocrinologie / Lekk' },
+  { fr: 'Psychologie', wo: 'Wér-gu-xel (psychologie)' },
   { fr: 'Dermatologie', wo: 'Dermatologie' },
   { fr: 'Urologie', wo: 'Urologie' },
   { fr: 'Radiologie', wo: 'Radiologie' },
@@ -91,13 +91,13 @@ const SPECIALTIES: SpecialtyOption[] = [
 const THEMES: ThemeOption[] = [
   { id: 'all', fr: 'Tous les thèmes', wo: 'Yepp' },
   { id: 'cycle', fr: 'Cycle & Règles', wo: 'Weer gi' },
-  { id: 'grossesse', fr: 'Grossesse', wo: 'Gatt' },
+  { id: 'grossesse', fr: 'Grossesse', wo: 'Ëmb' },
   { id: 'contraception', fr: 'Contraception', wo: 'Contraception' },
-  { id: 'ist', fr: 'IST / Dépistage', wo: 'IST / Depistage' },
-  { id: 'menopause', fr: 'Ménopause', wo: 'Menopause' },
-  { id: 'fertilite', fr: 'Fertilité', wo: 'Fertilite' },
+  { id: 'ist', fr: 'IST / Dépistage', wo: 'IST / Seetu (dépistage)' },
+  { id: 'menopause', fr: 'Ménopause', wo: 'Ménopause' },
+  { id: 'fertilite', fr: 'Fertilité', wo: 'Mën a am doom (fertilité)' },
   { id: 'mental', fr: 'Santé mentale', wo: 'Weeru xel' },
-  { id: 'vbg', fr: 'Soutien VBG', wo: 'Ndimbal VBG' },
+  { id: 'vbg', fr: 'Soutien VBG', wo: 'Ndimbal ci fitna yu jëm ci jigéen (VBG)' },
 ];
 
 const LANGUAGES_FILTER = ['Tous', 'Wolof', 'Français', 'Sérère', 'Peul', 'Anglais'];
@@ -1252,11 +1252,11 @@ function ProvidersModuleContent() {
     // l'identité, elle, est déjà vérifiée auprès de l'Ordre des Médecins.
     if (!doctor.contactVerified) {
       const confirmed = await confirmAction({
-        title: isWo ? 'Coordonnées bu ñu wóorale' : 'Coordonnées non confirmées',
+        title: isWo ? 'Nimero yu ñu wóoralagul' : 'Coordonnées non confirmées',
         message: isWo
-          ? "Numero tel bii amagul confirmation direkt ci doktoor bi. Dangaa bëgg woo dof?"
+          ? "Nimero bii, fajkat bi ci boppam wóoralagu ko. Ndax bëgg nga woo ko teewul ?"
           : "Ce numéro n'a pas encore été confirmé directement par ce professionnel. Veux-tu quand même appeler ce numéro ?",
-        confirmLabel: isWo ? 'Woo dof' : 'Appeler quand même',
+        confirmLabel: isWo ? 'Woo teewul' : 'Appeler quand même',
       });
       if (!confirmed) {
         return;
@@ -1274,7 +1274,7 @@ function ProvidersModuleContent() {
 
     notify(
       'SaxalWér',
-      isWo ? 'Manul ubbi woote bi ci appareil bii.' : "Impossible de lancer l'appel sur cet appareil."
+      isWo ? 'Mënunu woo ci telefon bii.' : "Impossible de lancer l'appel sur cet appareil."
     );
   };
 
@@ -1283,7 +1283,7 @@ function ProvidersModuleContent() {
       notify(
         'SaxalWér',
         isWo
-          ? 'Connexion internet la soxla ngir ubbi itineraire bi.'
+          ? 'Soxla nga internet ngir ubbi yoon wi.'
           : "Une connexion internet est nécessaire pour ouvrir l'itinéraire."
       );
       return;
@@ -1298,7 +1298,7 @@ function ProvidersModuleContent() {
 
     notify(
       'SaxalWér',
-      isWo ? 'Manul ubbi Maps ci appareil bii.' : "Impossible d'ouvrir Maps sur cet appareil."
+      isWo ? 'Mënuñu ubbi Maps ci telefon bii.' : "Impossible d'ouvrir Maps sur cet appareil."
     );
   };
 
@@ -1311,7 +1311,7 @@ function ProvidersModuleContent() {
       notify(
         'SaxalWér',
         isWo
-          ? 'Rappel yi manuñu dox ci version web bi, jëfandikoo application mobile bi.'
+          ? 'Fàttali yi duñu dox ci sumbu web bi, jëfandikool appli bi ci telefon.'
           : "Les rappels ne sont pas disponibles sur la version web, utilise l'application mobile."
       );
       return;
@@ -1322,7 +1322,7 @@ function ProvidersModuleContent() {
       notify(
         'SaxalWér',
         isWo
-          ? 'Nanguwuloo notifications, manunu la wax rappel bi.'
+          ? 'Nanguwoo xibaar yi, kon mënuñu la fàttali.'
           : "Les notifications ne sont pas autorisées, impossible de te prévenir."
       );
       return;
@@ -1336,7 +1336,7 @@ function ProvidersModuleContent() {
       content: {
         title: 'SaxalWér',
         body: isWo
-          ? `Xalaat : rendez-vous ak ${doctor.name} (${doctor.specialty}).`
+          ? `Fàttali : ndajeem ak ${doctor.name} (${doctor.specialty}).`
           : `Rappel : rendez-vous avec ${doctor.name} (${doctor.specialty}).`,
       },
       trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: fireDate },
@@ -1345,7 +1345,7 @@ function ProvidersModuleContent() {
     notify(
       'SaxalWér',
       isWo
-        ? `Rappel bind na ngir ${doctor.name}.`
+        ? `Fàttali bi tëral nañu ko ngir ${doctor.name}.`
         : `Rappel programmé pour ${doctor.name}.`
     );
   };
@@ -1355,8 +1355,8 @@ function ProvidersModuleContent() {
       <View style={styles.root}>
         <View style={styles.backRow}>
           <ScreenHeader
-            title={isWo ? 'Medecins bi yegg' : 'Professionnels de santé'}
-            subtitle={isWo ? 'Gis ni nga man a wool' : 'Trouve le soutien adapté'}
+            title={isWo ? 'Liggéeykati wér-gu-yaram' : 'Professionnels de santé'}
+            subtitle={isWo ? 'Gis ndimbal gi dëppoo ak yaw' : 'Trouve le soutien adapté'}
           />
         </View>
 
@@ -1368,7 +1368,7 @@ function ProvidersModuleContent() {
               value={searchQuery}
               onChangeText={setSearchQuery}
               placeholder={
-                isWo ? 'Seet medecin, quartier...' : 'Rechercher par nom, quartier...'
+                isWo ? 'Seet ci tur, ci gox...' : 'Rechercher par nom, quartier...'
               }
               placeholderTextColor="rgba(74, 47, 39, 0.45)"
               style={styles.searchInput}
@@ -1378,7 +1378,7 @@ function ProvidersModuleContent() {
                 style={styles.clearBtn}
                 onPress={() => setSearchQuery('')}
                 accessibilityRole="button"
-                accessibilityLabel={isWo ? 'Fàggu seetlu bi' : 'Effacer la recherche'}
+                accessibilityLabel={isWo ? 'Far seet bi' : 'Effacer la recherche'}
               >
                 <MaterialCommunityIcons name="close" size={14} color={colors.cocoaDark} />
               </Pressable>
@@ -1435,7 +1435,7 @@ function ProvidersModuleContent() {
               </View>
               <Text style={styles.infoBubbleText}>
                 {isWo
-                  ? "Sunu répertoire day sosu ci ñaari sourc : tableau public bu Ordre des Médecins bi (ngir wóorale identité bi), ak ay annuaire bu prestataires de santé bu wóor (2026, ngir telefon yi). Profils yu am badge 'Wóor na' ñoo aju ci nit ñu wóor ñu bind ci tableau bu Ordre. Telefon yu am 'Coordonnées wóor' ñu ngi jóge ci benn ci ñaari sourc yooyu — te du ay misaal. Yeneen profils yi (badge 'Ñu ngi ko seetlu') ak telefon yu amul 'wóor' ay misaal rekk lañu, di ñuy wóorale ci kanam. Ngir soxla bu wóor, jëfandikoo itam Kàrt bi, fu centre de santé yi ñu ngi ko wóorale."
+                  ? "Lim bii dafa sukkandiku ci ñaari bérab : tablo bu Ordre des Médecins du Senegaal bu ñépp mën a gis (ngir wóoral ku mu doon) ak ay lim yu wóor yu liggéeykati wér-gu-yaram (2026, ngir nimeroy telefon yi). Profil yi am « Wóor na » ay nit ñu am dëgg lañu, ñu bind ci tablo bu Ordre bi. Nimero yi am « Nimero yu ñu wóoral » benn ci ñaari bérab yooyu lañu jóge — du ay misaal. Yeneen profil yi (màndarga « Ñu ngi koy seet ») ak nimero yi ñu wóoralagul ay xibaar lañu yu ñu war a seet balaa ñuy siiwal ba fàww. Bu soxla bu jamp amee, jëfandikool itam xaaju Kàrt bi, fa ñu seetoon bérébi faju yi."
                   : "Ce répertoire s'appuie sur deux sources : le tableau public de l'Ordre des Médecins du Sénégal (pour vérifier l'identité) et des annuaires de prestataires de santé fiables (2026, pour les numéros de téléphone). Les profils marqués « Vérifié » correspondent à de vraies personnes inscrites au tableau de l'Ordre. Les numéros marqués « Coordonnées confirmées » proviennent de l'une de ces sources — ce ne sont pas des exemples. Les autres profils (badge « Vérification en cours ») et les numéros non confirmés restent des informations à vérifier avant publication définitive. Pour un besoin urgent, utilise aussi l'onglet Carte, où les centres de santé ont été vérifiés."}
               </Text>
             </Pressable>
@@ -1452,7 +1452,7 @@ function ProvidersModuleContent() {
             <Pressable style={styles.infoBubbleCard} onPress={() => {}}>
               <View style={styles.infoBubbleHeader}>
                 <Text style={styles.infoBubbleTitle}>
-                  {isWo ? 'Bindal rappel' : 'Me rappeler ce rendez-vous'}
+                  {isWo ? 'Fàttali ma ndajeem bii' : 'Me rappeler ce rendez-vous'}
                 </Text>
                 <Pressable
                   onPress={() => setReminderDoctor(null)}
@@ -1464,14 +1464,14 @@ function ProvidersModuleContent() {
               </View>
               <Text style={styles.infoBubbleText}>
                 {isWo
-                  ? `Nañu la fàttali rendez-vous bi ak ${reminderDoctor?.name ?? ''} ?`
+                  ? `Kañ nga bëgg ñu fàttali la sa ndajeem ak ${reminderDoctor?.name ?? ''} ?`
                   : `Quand veux-tu qu'on te rappelle ton rendez-vous avec ${reminderDoctor?.name ?? ''} ?`}
               </Text>
               <View style={styles.reminderChoiceRow}>
                 {[
-                  { days: 1, fr: 'Dans 1 jour', wo: 'Benn fan' },
-                  { days: 3, fr: 'Dans 3 jours', wo: 'Ñetti fan' },
-                  { days: 7, fr: 'Dans 1 semaine', wo: 'Benn ayu-bis' },
+                  { days: 1, fr: 'Dans 1 jour', wo: 'Ci benn fan' },
+                  { days: 3, fr: 'Dans 3 jours', wo: 'Ci ñetti fan' },
+                  { days: 7, fr: 'Dans 1 semaine', wo: 'Ci benn ayubés' },
                 ].map((choice) => (
                   <Pressable
                     key={choice.days}
@@ -1492,10 +1492,10 @@ function ProvidersModuleContent() {
 
         {isOffline ? (
           <NoticeCard
-            title={isWo ? 'Mode hors ligne bi dox na' : 'Mode hors ligne'}
+            title={isWo ? 'Anam bu amul internet' : 'Mode hors ligne'}
             description={
               isWo
-                ? 'Répertoire bi nekk na disponible. Ngir ubbi itinéraire yi, connexion internet la soxla.'
+                ? 'Lim bi mën nga ko gis te amul internet. Soxla nga internet ngir ubbi yoon yi.'
                 : "Le répertoire reste disponible hors ligne. Une connexion internet est nécessaire pour ouvrir les itinéraires."
             }
             iconName="cloud-offline-outline"
@@ -1509,7 +1509,7 @@ function ProvidersModuleContent() {
           <View style={styles.filtersPanel}>
             <View style={styles.filterSection}>
               <Text style={styles.filterSectionLabel}>
-                {isWo ? 'Ci wallu' : 'Thématique santé'}
+                {isWo ? 'Mbiri wér-gu-yaram' : 'Thématique santé'}
               </Text>
               <View style={styles.filterWrapRow}>
                 {THEMES.map((theme) => {
@@ -1532,7 +1532,7 @@ function ProvidersModuleContent() {
             <View style={styles.filterSection}>
               <Text style={styles.filterSectionLabel}>
                 <MaterialCommunityIcons name="earth" size={11} color={colors.deepGreen} />{' '}
-                {isWo ? 'Lakk' : 'Langue parlee'}
+                {isWo ? 'Làkk wi muy wax' : 'Langue parlee'}
               </Text>
               <View style={styles.filterWrapRow}>
                 {LANGUAGES_FILTER.map((lang) => {
@@ -1567,7 +1567,7 @@ function ProvidersModuleContent() {
                 ) : null}
               </View>
               <Text style={[styles.insuranceText, insuranceOnly && styles.insuranceTextActive]}>
-                {isWo ? 'Assurance acceptee rekk' : 'Accepte les assurances uniquement'}
+                {isWo ? 'Ñiy nangu asiraas rekk' : 'Accepte les assurances uniquement'}
               </Text>
             </Pressable>
 
@@ -1581,14 +1581,14 @@ function ProvidersModuleContent() {
                 ) : null}
               </View>
               <Text style={[styles.insuranceText, womanOnly && styles.insuranceTextActive]}>
-                {isWo ? 'Doktoor bu jigeen rekk' : 'Praticiennes femmes uniquement'}
+                {isWo ? 'Fajkat yu jigéen rekk' : 'Praticiennes femmes uniquement'}
               </Text>
             </Pressable>
 
             {activeFiltersCount > 0 ? (
               <Pressable onPress={resetFilters} style={styles.resetBtn}>
                 <Text style={styles.resetBtnText}>
-                  {isWo ? 'Teral filtres yi' : 'Réinitialiser les filtres'}
+                  {isWo ? 'Far seetukaay yi' : 'Réinitialiser les filtres'}
                 </Text>
               </Pressable>
             ) : null}
@@ -1627,7 +1627,7 @@ function ProvidersModuleContent() {
           <View style={styles.resultCountWrap}>
             <Text style={styles.resultCountText}>
               {filteredDoctors.length}{' '}
-              {isWo ? 'professionnel(s) gis na' : 'professionnel(s) trouve(s)'}
+              {isWo ? 'liggéeykat yu ñu gis' : 'professionnel(s) trouve(s)'}
               {activeFiltersCount > 0 ? (
                 <Text style={styles.resultActiveFiltersText}>
                   {' '}
@@ -1647,10 +1647,10 @@ function ProvidersModuleContent() {
                   color="rgba(74, 47, 39, 0.25)"
                 />
                 <Text style={styles.emptyTitle}>
-                  {isWo ? 'Amul medecin bu mel nii' : 'Aucun professionnel trouvé'}
+                  {isWo ? 'Gisuñu benn liggéeykatu wér-gu-yaram' : 'Aucun professionnel trouvé'}
                 </Text>
                 <Text style={styles.emptySubtitle}>
-                  {isWo ? 'Essaye filtres yeneen' : "Essayez avec d'autres filtres"}
+                  {isWo ? 'Jéemal ak yeneen seetukaay' : "Essayez avec d'autres filtres"}
                 </Text>
                 <Pressable style={styles.emptyResetBtn} onPress={resetFilters}>
                   <Text style={styles.emptyResetText}>
@@ -1705,7 +1705,7 @@ function ProvidersModuleContent() {
 
                       {doctor.registryNumber ? (
                         <Text style={styles.registryText}>
-                          {isWo ? 'Tableau bu Ordre 2025' : "Tableau de l'Ordre 2025"} · N°
+                          {isWo ? 'Tablo bu Ordre bi 2025' : "Tableau de l'Ordre 2025"} · N°
                           {doctor.registryNumber}
                         </Text>
                       ) : null}
@@ -1763,7 +1763,7 @@ function ProvidersModuleContent() {
                         <MaterialCommunityIcons name="alert-circle-outline" size={17} color={colors.terracotta} />
                         <Text style={[styles.infoText, styles.contactPendingText]}>
                           {isWo
-                            ? 'Coordonnées yi ñu ngi leen di seetlu ak doktoor bi'
+                            ? 'Ñu ngi wóoral nimero yi ak liggéeykat bi'
                             : 'Coordonnées en cours de confirmation avec ce professionnel'}
                         </Text>
                       </View>
@@ -1779,7 +1779,7 @@ function ProvidersModuleContent() {
                         }}
                       >
                         <MaterialCommunityIcons name="phone" size={16} color={colors.white} />
-                        <Text style={styles.callBtnText}>{isWo ? 'Woote' : 'Appeler'}</Text>
+                        <Text style={styles.callBtnText}>{isWo ? 'Woo' : 'Appeler'}</Text>
                       </Pressable>
                     ) : null}
 
@@ -1794,14 +1794,14 @@ function ProvidersModuleContent() {
                         size={16}
                         color={colors.deepGreen}
                       />
-                      <Text style={styles.locateBtnText}>{isWo ? 'Itineraire' : 'Localiser'}</Text>
+                      <Text style={styles.locateBtnText}>{isWo ? 'Gis fu mu nekk' : 'Localiser'}</Text>
                     </Pressable>
 
                     <Pressable
                       style={({ pressed }) => [styles.reminderBtn, pressed && styles.pressedBtn]}
                       onPress={() => setReminderDoctor(doctor)}
                       accessibilityRole="button"
-                      accessibilityLabel={isWo ? 'Bindal rappel' : 'Me rappeler ce rendez-vous'}
+                      accessibilityLabel={isWo ? 'Fàttali ma ndajeem bii' : 'Me rappeler ce rendez-vous'}
                     >
                       <MaterialCommunityIcons
                         name="bell-plus-outline"
@@ -1814,7 +1814,7 @@ function ProvidersModuleContent() {
                   {doctor.acceptsInsurance ? (
                     <View style={styles.insuranceChip}>
                       <Text style={styles.insuranceChipText}>
-                        {isWo ? '✓ Assurance acceptee' : '✓ Accepte les assurances'}
+                        {isWo ? '✓ Dafay nangu asiraas' : '✓ Accepte les assurances'}
                       </Text>
                     </View>
                   ) : null}

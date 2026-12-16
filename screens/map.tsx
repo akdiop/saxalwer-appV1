@@ -47,13 +47,13 @@ const BASE = {
 };
 
 const TYPE_LABELS: Record<string, { fr: string; wo: string; color: string; bg: string }> = {
-  public:   { fr: 'Public',   wo: 'Dëkk bu réy',  color: BASE.deepGreen, bg: `${BASE.deepGreen}12` },
-  prive:    { fr: 'Privé',    wo: 'Xel bu bëgg',  color: BASE.copper,    bg: `${BASE.copper}12` },
+  public:   { fr: 'Public',   wo: 'Nguur (public)',  color: BASE.deepGreen, bg: `${BASE.deepGreen}12` },
+  prive:    { fr: 'Privé',    wo: 'Moom-sa-bopp (privé)',  color: BASE.copper,    bg: `${BASE.copper}12` },
   ong:      { fr: 'ONG',      wo: 'ONG',           color: BASE.gold,      bg: `${BASE.gold}18` },
-  hopital:  { fr: 'Hôpital',  wo: 'Dëkk bu xam',  color: BASE.terracotta,bg: `${BASE.terracotta}12` },
+  hopital:  { fr: 'Hôpital',  wo: 'Opitaal',  color: BASE.terracotta,bg: `${BASE.terracotta}12` },
   poste:    { fr: 'Poste',    wo: 'Poste de santé',color: BASE.cocoa,     bg: `${BASE.cocoa}10` },
   pharmacie:{ fr: 'Pharmacie',wo: 'Farmasi',       color: BASE.copper,    bg: `${BASE.copper}14` },
-  laboratoire:{ fr: 'Laboratoire', wo: 'Laboratoire seetu', color: BASE.deepGreen, bg: `${BASE.deepGreen}12` },
+  laboratoire:{ fr: 'Laboratoire', wo: 'Laboratwaar', color: BASE.deepGreen, bg: `${BASE.deepGreen}12` },
 };
 
 // Repère de coût prudent par type de structure : aucune donnée de prix
@@ -61,31 +61,31 @@ const TYPE_LABELS: Record<string, { fr: string; wo: string; color: string; bg: s
 const COST_HINT: Record<string, { fr: string; wo: string }> = {
   public: {
     fr: 'Tarifs publics réglementés · planning familial souvent gratuit ou à prix réduit',
-    wo: 'Tarifs publics réglementés · planning familial dafa faral gratuit walla ci prix wu wàññiku',
+    wo: 'Njëg yi nguur tëral · planning familial lu ëpp dafay ñàkk pay walla njëg ju wàññeeku',
   },
   poste: {
     fr: 'Tarifs publics réglementés · planning familial souvent gratuit ou à prix réduit',
-    wo: 'Tarifs publics réglementés · planning familial dafa faral gratuit walla ci prix wu wàññiku',
+    wo: 'Njëg yi nguur tëral · planning familial lu ëpp dafay ñàkk pay walla njëg ju wàññeeku',
   },
   hopital: {
     fr: 'Tarifs publics réglementés · consultation généralement payante',
-    wo: 'Tarifs publics réglementés · consultation dafa faral payant',
+    wo: 'Njëg yi nguur tëral · lu ëpp seetu bi dañu koy fey',
   },
   ong: {
     fr: 'Souvent gratuit ou à coût réduit selon les programmes en cours',
-    wo: 'Dafa faral gratuit walla ci prix wu wàññiku ci lu dëppóo ak programmes yi',
+    wo: 'Lu ëpp du ñu ko fey walla njëg ji wàññeeku na, ci ni porogaraam yi tëralee',
   },
   prive: {
     fr: 'Structure privée · consultation payante, tarifs variables',
-    wo: 'Structure privée · consultation payante, tarifs yu wuute',
+    wo: 'Bérébu faju bu moom-sa-bopp · seetu bi dañu koy fey, njëg yi wuute nañu',
   },
   pharmacie: {
     fr: 'Achat au prix affiché en pharmacie',
-    wo: 'Jënd ci prix bu ñu won ci pharmacie',
+    wo: 'Jënd ci njëg ji ñu wone ci farmasi bi',
   },
   laboratoire: {
     fr: 'Analyses payantes, tarifs variables selon l\'examen',
-    wo: 'Analyses payantes, tarifs yu wuute ci lu dëppóo ak examen bi',
+    wo: 'Seetu yi dañu leen di fey, njëg ji dafay wuute ci seetu bu nekk',
   },
 };
 
@@ -112,7 +112,7 @@ async function openPhoneDialer(phone: string, wo: boolean) {
   if (!supported) {
     notify(
       'SaxalWér',
-      wo ? 'Manul ubbi woote bi ci appareil bii.' : "Impossible de lancer l'appel sur cet appareil."
+      wo ? 'Mënunu woo ci telefon bii.' : "Impossible de lancer l'appel sur cet appareil."
     );
     return;
   }
@@ -125,7 +125,7 @@ async function openNavigationRoute(url: string, wo: boolean, isOffline: boolean)
     notify(
       'SaxalWér',
       wo
-        ? 'Connexion internet la soxla ngir ubbi itineraire bi.'
+        ? 'Soxla nga internet ngir ubbi yoon wi.'
         : "Une connexion internet est nécessaire pour ouvrir l'itinéraire."
     );
     return;
@@ -135,7 +135,7 @@ async function openNavigationRoute(url: string, wo: boolean, isOffline: boolean)
   if (!supported) {
     notify(
       'SaxalWér',
-      wo ? 'Manul ubbi Maps ci appareil bii.' : "Impossible d'ouvrir Maps sur cet appareil."
+      wo ? 'Mënuñu ubbi Maps ci telefon bii.' : "Impossible d'ouvrir Maps sur cet appareil."
     );
     return;
   }
@@ -169,7 +169,7 @@ function CenterCard({
 
   const reportIssue = () => {
     const prefill = wo
-      ? `Jubluwaay bu jubadi ci "${center.name}" (${center.city}) : `
+      ? `Xibaar yu jaaduwul ci « ${center.name} » (${center.city}) : `
       : `Fiche incorrecte pour « ${center.name} » (${center.city}) : `;
     router.push(`/feedback?type=bug&message=${encodeURIComponent(prefill)}` as never);
   };
@@ -239,7 +239,7 @@ function CenterCard({
             style={styles.callBtn}
           >
             <Feather name="phone" size={13} color="white" />
-            <Text style={styles.callBtnText}>{wo ? 'Woyofal' : 'Appeler'}</Text>
+            <Text style={styles.callBtnText}>{wo ? 'Woo' : 'Appeler'}</Text>
           </Pressable>
         )}
         <Pressable
@@ -253,14 +253,14 @@ function CenterCard({
           style={[styles.navBtn, !center.phone && { flex: 1 }]}
         >
           <Feather name="navigation" size={13} color={BASE.deepGreen} />
-          <Text style={styles.navBtnText}>{wo ? 'Dem fii' : "Y aller"}</Text>
+          <Text style={styles.navBtnText}>{wo ? 'Dem fa' : "Y aller"}</Text>
           <Feather name="external-link" size={11} color={`${BASE.deepGreen}70`} />
         </Pressable>
         <Pressable
           onPress={reportIssue}
           style={styles.reportBtn}
           accessibilityRole="button"
-          accessibilityLabel={wo ? 'Wone njuumte ci xibaar bii' : 'Signaler une erreur sur cette fiche'}
+          accessibilityLabel={wo ? 'Wone njuumte ci xibaar yii' : 'Signaler une erreur sur cette fiche'}
         >
           <Feather name="flag" size={13} color={`${BASE.cocoa}80`} />
         </Pressable>
@@ -401,7 +401,7 @@ export default function MapScreen() {
             <Feather name="navigation" size={18} color={BASE.deepGreen} />
             <Text style={styles.locateText}>
               {wo
-                ? 'Ubbil sa position ngir gis centre yi gëna jege.'
+                ? 'Ubbil sa bérab (position) ngir gis ci kanam bérébi faju yi gën a jege.'
                 : 'Active ta position pour voir d’abord les centres les plus proches.'}
             </Text>
             <Pressable onPress={requestLocation} style={styles.locateButton} accessibilityRole="button">
@@ -413,7 +413,7 @@ export default function MapScreen() {
         <View style={styles.emergencyStrip}>
           <Feather name="alert-triangle" size={14} color="white" />
           <Text style={styles.emergencyText}>
-            {wo ? 'Jiibo bu cas · Samu :' : 'Urgence · Samu :'}{' '}
+            {wo ? 'Jamp · Samu :' : 'Urgence · Samu :'}{' '}
             <Text
               style={styles.emergencyLink}
               onPress={() => {
@@ -431,17 +431,17 @@ export default function MapScreen() {
           </Text>
           <Text style={styles.disclaimerText}>
             {wo
-              ? "Liste bii indicatif la. Centres yi, services yi, horaires yi, coordonnées yi ak indications sur tarifs yi ñu ngi leen di seetaat te di leen validaat ndànk-ndànk. Bala ngay dem walla woo, gën na nga firndeel ne centre bi ubbeeku, li ñu bind dafa baax, te firndeel tarif bi."
+              ? "Lim bii ngir gindi rekk la. Bérébi faju yi, seen liggéey, seeni waxtu, seeni nimero ak seeni njëg ñu ngi leen di seet te dëggal ndànk-ndànk. Balaa ngay dem walla woo, bu mënee, wóoral ne bérébu faju bi ubbi na, ne xibaar yi wone yees nañu, ak njëg ji ci boppam."
               : "Cette liste est fournie à titre indicatif. Les centres, services, horaires, coordonnées et indications de tarifs sont encore en cours de vérification et de validation progressive. Avant de vous déplacer ou d'appeler, confirmez si possible que le centre est disponible, que les informations affichées sont à jour, et le tarif exact."}
           </Text>
         </View>
 
         {isOffline ? (
           <NoticeCard
-            title={wo ? 'Mode hors ligne bi dox na' : 'Mode hors ligne'}
+            title={wo ? 'Anam bu amul internet' : 'Mode hors ligne'}
             description={
               wo
-                ? 'Liste centres yi ak sa position men nañu dox sans internet. Waaye ngir ubbi itinéraire ci Maps, connexion internet la soxla.'
+                ? 'Limu bérébi faju yi ak sa bérab mën nañu nekk te amul internet. Waaye ngir ubbi yoon wi ci Maps, soxla nga internet.'
                 : "La liste des centres et ta position peuvent rester disponibles hors ligne. Une connexion internet est nécessaire pour ouvrir un itinéraire dans Maps."
             }
             iconName="cloud-offline-outline"
@@ -459,7 +459,7 @@ export default function MapScreen() {
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={styles.contextTitle}>
-                  {wo ? 'Jubluwaay bu jekk' : 'Orientation adaptee'}
+                  {wo ? 'Gindi bu dëppoo' : 'Orientation adaptee'}
                 </Text>
                 <Text style={styles.contextText}>{sensitiveSummary}</Text>
               </View>
@@ -495,7 +495,7 @@ export default function MapScreen() {
           <View style={styles.searchBox}>
             <Feather name="search" size={16} color={`${BASE.cocoa}60`} />
             <TextInput
-              placeholder={wo ? 'Seetlu biir...' : 'Rechercher un centre...'}
+              placeholder={wo ? 'Seet ab bérébu faju...' : 'Rechercher un centre...'}
               value={searchQuery}
               onChangeText={setSearchQuery}
               style={styles.searchInput}
@@ -505,7 +505,7 @@ export default function MapScreen() {
               <Pressable
                 onPress={() => setSearchQuery('')}
                 accessibilityRole="button"
-                accessibilityLabel={wo ? 'Fàggu seetlu bi' : 'Effacer la recherche'}
+                accessibilityLabel={wo ? 'Far seet bi' : 'Effacer la recherche'}
               >
                 <Feather name="x" size={15} color={`${BASE.cocoa}60`} />
               </Pressable>
@@ -515,7 +515,7 @@ export default function MapScreen() {
             onPress={() => setShowFilters((v) => !v)}
             style={[styles.filterToggle, showFilters && styles.filterToggleActive]}
             accessibilityRole="button"
-            accessibilityLabel={wo ? 'Filtre yi' : 'Filtres'}
+            accessibilityLabel={wo ? 'Seetukaay yi' : 'Filtres'}
           >
             <Feather name="filter" size={16} color={showFilters ? 'white' : BASE.deepGreen} />
           </Pressable>
@@ -526,7 +526,7 @@ export default function MapScreen() {
           <View style={styles.filtersPanel}>
             {/* Type filter */}
             <Text style={styles.filterSectionLabel}>
-              {wo ? 'Sunu biir' : 'Type de centre'}
+              {wo ? 'Xeetu bérébu faju' : 'Type de centre'}
             </Text>
             <ScrollView
               horizontal
@@ -556,7 +556,7 @@ export default function MapScreen() {
 
             {/* Service tags */}
             <Text style={[styles.filterSectionLabel, { marginTop: 12 }]}>
-              {wo ? 'Jëfandikoo' : 'Services'}
+              {wo ? 'Liggéey yi ñuy def' : 'Services'}
             </Text>
             <View style={styles.tagGrid}>
               {CENTER_TAGS.map((tag) => (
@@ -586,7 +586,7 @@ export default function MapScreen() {
                 style={styles.clearAllBtn}
               >
                 <Feather name="x" size={13} color={BASE.copper} />
-                <Text style={styles.clearAllText}>{wo ? 'Sàcc lépp' : 'Effacer filtres'}</Text>
+                <Text style={styles.clearAllText}>{wo ? 'Far seetukaay yi' : 'Effacer filtres'}</Text>
               </Pressable>
             )}
           </View>
@@ -596,22 +596,22 @@ export default function MapScreen() {
 
   const geoLabel =
     geoStatus === 'loading'
-      ? wo ? 'Seetlu...' : 'Localisation…'
+      ? wo ? 'Ñu ngi seet fu nga nekk…' : 'Localisation…'
       : geoStatus === 'success'
-        ? wo ? 'Yoon wi xam' : 'Position détectée'
+        ? wo ? 'Gis nañu fu nga nekk' : 'Position détectée'
         : geoStatus === 'denied'
-          ? wo ? 'Yoon wi dafa sàqq' : 'Localisation refusée'
+          ? wo ? 'Nanguwoo ñu gis fu nga nekk' : 'Localisation refusée'
           : geoStatus === 'error'
-            ? wo ? 'Manul jël sa position léegi' : 'Position indisponible'
+            ? wo ? 'Mënuñu gis fu nga nekk' : 'Position indisponible'
             : null;
-  const countLabel = `${filteredCenters.length} ${wo ? 'biir' : 'centres'}`;
+  const countLabel = `${filteredCenters.length} ${wo ? 'bérébi faju' : 'centres'}`;
 
   return (
     <SafeAreaView style={styles.safe}>
       {/* En-tête fixe : le nom de l'écran reste visible pendant le défilement. */}
       <View style={styles.header}>
         <ScreenHeader
-          title={wo ? 'Biir ji' : 'Carte des centres'}
+          title={wo ? 'Kàrtu bérébi faju yi' : 'Carte des centres'}
           subtitle={geoLabel ? `${geoLabel} · ${countLabel}` : countLabel}
         />
       </View>
@@ -635,7 +635,7 @@ export default function MapScreen() {
           <View style={styles.emptyState}>
             <Feather name="map-pin" size={40} color={`${BASE.cocoa}30`} />
             <Text style={styles.emptyTitle}>
-              {wo ? 'Amul biir' : 'Aucun centre trouvé'}
+              {wo ? 'Gisuñu benn bérébu faju' : 'Aucun centre trouvé'}
             </Text>
           </View>
         }

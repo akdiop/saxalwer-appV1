@@ -64,20 +64,20 @@ export default function WebPushCard() {
 
 	if (!status) return null;
 
-	const title = wo ? 'Fattali ci telefon bi' : 'Rappels sur ce téléphone';
+	const title = wo ? 'Fàttali ci telefon bii' : 'Rappels sur ce téléphone';
 
 	if (status === 'needs-install' || status === 'unsupported' || status === 'denied') {
 		const text =
 			status === 'needs-install'
 				? wo
-					? 'Ngir am fattali yi ci iPhone : ubbi SaxalWér ci Safari, bës « Partager » te « Sur l’écran d’accueil », te ubbi ko ci icône bi.'
+					? 'Ngir jot fàttali yi ci iPhone : ubbil SaxalWér ci Safari, bësal « Partager », door nga bësal « Sur l’écran d’accueil », te ubbi app bi ci nataalam.'
 					: 'Pour recevoir les rappels sur iPhone : ouvre SaxalWér dans Safari, touche « Partager » puis « Sur l’écran d’accueil », puis ouvre l’app depuis l’icône.'
 				: status === 'denied'
 					? wo
-						? 'Xibaar yi dañu leen tëj ci réglages yu telefon bi. Ubbil leen fa ngir SaxalWér.'
+						? 'Yégle yi, dañu leen tëj ngir SaxalWér ci réglages yu telefon bi. Ubbil leen foofu.'
 						: 'Les notifications sont bloquées pour SaxalWér dans les réglages du téléphone. Autorise-les là-bas.'
 					: wo
-						? 'Navigateur bii mënul yónnee xibaar.'
+						? 'Navigateur bii mënul jot yégle (notifications).'
 						: 'Ce navigateur ne permet pas de recevoir des notifications.';
 		return (
 			<View style={styles.card}>
@@ -93,7 +93,7 @@ export default function WebPushCard() {
 				<View style={{ flex: 1 }}>
 					<Text style={styles.title}>{title}</Text>
 					<Text style={styles.text}>
-						{wo ? 'Benn fattali ci bés, ci waxtu wi nga tànn.' : 'Un rappel par jour, à l’heure choisie.'}
+						{wo ? 'Benn fàttali ci bés, ci waxtu wi nga tànn.' : 'Un rappel par jour, à l’heure choisie.'}
 					</Text>
 				</View>
 				{busy ? (
@@ -123,12 +123,12 @@ export default function WebPushCard() {
 			</View>
 			{error ? (
 				<Text style={styles.error}>
-					{wo ? 'Amul lënk ak serveur bi. Jéemaatal.' : 'Impossible de joindre le serveur. Réessaie.'}
+					{wo ? 'Mënunu jot serveur bi. Jéemaatal.' : 'Impossible de joindre le serveur. Réessaie.'}
 				</Text>
 			) : null}
 			<Text style={styles.note}>
 				{wo
-					? 'Serveur bi dafay xam rekk adresu yónnee bu sa telefon ak waxtu wi. Bind bi dafay wàcc ci sa telefon.'
+					? 'Serveur bi, adresu yónnee bu sa telefon ak waxtu wi nga tànn rekk lay jot. Mbind mi, ci sa telefon lañu koy waajal.'
 					: 'Le serveur reçoit seulement l’adresse d’envoi de ton téléphone et l’heure choisie. Le texte est préparé sur ton téléphone.'}
 			</Text>
 		</View>

@@ -44,15 +44,15 @@ const langConfig: Record<Lang, {
   },
   wo: {
     placeholder: 'Bind sa laaj fii…',
-    disclaimer: 'Assistant bii dafa jox xam-xam bu bari rekk. Dafa dëkkul yoon wi ak tabax.',
-    confidential: 'Sa xaramu yi dañu siiw.',
-    wolofVoiceNote: 'Audio: voix française (plus proche du wolof disponible)',
-    quickReplies: ['Lan mooy cycle bi ?', 'Signes ci ovulation', 'Contrasepsiyon', 'Douleur ci biir'],
+    disclaimer: 'Assistant bii day jox xibaar yu daanaka rekk. Du wuutu xalaatu ab liggéeykatu wér-gu-yaram.',
+    confidential: 'Say bataaxal ci sutura lañuy des.',
+    wolofVoiceNote: 'Kàddu gi : baatu faranse (wolof amagul)',
+    quickReplies: ['Xayma sama weer (cycle)', 'Màndargay ovulation', 'Contraception gu aada (naturelle)', 'Metit ci suufu biir'],
     conv: [
-      { id: 'a1', role: 'assistant', time: '09:41', text: 'Salamalekum. Mangi fii ci sa dëkk.\nLaaj ma sa laaj bu am solo — fii dafa siiw ak yêgël ci sa bërébu.' },
-      { id: 'u1', role: 'user', time: '09:42', text: 'Say cycle bi dafa yees ci fukk ak ñaar fan. Normal lañu ?' },
-      { id: 'a2', role: 'assistant', time: '09:43', text: 'Dégg naa sa ngelaw, te bëgg-bëgg nga laaj. 💚\n\nCycle bi dina yees ci yëgël yu bari :\n• Stress walla ñuul\n• Lëkk-lëkk bu yees\n• Hormone yi dañuy dolsi\n\nBu dëkk ag ñett weer, dem ci tabax bu dëkk. Dafa am nit yu ëpp ci yaw.' },
-      { id: 'u2', role: 'user', time: '09:44', text: 'Jërejëf. Lan mooy wax ma jaaxal ba ovulation bi am ?' },
+      { id: 'a1', role: 'assistant', time: '09:41', text: 'Salaamaalekum. Maa ngi fi ngir yaw.\nLaajal ma lépp lu la neex : bérab bii nëbbu na, ci yërmande la, te yaw lañu ko defaral.' },
+      { id: 'u1', role: 'user', time: '09:42', text: 'Sama weer jubul ñaari weer a ngii. Ndax normal la ?' },
+      { id: 'a2', role: 'assistant', time: '09:43', text: 'Dégg naa li la jaaxal, te fit la nga laaj ko. 💚\n\nWeer wi mën na soppiku ndax :\n• Stress walla sonn\n• Coppite ci sa lekk\n• Hormone yi di soppiku ci seen bopp\n\nSu ëppee 3 weer walla mu ànd ak metit, seetil ab liggéeykatu wér-gu-yaram. Yaw kese nekkoo ci.' },
+      { id: 'u2', role: 'user', time: '09:44', text: 'Jërëjëf. Naka laa man a xame ndax sama ovulation dafay dox ni mu ware ?' },
     ],
   },
   en: {
@@ -121,7 +121,7 @@ export default function Chatbot() {
       setTyping(false);
       const replies: Record<Lang, string> = {
         fr: "Je t'entends. Cette question mérite une réponse honnête et douce. Je te conseille de consulter un professionnel de santé près de toi pour un suivi personnalisé. Tu peux aussi explorer la bibliothèque de ressources de l'application.",
-        wo: "Dégg naa la. Laaj bii dafa am solo. Dem ci tabax bu dëkk ngir jëf bu rafet. Xool ci bibliothèque bi ci app bi.",
+        wo: "Dégg naa la. Laaj bii yelloo na tontu bu dëggu te lewet. Dinaa la digal nga seeti ab liggéeykatu wér-gu-yaram bu la jege ngir ab saytu bu dëppoo ak yaw. Mën nga itam xool bibliotek bi ci app bi.",
         en: "I hear you. This is an important question that deserves an honest and caring answer. I recommend consulting a nearby health professional for personalized guidance. You can also explore the app's resource library.",
       };
       const botMsg: Message = {

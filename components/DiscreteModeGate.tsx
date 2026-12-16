@@ -62,7 +62,7 @@ export default function DiscreteModeGate() {
             <Text style={styles.title}>{wo ? 'Mode nëbbu dafa dox' : 'Mode discret activé'}</Text>
             <Text style={styles.text}>
               {wo
-                ? 'Def ab code ngir yaw rekk mën a dindi mode nëbbu bi. Moo di code bi ngay ubbee app bi itam.'
+                ? 'Defal ab code ngir yaw rekk man a fey mode nëbbu bi. Moo di code bi ngay ubbee app bi itam.'
                 : 'Mets un code pour que toi seule puisses désactiver le mode discret. Ce sera aussi le code pour ouvrir l’app.'}
             </Text>
             <Pressable
@@ -70,7 +70,7 @@ export default function DiscreteModeGate() {
               style={({ pressed }) => [styles.primary, pressed && styles.pressed]}
               accessibilityRole="button"
             >
-              <Text style={styles.primaryText}>{wo ? 'Def sama code' : 'Créer mon code'}</Text>
+              <Text style={styles.primaryText}>{wo ? 'Sos sama code' : 'Créer mon code'}</Text>
             </Pressable>
             <Pressable onPress={closeDiscreteGate} style={styles.secondary} accessibilityRole="button">
               <Text style={styles.secondaryText}>{wo ? 'Ci kanam' : 'Plus tard'}</Text>
@@ -78,9 +78,9 @@ export default function DiscreteModeGate() {
           </>
         ) : (
           <>
-            <Text style={styles.title}>{wo ? 'Dindi mode nëbbu bi' : 'Désactiver le mode discret'}</Text>
+            <Text style={styles.title}>{wo ? 'Fey mode nëbbu bi' : 'Désactiver le mode discret'}</Text>
             <Text style={styles.text}>{wo ? 'Bindal sa code.' : 'Entre ton code.'}</Text>
-            {error ? <Text style={styles.error}>{wo ? 'Code bi baaxul.' : 'Code incorrect.'}</Text> : null}
+            {error ? <Text style={styles.error}>{wo ? 'Code bi jubul.' : 'Code incorrect.'}</Text> : null}
             <PinPad
               value={code}
               onChange={(value) => {
@@ -91,7 +91,7 @@ export default function DiscreteModeGate() {
               wo={wo}
             />
             <Pressable onPress={closeDiscreteGate} style={styles.secondary} accessibilityRole="button">
-              <Text style={styles.secondaryText}>{wo ? 'Bàyyi' : 'Annuler'}</Text>
+              <Text style={styles.secondaryText}>{wo ? 'Neenal' : 'Annuler'}</Text>
             </Pressable>
           </>
         )}

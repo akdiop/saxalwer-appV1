@@ -47,7 +47,7 @@ export const MAX_TICKETS_PER_DRAW = 20;
 
 export const LEVELS = [
   { id: 'graine', fr: 'Graine', wo: 'Jiwu', min: 0 },
-  { id: 'pousse', fr: 'Pousse', wo: 'Saxaay', min: 200 },
+  { id: 'pousse', fr: 'Pousse', wo: 'Gàncax gu sax', min: 200 },
   { id: 'arbre', fr: 'Arbre', wo: 'Garab', min: 600 },
   { id: 'baobab', fr: 'Baobab', wo: 'Guy', min: 1500 },
 ] as const;

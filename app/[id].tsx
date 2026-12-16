@@ -92,7 +92,7 @@ function adaptArticleText(
           ['sexualité', 'santé intime'],
           ['rapport sexuel', 'rapport intime'],
           ['rapports sexuels', 'rapports intimes'],
-          ['plaisir sexuel', 'bien-etre intime'],
+          ['plaisir sexuel', 'wér-gu-yaramu bérab yu nëbbu'],
         ]
       : [
           ['sexualité', 'santé intime'],
@@ -177,12 +177,12 @@ function getSensitivityLabel(personalization: PersonalizationContext, language: 
   // générique qui ne dit rien des réglages preferredTone/educationLevel.
   const extras: string[] = [];
   if (personalization.preferredTone === 'sisterly') {
-    extras.push(wo ? 'baat bu mbokk' : 'ton complice');
+    extras.push(wo ? 'anam gu xaritu' : 'ton complice');
   } else if (personalization.preferredTone === 'formal') {
-    extras.push(wo ? 'baat bu teral' : 'ton respectueux');
+    extras.push(wo ? 'anam gu teggin' : 'ton respectueux');
   }
   if (personalization.educationLevel === 'basic') {
-    extras.push(wo ? 'firnde yu leer' : 'définitions ajoutées');
+    extras.push(wo ? 'baat yu ñu leeral' : 'définitions ajoutées');
   }
 
   return extras.length > 0 ? `${base} · ${extras.join(', ')}` : base;
@@ -405,7 +405,7 @@ export default function ArticleDetailScreen() {
           <Text style={styles.notFoundTitle}>{wo ? 'Article bi amul' : 'Article introuvable'}</Text>
           <Text style={styles.notFoundCopy}>
             {wo
-              ? 'Mën na ne jàngale bi dem na walla jublu ci beneen bopp.'
+              ? 'Li nga laaj amul fi léegi.'
               : "Le contenu demandé n'est pas disponible pour le moment."}
           </Text>
           <Pressable
@@ -413,7 +413,7 @@ export default function ArticleDetailScreen() {
             style={styles.notFoundButton}
           >
             <Text style={styles.notFoundButtonText}>
-              {wo ? 'Dellusi ci bibliotheque bi' : 'Retour à la bibliothèque'}
+              {wo ? 'Dellu ci bibliotek bi' : 'Retour à la bibliothèque'}
             </Text>
           </Pressable>
         </View>
@@ -510,11 +510,11 @@ export default function ArticleDetailScreen() {
 
   const audioToggleLabel = isAudioPlaying
     ? wo
-      ? 'Taxaw'
+      ? 'Taxawal'
       : 'Pause'
     : audioState === 'paused'
       ? wo
-        ? 'Kontine'
+        ? 'Wéyal'
         : 'Reprendre'
       : wo
         ? 'Déglu'
@@ -551,7 +551,7 @@ export default function ArticleDetailScreen() {
               accessibilityLabel={
                 isBookmarked
                   ? wo
-                    ? 'Dindi ci sama denc'
+                    ? 'Dindi ko ci li ma denc'
                     : 'Retirer des favoris'
                   : wo
                     ? 'Denc article bi'
@@ -575,7 +575,7 @@ export default function ArticleDetailScreen() {
               <>
                 <Text style={styles.metaDivider}>•</Text>
                 <Text style={styles.metaInline}>
-                  {realReaders.toLocaleString()} {wo ? 'jàngalekat' : 'lectrices'}
+                  {realReaders.toLocaleString()} {wo ? 'jàngkat' : 'lectrices'}
                 </Text>
               </>
             ) : null}
@@ -601,7 +601,7 @@ export default function ArticleDetailScreen() {
 
           <View style={styles.contextStrip}>
             <Text style={styles.contextLabel}>
-              {wo ? 'Melokaanu wax ji' : 'Ton adapte'}
+              {wo ? 'Anam gu dëppoo' : 'Ton adapte'}
             </Text>
             <Text style={styles.contextValue}>{displaySensitivity}</Text>
           </View>
@@ -632,7 +632,7 @@ export default function ArticleDetailScreen() {
                 <Text style={styles.audioTitle}>
                   {isAudioPlaying
                     ? wo
-                      ? 'Dafay jàng leegi'
+                      ? 'Mu ngi jàng'
                       : 'Lecture en cours'
                     : audioState === 'paused'
                       ? wo
@@ -645,14 +645,14 @@ export default function ArticleDetailScreen() {
                 <Text style={styles.audioSubtitle}>
                   {isAudioPlaying
                     ? wo
-                      ? 'Bësal ngir taxaw'
+                      ? 'Bësal ngir taxawal'
                       : 'Touche pour mettre en pause'
                     : audioState === 'paused'
                       ? wo
-                        ? 'Bësal ngir kontine fi nga taxaw'
+                        ? 'Bësal ngir wéyal fa nga taxawoon'
                         : 'Touche pour reprendre là où tu t’es arrêtée'
                       : wo
-                        ? 'Version audio am na'
+                        ? 'Mën nga ko déglu'
                         : 'Version audio disponible'}
                 </Text>
               </View>
@@ -660,7 +660,7 @@ export default function ArticleDetailScreen() {
             {audioState === 'paused' ? (
               <Pressable onPress={handleAudioRestart} style={styles.audioRestart} accessibilityRole="button">
                 <Ionicons name="refresh" size={14} color={BASE.deepGreen} />
-                <Text style={styles.audioRestartText}>{wo ? 'Tàmbali' : 'Recommencer'}</Text>
+                <Text style={styles.audioRestartText}>{wo ? 'Tàmbaliwaat' : 'Recommencer'}</Text>
               </Pressable>
             ) : null}
           </View>
@@ -674,9 +674,9 @@ export default function ArticleDetailScreen() {
           onPress={async () => {
             await saveMyFiche(article, language);
             const wantsToView = await confirmAction({
-              title: wo ? 'Fiche denc na' : 'Fiche créée',
+              title: wo ? 'Fiche bi sos nañu ko' : 'Fiche créée',
               message: wo
-                ? 'Sa fiche synthétique nekk na ci « Mes fiches » (Mon espace) : mën nga ko séddoo walla imprimer.'
+                ? 'Sa fiche synthétique mu ngi ci « Mes fiches » (Mon espace) : mën nga ko séddoo walla imprimer.'
                 : 'Ta fiche synthétique est dans « Mes fiches » (Mon espace) : tu peux la partager ou l’imprimer.',
               confirmLabel: wo ? 'Xool sama fiche' : 'Voir ma fiche',
               cancelLabel: wo ? 'Tëj' : 'Fermer',
@@ -783,7 +783,7 @@ export default function ArticleDetailScreen() {
 
                 {section.type === 'warning' && !!text && (
                   <View style={styles.noteCard}>
-                    <Text style={styles.noteLabel}>{wo ? 'Lu am solo' : 'A retenir'}</Text>
+                    <Text style={styles.noteLabel}>{wo ? 'Li war a des ci xel' : 'A retenir'}</Text>
                     <GlossaryText text={text} language={language} style={styles.noteText} allowedTerms={glossaryAllowed[index]?.text} showInlineDefinitions={showInlineDefinitions} />
                   </View>
                 )}
@@ -826,7 +826,7 @@ export default function ArticleDetailScreen() {
             </View>
             <View style={{ flex: 1 }}>
               <Text style={styles.faithLinkEyebrow}>
-                {wo ? 'Ci lu aju ci sa ngëm' : 'À lire aussi, selon ta foi'}
+                {wo ? 'Jàng itam, aju ci sa ngëm' : 'À lire aussi, selon ta foi'}
               </Text>
               <Text style={styles.faithLinkTitle}>
                 {wo ? faithLinkedArticle.titleWo : faithLinkedArticle.title}
@@ -858,7 +858,7 @@ export default function ArticleDetailScreen() {
           filterTags={locationFilterTags}
           headline={
             wo
-              ? 'Gis benn centre walla professionnel'
+              ? 'Gis ab bérébu faju walla ab liggéeykatu wér-gu-yaram'
               : 'Trouver un centre ou une professionnelle'
           }
         />
@@ -888,6 +888,7 @@ export default function ArticleDetailScreen() {
           <ConsultationPrep
             articleTitle={article.title}
             articleId={article.id}
+            articleCategory={article.category}
             wo={wo}
           />
         </View>
@@ -895,7 +896,7 @@ export default function ArticleDetailScreen() {
         {article.tags.length > 0 && (
           <View style={styles.tagsWrap}>
             <Text style={styles.tagsHeader}>
-              {language === 'wo' ? 'Sujets yi tekki' : 'Sujets liés'}
+              {language === 'wo' ? 'Ay mbir yu ci jege' : 'Sujets liés'}
             </Text>
 
             <View style={styles.tagsRow}>
@@ -917,17 +918,17 @@ export default function ArticleDetailScreen() {
             <Text style={styles.helperButtonText}>
               {oralMode
                 ? wo
-                  ? 'Audio dafa ubbi'
+                  ? 'Kàddu gi ubbi na'
                   : 'Audio activé'
                 : wo
-                  ? 'Ubbil audio'
+                  ? 'Ubbi kàddu gi'
                   : "Activer l'audio"}
             </Text>
           </Pressable>
 
           <Pressable onPress={() => router.push('/bibliotheque' as never)} style={styles.relatedCtaButton}>
             <Text style={styles.relatedCtaText}>
-              {wo ? 'Seet yeneen articles' : "Explorer plus d'articles"}
+              {wo ? 'Seet yeneen article' : "Explorer plus d'articles"}
             </Text>
           </Pressable>
         </View>

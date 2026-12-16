@@ -87,10 +87,10 @@ export default function JeuGlossaireScreen() {
 	return (
 		<SafeAreaView style={styles.safeArea}>
 			<ScrollView contentContainerStyle={styles.content}>
-				<ScreenHeader title={wo ? 'Xam baat yi' : 'Devine le mot'} />
+				<ScreenHeader title={wo ? 'Feddli baat bi' : 'Devine le mot'} />
 				<Text style={styles.subtitle}>
 					{wo
-						? 'Tànnal firnde bu jubal ak baat bi ñu joxe.'
+						? 'Tànnal firi gu jub ci li ñu la jox.'
 						: 'Choisis la bonne définition parmi les propositions.'}
 				</Text>
 
@@ -117,7 +117,7 @@ export default function JeuGlossaireScreen() {
 				<View style={styles.scoreBanner}>
 					<Text style={styles.scoreBannerText}>
 						{wo
-							? `${answeredInPool} / ${pool.length} baat yu xam · ${knowledgeScore} point xam-xam`
+							? `${answeredInPool} / ${pool.length} baat yu nga xam · ${knowledgeScore} poñu xam-xam`
 							: `${answeredInPool} / ${pool.length} mots maîtrisés · ${knowledgeScore} points de connaissance`}
 					</Text>
 				</View>
@@ -164,10 +164,10 @@ export default function JeuGlossaireScreen() {
 							<Text style={styles.feedbackText}>
 								{isCorrect
 									? wo
-										? 'Baax na ! Xam nga baat bi.'
+										? 'Baax na, xam nga baat bii.'
 										: 'Bien joué, tu connais ce mot.'
 									: wo
-										? 'Amul solo : firnde bu jub feeñ na ci kaw.'
+										? 'Du dara : firi gu jub gi mi ngi ci kaw, ñu leeral ko.'
 										: "Pas grave : la bonne définition est surlignée ci-dessus."}
 							</Text>
 							<Pressable style={styles.nextBtn} onPress={() => nextQuestion(pool)}>

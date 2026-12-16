@@ -37,10 +37,10 @@ export default function NotFoundScreen() {
           <Feather name="alert-circle" size={52} color="white" />
         </View>
 
-        <Text style={styles.title}>{wo ? 'Bereb bii amul' : 'Page introuvable'}</Text>
+        <Text style={styles.title}>{wo ? 'Xët wii amul' : 'Page introuvable'}</Text>
         <Text style={styles.desc}>
           {wo
-            ? 'Bereb bii nga seet amul walla yoonewul.'
+            ? 'Xët wi ngay wut amul walla ñu toxal na ko.'
             : "La page que tu cherches n'existe pas ou a été déplacée."}
         </Text>
 
@@ -49,23 +49,23 @@ export default function NotFoundScreen() {
         </View>
 
         <Text style={styles.hint}>
-          {wo ? 'Seetlu ci ker gi walla dellu ci page bu njekk bi.' : "Retourne à l'accueil ou à la page précédente."}
+          {wo ? 'Dellu ci xëtu dalal bi walla ci xët wi jiitu.' : "Retourne à l'accueil ou à la page précédente."}
         </Text>
 
         <View style={styles.actions}>
           <Pressable onPress={() => router.replace('/' as any)} style={styles.primaryBtn}>
             <Feather name="home" size={18} color="white" />
-            <Text style={styles.primaryText}>{wo ? 'Dellu ci ker gi' : "Retour à l'accueil"}</Text>
+            <Text style={styles.primaryText}>{wo ? 'Dellu ci dalal bi' : "Retour à l'accueil"}</Text>
           </Pressable>
 
           <Pressable onPress={() => router.back()} style={styles.secondaryBtn}>
             <Feather name="search" size={18} color={BASE.deepGreen} />
-            <Text style={styles.secondaryText}>{wo ? 'Dellu ci njekk bi' : 'Page précédente'}</Text>
+            <Text style={styles.secondaryText}>{wo ? 'Xët wi jiitu' : 'Page précédente'}</Text>
           </Pressable>
         </View>
 
         <Text style={styles.footer}>
-          {wo ? 'Su jafe bi doole, jox leen ci ndimbalante bi' : 'Si le problème persiste, contacte le support'}
+          {wo ? 'Su jafe-jafe bi wéyee, bindal ñiy jàppale (support)' : 'Si le problème persiste, contacte le support'}
         </Text>
       </View>
     </SafeAreaView>

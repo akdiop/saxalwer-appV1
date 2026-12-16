@@ -150,11 +150,11 @@ export default function AudioScreen() {
   return (
     <SaxalPage contentContainerStyle={styles.pageContent}>
       <SaxalPageHeading
-        eyebrow={wo ? 'Audio' : 'Audio éducatif'}
-        title={wo ? 'Deglu, ci sa yoon' : 'Écouter, à votre rythme'}
+        eyebrow={wo ? 'Xibaar yu ñuy déglu' : 'Audio éducatif'}
+        title={wo ? 'Déglu, ci sa ndànk' : 'Écouter, à votre rythme'}
         subtitle={
           wo
-            ? 'Ay xibaar yu gatt, ci wolof ak en français, ngir jangal ak yokk xel mu dal.'
+            ? 'Ay kàddu yu gàtt, yu dal te am njariñ, ngir nga dox te kenn du la gaawal, ci làkk mi la gën a neex.'
             : 'Des pistes courtes, calmes et utiles pour avancer sans pression, dans la langue qui te parle.'
         }
         onBack={leaveScreen}
@@ -173,18 +173,18 @@ export default function AudioScreen() {
       />
 
       <SaxalHeroCard
-        badge={wo ? 'Jataay audio' : 'Bibliothèque audio'}
-        title={wo ? 'Degglu tey, ci xel mu dal' : 'Des voix claires pour apprendre sans gêne'}
+        badge={wo ? 'Bibliotek bu kàddu' : 'Bibliothèque audio'}
+        title={wo ? 'Ay baat yu leer ngir jàng te bañ a rus' : 'Des voix claires pour apprendre sans gêne'}
         description={
           wo
-            ? 'Lu gatt, leer te sutura. SaxalWér may na la nit ñi jàng ci doxalin bu xam ne yaram ak xel dañu wara am jamm.'
+            ? 'Site bi day jëfandikoo baat bu lewet te am teggin. Fii itam, noo ngi topp anam googu : xibaar yu yomb, yuy dalal xel te dëppoo ak sunu cosaan, ngir nga jàng ci kóolute.'
             : 'Le site pose une voix douce et digne. On reprend ici ce même ton : des contenus simples, rassurants et culturellement ancrés pour apprendre en confiance.'
         }
         footer={
           <View style={styles.heroMetaRow}>
             <View style={styles.heroMetaPill}>
-              <Text style={styles.heroMetaLabel}>{wo ? 'Limu yi' : 'Catalogue'}</Text>
-              <Text style={styles.heroMetaText}>{AUDIO_CONTENTS.length} {wo ? 'audio' : 'pistes'}</Text>
+              <Text style={styles.heroMetaLabel}>{wo ? 'Lim bi' : 'Catalogue'}</Text>
+              <Text style={styles.heroMetaText}>{AUDIO_CONTENTS.length} {wo ? 'kàddu' : 'pistes'}</Text>
             </View>
             <View style={styles.heroMetaPill}>
               <Text style={styles.heroMetaLabel}>{wo ? 'Làkk yi' : 'Langues'}</Text>
@@ -196,9 +196,9 @@ export default function AudioScreen() {
 
       <View style={styles.sectionHeader}>
         <View style={styles.sectionLead}>
-          <Text style={styles.sectionEyebrow}>{wo ? 'Choix' : 'Sélection'}</Text>
+          <Text style={styles.sectionEyebrow}>{wo ? 'Tànnéef' : 'Sélection'}</Text>
           <Text style={styles.sectionTitle}>
-            {wo ? 'Tannal li nga bëgg déglu' : 'Choisir une écoute'}
+            {wo ? 'Tànnal li nga bëgg a déglu' : 'Choisir une écoute'}
           </Text>
         </View>
         <View style={styles.countPill}>
@@ -256,8 +256,8 @@ export default function AudioScreen() {
                   accessibilityRole="button"
                   accessibilityLabel={
                     available
-                      ? `${isPlaying ? (wo ? 'Taxawal' : 'Mettre en pause') : canResume ? (wo ? 'Kontine' : 'Reprendre') : wo ? 'Déglu' : 'Lire'} ${wo && audio.titleWo ? audio.titleWo : audio.title}`
-                      : `${wo && audio.titleWo ? audio.titleWo : audio.title} ${wo ? 'dina ñëw' : 'bientôt disponible'}`
+                      ? `${isPlaying ? (wo ? 'Taxawal' : 'Mettre en pause') : canResume ? (wo ? 'Wéyal' : 'Reprendre') : wo ? 'Déglu' : 'Lire'} ${wo && audio.titleWo ? audio.titleWo : audio.title}`
+                      : `${wo && audio.titleWo ? audio.titleWo : audio.title} ${wo ? 'dina ñëw ci lu yàggul' : 'bientôt disponible'}`
                   }
                 >
                   {isLoading ? (
@@ -284,14 +284,14 @@ export default function AudioScreen() {
                       {available
                         ? isPlaying
                           ? wo
-                            ? 'Dafay dox'
+                            ? 'Mu ngi jàng'
                             : 'En cours de lecture'
                           : canResume
                             ? wo
-                              ? 'Taxaw na — bësal ngir kontine'
+                              ? 'Taxaw na : bësal ngir wéyal'
                               : 'En pause — touche pour reprendre'
                             : wo
-                              ? 'Pare na ngir nga déglu ko'
+                              ? 'Pare na, mën nga ko déglu'
                               : guided
                                 ? 'Prêt pour une écoute guidée'
                                 : 'Prêt à être écouté'
@@ -309,7 +309,7 @@ export default function AudioScreen() {
                       accessibilityLabel={`Recommencer ${audio.title}`}
                     >
                       <Feather name="rotate-ccw" size={13} color={colors.deepGreen} />
-                      <Text style={styles.restartButtonText}>{wo ? 'Tàmbali' : 'Recommencer'}</Text>
+                      <Text style={styles.restartButtonText}>{wo ? 'Tàmbaliwaat' : 'Recommencer'}</Text>
                     </Pressable>
                   ) : null}
                 </View>
@@ -323,7 +323,7 @@ export default function AudioScreen() {
         <Text style={styles.footerTitle}>{wo ? 'Fàttali bu am solo' : 'Rappel important'}</Text>
         <Text style={styles.footerText}>
           {wo
-            ? 'SaxalWér dafay xamal te jubbanti. Su benn symptôme jaaxle la walla metit bi yokku, liggéeykat ci wér-gu-yaram moo gëna baax ngir nga dem ci moom.'
+            ? 'SaxalWér day xamle te jubbal. Su ab màndarga jaaxalee la walla metit bi gën a metti, ab liggéeykatu wér-gu-yaram moo gën a baax ngir nga seeti.'
             : 'SaxalWér informe et oriente. Si un symptôme t’inquiète ou si la douleur s’aggrave, une professionnelle de santé reste la meilleure personne à consulter.'}
         </Text>
       </View>

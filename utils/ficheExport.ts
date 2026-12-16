@@ -86,19 +86,19 @@ function buildFicheHtml(fiche: FicheHighlight, articleTitle: string, wo: boolean
     </style>
   </head>
   <body>
-    <div class="brand">${wo ? 'SaxalWér — Fiche jàng' : 'SaxalWér — Fiche éducative'}</div>
+    <div class="brand">${wo ? 'SaxalWér — Fiche ngir jàng' : 'SaxalWér — Fiche éducative'}</div>
     <div class="pill">${escapeHtml(pill)}</div>
     <h1>${escapeHtml(articleTitle)}</h1>
     <div class="subtitle">${escapeHtml(subtitle)}</div>
     <p class="intro">${escapeHtml(intro)}</p>
     <h2>${wo ? 'Lu am solo' : "L'essentiel"}</h2>
     <ul>${pointsHtml}</ul>
-    <div class="retain"><strong>${wo ? 'Bàyyi ci xol.' : 'À retenir.'}</strong> ${escapeHtml(retain)}</div>
+    <div class="retain"><strong>${wo ? 'Li ngay fàttaliku.' : 'À retenir.'}</strong> ${escapeHtml(retain)}</div>
     <div class="consult">
-      <h2>${wo ? 'Kañ nga wara wër doktoor ?' : 'Quand consulter ?'}</h2>
+      <h2>${wo ? 'Kañ lay seetal doktoor ?' : 'Quand consulter ?'}</h2>
       <p>${escapeHtml(consult)}</p>
     </div>
-    <p class="disclaimer">${wo ? 'Xibaar jàng. Waxul ne dafa wuutu benn consultation médical.' : 'Information à visée éducative. Ne remplace pas une consultation médicale.'}</p>
+    <p class="disclaimer">${wo ? 'Xibaar ngir xamle la. Du wuutu consultation.' : 'Information à visée éducative. Ne remplace pas une consultation médicale.'}</p>
   </body>
 </html>`;
 }

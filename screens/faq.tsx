@@ -138,6 +138,26 @@ const FAQ_ITEMS: Record<'fr' | 'wo', FaqCategory[]> = {
           q: "Quelle est la différence entre « Orientation » et « Orientation Sensible » ?",
           a: "L'Orientation évalue vos besoins généraux de santé reproductive pour vous proposer des ressources adaptées. L'Orientation Sensible va plus loin : elle prend en compte des situations délicates (pressions familiales, violences, accès limité aux soins) pour vous orienter vers un accompagnement approprié, toujours en toute confidentialité.",
         },
+        {
+          q: "Ai-je besoin de l'accord de mon mari pour utiliser une contraception ?",
+          a: "Non, selon la loi n° 2005-18 du 5 août 2005 relative à la santé de la reproduction. Toute personne décide librement des questions de santé de la reproduction qui la concernent (article 9) et peut choisir sa méthode, si elle est autorisée (article 1). Le texte ne prévoit aucune autorisation du conjoint. En parler ensemble peut aider, mais la décision vous appartient.",
+        },
+        {
+          q: "Le soignant peut-il parler de ma consultation à ma famille ?",
+          a: "Non. Aucune information vous concernant ne peut être divulguée sans votre autorisation expresse (article 11 de la loi n° 2005-18). Vous pouvez aussi demander à voir les informations que le centre détient sur vous.",
+        },
+        {
+          q: "Je suis jeune et pas mariée. Un centre de santé peut-il refuser de me recevoir ?",
+          a: "La loi n° 2005-18 garantit le droit à la santé de la reproduction sans discrimination liée à l'âge ou à la situation matrimoniale (articles 3 et 10), et cite la santé des adolescentes parmi les services (article 4). Elle ne fixe pas d'âge minimum. Si on vous refuse, essayez un autre centre de santé ou un centre conseil adolescents.",
+        },
+        {
+          q: "Que dit la loi sur les violences sexuelles ?",
+          a: "Toutes les formes de violences, de sévices sexuels et de traitements inhumains ou dégradants sont sanctionnées (article 13 de la loi n° 2005-18). La loi protège contre le viol, les agressions et le harcèlement sexuels. Si vous en êtes victime, allez vite dans un centre de santé : les soins et un certificat médical protègent votre santé et vos droits, même si vous ne portez pas plainte tout de suite.",
+        },
+        {
+          q: "J'ai des saignements après une fausse couche ou un avortement. Ai-je le droit d'être soignée ?",
+          a: "Oui. Les soins après avortement font partie des services prévus par la loi n° 2005-18 (article 4), et l'accès aux soins est garanti sans discrimination (article 10). Saignements abondants, fièvre ou fortes douleurs : allez immédiatement dans un centre de santé, c'est une urgence.",
+        },
       ],
     },
     {
@@ -345,6 +365,26 @@ const FAQ_ITEMS: Record<'fr' | 'wo', FaqCategory[]> = {
         {
           q: 'Lu wuute diggante « Orientation » ak « Orientation Sensible » ?',
           a: 'Orientation bi dafay seetlu sa besoins yu bare ci SSR ngir jox la ressources yu dëppóo. Orientation Sensible dafay dem ba ci kanam : dafay seetlu jafe-jafe yu am solo (pression ci kër, violence, jèle ci soins bu àmm) ngir yónnee la ci ndimbal bu jëm, ci sutura bu mat.',
+        },
+        {
+          q: "Ndax soxla naa jëkkër bi nangu ba ma jël contraception ?",
+          a: "Déedéet, ci loi n° 2005-18 bu 5 ut 2005, bu jëm ci wér-gu-yaram ci wàllu am doom. Bépp nit dafay dogal ci coobareem mbir yi jëm ci wér-gu-yaramam ci wàllu am doom (article 9), te mën na tànn xeetu contraception bi ko neex, su yoon nangoo ko (article 1). Bind bi laajul ndigalu jëkkër. Waxtaan ñaari séy yi mën na dimbali, waaye yaw yaay dogal.",
+        },
+        {
+          q: "Ndax doktoor walla fajkat bi mën na wax sama njaboot li ma ko waxoon ?",
+          a: "Déedéet. Benn xibaar bu la jëm mënul siiw te nangu ngoo ko bu leer (article 11, loi n° 2005-18). Mën nga itam laaj ñu won la xibaar yi bérébu faju bi denc ci yaw.",
+        },
+        {
+          q: "Ndaw laa te séyuma. Ndax bérébu faju mën na bañ a faj ma ?",
+          a: "Loi n° 2005-18 wóoral na sañ-sañ bii te kenn du ko ñàkk ndax sa at walla ndax séy nga walla déet (article 3 ak 10), te wér-gu-yaramu janq yi bokk na ci faju yi mu lim (article 4). Tëralul benn at bu ndaw. Su ñu la bañee, jéemal beneen bérébu faju walla centre conseil adolescents.",
+        },
+        {
+          q: "Lan la yoon wi wax ci tooñ ci wàllu séy ?",
+          a: "Yoon wi dina mbugal bépp xeetu tooñ, bépp jëf bu bon ci wàllu séy ak bépp jëf buy toroxal nit (article 13, loi n° 2005-18). Dafay aar nit ñi ci viol, ci song ak ci harcèlement ci wàllu séy. Su ñu la ko defee, demal bu gaaw ci bérébu faju : faju ak certificat médical dañuy aar sa wér ak say sañ-sañ, doonte teguloo plainte ci saa si.",
+        },
+        {
+          q: "Deret di génn ginnaaw bu ma waddee doom walla avortement. Ndax am naa sañ-sañ ñu faj ma ?",
+          a: "Waaw. Faju ginnaaw avortement bokk na ci faju yi loi n° 2005-18 tëral (article 4), te jot faju, kenn du ko ñàkk ndax boddekoo (article 10). Deret bu bare, tàngoor walla metit bu tar : demal ci saa si ci bérébu faju. Jamp la.",
         },
       ],
     },
@@ -604,8 +644,8 @@ export default function FAQScreen() {
       >
         <View style={styles.headerWrap}>
           <ScreenHeader
-            title={lang === 'wo' ? 'Laaj yi gën a jàppante' : 'Questions fréquentes'}
-            subtitle={lang === 'wo' ? 'Yit-yit ak réponses' : 'Trouve tes réponses'}
+            title={lang === 'wo' ? 'Laaj yi ñuy faral di laaj' : 'Questions fréquentes'}
+            subtitle={lang === 'wo' ? 'Gis say tontu' : 'Trouve tes réponses'}
           />
         </View>
 
@@ -647,17 +687,17 @@ export default function FAQScreen() {
           ))}
 
           <View style={styles.contactCtaCard}>
-            <Text style={styles.ctaTitle}>{lang === 'wo' ? 'Am na laaj wu yëg ?' : 'Une autre question ?'}</Text>
+            <Text style={styles.ctaTitle}>{lang === 'wo' ? 'Am nga beneen laaj ?' : 'Une autre question ?'}</Text>
             <Text style={styles.ctaDesc}>
               {lang === 'wo'
-                ? 'Waxal ñu ci Suggestions & Feedback.'
+                ? 'Bul xaar, wax nu ko ci « Ton avis ».'
                 : "N'hésite pas à nous la partager dans Ton avis."}
             </Text>
             <Pressable
               onPress={() => router.push('/feedback' as never)}
               style={({ pressed }) => [styles.ctaButton, pressed && styles.pressed]}
             >
-              <Text style={styles.ctaButtonText}>{lang === 'wo' ? 'Yónne sa xalaat' : 'Partager mon avis'}</Text>
+              <Text style={styles.ctaButtonText}>{lang === 'wo' ? 'Wax sama xalaat' : 'Partager mon avis'}</Text>
             </Pressable>
           </View>
         </View>

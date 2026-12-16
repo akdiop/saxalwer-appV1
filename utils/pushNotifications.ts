@@ -3,7 +3,7 @@ import { Platform } from 'react-native';
 import type { CycleData, LifeSituation, NotificationPreferences, NotifFrequency, PregnancyData } from '../context/appcontext';
 import { dayInCycle, getNextPeriodDate, getPredictedOvulationDate } from './cyclePredictions';
 import { getCycleDayHint } from './cycleDayHint';
-import { sensitiveNotificationBody, shouldShowNotificationDetails } from './notificationText';
+import { NEUTRAL_NOTIFICATION_BODY, sensitiveNotificationBody, shouldShowNotificationDetails } from './notificationText';
 import { disableWebPush, saveDailyPlan } from './webPush';
 import { buildDailyPlan } from './webPushPlan';
 
@@ -212,7 +212,7 @@ export async function scheduleAllNotifications(params: {
 			content: {
 				title: wo ? 'SaxalWér' : 'SaxalWér',
 				body: wo
-					? 'Benn artikel bees mungi la xaar ci bibliothèque bi.'
+					? 'Ab bind bu bees mi ngi lay xaar ci téere-dencukaay bi.'
 					: "Un nouvel article t'attend dans la bibliothèque.",
 			},
 			trigger: repeatingTriggerForFrequency(freqs.articleOfDay || 'daily', 9, 30),
@@ -224,7 +224,7 @@ export async function scheduleAllNotifications(params: {
 			identifier: NOTIF_IDS.dailyTip,
 			content: {
 				title: wo ? 'SaxalWér' : 'SaxalWér',
-				body: wo ? 'Sa jamono ci wér-gu-yaram bés bii.' : "Ton petit conseil bien-être du jour t'attend.",
+				body: wo ? 'Sa digal bu ndaw ci dund gu dal bu tey mi ngi lay xaar.' : "Ton petit conseil bien-être du jour t'attend.",
 			},
 			trigger: repeatingTriggerForFrequency(freqs.dailyTip || 'daily', 18, 0),
 		});
@@ -260,7 +260,7 @@ export async function scheduleAllNotifications(params: {
 			content: {
 				title: wo ? 'SaxalWér' : 'SaxalWér',
 				body: wo
-					? '5 laaj yu gaaw ngir am benn bilan jubluji.'
+					? '5 laaj yu gaaw ngir am bilaŋ bu dëppoo ak yaw — 2 simili rekk la.'
 					: '5 questions rapides pour un bilan personnalisé — ça ne prend que 2 minutes.',
 			},
 			trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: reminderDate },
@@ -304,10 +304,38 @@ export async function scheduleGoalReminders(
 				identifier: `${GOAL_REMINDER_PREFIX}${g.id}`,
 				content: {
 					title: 'SaxalWér',
-					body: wo ? 'Benn simili ngir sa bopp tey ?' : 'Un petit moment pour toi aujourd’hui ?',
+					body: wo ? 'Ab diir bu ndaw ngir yaw tey ?' : 'Un petit moment pour toi aujourd’hui ?',
 				},
 				trigger: { ...dailyTriggerAt(19, 0), channelId: CHANNEL_PRIVATE } as Notifications.NotificationTriggerInput,
 			}).catch(() => undefined)
 		)
 	);
+}
+
+const CONSULTATION_FOLLOW_UP_ID = 'saxalwer-consultation-follow-up';
+
+/**
+ * Rappel ponctuel après une consultation (suivi, résultats, prochain
+ * rendez-vous). Texte toujours neutre : l'écran verrouillé ne dit rien de la
+ * consultation. Remplace le rappel précédent. Renvoie false si impossible
+ * (web, permission refusée, date passée).
+ */
+export async function scheduleConsultationFollowUp(date: Date, wo: boolean): Promise<boolean> {
+	if (Platform.OS === 'web' || date.getTime() <= Date.now()) return false;
+	if (!(await ensureNotificationPermission())) return false;
+	await Notifications.cancelScheduledNotificationAsync(CONSULTATION_FOLLOW_UP_ID).catch(() => undefined);
+	try {
+		await Notifications.scheduleNotificationAsync({
+			identifier: CONSULTATION_FOLLOW_UP_ID,
+			content: { title: 'SaxalWér', body: NEUTRAL_NOTIFICATION_BODY[wo ? 'wo' : 'fr'] },
+			trigger: {
+				type: Notifications.SchedulableTriggerInputTypes.DATE,
+				date,
+				channelId: CHANNEL_PRIVATE,
+			} as Notifications.NotificationTriggerInput,
+		});
+		return true;
+	} catch {
+		return false;
+	}
 }

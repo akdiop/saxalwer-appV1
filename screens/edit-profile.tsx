@@ -62,7 +62,7 @@ const HEALTH_CONDITIONS: HealthCondition[] = [
   {
     id: 'thyroid',
     fr: 'Troubles thyroidiens',
-    wo: 'Jafe thyroide',
+    wo: 'Jafe-jafe ci thyroïde',
     icon: 'pulse',
     color: '#4A2F27',
   },
@@ -71,28 +71,28 @@ const HEALTH_CONDITIONS: HealthCondition[] = [
 
 const MARITAL_OPTIONS: OptionItem[] = [
   { id: '', fr: 'Non précisé', wo: 'Binduwul' },
-  { id: 'single', fr: 'Célibataire', wo: 'Jiggeen rekk' },
-  { id: 'married', fr: 'Mariée', wo: 'Sey na' },
-  { id: 'divorced', fr: 'Divorcée', wo: 'Facce na' },
-  { id: 'widow', fr: 'Veuve', wo: 'Neew jekker' },
-  { id: 'couple', fr: 'En couple', wo: 'Am na jekker' },
+  { id: 'single', fr: 'Célibataire', wo: 'Séyagul' },
+  { id: 'married', fr: 'Mariée', wo: 'Séy na' },
+  { id: 'divorced', fr: 'Divorcée', wo: 'Fase nañu' },
+  { id: 'widow', fr: 'Veuve', wo: 'Jëkkër ji faatu na (jëtun)' },
+  { id: 'couple', fr: 'En couple', wo: 'Am naa ku ma àndal' },
   { id: 'prefer-not-say', fr: 'Je préfère ne pas dire', wo: 'Begguma wax' },
 ];
 
 const DESIRE_OPTIONS: OptionItem[] = [
   { id: '', fr: 'Non précisé', wo: 'Binduwul' },
-  { id: 'yes', fr: "Oui, j'aimerais", wo: 'Waaw, begg naa' },
-  { id: 'yes-soon', fr: 'Oui, bientôt', wo: 'Waaw, ci kanam' },
-  { id: 'no', fr: 'Non', wo: 'Deet' },
-  { id: 'maybe', fr: 'Peut-être un jour', wo: 'Xam-xamu, benn bes' },
+  { id: 'yes', fr: "Oui, j'aimerais", wo: 'Waaw, bëgg naa' },
+  { id: 'yes-soon', fr: 'Oui, bientôt', wo: 'Waaw, ci lu yàggul' },
+  { id: 'no', fr: 'Non', wo: 'Déedéet' },
+  { id: 'maybe', fr: 'Peut-être un jour', wo: 'Xëy-na benn bés' },
   { id: 'prefer-not-say', fr: 'Je préfère ne pas dire', wo: 'Begguma wax' },
 ];
 
 const FAITH_OPTIONS: OptionItem[] = [
   { id: '', fr: 'Non précisé', wo: 'Binduwul' },
-  { id: 'muslim', fr: 'Musulmane', wo: 'Muslim' },
-  { id: 'christian', fr: 'Chrétienne', wo: 'Chretien' },
-  { id: 'traditional', fr: 'Religion traditionnelle', wo: 'Degg-degg bu mbokk' },
+  { id: 'muslim', fr: 'Musulmane', wo: 'Jullit' },
+  { id: 'christian', fr: 'Chrétienne', wo: 'Kerceen' },
+  { id: 'traditional', fr: 'Religion traditionnelle', wo: 'Diine ju cosaan' },
   { id: 'spiritual', fr: 'Spirituelle (non religieuse)', wo: 'Spirituel' },
   { id: 'none', fr: 'Aucune', wo: 'Amul' },
   { id: 'prefer-not-say', fr: 'Je préfère ne pas dire', wo: 'Begguma wax' },
@@ -100,11 +100,11 @@ const FAITH_OPTIONS: OptionItem[] = [
 
 const PREGNANCY_STATUS_OPTIONS: OptionItem[] = [
   { id: '', fr: 'Non précisé', wo: 'Binduwul' },
-  { id: 'pregnant', fr: 'Je suis enceinte', wo: 'Dama gatt' },
-  { id: 'not-pregnant', fr: 'Je ne suis pas enceinte', wo: 'Gattuma' },
+  { id: 'pregnant', fr: 'Je suis enceinte', wo: 'Maa ngi ëmb' },
+  { id: 'not-pregnant', fr: 'Je ne suis pas enceinte', wo: 'Ëmbuma' },
   { id: 'trying', fr: "J'essaie de tomber enceinte", wo: 'Dama seet doom' },
   { id: 'difficulty', fr: 'J’ai des difficultés à concevoir', wo: 'Am naa jafe-jafe ci am doom' },
-  { id: 'postpartum', fr: 'Je suis en post-partum', wo: 'Maangi ci ginnaaw wasin' },
+  { id: 'postpartum', fr: 'Je suis en post-partum', wo: 'Maa ngi ci ginnaaw wasin' },
   { id: 'prefer-not-say', fr: 'Je préfère ne pas dire', wo: 'Begguma wax' },
 ];
 
@@ -325,15 +325,15 @@ function EditProfileContent() {
         <View style={styles.header}>
           <ScreenHeader
             style={{ flex: 1 }}
-            title={wo ? 'Soppi sa profil' : 'Modifier mon profil'}
-            subtitle={wo ? 'Sa xibaarkat' : 'Tes informations personnelles'}
+            title={wo ? 'Soppi sama profil' : 'Modifier mon profil'}
+            subtitle={wo ? 'Say xibaar' : 'Tes informations personnelles'}
           />
 
           <Pressable
             style={[styles.headerSaveBtn, saved && styles.headerSaveBtnSaved]}
             onPress={handleSave}
             accessibilityRole="button"
-            accessibilityLabel={saved ? (wo ? 'Bind na' : 'Enregistré') : (wo ? 'Bind' : 'Enregistrer')}
+            accessibilityLabel={saved ? (wo ? 'Denc nañu ko' : 'Enregistré') : (wo ? 'Denc' : 'Enregistrer')}
           >
             <MaterialCommunityIcons
               name={saved ? 'check' : 'content-save-outline'}
@@ -368,10 +368,10 @@ function EditProfileContent() {
               </Pressable>
             </View>
 
-            <Text style={styles.photoHint}>{wo ? 'Bes sa nataal (optionnel)' : 'Photo (optionnelle)'}</Text>
+            <Text style={styles.photoHint}>{wo ? 'Nataal (su la neexee)' : 'Photo (optionnelle)'}</Text>
           </View>
 
-          <SectionTitle icon="account-outline" label={wo ? 'Sa bopp' : 'Identité'} color={colors.deepGreen} />
+          <SectionTitle icon="account-outline" label={wo ? 'Ki nga doon' : 'Identité'} color={colors.deepGreen} />
 
           <View style={styles.fieldsBlock}>
             <View>
@@ -379,7 +379,7 @@ function EditProfileContent() {
               <TextInput
                 value={name}
                 onChangeText={setName}
-                placeholder={wo ? 'Bind sa tur' : 'Entre ton nom'}
+                placeholder={wo ? 'Bindal sa tur' : 'Entre ton nom'}
                 placeholderTextColor={'rgba(74, 47, 39, 0.45)'}
                 style={styles.input}
                 accessibilityLabel={wo ? 'Sa tur' : 'Ton nom'}
@@ -387,26 +387,26 @@ function EditProfileContent() {
             </View>
 
             <View>
-              <Text style={styles.labelText}>{wo ? 'Sa bess bi' : 'Date de naissance'}</Text>
+              <Text style={styles.labelText}>{wo ? 'Bésu juddu' : 'Date de naissance'}</Text>
               <TextInput
                 value={birthdate}
                 onChangeText={setBirthdate}
                 placeholder={'YYYY-MM-DD'}
                 placeholderTextColor={'rgba(74, 47, 39, 0.45)'}
                 style={styles.input}
-                accessibilityLabel={wo ? 'Sa bess bi' : 'Date de naissance'}
+                accessibilityLabel={wo ? 'Bésu juddu' : 'Date de naissance'}
               />
             </View>
 
             <View>
-              <Text style={styles.labelText}>{wo ? 'Sa wer' : 'Ville / Localisation'}</Text>
+              <Text style={styles.labelText}>{wo ? 'Dëkk / fi nga nekk' : 'Ville / Localisation'}</Text>
               <TextInput
                 value={location}
                 onChangeText={setLocation}
-                placeholder={wo ? 'Bind sa wer' : 'Ville ou quartier'}
+                placeholder={wo ? 'Dëkk walla gox' : 'Ville ou quartier'}
                 placeholderTextColor={'rgba(74, 47, 39, 0.45)'}
                 style={styles.input}
-                accessibilityLabel={wo ? 'Sa wer' : 'Ville / Localisation'}
+                accessibilityLabel={wo ? 'Dëkk / fi nga nekk' : 'Ville / Localisation'}
               />
             </View>
 
@@ -415,7 +415,7 @@ function EditProfileContent() {
               <TextInput
                 value={personality}
                 onChangeText={setPersonality}
-                placeholder={wo ? 'Ex: neex, xam-xam, dal...' : 'Ex: douce, curieuse, calme...'}
+                placeholder={wo ? 'Misaal : lewet, bëgg xam, dal...' : 'Ex: douce, curieuse, calme...'}
                 placeholderTextColor={'rgba(74, 47, 39, 0.45)'}
                 style={styles.input}
                 accessibilityLabel={wo ? 'Sa jikko' : 'Personnalité'}
@@ -425,14 +425,14 @@ function EditProfileContent() {
 
           <SectionTitle
             icon="compass-outline"
-            label={wo ? 'Sama waxtaan ci wér-gu-yaram' : 'Mon étape de vie'}
+            label={wo ? 'Fi ma tollu ci sama dund' : 'Mon étape de vie'}
             color={colors.gold}
           />
 
           <View style={styles.fieldsBlock}>
             <View>
               <Text style={styles.labelText}>
-                {wo ? 'Fooy nekk leegi' : 'Où tu en es actuellement'}
+                {wo ? 'Fi nga tollu léegi' : 'Où tu en es actuellement'}
               </Text>
               <SelectField
                 value={lifeSituationDraft}
@@ -442,7 +442,7 @@ function EditProfileContent() {
               />
               <Text style={styles.hintText}>
                 {wo
-                  ? 'Soppi bii bu sa dund soppiku (gàtt, ginnaaw doom, ménopause…) — dina soppi lu la app bi won.'
+                  ? 'Soppil lii su sa yoon soppikoo (ëmb, ginnaaw wasin, ménopause...) : xibaar yi ak li app bi lay digal dinañu soppiku ci saa si.'
                   : 'Change ceci si ton parcours évolue (grossesse, post-partum, ménopause...) — le contenu et les suggestions de l’app s’adaptent aussitôt.'}
               </Text>
             </View>
@@ -450,18 +450,18 @@ function EditProfileContent() {
 
           <SectionTitle
             icon="heart-outline"
-            label={wo ? 'Sa waa ker' : 'Situation familiale'}
+            label={wo ? 'Sa mbiri njaboot' : 'Situation familiale'}
             color={colors.terracotta}
           />
 
           <View style={styles.fieldsBlock}>
             <View>
-              <Text style={styles.labelText}>{wo ? 'Sa mbook' : 'Situation maritale'}</Text>
+              <Text style={styles.labelText}>{wo ? 'Ndax séy nga' : 'Situation maritale'}</Text>
               <SelectField value={maritalStatus} options={infoMarital} onChange={setMaritalStatus} />
             </View>
 
             <View>
-              <Text style={styles.labelText}>{wo ? 'Naata doom' : 'Nombre d enfants'}</Text>
+              <Text style={styles.labelText}>{wo ? 'Ñaata doom' : 'Nombre d enfants'}</Text>
               <View style={styles.counterRow}>
                 <Pressable
                   style={styles.counterBtn}
@@ -481,20 +481,20 @@ function EditProfileContent() {
             </View>
 
             <View>
-              <Text style={styles.labelText}>{wo ? 'Begg am doom' : "Désir d'avoir des enfants"}</Text>
+              <Text style={styles.labelText}>{wo ? 'Bëgg am doom' : "Désir d'avoir des enfants"}</Text>
               <SelectField value={desireChildren} options={infoDesire} onChange={setDesireChildren} />
             </View>
           </View>
 
           <SectionTitle
             icon="baby-face-outline"
-            label={wo ? 'Suivi grossesse' : 'Grossesse'}
+            label={wo ? 'Ëmb' : 'Grossesse'}
             color={colors.terracotta}
           />
 
           <View style={[styles.fieldsBlock, discreteMode && styles.blurred]}>
             <View>
-              <Text style={styles.labelText}>{wo ? 'Sa statut grossesse' : 'Statut de grossesse'}</Text>
+              <Text style={styles.labelText}>{wo ? 'Ndax yaa ngi ëmb' : 'Statut de grossesse'}</Text>
               <SelectField
                 value={pregnancyStatus}
                 options={infoPregnancyStatus}
@@ -505,52 +505,52 @@ function EditProfileContent() {
             {(pregnancyStatus === 'pregnant' || pregnancyStatus === 'postpartum') ? (
               <View>
                 <Text style={styles.labelText}>
-                  {wo ? 'Nyaata semaine / fan ?' : 'Depuis combien de semaines ?'}
+                  {wo ? 'Ñaata ayubés ?' : 'Depuis combien de semaines ?'}
                 </Text>
                 <TextInput
                   value={pregnancyWeeks}
                   onChangeText={setPregnancyWeeks}
-                  placeholder={wo ? 'Misaal: 18 semaine' : 'Ex: 18 semaines'}
+                  placeholder={wo ? 'Misaal : 18 ayubés' : 'Ex: 18 semaines'}
                   placeholderTextColor={'rgba(74, 47, 39, 0.45)'}
                   style={styles.input}
-                  accessibilityLabel={wo ? 'Nyaata semaine / fan ?' : 'Depuis combien de semaines ?'}
+                  accessibilityLabel={wo ? 'Ñaata ayubés ?' : 'Depuis combien de semaines ?'}
                 />
               </View>
             ) : null}
 
             {pregnancyStatus === 'pregnant' ? (
               <View>
-                <Text style={styles.labelText}>{wo ? 'Bess bu muñ' : 'Date prévue du terme'}</Text>
+                <Text style={styles.labelText}>{wo ? 'Bés bi ñuy séentu wasin' : 'Date prévue du terme'}</Text>
                 <TextInput
                   value={pregnancyDueDate}
                   onChangeText={setPregnancyDueDate}
                   placeholder={'YYYY-MM-DD'}
                   placeholderTextColor={'rgba(74, 47, 39, 0.45)'}
                   style={styles.input}
-                  accessibilityLabel={wo ? 'Bess bu muñ' : 'Date prévue du terme'}
+                  accessibilityLabel={wo ? 'Bés bi ñuy séentu wasin' : 'Date prévue du terme'}
                 />
               </View>
             ) : null}
           </View>
 
-          <SectionTitle icon="flower-outline" label={wo ? 'Sa degg-degg' : 'Confession religieuse'} color={'#7A8C5A'} />
+          <SectionTitle icon="flower-outline" label={wo ? 'Sa diine' : 'Confession religieuse'} color={'#7A8C5A'} />
 
           <View style={[styles.cardGreenSoft, discreteMode && styles.blurred]}>
             <Text style={styles.cardTitle}>
-              {wo ? 'Sa degg-degg bu xel ak boppam' : 'Ta confession ou spiritualité'}
+              {wo ? 'Sa diine walla sa ngëm' : 'Ta confession ou spiritualité'}
             </Text>
             <Text style={styles.cardDesc}>
               {wo
-                ? 'Xibaarkat bii jox na la dimbali ci resource yi ak sa degg-degg. Xamunu kenn.'
+                ? 'Xibaar bii day nu dimbali nu dëppoole xibaar yu nëbbu yi ak say gëm-gëm. Ci sutura lay des.'
                 : 'Cette information nous aide à personnaliser les ressources et contenus sensibles selon tes valeurs. Totalement confidentiel.'}
             </Text>
 
-            <Text style={styles.labelText}>{wo ? 'Tannal sa degg-degg' : 'Ta confession'}</Text>
+            <Text style={styles.labelText}>{wo ? 'Sa diine' : 'Ta confession'}</Text>
             <SelectField value={religiousFaith} options={infoFaith} onChange={setReligiousFaith} />
 
             <Text style={styles.cardFootNote}>
               {wo
-                ? 'Ngir jox la resources yi am solo. Xamunu kenn - doxal na rekk ci sa telephone.'
+                ? 'Ngir jox la xibaar yu sàmm say gëm-gëm. Duñu ko séddoo mukk : ci sa telefon rekk lay des.'
                 : 'Pour te proposer des ressources respectueuses de tes valeurs. Jamais partagé - stocké uniquement sur ton appareil.'}
             </Text>
           </View>
@@ -561,10 +561,10 @@ function EditProfileContent() {
             <View style={styles.toggleRow}>
               <View style={styles.toggleTextWrap}>
                 <Text style={styles.toggleTitle}>
-                  {wo ? 'Jeefandiku nga contraception ?' : 'Utilises-tu une contraception ?'}
+                  {wo ? 'Ndax yaa ngi jëfandikoo ab contraception ?' : 'Utilises-tu une contraception ?'}
                 </Text>
                 <Text style={styles.toggleSubtitle}>
-                  {wo ? 'Xibaarkat bi nebb na, kenn xamul' : 'Information confidentielle'}
+                  {wo ? 'Xibaar bu nëbbu' : 'Information confidentielle'}
                 </Text>
               </View>
 
@@ -573,7 +573,7 @@ function EditProfileContent() {
                 onPress={() => setContraceptionActive((prev) => !prev)}
                 accessibilityRole="switch"
                 accessibilityState={{ checked: contraceptionActive }}
-                accessibilityLabel={wo ? 'Jeefandiku nga contraception ?' : 'Utilises-tu une contraception ?'}
+                accessibilityLabel={wo ? 'Ndax yaa ngi jëfandikoo ab contraception ?' : 'Utilises-tu une contraception ?'}
               >
                 <View style={[styles.switchThumb, contraceptionActive && styles.switchThumbActive]} />
               </Pressable>
@@ -581,7 +581,7 @@ function EditProfileContent() {
 
             {contraceptionActive ? (
               <View>
-                <Text style={styles.chipsTitle}>{wo ? 'Sa methode' : 'Ta méthode'}</Text>
+                <Text style={styles.chipsTitle}>{wo ? 'Sa méthode' : 'Ta méthode'}</Text>
                 <View style={styles.chipsWrap}>
                   {CONTRACEPTION_METHODS.map((item) => {
                     const selected = contraceptionMethod === item.id;
@@ -605,10 +605,10 @@ function EditProfileContent() {
           <SectionTitle icon="stethoscope" label={wo ? 'Sa wer' : 'Ma santé'} color={colors.gold} />
 
           <View style={[styles.cardGoldSoft, discreteMode && styles.blurred]}>
-            <Text style={styles.cardTitle}>{wo ? 'Jafe yi ci sa wer' : 'Conditions de santé'}</Text>
+            <Text style={styles.cardTitle}>{wo ? 'Sa mbiri wér-gu-yaram' : 'Conditions de santé'}</Text>
             <Text style={styles.cardDesc}>
               {wo
-                ? 'Tannal yi la jem ngir nu jox la jangale ak digalante bu am solo.'
+                ? 'Tànnal li jëm ci yaw ngir ñu jox la ay digal ak ay article yu dëppoo ak yaw.'
                 : 'Sélectionne ce qui te concerne pour recevoir des conseils et des articles adaptés.'}
             </Text>
 
@@ -669,7 +669,7 @@ function EditProfileContent() {
 
             <Text style={styles.cardFootNote}>
               {wo
-                ? 'Am walla amul, lepp nebb na. Men nga soppi ko bes bu nekk.'
+                ? 'Kenn du la sëkk : mën nga soppi xibaar yii saa su la neexee. Duñu leen séddoo mukk.'
                 : 'Aucune pression : tu peux modifier ces informations à tout moment. Elles ne sont jamais partagées.'}
             </Text>
           </View>
@@ -681,7 +681,7 @@ function EditProfileContent() {
               <TextInput
                 value={educationLevel}
                 onChangeText={setEducationLevel}
-                placeholder={wo ? 'Misaal: Licence, Bac, ak yeneen' : 'Ex: Licence, Bac, etc.'}
+                placeholder={wo ? 'Misaal : Licence, Bac, ak yeneen' : 'Ex: Licence, Bac, etc.'}
                 placeholderTextColor={'rgba(74, 47, 39, 0.45)'}
                 style={styles.input}
                 accessibilityLabel={wo ? 'Sa njàng' : 'Niveau d’études'}
@@ -689,18 +689,18 @@ function EditProfileContent() {
             </View>
           </View>
 
-          <SectionTitle icon="star-outline" label={wo ? 'Say Hobbies' : 'Hobbies'} color={colors.terracotta} />
+          <SectionTitle icon="star-outline" label={wo ? 'Li nga bëgg a def' : 'Hobbies'} color={colors.terracotta} />
           <View style={styles.fieldsBlock}>
             <View>
-              <Text style={styles.labelText}>{wo ? 'Yokk hobby' : 'Ajoute un hobby'}</Text>
+              <Text style={styles.labelText}>{wo ? 'Yokk lu nga bëgg a def' : 'Ajoute un hobby'}</Text>
               <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
                 <TextInput
                   value={hobbyInput}
                   onChangeText={setHobbyInput}
-                  placeholder={wo ? 'Misaal: jàng, sport...' : 'Ex: lecture, sport...'}
+                  placeholder={wo ? 'Misaal : jàng, sport...' : 'Ex: lecture, sport...'}
                   placeholderTextColor={'rgba(74, 47, 39, 0.45)'}
                   style={[styles.input, { flex: 1 }]}
-                  accessibilityLabel={wo ? 'Yokk hobby' : 'Ajoute un hobby'}
+                  accessibilityLabel={wo ? 'Yokk lu nga bëgg a def' : 'Ajoute un hobby'}
                 />
                 <Pressable
                   style={{ padding: 8, backgroundColor: colors.deepGreen, borderRadius: 8 }}
@@ -723,7 +723,7 @@ function EditProfileContent() {
                     <Pressable
                       onPress={() => setHobbies((prev) => prev.filter((h) => h !== hobby))}
                       accessibilityRole="button"
-                      accessibilityLabel={wo ? `Wàddi ${hobby}` : `Retirer ${hobby}`}
+                      accessibilityLabel={wo ? `Dindi ${hobby}` : `Retirer ${hobby}`}
                     >
                       <MaterialCommunityIcons name="close" size={14} color={colors.terracotta} style={{ marginLeft: 4 }} />
                     </Pressable>
@@ -733,14 +733,14 @@ function EditProfileContent() {
             </View>
           </View>
 
-          <SectionTitle icon="account-details-outline" label={wo ? 'Ci man' : 'À propos de moi'} color={colors.copper} />
+          <SectionTitle icon="account-details-outline" label={wo ? 'Ci sama mbir' : 'À propos de moi'} color={colors.copper} />
           <View style={styles.fieldsBlock}>
             <View>
               <Text style={styles.labelText}>{wo ? 'Wax ci sa bopp' : 'Parle de toi'}</Text>
               <TextInput
                 value={aboutMe}
                 onChangeText={setAboutMe}
-                placeholder={wo ? 'Misaal: Bëgg naa lool...' : 'Ex: Je suis passionnée de...'}
+                placeholder={wo ? 'Misaal : Bëgg naa lool...' : 'Ex: Je suis passionnée de...'}
                 placeholderTextColor={'rgba(74, 47, 39, 0.45)'}
                 style={[styles.input, { minHeight: 60, textAlignVertical: 'top' }]}
                 multiline
@@ -754,7 +754,7 @@ function EditProfileContent() {
               <MaterialCommunityIcons name="lock-outline" size={14} color={colors.cocoaDark} />
               <Text style={styles.privacyText}>
                 {wo
-                  ? 'Sa xibaarkat yooyu doxal na ci sa telephone bi rekk. Xamunu kenn.'
+                  ? 'Xibaar yii ci sa telefon rekk lañuy des. Ci sutura lañuy des, te duñu leen séddoo mukk.'
                   : 'Ces informations sont stockées uniquement sur ton appareil. Elles restent totalement privées et ne sont jamais partagées.'}
               </Text>
             </View>
@@ -767,7 +767,7 @@ function EditProfileContent() {
               color={colors.white}
             />
             <Text style={styles.bottomSaveText}>
-              {saved ? (wo ? 'Doxal na!' : 'Enregistré !') : wo ? 'Doxal' : 'Enregistrer'}
+              {saved ? (wo ? 'Denc nañu ko !' : 'Enregistré !') : wo ? 'Denc' : 'Enregistrer'}
             </Text>
           </Pressable>
         </ScrollView>

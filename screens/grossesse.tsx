@@ -34,10 +34,10 @@ const BASE = {
 type PregnancyView = 'grossesse' | 'journal' | 'checklists';
 
 const MOODS = [
-  { id: 'joyful', label: 'Joyeuse', labelWo: 'Neex', icon: 'sun', color: BASE.gold },
+  { id: 'joyful', label: 'Joyeuse', labelWo: 'Mbég', icon: 'sun', color: BASE.gold },
   { id: 'calm', label: 'Calme', labelWo: 'Dal', icon: 'moon', color: BASE.deepGreen },
   { id: 'neutral', label: 'Neutre', labelWo: 'Normal', icon: 'minus-circle', color: BASE.copper },
-  { id: 'difficult', label: 'Difficile', labelWo: 'Metti', icon: 'frown', color: BASE.terracotta },
+  { id: 'difficult', label: 'Difficile', labelWo: 'Metti na', icon: 'frown', color: BASE.terracotta },
 ];
 
 const TOTAL_PREGNANCY_DAYS = 280; // 40 semaines, calcul standard depuis les dernières règles/le terme.
@@ -59,92 +59,92 @@ const WEEK_MILESTONES: WeekMilestone[] = [
   {
     weekMax: 6,
     sizeFr: 'un grain de riz',
-    sizeWo: 'benn dugub',
+    sizeWo: 'aw peppu ceeb',
     titleFr: 'Les tout premiers battements',
-    titleWo: 'Xol bi dafa tàmbali dogu',
+    titleWo: 'Xol bi tàmbali na dóor',
     textFr:
       'Le cœur de ton bébé commence tout juste à battre. Certaines ne ressentent encore rien, d’autres sont déjà très fatiguées : chaque grossesse a son propre rythme.',
     textWo:
-      'Xolu sa doom dafa tàmbali dogu. Yenn du yëg dara, yenn dañuy yëg tuuru: gatt gu nekk am na sa aw yoon.',
+      'Xolu sa doom tàmbali na dóor. Am na ñu yëgagul dara, am na ñu sonn lool ba noppi : ëmb bu nekk am na boppam ni muy doxe.',
   },
   {
     weekMax: 10,
     sizeFr: 'une arachide',
-    sizeWo: 'benn arachide',
+    sizeWo: 'aw gerte',
     titleFr: 'Les organes se mettent en place',
-    titleWo: 'Xeetu yaram yi dañuy sos',
+    titleWo: 'Cér yi dañuy sosu',
     textFr:
       'Les organes principaux de bébé se forment. Les nausées sont fréquentes à ce stade : sois douce avec toi-même, ça ne dure pas toujours.',
-    textWo: 'Xeetu yaram yu am solo yi dañuy sos. Xel mu daw ci suuf mës na am, jàppale sa bopp ci lu néew.',
+    textWo: 'Cér yu mag yu sa doom dañuy sosu. Xel mu gaxx bari na ci jamono jii : lewetal sa bopp, du sax ba fàww.',
   },
   {
     weekMax: 13,
     sizeFr: 'un ditakh',
-    sizeWo: 'benn ditakh',
+    sizeWo: 'benn ditax',
     titleFr: 'Fin du premier trimestre',
-    titleWo: 'Mujj bu njëkk trimestre bi',
+    titleWo: 'Mujjantal ñetti weer yu jëkk yi',
     textFr:
       'Le risque de fausse couche diminue nettement à partir de maintenant. Beaucoup de femmes trouvent cette étape rassurante.',
-    textWo: 'Njàng bu ñàkk doom dafay wàññi léegi. Ñu bare dañuy yëg xel mu dal ci etap bii.',
+    textWo: 'Li ëmb bi mën a yàqu (ñàkk doom) wàññeeku na bu baax léegi. Jigéen ñu bare dañuy dal seen xel ci jamono jii.',
   },
   {
     weekMax: 17,
     sizeFr: 'un avocat',
-    sizeWo: 'benn avocat',
+    sizeWo: 'benn awokaa',
     titleFr: 'Le deuxième trimestre commence',
-    titleWo: 'Ñaareelu trimestre bi tàmbali',
+    titleWo: 'Ñetti weer yu ñaareel yi tàmbali nañu',
     textFr: 'Beaucoup ressentent un regain d’énergie et moins de nausées à ce stade. Profite de ce moment plus léger.',
-    textWo: 'Ñu bare dañuy yëg doole bu bees ak néew xel mu daw. Bàyyi sa bopp ci waxtu wu woyof wii.',
+    textWo: 'Ñu bare dañuy gën a am doole te xel mu gaxx wàññeeku ci jamono jii. Jariñool jamono ju woyof jii.',
   },
   {
     weekMax: 21,
     sizeFr: 'une banane',
     sizeWo: 'benn banaana',
     titleFr: 'Les premiers mouvements',
-    titleWo: 'Jëkk yëngu-yëngu yi',
+    titleWo: 'Yëngu-yëngu yu jëkk yi',
     textFr:
       'Tu pourrais commencer à sentir les premiers mouvements de ton bébé, comme de petits papillons. Un moment souvent très ému.',
-    textWo: 'Mën nga tàmbali yëg jëkk yëngu-yëngu yu sa doom, ni ay xel yu néew. Waxtu wu bari xew a soppeeku xol.',
+    textWo: 'Mën nga tàmbali yëg yëngu-yëngu yu jëkk yu sa doom, mel ni ay lëppa-lëppa yu ndaw. Jamono ju yengal xol lool la.',
   },
   {
     weekMax: 27,
     sizeFr: 'une aubergine',
-    sizeWo: 'benn aubergine',
+    sizeWo: 'benn batànse',
     titleFr: 'Bébé t’entend déjà',
-    titleWo: 'Sa doom dafay dégg la',
+    titleWo: 'Sa doom dégg na la ba noppi',
     textFr:
       'L’audition de bébé se développe. C’est le moment idéal pour lui parler, chanter, et le laisser reconnaître ta voix.',
-    textWo: 'Dégg gu sa doom dafay yokku. Waxtu bu baax ngir wax ak moom, woy, te bàyyi mu xàm sa baat.',
+    textWo: 'Sa doom mi ngi gën a dégg. Jamono ju baax la ngir waxtaan ak moom, woyal ko, te may ko mu xam sa baat.',
   },
   {
     weekMax: 31,
     sizeFr: 'une noix de coco',
-    sizeWo: 'benn kokoo',
+    sizeWo: 'benn koko',
     titleFr: 'Le troisième trimestre commence',
-    titleWo: 'Ñetteelu trimestre bi tàmbali',
+    titleWo: 'Ñetti weer yu mujj yi tàmbali nañu',
     textFr:
       'Ton corps commence doucement à se préparer à l’accouchement. La fatigue peut revenir, écoute ce dont tu as besoin.',
-    textWo: 'Sa yaram dafay waajal ndànk-ndànk ci sori. Sonn si mën na dellusi, dégluko sa soxla.',
+    textWo: 'Sa yaram mi ngi waajal ndànk-ndànk wasin wi. Sonn mën na dellusi, déglul li nga soxla.',
   },
   {
     weekMax: 36,
     sizeFr: 'un ananas',
-    sizeWo: 'benn ananas',
+    sizeWo: 'benn ananaas',
     titleFr: 'Bébé grandit encore',
-    titleWo: 'Sa doom dafay gën a mag',
+    titleWo: 'Sa doom mi ngi gën a mag',
     textFr:
       'Bébé prend du poids chaque semaine qui passe. Le repos devient de plus en plus important, autorise-toi à ralentir.',
-    textWo: 'Sa doom dafay yokku diir ci semaine bu nekk. Noflaay dafa gën a am solo, may sa bopp ngir ralentiwaale.',
+    textWo: 'Sa doom mi ngi gën a diis ayubés bu nekk. Noflaay mi ngi gën a am solo : mayal sa bopp nga ndànkal.',
   },
   {
     weekMax: 40,
     sizeFr: 'une pastèque',
-    sizeWo: 'benn xàll',
+    sizeWo: 'benn xaal',
     titleFr: 'Tu arrives au terme',
-    titleWo: 'Yaw nga egg ci bés bu muñ',
+    titleWo: 'Jot nga ci sa àpp',
     textFr:
       'Ton bébé est prêt à te rencontrer, à son propre rythme. Prends soin de toi et entoure-toi des personnes qui te rassurent.',
-    textWo: 'Sa doom dafa waajal wat sa kanam, ci sa aw yoon. Topp sa boppam te bokk ak ñi la dëgëral.',
+    textWo: 'Sa doom pare na ngir gis la, ci ni mu ko soobe. Toppatool sa bopp te wërlu ak ñi lay dalal.',
   },
 ];
 
@@ -204,35 +204,35 @@ const TRIMESTER_OVERVIEW = [
   {
     id: 1,
     label: 'Premier trimestre',
-    labelWo: 'Njëkk trimestre',
+    labelWo: 'Ñetti weer yu jëkk yi',
     days: 'Semaines 1-13',
-    daysWo: 'Semaine 1-13',
+    daysWo: 'Ayubés 1-13',
     icon: 'sunrise' as const,
     color: '#D4AF37',
     desc: 'La formation des organes principaux. Fatigue et nausées sont fréquentes : sois douce avec toi-même.',
-    descWo: 'Sos gu xeetu yaram yu am solo. Sonn ak xel mu daw ci suuf mës na am : jàppale sa bopp.',
+    descWo: 'Cér yu mag yi dañuy sosu. Sonn ak xel mu gaxx bari nañu : lewetal sa bopp.',
   },
   {
     id: 2,
     label: 'Deuxième trimestre',
-    labelWo: 'Ñaareelu trimestre',
+    labelWo: 'Ñetti weer yu ñaareel yi',
     days: 'Semaines 14-27',
-    daysWo: 'Semaine 14-27',
+    daysWo: 'Ayubés 14-27',
     icon: 'sun' as const,
     color: '#7A8C5A',
     desc: 'Souvent la période la plus confortable : plus d’énergie, premiers mouvements de bébé.',
-    descWo: 'Ci lu bari mooy waxtu wu gën a neex : doole bu bees, jëkk yëngu-yëngu yu sa doom.',
+    descWo: 'Lu ëpp jamono ju gën a neex la : gën a am doole, yëngu-yëngu yu jëkk yu sa doom.',
   },
   {
     id: 3,
     label: 'Troisième trimestre',
-    labelWo: 'Ñetteelu trimestre',
+    labelWo: 'Ñetti weer yu mujj yi',
     days: 'Semaines 28-40',
-    daysWo: 'Semaine 28-40',
+    daysWo: 'Ayubés 28-40',
     icon: 'moon' as const,
     color: '#5C7C6B',
     desc: 'Le corps se prépare à l’accouchement. Repos, écoute de ton corps et derniers préparatifs.',
-    descWo: 'Yaram bi dafay waajal ci sori. Noflaay, dégluko sa yaram ak mujj waajal yi.',
+    descWo: 'Yaram bi mi ngi waajal wasin wi. Noflaay, déglul sa yaram te waajal li des.',
   },
 ];
 
@@ -263,13 +263,13 @@ const PREGNANCY_CALENDAR: CalendarMonth[] = [
       "Démarrer l'acide folique si pas déjà commencé",
     ],
     itemsWo: [
-      'Rendez-vous bu njëkk ci topptoo gàtt',
-      "Tàmbali acide folique su nga ko tàmbaliwul",
+      'Ndajeem bu jëkk ci toppatoo ëmb bi',
+      "Tàmbali acide folique bu fekkee tàmbaliwoo ko",
     ],
     detailFr:
       "Ce premier rendez-vous confirme la grossesse et calcule ton terme prévu. La sage-femme ou le médecin vérifie tes antécédents médicaux, ta tension artérielle, ton poids, et prescrit un bilan sanguin initial (groupe sanguin, recherche d'anémie, VIH, syphilis, hépatite B). C'est aussi le moment de commencer l'acide folique si ce n'est pas déjà fait : il réduit fortement le risque de malformations du système nerveux du bébé. Ce rendez-vous n'est pas une formalité — il pose les bases de tout le suivi qui va suivre. La première échographie, réalisée entre 11 et 13 semaines, arrive un peu plus tard (voir Mois 3).",
     detailWo:
-      "Rendez-vous bii bu njëkk mooy wóoral gàtt bi te lim bésu muñ bi. Sage-femme walla dokkeer dafay seetu say feebar yu jëkk, tension, peesu, te digal bilan deret bu njëkk (groupe sanguin, anémie, VIH, syphilis, hépatite B). Waxtu itam ngir tàmbali acide folique su nga ko tàmbaliwul : dafay wàññi lool risque malformations système nerveux doom ji. Rendez-vous bii du rekk formalité — moo di sos base bu topptoo bépp buy topp. Échographie bu njëkk, ñu koy def diggante 11 ba 13 weer, dana ñëw léegi (xool Weer 3).",
+      "Ndajeem bu jëkk bii dafay wóoral ëmb bi te xayma bésub wasin bi. Fajkat bu jigéen bi (sage-femme) walla doktoor bi dafay seet sa jaar-jaari wér-gu-yaram, sa tansiyoŋ, sa diisaay, te bind ab bilaŋ deret bu jëkk (groupe sanguin, seet anémie, VIH, syphilis, hépatite B). Jamono la itam ngir tàmbali acide folique bu fekkee tàmbaliwoo ko : dafay wàññi bu baax li mën a yàq sosub siddit (système nerveux) bu doom ji. Ndajeem bii du dara rekk — moo tëral fondamaa toppatoo bi yépp. Échographie bu jëkk bi, ñu koy def diggante 11 ak 13 ayubés, dina ñëw ci kanam (xoolal Weer 3).",
   },
   {
     id: 2,
@@ -282,14 +282,14 @@ const PREGNANCY_CALENDAR: CalendarMonth[] = [
       'Bilan sanguin (groupe sanguin, VIH, syphilis, hépatite)',
     ],
     itemsWo: [
-      'Ñaareelu consultation prénatale (CPN2)',
-      'Vaccin antitétanique su soxla',
-      'Bilan deret (groupe sanguin, VIH, syphilis, hépatite)',
+      'Ñaareelu seetu ëmb (CPN2)',
+      'Pikiir u tetanos (antitétanique) bu soxlaa',
+      'Bilaŋ deret (groupe sanguin, VIH, syphilis, hépatite)',
     ],
     detailFr:
       "Cette consultation vérifie que la grossesse évolue normalement : prise de poids, tension, présence de sucre ou de protéines dans les urines (signes précoces possibles de diabète gestationnel ou de pré-éclampsie). Le vaccin antitétanique protège la mère et le bébé du tétanos néonatal, un risque réel lors de l'accouchement si la mère n'est pas à jour — c'est un geste simple qui sauve des vies. Le bilan sanguin complet permet de dépister et traiter tôt une infection qui pourrait affecter la grossesse si elle passait inaperçue.",
     detailWo:
-      "Consultation bii dafay seetu ndax gàtt bi di jaar bu jub : yokku peesu, tension, sukër walla protéines ci saw (siin yu njëkk yu mën a wone diabète gestationnel walla pré-éclampsie). Vaccin antitétanique dafay aar ndëy ji ak doom ji ci tétanos néonatal, ab risque bu wóor ci wàll bi su ndëy ji àndul ci vaccin bi — ab jëf bu yomb buy musal dund. Bilan deret bu mat dafay tax ñu gis te faj gaaw feebar bu mën a laal gàtt bi su ñu ko gisul.",
+      "Seetu bii dafay wóoral ne ëmb bi mi ngi dox ni mu ware : diisaay, tansiyoŋ, sukar walla protéines ci saw (màndarga yu jëkk yu mën a wone diabète gestationnel walla pré-éclampsie). Pikiir u tetanos bi dafay aar yaay ji ak doom ji ci tétanos néonatal, loraange lu wóor ci wasin bu fekkee yaay ji jëlul pikiir yi — jëf ju yomb la ju muccal ay dund. Bilaŋ deret bu mat bi dafay may ñu gis te faj gaaw jàngoroy daan-daan (infection) bu mën a laal ëmb bi bu ñu ko gisul.",
   },
   {
     id: 3,
@@ -302,14 +302,14 @@ const PREGNANCY_CALENDAR: CalendarMonth[] = [
       'Fin du premier trimestre : le risque de fausse couche diminue',
     ],
     itemsWo: [
-      'Ñettelu consultation prénatale (CPN3)',
-      'Échographie bu njëkk (11 ba 13 weer) : wóoral bésu muñ ak ñaata doom',
-      'Mujj njëkk trimestre : risque fausse couche dafay wàññi',
+      'Ñetteelu seetu ëmb (CPN3)',
+      'Échographie bu jëkk (11 ba 13 ayubés) : dafay wóoral bésub wasin bi ak ñaata doom',
+      'Mujjantal ñetti weer yu jëkk yi : li ëmb bi mën a yàqu wàññeeku na',
     ],
     detailFr:
       "La première échographie, réalisée entre 11 et 13 semaines, confirme le nombre de bébés, l'âge exact de la grossesse et permet un premier dépistage. À ce stade, le risque de fausse couche a par ailleurs fortement diminué, ce qui rassure beaucoup de femmes. La consultation prénatale poursuit la surveillance de routine : tension, poids, hauteur utérine, et souvent les premiers bruits du cœur du bébé au doppler — un moment souvent très émouvant. C'est aussi un bon moment pour poser toutes tes questions sur l'alimentation, le repos et les signes qui doivent alerter, pendant que le suivi est encore mensuel et que tu as du temps pour digérer les informations.",
     detailWo:
-      "Échographie bu njëkk, ñu koy def diggante 11 ba 13 weer, dafay wóoral ñaata doom, at bu wóor bu gàtt bi te def dépistage bu njëkk. Ci etap bii, risque fausse couche dafa wàññi lool, loolu dafay dalal jigéen yu bare. Consultation prénatale dafay wéy topptoo bu sax : tension, peesu, hauteur utérine, te lu bari xolu doom bi day feeñ ci doppler bu njëkk — waxtu buy soppeeku xol lool. Waxtu bu baax itam ngir laaj say laaj yépp ci lekk, noflaay ak siin yi war a jagléel, bu topptoo bi di sax mensuel te am nga jamono ngir dégg xibaar yi.",
+      "Échographie bu jëkk bi, ñu koy def diggante 11 ak 13 ayubés, dafay wóoral ñaata doom, at bu wóor bu ëmb bi te def seetu (dépistage) bu jëkk. Ci jamono jii, li ëmb bi mën a yàqu wàññeeku na lool, te loolu dafay dalal jigéen ñu bare. Seetu ëmb bi dafay wéy toppatoo bi ni mu daan : tansiyoŋ, diisaay, kawewaayu biir (hauteur utérine), te lu ëpp dinga dégg sa bopp xolu doom ji ci doppler — jamono ju yengal xol lool. Jamono ju baax la itam ngir laaj sa laaj yépp ci lekk, noflaay ak màndarga yi war a tax nga gaaw, ci jamono ji toppatoo bi di weer-weeru te am nga jamono ngir xalaat ci xibaar yi.",
   },
   {
     id: 4,
@@ -321,13 +321,13 @@ const PREGNANCY_CALENDAR: CalendarMonth[] = [
       'Suivi du poids et de la tension artérielle',
     ],
     itemsWo: [
-      'Ñeenteelu consultation prénatale (CPN4)',
-      'Topptoo peesu ak tension',
+      'Ñeenteelu seetu ëmb (CPN4)',
+      'Toppatoo diisaay ak tansiyoŋ',
     ],
     detailFr:
       "Consultation de routine : la hauteur utérine et le rythme cardiaque fœtal confirment une croissance normale du bébé. La tension artérielle est surveillée de très près, car les premiers signes de pré-éclampsie (tension élevée, gonflements inhabituels) peuvent commencer à apparaître à partir de ce trimestre chez certaines femmes — les repérer tôt permet une prise en charge avant que la situation ne devienne dangereuse pour la mère ou le bébé.",
     detailWo:
-      "Consultation bu routine : hauteur utérine ak rythme cardiaque fœtal dañuy wóoral ne doom ji dafay yokku bu jub. Tension dañu koy topptoo bu jege lool, ndax siin yu njëkk yu pré-éclampsie (tension buy yokku, newet buy ràññeeku) mën nañu tàmbali feeñ li dale trimestre bii ci yenn jigéen — gis leen gaaw dafay tax topptoo balaa mbir mi soxor ngir ndëy ji walla doom ji.",
+      "Seetu bu ni mu daan : kawewaayu biir (hauteur utérine) ak dóoru xolu doom ji dañuy wóoral ne doom ji mi ngi mag ni mu ware. Tansiyoŋ bi dañu koy toppatoo bu jege lool, ndax màndarga yu jëkk yu pré-éclampsie (tansiyoŋ bu yéeg, newi yu doyadi) mën nañu tàmbali feeñ li dale ci ñetti weer yii ci yenn jigéen — gis leen gaaw dafay may ñu toppatoo balaa mbir mi di doon lu tooñ yaay ji walla doom ji.",
   },
   {
     id: 5,
@@ -339,13 +339,13 @@ const PREGNANCY_CALENDAR: CalendarMonth[] = [
       'Premiers mouvements du bébé souvent ressentis',
     ],
     itemsWo: [
-      'Échographie ñaareelu trimestre (li tollu 22 weer)',
-      'Jëkk yëngu-yëngu yu sa doom, lu bari yëg nañu ko',
+      'Échographie u ñetti weer yu ñaareel yi (lu jege 22 ayubés)',
+      'Yëngu-yëngu yu jëkk yu sa doom, lu ëpp dañu koy yëg',
     ],
     detailFr:
       "L'échographie du 2e trimestre (autour de 22 semaines) est l'une des plus importantes de toute la grossesse : elle vérifie la morphologie complète du bébé (cœur, cerveau, organes, membres), sa croissance, la position du placenta et la quantité de liquide amniotique. Elle permet de repérer précocement certaines anomalies qui, détectées tôt, peuvent parfois être suivies ou traitées. C'est aussi souvent le moment où l'on peut connaître le sexe du bébé, si tu le souhaites. Les premiers mouvements ressentis à ce stade sont un signe rassurant de bonne vitalité.",
     detailWo:
-      "Échographie ñaareelu trimestre (li tollu 22 weer) mooy benn ci yi gëna am solo ci gàtt gi yépp : dafay seetu morphologie doom ji bu mat (xol, yuur, organes, loxo-tank), yokkuam, position placenta bi ak lim liquide amniotique bi. Dafay tax ñu gis gaaw yenn anomalies yu, su ñu leen gisee gaaw, mën nañu leen topptoo walla faj. Waxtu itam bu bari ñuy xam sexe doom ji, su nga ko bëggee. Jëkk yëngu-yëngu yu ñu yëg ci etap bii, siin bu dalal la ci vitalité bu baax.",
+      "Échographie u ñetti weer yu ñaareel yi (lu jege 22 ayubés) benn la ci yi gën a am solo ci ëmb bi yépp : dafay seet melokaanu doom ji yépp (xol, yuur, cér yi, loxo ak tànk), ni muy mage, fu placenta bi nekk ak ndoxum biir (liquide amniotique) bi. Dafay may ñu gis gaaw yenn jafe-jafe yu, bu ñu leen gisee gaaw, ñu mën leen toppatoo walla faj. Jamono ji itam la ñu mën a xam ndax góor la walla jigéen, bu nga ko bëggee. Yëngu-yëngu yu jëkk yi ñu yëg ci jamono jii màndarga yu dalal xel lañu ci ne doom ji wér na.",
   },
   {
     id: 6,
@@ -357,13 +357,13 @@ const PREGNANCY_CALENDAR: CalendarMonth[] = [
       'Test de dépistage du diabète gestationnel si recommandé',
     ],
     itemsWo: [
-      'Consultation ak sa sage-femme walla sa gynécologue-obstétricien',
-      'Test diabète gestationnel su ñu ko digal',
+      'Seetu ak sa fajkat bu jigéen (sage-femme) walla sa doktoor bu ëmb ak wasin (gynécologue-obstétricien)',
+      'Seetu diabète gestationnel bu ñu ko digalee',
     ],
     detailFr:
       "Le test de dépistage du diabète gestationnel est proposé à ce stade car le risque devient plus élevé au 3e trimestre. Un diabète gestationnel non dépisté peut entraîner un bébé anormalement gros à la naissance et des complications à l'accouchement (césarienne, difficultés lors de la sortie du bébé) — mais bien suivi et adapté par l'alimentation ou un traitement simple, il se gère très bien et n'empêche pas d'avoir une grossesse et un accouchement normaux.",
     detailWo:
-      "Test dépistage diabète gestationnel, ñu koy proposer ci etap bii ndax risque bi dafay yokku ci ñetteelu trimestre. Diabète gestationnel bu ñu gisul mën na jur doom ju réy lool ci fànnaan te jafe-jafe ci wàll bi (césarienne, jafe-jafe ci génn doom ji) — waaye su ñu ko toppee bu baax te jubbanti ko ak lekk walla garab bu yomb, dañu koy yóbbu bu baax te du tere am gàtt ak wàll bu normal.",
+      "Seetu diabète gestationnel bi dañu koy digale ci jamono jii ndax loraange li dafay gën a yokku ci ñetti weer yu mujj yi. Diabète gestationnel bu ñu seetul mën na tax doom ji réy lu bëre ci juddu gi te am jafe-jafe ci wasin wi (césarienne, jafe-jafe ci génnug doom ji) — waaye bu ñu ko toppatoo bu baax te jubbanti lekk walla jël garab bu yomb, ñu mën koo yor bu baax te du tere ëmb ak wasin bu dox ni mu ware.",
   },
   {
     id: 7,
@@ -375,13 +375,13 @@ const PREGNANCY_CALENDAR: CalendarMonth[] = [
       'Bon moment pour préparer ta valise de maternité (voir Checklists)',
     ],
     itemsWo: [
-      'Consultation + échographie contrôle',
-      'Waxtu bu baax ngir waajal sa valise maternité (xool Checklists)',
+      'Seetu + échographie ngir wóoral',
+      'Jamono ju baax ngir waajal sa saakub maternité (xoolal Checklists)',
     ],
     detailFr:
       "La consultation et l'échographie de contrôle vérifient la croissance du bébé, la quantité de liquide amniotique et la position du placenta. C'est un bon moment pour préparer ta valise de maternité (voir la checklist dédiée dans l'onglet Checklists) : mieux vaut l'avoir prête plusieurs semaines à l'avance, car le travail peut parfois commencer plus tôt que prévu. C'est aussi le moment de commencer à réfléchir à ton plan de naissance : tes souhaits, tes craintes, les personnes que tu veux à tes côtés.",
     detailWo:
-      "Consultation ak échographie contrôle dañuy seetu yokkuam doom ji, lim liquide amniotique ak position placenta bi. Waxtu bu baax ngir waajal sa valise maternité (xool checklist bi ci onglet Checklists) : gën na nga ko waajal ay weer balaa, ndax sori bi mën na tàmbali balaa waxtu bi ñu digal. Waxtu itam ngir tàmbali xalaat ci sa plan de naissance : say bëgg-bëgg, say ragal, ñi nga bëgg ci sa wet.",
+      "Seetu bi ak échographie bi dañuy seet ni doom jiy mage, ndoxum biir (liquide amniotique) bi ak fu placenta bi nekk. Jamono ju baax la ngir waajal sa saakub maternité (xoolal checklist bi ci Checklists) : gën na nga waajal ko ay ayubés balaa, ndax wasin wi mën na tàmbali balaa jamono ji ñu xaaroon. Jamono la itam ngir tàmbali xalaat ci sa pexem wasin (plan de naissance) : sa bëgg-bëgg, sa ragal, ñi nga bëgg ci sa wet.",
   },
   {
     id: 8,
@@ -393,13 +393,13 @@ const PREGNANCY_CALENDAR: CalendarMonth[] = [
       'Discuter de ton plan de naissance avec ton équipe soignante',
     ],
     itemsWo: [
-      'Consultations yu gën a jege',
-      'Waxtaane sa plan de naissance ak sa équipe soignante',
+      'Seetu yu gën a jege',
+      'Waxtaan ci sa pexem wasin (plan de naissance) ak say fajkat',
     ],
     detailFr:
       "Les consultations se rapprochent (souvent toutes les deux semaines) car le risque de complications augmente en fin de grossesse et nécessite une surveillance plus fine : tension, position du bébé, contractions éventuelles. C'est le moment de finaliser ton plan de naissance avec ta sage-femme ou ton gynécologue-obstétricien : qui t'accompagnera, où accoucher, tes souhaits pour l'accouchement (position, gestion de la douleur, présence d'un proche) — en discuter à l'avance évite bien des malentendus le jour J.",
     detailWo:
-      "Consultations yi dañuy gën a jege (lu bari ci ñaari weer) ndax risque complications dafay yokku ci mujjug gàtt te laaj topptoo bu gën a jub : tension, position doom ji, contractions su amee. Waxtu ngir jeexal sa plan de naissance ak sa sage-femme walla sa gynécologue-obstétricien : ku lay ànd, fu nga wara wàll, say bëgg-bëgg ngir wàll bi (position, yóbbu metit, teewaayu ku la bokk) — waxtaane ko njëkk dafay moytu bare ñàkk-déggoo bés bi.",
+      "Seetu yi dañuy gën a jege (lu ëpp ñaari ayubés yu nekk) ndax loraange yi dañuy yokku ci mujjug ëmb bi te soxla na toppatoo bu gën a xóot : tansiyoŋ, ni doom ji tëdde, ay contractions bu amee. Jamono ji la ngir mottali sa pexem wasin ak sa fajkat bu jigéen (sage-femme) walla sa gynécologue-obstétricien : ku lay ànd, fan nga ciy wasin, li nga bëgg ci wasin wi (ni ngay tëdde, ni ñuy wàññi metit wi, teewaayu kenn ci say mbokk) — waxtaan ci ba noppi dafay moytu ay ñàkk-déggoo ci bés boobu.",
   },
   {
     id: 9,
@@ -411,49 +411,49 @@ const PREGNANCY_CALENDAR: CalendarMonth[] = [
       'Repérer les signes du travail, prête à partir pour la maternité',
     ],
     itemsWo: [
-      'Mujj consultation balaa fànnaan',
-      'Xàmmee siin sori, waajal dem maternité',
+      'Seetu bu mujj balaa wasin wi',
+      'Xàmmee màndargay wasin, nekk pare ngir dem maternité',
     ],
     detailFr:
       "La dernière consultation avant l'accouchement vérifie la position du bébé, l'état du col si nécessaire, et confirme que tout est prêt. Apprends à reconnaître les signes du travail : contractions régulières et de plus en plus rapprochées et douloureuses, perte du bouchon muqueux, perte des eaux, ou saignement — et sache dans quels cas partir immédiatement pour la maternité plutôt que d'attendre. Garde le contact de ta sage-femme ou du service de maternité à portée de main.",
     detailWo:
-      "Mujj consultation balaa fànnaan dafay seetu position doom ji, ëtatu col bi su soxla, te wóoral ne lépp waajal na. Jàngal xàmmee siin sori : contractions yu sax te di gën a jege te gën a metti, génn bouchon muqueux, génn ndox, walla deret — te xam ban jataay nga war a jëm gaaw maternité, du xaar. Denc lëkkalekaayu sa sage-femme walla service maternité bu jege sa loxo.",
+      "Seetu bu mujj balaa wasin wi dafay seet ni doom ji tëdde, col bi bu soxlaa, te wóoral ne lépp pare na. Jàngal ni ngay xàmmee màndargay wasin : contractions yu sax yu gën di jege te gën di metti, génnug bouchon muqueux, toqu ndox (perte des eaux), walla deret — te xam kañ nga war a dem maternité ci saa si te bañ a xaar. Yoral nimerou sa fajkat bu jigéen (sage-femme) walla bu maternité bi ci sa wet.",
   },
   {
     id: 'naissance',
     labelFr: 'Naissance',
-    labelWo: 'Fànnaan',
+    labelWo: 'Juddu',
     icon: 'gift',
     itemsFr: [
       'Déclaration de naissance à faire dans les jours suivant l\'accouchement',
       'Premier examen du nouveau-né',
     ],
     itemsWo: [
-      'Déclaration fànnaan bu war a def ci bés yi topp wàll bi',
-      'Seetukaay bu njëkk bu xale bu bees juddu',
+      'Bind juddu gi ci état civil ci fan yi topp wasin wi',
+      'Seetu bu jëkk bu liir bi',
     ],
     detailFr:
       "Dans les jours qui suivent la naissance, la déclaration de naissance doit être faite auprès de l'état civil pour que ton bébé ait une existence légale (acte de naissance, futur accès à l'école et aux soins) — ne la reporte pas, les démarches sont plus compliquées après le délai légal. Le nouveau-né bénéficie aussi d'un premier examen médical complet (poids, taille, réflexes, dépistages néonatals) avant la sortie de la maternité, pour s'assurer que tout va bien dès les premières heures de vie.",
     detailWo:
-      "Ci bés yi topp wàll bi, déclaration fànnaan war na ñu ko def ci état civil ngir doom ji am existence légal (acte de naissance, ëllëg àgg jàngu ak faju) — bul ko yeexal, jëf yi dañuy gën a jafe ginnaaw délai légal bi. Xale bu bees juddu dañu koy def itam seetukaay médical bu mat (peesu, taille, réflexes, dépistages néonatals) balaa génn maternité, ngir wóor ne lépp baax na li dale waxtu yu njëkk yu dund.",
+      "Ci fan yi topp juddu gi, war nañu bind juddu gi ci état civil ngir sa doom am kayitu juddu (acte de naissance, te ëllëg mën a dugg lekool ak faju) — bul ko yeexal, ndax yoon yi dañuy gën a jafe su jamono ji yoon tëral weesoo. Liir bi dina am itam seetu doktoor bu mat (diisaay, taxawaay, réflexes, seetu yu liir/dépistages néonatals) balaa ñuy génn maternité, ngir wóor ne lépp baax na li dale ci waxtu yu jëkk yi.",
   },
   {
     id: 'postpartum',
     labelFr: 'Post-accouchement',
-    labelWo: 'Ginnaaw wàll',
+    labelWo: 'Ginnaaw wasin',
     icon: 'heart',
     itemsFr: [
       'Visite post-natale 6 à 8 semaines après l\'accouchement',
       'Discuter de la contraception avec ta sage-femme',
     ],
     itemsWo: [
-      'Seetu post-natale 6 ba 8 weer ginnaaw wàll',
-      'Waxtaane contraception ak sa sage-femme',
+      'Seetu ginnaaw wasin 6 ba 8 ayubés ginnaaw wasin wi',
+      'Waxtaan ci doxalinu fagaru ëmb (contraception) ak sa fajkat bu jigéen',
     ],
     detailFr:
       "La visite postnatale, 6 à 8 semaines après l'accouchement, vérifie ta récupération physique (cicatrisation, saignements, tonus du périnée) et ton état émotionnel (dépistage du baby blues ou d'une éventuelle dépression post-partum, qu'il ne faut jamais banaliser). C'est aussi le moment de discuter de la contraception adaptée à ta situation : la fertilité peut revenir avant le retour des règles, surtout si l'allaitement n'est pas exclusif, donc cette conversation ne doit pas être repoussée.",
     detailWo:
-      "Seetu post-natale, 6 ba 8 weer ginnaaw wàll, dafay seetu récupération sa yaram (wersal, deret, tonus périnée) ak sa ëtatu xol (dépistage baby blues walla dépression post-partum bu mën a am, buñ waru bàyyi bu ñàkk solo). Waxtu itam ngir waxtaane contraception bu jub ci sa nekkin : fertilité bi mën na dellusi laata weer yi dellusi, rawatina su nàmpal bi doon bu mat, kon waxtaan bii warul yeex.",
+      "Seetu ginnaaw wasin, 6 ba 8 ayubés ginnaaw wasin wi, dafay seet ni sa yaram di wére (gaañu-gaañu yi di wér, deret, doole périnée) ak ni sa xel nekke (seet baby blues walla tiis bu xóot ginnaaw wasin/dépression post-partum, lu ñu warul mukk a yab). Jamono la itam ngir waxtaan ci doxalinu fagaru ëmb bu dëppoo ak sa nekkin : mën nga am ëmb balaa sa weer dellusi, rawatina bu fekkee nàmpal bi du nàmpal rekk, kon waxtaan bii warul yeex.",
   },
 ];
 
@@ -525,7 +525,7 @@ export default function GrossesseScreen() {
 
   const weekPills = useMemo(() => {
     const rows: { key: string; label: string; day: number }[] = [];
-    const dayNames = wo ? ['Dib', 'Alt', 'Tal', 'Ala', 'Alx', 'Ajj', 'Gaa'] : ['D', 'L', 'M', 'M', 'J', 'V', 'S'];
+    const dayNames = wo ? ['Dib', 'Alt', 'Tal', 'Àll', 'Alx', 'Àjj', 'Gaa'] : ['D', 'L', 'M', 'M', 'J', 'V', 'S'];
     for (let i = 6; i >= 0; i--) {
       const d = new Date(today.getTime() - i * 86400000);
       rows.push({ key: toDateKey(d), day: d.getDate(), label: dayNames[d.getDay()] });
@@ -638,14 +638,14 @@ export default function GrossesseScreen() {
         <View style={styles.headerRow}>
           <ScreenHeader
             style={{ flex: 1 }}
-            title={wo ? 'Wottu gatt gi' : 'Ma grossesse'}
-            subtitle={wo ? 'Sa yoon jëm ci yaayoo' : 'Ton chemin vers la maternité'}
+            title={wo ? 'Wottu ëmb bi' : 'Ma grossesse'}
+            subtitle={wo ? 'Sa yoon jëm ci doon yaay' : 'Ton chemin vers la maternité'}
           />
           <Pressable
             style={styles.settingsBtn}
             onPress={openDueDateModal}
             accessibilityRole="button"
-            accessibilityLabel={wo ? 'Bindal bés bu muñ' : 'Régler la date du terme'}
+            accessibilityLabel={wo ? 'Tëral bésub wasin bi' : 'Régler la date du terme'}
           >
             <Feather name="sliders" size={18} color={BASE.deepGreen} />
           </Pressable>
@@ -659,7 +659,7 @@ export default function GrossesseScreen() {
               style={[styles.segmentBtn, view === v && styles.segmentBtnActive]}
             >
               <Text style={[styles.segmentText, view === v && styles.segmentTextActive]}>
-                {v === 'grossesse' ? (wo ? 'Sama gatt' : 'Ma grossesse') : v === 'journal' ? 'Journal' : wo ? 'Lëndëm' : 'Checklists'}
+                {v === 'grossesse' ? (wo ? 'Sama ëmb' : 'Ma grossesse') : v === 'journal' ? 'Journal' : wo ? 'Limi jëf (checklists)' : 'Checklists'}
               </Text>
             </Pressable>
           ))}
@@ -672,17 +672,17 @@ export default function GrossesseScreen() {
                 <CycleCircle
                   progress={Math.min(1, currentWeek / 40)}
                   ringColor={trimesterInfo?.color ?? BASE.terracotta}
-                  eyebrow={wo ? 'BÉS' : 'SEMAINE'}
+                  eyebrow={wo ? 'AYUBÉS' : 'SEMAINE'}
                   value={String(currentWeek)}
                   subtitle={trimesterInfo ? (wo ? trimesterInfo.labelWo : trimesterInfo.label) : undefined}
                   footerNote={
                     daysRemaining !== null
                       ? daysRemaining >= 0
                         ? wo
-                          ? `Des na ${daysRemaining} fan balaa bés bu muñ (${dueDate})`
+                          ? `Des na ${daysRemaining} fan balaa bésub wasin bi ñu xaar (${dueDate})`
                           : `Il reste ${daysRemaining} jours avant le terme prévu (${dueDate})`
                         : wo
-                          ? 'Nga egg ci bés bu muñ. Sa doom mën na feeñ ci lu ne waxtu.'
+                          ? 'Jot nga bésub wasin bi ñu xaaroon. Sa doom mën na ñëw saa su nekk.'
                           : 'Tu as atteint le terme prévu. Ton bébé peut arriver à tout moment.'
                       : undefined
                   }
@@ -697,16 +697,16 @@ export default function GrossesseScreen() {
                 </View>
                 <View style={styles.promptTextWrap}>
                   <Text style={styles.promptTitle}>
-                    {wo ? 'Waajal sa wottu gatt gi' : 'Configure ton suivi de grossesse'}
+                    {wo ? 'Tëral sa toppatoo ëmb' : 'Configure ton suivi de grossesse'}
                   </Text>
                   <Text style={styles.promptDesc}>
                     {wo
-                      ? 'Won bés bu muñ ngir suivi bu jëm ci yow, semaine ci semaine.'
+                      ? 'Joxe bésub wasin bi ñu xaar ngir toppatoo bu dëppoo ak yaw, ayubés ak ayubés.'
                       : 'Indique la date prévue de ton terme pour un suivi personnalisé, semaine après semaine.'}
                   </Text>
                 </View>
                 <Pressable style={styles.promptButton} onPress={openDueDateModal}>
-                  <Text style={styles.promptButtonText}>{wo ? 'Tannal' : 'Choisir'}</Text>
+                  <Text style={styles.promptButtonText}>{wo ? 'Tànnal' : 'Choisir'}</Text>
                 </Pressable>
               </View>
             )}
@@ -715,7 +715,7 @@ export default function GrossesseScreen() {
               <View style={[styles.card, discreteMode && styles.blurred]}>
                 <Text style={styles.cardTitle}>
                   {wo
-                    ? `Sa doom ci léegi : ${milestone.sizeWo}`
+                    ? `Sa doom léegi mi ngi tollu ni ${milestone.sizeWo}`
                     : `Ton bébé en ce moment : la taille ${milestone.sizeFr}`}
                 </Text>
                 <Text style={styles.milestoneSubtitle}>{wo ? milestone.titleWo : milestone.titleFr}</Text>
@@ -723,7 +723,7 @@ export default function GrossesseScreen() {
                 {trimester ? (
                   <View style={styles.trimesterBadge}>
                     <Text style={styles.trimesterBadgeText}>
-                      {wo ? `Trimestre ${trimester}` : `${trimester}${trimester === 1 ? 'er' : 'ème'} trimestre`}
+                      {wo ? `Ñetti weer yu ${trimester}` : `${trimester}${trimester === 1 ? 'er' : 'ème'} trimestre`}
                     </Text>
                   </View>
                 ) : null}
@@ -735,9 +735,9 @@ export default function GrossesseScreen() {
                 <Feather name="edit-3" size={18} color={BASE.deepGreen} />
               </View>
               <View style={{ flex: 1 }}>
-                <Text style={styles.journalShortcutTitle}>{wo ? 'Bind ci sa journal' : 'Écrire dans mon journal'}</Text>
+                <Text style={styles.journalShortcutTitle}>{wo ? 'Bind ci sama téere-bés' : 'Écrire dans mon journal'}</Text>
                 <Text style={styles.journalShortcutDesc}>
-                  {wo ? 'Humeur ak jangoro yu bés bi' : "Humeur et symptômes du jour"}
+                  {wo ? 'Sa nekkin ak màndarga yu tey' : "Humeur et symptômes du jour"}
                 </Text>
               </View>
               <Feather name="chevron-right" size={18} color={`${BASE.cocoa}55`} />
@@ -750,14 +750,14 @@ export default function GrossesseScreen() {
                     <Feather name="activity" size={18} color={BASE.deepGreen} />
                   </View>
                   <Text style={styles.toolCardTitle}>{wo ? 'Yëngu-yëngu' : 'Mouvements'}</Text>
-                  <Text style={styles.toolCardDesc}>{wo ? 'Xayma bi' : 'Compteur'}</Text>
+                  <Text style={styles.toolCardDesc}>{wo ? 'Lim' : 'Compteur'}</Text>
                 </Pressable>
                 <Pressable style={styles.toolCard} onPress={() => setShowContractionTimer(true)}>
                   <View style={styles.journalShortcutIconWrap}>
                     <Feather name="clock" size={18} color={BASE.deepGreen} />
                   </View>
                   <Text style={styles.toolCardTitle}>{wo ? 'Contractions' : 'Contractions'}</Text>
-                  <Text style={styles.toolCardDesc}>{wo ? 'Minuteur bi' : 'Minuteur'}</Text>
+                  <Text style={styles.toolCardDesc}>{wo ? 'Waxtu' : 'Minuteur'}</Text>
                 </Pressable>
               </View>
             ) : null}
@@ -768,17 +768,17 @@ export default function GrossesseScreen() {
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={styles.journalShortcutTitle}>
-                  {wo ? 'Kañ nga war a jëm tabax' : 'Quand aller à la maternité'}
+                  {wo ? 'Kañ laa war a dem maternité' : 'Quand aller à la maternité'}
                 </Text>
                 <Text style={styles.journalShortcutDesc}>
-                  {wo ? 'Siin yu war a jaaxal' : 'Les signes qui doivent alerter'}
+                  {wo ? 'Màndarga yi war a tax nga gaaw' : 'Les signes qui doivent alerter'}
                 </Text>
               </View>
               <Feather name="chevron-right" size={18} color={`${BASE.cocoa}55`} />
             </Pressable>
 
             <View style={{ gap: 10 }}>
-              <Text style={styles.sectionHeading}>{wo ? 'Ñetti trimestre yi' : 'Les trois trimestres'}</Text>
+              <Text style={styles.sectionHeading}>{wo ? 'Ñetti xaaj yu ëmb bi' : 'Les trois trimestres'}</Text>
               <HorizontalScroll itemMinWidth={230} gap={12}>
                 {TRIMESTER_OVERVIEW.map((t) => (
                   <View key={t.id} style={[styles.phaseCard, trimester === t.id && styles.phaseCardActive]}>
@@ -794,7 +794,7 @@ export default function GrossesseScreen() {
             </View>
 
             <View style={{ gap: 10 }}>
-              <Text style={styles.sectionHeading}>{wo ? 'Calendrier bu Gàtt' : 'Calendrier de Grossesse'}</Text>
+              <Text style={styles.sectionHeading}>{wo ? 'Arminaatu ëmb' : 'Calendrier de Grossesse'}</Text>
               <HorizontalScroll itemMinWidth={190} gap={10}>
                 {PREGNANCY_CALENDAR.map((m) => {
                   const isActive = currentCalendarMonthId === m.id;
@@ -834,7 +834,7 @@ export default function GrossesseScreen() {
 
         {view === 'journal' ? (
           <View style={[styles.card, discreteMode && styles.blurred]}>
-            <Text style={styles.cardTitle}>{wo ? 'Journal bés bi' : 'Journal du jour'}</Text>
+            <Text style={styles.cardTitle}>{wo ? 'Téere-bésu tey' : 'Journal du jour'}</Text>
 
             <View style={styles.journalDayRow}>
               {weekPills.map((d) => {
@@ -855,7 +855,7 @@ export default function GrossesseScreen() {
             </View>
             <Text style={styles.dateLabel}>{selectedDateKey}</Text>
 
-            <Text style={styles.sectionTitle}>{wo ? 'Nekkin' : 'Humeur'}</Text>
+            <Text style={styles.sectionTitle}>{wo ? 'Sa nekkin' : 'Humeur'}</Text>
             <View style={styles.moodRow}>
               {MOODS.map((m) => (
                 <Pressable
@@ -871,10 +871,10 @@ export default function GrossesseScreen() {
               ))}
             </View>
 
-            <Text style={styles.sectionTitle}>{wo ? 'Peesu ak tension' : 'Poids & tension'}</Text>
+            <Text style={styles.sectionTitle}>{wo ? 'Diisaay ak tansiyoŋ' : 'Poids & tension'}</Text>
             <View style={styles.vitalsRow}>
               <View style={styles.vitalsField}>
-                <Text style={styles.vitalsLabel}>{wo ? 'Peesu (kg)' : 'Poids (kg)'}</Text>
+                <Text style={styles.vitalsLabel}>{wo ? 'Diisaay (kg)' : 'Poids (kg)'}</Text>
                 <TextInput
                   style={styles.vitalsInput}
                   value={weightInput}
@@ -886,7 +886,7 @@ export default function GrossesseScreen() {
                 />
               </View>
               <View style={styles.vitalsField}>
-                <Text style={styles.vitalsLabel}>{wo ? 'Tension' : 'Tension (mmHg)'}</Text>
+                <Text style={styles.vitalsLabel}>{wo ? 'Tansiyoŋ (mmHg)' : 'Tension (mmHg)'}</Text>
                 <View style={styles.vitalsTensionRow}>
                   <TextInput
                     style={[styles.vitalsInput, { flex: 1 }]}
@@ -915,7 +915,7 @@ export default function GrossesseScreen() {
                 <Feather name="alert-triangle" size={16} color={BASE.copper} />
                 <Text style={styles.warningBoxText}>
                   {wo
-                    ? 'Tension bii dafa kawe. Waxal ko ak dokteur bi bu gaaw.'
+                    ? 'Tansiyoŋ bii dafa yéeg. Gën na nga wax ko sa fajkat ci saa si.'
                     : "Cette tension est élevée. Mieux vaut en parler rapidement à ton soignant."}
                 </Text>
               </View>
@@ -923,7 +923,7 @@ export default function GrossesseScreen() {
 
             <Pressable style={styles.primaryBtn} onPress={() => setShowSymptomLogger(true)}>
               <Feather name="check" size={16} color="#fff" />
-              <Text style={styles.primaryText}>{wo ? 'Bindal jangoro yi' : 'Noter mes symptômes'}</Text>
+              <Text style={styles.primaryText}>{wo ? 'Bind sama màndarga' : 'Noter mes symptômes'}</Text>
             </Pressable>
           </View>
         ) : null}
@@ -958,7 +958,7 @@ export default function GrossesseScreen() {
                     />
                   </View>
                   <Text style={styles.checklistProgressLabel}>
-                    {wo ? `${checked}/${total} jeexal` : `${checked}/${total} complétés`}
+                    {wo ? `${checked}/${total} def nañu` : `${checked}/${total} complétés`}
                   </Text>
                 </Pressable>
               );
@@ -1011,27 +1011,27 @@ export default function GrossesseScreen() {
         <View style={styles.modalBg}>
           <View style={[styles.modalCard, styles.alertModalCard]}>
             <View style={styles.alertHeader}>
-              <Text style={styles.cardTitle}>{wo ? 'Kañ nga war a jëm tabax' : 'Quand aller à la maternité'}</Text>
+              <Text style={styles.cardTitle}>{wo ? 'Kañ laa war a dem maternité' : 'Quand aller à la maternité'}</Text>
               <Pressable onPress={() => setShowAlertSigns(false)} accessibilityRole="button" accessibilityLabel={wo ? 'Tëj' : 'Fermer'}>
                 <Feather name="x" size={20} color={BASE.cocoa} />
               </Pressable>
             </View>
             <Text style={styles.milestoneText}>
               {wo
-                ? 'Su fekkee am nga benn ci siin yii, jëm gaaw tabax walla wax ak sa sage-femme :'
+                ? 'Bu nga gisee benn ci màndarga yii, woowal sa fajkat bu jigéen (sage-femme) walla dem maternité te bañ a xaar :'
                 : 'Si tu remarques un de ces signes, contacte ta sage-femme ou rends-toi à la maternité sans attendre :'}
             </Text>
             <View style={{ gap: 10 }}>
               {(wo
                 ? [
-                    'Deret bu bari buy génn ci sa wàll',
-                    'Ndox buy génn (perte des eaux)',
-                    'Metit bu tar te sax ci biir suuf',
-                    'Yëngu-yëngu doom ji néew lool walla amul',
-                    'Bopp buy metti lool, gis bu neex',
-                    'Tangoor bu kawe',
-                    'Newet buy feeñ gaaw ci kanam walla loxo',
-                    'Contractions yu dëgëër te sax laata 37 semaine',
+                    'Deret bu bare buy génn',
+                    'Toqu ndox (ndox buy sotti)',
+                    'Metit bu tar te sax ci biir',
+                    'Yëngu-yëngu doom ji wàññeeku nañu lool walla amatul',
+                    'Metitu bopp bu tar, gis gu lëndëm',
+                    'Tàngoor bu kawe',
+                    'Newi bu gaaw ci kanam walla ci loxo',
+                    'Contractions yu sax balaa 37 ayubés',
                   ]
                 : [
                     'Saignements abondants',
@@ -1058,7 +1058,7 @@ export default function GrossesseScreen() {
               }}
             >
               <Feather name="phone" size={16} color="#fff" />
-              <Text style={styles.primaryText}>{wo ? "Xool ndimbal bu gaaw" : "Voir les numéros d'urgence"}</Text>
+              <Text style={styles.primaryText}>{wo ? "Xool nimeroy jamp" : "Voir les numéros d'urgence"}</Text>
             </Pressable>
           </View>
         </View>
@@ -1067,13 +1067,13 @@ export default function GrossesseScreen() {
       <Modal visible={showDueDateModal} transparent animationType="fade" onRequestClose={() => setShowDueDateModal(false)}>
         <View style={styles.modalBg}>
           <View style={styles.periodCard}>
-            <Text style={styles.cardTitle}>{wo ? 'Bés bu muñ' : 'Date prévue du terme'}</Text>
+            <Text style={styles.cardTitle}>{wo ? 'Bésub wasin bi ñu xaar' : 'Date prévue du terme'}</Text>
             <View style={styles.monthPickerHeader}>
               <Pressable
                 style={styles.monthNavBtn}
                 onPress={() => setDueDatePickerMonth((prev) => new Date(prev.getFullYear(), prev.getMonth() - 1, 1))}
                 accessibilityRole="button"
-                accessibilityLabel={wo ? 'Weer bu weesu' : 'Mois précédent'}
+                accessibilityLabel={wo ? 'Weer wi weesu' : 'Mois précédent'}
               >
                 <Feather name="chevron-left" size={18} color={BASE.deepGreen} />
               </Pressable>
@@ -1082,7 +1082,7 @@ export default function GrossesseScreen() {
                 style={styles.monthNavBtn}
                 onPress={() => setDueDatePickerMonth((prev) => new Date(prev.getFullYear(), prev.getMonth() + 1, 1))}
                 accessibilityRole="button"
-                accessibilityLabel={wo ? 'Weer bu ëllëg' : 'Mois suivant'}
+                accessibilityLabel={wo ? 'Weer wi ci topp' : 'Mois suivant'}
               >
                 <Feather name="chevron-right" size={18} color={BASE.deepGreen} />
               </Pressable>
@@ -1118,12 +1118,12 @@ export default function GrossesseScreen() {
                 </View>
               ))}
             </View>
-            <Text style={styles.dateLabel}>{dueDatePickerSelected ?? (wo ? 'Tannal bés bi' : 'Choisis une date')}</Text>
+            <Text style={styles.dateLabel}>{dueDatePickerSelected ?? (wo ? 'Tànnal ab bés' : 'Choisis une date')}</Text>
             <Pressable style={styles.primaryBtn} onPress={saveDueDate}>
-              <Text style={styles.primaryText}>{wo ? 'Bindal bés bi' : 'Enregistrer cette date'}</Text>
+              <Text style={styles.primaryText}>{wo ? 'Denc bés bii' : 'Enregistrer cette date'}</Text>
             </Pressable>
             <Pressable style={styles.ghostBtn} onPress={() => setShowDueDateModal(false)}>
-              <Text style={styles.ghostText}>{wo ? 'Bàyyi' : 'Annuler'}</Text>
+              <Text style={styles.ghostText}>{wo ? 'Neenal' : 'Annuler'}</Text>
             </Pressable>
           </View>
         </View>
@@ -1142,7 +1142,7 @@ export default function GrossesseScreen() {
               <Pressable
                 onPress={() => setActiveChecklistId(null)}
                 accessibilityRole="button"
-                accessibilityLabel={wo ? 'Fermal' : 'Fermer'}
+                accessibilityLabel={wo ? 'Tëj' : 'Fermer'}
               >
                 <Feather name="x" size={20} color={BASE.cocoa} />
               </Pressable>
@@ -1194,13 +1194,13 @@ export default function GrossesseScreen() {
               <Pressable
                 onPress={() => setActiveCalendarMonthId(null)}
                 accessibilityRole="button"
-                accessibilityLabel={wo ? 'Fermal' : 'Fermer'}
+                accessibilityLabel={wo ? 'Tëj' : 'Fermer'}
               >
                 <Feather name="x" size={20} color={BASE.cocoa} />
               </Pressable>
             </View>
             <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 12 }}>
-              <Text style={styles.calendarDetailSubheading}>{wo ? 'Lu war a def' : 'Ce qui est prévu'}</Text>
+              <Text style={styles.calendarDetailSubheading}>{wo ? 'Li ñu waajal' : 'Ce qui est prévu'}</Text>
               <View style={{ gap: 6 }}>
                 {(wo ? activeCalendarMonth?.itemsWo : activeCalendarMonth?.itemsFr)?.map((item, idx) => (
                   <View key={idx} style={styles.calendarMonthBulletRow}>
@@ -1209,7 +1209,7 @@ export default function GrossesseScreen() {
                   </View>
                 ))}
               </View>
-              <Text style={styles.calendarDetailSubheading}>{wo ? 'Lu tax am solo' : 'Pourquoi c\'est important'}</Text>
+              <Text style={styles.calendarDetailSubheading}>{wo ? 'Lu tax mu am solo' : 'Pourquoi c\'est important'}</Text>
               <Text style={styles.calendarDetailText}>
                 {activeCalendarMonth ? (wo ? activeCalendarMonth.detailWo : activeCalendarMonth.detailFr) : ''}
               </Text>

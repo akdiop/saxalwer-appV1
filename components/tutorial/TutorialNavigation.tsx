@@ -34,7 +34,7 @@ export default function TutorialNavigation({
         disabled={!canGoBack}
         style={[styles.circleButton, !canGoBack && styles.circleButtonDisabled]}
         accessibilityRole="button"
-        accessibilityLabel={language === 'wo' ? 'Pas bi jiitu' : 'Étape précédente'}
+        accessibilityLabel={language === 'wo' ? 'Tappu bi jiitu' : 'Étape précédente'}
       >
         <Ionicons
           name="chevron-back"

@@ -120,12 +120,12 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
                 {modeDiscret
                   ? (wo ? "Mode nëbbu dafa dox" : "Mode discret actif")
                   : simple
-                    ? (wo ? "Sa bérab bu sutura" : "Ton espace à toi")
+                    ? (wo ? "Sa bérab bu nga moom" : "Ton espace à toi")
                   : tab === "bienetre"
-                    ? (wo ? "Journal, audio & noflaay — sa bérab bu sutura" : "Journal, audio & apaisement — ton espace intime")
+                    ? (wo ? "Journal, kàddu & noflaay : sa bérab bu nëbbu" : "Journal, audio & apaisement — ton espace intime")
                     : tab === "parcours"
-                      ? (wo ? "Profil, say jataay ak sa yoon wér-gu-yaram" : "Profil, contenus et chemin santé")
-                      : (wo ? "Say jiwu ak bant bu weer wi" : "Tes graines et le tirage du mois")}
+                      ? (wo ? "Profil, xibaar yi ak sa yoonu wér-gu-yaram" : "Profil, contenus et chemin santé")
+                      : (wo ? "Say doomi jiwu ak tegu bu weer wi" : "Tes graines et le tirage du mois")}
               </Text>
             </View>
           </View>
@@ -133,7 +133,7 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
         {/* Bascule Complet / Simple, partagée avec l'accueil (réglage global). */}
         <View style={styles.modeSwitch} accessibilityRole="radiogroup">
           {([
-            { mode: "complet", fr: "Complet", wo: "Mat" },
+            { mode: "complet", fr: "Complet", wo: "Bu mat" },
             { mode: "guide", fr: "Simple", wo: "Woyof" },
           ] as const).map((opt) => {
             const active = experienceMode === opt.mode;
@@ -166,8 +166,8 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
               <Text style={[styles.discreteTitle, modeDiscret && styles.discreteTitleOn]}>{wo ? "Mode nëbbu" : "Mode discret"}</Text>
               <Text style={[styles.discreteSub, modeDiscret && styles.discreteSubOn]}>
                 {modeDiscret
-                  ? (wo ? "Dafa dox - jataay bi nëbbu na" : "Actif - contenu masqué")
-                  : (wo ? "Nëbbu xibaar yu am solo" : "Masque les informations sensibles")}
+                  ? (wo ? "Ubbi na : xibaar yi nëbbu nañu" : "Actif - contenu masqué")
+                  : (wo ? "Nëbb xibaar yu nëbbu yi" : "Masque les informations sensibles")}
               </Text>
             </View>
           </View>
@@ -179,7 +179,7 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
             onPress={() => setTab("bienetre")}
             style={[styles.tabBtn, tab === "bienetre" && styles.tabBtnActive]}
           >
-            <Text style={[styles.tabText, tab === "bienetre" && styles.tabTextActive]}>{wo ? "Wér-gu-yaram" : "Bien-être"}</Text>
+            <Text style={[styles.tabText, tab === "bienetre" && styles.tabTextActive]}>{wo ? "Jàmm ci yaram" : "Bien-être"}</Text>
           </Pressable>
           <Pressable
             onPress={() => setTab("parcours")}
@@ -191,7 +191,7 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
             onPress={() => setTab("graines")}
             style={[styles.tabBtn, tab === "graines" && styles.tabBtnActive]}
           >
-            <Text style={[styles.tabText, tab === "graines" && styles.tabTextActive]}>{wo ? "Jiwu" : "Graines"}</Text>
+            <Text style={[styles.tabText, tab === "graines" && styles.tabTextActive]}>{wo ? "Doomi jiwu" : "Graines"}</Text>
           </Pressable>
         </View>
 
@@ -202,15 +202,15 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
         ) : tab === "parcours" ? (
         <ScrollView key={tab} {...scrollProps} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
           <Section title={wo ? "Sama profil" : "Mon profil"} icon="user" color={C.deepGreen}>
-            <LinkRow label={wo ? "Soppi sama profil" : "Modifier mon profil"} sub={wo ? "Tur, nekkin, wér-gu-yaram" : "Nom, situation, santé"} onPress={() => router.push('/edit-profile')} />
-            <LinkRow label={wo ? "Sama tur ci mbootaay" : "Pseudonyme communauté"} sub={wo ? "Tur wu ñuy gis ci Espace discussion" : "Le nom affiché dans l'Espace discussion"} onPress={() => router.push('/login')} />
-            <LinkRow label={wo ? "Sama xew-xew dund" : "Mon contexte de vie"} sub={wo ? "Dund, jàng ak sutura" : "Vie, apprentissage et confidentialité"} onPress={() => router.push('/mon-contexte' as never)} />
-            <LinkRow label={wo ? "Delloosi onboarding bi" : "Refaire l'onboarding"} sub={wo ? "Dellu ci profilage bi jëkk (at, soxla...)" : "Reprendre le profilage initial (âge, besoins...)"} onPress={handleRedoOnboarding} />
+            <LinkRow label={wo ? "Soppi sama profil" : "Modifier mon profil"} sub={wo ? "Tur, mbir, wér-gu-yaram" : "Nom, situation, santé"} onPress={() => router.push('/edit-profile')} />
+            <LinkRow label={wo ? "Tur bu nëbbu ci mbootaay mi" : "Pseudonyme communauté"} sub={wo ? "Tur wi ñuy gis ci « Espace discussion »" : "Le nom affiché dans l'Espace discussion"} onPress={() => router.push('/login')} />
+            <LinkRow label={wo ? "Sama dund" : "Mon contexte de vie"} sub={wo ? "Dund, jàng ak sutura" : "Vie, apprentissage et confidentialité"} onPress={() => router.push('/mon-contexte' as never)} />
+            <LinkRow label={wo ? "Defaraat dalal bi (onboarding)" : "Refaire l'onboarding"} sub={wo ? "Tàmbaliwaat laaj yu njëkk yi (at, aajo...)" : "Reprendre le profilage initial (âge, besoins...)"} onPress={handleRedoOnboarding} />
           </Section>
 
-          <Section title={wo ? "Sama jataay" : "Mes contenus"} icon="heart" color={C.terracotta}>
+          <Section title={wo ? "Li ma denc" : "Mes contenus"} icon="heart" color={C.terracotta}>
             {favoriteArticles.length === 0 ? (
-              <Text style={styles.bodyText}>{wo ? "Amul benn xibaar bu bëgg fii — bësal xol bi ci benn xibaar ngir denc ko fi." : "Aucun article favori pour l’instant — appuie sur le cœur d’un article pour le garder ici."}</Text>
+              <Text style={styles.bodyText}>{wo ? "Dencagulo benn article : bësal xol bi ci ab article ngir denc ko fii." : "Aucun article favori pour l’instant — appuie sur le cœur d’un article pour le garder ici."}</Text>
             ) : (
               favoriteArticles.map((article) => (
                 <LinkRow
@@ -221,41 +221,41 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
                 />
               ))
             )}
-            <LinkRow label={wo ? "Sama fiches yu woyof" : "Mes fiches synthétiques"} sub={wo ? "Ngir séddoo walla print" : "À partager ou imprimer"} onPress={() => router.push('/mes-fiches')} />
+            <LinkRow label={wo ? "Samay fiche synthétique" : "Mes fiches synthétiques"} sub={wo ? "Ngir séddoo walla imprimer" : "À partager ou imprimer"} onPress={() => router.push('/mes-fiches')} />
           </Section>
 
-          <Section title={wo ? "Sama yoon wér-gu-yaram" : "Mon chemin santé"} icon="target" color={C.copper}>
+          <Section title={wo ? "Sama yoonu wér-gu-yaram" : "Mon chemin santé"} icon="target" color={C.copper}>
             <GoalPicker wo={wo} />
-            <LinkRow label={wo ? "Sama jubluwaay" : "Mes objectifs santé"} sub={wo ? "Jubluwaay yu ndaw te yomb" : "Des buts simples, pas à pas"} onPress={() => router.push('/objectifs' as never)} />
-            <LinkRow label={wo ? "Sama jubluwaay wér-gu-yaram" : "Mon orientation santé"} sub={wo ? "Xayma bu jubluji" : "Évaluation adaptée"} onPress={() => router.push('/orientation')} />
-            <LinkRow label={wo ? "Sama njàng" : "Mon apprentissage"} sub={wo ? "Li nga jàng ak li nga xam" : "Ce que j'ai lu et appris"} onPress={() => router.push('/apprentissage' as never)} />
-            <LinkRow label={wo ? "Sama mbooloo mu ma wóolu" : "Mon réseau de confiance"} sub={wo ? "Ba 3 nit yu ma wóolu" : "Jusqu'à 3 proches choisis"} onPress={() => router.push('/reseau-confiance' as never)} />
+            <LinkRow label={wo ? "Samay jubluwaay ci wér-gu-yaram" : "Mes objectifs santé"} sub={wo ? "Jubluwaay yu yomb, ndànk-ndànk" : "Des buts simples, pas à pas"} onPress={() => router.push('/objectifs' as never)} />
+            <LinkRow label={wo ? "Sama jubbal ci wér-gu-yaram" : "Mon orientation santé"} sub={wo ? "Xayma bu dëppoo ak yaw" : "Évaluation adaptée"} onPress={() => router.push('/orientation')} />
+            <LinkRow label={wo ? "Sama njàng" : "Mon apprentissage"} sub={wo ? "Li ma jàng ak li ma xam" : "Ce que j'ai lu et appris"} onPress={() => router.push('/apprentissage' as never)} />
+            <LinkRow label={wo ? "Ñi ma wóolu" : "Mon réseau de confiance"} sub={wo ? "Ba 3 nit yu la jege yu nga tànn" : "Jusqu'à 3 proches choisis"} onPress={() => router.push('/reseau-confiance' as never)} />
           </Section>
 
           <Section title={wo ? "Sama consultation" : "Ma consultation"} icon="clipboard" color={C.deepGreen}>
-            <LinkRow label={wo ? "Waajal, wax, bind" : "Préparer, débloquer, noter"} sub={wo ? "Balaa, bu ma demul ak ginnaaw consultation" : "Avant, si je n'y suis pas allée, et après"} onPress={() => router.push('/ma-consultation' as never)} />
+            <LinkRow label={wo ? "Waajal, wax li ma tere, bind" : "Préparer, débloquer, noter"} sub={wo ? "Laata, bu ma demul, ak ginnaaw" : "Avant, si je n'y suis pas allée, et après"} onPress={() => router.push('/ma-consultation' as never)} />
           </Section>
 
-          <Section title={wo ? "Sama istwaar" : "Mon historique"} icon="clock" color={C.copper}>
+          <Section title={wo ? "Li weesu" : "Mon historique"} icon="clock" color={C.copper}>
             <OrientationHistory maxItems={5} />
           </Section>
 
           <Pressable onPress={() => router.push('/parametres' as never)} style={styles.settingsLink} accessibilityRole="button">
             <Text style={styles.settingsLinkText}>
-              {wo ? "Code, sauvegarde, yoon, jokkoo, far sama xibaar" : "Code, sauvegarde, légal, contact, effacer mes données"}
+              {wo ? "Code, denc, yoon, jokkoo, far samay xibaar" : "Code, sauvegarde, légal, contact, effacer mes données"}
             </Text>
             <Text style={styles.settingsLinkAction}>{wo ? "Paramètres ›" : "Paramètres ›"}</Text>
           </Pressable>
 
           <View style={styles.footerNote}>
             <Feather name="lock" size={10} color={`${C.cocoa}66`} />
-            <Text style={styles.footerText}>{wo ? "Say xibaar duñu génn ci appareil bi." : "Tes données ne quittent jamais cet appareil."}</Text>
+            <Text style={styles.footerText}>{wo ? "Say xibaar duñu génn mukk ci telefon bii." : "Tes données ne quittent jamais cet appareil."}</Text>
           </View>
         </ScrollView>
         ) : (
         <ScrollView key={tab} {...scrollProps} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
           <Section title={wo ? "Sama journal" : "Journal personnel"} icon="edit-3" color={C.terracotta}>
-            <Text style={styles.bodyText}>{modeDiscret ? "██████ ██████████ ████..." : (wo ? "Tey mangi gëna dégglu sama yaram." : "Aujourd'hui, je me sens plus à l'écoute de mon corps.")}</Text>
+            <Text style={styles.bodyText}>{modeDiscret ? "██████ ██████████ ████..." : (wo ? "Tey, maa ngi gën a déglu sama yaram." : "Aujourd'hui, je me sens plus à l'écoute de mon corps.")}</Text>
             <Pressable onPress={() => router.push('/journal')} style={styles.primaryAction}>
               <Feather name="edit-3" size={14} color={C.beige} />
               <Text style={styles.primaryActionText}>{wo ? "Bind tey" : "Écrire aujourd'hui"}</Text>
@@ -270,7 +270,7 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
               <Pressable
                 onPress={() => {
                   if (educatifTrack.status !== "disponible") {
-                    notify("SaxalWér", wo ? "Piste bii dina ñëw léegi." : "Cette piste arrive bientôt.");
+                    notify("SaxalWér", wo ? "Lii dina ñëw ci lu yàggul." : "Cette piste arrive bientôt.");
                     return;
                   }
                   setAudioEdu((v) => !v);
@@ -279,7 +279,7 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
                 accessibilityRole="button"
                 accessibilityLabel={
                   educatifTrack.status !== "disponible"
-                    ? (wo ? "Mu ngi ñëw" : "Bientôt disponible")
+                    ? (wo ? "Dina ñëw ci lu yàggul" : "Bientôt disponible")
                     : audioEdu
                       ? (wo ? "Taxaw" : "Mettre en pause")
                       : (wo ? "Déglu" : "Écouter")
@@ -289,15 +289,15 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
               </Pressable>
               <Text style={styles.audioHint}>
                 {educatifTrack.status !== "disponible"
-                  ? (wo ? "Mu ngi ñëw" : "Bientôt disponible")
+                  ? (wo ? "Dina ñëw ci lu yàggul" : "Bientôt disponible")
                   : audioEdu
-                    ? (wo ? "Mu ngi tëj" : "Lecture en cours")
+                    ? (wo ? "Mu ngi jàng" : "Lecture en cours")
                     : (wo ? "Bësal ngir déglu" : "Appuie pour écouter")}
               </Text>
             </View>
           </Section>
 
-          <Section title={wo ? "Audio noflaay" : "Audio apaisement"} icon="wind" color={C.green2}>
+          <Section title={wo ? "Kàddu ngir dalal xel" : "Audio apaisement"} icon="wind" color={C.green2}>
             <Text style={styles.bodyText}>
               {(wo ? apaisementTrack.titleWo || apaisementTrack.title : apaisementTrack.title)} - {formatAudioDuration(apaisementTrack.durationTarget)}
             </Text>
@@ -305,7 +305,7 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
               <Pressable
                 onPress={() => {
                   if (apaisementTrack.status !== "disponible") {
-                    notify("SaxalWér", wo ? "Piste bii dina ñëw léegi." : "Cette piste arrive bientôt.");
+                    notify("SaxalWér", wo ? "Lii dina ñëw ci lu yàggul." : "Cette piste arrive bientôt.");
                     return;
                   }
                   setAudioCalm((v) => !v);
@@ -314,7 +314,7 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
                 accessibilityRole="button"
                 accessibilityLabel={
                   apaisementTrack.status !== "disponible"
-                    ? (wo ? "Mu ngi ñëw" : "Bientôt disponible")
+                    ? (wo ? "Dina ñëw ci lu yàggul" : "Bientôt disponible")
                     : audioCalm
                       ? (wo ? "Taxaw" : "Mettre en pause")
                       : (wo ? "Déglu" : "Écouter")
@@ -324,22 +324,22 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
               </Pressable>
               <Text style={styles.audioHint}>
                 {apaisementTrack.status !== "disponible"
-                  ? (wo ? "Mu ngi ñëw" : "Bientôt disponible")
+                  ? (wo ? "Dina ñëw ci lu yàggul" : "Bientôt disponible")
                   : audioCalm
-                    ? (wo ? "Noflaay bi dafa dox" : "Apaisement actif")
-                    : (wo ? "Tàmbali ambiance bi" : "Démarrer l'ambiance")}
+                    ? (wo ? "Noflaay bi ubbi na" : "Apaisement actif")
+                    : (wo ? "Tàmbali woy bi" : "Démarrer l'ambiance")}
               </Text>
             </View>
           </Section>
 
           {/* Les témoignages réels (une fois recueillis) sont dans l'Espace de discussion. */}
-          <Section title={wo ? "Yaw kese du" : "Tu n'es pas seule"} icon="users" color={C.green2}>
-            <LinkRow label={wo ? "Ndax maa ko am rekk ?" : "Suis-je seule ?"} sub={wo ? "Li jigéen yu bare di dund te duñu ko wax" : "Ce que beaucoup vivent sans le dire"} onPress={() => router.push('/pas-seule' as never)} />
+          <Section title={wo ? "Yaw kese nekkoo ci" : "Tu n'es pas seule"} icon="users" color={C.green2}>
+            <LinkRow label={wo ? "Ndax man kese laa ko am ?" : "Suis-je seule ?"} sub={wo ? "Li jigéen ñu bari di dund te duñu ko wax" : "Ce que beaucoup vivent sans le dire"} onPress={() => router.push('/pas-seule' as never)} />
           </Section>
 
           <View style={styles.footerNote}>
             <Feather name="lock" size={10} color={`${C.cocoa}66`} />
-            <Text style={styles.footerText}>{wo ? "Say xibaar duñu génn ci appareil bi." : "Tes données ne quittent jamais cet appareil."}</Text>
+            <Text style={styles.footerText}>{wo ? "Say xibaar duñu génn mukk ci telefon bii." : "Tes données ne quittent jamais cet appareil."}</Text>
           </View>
         </ScrollView>
         )}
