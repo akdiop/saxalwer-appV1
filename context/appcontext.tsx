@@ -24,6 +24,7 @@ import { HEALTH_GOALS_KEY } from '@/utils/healthGoals';
 import { TRUSTED_CONTACTS_KEY } from '@/utils/trustedContacts';
 import { POLICY_CONSENT_KEY } from '@/utils/policyConsent';
 import { deleteAllVoiceNotes } from '@/utils/voiceNotes';
+import { clearDeclaredCommunityAge } from '@/utils/communityDeclaredAge';
 import * as ExpoCrypto from 'expo-crypto';
 import type { SoftChoice } from '@/utils/softWords';
 import type { ConversationRegister } from '../supabase/functions/_shared/conversationRegister';
@@ -1664,7 +1665,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 	};
 
 	// Renvoie false si une clé du stockage sécurisé n'a pas pu être effacée
-	// (trousseau indisponible) : le reste de l'effacement est mené quand même.
+	// (trousseau indisponible) : le reste de l'effacement est mené quand même,
+	// mais l'app reste verrouillée (rien n'est déverrouillé ni marqué sans code).
 	const resetAppState = React.useCallback(async () => {
 		let complete = true;
 		const removeSecure = async (key: string) => {
@@ -1696,9 +1698,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		await removeSecure(APP_LOCK_CODE_KEY);
 		await removeSecure(APP_LOCK_ATTEMPTS_KEY);
 		await removeSecure(SENSITIVE_STORAGE_KEY);
-		// Plus de code : un trousseau illisible au prochain démarrage n'a plus
-		// rien à protéger.
-		await writeLockExistsFlag(false);
 		// Historique d'actions, questions, symptômes déclarés et file de
 		// suggestions vivent dans le stockage sécurisé (trousseau natif), que
 		// multiRemove ci-dessus n'atteint pas.
@@ -1739,19 +1738,28 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		// aussi une trace personnelle : sans ce removeItem, "Effacer mes
 		// données" laissait les échanges du chat intacts.
 		await removeSecure(CHAT_HISTORY_KEY);
+		clearDeclaredCommunityAge();
+		setState(defaultState);
+		legacyBlobSensitiveRef.current = {};
+		if (!complete) {
+			// Des données protégées (code, historique, notes...) sont peut-être
+			// encore dans le trousseau et redeviendraient lisibles plus tard :
+			// on ne déverrouille rien, le verrou et le drapeau restent en place
+			// et l'appelant signale l'échec pour qu'on puisse réessayer.
+			return false;
+		}
+		// Plus de code : un trousseau illisible au prochain démarrage n'a plus
+		// rien à protéger.
+		await writeLockExistsFlag(false);
 		setAppLockCodeState(null);
 		setAppLockUnreadable(false);
 		setLockAttempts(NO_ATTEMPTS);
 		setIsAppLocked(false);
-		setState(defaultState);
 		// Effacement voulu : les nouvelles données peuvent de nouveau être
 		// enregistrées (même rendu que defaultState, donc rien d'ancien n'est réécrit).
-		legacyBlobSensitiveRef.current = {};
 		setSensitiveLoad('ready');
-		setAppLockCodeState(null);
-		setIsAppLocked(false);
 		setAppLockReady(true);
-		return complete;
+		return true;
 	}, []);
 
 	// Fusionne les champs autorisés par parseBackupPayload dans l'état courant,

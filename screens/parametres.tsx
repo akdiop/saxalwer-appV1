@@ -148,7 +148,19 @@ export default function ParametresScreen() {
     if (!confirmed) return;
     // Vide aussi l'état en mémoire du suivi d'actions, pas seulement le stockage.
     clearHistory();
-    await resetAppState();
+    const complete = await resetAppState();
+    if (!complete) {
+      // Une partie des données protégées n'a pas pu être effacée : on le dit
+      // au lieu de laisser croire que tout est parti.
+      notify(
+        wo ? 'Faraguñu lépp' : "L'effacement n'est pas complet",
+        wo
+          ? // Wolof à valider.
+            'Am na xibaar yu desee ci telefon bi. Jéemaatal ci kanam.'
+          : 'Certaines données sont encore sur ce téléphone. Réessaie dans un instant.'
+      );
+      return;
+    }
     router.replace('/welcome' as never);
   };
 
