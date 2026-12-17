@@ -137,6 +137,25 @@ describe('code illisible : sortie de secours', () => {
     act(() => renderer.unmount());
   });
 
+  it('effacement incomplet : reste sur l’écran verrouillé et le signale', async () => {
+    mockApp.resetAppState.mockImplementationOnce(async () => false);
+    const renderer = await render();
+    for (let i = 0; i < WIPE_OFFER_AFTER_FAILURES; i += 1) {
+      await press(buttonByLabel(renderer, 'Réessayer'));
+    }
+    await press(buttonByLabel(renderer, WIPE_LABEL));
+    await press(buttonByLabel(renderer, 'Oui, effacer mes données'));
+    await press(buttonByLabel(renderer, 'Effacer définitivement'));
+    expect(mockApp.resetAppState).toHaveBeenCalledTimes(1);
+    const texts = renderer.root
+      .findAll((node) => (node as unknown as { type: unknown }).type === Text)
+      .map((node) => String(node.props.children));
+    expect(texts).toContain("L'effacement n'a pas abouti. Réessaie.");
+    // Toujours à l'étape finale : on peut relancer l'effacement.
+    expect(hasButton(renderer, 'Effacer définitivement')).toBe(true);
+    act(() => renderer.unmount());
+  });
+
   it('« Annuler » revient à l’écran verrouillé sans rien effacer', async () => {
     const renderer = await render();
     for (let i = 0; i < WIPE_OFFER_AFTER_FAILURES; i += 1) {

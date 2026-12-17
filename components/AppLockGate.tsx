@@ -163,7 +163,12 @@ export default function AppLockGate({ children }: { children: React.ReactNode })
       setError('');
       try {
         clearHistory();
-        await resetAppState();
+        const complete = await resetAppState();
+        if (!complete) {
+          // Trousseau encore indisponible : des données protégées restent.
+          // L'app reste verrouillée sur cet écran, avec un nouvel essai.
+          throw new Error('Secure storage erase incomplete');
+        }
         setWipeStep('idle');
         setFailedRetries(0);
       } catch (wipeError) {

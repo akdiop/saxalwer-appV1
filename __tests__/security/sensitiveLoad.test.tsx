@@ -320,7 +320,7 @@ describe('drapeau « un code existe » et trousseau illisible', () => {
     act(() => renderer.unmount());
   });
 
-  it('effacement complet : code supprimé, drapeau false, app ouverte', async () => {
+  it('effacement incomplet (trousseau illisible) : l’app reste verrouillée', async () => {
     await AsyncStorage.setItem(LOCK_FLAG_KEY, 'true');
     await secureStorage.setItem(LOCK_KEY, FAKE_HASH());
     mockKeychain.failReadsFor = LOCK_KEY;
@@ -330,6 +330,24 @@ describe('drapeau « un code existe » et trousseau illisible', () => {
     await act(async () => {
       // Trousseau illisible : effacement mené malgré tout, signalé incomplet.
       await expect(ctx?.resetAppState()).resolves.toBe(false);
+    });
+    // Des données protégées peuvent rester : rien n'est déverrouillé.
+    expect(await AsyncStorage.getItem(LOCK_FLAG_KEY)).toBe('true');
+    expect(ctx?.appLockUnreadable).toBe(true);
+    expect(ctx?.isAppLocked).toBe(true);
+    act(() => renderer.unmount());
+  });
+
+  it('effacement complet une fois le trousseau revenu : code supprimé, drapeau false, app ouverte', async () => {
+    await AsyncStorage.setItem(LOCK_FLAG_KEY, 'true');
+    await secureStorage.setItem(LOCK_KEY, FAKE_HASH());
+    mockKeychain.failReadsFor = LOCK_KEY;
+
+    const renderer = await renderApp();
+    expect(ctx?.isAppLocked).toBe(true);
+    mockKeychain.failReadsFor = null;
+    await act(async () => {
+      await expect(ctx?.resetAppState()).resolves.toBe(true);
     });
     expect(await AsyncStorage.getItem(LOCK_FLAG_KEY)).toBe('false');
     expect(ctx?.appLockUnreadable).toBe(false);

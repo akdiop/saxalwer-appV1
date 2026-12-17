@@ -1,8 +1,13 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 
 import { useApp } from '../context/appcontext';
 import { CommunityAccess, communityAudienceForAge } from '../data/community';
 import { syncCommunityAudience } from '../utils/communityApi';
+import {
+  getDeclaredCommunityAge,
+  setDeclaredCommunityAge,
+  subscribeDeclaredCommunityAge,
+} from '../utils/communityDeclaredAge';
 
 /** Tranches proposées à l'entrée de la communauté quand l'âge est inconnu. */
 export type DeclarableAgeRange = '15-17' | '18-24';
@@ -16,7 +21,9 @@ export type DeclarableAgeRange = '15-17' | '18-24';
  * `declareAge` : choix fait à l'entrée de la communauté quand l'appareil ne
  * connaît aucune tranche ; envoyé au serveur (POST /community/age). Le choix
  * « 18 ans ou plus » est enregistré comme '18-24', la plus jeune tranche
- * adulte. La tranche générale de l'application n'est pas modifiée.
+ * adulte. La tranche générale de l'application n'est pas modifiée. Le
+ * choix est partagé entre les écrans (liste des salons, salon ouvert), même
+ * hors connexion.
  */
 export function useCommunityAudience(): {
   audience: CommunityAccess;
@@ -25,12 +32,19 @@ export function useCommunityAudience(): {
   const { personalization, selectedAge, isOffline } = useApp();
   const ageRange = personalization?.ageRange ?? selectedAge ?? null;
   const localAudience = communityAudienceForAge(ageRange);
-  const [declaredAudience, setDeclaredAudience] = useState<CommunityAccess | null>(null);
+  const declaredAge = useSyncExternalStore(
+    subscribeDeclaredCommunityAge,
+    getDeclaredCommunityAge,
+    getDeclaredCommunityAge
+  );
+  const declaredAudience = declaredAge ? communityAudienceForAge(declaredAge) : null;
   const [serverAudience, setServerAudience] = useState<CommunityAccess | null>(null);
 
   useEffect(() => {
     let active = true;
-    syncCommunityAudience(ageRange, { offline: isOffline })
+    // Sans tranche dans le profil, la déclaration faite à l'entrée de la
+    // communauté est envoyée au serveur.
+    syncCommunityAudience(ageRange ?? declaredAge, { offline: isOffline })
       .then((audience) => {
         if (active) {
           setServerAudience(audience);
@@ -40,15 +54,12 @@ export function useCommunityAudience(): {
     return () => {
       active = false;
     };
-  }, [ageRange, isOffline]);
+  }, [ageRange, declaredAge, isOffline]);
 
-  const declareAge = useCallback(
-    async (range: DeclarableAgeRange) => {
-      setDeclaredAudience(communityAudienceForAge(range));
-      setServerAudience(await syncCommunityAudience(range, { offline: isOffline }));
-    },
-    [isOffline]
-  );
+  const declareAge = useCallback(async (range: DeclarableAgeRange) => {
+    // Le changement relance la synchronisation ci-dessus dans chaque écran.
+    setDeclaredCommunityAge(range);
+  }, []);
 
   const sources = [localAudience, declaredAudience, serverAudience];
   let audience: CommunityAccess = 'none';
