@@ -43,7 +43,7 @@ Les numéros non confirmés par une source officielle ne sont pas repris (voir l
 - « Suis-je seule ? » : expériences souvent tues, sans statistiques non sourcées.
 - Mon apprentissage : articles lus, fiches, quiz et mots appris.
 
-### S’orienter et se soigner
+### S’orienter et se soigner 
 - Orientation santé non diagnostique et orientation sensible (tabous, normes sociales, contraintes d’accès aux soins).
 - Mon prochain pas, niveau d’attention, historique d’orientation.
 - Préparer ma consultation et mes questions (fiche PDF partageable).
