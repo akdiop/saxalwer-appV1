@@ -96,6 +96,9 @@ const TEXT = {
       'Tu peux continuer à utiliser le reste de SaxalWér : les fiches santé et l’assistante. En cas de danger, appelle le 1515 (gratuit).',
     bannedTitle: 'Accès suspendu',
     bannedDesc: 'L’accès aux salons a été suspendu pour ce compte par la modération.',
+    lockedTitle: 'Salons fermés sur ce compte',
+    lockedDesc:
+      'Ce compte avait d’abord indiqué 18 ans ou plus. Pour protéger les plus jeunes, il ne peut pas passer aux salons 15-17 ans. Si tu t’es trompée, tu peux repartir de zéro : Paramètres, « Effacer toutes mes données » (tout sera effacé de ce téléphone), puis indique ton âge à nouveau.',
     moderationLinkTitle: 'Modération des salons',
     moderationLinkDesc: 'Messages en attente de validation.',
     openRoom: 'Ouvrir',
@@ -167,6 +170,10 @@ const TEXT = {
       'Mën nga jëfandikoo li des ci SaxalWér : xibaar yi ci wér-gi-yaramu ak ndimbal li. Su am musiba, wootal 1515 (amul fey).',
     bannedTitle: 'Dugg gi dakk na',
     bannedDesc: 'Ñiy saytu dakkal nañu dugg ci salon yi ci kont bii.',
+    // Wolof à valider.
+    lockedTitle: 'Salon yi tëju nañu ci kont bii',
+    lockedDesc:
+      'Kont bii wax na ci njëlbéen ne am na 18 at walla lu ko ëpp. Ngir aar ndaw ñi, mënul dugg ci salon yu 15 ba 17 at. Soo juumee, mën nga tàmbaliwaat : Paramètres, « Far sama xibaar yépp » (lépp dina far ci telefon bii), te nga waxaat sa at.',
     moderationLinkTitle: 'Saytu salon yi',
     moderationLinkDesc: 'Bataaxal yu ngi xaar ñu leen nangu.',
     openRoom: 'Ubbi',
@@ -380,7 +387,7 @@ export default function CommunityRoomsScreen() {
       'people-outline'
     );
 
-    if (audience === 'none' || audience === 'banned') {
+    if (audience === 'none' || audience === 'banned' || audience === 'locked') {
       // Aucun salon accessible : aucune suggestion.
       return [];
     }
@@ -489,7 +496,7 @@ export default function CommunityRoomsScreen() {
             </Pressable>
           ) : null}
 
-          {needsAgeConfirmation && audience !== 'banned' ? (
+          {needsAgeConfirmation && audience !== 'banned' && audience !== 'locked' ? (
             <View style={styles.featurePanel} accessibilityRole="summary">
               <Text style={styles.featureTitle} accessibilityRole="header">{copy.ageGateTitle}</Text>
               <Text style={styles.featureDesc}>{copy.ageGateDesc}</Text>
@@ -520,7 +527,7 @@ export default function CommunityRoomsScreen() {
             </View>
           ) : null}
 
-          {underMinimumAge && audience !== 'banned' ? (
+          {underMinimumAge && audience !== 'banned' && audience !== 'locked' ? (
             <NoticeCard
               title={copy.under15Title}
               description={copy.under15Desc}
@@ -536,6 +543,16 @@ export default function CommunityRoomsScreen() {
               description={copy.teenRedirectDesc}
               iconName="shield-checkmark-outline"
               accentColor={COMMUNITY_COLORS.deepGreen}
+              style={styles.syncNotice}
+            />
+          ) : null}
+
+          {audience === 'locked' ? (
+            <NoticeCard
+              title={copy.lockedTitle}
+              description={copy.lockedDesc}
+              iconName="lock-closed-outline"
+              accentColor={COMMUNITY_COLORS.terracotta}
               style={styles.syncNotice}
             />
           ) : null}

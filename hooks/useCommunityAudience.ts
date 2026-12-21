@@ -17,7 +17,8 @@ export type DeclarableAgeRange = DeclaredCommunityAge;
 
 /**
  * Accès aux salons : 'teen' (15-17 ans), 'adult', 'none' (âge non confirmé,
- * ou moins de 15 ans : aucun salon) ou 'banned'.
+ * ou moins de 15 ans : aucun salon), 'banned' ou 'locked' (compte enregistré
+ * adulte qui demande ensuite les salons 15-17 ans : aucun salon).
  *
  * L'âge est TOUJOURS confirmé à la première entrée dans la communauté, même
  * si le profil contient déjà une tranche : tant que la question n'a pas de
@@ -88,8 +89,10 @@ export function useCommunityAudience(): {
   const needsAgeConfirmation = loaded && declaredAge === null;
 
   let audience: CommunityAccess = 'none';
-  if (serverAudience === 'banned') {
-    audience = 'banned';
+  if (serverAudience === 'banned' || serverAudience === 'locked') {
+    // Le serveur fait foi : compte banni, ou enregistré adulte puis déclaré
+    // 15-17 ans (verrou de prudence, aucun salon).
+    audience = serverAudience;
   } else if (declaredAge === null || underMinimumAge) {
     audience = 'none';
   } else if (

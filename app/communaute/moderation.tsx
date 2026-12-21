@@ -41,6 +41,8 @@ const TEXT = {
     reject: 'Refuser',
     ban: 'Bannir',
     reasonTeen: 'Salon ados',
+    reasonGrooming:
+      'Signal à vérifier : demande d’âge, d’école, de photo, de secret, de cadeau ou de contact ailleurs. Voir la fiche de repérage.',
     reasonContact: 'Contact ou rencontre détecté',
     reasonReports: 'Signalé',
     anonymous: 'Anonyme',
@@ -65,6 +67,8 @@ const TEXT = {
     reject: 'Bañ',
     ban: 'Dàq',
     reasonTeen: 'Salon ndaw ñi',
+    // Wolof à valider.
+    reasonGrooming: 'Seetal bu baax : laaj at, daara, nataal, sutura, may walla jokkoo feneen.',
     reasonContact: 'Jokkoo walla daje lañu gis',
     reasonReports: 'Yégal nañu ko',
     anonymous: 'Anonyme',
@@ -143,6 +147,7 @@ export default function CommunityModerationScreen() {
   };
 
   const reasonLabel = (reason: string | null) => {
+    if (reason === 'grooming') return copy.reasonGrooming;
     if (reason === 'teen_review') return copy.reasonTeen;
     if (reason === 'contact') return copy.reasonContact;
     if (reason === 'reports') return copy.reasonReports;
@@ -177,7 +182,8 @@ export default function CommunityModerationScreen() {
                 {item.isAnonymous ? ` · ${copy.anonymous}` : ''}
               </Text>
               {label ? (
-                <Text style={styles.reason}>
+                <Text style={[styles.reason, item.reason === 'grooming' && styles.reasonAlert]}>
+                  {item.reason === 'grooming' ? '⚠ ' : ''}
                   {label}
                   {item.reportCount > 0 ? ` · ${item.reportCount} ${copy.reports}` : ''}
                 </Text>
@@ -303,6 +309,11 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '600',
     color: COMMUNITY_COLORS.copper,
+  },
+  reasonAlert: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: COMMUNITY_COLORS.terracotta,
   },
   body: {
     fontSize: 15,

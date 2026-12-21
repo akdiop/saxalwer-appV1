@@ -22,6 +22,7 @@ Les textes ci-dessous ont été écrits ou corrigés sans relecture native. Le f
 | W11 | `app/communaute/index.tsx`, `app/communaute/[roomId].tsx`, `app/communaute/moderation.tsx` | « En attente de validation », Signaler, modération, choix de la tranche d'âge | |
 | W12 | `components/AppLockGate.tsx`, `context/appcontext.tsx` | Écran de verrou illisible, « Réessayer », avertissement de données illisibles | |
 | W13 | `screens/tracker.tsx`, `screens/home-main.tsx`, `components/MonEspace.tsx` | Libellés d'accessibilité (lecteur d'écran) | |
+| W14 | `app/communaute/index.tsx` (`lockedTitle`, `lockedDesc`), `app/communaute/moderation.tsx` (`reasonGrooming`) | Compte fermé aux salons après s'être déclaré adulte ; alerte « signal à vérifier » pour les modératrices | |
 
 Pour retrouver tous les textes signalés : `grep -rn "à valider" app components screens data constants utils hooks context`.
 
@@ -46,3 +47,11 @@ Pour retrouver tous les textes signalés : `grep -rn "à valider" app components
 | J1 | Âge minimum de 15 ans dans les CGU et la politique de confidentialité ; la même modification est à faire sur le site public (dépôt `saxalwer-site-vercel`) | |
 | J2 | Modération avant publication : information des utilisatrices, durée de conservation des messages refusés et des signalements | |
 | J3 | Recrutement de testeuses de 13 à 17 ans (listes Airtable et Brevo) : incohérent avec l'âge minimum de 15 ans | |
+
+## 4. Protection de l'enfance, par une professionnelle (par exemple Centre Ginddi / Allô 116)
+
+| # | Sujet | Décision |
+|---|---|---|
+| P1 | `docs/moderation/fiche-reperage-mineures.md` : signes d'alerte, conduite à tenir, numéros utiles | |
+| P2 | Liste des signaux repérés automatiquement (`supabase/functions/_shared/groomingFilter.ts`) : à compléter, notamment en wolof avec une locutrice | |
+| P3 | Compte déclaré adulte puis 15-17 ans : fermé à tous les salons, seule issue « Effacer toutes mes données ». À confirmer | |

@@ -350,8 +350,8 @@ export const syncCommunityAudience = async (
 
     if (response.ok) {
       const data = (await response.json()) as { audience?: string };
-      if (data.audience === 'banned') {
-        return 'banned';
+      if (data.audience === 'banned' || data.audience === 'locked') {
+        return data.audience;
       }
       if (data.audience === 'teen' || localAudience === 'teen') {
         return 'teen';
@@ -582,7 +582,11 @@ export const getCommunitySession = async (): Promise<{
     const data = (await response.json()) as { audience?: string; isModerator?: boolean };
     return {
       audience:
-        data.audience === 'adult' || data.audience === 'teen' || data.audience === 'none' || data.audience === 'banned'
+        data.audience === 'adult' ||
+        data.audience === 'teen' ||
+        data.audience === 'none' ||
+        data.audience === 'banned' ||
+        data.audience === 'locked'
           ? data.audience
           : null,
       isModerator: data.isModerator === true,
