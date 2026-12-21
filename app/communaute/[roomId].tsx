@@ -244,8 +244,15 @@ export default function CommunityRoomScreen() {
   // Cloisonnement par âge (également appliqué par le serveur) : une 15-17 ans
   // n'ouvre que les salons ados, une adulte que les autres ; âge non déclaré
   // ou compte banni : aucun salon (écran « salon réservé »).
-  const { audience } = useCommunityAudience();
+  const { audience, needsAgeConfirmation } = useCommunityAudience();
   const roomAllowed = room ? isRoomAllowed(room.id, audience) : false;
+  // Lien direct vers un salon sans confirmation d'âge : retour à l'entrée
+  // de la communauté, où la question est posée.
+  useEffect(() => {
+    if (needsAgeConfirmation) {
+      router.replace('/communaute' as never);
+    }
+  }, [needsAgeConfirmation, router]);
 
   const [messages, setMessages] = useState<CommunityMessage[]>([]);
   const [newMessage, setNewMessage] = useState('');

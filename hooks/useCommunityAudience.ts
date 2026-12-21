@@ -4,30 +4,35 @@ import { useApp } from '../context/appcontext';
 import { CommunityAccess, communityAudienceForAge } from '../data/community';
 import { syncCommunityAudience } from '../utils/communityApi';
 import {
+  DeclaredCommunityAge,
   getDeclaredCommunityAge,
+  isDeclaredCommunityAgeLoaded,
+  loadDeclaredCommunityAge,
   setDeclaredCommunityAge,
   subscribeDeclaredCommunityAge,
 } from '../utils/communityDeclaredAge';
 
-/** Tranches proposées à l'entrée de la communauté quand l'âge est inconnu. */
-export type DeclarableAgeRange = '15-17' | '18-24';
+/** Réponses proposées à la confirmation d'âge, à la première entrée. */
+export type DeclarableAgeRange = DeclaredCommunityAge;
 
 /**
- * Accès aux salons : 'teen' (15-17 ans), 'adult', 'none' (tranche d'âge non
- * déclarée : aucun salon) ou 'banned'. Valeur locale immédiate, puis
- * confirmée par le serveur, qui reste l'autorité. Par prudence, 'teen'
- * l'emporte dès qu'une source l'indique.
+ * Accès aux salons : 'teen' (15-17 ans), 'adult', 'none' (âge non confirmé,
+ * ou moins de 15 ans : aucun salon) ou 'banned'.
  *
- * `declareAge` : choix fait à l'entrée de la communauté quand l'appareil ne
- * connaît aucune tranche ; envoyé au serveur (POST /community/age). Le choix
- * « 18 ans ou plus » est enregistré comme '18-24', la plus jeune tranche
- * adulte. La tranche générale de l'application n'est pas modifiée. Le
- * choix est partagé entre les écrans (liste des salons, salon ouvert), même
- * hors connexion.
+ * L'âge est TOUJOURS confirmé à la première entrée dans la communauté, même
+ * si le profil contient déjà une tranche : tant que la question n'a pas de
+ * réponse, aucun salon (audience 'none', `needsAgeConfirmation` vrai). Une
+ * réponse « 15-17 ans » renvoie vers les salons ados ; « moins de 15 ans »
+ * ferme la communauté (`underMinimumAge`). Par prudence, 'teen' l'emporte
+ * dès qu'une source l'indique (profil, réponse, serveur), et le serveur
+ * reste l'autorité.
  */
 export function useCommunityAudience(): {
   audience: CommunityAccess;
   declareAge: (ageRange: DeclarableAgeRange) => Promise<void>;
+  needsAgeConfirmation: boolean;
+  underMinimumAge: boolean;
+  declaredAge: DeclaredCommunityAge | null;
 } {
   const { personalization, selectedAge, isOffline } = useApp();
   const ageRange = personalization?.ageRange ?? selectedAge ?? null;
@@ -37,14 +42,32 @@ export function useCommunityAudience(): {
     getDeclaredCommunityAge,
     getDeclaredCommunityAge
   );
-  const declaredAudience = declaredAge ? communityAudienceForAge(declaredAge) : null;
+  const loaded = useSyncExternalStore(
+    subscribeDeclaredCommunityAge,
+    isDeclaredCommunityAgeLoaded,
+    isDeclaredCommunityAgeLoaded
+  );
   const [serverAudience, setServerAudience] = useState<CommunityAccess | null>(null);
 
   useEffect(() => {
+    loadDeclaredCommunityAge();
+  }, []);
+
+  // Tranche envoyée au serveur : 15-17 dès que le profil ou la réponse
+  // l'indique (le serveur verrouille alors le compte en ados) ; sinon la
+  // tranche du profil, ou la réponse « 18 ans ou plus ». Moins de 15 ans ou
+  // pas encore de réponse : rien n'est envoyé.
+  const confirmedAdult = declaredAge === '18-24';
+  const rangeToSync =
+    declaredAge === '15-17' || ageRange === '15-17'
+      ? '15-17'
+      : confirmedAdult
+        ? (ageRange ?? '18-24')
+        : null;
+
+  useEffect(() => {
     let active = true;
-    // Sans tranche dans le profil, la déclaration faite à l'entrée de la
-    // communauté est envoyée au serveur.
-    syncCommunityAudience(ageRange ?? declaredAge, { offline: isOffline })
+    syncCommunityAudience(rangeToSync, { offline: isOffline })
       .then((audience) => {
         if (active) {
           setServerAudience(audience);
@@ -54,22 +77,30 @@ export function useCommunityAudience(): {
     return () => {
       active = false;
     };
-  }, [ageRange, declaredAge, isOffline]);
+  }, [rangeToSync, isOffline]);
 
   const declareAge = useCallback(async (range: DeclarableAgeRange) => {
     // Le changement relance la synchronisation ci-dessus dans chaque écran.
     setDeclaredCommunityAge(range);
   }, []);
 
-  const sources = [localAudience, declaredAudience, serverAudience];
+  const underMinimumAge = declaredAge === 'under15';
+  const needsAgeConfirmation = loaded && declaredAge === null;
+
   let audience: CommunityAccess = 'none';
   if (serverAudience === 'banned') {
     audience = 'banned';
-  } else if (sources.includes('teen')) {
+  } else if (declaredAge === null || underMinimumAge) {
+    audience = 'none';
+  } else if (
+    declaredAge === '15-17' ||
+    localAudience === 'teen' ||
+    serverAudience === 'teen'
+  ) {
     audience = 'teen';
-  } else if (sources.includes('adult')) {
+  } else {
     audience = 'adult';
   }
 
-  return { audience, declareAge };
+  return { audience, declareAge, needsAgeConfirmation, underMinimumAge, declaredAge };
 }
