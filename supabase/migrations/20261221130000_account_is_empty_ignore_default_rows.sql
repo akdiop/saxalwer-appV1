@@ -6,6 +6,9 @@
 -- (aucune étape, aucune réponse, non terminées), même sans
 -- aucune utilisation. Elles faisaient passer 216 comptes pour « avec données ».
 -- Seules les lignes réellement remplies comptent désormais.
+-- À l'inverse, toute ligne de profiles, user_preferences, notifications,
+-- notification_preferences ou community_room_memberships suffit à rendre le
+-- compte « non vide » : on préfère ne pas purger que purger à tort.
 
 create or replace function public.account_is_empty(p_user_id uuid)
 returns boolean
@@ -61,7 +64,13 @@ as $$
     or exists (select 1 from public.quick_access_items t where t.user_id = p_user_id)
     or exists (select 1 from public.raffle_entries t where t.user_id = p_user_id)
     or exists (select 1 from public.raffle_winners t where t.user_id = p_user_id)
-    or exists (select 1 from public.user_preferences t where t.user_id = p_user_id and t.age_range is not null)
+    -- Prudence : toute ligne de profil, de préférences ou de notifications
+    -- compte comme une donnée (nom, date de naissance, santé, grossesse…).
+    or exists (select 1 from public.profiles t where t.id = p_user_id)
+    or exists (select 1 from public.user_preferences t where t.user_id = p_user_id)
+    or exists (select 1 from public.notifications t where t.user_id = p_user_id)
+    or exists (select 1 from public.notification_preferences t where t.user_id = p_user_id)
+    or exists (select 1 from public.community_room_memberships t where t.user_id = p_user_id)
   );
 $$;
 
