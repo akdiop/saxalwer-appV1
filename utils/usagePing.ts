@@ -18,6 +18,8 @@ import { Platform } from 'react-native';
 export const USAGE_DAYS_KEY = 'saxalwer_usage_days_v1';
 export const USAGE_LAST_PING_KEY = 'saxalwer_usage_last_ping_v1';
 export const USAGE_FIRST_SENT_KEY = 'saxalwer_usage_first_sent_v1';
+/** Mode test de l'équipe (utils/testMode.ts) : même clé, sans import circulaire. */
+export const TEST_MODE_KEY = 'saxalwer_test_mode_v1';
 
 export type UsagePlatform = 'web-installed' | 'web-browser' | 'ios' | 'android';
 export type UsageBucket = '1' | '2-3' | '4+';
@@ -94,6 +96,8 @@ async function runPing(options: {
 	send: (payload: { platform: UsagePlatform; first: boolean; bucket: UsageBucket }) => Promise<boolean>;
 	now?: Date;
 }): Promise<'sent' | 'skipped'> {
+	// Appareil de l'équipe en mode test : aucun signal, aucun jour noté.
+	if ((await AsyncStorage.getItem(TEST_MODE_KEY).catch(() => null)) === '1') return 'skipped';
 	const now = options.now ?? new Date();
 	const today = localDateKey(now);
 	const days = updateOpenDays(await readDays(), now);

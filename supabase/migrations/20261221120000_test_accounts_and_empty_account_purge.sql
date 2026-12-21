@@ -7,9 +7,11 @@
 -- partagées par les opérateurs mobiles et les familles : risque de mélanger
 -- les données de santé de plusieurs femmes ; donnée personnelle).
 --
--- 1. public.test_accounts : comptes marqués « appareil de test » depuis
---    l'écran caché /appareil-test (RPC set_test_account, compte courant
---    seulement). Aucune lecture client.
+-- 1. public.test_accounts : comptes de test de l'équipe (connexion e-mail +
+--    mot de passe depuis l'écran non référencé /acces-equipe). Inscrits à la
+--    main par l'équipe (éditeur SQL), jamais par l'application. Aucune
+--    lecture client ; am_i_test_account() dit seulement au compte connecté
+--    s'il en fait partie.
 -- 2. public.account_stats() : comptes réels (hors test), comptes vides,
 --    comptes actifs ; service_role seulement (éditeur SQL).
 -- 3. public.purge_empty_anonymous_accounts(p_dry_run) : supprime (via
@@ -33,27 +35,18 @@ begin
 end
 $$;
 
--- Marque (ou démarque) le compte COURANT comme appareil de test. Renvoie
--- l'état final. Aucun autre compte ne peut être visé.
-create or replace function public.set_test_account(p_on boolean default true)
+-- Vrai si le compte CONNECTÉ est un compte de test (rien sur les autres).
+drop function if exists public.set_test_account(boolean);
+create or replace function public.am_i_test_account()
 returns boolean
-language plpgsql
+language sql
+stable
 security definer
 set search_path = ''
 as $$
-declare
-  v_uid uuid := (select auth.uid());
-begin
-  if v_uid is null then
-    raise exception 'authentication required' using errcode = 'PT401';
-  end if;
-  if coalesce(p_on, true) then
-    insert into public.test_accounts (user_id) values (v_uid) on conflict (user_id) do nothing;
-    return true;
-  end if;
-  delete from public.test_accounts where user_id = v_uid;
-  return false;
-end;
+  select exists (
+    select 1 from public.test_accounts t where t.user_id = (select auth.uid())
+  );
 $$;
 
 -- Vrai si un compte n'a aucune donnée personnelle enregistrée (les lignes
@@ -170,7 +163,7 @@ declare
   fn text;
 begin
   foreach fn in array array[
-    'public.set_test_account(boolean)',
+    'public.am_i_test_account()',
     'public.account_is_empty(uuid)',
     'public.account_last_seen(uuid)',
     'public.account_stats()',
@@ -184,7 +177,7 @@ begin
     end if;
   end loop;
   if exists (select 1 from pg_roles where rolname = 'authenticated') then
-    execute 'grant execute on function public.set_test_account(boolean) to authenticated';
+    execute 'grant execute on function public.am_i_test_account() to authenticated';
   end if;
 end
 $$;
