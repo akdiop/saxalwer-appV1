@@ -83,11 +83,17 @@ const TEXT = {
     localOnlyDesc:
       'Cette version conserve les échanges de communauté sur cet appareil.',
     suggestedForYou: 'Suggestions pour toi',
-    ageGateTitle: 'Quel âge as-tu ?',
+    ageGateTitle: 'Avant d’entrer : as-tu 18 ans ou plus ?',
     ageGateDesc:
-      'Les salons sont séparés par âge pour protéger les plus jeunes. Indique ta tranche d’âge pour y accéder.',
-    ageGateTeen: '15-17 ans',
-    ageGateAdult: '18 ans ou plus',
+      'Les salons sont séparés par âge pour protéger les plus jeunes. Les salons pour adultes sont réservés aux 18 ans et plus ; les 15-17 ans ont leurs propres salons. Réponds honnêtement : ce choix ne pourra pas être changé pour un âge plus élevé sur ce téléphone.',
+    ageGateTeen: 'Non, j’ai entre 15 et 17 ans',
+    ageGateAdult: 'Oui, j’ai 18 ans ou plus',
+    ageGateUnder15: 'J’ai moins de 15 ans',
+    teenRedirectTitle: 'Salons 15-17 ans',
+    teenRedirectDesc: 'Tu as accès aux salons réservés aux filles de 15 à 17 ans, modérés avant publication.',
+    under15Title: 'Communauté réservée aux 15 ans et plus',
+    under15Desc:
+      'Tu peux continuer à utiliser le reste de SaxalWér : les fiches santé et l’assistante. En cas de danger, appelle le 1515 (gratuit).',
     bannedTitle: 'Accès suspendu',
     bannedDesc: 'L’accès aux salons a été suspendu pour ce compte par la modération.',
     moderationLinkTitle: 'Modération des salons',
@@ -147,11 +153,18 @@ const TEXT = {
       'Ci sumb bii, waxtaani mbootaay mi ci telefon bii lañuy des.',
     suggestedForYou: 'Li ñu la digal',
     // Wolof à valider.
-    ageGateTitle: 'Ñaata at nga am ?',
+    // Wolof à valider (confirmation d'âge).
+    ageGateTitle: 'Bala ngay dugg : ndax am nga 18 at walla lu ko ëpp ?',
     ageGateDesc:
-      'Salon yi dañu leen xaajale ci at ngir aar ñi gën a ndaw. Waxal sa at ngir dugg ci.',
-    ageGateTeen: '15 ba 17 at',
-    ageGateAdult: '18 at walla lu ko ëpp',
+      'Salon yi dañu leen xaajale ci at ngir aar ñi gën a ndaw. Salon yu mag ñi, ñi am 18 at walla lu ko ëpp rekk ; ñi am 15 ba 17 at am nañu seen salon. Waxal dëgg : doo ko mën a soppi ngir yokk sa at ci telefon bii.',
+    ageGateTeen: 'Déedéet, am naa 15 ba 17 at',
+    ageGateAdult: 'Waaw, am naa 18 at walla lu ko ëpp',
+    ageGateUnder15: 'Amaguma 15 at',
+    teenRedirectTitle: 'Salon yu 15 ba 17 at',
+    teenRedirectDesc: 'Mën nga dugg ci salon yi ñu jagleel janq yi am 15 ba 17 at ; ñu ngi leen saytu bala ñu leen di won.',
+    under15Title: 'Mbooloo mi, ñi am 15 at ak lu ko ëpp rekk',
+    under15Desc:
+      'Mën nga jëfandikoo li des ci SaxalWér : xibaar yi ci wér-gi-yaramu ak ndimbal li. Su am musiba, wootal 1515 (amul fey).',
     bannedTitle: 'Dugg gi dakk na',
     bannedDesc: 'Ñiy saytu dakkal nañu dugg ci salon yi ci kont bii.',
     moderationLinkTitle: 'Saytu salon yi',
@@ -193,9 +206,9 @@ export default function CommunityRoomsScreen() {
   const copy = TEXT[language];
   // Cloisonnement par âge (aussi appliqué par le serveur) : 15-17 ans ou âge
   // inconnu -> salons ados uniquement ; adultes -> salons adultes uniquement.
-  const { audience, declareAge } = useCommunityAudience();
+  const { audience, declareAge, needsAgeConfirmation, underMinimumAge } = useCommunityAudience();
   const [declaringAge, setDeclaringAge] = useState(false);
-  const handleDeclareAge = async (range: '15-17' | '18-24') => {
+  const handleDeclareAge = async (range: '15-17' | '18-24' | 'under15') => {
     if (declaringAge) {
       return;
     }
@@ -476,10 +489,18 @@ export default function CommunityRoomsScreen() {
             </Pressable>
           ) : null}
 
-          {audience === 'none' ? (
-            <View style={styles.featurePanel}>
-              <Text style={styles.featureTitle}>{copy.ageGateTitle}</Text>
+          {needsAgeConfirmation && audience !== 'banned' ? (
+            <View style={styles.featurePanel} accessibilityRole="summary">
+              <Text style={styles.featureTitle} accessibilityRole="header">{copy.ageGateTitle}</Text>
               <Text style={styles.featureDesc}>{copy.ageGateDesc}</Text>
+              <Pressable
+                onPress={() => handleDeclareAge('18-24')}
+                disabled={declaringAge}
+                style={styles.saveButton}
+                accessibilityRole="button"
+              >
+                <Text style={styles.saveButtonText}>{copy.ageGateAdult}</Text>
+              </Pressable>
               <Pressable
                 onPress={() => handleDeclareAge('15-17')}
                 disabled={declaringAge}
@@ -489,14 +510,34 @@ export default function CommunityRoomsScreen() {
                 <Text style={styles.saveButtonText}>{copy.ageGateTeen}</Text>
               </Pressable>
               <Pressable
-                onPress={() => handleDeclareAge('18-24')}
+                onPress={() => handleDeclareAge('under15')}
                 disabled={declaringAge}
                 style={styles.saveButton}
                 accessibilityRole="button"
               >
-                <Text style={styles.saveButtonText}>{copy.ageGateAdult}</Text>
+                <Text style={styles.saveButtonText}>{copy.ageGateUnder15}</Text>
               </Pressable>
             </View>
+          ) : null}
+
+          {underMinimumAge && audience !== 'banned' ? (
+            <NoticeCard
+              title={copy.under15Title}
+              description={copy.under15Desc}
+              iconName="information-circle-outline"
+              accentColor={COMMUNITY_COLORS.deepGreen}
+              style={styles.syncNotice}
+            />
+          ) : null}
+
+          {audience === 'teen' ? (
+            <NoticeCard
+              title={copy.teenRedirectTitle}
+              description={copy.teenRedirectDesc}
+              iconName="shield-checkmark-outline"
+              accentColor={COMMUNITY_COLORS.deepGreen}
+              style={styles.syncNotice}
+            />
           ) : null}
 
           {audience === 'banned' ? (

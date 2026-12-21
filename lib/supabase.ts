@@ -130,6 +130,11 @@ export const ensureAnonSession = (): Promise<string | null> => {
   return anonSessionPromise;
 };
 
+/** Oublie la session mémorisée (changement de compte : mode test de l'équipe). */
+export const resetAnonSessionCache = (): void => {
+  anonSessionPromise = null;
+};
+
 /** Identifiant technique de la session anonyme, pour les demandes d'accès ou de suppression. */
 export const getAnonUserId = async (): Promise<string | null> => {
   if (!supabaseConfig.isConfigured) return null;

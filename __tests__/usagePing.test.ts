@@ -4,7 +4,14 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-import { bucketFor, clearUsageData, recordOpenAndPing, updateOpenDays, USAGE_DAYS_KEY } from '../utils/usagePing';
+import {
+  bucketFor,
+  clearUsageData,
+  recordOpenAndPing,
+  TEST_MODE_KEY,
+  updateOpenDays,
+  USAGE_DAYS_KEY,
+} from '../utils/usagePing';
 
 const day = (d: number) => new Date(2026, 9, d, 10, 0, 0);
 
@@ -53,6 +60,14 @@ describe("compteur d'usage anonyme", () => {
   it("l'effacement des données oublie les jours d'ouverture", async () => {
     await recordOpenAndPing({ consent: false, send: jest.fn(), now: day(16) });
     await clearUsageData();
+    expect(await AsyncStorage.getItem(USAGE_DAYS_KEY)).toBeNull();
+  });
+
+  it("mode test de l'équipe : aucun signal, aucun jour noté", async () => {
+    await AsyncStorage.setItem(TEST_MODE_KEY, '1');
+    const send = jest.fn().mockResolvedValue(true);
+    expect(await recordOpenAndPing({ consent: true, send, now: day(16) })).toBe('skipped');
+    expect(send).not.toHaveBeenCalled();
     expect(await AsyncStorage.getItem(USAGE_DAYS_KEY)).toBeNull();
   });
 });

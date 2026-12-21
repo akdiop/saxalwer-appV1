@@ -3,7 +3,24 @@
  * profil, hors connexion) vaut aussi pour l'écran du salon ouvert ensuite.
  * Contexte simulé, aucune donnée réelle.
  */
-const mockApp = { personalization: null, selectedAge: null, isOffline: true };
+const mockApp: { personalization: { ageRange: string } | null; selectedAge: string | null; isOffline: boolean } = {
+  personalization: null,
+  selectedAge: null,
+  isOffline: true,
+};
+// Stockage chiffré simulé (mémoire).
+const mockStored = new Map<string, string>();
+jest.mock('../../utils/secureStorage', () => ({
+  secureStorage: {
+    getItem: async (key: string) => mockStored.get(key) ?? null,
+    setItem: async (key: string, value: string) => {
+      mockStored.set(key, value);
+    },
+    removeItem: async (key: string) => {
+      mockStored.delete(key);
+    },
+  },
+}));
 jest.mock('../../context/appcontext', () => ({ useApp: () => mockApp }));
 jest.mock('../../utils/communityApi', () => {
   const { communityAudienceForAge } = jest.requireActual('../../data/community');
@@ -16,7 +33,11 @@ jest.mock('../../utils/communityApi', () => {
 import React from 'react';
 
 import { useCommunityAudience } from '../../hooks/useCommunityAudience';
-import { clearDeclaredCommunityAge } from '../../utils/communityDeclaredAge';
+import {
+  COMMUNITY_AGE_STORAGE_KEY,
+  clearDeclaredCommunityAge,
+  resetDeclaredCommunityAgeForTests,
+} from '../../utils/communityDeclaredAge';
 
 const { act, create } = require('react-test-renderer') as {
   act: { (callback: () => Promise<unknown>): Promise<void>; (callback: () => void): void };
@@ -35,6 +56,10 @@ const flush = () => act(async () => { await Promise.resolve(); });
 
 beforeEach(() => {
   clearDeclaredCommunityAge();
+  resetDeclaredCommunityAgeForTests();
+  mockStored.clear();
+  mockApp.personalization = null;
+  mockApp.selectedAge = null;
 });
 
 describe('âge déclaré pour la communauté', () => {
@@ -93,6 +118,72 @@ describe('âge déclaré pour la communauté', () => {
     act(() => clearDeclaredCommunityAge());
     await flush();
     expect(results.liste.audience).toBe('none');
+    act(() => renderer.unmount());
+  });
+
+  it('confirmation demandée même si le profil indique un âge adulte', async () => {
+    mockApp.personalization = { ageRange: '25-34' };
+    let renderer!: { unmount(): void };
+    act(() => {
+      renderer = create(<Probe name="liste" />);
+    });
+    await flush();
+    await flush();
+    expect(results.liste.needsAgeConfirmation).toBe(true);
+    expect(results.liste.audience).toBe('none');
+    await act(async () => {
+      await results.liste.declareAge('18-24');
+    });
+    await flush();
+    expect(results.liste.needsAgeConfirmation).toBe(false);
+    expect(results.liste.audience).toBe('adult');
+    act(() => renderer.unmount());
+  });
+
+  it('une mineure qui le déclare est renvoyée vers les salons ados, même avec un profil adulte', async () => {
+    mockApp.personalization = { ageRange: '25-34' };
+    let renderer!: { unmount(): void };
+    act(() => {
+      renderer = create(<Probe name="liste" />);
+    });
+    await flush();
+    await act(async () => {
+      await results.liste.declareAge('15-17');
+    });
+    await flush();
+    expect(results.liste.audience).toBe('teen');
+    act(() => renderer.unmount());
+  });
+
+  it('moins de 15 ans : aucun salon, et pas de retour possible vers un âge plus élevé', async () => {
+    let renderer!: { unmount(): void };
+    act(() => {
+      renderer = create(<Probe name="liste" />);
+    });
+    await flush();
+    await act(async () => {
+      await results.liste.declareAge('under15');
+    });
+    await act(async () => {
+      await results.liste.declareAge('18-24');
+    });
+    await flush();
+    expect(results.liste.underMinimumAge).toBe(true);
+    expect(results.liste.audience).toBe('none');
+    expect(results.liste.needsAgeConfirmation).toBe(false);
+    act(() => renderer.unmount());
+  });
+
+  it('la réponse est conservée : la question n’est posée qu’une fois par appareil', async () => {
+    mockStored.set(COMMUNITY_AGE_STORAGE_KEY, '18-24');
+    let renderer!: { unmount(): void };
+    act(() => {
+      renderer = create(<Probe name="liste" />);
+    });
+    await flush();
+    await flush();
+    expect(results.liste.needsAgeConfirmation).toBe(false);
+    expect(results.liste.audience).toBe('adult');
     act(() => renderer.unmount());
   });
 });
