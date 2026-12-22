@@ -4,23 +4,26 @@ import { Pressable, StyleProp, StyleSheet, ViewStyle } from 'react-native';
 
 import { colors } from '../constants/colors';
 import { useApp } from '../context/appcontext';
-import { consumeMenuOrigin, smartBackTarget } from '../utils/navHistory';
+import { consumeMenuOrigin, previousPath } from '../utils/navHistory';
 
 type Props = {
   /** Par défaut : retour à l'écran précédent. */
   onPress?: () => void;
+  /** Sans écran d'avant : où aller (l'accueil par défaut). */
+  fallback?: string;
   /** Sur un en-tête foncé (Assistant…), cercle clair translucide. */
   variant?: 'default' | 'onDark';
   style?: StyleProp<ViewStyle>;
 };
 
 /**
- * Retour par défaut : écran ouvert depuis le menu → le menu ; écran d'un
- * onglet → page précédente du même onglet, sinon l'accueil ; sinon l'écran
- * précédent. À utiliser aussi par les retours personnalisés (étapes d'un
- * questionnaire…) quand ils quittent l'écran.
+ * Retour par défaut : écran ouvert depuis le menu → le menu ; sinon l'écran
+ * d'avant (à la même hauteur de page, voir utils/scrollMemory.ts) ; s'il n'y
+ * en a pas, l'endroit habituel (`fallback`, l'accueil par défaut). À utiliser
+ * aussi par les retours personnalisés (étapes d'un questionnaire…) quand ils
+ * quittent l'écran.
  */
-export function useLeaveScreen() {
+export function useLeaveScreen(fallback = '/') {
   const router = useRouter();
   const pathname = usePathname();
   return () => {
@@ -28,20 +31,17 @@ export function useLeaveScreen() {
       router.replace('/?menu=1' as never);
       return;
     }
-    const target = smartBackTarget(pathname);
-    if (target) router.replace(target as never);
-    else if (router.canGoBack()) router.back();
-    else router.replace('/' as never);
+    router.replace((previousPath() ?? fallback) as never);
   };
 }
 
 // Bouton retour unique de l'application : rond vert foncé, flèche blanche
 // (modèle : Espace de discussion).
-export default function BackButton({ onPress, variant = 'default', style }: Props) {
+export default function BackButton({ onPress, fallback, variant = 'default', style }: Props) {
   const { language } = useApp();
   const label = language === 'wo' ? 'Dellu' : 'Retour';
 
-  const leaveScreen = useLeaveScreen();
+  const leaveScreen = useLeaveScreen(fallback);
   const handlePress = () => {
     if (onPress) onPress();
     else leaveScreen();

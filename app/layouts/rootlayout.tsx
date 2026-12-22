@@ -1,5 +1,5 @@
-import { Slot, usePathname } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { Slot, useGlobalSearchParams, usePathname, useSegments } from 'expo-router';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import AppAlertHost from '../../components/AppAlertHost';
@@ -12,16 +12,27 @@ import InitialFlowGate from '../../components/InitialFlowGate';
 import QuickHideOverlay from '../../components/QuickHideOverlay';
 import TestModeBadge from '../../components/TestModeBadge';
 import SplashScreen from '../../screens/splash';
-import { recordPath } from '../../utils/navHistory';
+import { buildNavKey, recordPath } from '../../utils/navHistory';
+import { forgetScroll, installScrollMemory, restoreScroll, setScrollKey } from '../../utils/scrollMemory';
 import { installVisualViewportFix } from '../../utils/webViewport';
 
 export function RootLayout() {
   const [showBootSplash, setShowBootSplash] = useState(true);
   // Version web : l'app suit la zone visible quand le clavier s'ouvre.
   useEffect(() => installVisualViewportFix(), []);
-  // Historique par onglet, pour le bouton retour (utils/navHistory.ts).
+  // Parcours, pour le bouton retour (utils/navHistory.ts), et hauteur de
+  // page retrouvée au retour (utils/scrollMemory.ts, version web).
   const pathname = usePathname();
-  useEffect(() => recordPath(pathname), [pathname]);
+  const params = useGlobalSearchParams();
+  const segments = useSegments();
+  const navKey = buildNavKey(pathname, params as Record<string, string | string[] | undefined>, segments as string[]);
+  useEffect(() => installScrollMemory(), []);
+  useLayoutEffect(() => {
+    setScrollKey(navKey);
+    const kind = recordPath(navKey);
+    if (kind === 'back') restoreScroll(navKey);
+    else if (kind !== 'same') forgetScroll(navKey);
+  }, [navKey]);
 
   if (showBootSplash) {
     return <SplashScreen onFinish={() => setShowBootSplash(false)} />;

@@ -1,4 +1,3 @@
-import { useRouter } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
     ActivityIndicator,
@@ -84,7 +83,6 @@ const TEXT = {
 } as const;
 
 export default function CommunityModerationScreen() {
-  const router = useRouter();
   const { language } = useApp();
   const copy = TEXT[language];
 
@@ -157,7 +155,7 @@ export default function CommunityModerationScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.header}>
-        <BackButton onPress={() => router.replace('/communaute' as never)} />
+        <BackButton fallback="/communaute" />
         <View style={styles.headerText}>
           <Text style={styles.title}>{copy.title}</Text>
           <Text style={styles.subtitle}>{copy.subtitle}</Text>

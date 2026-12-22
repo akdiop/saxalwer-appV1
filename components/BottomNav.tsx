@@ -5,6 +5,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { colors } from '../constants/colors';
+import { startFromTab } from '../utils/navHistory';
 import { useWebKeyboardOpen } from '../utils/webViewport';
 
 type TabDef = {
@@ -87,7 +88,11 @@ export default function BottomNav() {
         return (
           <Pressable
             key={tab.key}
-            onPress={() => router.push(tab.route as never)}
+            onPress={() => {
+              // Un onglet repart de zéro (utils/navHistory.ts).
+              startFromTab(tab.route);
+              router.push(tab.route as never);
+            }}
             style={styles.tab}
             accessibilityRole="button"
             accessibilityLabel={tab.label}

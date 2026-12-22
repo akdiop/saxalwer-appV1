@@ -1,77 +1,99 @@
 /**
- * Historique de navigation par catégorie (onglets du bas).
+ * Parcours de navigation, pour le bouton retour.
  *
- * Le bouton retour d'un écran rattaché à un onglet (Explorer, Assistant,
- * Localiser, Profil) revient à la page précédente de la même catégorie ; s'il
- * n'y en a pas, il ramène à l'accueil plutôt qu'à un écran d'une autre
- * catégorie. Les écrans hors onglet gardent le retour classique.
+ * - Le bouton retour ramène à l'écran d'avant, quel qu'il soit
+ *   (previousPath), à la même hauteur de page (utils/scrollMemory.ts).
+ * - Sans écran d'avant, il va à l'endroit habituel (l'accueil par défaut).
+ * - Un appui sur un onglet de la barre du bas repart de zéro
+ *   (startFromTab) : le parcours recommence à cet onglet.
+ * - Un écran ouvert depuis le menu rouvre le menu (consumeMenuOrigin).
+ *
+ * Les écrans sont identifiés par leur chemin et leurs paramètres utiles
+ * (buildNavKey) : revenir à « /bibliotheque?tag=x » garde le filtre.
  */
 
-export type TabKey = 'accueil' | 'explorer' | 'assistant' | 'localiser' | 'profil';
+/** Paramètres d'action qu'on ne rejoue pas en revenant (menu, appel, brouillon…). */
+const IGNORED_PARAMS = new Set(['menu', 'appel', 'code', 'draft', 'message']);
 
-const TAB_ROOTS: Record<Exclude<TabKey, 'accueil'>, string[]> = {
-	explorer: ['bibliotheque', 'article', 'ressources'],
-	assistant: ['chat'],
-	localiser: ['carte', 'medecins'],
-	profil: ['samawer', 'profil', 'mes-fiches'],
-};
+const basePath = (path: string) => path.split('?')[0];
 
-const firstSegment = (path: string) => path.split('?')[0].split('/').filter(Boolean)[0] ?? '';
-
-/** Onglet d'un chemin, ou null pour un écran hors onglet. */
-export function tabForPath(path: string): TabKey | null {
-	const segment = firstSegment(path);
-	if (!segment) return 'accueil';
-	for (const [tab, roots] of Object.entries(TAB_ROOTS)) {
-		if (roots.includes(segment)) return tab as TabKey;
+/**
+ * Clé d'un écran : chemin + paramètres de recherche, sans les paramètres de
+ * route (déjà dans le chemin) ni les paramètres d'action.
+ */
+export function buildNavKey(
+	pathname: string,
+	params: Record<string, string | string[] | undefined>,
+	segments: readonly string[] = []
+): string {
+	const routeParams = new Set(
+		segments
+			.map((segment) => /^\[(?:\.\.\.)?([^\]]+)\]$/.exec(segment)?.[1])
+			.filter((name): name is string => Boolean(name))
+	);
+	const parts: string[] = [];
+	for (const [key, value] of Object.entries(params)) {
+		if (value == null || routeParams.has(key) || IGNORED_PARAMS.has(key)) continue;
+		for (const item of Array.isArray(value) ? value : [value]) {
+			parts.push(`${encodeURIComponent(key)}=${encodeURIComponent(item)}`);
+		}
 	}
-	return null;
+	return parts.length ? `${pathname}?${parts.join('&')}` : pathname;
 }
 
 let stack: string[] = [];
 // Écran ouvert depuis le menu : son bouton retour rouvre le menu.
 let menuOrigin: string | null = null;
+// Onglet touché : le prochain écran enregistré repart de zéro.
+let pendingTabReset: string | null = null;
 
+export type RecordKind = 'forward' | 'back' | 'reset' | 'same';
 
-/** À appeler à chaque changement de page. */
-export function recordPath(path: string): void {
-	if (!path) return;
+/** À appeler à chaque changement d'écran. Dit s'il s'agit d'un retour. */
+export function recordPath(path: string): RecordKind {
+	if (!path) return 'same';
 	// De retour à l'accueil : l'écran ouvert depuis le menu est quitté.
-	if (path === '/') menuOrigin = null;
+	if (basePath(path) === '/') menuOrigin = null;
+	if (pendingTabReset !== null) {
+		const target = pendingTabReset;
+		pendingTabReset = null;
+		if (basePath(path) === basePath(target)) {
+			stack = [path];
+			return 'reset';
+		}
+	}
 	const top = stack[stack.length - 1];
-	if (top === path) return;
-	// Retour navigateur ou router.back() : on revient sur l'avant-dernière page.
+	if (top === path) return 'same';
+	// Bouton retour, retour du navigateur ou router.back() : avant-dernier écran.
 	if (stack[stack.length - 2] === path) {
 		stack.pop();
-		return;
+		return 'back';
 	}
 	stack.push(path);
 	if (stack.length > 50) stack = stack.slice(-50);
+	return 'forward';
 }
 
-/**
- * Destination du bouton retour pour la page courante :
- * - écran d'un onglet : page précédente du même onglet, sinon l'accueil ;
- * - écran hors onglet : null (retour classique).
- * Met l'historique à jour comme si l'on y était revenue.
- */
-export function smartBackTarget(currentPath: string): string | null {
-	const tab = tabForPath(currentPath);
-	if (!tab || tab === 'accueil') return null;
-	const history = stack[stack.length - 1] === currentPath ? stack.slice(0, -1) : stack.slice();
-	for (let i = history.length - 1; i >= 0; i -= 1) {
-		if (tabForPath(history[i]) === tab && history[i] !== currentPath) {
-			stack = history.slice(0, i + 1);
-			return history[i];
-		}
+/** Écran d'avant l'écran courant, ou null s'il n'y en a pas. */
+export function previousPath(): string | null {
+	return stack.length >= 2 ? stack[stack.length - 2] : null;
+}
+
+/** À appeler quand un onglet de la barre du bas est touché. */
+export function startFromTab(route: string): void {
+	const top = stack[stack.length - 1];
+	if (top !== undefined && basePath(top) === basePath(route)) {
+		// Déjà sur cet onglet : on repart de lui.
+		stack = [top];
+		pendingTabReset = null;
+		return;
 	}
-	stack = ['/'];
-	return '/';
+	pendingTabReset = route;
 }
 
 /** À appeler quand le menu ouvre un écran. */
 export function markOpenedFromMenu(path: string): void {
-	menuOrigin = path.split('?')[0];
+	menuOrigin = basePath(path);
 }
 
 /**
@@ -79,7 +101,7 @@ export function markOpenedFromMenu(path: string): void {
  * l'information pour revenir au menu une seule fois.
  */
 export function consumeMenuOrigin(currentPath: string): boolean {
-	if (menuOrigin && menuOrigin === currentPath.split('?')[0]) {
+	if (menuOrigin && menuOrigin === basePath(currentPath)) {
 		menuOrigin = null;
 		return true;
 	}
@@ -90,4 +112,5 @@ export function consumeMenuOrigin(currentPath: string): boolean {
 export function resetNavHistory(): void {
 	stack = [];
 	menuOrigin = null;
+	pendingTabReset = null;
 }

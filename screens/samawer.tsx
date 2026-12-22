@@ -9,8 +9,7 @@ import MonEspace from '../components/MonEspace';
  */
 export default function SamawerScreen() {
   // Retour partagé avec BackButton : ouvert depuis le menu → retour au menu ;
-  // sinon page précédente de l'onglet Profil, ou l'accueil (/samawer fait
-  // partie de l'onglet Profil, smartBackTarget renvoie donc toujours une cible).
+  // sinon l'écran d'avant, ou l'accueil s'il n'y en a pas.
   const leaveScreen = useLeaveScreen();
   return <MonEspace onBack={leaveScreen} />;
 }
