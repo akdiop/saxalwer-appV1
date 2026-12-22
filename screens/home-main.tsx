@@ -2,8 +2,9 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Image, ActivityIndicator, Modal, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+  ActivityIndicator, Modal, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import SafeAreaView from '../components/SafeAreaView';
+import TeamAccessLogo from '../components/TeamAccessLogo';
 import { LifeStagePoster } from '../components/article/LifeStagePoster';
 import AwarenessBanner from '../components/AwarenessBanner';
 import { SW } from '../components/ui/SamaWer';
@@ -938,12 +939,8 @@ export default function HomeMainScreen() {
     <>
     <View style={styles.headerRow}>
       <View style={styles.logoWrap}>
-        <Image
-          source={require('../assets/brand/SAXALWER_Logo_fond-transparent.png')}
-          style={styles.logoImage}
-          resizeMode="contain"
-          accessibilityIgnoresInvertColors
-        />
+        {/* Appui long de 3 s : accès équipe (components/TeamAccessLogo.tsx). */}
+        <TeamAccessLogo style={styles.logoImage} testID="home-logo" />
         <View>
           <Text>
             <Text style={styles.logoMain}>Saxal</Text>
