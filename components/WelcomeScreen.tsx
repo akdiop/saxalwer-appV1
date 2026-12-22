@@ -1,9 +1,7 @@
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import {
     Animated,
-    Image,
     Linking,
     Platform,
     Pressable,
@@ -13,6 +11,7 @@ import {
     View,
 } from 'react-native';
 import SafeAreaView from './SafeAreaView';
+import TeamAccessLogo from './TeamAccessLogo';
 
 import { Palette } from '../constants/theme';
 import type { ConsentScope } from '../utils/consentRecord';
@@ -81,7 +80,6 @@ type WelcomeScreenProps = {
 
 export default function WelcomeScreen({ onEnter }: WelcomeScreenProps) {
   const { language, setLanguage } = useApp();
-  const router = useRouter();
   const [selectedLang, setSelectedLang] = useState<'fr' | 'wo'>(language);
   const [termsAccepted, setTermsAccepted] = useState(false);
   const [healthAccepted, setHealthAccepted] = useState(false);
@@ -149,21 +147,8 @@ export default function WelcomeScreen({ onEnter }: WelcomeScreenProps) {
 
           {/* Logo sans cadre, posé sur le beige, au-dessus du nom. */}
           <View style={styles.brandBlock}>
-            {/* Appui long de 3 s sur le logo : accès équipe (mode test), sans
-                aucun texte ni annonce au lecteur d'écran. */}
-            <Pressable
-              onLongPress={() => router.push('/acces-equipe' as never)}
-              delayLongPress={3000}
-              accessible={false}
-              testID="welcome-logo"
-            >
-              <Image
-                source={require('../assets/brand/SAXALWER_Logo_fond-transparent.png')}
-                style={styles.logo}
-                resizeMode="contain"
-                accessibilityIgnoresInvertColors
-              />
-            </Pressable>
+            {/* Appui long de 3 s : accès équipe (components/TeamAccessLogo.tsx). */}
+            <TeamAccessLogo style={styles.logo} testID="welcome-logo" />
             <Text style={styles.title}>SAXALWÉR</Text>
             <Text style={styles.subtitle}>
               {wo
