@@ -23,6 +23,7 @@ Les textes ci-dessous ont été écrits ou corrigés sans relecture native. Le f
 | W12 | `components/AppLockGate.tsx`, `context/appcontext.tsx` | Écran de verrou illisible, « Réessayer », avertissement de données illisibles | |
 | W13 | `screens/tracker.tsx`, `screens/home-main.tsx`, `components/MonEspace.tsx` | Libellés d'accessibilité (lecteur d'écran) | |
 | W14 | `app/communaute/index.tsx` (`lockedTitle`, `lockedDesc`), `app/communaute/moderation.tsx` (`reasonGrooming`) | Compte fermé aux salons après s'être déclaré adulte ; alerte « signal à vérifier » pour les modératrices | |
+| W15 | `app/communaute/index.tsx` (`ageGateDesc`, version wolof) | Le texte français dit maintenant qu'une réponse « 15-17 » passe aux salons adultes trois ans plus tard ; la version wolof dit encore « jamais » : à mettre à jour | |
 
 Pour retrouver tous les textes signalés : `grep -rn "à valider" app components screens data constants utils hooks context`.
 
@@ -55,3 +56,5 @@ Pour retrouver tous les textes signalés : `grep -rn "à valider" app components
 | P1 | `docs/moderation/fiche-reperage-mineures.md` : signes d'alerte, conduite à tenir, numéros utiles | |
 | P2 | Liste des signaux repérés automatiquement (`supabase/functions/_shared/groomingFilter.ts`) : à compléter, notamment en wolof avec une locutrice | |
 | P3 | Compte déclaré adulte puis 15-17 ans : fermé à tous les salons, seule issue « Effacer toutes mes données ». À confirmer | |
+| P4 | Passage 15-17 → adulte : autorisé trois ans après la déclaration « 15-17 » (`supabase/migrations/20261222120000_community_teen_to_adult.sql`). Plus prudent qu'une date de naissance non vérifiable, mais une jeune de 17 ans attend jusqu'à 20 ans. À confirmer | |
+| P5 | Candidatures testeuses « 13-17 ans » (Airtable) : plus envoyées à Brevo tant que l'âge (15 ans minimum) n'est pas vérifié par l'équipe | |

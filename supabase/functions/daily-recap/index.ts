@@ -7,6 +7,7 @@
 // que la purge quotidienne de api_rate_limits ne touche pas),
 // et seulement s'il y a eu au moins une nouvelle entrée : un appel extérieur ne
 // peut donc rien faire d'autre que déclencher, au plus, le récapitulatif de la semaine.
+import { airtableIds } from '../_shared/airtableIds.ts';
 import { sendEmail } from '../_shared/emailLayout.ts';
 
 const INBOX = 'contact@saxalwer.com';
@@ -24,11 +25,16 @@ const OTHER_TABLES = [
 ];
 
 // Formulaires Airtable (testeuses, partenaires), comptés sur la même période.
-const AIRTABLE_BASE = 'appXMF9cGz2rgksQ6';
-const AIRTABLE_TABLES = [
-  ['tblzWpUCHODDdW47b', 'Candidatures testeuses (Airtable)', 'fldHZzuoBRAi9ekbd'],
-  ['tbl6XMSHmGP9VGfMj', 'Demandes de partenariat (Airtable)', null],
-];
+// Identifiants : secret AIRTABLE_IDS (voir _shared/airtableIds.ts). Sans lui,
+// la partie Airtable du récap est simplement omise.
+const AIRTABLE_IDS = airtableIds();
+const AIRTABLE_BASE = AIRTABLE_IDS?.base ?? '';
+const AIRTABLE_TABLES = AIRTABLE_IDS
+  ? [
+      [AIRTABLE_IDS.testers.table, 'Candidatures testeuses (Airtable)', AIRTABLE_IDS.testers.fields?.age ?? null],
+      [AIRTABLE_IDS.partners.table, 'Demandes de partenariat (Airtable)', null],
+    ]
+  : [];
 
 const time = (value) => {
   try {

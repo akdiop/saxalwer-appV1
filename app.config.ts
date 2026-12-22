@@ -29,7 +29,10 @@ const config: ExpoConfig = {
     output: 'single',
   },
   plugins: [
-    'expo-router',
+    // Version web : chaque écran est chargé à la demande (fichier JS séparé),
+    // au lieu d'un seul gros fichier au premier chargement. Sans effet sur
+    // l'app installée (iOS/Android).
+    ['expo-router', { asyncRoutes: { web: 'production', default: 'development' } }],
     'expo-secure-store',
     [
       'expo-splash-screen',

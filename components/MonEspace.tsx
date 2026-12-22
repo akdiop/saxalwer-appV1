@@ -108,7 +108,7 @@ export default function MonEspace({ onBack }: MonEspaceProps) {
             <BackButton onPress={onBack} />
             {!modeDiscret ? (
               <Image
-                source={require("../assets/brand/SAXALWER_Logo_fond-transparent.png")}
+                source={require("../assets/brand/SAXALWER_Logo_app.png")}
                 style={styles.logoImage}
                 resizeMode="contain"
                 accessibilityIgnoresInvertColors

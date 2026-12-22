@@ -143,7 +143,7 @@ export default function HamburgerMenu({
       <View style={styles.panel}>
         <View style={styles.menuHeader}>
           <Image
-            source={require('../assets/brand/SAXALWER_Logo_fond-transparent.png')}
+            source={require('../assets/brand/SAXALWER_Logo_app.png')}
             style={styles.menuLogoImage}
             resizeMode="contain"
             accessibilityIgnoresInvertColors

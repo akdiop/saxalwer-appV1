@@ -29,6 +29,7 @@ import { getSituationTheme } from '../utils/situationAdaptation';
 import { getContextualMessage } from '../utils/situationMessages';
 import { speak as speakFluent, stopSpeech } from '../utils/speech';
 import { useSoftWords } from '../hooks/useSoftWords';
+import { useRememberScroll } from '../hooks/useRememberScroll';
 
 const BASE = {
   beige: '#F5F1E6',
@@ -487,6 +488,8 @@ function getNeedsShortcuts(lifeSituation: string | null, pregnancyStatus?: strin
 }
 
 export default function HomeMainScreen() {
+    // App installée : hauteur de page retrouvée au retour (sur le web, partout).
+    const scrollProps = useRememberScroll();
     // --- Ajout hooks et logique recherche ---
     const [searchValue, setSearchValue] = useState('');
     const [searchError, setSearchError] = useState('');
@@ -1030,6 +1033,7 @@ export default function HomeMainScreen() {
     return (
       <SafeAreaView style={styles.safe}>
         <ScrollView
+          {...scrollProps}
           showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.contentContainer}
           keyboardShouldPersistTaps="handled"
@@ -1051,6 +1055,7 @@ export default function HomeMainScreen() {
   return (
     <SafeAreaView style={styles.safe}>
       <ScrollView
+        {...scrollProps}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.contentContainer}
         keyboardShouldPersistTaps="handled"

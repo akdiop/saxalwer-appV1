@@ -25,6 +25,7 @@ import { normalizeSearchText } from '../utils/normalizeSearchText';
 import ScreenHeader from '../components/ScreenHeader';
 import { useSoftWords } from '../hooks/useSoftWords';
 import { SW, SwChip, SwSectionTitle } from '../components/ui/SamaWer';
+import { useRememberScroll } from '../hooks/useRememberScroll';
 
 const BASE = {
   bg: '#F5F1E6',
@@ -142,6 +143,8 @@ function ArticleRow({
 
 export default function LibraryScreen() {
   const router = useRouter();
+  // App installée : hauteur de page retrouvée au retour (sur le web, partout).
+  const scrollProps = useRememberScroll();
   const rawParams = useLocalSearchParams();
   const urlTag = typeof rawParams.tag === 'string' ? rawParams.tag : '';
 
@@ -303,6 +306,7 @@ export default function LibraryScreen() {
   return (
     <SafeAreaView style={styles.safe}>
       <ScrollView
+        {...scrollProps}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"

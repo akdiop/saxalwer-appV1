@@ -49,7 +49,7 @@ export default function TeamAccessLogo({ style, testID }: { style: StyleProp<Ima
       {/* L'image ne reçoit pas le toucher : pas de menu « image » du navigateur. */}
       <View pointerEvents="none">
         <Image
-          source={require('../assets/brand/SAXALWER_Logo_fond-transparent.png')}
+          source={require('../assets/brand/SAXALWER_Logo_app.png')}
           style={style}
           resizeMode="contain"
           accessibilityIgnoresInvertColors

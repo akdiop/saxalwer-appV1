@@ -84,11 +84,36 @@ export function setScrollKey(key: string): void {
 /** Nouvelle visite d'un écran : il repart du haut. */
 export function forgetScroll(key: string): void {
   saved.delete(key);
+  nativeSaved.delete(key);
+}
+
+// App installée (iOS/Android) : pas de page web à observer. Les écrans
+// principaux branchent leur zone de défilement avec useRememberScroll
+// (hooks/useRememberScroll.ts), qui passe par ces fonctions.
+const nativeSaved = new Map<string, number>();
+let pendingNativeRestore: string | null = null;
+
+export const getScrollKey = (): string => currentKey;
+
+export function saveNativeScroll(key: string, y: number): void {
+  if (!key) return;
+  if (y > 0) nativeSaved.set(key, y);
+  else nativeSaved.delete(key);
+}
+
+/** Hauteur à retrouver pour cet écran, si l'on vient d'y revenir (une seule fois). */
+export function takeNativeRestore(key: string): number | null {
+  if (pendingNativeRestore !== key) return null;
+  pendingNativeRestore = null;
+  return nativeSaved.get(key) ?? null;
 }
 
 /** Retour sur un écran : remet ses zones à la hauteur où on les avait laissées. */
 export function restoreScroll(key: string): void {
-  if (!isWeb()) return;
+  if (!isWeb()) {
+    pendingNativeRestore = key;
+    return;
+  }
   const positions = saved.get(key);
   if (!positions || positions.size === 0) return;
   const pending = new Map(positions);
@@ -114,6 +139,8 @@ export function restoreScroll(key: string): void {
 /** Pour les tests. */
 export function resetScrollMemoryForTests(): void {
   saved.clear();
+  nativeSaved.clear();
+  pendingNativeRestore = null;
   currentKey = '';
   restoreRun = 0;
 }

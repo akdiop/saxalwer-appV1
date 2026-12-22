@@ -13,8 +13,9 @@ import SafeAreaView from '../SafeAreaView';
 
 import { colors } from '../../constants/colors';
 import ScreenHeader from '../ScreenHeader';
+import { useRememberScroll } from '../../hooks/useRememberScroll';
 
-const LOGO_MARK = require('../../assets/brand/SAXALWER_Logo_fond-transparent.png');
+const LOGO_MARK = require('../../assets/brand/SAXALWER_Logo_app.png');
 
 type SaxalPageProps = {
   children: React.ReactNode;
@@ -47,6 +48,7 @@ export function SaxalPage({
 }: SaxalPageProps) {
   const { width } = useWindowDimensions();
   const isWide = width >= 1024;
+  const scrollProps = useRememberScroll();
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -60,6 +62,7 @@ export function SaxalPage({
         </View>
 
         <ScrollView
+          {...scrollProps}
           showsVerticalScrollIndicator={false}
           contentContainerStyle={[styles.scrollContent, contentContainerStyle]}
         >

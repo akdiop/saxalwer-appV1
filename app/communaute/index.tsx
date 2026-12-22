@@ -85,7 +85,7 @@ const TEXT = {
     suggestedForYou: 'Suggestions pour toi',
     ageGateTitle: 'Avant d’entrer : as-tu 18 ans ou plus ?',
     ageGateDesc:
-      'Les salons sont séparés par âge pour protéger les plus jeunes. Les salons pour adultes sont réservés aux 18 ans et plus ; les 15-17 ans ont leurs propres salons. Réponds honnêtement : ce choix ne pourra pas être changé pour un âge plus élevé sur ce téléphone.',
+      'Les salons sont séparés par âge pour protéger les plus jeunes. Les salons pour adultes sont réservés aux 18 ans et plus ; les 15-17 ans ont leurs propres salons. Réponds honnêtement : sur ce téléphone, une réponse « 15-17 ans » ne pourra passer aux salons adultes que trois ans plus tard.',
     ageGateTeen: 'Non, j’ai entre 15 et 17 ans',
     ageGateAdult: 'Oui, j’ai 18 ans ou plus',
     ageGateUnder15: 'J’ai moins de 15 ans',

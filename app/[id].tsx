@@ -42,6 +42,7 @@ import { hasMythMarkers, splitMythMarkers } from '../utils/mythMarkers';
 import { getFicheHighlight } from '../data/ficheHighlights';
 import { getFaithCrossLink } from '../data/faithCrossLinks';
 import BackButton from '../components/BackButton';
+import { useRememberScroll } from '../hooks/useRememberScroll';
 
 // Critère « lecture terminée » (READ_COMPLETION_RULE = end_reached_20s_v1) :
 // bas de l'article atteint (90 % de la hauteur) après au moins 20 s d'ouverture.
@@ -216,6 +217,7 @@ export default function ArticleDetailScreen() {
     };
   }, [params.id, language]);
   const scrollViewRef = useRef<ScrollView>(null);
+  const scrollProps = useRememberScroll({ ref: scrollViewRef });
   const sectionOffsets = useRef<Record<string, number>>({});
 
   const handleActionSelected = (actionId: ActionPickerActionId) => {
@@ -523,10 +525,14 @@ export default function ArticleDetailScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView
+        {...scrollProps}
         ref={scrollViewRef}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}
-        onScroll={handleScroll}
+        onScroll={(event) => {
+          scrollProps.onScroll?.(event);
+          handleScroll(event);
+        }}
         scrollEventThrottle={250}
       >
         <View style={styles.pageHeader}>

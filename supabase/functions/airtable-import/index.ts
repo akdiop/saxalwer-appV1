@@ -4,19 +4,13 @@
 // Exécutée une seule fois (verrou recap_state 'airtable_import'), puis neutralisée.
 // Les lignes créées sont ensuite numérotées et envoyées vers Brevo par airtable-sync.
 
-const BASE = 'appXMF9cGz2rgksQ6';
-const TABLE = 'tblzWpUCHODDdW47b';
-const F = {
-  pseudo: 'fldbK97PovqAqD7wl',
-  age: 'fldHZzuoBRAi9ekbd',
-  region: 'fldCkr8O5QivZNKk9',
-  language: 'fldOg2PnyZQqQdAK2',
-  phone: 'fld3uGAVbG2tJhCGQ',
-  email: 'fldfgPyF1Ojut6V1E',
-  channel: 'fldTprbaiMK6geRXO',
-  source: 'fld5q5dQ5AH2kNUTx',
-  consent: 'fldJX4iC5StI0SjGK',
-};
+import { airtableIds } from '../_shared/airtableIds.ts';
+
+// Identifiants Airtable : secret AIRTABLE_IDS (voir _shared/airtableIds.ts).
+const IDS = airtableIds();
+const BASE = IDS?.base ?? '';
+const TABLE = IDS?.testers?.table ?? '';
+const F = IDS?.testers?.fields ?? {};
 const REGIONS = ['Dakar', 'Diourbel', 'Fatick', 'Kaffrine', 'Kaolack', 'Kédougou', 'Kolda', 'Louga', 'Matam', 'Saint-Louis', 'Sédhiou', 'Tambacounda', 'Thiès', 'Ziguinchor'];
 const EMAIL = /^[A-Z0-9._%+-]{1,64}@[A-Z0-9.-]{1,190}\.[A-Z]{2,24}$/i;
 const plain = (v) => String(v ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
@@ -50,7 +44,7 @@ Deno.serve(async (request) => {
   const at = Deno.env.get('AIRTABLE_TOKEN')?.trim() ?? '';
   const supabaseUrl = Deno.env.get('SUPABASE_URL')?.trim() ?? '';
   const srk = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')?.trim() ?? '';
-  if (!at || !supabaseUrl || !srk) return text(503, 'not_configured');
+  if (!at || !supabaseUrl || !srk || !IDS) return text(503, 'not_configured');
   const sb = { apikey: srk, Authorization: `Bearer ${srk}`, 'Content-Type': 'application/json' };
 
   // Verrou : une seule exécution.

@@ -14,7 +14,7 @@ import SafeAreaView from '../components/SafeAreaView';
 import { useApp } from '../context/appcontext';
 import { getPostSplashRoute } from '../utils/splashUtils';
 
-const LOGO_SOURCE = require('../assets/brand/SAXALWER_Logo_fond-transparent.png');
+const LOGO_SOURCE = require('../assets/brand/SAXALWER_Logo_app.png');
 
 const COLORS = {
   creamLight: '#FBF3E7',

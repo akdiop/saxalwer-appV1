@@ -8,7 +8,10 @@
 //     l'attribut Brevo PARTICIPANT_ID des contacts déjà envoyés ;
 //  3. envoie chaque nouvelle candidate vers Brevo, avec PRENOM et PARTICIPANT_ID :
 //     - 18 ans et plus  -> liste « Futures testeuses » (déclenche l'email de bienvenue) ;
-//     - 13-17 ans       -> liste à part « Futures testeuses 13-17 ans », sans automatisation.
+//     - 15-17 ans       -> liste à part (nom Brevo historique « …13-17 ans »), sans automatisation ;
+//     - « 13-17 ans »   -> NON envoyée : l'app commence à 15 ans et cette tranche ne dit pas
+//                          si la personne a 13-14 ans. L'équipe vérifie l'âge à la main
+//                          (compteur age_to_check) ; corriger l'option du formulaire en « 15-17 ».
 //  4. envoie chaque nouvelle demande du formulaire « Devenir partenaire » vers la liste
 //     « Partenaires » (NOM, ORGANISATION). Le formulaire promet que l'adresse sert uniquement
 //     aux échanges sur la collaboration : cette liste ne reçoit pas la newsletter.
@@ -24,6 +27,7 @@
 // BREVO_API_KEY, RESEND_API_KEY (accusé de réception des partenaires).
 
 import { sendEmail, SITE } from '../_shared/emailLayout.ts';
+import { airtableIds } from '../_shared/airtableIds.ts';
 import { isParticipantId, newParticipantId } from '../_shared/participantId.ts';
 
 /** Numéro sénégalais au format international, ou null (même règle que brevo-sync). */
@@ -34,27 +38,26 @@ const toPhone = (raw) => {
   if (d.length === 14 && d.startsWith('00221')) return `+${d.slice(2)}`;
   return null;
 };
-const BASE = 'appXMF9cGz2rgksQ6';
-const TABLE = 'tblzWpUCHODDdW47b';
-const F = {
-  pseudo: 'fldbK97PovqAqD7wl',
-  age: 'fldHZzuoBRAi9ekbd',
-  channel: 'fldTprbaiMK6geRXO',
-  email: 'fldfgPyF1Ojut6V1E',
-  phone: 'fld3uGAVbG2tJhCGQ',
-  consent: 'fldJX4iC5StI0SjGK',
-};
+// Identifiants Airtable : secret AIRTABLE_IDS (voir _shared/airtableIds.ts).
+const IDS = airtableIds();
+const BASE = IDS?.base ?? '';
+const TABLE = IDS?.testers?.table ?? '';
+const F = IDS?.testers?.fields ?? {};
 const ID_FIELD_NAME = 'Participant ID';
 const TESTERS_LIST = Number(Deno.env.get('BREVO_TESTERS_LIST_ID') ?? '6');
+// Nom Brevo historique, gardé tel quel : le changer créerait une nouvelle liste.
 const MINORS_LIST_NAME = 'SaxalWér - Futures testeuses 13-17 ans';
-const PARTNERS_TABLE = 'tbl6XMSHmGP9VGfMj';
-const P = { org: 'fldJnmlsu3Tl7WINt', name: 'fldeJ2J7iZojntcSu', email: 'fldNxFnXbWEVNsnTu' };
+const PARTNERS_TABLE = IDS?.partners?.table ?? '';
+const P = IDS?.partners?.fields ?? {};
 const PARTNERS_LIST_NAME = 'SaxalWér - Partenaires';
 const EMAIL = /^[A-Z0-9._%+-]{1,64}@[A-Z0-9.-]{1,190}\.[A-Z]{2,24}$/i;
 const text = (status, body) => new Response(typeof body === 'string' ? body : JSON.stringify(body), { status });
 const log = (evt, extra = {}) => console.log(JSON.stringify({ fn: 'airtable-sync', evt, ...extra }));
 
-const isMinor = (age) => /^13/.test(String(age?.name ?? age ?? ''));
+const ageLabel = (age) => String(age?.name ?? age ?? '').trim();
+const isMinor = (age) => /^1[3-7]/.test(ageLabel(age));
+// Ancienne tranche « 13-17 » : âge minimum de l'app (15 ans) non vérifiable.
+const isAgeToCheck = (age) => /^13/.test(ageLabel(age));
 
 Deno.serve(async (request) => {
   if (request.method !== 'POST') return text(405, 'method_not_allowed');
@@ -63,7 +66,7 @@ Deno.serve(async (request) => {
   const supabaseUrl = Deno.env.get('SUPABASE_URL')?.trim() ?? '';
   const srk = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')?.trim() ?? '';
   const resendKey = Deno.env.get('RESEND_API_KEY')?.trim() ?? '';
-  if (!at || !brevo || !supabaseUrl || !srk) return text(503, 'not_configured');
+  if (!at || !brevo || !supabaseUrl || !srk || !IDS) return text(503, 'not_configured');
 
   let mode = 'run';
   try {
@@ -115,6 +118,7 @@ Deno.serve(async (request) => {
       to_replace: records.filter((r) => String(r.fields[idField.id] ?? '').trim() && !isParticipantId(r.fields[idField.id])).length,
       already_synced: records.filter((r) => synced.has(r.id)).length,
       minors: records.filter((r) => isMinor(r.fields[F.age])).length,
+      age_to_check: records.filter((r) => isAgeToCheck(r.fields[F.age])).length,
       no_consent: records.filter((r) => r.fields[F.consent] !== true).length,
       adult_email: records.filter((r) => !isMinor(r.fields[F.age]) && EMAIL.test(String(r.fields[F.email] ?? '').trim())).length,
       adult_phone_only: records.filter((r) => !isMinor(r.fields[F.age]) && !EMAIL.test(String(r.fields[F.email] ?? '').trim()) && toPhone(r.fields[F.phone])).length,
@@ -203,7 +207,7 @@ Deno.serve(async (request) => {
       return EMAIL.test(email) ? { email } : phone ? { attributes: { SMS: phone } } : null;
     };
 
-    const result = { numbered: toNumber.length, replaced: replaced.length, brevo_ids_updated: 0, sent: 0, skipped: 0, failed: 0 };
+    const result = { numbered: toNumber.length, replaced: replaced.length, brevo_ids_updated: 0, sent: 0, skipped: 0, age_to_check: 0, failed: 0 };
 
     // Identifiant remplacé d'une candidate déjà envoyée : mettre à jour PARTICIPANT_ID dans Brevo.
     // Contact absent de Brevo (404) : rien à faire.
@@ -238,6 +242,12 @@ Deno.serve(async (request) => {
       if (!contact) {
         await mark(r.id); // ni email ni numéro utilisable : rien à envoyer, ne pas réessayer
         result.skipped++;
+        continue;
+      }
+      if (isAgeToCheck(f[F.age])) {
+        // Pas de marque : envoyée plus tard si l'équipe corrige la tranche d'âge.
+        log('age_to_check');
+        result.age_to_check++;
         continue;
       }
       const listId = isMinor(f[F.age]) ? await ensureMinorsList() : TESTERS_LIST;

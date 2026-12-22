@@ -4,7 +4,7 @@ import { Image, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'r
 import { useApp } from '../context/appcontext';
 import BackButton from './BackButton';
 
-const LOGO = require('../assets/brand/SAXALWER_Logo_fond-transparent.png');
+const LOGO = require('../assets/brand/SAXALWER_Logo_app.png');
 
 type Props = {
   title: string;

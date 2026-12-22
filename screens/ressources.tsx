@@ -9,6 +9,7 @@ import { ARTICLES } from '../data/articles';
 import { GLOSSARY } from '../data/glossary';
 import { fetchArticleReadCounts } from '../utils/articleReads';
 import ScreenHeader from '../components/ScreenHeader';
+import { useRememberScroll } from '../hooks/useRememberScroll';
 
 const COLORS = {
   bg: '#FDFAF5',
@@ -134,6 +135,7 @@ function formatTerm(term: string) {
 
 export default function RessourcesPage() {
   const router = useRouter();
+  const scrollProps = useRememberScroll();
   const params = useLocalSearchParams<{ focus?: string }>();
   const { language, oralMode, lifeSituation } = useApp();
   const wo = language === 'wo';
@@ -221,7 +223,7 @@ export default function RessourcesPage() {
 
   return (
     <SafeAreaView style={styles.safe}>
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+      <ScrollView {...scrollProps} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
         <ScreenHeader
           title={wo ? 'Xibaar yi' : 'Ressources'}
           subtitle={

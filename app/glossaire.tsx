@@ -18,6 +18,7 @@ import { isNewContent } from '../utils/newContent';
 import { earnSeeds } from '../utils/seedsEvents';
 import ScreenHeader from '../components/ScreenHeader';
 import { SW, SwSectionTitle } from '../components/ui/SamaWer';
+import { useRememberScroll } from '../hooks/useRememberScroll';
 
 const COLORS = {
   bg: '#F5F1E6',
@@ -253,6 +254,7 @@ export default function GlossaireScreen() {
   const [expandedTerm, setExpandedTerm] = React.useState<string | null>(null);
   const [activeLetter, setActiveLetter] = React.useState<string | null>(null);
   const scrollViewRef = React.useRef<ScrollView>(null);
+  const scrollProps = useRememberScroll({ ref: scrollViewRef });
   const letterOffsets = React.useRef<Record<string, number>>({});
 
   const themeOptions = React.useMemo(
@@ -333,6 +335,7 @@ export default function GlossaireScreen() {
   return (
     <SafeAreaView style={styles.safe}>
       <ScrollView
+        {...scrollProps}
         ref={scrollViewRef}
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
