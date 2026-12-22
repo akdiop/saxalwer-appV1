@@ -561,7 +561,7 @@ export default function CommunityRoomScreen() {
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.screen}>
         <View style={[styles.roomHeader, { backgroundColor: room.color }]}> 
-          <BackButton onPress={() => router.replace('/communaute' as never)} variant="onDark" />
+          <BackButton fallback="/communaute" variant="onDark" />
 
           <Ionicons name={room.iconName} size={22} color={COMMUNITY_COLORS.warmWhite} />
 

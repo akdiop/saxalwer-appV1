@@ -40,9 +40,11 @@ export type CommunityAudience = 'adult' | 'teen';
 /**
  * Accès d'une utilisatrice : son public, ou 'none' (tranche d'âge non
  * déclarée : aucun salon tant qu'elle ne l'a pas indiquée) ou 'banned'
- * (compte banni par la modération : aucun salon).
+ * (compte banni par la modération : aucun salon) ou 'locked' (compte
+ * enregistré adulte qui a ensuite demandé les salons 15-17 ans : aucun salon,
+ * voir 20261221140000_community_minor_protection.sql).
  */
-export type CommunityAccess = CommunityAudience | 'none' | 'banned';
+export type CommunityAccess = CommunityAudience | 'none' | 'banned' | 'locked';
 
 const ADULT_AGE_RANGES = new Set(['18-24', '25-34', '35-49', '50+']);
 

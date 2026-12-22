@@ -27,14 +27,24 @@ jest.mock('../../lib/supabase', () => ({
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { TEST_MODE_KEY } from '../../utils/usagePing';
-import { isTestModeOn, signInTestAccount, signOutTestAccount } from '../../utils/testMode';
+import {
+  getTestModeActive,
+  isTestModeOn,
+  loadTestMode,
+  resetTestModeForTests,
+  signInTestAccount,
+  signOutTestAccount,
+} from '../../utils/testMode';
 
 const testerSession = { user: { id: 'u-test', is_anonymous: false } };
 
 beforeEach(async () => {
   jest.clearAllMocks();
   await AsyncStorage.clear();
+  resetTestModeForTests();
 });
+
+const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 describe('mode test équipe', () => {
   it('compte de test : connecté, mode test actif', async () => {
@@ -69,5 +79,33 @@ describe('mode test équipe', () => {
     expect(mockAuth.signInAnonymously).toHaveBeenCalled();
     mockAuth.getSession.mockResolvedValue({ data: { session: { user: { is_anonymous: true } } } });
     expect(await isTestModeOn()).toBe(false);
+  });
+
+  it('état partagé : actif après connexion, inactif après sortie', async () => {
+    mockAuth.signInWithPassword.mockResolvedValue({ data: { session: testerSession }, error: null });
+    mockRpc.mockResolvedValue({ data: true, error: null });
+    expect(getTestModeActive()).toBe(false);
+    await signInTestAccount('equipe@example.org', 'motdepasse-fictif');
+    expect(getTestModeActive()).toBe(true);
+    await signOutTestAccount();
+    expect(getTestModeActive()).toBe(false);
+  });
+
+  it('au démarrage : le drapeau et une session de test réactivent le mode test', async () => {
+    await AsyncStorage.setItem(TEST_MODE_KEY, '1');
+    mockAuth.getSession.mockResolvedValue({ data: { session: testerSession } });
+    loadTestMode();
+    await flush();
+    await flush();
+    expect(getTestModeActive()).toBe(true);
+  });
+
+  it('au démarrage : drapeau sans session de test, mode test inactif', async () => {
+    await AsyncStorage.setItem(TEST_MODE_KEY, '1');
+    mockAuth.getSession.mockResolvedValue({ data: { session: { user: { is_anonymous: true } } } });
+    loadTestMode();
+    await flush();
+    await flush();
+    expect(getTestModeActive()).toBe(false);
   });
 });

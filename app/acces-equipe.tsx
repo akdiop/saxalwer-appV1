@@ -96,8 +96,16 @@ export default function TeamAccessScreen() {
               <Text style={styles.cardTitle}>Mode test actif</Text>
               <Text style={styles.cardText}>
                 Ce que tu fais sur cet appareil est rattaché à ton compte de test : il n’entre pas dans les
-                chiffres d’utilisation et aucun signal d’usage n’est envoyé.
+                chiffres d’utilisation, et ni le compteur d’usage ni les statistiques Vercel ne reçoivent
+                rien. Un badge « Mode test » s’affiche en haut de l’écran.
               </Text>
+              <Pressable
+                onPress={() => router.replace('/' as never)}
+                style={styles.button}
+                accessibilityRole="button"
+              >
+                <Text style={styles.buttonText}>Entrer dans l’app</Text>
+              </Pressable>
               <Pressable
                 onPress={signOut}
                 disabled={busy}

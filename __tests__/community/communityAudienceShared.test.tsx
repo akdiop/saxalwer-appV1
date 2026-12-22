@@ -63,6 +63,25 @@ beforeEach(() => {
 });
 
 describe('âge déclaré pour la communauté', () => {
+  it('un compte verrouillé par le serveur n’a aucun salon, même déclaré 15-17 ans', async () => {
+    const api = jest.requireMock('../../utils/communityApi') as { syncCommunityAudience: jest.Mock };
+    api.syncCommunityAudience.mockImplementation(async (ageRange: string | null) =>
+      ageRange === '15-17' ? 'locked' : 'adult'
+    );
+    let renderer!: { unmount(): void };
+    act(() => {
+      renderer = create(<Probe name="liste" />);
+    });
+    await act(async () => {
+      await results.liste.declareAge('15-17');
+    });
+    await flush();
+    expect(results.liste.audience).toBe('locked');
+    act(() => renderer.unmount());
+    const { communityAudienceForAge } = jest.requireActual('../../data/community');
+    api.syncCommunityAudience.mockImplementation(async (ageRange: string | null) => communityAudienceForAge(ageRange));
+  });
+
   it('le choix fait sur la liste des salons vaut pour le salon ouvert', async () => {
     let renderer!: { unmount(): void };
     act(() => {

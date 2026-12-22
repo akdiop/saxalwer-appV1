@@ -51,10 +51,26 @@ export default function InitialFlowGate({ children }: { children: React.ReactNod
   // Onboarding au premier lancement, après consentement et bienvenue.
   // « Refaire l'onboarding » (MonEspace.tsx) ne passe pas par cet effet.
   React.useEffect(() => {
-    if (isLoaded && hasConsented && hasSeenWelcome && !isOnboarded && !isOnOnboardingRoute && !isOnLegalRoute) {
+    if (
+      isLoaded &&
+      hasConsented &&
+      hasSeenWelcome &&
+      !isOnboarded &&
+      !isOnOnboardingRoute &&
+      !isOnLegalRoute &&
+      segments[0] !== 'acces-equipe'
+    ) {
       router.replace('/onboarding/age');
     }
-  }, [isLoaded, hasConsented, hasSeenWelcome, isOnboarded, isOnOnboardingRoute, isOnLegalRoute, router]);
+  }, [isLoaded, hasConsented, hasSeenWelcome, isOnboarded, isOnOnboardingRoute, isOnLegalRoute, segments, router]);
+
+  // L'écran équipe (mode test) ne collecte aucune donnée de santé : il doit
+  // rester joignable par son adresse, même avant accueil et onboarding.
+  const isOnTeamRoute = segments[0] === 'acces-equipe';
+
+  if (isOnTeamRoute) {
+    return <>{children}</>;
+  }
 
   if (!isLoaded || consentRecord === undefined) {
     return (
