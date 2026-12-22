@@ -10,6 +10,7 @@ import DiscreteScreenGuard from '../../components/DiscreteScreenGuard';
 import ErrorBoundary from '../../components/ErrorBoundary';
 import InitialFlowGate from '../../components/InitialFlowGate';
 import QuickHideOverlay from '../../components/QuickHideOverlay';
+import TestModeBadge from '../../components/TestModeBadge';
 import SplashScreen from '../../screens/splash';
 import { recordPath } from '../../utils/navHistory';
 import { installVisualViewportFix } from '../../utils/webViewport';
@@ -40,6 +41,7 @@ export function RootLayout() {
           <QuickHideOverlay />
           <DiscreteModeGate />
           <AppAlertHost />
+          <TestModeBadge />
         </View>
       </AppLockGate>
     </InitialFlowGate>
